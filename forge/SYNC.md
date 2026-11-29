@@ -1,0 +1,76 @@
+# forge/SYNC.md · Lucid house facts for the game projects · v1.0
+
+Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
+**From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
+
+If this file and anything else disagree, this file wins inside the game projects. Flag the clash in your status entry.
+
+---
+
+## Who we work for
+
+Ashah, founder of A·M·W (Ashah Meets World), Melbourne. Lucid Studios is one of his houses. He is the initiator: draw his ideas out with questions; never invent his voice, story, choices or facts. Plain, short words. Pictures over walls of text. Push back honestly. Australian spelling. No person names in any brand or game text (roles only).
+
+## What Lucid is (his words, 25 Nov 2026)
+
+"An immersive experiential design and creative technologies company." Tag: **Watch · Play · Use**.
+Feel (his words): "very energised, a bit of that PS2 era video game vibe, retro yet modern"; "should feel like a world more than just a website".
+
+## The houses (fixed)
+
+| House | Role |
+|---|---|
+| A·M·W | The personal brand: name, trust, reputation |
+| Zeitgeist | The parent company: holds everything |
+| **Lucid** | **The studio: makes the media, games and tools** |
+| Relative Minds | Accelerator and mastermind |
+| Sol Mafia | Luxury lifestyle house |
+| Woozy | Recording artist |
+
+## Lucid's locked look · A · Beam v1.1
+
+- Logo: LUCID with the I as a holographic light beam; STUDIOS in Space Mono spaced caps.
+- Black stage, one holographic light: cyan `#7CF7FF`, violet `#8F7BFF`, pink `#FF6BD6`, gold `#FFD36B`. Always blended, never flat blocks.
+- Glass and holo objects. Signal texture (VHS band, RGB split, LED dots) as texture only, never on words you read.
+- Type: Unbounded (names, headings, buttons) · Space Mono (numbers, labels, tickets) · Inter (reading).
+- Every world gets a numbered ticket: **L—001 Scape** · **L—002 Fatal Frenzy** · L—003 next.
+- Game titles keep their own wordmarks and art; Lucid's light frames them.
+
+## Roadmap (his January notes, his thinking, not locked)
+
+- Dec 2026 to Mar 2027: build the games, campaigns and architecture.
+- **Apr 2027: Scape drops.**
+- **Jun 2027: Fatal Frenzy drops.**
+- Then a new game every three months.
+
+## Live sources
+
+| Thing | Where | Rule from the game projects |
+|---|---|---|
+| Lucid venture deck (v1.3, live) | https://claude.ai/artifact/NAxuBYg2Z3EvBXYyomrtZH | Read only |
+| Control Room | https://amw-control-room.ashahpeters.workers.dev/#amw/room/creative | Read only |
+| Lucid site | https://ashahmeetsworld.github.io/lucid/ (served from `main`) | Read only. Never push or merge to `main` |
+| Notion Central Hub 2.0 | Notion | Read-only archive since 15 Nov 2026 |
+| Scape game deck | https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD | Owned by the Scape project |
+| Fatal Frenzy game deck | https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp | Owned by the Fatal Frenzy project from v1.5 |
+| Pinterest | au.pinterest.com/woooooozy/lucid (/scape/, /fatal-frenzy/) | Private; via Claude in Chrome on his PC |
+| Venture decks (Drive) | https://drive.google.com/drive/folders/1kAAU_cH5-0u4EHILq3ZwoTO7_Ms2_sqR | Read only |
+
+## Standing rules
+
+1. Do only what he asked. Nothing extra, nothing bigger.
+2. Before a big or costly job: "I'm about to do X. It's a big job. Go?" Wait for go.
+3. Unclear ask: one question first.
+4. "Done" always comes with proof (link, file, screenshot, date checked).
+5. Waiting on his answer: wait.
+6. His OK first for anything that sends, posts, publishes, spends, deletes, merges or changes a live system.
+7. Free tools only. No spend without his typed OK.
+8. Every deliverable carries a version number. Tweak = only the flagged change; approved words stay exact.
+9. Mock-ups and visual options: always 3 genuinely different directions.
+10. Never name his reference games or films in deck or brand text.
+11. Lead every reply with the answer in bold. Short sentences. Show, don't tell.
+12. Before a substantial task, name the right model and effort.
+
+## Change log
+
+- 2026-11-29 · v1.0 · seeded from house brief v1.0 (Fatal Frenzy project).
