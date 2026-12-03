@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/0.1",
-  "dataVersion": "v0.5",
+  "dataVersion": "v0.6",
   "updated": "2026-12-03",
   "tags": {
     "his": "His words, kept as said",
@@ -224,11 +224,6 @@
       },
       {
         "group": "Story",
-        "q": "What does the name Scape mean to you?",
-        "owner": "story thread"
-      },
-      {
-        "group": "Story",
         "q": "What's the city called, and who runs it?",
         "owner": "story thread"
       },
@@ -298,11 +293,17 @@
         "tag": "his",
         "topic": "What's wrong in the world",
         "date": "2026-12-03"
+      },
+      {
+        "text": "\"i feel like this could be some philsoophical themed story underlying it that might not be immediately obvious but superfans would dssect and realise. i think theres this level of like the mind creates reality theme. \\\"scape\\\" is this play on \\\"landscape\\\" and \\\"mindscape\\\" like this enviromment.\"",
+        "tag": "his",
+        "topic": "Theme / what Scape means",
+        "date": "2026-12-03"
       }
     ],
     "storyBible": {
-      "path": "forge/games/scape/story/story-bible-v0.1.md",
-      "version": "v0.1",
+      "path": "forge/games/scape/story/story-bible-v0.2.md",
+      "version": "v0.2",
       "room": "1 · The spine",
       "note": "Story runs as its own project in the story thread (his words 3 Dec 2026)."
     }

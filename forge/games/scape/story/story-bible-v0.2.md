@@ -1,4 +1,4 @@
-# Scape · story bible · v0.1
+# Scape · story bible · v0.2
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -39,6 +39,10 @@ DRAFT · what those two ideas give us to build with:
 - **The shadow** (Jung): the part of you that you push down and won't look at. It isn't evil. It's unowned. The old idea is that you don't beat it, you meet it and take it back. That's called becoming whole.
 - **The descent** (Dante): a journey down through rings, each ring worse and stranger than the last, with a guide beside you. At the bottom, the turn: you come out the other side and see the stars.
 - **Why they fit Scape:** his design goal is "each depth bends one rule". That's the rings. "The deeper you go, the weirder it gets" is the trip into the unconscious. The deities at the bottom are the big, ancient shapes that live down there.
+
+HIS (3 Dec 2026): "i feel like this could be some philsoophical themed story underlying it that might not be immediately obvious but superfans would dssect and realise. i think theres this level of like the mind creates reality theme."
+
+DRAFT · what that asks of the build: the surface story plays straight. The deeper layer hides in item notes, signs, dreams and the way the world reacts, for superfans to dig out.
 
 OPEN · the theme in one line, in his words.
 
@@ -83,7 +87,7 @@ HIS: havens are people, shops and story. Different cities with different styles.
 HIS: outlands are explore and scavenge, and falling apart through neglect.
 HIS: dungeons go shallow (spirits, an accepted part of the world) to deepest (deities: cosmic, surreal, godlike, even interdimensional).
 
-OPEN · what the name Scape means to him.
+HIS (3 Dec 2026): "\"scape\" is this play on \"landscape\" and \"mindscape\" like this enviromment."
 OPEN · the main city's name, and who runs it.
 OPEN · the outlands' third job: salvage, survival, or a word only Scape has?
 
@@ -113,4 +117,5 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.2 · 3 Dec 2026 · logged his words on the hidden philosophical layer, "the mind creates reality", and what Scape means (landscape + mindscape).
 - v0.1 · 3 Dec 2026 · bible started. His three story answers logged word for word. The eight-room path, the theme notes and the neglect link are drafts.
