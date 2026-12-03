@@ -5,6 +5,24 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-03 · Scape · story bible v0.1 started · project.json v0.5 · game deck v1.6
+
+Done:
+- Started `forge/games/scape/story/story-bible-v0.1.md`: his three story answers word for word, an eight-room path for the story work (draft), theme notes on the shadow and the descent (draft), and every open question. Sent story round 1.
+
+His calls (his words, 3 Dec 2026):
+- "i feel like there is a jungian theme behind all of this. i think the someone in the dream makes most sense, and in a way its their shadow self. i think thats also this danterian passage idea here."
+- "i dont wanna quite decide when the first characer is met. i really think i wanna make the story and character development a real almost projecti n its own like its truly crucial to the game so it needs really thorough work"
+- "lands around the havens are become less and less habitable. or likee...more dangerous...havens become the only real safe place but the outside world is falling apart thorugh neglect type of tihng"
+
+Open asks for him:
+- Story round 1: theme in one line · the first meeting with the one below · beat or take back · who let the outlands go · what Scape means.
+
+For the A·M·W OS / Control Room:
+- No house fact changed. Scape's story now runs as its own workstream (his words above).
+
+Next: his round 1 answers, then bible v0.2 (room 1, the spine).
+
 ## 2026-12-03 · Scape · story round logged · project.json v0.4
 
 Done:
