@@ -110,8 +110,10 @@
       }
     ],
     "one_mechanic": {
-      "text": "What's the one rule only Fatal Frenzy has? The \"frenzy\" itself?",
-      "tag": "open"
+      "text": "A frenzy meter. Hits fill it. Full means 8 seconds of frenzy: moves change and the psychic aura explodes.",
+      "tag": "his words",
+      "date": "2026-12-03",
+      "note": "Twist that makes it his own: round 2."
     },
     "lines": [
       {
@@ -138,12 +140,11 @@
     "cut": [],
     "open_questions": [
       "Keep June 2027 as a soft target, or no date for now",
-      "How many on one stage",
-      "Knock off the stage, or drain a bar",
-      "How long is a match",
-      "Items on the stage, or none",
-      "The one rule only Fatal Frenzy has",
-      "2D sprites, or 3D drawn to look 2D",
+      "The frenzy's twist",
+      "Item box in the MVP or later",
+      "Controller-first or keyboard",
+      "The first two fighters",
+      "Art route for the 2D look",
       "Online after the first match feels good on one PC: fair?",
       "Why are these ten fighting",
       "Where is the arena, and who built it",
@@ -174,7 +175,35 @@
         "tag": "his words",
         "date": "2026-12-03"
       }
-    ]
+    ],
+    "match_rules": [
+      {
+        "text": "2 to 4 on one stage, built as 1 v 1 first.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Win: both. Drain the bar, then knock them off for the kill.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "3 lives each, with a 3-minute cap.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Items: a full item box.",
+        "tag": "his words",
+        "date": "2026-12-03",
+        "note": "Claude suggests the item box goes to Later; asked in round 2."
+      }
+    ],
+    "look_tech": {
+      "text": "Prefers 2D hand-drawn frames for the look, but wants to be sure it doesn't give up what a 3D space could do for the mechanics.",
+      "tag": "his words",
+      "date": "2026-12-03"
+    }
   },
   "scope": {
     "mvp": [],
@@ -213,6 +242,13 @@
         "effort": "high",
         "job": "Log round 1 answers (Q1, Q2)",
         "delivered": "Brief updated; Q3 to Q5 re-asked"
+      },
+      {
+        "date": "2026-12-03",
+        "model": "flagship",
+        "effort": "high",
+        "job": "Log round 1 Q3 to Q5; round 2 questions",
+        "delivered": "Brief updated"
       }
     ]
   },
@@ -224,7 +260,7 @@
     "proof": []
   },
   "next_move": {
-    "text": "His answers to round 1 Q3 to Q5 and the June date question, then round 2. No building yet.",
+    "text": "His round 2 answers, then deck v1.5 pages. No building yet.",
     "model": "flagship",
     "effort": "high",
     "proof": "His answers logged as his words in the brief; deck v1.5 pages after the interview."

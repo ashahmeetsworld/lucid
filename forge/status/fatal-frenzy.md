@@ -12,10 +12,11 @@ Done:
 His calls (his words, dated):
 - 3 Dec 2026: the feeling is option C, "Chaos on the couch. Everyone yelling, nobody safe."
 - 3 Dec 2026: "dont need to set a time, this is just creative fun for now"
+- 3 Dec 2026, round 1 Q3 to Q5: 2 to 4 on stage, built 1 v 1 first · win by draining the bar, then knocking them off · 3 lives with a 3-minute cap · a full item box · the one rule is a frenzy meter · "i prefer A for hte look but i wanna make sure im not compromising too much that a 3d space can do for the actua lmechanics" (A = 2D hand-drawn frames).
 - 3 Dec 2026: he does art direction and final picks, Claude builds. Fighter art: free tools and AI parts finished by hand, or free 3D with an ink look. Money: A$0 now; ask before the US$100 Steam fee.
 
 Open asks for him:
-- Round 1 Q3 to Q5 (match rules, the one rule, 2D or 3D).
+- Round 2: the frenzy's twist, item box timing, controls, first two fighters, art route.
 - Does June 2027 stay as a soft target, or no date for now?
 
 For the A·M·W OS / Control Room:
