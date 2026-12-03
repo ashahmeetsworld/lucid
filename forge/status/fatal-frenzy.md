@@ -7,7 +7,8 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 ## 2026-12-03 · Fatal Frenzy · game deck v1.4 · guide (not started)
 
 Done:
-- Logged his round 1 answers (Q1, Q2) in `forge/games/fatal-frenzy/project.json`.
+- Logged his interview answers (rounds 1 to 3) in `forge/games/fatal-frenzy/project.json`.
+- Deck v1.5 draft: new chapter 06 "Build" (pages 24 to 34: design goals, the world, the match, six moves, the frenzy, game feel, MVP scope, engine test, the ten by role, risks). Passed two review rounds. Sent to him as images; not yet published to the live deck. Draft file: project Library `fatal-frenzy/deck-v1.5/`.
 
 His calls (his words, dated):
 - 3 Dec 2026: June 2027 = "Soft target: June demo" (decision card).
@@ -20,13 +21,13 @@ His calls (his words, dated):
 - 3 Dec 2026: he does art direction and final picks, Claude builds. Fighter art: free tools and AI parts finished by hand, or free 3D with an ink look. Money: A$0 now; ask before the US$100 Steam fee.
 
 Open asks for him:
-- Deck v1.5 pages (in progress).
+- His notes on deck v1.5 pages; whether page 2 "Five parts" becomes "Six".
 
 For the A·M·W OS / Control Room:
 - Roadmap, his call 3 Dec 2026 (decision card): "Soft target: June demo". Fatal Frenzy aims for a small demo at Steam Next Fest, 14 to 21 June 2027, with no pressure; plans can slide. Context, his words the same day: "this is just creative fun for now". Suggest the roadmap reads "Jun 2027 · Fatal Frenzy demo (soft)" rather than a full drop.
 - Guide data: Scape's project.json uses schema "lucid-guide/0.1" with richer path fields. Fatal Frenzy will align to it in Step 5 so the switcher reads both the same way.
 
-Next: deck v1.5 pages (chapter 06 Build), shown as images for his notes.
+Next: his notes, then publish deck v1.5 and log it here for the A·M·W OS. Then Step 4 (development path).
 
 ---
 
