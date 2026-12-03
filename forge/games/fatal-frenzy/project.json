@@ -12,9 +12,10 @@
       "version": "v1.4"
     },
     "target": {
-      "label": "Fatal Frenzy drops",
-      "date": "2027-06",
-      "source": "venture roadmap, his January notes (not locked)"
+      "label": "Soft target: June demo (Steam Next Fest 14–21 Jun 2027)",
+      "date": "2027-06-14",
+      "source": "his decision, 3 Dec 2026",
+      "firm": false
     }
   },
   "stage": "brief",
@@ -139,7 +140,6 @@
     ],
     "cut": [],
     "open_questions": [
-      "Keep June 2027 as a soft target, or no date for now",
       "The frenzy's twist",
       "Item box in the MVP or later",
       "Controller-first or keyboard",

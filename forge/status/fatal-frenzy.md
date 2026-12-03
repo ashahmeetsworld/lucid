@@ -10,6 +10,7 @@ Done:
 - Logged his round 1 answers (Q1, Q2) in `forge/games/fatal-frenzy/project.json`.
 
 His calls (his words, dated):
+- 3 Dec 2026: June 2027 = "Soft target: June demo" (decision card).
 - 3 Dec 2026: the feeling is option C, "Chaos on the couch. Everyone yelling, nobody safe."
 - 3 Dec 2026: "dont need to set a time, this is just creative fun for now"
 - 3 Dec 2026, round 1 Q3 to Q5: 2 to 4 on stage, built 1 v 1 first · win by draining the bar, then knocking them off · 3 lives with a 3-minute cap · a full item box · the one rule is a frenzy meter · "i prefer A for hte look but i wanna make sure im not compromising too much that a 3d space can do for the actua lmechanics" (A = 2D hand-drawn frames).
@@ -17,10 +18,9 @@ His calls (his words, dated):
 
 Open asks for him:
 - Round 2: the frenzy's twist, item box timing, controls, first two fighters, art route.
-- Does June 2027 stay as a soft target, or no date for now?
 
 For the A·M·W OS / Control Room:
-- Possible roadmap change, not settled: he called Fatal Frenzy "just creative fun for now" (3 Dec 2026). The venture roadmap's "Jun 2027 Fatal Frenzy drops" may soften. Asked him; will log his answer here.
+- Roadmap, his call 3 Dec 2026 (decision card): "Soft target: June demo". Fatal Frenzy aims for a small demo at Steam Next Fest, 14 to 21 June 2027, with no pressure; plans can slide. Context, his words the same day: "this is just creative fun for now". Suggest the roadmap reads "Jun 2027 · Fatal Frenzy demo (soft)" rather than a full drop.
 - Guide data: Scape's project.json uses schema "lucid-guide/0.1" with richer path fields. Fatal Frenzy will align to it in Step 5 so the switcher reads both the same way.
 
 Next: his answers, then round 2.
