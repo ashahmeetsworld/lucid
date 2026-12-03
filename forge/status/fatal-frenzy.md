@@ -16,16 +16,17 @@ His calls (his words, dated):
 - 3 Dec 2026, round 1 Q3 to Q5: 2 to 4 on stage, built 1 v 1 first · win by draining the bar, then knocking them off · 3 lives with a 3-minute cap · a full item box · the one rule is a frenzy meter · "i prefer A for hte look but i wanna make sure im not compromising too much that a 3d space can do for the actua lmechanics" (A = 2D hand-drawn frames).
 - 3 Dec 2026, round 2: frenzy twist = chaos fuels it ("i like a bit of B too": going frenzy makes the stage go wild) · item box later · controller and keyboard equal, two on one keyboard too · first two fighters: Cyborg vs X-Ray (working names) · art route: paint over 3D.
 - 3 Dec 2026, round 3: the frenzy is a power and a place ("A and C") · they fight for glory, an underground league the city watches · the arena is somewhere new every fight · campaign: pick any fighter, each gets a short path.
+- 3 Dec 2026, names: "i will carefully craft all the names and we might experiment with different fighter ideas before narrowing down. these fighters will be IP driven so the character design is a big part."
 - 3 Dec 2026: he does art direction and final picks, Claude builds. Fighter art: free tools and AI parts finished by hand, or free 3D with an ink look. Money: A$0 now; ask before the US$100 Steam fee.
 
 Open asks for him:
-- Name style for the original fighter names (asked again with examples).
+- Deck v1.5 pages (in progress).
 
 For the A·M·W OS / Control Room:
 - Roadmap, his call 3 Dec 2026 (decision card): "Soft target: June demo". Fatal Frenzy aims for a small demo at Steam Next Fest, 14 to 21 June 2027, with no pressure; plans can slide. Context, his words the same day: "this is just creative fun for now". Suggest the roadmap reads "Jun 2027 · Fatal Frenzy demo (soft)" rather than a full drop.
 - Guide data: Scape's project.json uses schema "lucid-guide/0.1" with richer path fields. Fatal Frenzy will align to it in Step 5 so the switcher reads both the same way.
 
-Next: his answers, then round 2.
+Next: deck v1.5 pages (chapter 06 Build), shown as images for his notes.
 
 ---
 

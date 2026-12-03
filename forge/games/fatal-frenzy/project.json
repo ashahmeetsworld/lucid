@@ -146,7 +146,6 @@
     ],
     "cut": [],
     "open_questions": [
-      "Name style for the original fighter names",
       "Online after the first match feels good on one PC: fair?",
       "Games that feel closest in play (internal only)",
       "The remaining fighters, and original names for the working names"
@@ -236,7 +235,12 @@
         "tag": "his words",
         "date": "2026-12-03"
       }
-    ]
+    ],
+    "names": {
+      "text": "\"i will carefully craft all the names and we might experiment with different fighter ideas before narrowing down. these fighters will be IP driven so the character design is a big part.\"",
+      "tag": "his words",
+      "date": "2026-12-03"
+    }
   },
   "scope": {
     "mvp": [
