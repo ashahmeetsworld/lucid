@@ -14,10 +14,11 @@ His calls (his words, dated):
 - 3 Dec 2026: the feeling is option C, "Chaos on the couch. Everyone yelling, nobody safe."
 - 3 Dec 2026: "dont need to set a time, this is just creative fun for now"
 - 3 Dec 2026, round 1 Q3 to Q5: 2 to 4 on stage, built 1 v 1 first · win by draining the bar, then knocking them off · 3 lives with a 3-minute cap · a full item box · the one rule is a frenzy meter · "i prefer A for hte look but i wanna make sure im not compromising too much that a 3d space can do for the actua lmechanics" (A = 2D hand-drawn frames).
+- 3 Dec 2026, round 2: frenzy twist = chaos fuels it ("i like a bit of B too": going frenzy makes the stage go wild) · item box later · controller and keyboard equal, two on one keyboard too · first two fighters: Cyborg vs X-Ray (working names) · art route: paint over 3D.
 - 3 Dec 2026: he does art direction and final picks, Claude builds. Fighter art: free tools and AI parts finished by hand, or free 3D with an ink look. Money: A$0 now; ask before the US$100 Steam fee.
 
 Open asks for him:
-- Round 2: the frenzy's twist, item box timing, controls, first two fighters, art route.
+- Round 3: what the frenzy is, why they fight, where the arena is, the campaign's lead, naming style.
 
 For the A·M·W OS / Control Room:
 - Roadmap, his call 3 Dec 2026 (decision card): "Soft target: June demo". Fatal Frenzy aims for a small demo at Steam Next Fest, 14 to 21 June 2027, with no pressure; plans can slide. Context, his words the same day: "this is just creative fun for now". Suggest the roadmap reads "Jun 2027 · Fatal Frenzy demo (soft)" rather than a full drop.

@@ -114,7 +114,13 @@
       "text": "A frenzy meter. Hits fill it. Full means 8 seconds of frenzy: moves change and the psychic aura explodes.",
       "tag": "his words",
       "date": "2026-12-03",
-      "note": "Twist that makes it his own: round 2."
+      "note": "Twist that makes it his own: round 2.",
+      "twist": {
+        "text": "Chaos fuels it: the meter fills faster the more fighters pile onto you. A bit of 'it spreads': going frenzy makes the stage go wild too.",
+        "tag": "his words",
+        "date": "2026-12-03",
+        "note": "Picked A, 'i like a bit of B too'."
+      }
     },
     "lines": [
       {
@@ -140,11 +146,6 @@
     ],
     "cut": [],
     "open_questions": [
-      "The frenzy's twist",
-      "Item box in the MVP or later",
-      "Controller-first or keyboard",
-      "The first two fighters",
-      "Art route for the 2D look",
       "Online after the first match feels good on one PC: fair?",
       "Why are these ten fighting",
       "Where is the arena, and who built it",
@@ -193,20 +194,55 @@
         "date": "2026-12-03"
       },
       {
-        "text": "Items: a full item box.",
+        "text": "Items: a full item box, later. The charge-up is the one item in the MVP.",
         "tag": "his words",
-        "date": "2026-12-03",
-        "note": "Claude suggests the item box goes to Later; asked in round 2."
+        "date": "2026-12-03"
       }
     ],
     "look_tech": {
       "text": "Prefers 2D hand-drawn frames for the look, but wants to be sure it doesn't give up what a 3D space could do for the mechanics.",
       "tag": "his words",
       "date": "2026-12-03"
+    },
+    "controls": {
+      "text": "Controller and keyboard equal, including two players on one keyboard.",
+      "tag": "his words",
+      "date": "2026-12-03"
+    },
+    "first_fighters": {
+      "text": "Cyborg vs X-Ray (working names): ranged gunner vs close-in bone-breaker.",
+      "tag": "his words",
+      "date": "2026-12-03"
+    },
+    "art_route": {
+      "text": "Paint over 3D: pose moves in free 3D, render frames, paint each frame in the ink style.",
+      "tag": "his words",
+      "date": "2026-12-03"
     }
   },
   "scope": {
-    "mvp": [],
+    "mvp": [
+      {
+        "name": "Two fighters: Cyborg vs X-Ray (working names)",
+        "why": "Ranged vs close-in: the clearest test that no two fight the same way.",
+        "tag": "his words"
+      },
+      {
+        "name": "Frenzy meter fuelled by chaos",
+        "why": "The one rule. Must be in the first playable.",
+        "tag": "his words"
+      },
+      {
+        "name": "Charge-up (one item)",
+        "why": "Tests the charge-up pillar without a full item box.",
+        "tag": "draft"
+      },
+      {
+        "name": "2 to 4 on one PC, bots fill seats",
+        "why": "His feeling is couch chaos; built 1 v 1 first.",
+        "tag": "his words"
+      }
+    ],
     "later": [
       {
         "name": "Online play",
@@ -216,6 +252,11 @@
       {
         "name": "Campaign",
         "why": "His words: the arena comes first.",
+        "tag": "his words"
+      },
+      {
+        "name": "Full item box",
+        "why": "His call 3 Dec 2026: later. Cut the content, keep the rules; the charge-up is the one MVP item.",
         "tag": "his words"
       }
     ],
@@ -249,6 +290,13 @@
         "effort": "high",
         "job": "Log round 1 Q3 to Q5; round 2 questions",
         "delivered": "Brief updated"
+      },
+      {
+        "date": "2026-12-03",
+        "model": "flagship",
+        "effort": "high",
+        "job": "Log round 2; round 3 (story, names)",
+        "delivered": "Brief and scope updated"
       }
     ]
   },
@@ -260,7 +308,7 @@
     "proof": []
   },
   "next_move": {
-    "text": "His round 2 answers, then deck v1.5 pages. No building yet.",
+    "text": "His round 3 answers (story, names), then deck v1.5 pages. No building yet.",
     "model": "flagship",
     "effort": "high",
     "proof": "His answers logged as his words in the brief; deck v1.5 pages after the interview."
