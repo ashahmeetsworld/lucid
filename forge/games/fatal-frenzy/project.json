@@ -9,7 +9,7 @@
     "platform": "PC (engine open: browser or Unity)",
     "deck": {
       "url": "https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp",
-      "version": "v1.4"
+      "version": "v1.5"
     },
     "target": {
       "label": "Soft target: June demo (Steam Next Fest 14–21 Jun 2027)",
@@ -330,9 +330,9 @@
     "proof": []
   },
   "next_move": {
-    "text": "His round 3 answers (story, names), then deck v1.5 pages. No building yet.",
+    "text": "Step 4: lay out the development path (Brief to Launch) against the soft June 2027 demo, and plan the next three sessions. No building yet.",
     "model": "flagship",
     "effort": "high",
-    "proof": "His answers logged as his words in the brief; deck v1.5 pages after the interview."
+    "proof": "Path with gates, dates and on-track lights; three sessions each with one job, model and proof."
   }
 }
