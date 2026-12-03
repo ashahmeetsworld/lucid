@@ -5,6 +5,24 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-03 · Scape · story round logged · project.json v0.4
+
+Done:
+- Logged his story answers in `forge/games/scape/project.json` v0.4. Asked for a separate story and characters thread, as he wants.
+
+His calls (his words, 3 Dec 2026):
+- Who is below: "i feel like there is a jungian theme behind all of this. i think the someone in the dream makes most sense, and in a way its their shadow self. i think thats also this danterian passage idea here."
+- Story work: "i dont wanna quite decide when the first characer is met. i really think i wanna make the story and character development a real almost projecti n its own like its truly crucial to the game so it needs really thorough work"
+- The world: "lands around the havens are become less and less habitable. or likee...more dangerous...havens become the only real safe place but the outside world is falling apart thorugh neglect type of tihng"
+
+Open asks for him:
+- Go for deck v1.7 (eight new design pages).
+
+For the A·M·W OS / Control Room:
+- Scape story and characters becomes its own workstream (his words above). Story facts so far: a Jungian theme, the one below is the hero's shadow self who calls in dreams, a descent; the havens are the last safe places as the outside world falls apart through neglect.
+
+Next: deck v1.7 on his go.
+
 ## 2026-12-03 · Scape · kick-off round 2 logged · project.json v0.3
 
 Done:

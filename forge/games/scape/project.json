@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/0.1",
-  "dataVersion": "v0.3",
+  "dataVersion": "v0.4",
   "updated": "2026-12-03",
   "tags": {
     "his": "His words, kept as said",
@@ -197,11 +197,8 @@
     "openQuestions": [
       {
         "group": "Story",
-        "q": "Who is below?"
-      },
-      {
-        "group": "Story",
-        "q": "Who is the first friend, and how do they join?"
+        "q": "Who is the first friend, and how do they join?",
+        "owner": "story thread"
       },
       {
         "group": "Party",
@@ -217,27 +214,28 @@
       },
       {
         "group": "Story",
-        "q": "Who is the hero, and what do they want?"
+        "q": "Who is the hero, and what do they want?",
+        "owner": "story thread"
       },
       {
         "group": "Story",
-        "q": "Who joins the party, and why them?"
+        "q": "Who joins the party, and why them?",
+        "owner": "story thread"
       },
       {
         "group": "Story",
-        "q": "What does the name Scape mean to you?"
+        "q": "What does the name Scape mean to you?",
+        "owner": "story thread"
       },
       {
         "group": "Story",
-        "q": "What's wrong in the world when we arrive?"
+        "q": "What's the city called, and who runs it?",
+        "owner": "story thread"
       },
       {
         "group": "Story",
-        "q": "What's the city called, and who runs it?"
-      },
-      {
-        "group": "Story",
-        "q": "Where does it end?"
+        "q": "Where does it end?",
+        "owner": "story thread"
       }
     ],
     "hero": {
@@ -281,7 +279,27 @@
     "strengths": {
       "text": "Art direction, world feel, AI-assisted building (from the playbook).",
       "tag": "draft"
-    }
+    },
+    "story": [
+      {
+        "text": "\"i feel like there is a jungian theme behind all of this. i think the someone in the dream makes most sense, and in a way its their shadow self. i think thats also this danterian passage idea here.\"",
+        "tag": "his",
+        "topic": "Who is below",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "\"i dont wanna quite decide when the first characer is met. i really think i wanna make the story and character development a real almost projecti n its own like its truly crucial to the game so it needs really thorough work\"",
+        "tag": "his",
+        "topic": "First friend / story work",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "\"lands around the havens are become less and less habitable. or likee...more dangerous...havens become the only real safe place but the outside world is falling apart thorugh neglect type of tihng\"",
+        "tag": "his",
+        "topic": "What's wrong in the world",
+        "date": "2026-12-03"
+      }
+    ]
   },
   "scope": {
     "rule": "If you could cut a feature and still technically ship the game, it isn't part of the MVP. Cut the content, keep the rules.",
@@ -335,18 +353,18 @@
       "Gate with proof"
     ],
     "current": {
-      "task": "Kick-off step 2: interview",
-      "step": "Story round sent, waiting on him",
-      "round": 3,
+      "task": "Kick-off step 3: deck v1.7 pages",
+      "step": "Waiting on his go",
+      "round": 0,
       "proof": []
     },
     "history": []
   },
   "next": {
-    "move": "His story round answers, then deck v1.7 pages (step 3).",
+    "move": "Deck v1.7: eight new pages (design goals, core loop, Pass the swing spec, MVP scope, engine test, art pipeline, sound, risks). Story lives in its own thread.",
     "model": "flagship",
     "effort": "high",
-    "why": "Story and design pages that the first playable builds on.",
-    "proof": "Deck v1.7 pages as images."
+    "why": "Design pages the toy and first playable are built from.",
+    "proof": "The new pages as images."
   }
 }
