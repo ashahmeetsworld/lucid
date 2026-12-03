@@ -1,7 +1,7 @@
 {
   "schema": "lucid-guide/0.1",
-  "dataVersion": "v0.1",
-  "updated": "2026-11-29",
+  "dataVersion": "v0.2",
+  "updated": "2026-12-03",
   "tags": {
     "his": "His words, kept as said",
     "draft": "A first move to react to",
@@ -11,103 +11,309 @@
     "ticket": "L—001",
     "name": "Scape",
     "line": "Pixel adventure · rogue-like + JRPG",
-    "deck": { "url": "https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD", "version": "v1.6" },
+    "deck": {
+      "url": "https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD",
+      "version": "v1.6"
+    },
     "status": "forge/status/scape.md",
     "roadmapDrop": "Apr 2027 (January notes, not locked)"
   },
-
   "path": {
     "current": "brief",
     "gateRule": "Never start a stage until the one before has passed. Every stage ends with a playtest.",
     "stages": [
-      { "id": "brief", "name": "Brief", "built": "The game on one page: design goals, core loop, the one mechanic, what's cut.", "gate": "He says \"yes, that's the game\".", "status": "in progress", "target": null, "light": null, "proof": [] },
-      { "id": "toy", "name": "Toy", "built": "Grey boxes, one mechanic, one screen. No art.", "gate": "Someone plays it twice without being asked.", "status": "not started", "target": null, "light": null, "proof": [] },
-      { "id": "first-playable", "name": "First playable", "built": "The core loop end to end, placeholder art.", "gate": "A 5-minute session with a start and an end.", "status": "not started", "target": null, "light": null, "proof": [] },
-      { "id": "vertical-slice", "name": "Vertical slice", "built": "One small piece at final quality: art, sound, feel.", "gate": "It looks and feels like the real game for 10 minutes.", "status": "not started", "target": null, "light": null, "proof": [] },
-      { "id": "mvp", "name": "MVP", "built": "The smallest version worth putting in front of the public.", "gate": "Strangers play it and come back.", "status": "not started", "target": null, "light": null, "proof": [] },
-      { "id": "alpha", "name": "Alpha", "built": "All features in.", "gate": "Set later.", "status": "not started", "target": null, "light": null, "proof": [] },
-      { "id": "beta", "name": "Beta", "built": "All content in, bugs down.", "gate": "Set later.", "status": "not started", "target": null, "light": null, "proof": [] },
-      { "id": "launch", "name": "Launch", "built": "Ship.", "gate": "Set later.", "status": "not started", "target": null, "light": null, "proof": [] }
+      {
+        "id": "brief",
+        "name": "Brief",
+        "built": "The game on one page: design goals, core loop, the one mechanic, what's cut.",
+        "gate": "He says \"yes, that's the game\".",
+        "status": "in progress",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "toy",
+        "name": "Toy",
+        "built": "Grey boxes, one mechanic, one screen. No art.",
+        "gate": "Someone plays it twice without being asked.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "first-playable",
+        "name": "First playable",
+        "built": "The core loop end to end, placeholder art.",
+        "gate": "A 5-minute session with a start and an end.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "vertical-slice",
+        "name": "Vertical slice",
+        "built": "One small piece at final quality: art, sound, feel.",
+        "gate": "It looks and feels like the real game for 10 minutes.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "mvp",
+        "name": "MVP",
+        "built": "The smallest version worth putting in front of the public.",
+        "gate": "Strangers play it and come back.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "alpha",
+        "name": "Alpha",
+        "built": "All features in.",
+        "gate": "Set later.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "beta",
+        "name": "Beta",
+        "built": "All content in, bugs down.",
+        "gate": "Set later.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "launch",
+        "name": "Launch",
+        "built": "Ship.",
+        "gate": "Set later.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      }
     ]
   },
-
   "brief": {
-    "oneLine": { "text": "A pixel adventure across the havens, the outlands and the dungeons below, with a party at your side.", "tag": "his" },
-    "feeling": { "text": "What you feel when you put it down. (blank in deck v1.6)", "tag": "open" },
+    "oneLine": {
+      "text": "A pixel adventure across the havens, the outlands and the dungeons below, with a party at your side.",
+      "tag": "his"
+    },
+    "feeling": {
+      "text": "Round 1 options were: the itch to dive again · warm, like leaving friends by the fire · wonder at something you weren't meant to see. His answer: \"all of them?\"",
+      "tag": "his",
+      "next": "Round 2: which one leads (draft: one per depth)"
+    },
     "facts": [
-      { "text": "Solo. Host-your-own server later.", "tag": "his" },
-      { "text": "PC. Browser first, if it holds up.", "tag": "his" },
-      { "text": "Real-time hack and slash, seen from above.", "tag": "his" },
-      { "text": "The heart is the party: a JRPG-style crew.", "tag": "his" },
-      { "text": "Rogue-like + JRPG, in one game.", "tag": "his" },
-      { "text": "Havens: people, shops, story. Outlands: explore and scavenge. Dungeons: dive, fight, return.", "tag": "his" },
-      { "text": "The deeper you go, the weirder it gets.", "tag": "his" }
+      {
+        "text": "Solo. Host-your-own server later.",
+        "tag": "his"
+      },
+      {
+        "text": "PC. Browser first, if it holds up.",
+        "tag": "his"
+      },
+      {
+        "text": "Real-time hack and slash, seen from above.",
+        "tag": "his"
+      },
+      {
+        "text": "The heart is the party: a JRPG-style crew.",
+        "tag": "his"
+      },
+      {
+        "text": "Rogue-like + JRPG, in one game.",
+        "tag": "his"
+      },
+      {
+        "text": "Havens: people, shops, story. Outlands: explore and scavenge. Dungeons: dive, fight, return.",
+        "tag": "his"
+      },
+      {
+        "text": "The deeper you go, the weirder it gets.",
+        "tag": "his"
+      }
     ],
     "designGoals": [],
     "coreLoop": {
       "tag": "draft",
-      "lap": ["Explore", "Fight", "Loot", "Grow", "Open up"],
+      "lap": [
+        "Explore",
+        "Fight",
+        "Loot",
+        "Grow",
+        "Open up"
+      ],
       "minute": null,
       "hour": null
     },
-    "oneMechanic": { "text": "What's the one move only Scape has?", "tag": "open" },
+    "oneMechanic": {
+      "text": "Pass the swing: mid-combo, tap and a friend finishes the combo from where they stand.",
+      "tag": "his",
+      "note": "His pick (A) from three drafts, 3 Dec 2026. Builder spec comes in deck v1.7."
+    },
     "cut": [],
     "openQuestions": [
-      { "group": "Feeling", "q": "What do you feel when you put it down?" },
-      { "group": "Play", "q": "What's the one move only Scape has?" },
-      { "group": "Party", "q": "Can you swap who you control?" },
-      { "group": "Party", "q": "How many join?" },
-      { "group": "Party", "q": "How do they join?" },
-      { "group": "World", "q": "What do we call the outlands' third job? Salvage, survival, or a word only Scape has?" },
-      { "group": "Engine", "q": "Does it run smooth in the browser? Keep the browser, or move to Unity?" },
-      { "group": "Story", "q": "Who is the hero, and what do they want?" },
-      { "group": "Story", "q": "Who joins the party, and why them?" },
-      { "group": "Story", "q": "What does the name Scape mean to you?" },
-      { "group": "Story", "q": "What's wrong in the world when we arrive?" },
-      { "group": "Story", "q": "What's the city called, and who runs it?" },
-      { "group": "Story", "q": "Where does it end?" }
+      {
+        "group": "Feeling",
+        "q": "Which feeling leads when you put it down? (He said all three.)"
+      },
+      {
+        "group": "Party",
+        "q": "How does the party work in the dungeon? (Round 2: whole line dives · pick who dives · friends answer the call)"
+      },
+      {
+        "group": "Party",
+        "q": "Who joins, in what order, as the story goes?"
+      },
+      {
+        "group": "Market",
+        "q": "Which gap in the market is Scape's?"
+      },
+      {
+        "group": "Goals",
+        "q": "Which four or five design goals does every decision get checked against?"
+      },
+      {
+        "group": "Roadmap",
+        "q": "Does \"Scape drops Apr 2027\" mean the First dive demo?"
+      },
+      {
+        "group": "World",
+        "q": "What do we call the outlands' third job? Salvage, survival, or a word only Scape has?"
+      },
+      {
+        "group": "Engine",
+        "q": "Does it run smooth in the browser? Keep the browser, or move to Unity?"
+      },
+      {
+        "group": "Story",
+        "q": "Who is the hero, and what do they want?"
+      },
+      {
+        "group": "Story",
+        "q": "Who joins the party, and why them?"
+      },
+      {
+        "group": "Story",
+        "q": "What does the name Scape mean to you?"
+      },
+      {
+        "group": "Story",
+        "q": "What's wrong in the world when we arrive?"
+      },
+      {
+        "group": "Story",
+        "q": "What's the city called, and who runs it?"
+      },
+      {
+        "group": "Story",
+        "q": "Where does it end?"
+      }
+    ],
+    "hero": {
+      "text": "\"doesnt necessarily have to be a kid but i do imagine young, and the idea of someone being below is strong. i think we gotta flesh out the story and characters\"",
+      "tag": "his",
+      "date": "2026-12-03"
+    },
+    "party": {
+      "text": "\"the party to me starts with the main character and accumulates throughout the story. in a similar fashion to JRPG they all follow each other around in a line, when you enter the dungeon...then im not sure how it works there. tricky.\"",
+      "tag": "his",
+      "date": "2026-12-03"
+    },
+    "limits": [
+      {
+        "text": "\"dont worry about my hourly allocation just yet.\"",
+        "tag": "his"
+      },
+      {
+        "text": "\"all the sprites will be drawn by you but i will provide references and we will do variations.\"",
+        "tag": "his"
+      },
+      {
+        "text": "\"free stand in music for now.\"",
+        "tag": "his"
+      },
+      {
+        "text": "Money: \"free until april. we can work this out more once its being developed\"",
+        "tag": "his"
+      }
     ]
   },
-
   "scope": {
     "rule": "If you could cut a feature and still technically ship the game, it isn't part of the MVP. Cut the content, keep the rules.",
     "mvp": [],
     "later": [],
     "cut": []
   },
-
   "budget": {
-    "money": { "currency": "AUD", "spent": 0, "approved": 0, "rule": "Free tools only. Any spend needs his typed OK, with the amount and what it buys.", "log": [] },
+    "money": {
+      "currency": "AUD",
+      "spent": 0,
+      "approved": 0,
+      "rule": "Free until April (his words, 3 Dec 2026). Any spend needs his typed OK, with the amount and what it buys.",
+      "log": []
+    },
     "usage": {
       "rule": "Flagship model at high effort for design calls and hard bugs. Fast model for tidy-up and repeat jobs. One job per session.",
       "sessions": [
-        { "date": "2026-11-29", "model": "flagship", "effort": "high", "job": "Kick-off: read everything, honest read, sync shelf, interview round 1", "delivered": "forge/status/scape.md, this file" }
+        {
+          "date": "2026-11-29",
+          "model": "flagship",
+          "effort": "high",
+          "job": "Kick-off: read everything, honest read, sync shelf, interview round 1",
+          "delivered": "forge/status/scape.md, this file"
+        },
+        {
+          "date": "2026-12-03",
+          "model": "flagship",
+          "effort": "high",
+          "job": "Log round 1 answers, dungeon party options, round 2 questions",
+          "delivered": "project.json v0.2, status entry, party-below-v0.1.png"
+        }
       ]
     }
   },
-
   "bugs": {
-    "severity": { "S1": "Crash or blocks play", "S2": "Wrong but playable", "S3": "Looks off", "S4": "Polish" },
+    "severity": {
+      "S1": "Crash or blocks play",
+      "S2": "Wrong but playable",
+      "S3": "Looks off",
+      "S4": "Polish"
+    },
     "rule": "Fix S1 before anything new. Re-test the fix and the thing next to it.",
     "list": []
   },
-
   "loops": {
-    "stack": ["Maker", "Reviewer", "Fix (max 3 rounds)", "Gate with proof"],
+    "stack": [
+      "Maker",
+      "Reviewer",
+      "Fix (max 3 rounds)",
+      "Gate with proof"
+    ],
     "current": {
-      "task": "Kick-off step 0 to 1: honest read and sync shelf",
-      "step": "Gate with proof",
-      "round": 1,
+      "task": "Kick-off step 2: interview",
+      "step": "Round 2 sent, waiting on him",
+      "round": 2,
       "proof": []
     },
     "history": []
   },
-
   "next": {
-    "move": "Interview round 1: the feeling, his limits, the one move, the hero, the party.",
+    "move": "His round 2 answers, then a short story round (hero, who's below, first friend), then deck v1.7 pages.",
     "model": "flagship",
     "effort": "high",
     "why": "Design calls that shape every later stage.",
-    "proof": "His answers logged in the brief, tagged his words."
+    "proof": "His answers logged here, tagged his words."
   }
 }

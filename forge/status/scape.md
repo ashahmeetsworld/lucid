@@ -5,6 +5,28 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-03 · Scape · kick-off round 1 logged · game deck v1.6 · project.json v0.2
+
+Done:
+- Logged his round 1 answers in `forge/games/scape/project.json` v0.2, tagged his words.
+- Drew three ways the party could work in the dungeon (party-below v0.1, sent in the thread). Sent interview round 2.
+
+His calls (his words, 3 Dec 2026):
+- Feeling when you put it down: "all of them?"
+- Limits: "dont worry about my hourly allocation just yet." "all the sprites will be drawn by you but i will provide references and we will do variations." "free stand in music for now." Money: "free until april. we can work this out more once its being developed"
+- The one move: A, "pass the swing" (a friend finishes your combo).
+- Hero: "doesnt necessarily have to be a kid but i do imagine young, and the idea of someone being below is strong. i think we gotta flesh out the story and characters"
+- Party: "the party to me starts with the main character and accumulates throughout the story. in a similar fashion to JRPG they all follow each other around in a line, when you enter the dungeon...then im not sure how it works there. tricky."
+
+Open asks for him:
+- Round 2: which feeling leads · the party in the dungeon · the gap in the market · design goals · does April mean the First dive demo.
+
+For the A·M·W OS / Control Room:
+- Money for Scape: free until April 2027 (his words above). No roadmap fact changed yet; the April question is still with him.
+- Art route: Claude draws every sprite from his references, with variations (his words above). Music: free stand-ins for now.
+
+Next: his round 2 answers, then a short story round, then deck v1.7 pages.
+
 ## 2026-12-03 · Scape · dev notes capture list v0.1 (draft) · game deck v1.6
 
 Done:
