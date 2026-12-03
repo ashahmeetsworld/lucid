@@ -146,12 +146,8 @@
     ],
     "cut": [],
     "open_questions": [
+      "Name style for the original fighter names",
       "Online after the first match feels good on one PC: fair?",
-      "Why are these ten fighting",
-      "Where is the arena, and who built it",
-      "What's the frenzy: a place, an event, a feeling",
-      "Is there one fighter the campaign follows",
-      "What do they win",
       "Games that feel closest in play (internal only)",
       "The remaining fighters, and original names for the working names"
     ],
@@ -218,7 +214,29 @@
       "text": "Paint over 3D: pose moves in free 3D, render frames, paint each frame in the ink style.",
       "tag": "his words",
       "date": "2026-12-03"
-    }
+    },
+    "story": [
+      {
+        "text": "The frenzy is both a power (a psychic surge inside the fighters) and a place (the arena is alive and feeds on the fight).",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "They fight for glory: an underground league the whole city watches.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "The arena is somewhere new every fight.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Campaign: pick any fighter; each gets a short path.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      }
+    ]
   },
   "scope": {
     "mvp": [
