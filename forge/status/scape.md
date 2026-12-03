@@ -21,7 +21,7 @@ Open asks for him:
 For the A·M·W OS / Control Room:
 - No house fact changed. Scape's story now runs as its own workstream (his words above).
 
-Update, same day: bible v0.2, project.json v0.6. His words: "i feel like this could be some philsoophical themed story underlying it that might not be immediately obvious but superfans would dssect and realise. i think theres this level of like the mind creates reality theme. "scape" is this play on "landscape" and "mindscape" like this enviromment." Round 1 question 5 (what Scape means) is answered.
+Update, same day: bible v0.2, project.json v0.6. His words: "i feel like this could be some philsoophical themed story underlying it that might not be immediately obvious but superfans would dssect and realise. i think theres this level of like the mind creates reality theme. "scape" is this play on "landscape" and "mindscape" like this enviromment." Round 1 question 5 (what Scape means) is answered. Bible v0.3, project.json v0.7, his words: ""dreamscape" is another scape. its this use of the word scape that carries the meaning"
 
 Next: his answers to round 1 questions 1 to 4, then room 1 (the spine) closes.
 

@@ -1,4 +1,4 @@
-# Scape · story bible · v0.2
+# Scape · story bible · v0.3
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -88,6 +88,7 @@ HIS: outlands are explore and scavenge, and falling apart through neglect.
 HIS: dungeons go shallow (spirits, an accepted part of the world) to deepest (deities: cosmic, surreal, godlike, even interdimensional).
 
 HIS (3 Dec 2026): "\"scape\" is this play on \"landscape\" and \"mindscape\" like this enviromment."
+HIS (3 Dec 2026): "\"dreamscape\" is another scape. its this use of the word scape that carries the meaning"
 OPEN · the main city's name, and who runs it.
 OPEN · the outlands' third job: salvage, survival, or a word only Scape has?
 
@@ -117,5 +118,6 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.3 · 3 Dec 2026 · logged his words: dreamscape is another scape; the word scape carries the meaning.
 - v0.2 · 3 Dec 2026 · logged his words on the hidden philosophical layer, "the mind creates reality", and what Scape means (landscape + mindscape).
 - v0.1 · 3 Dec 2026 · bible started. His three story answers logged word for word. The eight-room path, the theme notes and the neglect link are drafts.
