@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/0.1",
-  "dataVersion": "v0.7",
+  "dataVersion": "v0.8",
   "updated": "2026-12-03",
   "tags": {
     "his": "His words, kept as said",
@@ -13,7 +13,7 @@
     "line": "Pixel adventure · rogue-like + JRPG",
     "deck": {
       "url": "https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD",
-      "version": "v1.6"
+      "version": "v1.7"
     },
     "status": "forge/status/scape.md",
     "roadmapDrop": "Apr 2027 = First dive, a free browser demo (his words 3 Dec 2026: \"yeh i guess\")"
@@ -316,9 +316,73 @@
   },
   "scope": {
     "rule": "If you could cut a feature and still technically ship the game, it isn't part of the MVP. Cut the content, keep the rules.",
-    "mvp": [],
-    "later": [],
-    "cut": []
+    "mvp": [
+      {
+        "t": "1 warm haven room",
+        "why": "Rest and pick who dives. The warm feeling."
+      },
+      {
+        "t": "1 shallow dungeon, fresh layout each dive",
+        "why": "The rogue-like rule."
+      },
+      {
+        "t": "Hero + 1 friend",
+        "why": "Enough to test Pass the swing."
+      },
+      {
+        "t": "3 spirits (soot crowd, mask, lantern), 1 boss",
+        "why": "Each asks for a different swing."
+      },
+      {
+        "t": "Two-second retry",
+        "why": "Design goal 3."
+      },
+      {
+        "t": "\"Join the list\" ending",
+        "why": "The point of a free demo."
+      }
+    ],
+    "later": [
+      {
+        "t": "Outlands and scavenging",
+        "why": "Big. The fight has to be fun first."
+      },
+      {
+        "t": "More havens, deeper depths",
+        "why": "Content, not rules."
+      },
+      {
+        "t": "Hero + 2 dive team, more friends",
+        "why": "Needs the cast from the story thread."
+      },
+      {
+        "t": "Shops, levels, gear",
+        "why": "The grow step, after the fight works."
+      },
+      {
+        "t": "Line map and the tower",
+        "why": "Wayfinding for bigger spaces."
+      },
+      {
+        "t": "Host-your-own server, final score",
+        "why": "His words: server later; music free stand-ins for now."
+      }
+    ],
+    "cut": [
+      {
+        "t": "The whole line dives",
+        "why": "His pick was B. Busy and heavy in a browser."
+      },
+      {
+        "t": "Friends only as call-ins",
+        "why": "The party has to be at your side."
+      },
+      {
+        "t": "Swapping who you steer",
+        "why": "About three times the fight work."
+      }
+    ],
+    "tag": "draft (April = First dive is his yes, 3 Dec 2026)"
   },
   "budget": {
     "money": {
@@ -351,6 +415,13 @@
           "effort": "high",
           "job": "Story thread: start the story bible, story round 1",
           "delivered": "forge/games/scape/story/story-bible-v0.1.md"
+        },
+        {
+          "date": "2026-12-03",
+          "model": "flagship",
+          "effort": "high",
+          "job": "Deck v1.7: chapter 07 Build",
+          "delivered": "9 new deck pages, published"
         }
       ]
     }
@@ -373,18 +444,21 @@
       "Gate with proof"
     ],
     "current": {
-      "task": "Kick-off step 3: deck v1.7 pages",
-      "step": "Waiting on his go",
-      "round": 0,
-      "proof": []
+      "task": "Deck v1.7: chapter 07 Build (9 new pages)",
+      "step": "Sent for his notes",
+      "round": 1,
+      "proof": [
+        "https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD",
+        "/mnt/project-files/scape/deck/v1.7-new-pages-1of3.png"
+      ]
     },
     "history": []
   },
   "next": {
-    "move": "Deck v1.7: eight new pages (design goals, core loop, Pass the swing spec, MVP scope, engine test, art pipeline, sound, risks). Story lives in its own thread.",
+    "move": "His notes on deck v1.7, then step 4: the development path and the next three sessions.",
     "model": "flagship",
     "effort": "high",
-    "why": "Design pages the toy and first playable are built from.",
-    "proof": "The new pages as images."
+    "why": "Plan the build against April.",
+    "proof": "Stage table with dates and lights, three session plans."
   }
 }

@@ -5,6 +5,23 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-03 · Scape · game deck v1.7 · project.json v0.8
+
+Done:
+- Published Scape game deck **v1.7**: https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD. Added chapter 07 Build (pages 28 to 36): design goals, the core loop minute to hour, Pass the swing (builder spec), First dive in/later/cut, the engine test, making the pixels, sound, risks. Every approved page kept word for word; only the version labels on the cover and the last page changed to v1.7. The last page is now page 37.
+- Page images: /mnt/project-files/scape/deck/v1.7-new-pages-1of3.png (and 2of3, 3of3). Filled the scope columns in project.json.
+
+His calls (his words, 3 Dec 2026):
+- "add the new pages and show me what u added"
+
+Open asks for him:
+- Notes on the v1.7 pages. The contents page and "How to read this" still list six parts (left untouched as approved); chapter 07 lists its own pages.
+
+For the A·M·W OS / Control Room:
+- **Scape game deck is now v1.7** (3 Dec 2026). New chapter 07 Build. Please rebuild the Google Slides copy and the site's game page from it when it suits. The text mirror (05 in the project files) is still v1.6.
+
+Next: his notes, then step 4 (the development path and the next three sessions).
+
 ## 2026-12-03 · Scape · story bible v0.1 started · project.json v0.5 · game deck v1.6
 
 Done:
