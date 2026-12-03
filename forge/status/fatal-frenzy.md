@@ -4,6 +4,26 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-03 · Fatal Frenzy · path v1.0 (draft) · deck v1.5 · guide (not started)
+
+Done:
+- Step 4 draft: the path to the June demo (8 stages, each with what's built, the proof it's done, a rough date and a light) and the next three sessions (one job each, model and effort, the proof he'll see). Two slides, passed a separate review and one fix round. Images: `/mnt/project-files/fatal-frenzy/path-v1.0/` (01-path-to-june.png, 02-next-three-sessions.png). Data: `path` and `next_sessions` in `forge/games/fatal-frenzy/project.json`.
+
+His calls (his words, dated): none new. All path dates and lights are draft.
+
+Open asks for him:
+- "Yes, that's the game" (the brief stage passes).
+- "Go" (session 1, the grey-box toy, starts). No building before this.
+- Draft goal: his OK on the US$100 Steam fee by mid-March 2027, ahead of the 25 Apr festival sign-up.
+- Still open: page 2 "Five parts" or "Six".
+
+For the A·M·W OS / Control Room:
+- Fatal Frenzy path v1.0 (draft, 3 Dec 2026): Toy Dec 2026 · First playable Jan 2027 · Vertical slice Feb to Mar 2027 (at risk: painting time, and Scape drops in April) · demo in to Steam by 17 May 2027 · Steam Next Fest 14 to 21 Jun 2027 (soft target, his pick). Not his calls yet; please show as draft if the Control Room carries it.
+
+Next: his yes and go, then session 1 (the toy). Step 5 (guide tool layout directions) can run alongside.
+
+---
+
 ## 2026-12-03 · Fatal Frenzy · dev notes capture log v1.0
 
 Done:

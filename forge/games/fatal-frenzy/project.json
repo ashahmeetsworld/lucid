@@ -26,7 +26,11 @@
       "gate": "He says \"yes, that's the game\".",
       "status": "in progress",
       "passed": false,
-      "proof": null
+      "proof": null,
+      "target": "3 Dec 2026",
+      "light": "waiting",
+      "light_note": "Waiting: his yes",
+      "tag": "draft"
     },
     {
       "id": "toy",
@@ -34,15 +38,23 @@
       "gate": "Someone plays it twice without being asked.",
       "status": "not started",
       "passed": false,
-      "proof": null
+      "proof": null,
+      "target": "Dec 2026",
+      "light": "ready",
+      "light_note": "Ready on his go",
+      "tag": "draft"
     },
     {
       "id": "first-playable",
       "name": "First playable",
-      "gate": "A 5-minute session with a start and an end.",
+      "gate": "A 5-minute session: one full match, start to end, then a rematch. 3 to 5 testers.",
       "status": "not started",
       "passed": false,
-      "proof": null
+      "proof": null,
+      "target": "Jan 2027",
+      "light": "ready",
+      "light_note": "Ready after the toy",
+      "tag": "draft"
     },
     {
       "id": "vertical-slice",
@@ -50,15 +62,23 @@
       "gate": "It looks and feels like the real game for 10 minutes.",
       "status": "not started",
       "passed": false,
-      "proof": null
+      "proof": null,
+      "target": "Feb to Mar 2027",
+      "light": "at-risk",
+      "light_note": "At risk: painting time (the art test sets the real date)",
+      "tag": "draft"
     },
     {
       "id": "mvp",
       "name": "MVP",
-      "gate": "Strangers play it and come back.",
+      "gate": "5 people who've never seen it play it, and 3 ask to go again.",
       "status": "not started",
       "passed": false,
-      "proof": null
+      "proof": null,
+      "target": "By 17 May 2027 (register by 25 Apr, last call 31 May)",
+      "light": "at-risk",
+      "light_note": "Goal: his OK on the US$100 Steam fee by mid-March (draft)",
+      "tag": "draft"
     },
     {
       "id": "alpha",
@@ -66,7 +86,11 @@
       "gate": "All features in.",
       "status": "not started",
       "passed": false,
-      "proof": null
+      "proof": null,
+      "target": "After June 2027",
+      "light": "not-set",
+      "light_note": "Not set",
+      "tag": "draft"
     },
     {
       "id": "beta",
@@ -74,15 +98,23 @@
       "gate": "All content in, bugs down.",
       "status": "not started",
       "passed": false,
-      "proof": null
+      "proof": null,
+      "target": "Later",
+      "light": "not-set",
+      "light_note": "Not set",
+      "tag": "draft"
     },
     {
       "id": "launch",
       "name": "Launch",
-      "gate": "Ship.",
+      "gate": "It ships.",
       "status": "not started",
       "passed": false,
-      "proof": null
+      "proof": null,
+      "target": "Later",
+      "light": "not-set",
+      "light_note": "Not set",
+      "tag": "draft"
     }
   ],
   "brief": {
@@ -329,10 +361,37 @@
     "round": 0,
     "proof": []
   },
-  "next_move": {
-    "text": "Step 4: lay out the development path (Brief to Launch) against the soft June 2027 demo, and plan the next three sessions. No building yet.",
-    "model": "flagship",
-    "effort": "high",
-    "proof": "Path with gates, dates and on-track lights; three sessions each with one job, model and proof."
-  }
+  "next_move": "Waiting on his \"yes, that's the game\" (brief gate) and \"go\" (session 1). Then Step 5 guide tool directions.",
+  "path_doc": {
+    "version": "path v1.0",
+    "date": "2026-12-03",
+    "status": "draft, waiting on his yes and go",
+    "images": [
+      "/mnt/project-files/fatal-frenzy/path-v1.0/01-path-to-june.png",
+      "/mnt/project-files/fatal-frenzy/path-v1.0/02-next-three-sessions.png"
+    ]
+  },
+  "next_sessions": [
+    {
+      "n": 1,
+      "name": "The toy",
+      "job": "Build the grey-box toy in the browser: 1 v 1 first, then 2 bots join (4 on screen). Light, heavy, jump, dash; freeze, shake, flash. Controllers and keyboard.",
+      "model": "flagship, high effort",
+      "proof": "Playable link, 30-second clip, timing sheet, automatic test (loads, moves, hits, no errors)."
+    },
+    {
+      "n": 2,
+      "name": "The feel check",
+      "job": "He plays on his PC; tune feel numbers; run the four tests.",
+      "model": "mid-size, medium effort",
+      "proof": "Four tests pass/fail with his PC numbers. All pass: stay in browser. Any miss: try free Unity."
+    },
+    {
+      "n": 3,
+      "name": "The art test",
+      "job": "Pose one heavy attack in Blender on a stand-in body, about 8 frames, painted in the ink look. Time every step.",
+      "model": "mid-size, medium effort, he sets the look",
+      "proof": "Strip, playing in the toy, hours taken (sets the slice date)."
+    }
+  ]
 }
