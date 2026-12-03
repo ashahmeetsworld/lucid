@@ -4,6 +4,25 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-03 · Fatal Frenzy · dev notes capture log v1.0
+
+Done:
+- Started the dev notes capture log: `forge/games/fatal-frenzy/dev-notes/capture-log.md` (v1.0). Four bins: Then vs Now · It Broke · Why We Chose · First Look. Seeded with two moments.
+- Told the A·M·W OS through the Notion team mailbox (📬 Requests, Update to Content Producer and Operations).
+
+His calls (his words, dated):
+- 3 Dec 2026: "i want to aim to post maybe 1 dev notes per week or a couple per month or something. as content on instagram and maybe reddit too. lets try and capture different things we could add to dev notes during development."
+- 3 Dec 2026: sorting = "A · Four post types" (decision card).
+
+Open asks for him: none.
+
+For the A·M·W OS / Control Room:
+- New content stream, his call 3 Dec 2026: Fatal Frenzy dev notes, about one post a week (or a couple a month), Instagram and maybe Reddit. Source: the capture log above. Content Producer picks, writes and schedules; nothing posts without his OK. Fighter names are working names: keep them out of captions. No reference games or films named.
+
+Next: every Fatal Frenzy thread adds a log line when a share-worthy moment happens.
+
+---
+
 ## 2026-12-03 · Fatal Frenzy · game deck v1.5 · guide (not started)
 
 Done:
