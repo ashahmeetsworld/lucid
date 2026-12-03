@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/0.1",
-  "dataVersion": "v0.2",
+  "dataVersion": "v0.3",
   "updated": "2026-12-03",
   "tags": {
     "his": "His words, kept as said",
@@ -16,7 +16,7 @@
       "version": "v1.6"
     },
     "status": "forge/status/scape.md",
-    "roadmapDrop": "Apr 2027 (January notes, not locked)"
+    "roadmapDrop": "Apr 2027 = First dive, a free browser demo (his words 3 Dec 2026: \"yeh i guess\")"
   },
   "path": {
     "current": "brief",
@@ -110,9 +110,9 @@
       "tag": "his"
     },
     "feeling": {
-      "text": "Round 1 options were: the itch to dive again · warm, like leaving friends by the fire · wonder at something you weren't meant to see. His answer: \"all of them?\"",
+      "text": "All three, one per depth: warm by the fire in the haven · the itch to dive again in the dungeon · wonder at the bottom.",
       "tag": "his",
-      "next": "Round 2: which one leads (draft: one per depth)"
+      "note": "His answer \"all of them?\" (3 Dec 2026); the one-per-depth layout is the draft he confirmed with \"i already answered this\"."
     },
     "facts": [
       {
@@ -144,7 +144,38 @@
         "tag": "his"
       }
     ],
-    "designGoals": [],
+    "designGoals": [
+      {
+        "text": "Learn the swing in one minute.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "Every fight is a party fight.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "Falling costs seconds, not minutes.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "Warm up top, wild below.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "The deeper, the weirder: each depth bends one rule.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "Runs smooth in a browser with the party on screen.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      }
+    ],
     "coreLoop": {
       "tag": "draft",
       "lap": [
@@ -165,28 +196,16 @@
     "cut": [],
     "openQuestions": [
       {
-        "group": "Feeling",
-        "q": "Which feeling leads when you put it down? (He said all three.)"
+        "group": "Story",
+        "q": "Who is below?"
       },
       {
-        "group": "Party",
-        "q": "How does the party work in the dungeon? (Round 2: whole line dives · pick who dives · friends answer the call)"
+        "group": "Story",
+        "q": "Who is the first friend, and how do they join?"
       },
       {
         "group": "Party",
         "q": "Who joins, in what order, as the story goes?"
-      },
-      {
-        "group": "Market",
-        "q": "Which gap in the market is Scape's?"
-      },
-      {
-        "group": "Goals",
-        "q": "Which four or five design goals does every decision get checked against?"
-      },
-      {
-        "group": "Roadmap",
-        "q": "Does \"Scape drops Apr 2027\" mean the First dive demo?"
       },
       {
         "group": "World",
@@ -229,7 +248,12 @@
     "party": {
       "text": "\"the party to me starts with the main character and accumulates throughout the story. in a similar fashion to JRPG they all follow each other around in a line, when you enter the dungeon...then im not sure how it works there. tricky.\"",
       "tag": "his",
-      "date": "2026-12-03"
+      "date": "2026-12-03",
+      "dungeon": {
+        "text": "Pick who dives: before each dive choose the hero + 2; the rest wait by the fire. Below, the team walks in a line and fans out to fight.",
+        "tag": "his",
+        "note": "His pick B, 3 Dec 2026"
+      }
     },
     "limits": [
       {
@@ -248,7 +272,16 @@
         "text": "Money: \"free until april. we can work this out more once its being developed\"",
         "tag": "his"
       }
-    ]
+    ],
+    "gap": {
+      "text": "A warm party game with real bite: cosy up top, hard below.",
+      "tag": "his",
+      "note": "His pick A, 3 Dec 2026"
+    },
+    "strengths": {
+      "text": "Art direction, world feel, AI-assisted building (from the playbook).",
+      "tag": "draft"
+    }
   },
   "scope": {
     "rule": "If you could cut a feature and still technically ship the game, it isn't part of the MVP. Cut the content, keep the rules.",
@@ -278,7 +311,7 @@
           "date": "2026-12-03",
           "model": "flagship",
           "effort": "high",
-          "job": "Log round 1 answers, dungeon party options, round 2 questions",
+          "job": "Log round 1 answers, dungeon party options, round 2 questions · log round 2",
           "delivered": "project.json v0.2, status entry, party-below-v0.1.png"
         }
       ]
@@ -303,17 +336,17 @@
     ],
     "current": {
       "task": "Kick-off step 2: interview",
-      "step": "Round 2 sent, waiting on him",
-      "round": 2,
+      "step": "Story round sent, waiting on him",
+      "round": 3,
       "proof": []
     },
     "history": []
   },
   "next": {
-    "move": "His round 2 answers, then a short story round (hero, who's below, first friend), then deck v1.7 pages.",
+    "move": "His story round answers, then deck v1.7 pages (step 3).",
     "model": "flagship",
     "effort": "high",
-    "why": "Design calls that shape every later stage.",
-    "proof": "His answers logged here, tagged his words."
+    "why": "Story and design pages that the first playable builds on.",
+    "proof": "Deck v1.7 pages as images."
   }
 }

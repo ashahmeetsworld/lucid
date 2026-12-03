@@ -5,6 +5,26 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-03 · Scape · kick-off round 2 logged · project.json v0.3
+
+Done:
+- Logged his round 2 answers in `forge/games/scape/project.json` v0.3. Sent a short story round.
+
+His calls (his words, 3 Dec 2026):
+- Feeling: "i already answered this" (all three, one per depth).
+- Party below: B, pick who dives (hero + 2; the rest wait by the fire).
+- Gap in the market: A, a warm party game with real bite: cosy up top, hard below.
+- Design goals: "lol all of them i guess" (all six).
+- April: "yeh i guess" to "Scape drops Apr 2027 = First dive".
+
+Open asks for him:
+- Story round: who is below · the first friend · what's wrong in the world.
+
+For the A·M·W OS / Control Room:
+- **Roadmap fact change (his words, 3 Dec 2026): "Scape drops Apr 2027" now means "First dive", a free 10 to 15 minute browser demo (working name, draft): 1 haven room, 1 shallow dungeon, hero + 1 friend, 1 boss, ends on "Join the list". He answered "yeh i guess". The full game drops later; date open.**
+
+Next: his story answers, then deck v1.7 pages.
+
 ## 2026-12-03 · Scape · kick-off round 1 logged · game deck v1.6 · project.json v0.2
 
 Done:
