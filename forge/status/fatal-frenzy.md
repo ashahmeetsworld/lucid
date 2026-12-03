@@ -4,6 +4,28 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-03 · Fatal Frenzy · game deck v1.4 · guide (not started)
+
+Done:
+- Logged his round 1 answers (Q1, Q2) in `forge/games/fatal-frenzy/project.json`.
+
+His calls (his words, dated):
+- 3 Dec 2026: the feeling is option C, "Chaos on the couch. Everyone yelling, nobody safe."
+- 3 Dec 2026: "dont need to set a time, this is just creative fun for now"
+- 3 Dec 2026: he does art direction and final picks, Claude builds. Fighter art: free tools and AI parts finished by hand, or free 3D with an ink look. Money: A$0 now; ask before the US$100 Steam fee.
+
+Open asks for him:
+- Round 1 Q3 to Q5 (match rules, the one rule, 2D or 3D).
+- Does June 2027 stay as a soft target, or no date for now?
+
+For the A·M·W OS / Control Room:
+- Possible roadmap change, not settled: he called Fatal Frenzy "just creative fun for now" (3 Dec 2026). The venture roadmap's "Jun 2027 Fatal Frenzy drops" may soften. Asked him; will log his answer here.
+- Guide data: Scape's project.json uses schema "lucid-guide/0.1" with richer path fields. Fatal Frenzy will align to it in Step 5 so the switcher reads both the same way.
+
+Next: his answers, then round 2.
+
+---
+
 ## 2026-11-29 · Fatal Frenzy · game deck v1.4 · guide (not started)
 
 Done:

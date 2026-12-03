@@ -1,46 +1,143 @@
 {
   "schema": "lucid-guide/project v0.1",
-  "updated": "2026-11-29",
+  "updated": "2026-12-03",
   "game": {
     "id": "fatal-frenzy",
     "ticket": "L—002",
     "name": "Fatal Frenzy",
     "genre": "Platform arena fighter",
     "platform": "PC (engine open: browser or Unity)",
-    "deck": { "url": "https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp", "version": "v1.4" },
-    "target": { "label": "Fatal Frenzy drops", "date": "2027-06", "source": "venture roadmap, his January notes (not locked)" }
+    "deck": {
+      "url": "https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp",
+      "version": "v1.4"
+    },
+    "target": {
+      "label": "Fatal Frenzy drops",
+      "date": "2027-06",
+      "source": "venture roadmap, his January notes (not locked)"
+    }
   },
   "stage": "brief",
   "path": [
-    { "id": "brief", "name": "Brief", "gate": "He says \"yes, that's the game\".", "status": "in progress", "passed": false, "proof": null },
-    { "id": "toy", "name": "Toy", "gate": "Someone plays it twice without being asked.", "status": "not started", "passed": false, "proof": null },
-    { "id": "first-playable", "name": "First playable", "gate": "A 5-minute session with a start and an end.", "status": "not started", "passed": false, "proof": null },
-    { "id": "vertical-slice", "name": "Vertical slice", "gate": "It looks and feels like the real game for 10 minutes.", "status": "not started", "passed": false, "proof": null },
-    { "id": "mvp", "name": "MVP", "gate": "Strangers play it and come back.", "status": "not started", "passed": false, "proof": null },
-    { "id": "alpha", "name": "Alpha", "gate": "All features in.", "status": "not started", "passed": false, "proof": null },
-    { "id": "beta", "name": "Beta", "gate": "All content in, bugs down.", "status": "not started", "passed": false, "proof": null },
-    { "id": "launch", "name": "Launch", "gate": "Ship.", "status": "not started", "passed": false, "proof": null }
+    {
+      "id": "brief",
+      "name": "Brief",
+      "gate": "He says \"yes, that's the game\".",
+      "status": "in progress",
+      "passed": false,
+      "proof": null
+    },
+    {
+      "id": "toy",
+      "name": "Toy",
+      "gate": "Someone plays it twice without being asked.",
+      "status": "not started",
+      "passed": false,
+      "proof": null
+    },
+    {
+      "id": "first-playable",
+      "name": "First playable",
+      "gate": "A 5-minute session with a start and an end.",
+      "status": "not started",
+      "passed": false,
+      "proof": null
+    },
+    {
+      "id": "vertical-slice",
+      "name": "Vertical slice",
+      "gate": "It looks and feels like the real game for 10 minutes.",
+      "status": "not started",
+      "passed": false,
+      "proof": null
+    },
+    {
+      "id": "mvp",
+      "name": "MVP",
+      "gate": "Strangers play it and come back.",
+      "status": "not started",
+      "passed": false,
+      "proof": null
+    },
+    {
+      "id": "alpha",
+      "name": "Alpha",
+      "gate": "All features in.",
+      "status": "not started",
+      "passed": false,
+      "proof": null
+    },
+    {
+      "id": "beta",
+      "name": "Beta",
+      "gate": "All content in, bugs down.",
+      "status": "not started",
+      "passed": false,
+      "proof": null
+    },
+    {
+      "id": "launch",
+      "name": "Launch",
+      "gate": "Ship.",
+      "status": "not started",
+      "passed": false,
+      "proof": null
+    }
   ],
   "brief": {
-    "feeling": { "text": "", "tag": "open", "note": "Blank on the deck's 'Start from the feeling' page. Round 1 question." },
+    "feeling": {
+      "text": "Chaos on the couch. Everyone yelling, nobody safe.",
+      "tag": "his words",
+      "note": "Picked option C, 3 Dec 2026 (option wording drafted by Claude, chosen by him)."
+    },
     "design_goals": [],
     "core_loop": [
-      { "text": "Drop in: pick a fighter and a stage, land on the platforms.", "tag": "draft" },
-      { "text": "Brawl: jump, hit, block, dodge across a stage that moves.", "tag": "draft" },
-      { "text": "Knock out: knock them off the stage, or drain a health bar?", "tag": "open" },
-      { "text": "Run it back: rematch in two seconds, one button.", "tag": "draft" }
+      {
+        "text": "Drop in: pick a fighter and a stage, land on the platforms.",
+        "tag": "draft"
+      },
+      {
+        "text": "Brawl: jump, hit, block, dodge across a stage that moves.",
+        "tag": "draft"
+      },
+      {
+        "text": "Knock out: knock them off the stage, or drain a health bar?",
+        "tag": "open"
+      },
+      {
+        "text": "Run it back: rematch in two seconds, one button.",
+        "tag": "draft"
+      }
     ],
-    "one_mechanic": { "text": "What's the one rule only Fatal Frenzy has? The \"frenzy\" itself?", "tag": "open" },
+    "one_mechanic": {
+      "text": "What's the one rule only Fatal Frenzy has? The \"frenzy\" itself?",
+      "tag": "open"
+    },
     "lines": [
-      { "text": "Ten fighters. One arena. Friends online, or bots.", "tag": "his words" },
-      { "text": "Multiplayer, and single player with bots. PC.", "tag": "his words" },
-      { "text": "Campaign: yes, but the arena comes first.", "tag": "his words" },
-      { "text": "Painterly light, meets bold graphic art direction, meets graphic novel.", "tag": "his words" },
-      { "text": "Combos, finishers, charge-ups, dynamic arenas. Controls must feel intuitive.", "tag": "his words" }
+      {
+        "text": "Ten fighters. One arena. Friends online, or bots.",
+        "tag": "his words"
+      },
+      {
+        "text": "Multiplayer, and single player with bots. PC.",
+        "tag": "his words"
+      },
+      {
+        "text": "Campaign: yes, but the arena comes first.",
+        "tag": "his words"
+      },
+      {
+        "text": "Painterly light, meets bold graphic art direction, meets graphic novel.",
+        "tag": "his words"
+      },
+      {
+        "text": "Combos, finishers, charge-ups, dynamic arenas. Controls must feel intuitive.",
+        "tag": "his words"
+      }
     ],
     "cut": [],
     "open_questions": [
-      "What a great match feels like",
+      "Keep June 2027 as a soft target, or no date for now",
       "How many on one stage",
       "Knock off the stage, or drain a bar",
       "How long is a match",
@@ -55,20 +152,68 @@
       "What do they win",
       "Games that feel closest in play (internal only)",
       "The remaining fighters, and original names for the working names"
+    ],
+    "limits": [
+      {
+        "text": "\"dont need to set a time, this is just creative fun for now\"",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "He sets art direction and final picks; Claude builds.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Fighter art: free tools and AI make the parts, finished by hand, OR free 3D (Blender) with an ink look. Decided by the 2D/3D question.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Money: A$0 now; ask before the US$100 Steam fee.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      }
     ]
   },
   "scope": {
     "mvp": [],
     "later": [
-      { "name": "Online play", "why": "Networked multiplayer multiplies the work. Prove the fight on one PC first (playbook section 2).", "tag": "draft" },
-      { "name": "Campaign", "why": "His words: the arena comes first.", "tag": "his words" }
+      {
+        "name": "Online play",
+        "why": "Networked multiplayer multiplies the work. Prove the fight on one PC first (playbook section 2).",
+        "tag": "draft"
+      },
+      {
+        "name": "Campaign",
+        "why": "His words: the arena comes first.",
+        "tag": "his words"
+      }
     ],
     "cut": []
   },
   "budget": {
-    "money": { "currency": "AUD", "spent": 0, "approved": [], "rule": "Free tools only. Any spend needs his typed OK, with the amount and what it buys." },
+    "money": {
+      "currency": "AUD",
+      "spent": 0,
+      "approved": [],
+      "rule": "Free tools only. Any spend needs his typed OK, with the amount and what it buys."
+    },
     "usage": [
-      { "date": "2026-11-29", "model": "flagship", "effort": "high", "job": "Kick-off: read sources, sync shelf, interview round 1", "delivered": "Step 0 readout, forge shelf, round 1 questions" }
+      {
+        "date": "2026-11-29",
+        "model": "flagship",
+        "effort": "high",
+        "job": "Kick-off: read sources, sync shelf, interview round 1",
+        "delivered": "Step 0 readout, forge shelf, round 1 questions"
+      },
+      {
+        "date": "2026-12-03",
+        "model": "flagship",
+        "effort": "high",
+        "job": "Log round 1 answers (Q1, Q2)",
+        "delivered": "Brief updated; Q3 to Q5 re-asked"
+      }
     ]
   },
   "bugs": [],
@@ -79,7 +224,7 @@
     "proof": []
   },
   "next_move": {
-    "text": "Interview round 1 answers, then round 2. No building yet.",
+    "text": "His answers to round 1 Q3 to Q5 and the June date question, then round 2. No building yet.",
     "model": "flagship",
     "effort": "high",
     "proof": "His answers logged as his words in the brief; deck v1.5 pages after the interview."
