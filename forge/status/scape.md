@@ -5,6 +5,27 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-05 · Scape · art style notes v0.1 · hero v0.4 · haven corner v0.2
+
+Done:
+- Art style workstream started (thread "Develop Scape pixel art style"). His references sorted, Pinterest board read (27 pins, moved to au.pinterest.com/woooooozy/lucid/_project-scape/).
+- Hero locked: "Short and dusty" build, take B shading. Haven corner built as the quality bar, golden hour and darkest-moon night.
+- Added `forge/games/scape/art/` (style-notes-v0.1.md, three approved images, the Python tools that drew them).
+
+His calls (his words, 5 Dec 2026):
+- "short and dusty is the best so far. i quite like his look." · "i quite like B"
+- "now we're fricking talking." (sunset haven corner) · "darkest looks great. thats it." (night)
+- "when u enter a dungeon it gets more intimate and close up."
+- "think of it as a screen and ur in this world and the sprites and the settings and the pixel art styles all need to work together"
+
+Open asks for him:
+- Next art step: bring the haven corner to life (idle and walk, flickering lamp, day and night switch) as a browser toy.
+
+For the A·M·W OS / Control Room:
+- Scape now has a locked hero look and a night/day lighting bar. The deck's early art no longer matches his vision (his words: "what i imagine is a lot different"); deck art refresh comes later, not yet.
+
+Next: living haven corner, then dungeon and farmland to the same bar.
+
 ## 2026-12-05 · Scape · game deck v1.8 · story bible v0.5
 
 Done:
