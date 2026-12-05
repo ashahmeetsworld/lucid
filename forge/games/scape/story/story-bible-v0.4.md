@@ -10,7 +10,7 @@ Working note: names of thinkers, poets, games and films below are workshop short
 
 ## 00 · What the story is for
 
-HIS (5 Dec 2026): "i nterms of the IP of Scape. bc again, if thats not clear to you, the engine for Zeitgeist is the IP, and we're using games as a starting point to build characters worlds and stories for this IP."
+HIS (5 Dec 2026): "i nterms of the IP of Scape. bc again, if thats not clear to you, the engine for Lucid is the IP, and we're using games as a starting point to build characters worlds and stories for this IP."
 
 HIS (5 Dec 2026), tone touchstones, INTERNAL ONLY (never in deck, brand or game text): "as for scape, i imagine the world, story and characters as being a mix of Spirited Away, Adventure Time and Earthbound"
 
@@ -127,7 +127,7 @@ OPEN · Room 8.
 
 ## Change log
 
-- v0.4 · 5 Dec 2026 · new section 00: the IP framing and his three tone touchstones (internal only), his words.
+- v0.4 · 5 Dec 2026 · new section 00 (IP line corrected to Lucid, his edit): the IP framing and his three tone touchstones (internal only), his words.
 - v0.3 · 3 Dec 2026 · logged his words: dreamscape is another scape; the word scape carries the meaning.
 - v0.2 · 3 Dec 2026 · logged his words on the hidden philosophical layer, "the mind creates reality", and what Scape means (landscape + mindscape).
 - v0.1 · 3 Dec 2026 · bible started. His three story answers logged word for word. The eight-room path, the theme notes and the neglect link are drafts.
