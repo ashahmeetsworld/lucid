@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/0.1",
-  "dataVersion": "v0.11",
+  "dataVersion": "v0.12",
   "updated": "2026-12-05",
   "tags": {
     "his": "His words, kept as said",
@@ -362,6 +362,10 @@
       {
         "t": "\"Join the list\" ending",
         "why": "The point of a free demo."
+      },
+      {
+        "t": "Hero drawn as a boy",
+        "why": "His story call (5 Dec 2026): three chapters, boy, teen, young man. Draft: First dive sits in chapter 1."
       }
     ],
     "later": [
@@ -392,6 +396,10 @@
       {
         "t": "Day and night clock, things unlock by time of day",
         "why": "His idea (5 Dec 2026). Shapes the havens and outlands more than one dungeon. Draft: later, his call."
+      },
+      {
+        "t": "Hero sprites as teen and young man",
+        "why": "Chapters 2 and 3 of his three-chapter arc. Two more sprite sets later."
       }
     ],
     "cut": [
@@ -406,6 +414,10 @@
       {
         "t": "Swapping who you steer",
         "why": "About three times the fight work."
+      },
+      {
+        "t": "Spirits join the party",
+        "why": "His words (5 Dec 2026): \"they wont join the party but i do like the theme of befriending them.\""
       }
     ],
     "tag": "draft (April = First dive is his yes, 3 Dec 2026)"
