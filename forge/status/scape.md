@@ -21,6 +21,8 @@ Open asks for him:
 For the A·M·W OS / Control Room:
 - **Scape game deck is now v1.8** (5 Dec 2026). Story pages added. The Google Slides copy and the site's game page can be rebuilt from it when it suits.
 
+Later, same day (his words, 5 Dec 2026): "eventually we will divide the game deck into both "Game Deck" (the project) and "IP Deck" (the lore, world ,characters). but lets not do that just yet." Logged as a future plan only. Story pages stay in chapter 05 until he says go.
+
 Next: room 2, the hero.
 
 ## 2026-12-05 · Scape · story bible v0.5 · project.json v0.10 · game deck v1.7
