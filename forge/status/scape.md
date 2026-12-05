@@ -5,6 +5,24 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-05 · Scape · game deck v1.8 · story bible v0.5
+
+Done:
+- Published Scape game deck **v1.8**: https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD. Three new story pages in chapter 05 (pages 25 to 27): What Scape means · The one below · The world we arrive in. All from his words in story bible v0.5; small draft subtitles marked. No reference works or thinkers named.
+- Page numbers after page 24 moved up by 3 (chapters 06 and 07, contents page, the "page 36" engine test link). End page is now 40. Approved page 24 left as it was.
+- Images: /mnt/project-files/scape/deck/v1.8-story-pages.png. Working copy: /mnt/project-files/scape/deck/scape-deck-v1.8.html.
+
+His calls (his words, 5 Dec 2026):
+- "this should all be captured in the project deck too you know."
+
+Open asks for him:
+- Page 24's open list still shows questions he has now answered. Update it, or leave it as the history?
+
+For the A·M·W OS / Control Room:
+- **Scape game deck is now v1.8** (5 Dec 2026). Story pages added. The Google Slides copy and the site's game page can be rebuilt from it when it suits.
+
+Next: room 2, the hero.
+
 ## 2026-12-05 · Scape · story bible v0.5 · project.json v0.10 · game deck v1.7
 
 Done:
