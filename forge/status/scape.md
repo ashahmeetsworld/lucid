@@ -5,6 +5,27 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-06 · Scape · Demo 1 (first playable) · Dev Log 1.0 · Dev Logs flow
+
+Done:
+- Demo 1 "Scape · First steps" live (private artifact): walk the haven corner, hard walls, living scene, 15-minute day and night cycle.
+- Dev Log 1.0 "Finding the look" (12-page Lucid-style PDF): references, hero rounds, settings, haven corner, night, Demo 1.
+- Zeitgeist Hub: added a "Dev Logs" flow under Lucid Studios with its own library; Dev Log 1.0 is its first entry (he approved this one-off edit from the Scape project).
+
+His calls (his words, 5–6 Dec 2026):
+- "this is virtually demo 1. and this should all be a dev log now."
+- Day cycle "15 minutes this round, but ill likely change it to 60 minutes."
+- On Demo 1: "what is missing for me, is the oblique perspective, fixed directional framing, and diagonal movement feel."
+- Story riff (tentative, logged in the story bible): the haven corner is where the story starts; family maybe exiled, grew up without a haven on a ranch-type place.
+
+Open asks for him:
+- Go on Demo v0.2 (three-quarter view, fixed camera, eight-way movement).
+
+For the A·M·W OS / Control Room:
+- "Control room" in his Lucid asks means the Zeitgeist Hub. Lucid Studios now has a Dev Logs flow there; new logs are added from the Scape project.
+
+Next: Demo v0.2 on his go, then dungeon and farmland to the haven bar.
+
 ## 2026-12-05 · Scape · art style notes v0.1 · hero v0.4 · haven corner v0.2
 
 Done:
