@@ -1,4 +1,4 @@
-# Scape · story bible · v0.3
+# Scape · story bible · v0.4
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -7,6 +7,15 @@ L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `
 Working note: names of thinkers, poets, games and films below are workshop shorthand only. They never go into deck, brand or game text.
 
 ---
+
+## 00 · What the story is for
+
+HIS (5 Dec 2026): "i nterms of the IP of Scape. bc again, if thats not clear to you, the engine for Zeitgeist is the IP, and we're using games as a starting point to build characters worlds and stories for this IP."
+
+HIS (5 Dec 2026), tone touchstones, INTERNAL ONLY (never in deck, brand or game text): "as for scape, i imagine the world, story and characters as being a mix of Spirited Away, Adventure Time and Earthbound"
+
+OPEN · what each of the three brings to Scape, in his words.
+OPEN · does the IP mean these characters and this world live past the game (other games, shows, merch)?
 
 ## 0 · Why this is its own project
 
@@ -118,6 +127,7 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.4 · 5 Dec 2026 · new section 00: the IP framing and his three tone touchstones (internal only), his words.
 - v0.3 · 3 Dec 2026 · logged his words: dreamscape is another scape; the word scape carries the meaning.
 - v0.2 · 3 Dec 2026 · logged his words on the hidden philosophical layer, "the mind creates reality", and what Scape means (landscape + mindscape).
 - v0.1 · 3 Dec 2026 · bible started. His three story answers logged word for word. The eight-room path, the theme notes and the neglect link are drafts.

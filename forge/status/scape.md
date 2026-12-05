@@ -5,6 +5,23 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-05 · Scape · story bible v0.4 · project.json v0.9 · game deck v1.7
+
+Done:
+- Story bible v0.4: new section 00, "What the story is for". Logged his IP framing and his three tone touchstones, word for word. Touchstone names stay inside the bible only. Sent him questions before drafting anything new.
+
+His calls (his words, 5 Dec 2026):
+- "i nterms of the IP of Scape. bc again, if thats not clear to you, the engine for Zeitgeist is the IP, and we're using games as a starting point to build characters worlds and stories for this IP."
+- Tone: a mix of three works he named (kept in the story bible, never in deck or brand text).
+
+Open asks for him:
+- What each touchstone brings · whether the IP means Scape's cast and world live past the game · story round 1 questions 1 to 4.
+
+For the A·M·W OS / Control Room:
+- 5 Dec 2026, his words: "the engine for Zeitgeist is the IP, and we're using games as a starting point to build characters worlds and stories for this IP." This frames what Lucid's games are for inside Zeitgeist. The OS may want to carry it into the house truths.
+
+Next: his answers, then bible v0.5.
+
 ## 2026-12-03 · Scape · game deck v1.7 · project.json v0.8
 
 Done:
