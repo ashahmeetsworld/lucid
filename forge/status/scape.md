@@ -5,6 +5,20 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-05 · Scape · dev log plan v0.2 (draft)
+
+Done:
+- Capture list moved to v0.2: `forge/content/scape/dev-notes-capture-v0.2.md`. Folds in his 5 Dec words below. Still draft.
+
+His calls (his words, dated):
+- 5 Dec 2026: "this should all be a dev log now" · "most likely multichannel with one main source. we will figure it out." · "we can start with the sldieshow. i think itd be good to have it somewhere as a long scroll essay article type thing. maybe on the website or a social platform like Reddit or Substack or something."
+
+Open asks for him:
+- Which channel is the one main source, plus the five open points from 3 Dec.
+
+For the A·M·W OS / Control Room:
+- Dev logs (his name now, 5 Dec 2026) live as slide PDFs in Zeitgeist Hub > Lucid Studios > Flows > Dev Logs; a long-scroll essay version follows. Channels not decided.
+
 ## 2026-12-06 · Scape · Demo 1 (first playable) · Dev Log 1.0 · Dev Logs flow
 
 Done:

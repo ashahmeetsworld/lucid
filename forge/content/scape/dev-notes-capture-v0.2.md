@@ -1,8 +1,19 @@
-# Scape dev notes · capture list · v0.1 (DRAFT)
+# Scape dev notes · capture list · v0.2 (DRAFT)
 
-3 Dec 2026 · Scape project (L—001). Everything here is **draft** unless marked **his words**. Nothing is posted without his OK.
+3 Dec 2026, updated 5 Dec 2026 · Scape project (L—001). Everything here is **draft** unless marked **his words**. Nothing is posted without his OK.
 
 **His words (3 Dec 2026):** "i want to aim to post maybe 1 dev notes per week or a couple per month or something. as content on instagram and maybe reddit too. lets try and capture different things we could add to dev notes during development."
+
+**His words (5 Dec 2026):** "this is virtually demo 1. and this should all be a dev log now. can u come up with a lucid visual styled dev log as a .pdf. we can store it for later and ill figure out how we actually do the dev logs. where they go etc. most likely multichannel with one main source." · "we can start with the sldieshow. i think itd be good to have it somewhere as a long scroll essay article type thing. maybe on the website or a social platform like Reddit or Substack or something." · On a fan-made dev blog he has always read: "dev logs should somewhat be like this but i think mine would ne a bit lmore professional and thorough though."
+
+## What changed in v0.2 (from his 5 Dec words)
+
+- **Name:** "dev log" (was "dev notes").
+- **Each dev log comes in two shapes:** a Lucid-styled slide PDF first, then a long-scroll essay of the same story.
+- **Home of the slides:** Zeitgeist Hub > Lucid Studios > Flows > Dev Logs (Dev Log 1.0 is being made in the art thread).
+- **Where it goes:** multichannel with one main source. Where is **open**, his call later (website, Reddit, Substack named as maybe).
+- **Tone:** more professional and thorough than the fan blog he likes.
+- **Short posts** (the moments below) become the drip between dev logs: each dev log is the big postcard, the moments are the small ones.
 
 ---
 
@@ -42,6 +53,7 @@ A dev note is a **postcard from the workshop**. Each week the game gets built a 
 
 ## Open (for him)
 
+0. Which channel is the one main source (website, Substack, other)?
 1. Which account posts these: A·M·W, a Lucid account, or a Scape account?
 2. Which look: Lucid's Beam look, or the A·M·W December Instagram look?
 3. Do you want to be on camera or voice, or is it the game only?
