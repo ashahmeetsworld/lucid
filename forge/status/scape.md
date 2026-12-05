@@ -23,6 +23,10 @@ For the A·M·W OS / Control Room:
 
 Later, same day (his words, 5 Dec 2026): "eventually we will divide the game deck into both "Game Deck" (the project) and "IP Deck" (the lore, world ,characters). but lets not do that just yet." Logged as a future plan only. Story pages stay in chapter 05 until he says go.
 
+Story bible v0.7 (5 Dec): his answers to the read-backs. Locked: the outlands = land, havens = mind, dungeons = dream; the world-first IP read; havens vs outlands as a loop of fear. His words: the story is "a simple hero's journey narrative"; the subconscious is "the meaning underneath". He floated a day and night clock with things unlocking at different times (game design, passed to the kick-off thread). "Bright" means vivid, saturated colour, "not bleak and dystopian", with a utopia and dystopia duality.
+
+For the A·M·W OS: his words, 5 Dec 2026: "Scape can be like a DQ or a Final Fantasy like a whole franchise." (Reference names internal only.)
+
 Next: room 2, the hero.
 
 ## 2026-12-05 · Scape · story bible v0.5 · project.json v0.10 · game deck v1.7

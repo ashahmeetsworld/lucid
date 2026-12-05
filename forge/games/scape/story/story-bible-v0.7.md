@@ -1,4 +1,4 @@
-# Scape · story bible · v0.6
+# Scape · story bible · v0.7
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -35,6 +35,18 @@ R4 · Havens and outlands. Havens are comfort zones, each with its own rules: th
 R5 · Land, mind, dream. One possible map: outlands = land (raw, unowned), havens = mind (rules, culture, the awake self), dungeons = dream (what's below). Malleable: change one and the others move.
 
 R6 · The whole. A bright, funny, slightly sad world where a young person goes down into their own dreams, meets the self they've avoided, lets the old self die, and comes back able to change the world. The three places are three layers of one person. Die, return, try again is the theme in miniature. Open gap: where the party fits. Perhaps the friends are the people who help you grow up.
+
+### His answers to the read-backs (5 Dec 2026)
+
+HIS on R1: "ur right about the emphasis on night settings, i think it is both day and night we might even have some sort of time clock where it goes from day to night to day again in the game, and part of the gameplay is different things can be unlocked at different times of day etc? also by bright, like if u think of the references, its day a lot for sure but part of "bright" just means vivid saturated colours, its not bleak and dystopian, even though there is this sort of duality of utopia and dystopia coming together in the game."
+HIS on R2: "i love it" → LOCKED.
+HIS on R3: "i feel like the game is an allegory for the subconscious but thats not actually the story of the game. but i think what u said is exactly it. its the meaning underneath that mirros that journey. more or less its a simple hero's journey narrative"
+HIS, touchstone (INTERNAL ONLY, never in deck, brand or game text): "im highly inspired by the feeling and narrative of "Dragon Quest Hand of the Heavenly Bridge" i loved that game so much growing up especially just the journey and the story and the cahracters and the choices and yeh it was truly amazing. thats the vision but in my own terms. and in the same sense Scape can be like a DQ or a Final Fantasy like a whole franchise."
+HIS on R4: "this is so cool and such a good read. i didnt intend it but yeh lock that in for sure." → LOCKED.
+HIS on R5: "yeh the read on the 3 places mirrroring the 3 "scapes" is perfect" → LOCKED: outlands = land, havens = mind, dungeons = dream.
+HIS on R6: "the growing up thing is cool. i think part of it is each character is gonna be a different thing and have different meaning and itnroduced when they need to tomake the story unfold meaningfully."
+
+Two layers, settled: the STORY is a simple hero's journey (journey, characters, choices). The MEANING underneath is the subconscious descent. Players can enjoy the first without ever seeing the second.
 
 ## 0 · Why this is its own project
 
@@ -150,6 +162,7 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.7 · 5 Dec 2026 · his answers to the read-backs: R2, R4, R5 locked; story vs meaning split; day/night; a fourth touchstone (internal).
 - v0.6 · 5 Dec 2026 · section R: read-backs of his 5 Dec riffs (draft), at his ask.
 - v0.5 · 5 Dec 2026 · his round 1 answers logged word for word: touchstones, IP reach, theme line, first meeting, ego death, havens and outlands, Scape. Room 1 (the spine) nearly closed.
 - v0.4 · 5 Dec 2026 · new section 00 (IP line corrected to Lucid, his edit): the IP framing and his three tone touchstones (internal only), his words.
