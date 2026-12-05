@@ -1,4 +1,4 @@
-# Scape · story bible · v0.5
+# Scape · story bible · v0.6
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -19,6 +19,22 @@ HIS (5 Dec 2026): "i think across them are a lot of themes that we can incorpora
 HIS (5 Dec 2026): "in terms of the settings and visual style...its like serene and mystical, quite bright and vivid. theres a magic to it."
 HIS (5 Dec 2026): "the characters to like the vast cast of Adventure Time or the sort of protagonist of each of them and all that connect well."
 HIS (5 Dec 2026): "yeh scape will have its own lore and what not. and there will be other games and media within the same world."
+
+## R · Read-backs (DRAFT, my interpretation of his riffs, for him to correct)
+
+HIS (5 Dec 2026): "i sort of give you my riffs and spiels ... you capture it but you dont really sort of like readi it back to me and get your interpretations. i do want that."
+
+R1 · The three touchstones. The real world, tilted: stations, shops, streets, with spirits drifting through and nobody blinking. Whimsy and sentiment side by side: funny and odd, then it aches. Looks light and simple, then hits you with something big. One protagonist inside a huge, strange crowd. Pushback: the deck leans night and neon; his words are "serene, mystical, bright, vivid". The havens may want more daylight.
+
+R2 · Own lore, other media. A world first, a game second. Every character and place needs to stand on its own (a look, a name, one want) so it can walk into another game or show. Leave doors open; don't explain everything. That suits the superfan layer.
+
+R3 · Theme, the one below, ego death. The hero goes down to meet the self they buried. Recognition: "that's me." Defeat isn't killing evil; it's letting the old self die so a new one can stand up. Because the mind creates reality, a changed hero changes the land: the world above should look different when you come back. Game echo: in a rogue-like you die and return again and again. Every small death below is practice for the big one. Pushback to test: "killing the boy" is strong. A softer twist that fits the sentiment: you win, and something of the one below comes home with you.
+
+R4 · Havens and outlands. Havens are comfort zones, each with its own rules: the self you show. Outlands are the space nobody owns or takes care of. People stopped going out, so it got worse, so they went out less: a loop of fear. The hero walking out breaks it, the same move as going down to meet the shadow. The outer journey mirrors the inner one.
+
+R5 · Land, mind, dream. One possible map: outlands = land (raw, unowned), havens = mind (rules, culture, the awake self), dungeons = dream (what's below). Malleable: change one and the others move.
+
+R6 · The whole. A bright, funny, slightly sad world where a young person goes down into their own dreams, meets the self they've avoided, lets the old self die, and comes back able to change the world. The three places are three layers of one person. Die, return, try again is the theme in miniature. Open gap: where the party fits. Perhaps the friends are the people who help you grow up.
 
 ## 0 · Why this is its own project
 
@@ -134,6 +150,7 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.6 · 5 Dec 2026 · section R: read-backs of his 5 Dec riffs (draft), at his ask.
 - v0.5 · 5 Dec 2026 · his round 1 answers logged word for word: touchstones, IP reach, theme line, first meeting, ego death, havens and outlands, Scape. Room 1 (the spine) nearly closed.
 - v0.4 · 5 Dec 2026 · new section 00 (IP line corrected to Lucid, his edit): the IP framing and his three tone touchstones (internal only), his words.
 - v0.3 · 3 Dec 2026 · logged his words: dreamscape is another scape; the word scape carries the meaning.
