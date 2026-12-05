@@ -13,7 +13,7 @@ Done:
 His calls (his words, 5 Dec 2026):
 - "the theme of scape is about the journey into the subconscious to find yourself and reshape the reality of the world you live in."
 - "yeh scape will have its own lore and what not. and there will be other games and media within the same world."
-- The one below is defeated: "its meant to symbolise \"ego death\" and the destroying of self to rebuild the self".
+- The one below is defeated: "its meant to symbolise "ego death" and the destroying of self to rebuild the self".
 - "the havens are governed by their own leaders and with their own rules and culture etc, but the outlands are a sort of lawless realm with no owner."
 
 Open asks for him:
