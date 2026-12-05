@@ -266,3 +266,12 @@ Next: his answers to round 1, then round 2 (until the brief has no gaps that blo
 - House inside rebuilt from his cosy reference: wide and shallow like the outside (kitchen, living room, bedroom nook), lamp and hearth glow, window light by time of day (moonlight blue at night), a cat in the beam. Barn inside unchanged for now.
 - Sources: forge/games/scape/demo/ (kit.py, interior.py, ranch5.py, r5.js, r5_head.html).
 - Dev log moment: "From halftone to a hand-drawn kit" + the cosy house.
+
+## 2026-12-06 02:30 AEDT · Ranch demo v0.5 (art quality loop, two settings, punch)
+- Published: https://claude.ai/artifact/RALTnPQQJ9Y3ZgiiQjighX (version 1796484635-c8a1).
+- His calls (6 Dec, his words): kit ground was "an abomination", round-one noise ground restored and LOCKED. House interior "a keeper... wouldnt change a thing" = LOCKED. Prompt: "keycap... is the best" = LOCKED. Interact key Enter.
+- New art quality loop (his ask): makers per part + a separate checker scoring against his keepers/board/locked bars, max 3 rounds. Spec: forge/games/scape/qa/art-qa-pipeline-v0.1.md. Scores: round 0 = 2s, round 1 = 3s, round 2 = dry 3-4 / green 3-4, round 3 = PASS both (dry all 4, green 4-5). Layering bugs 11 → 0 (collider proof script).
+- Two settings, same layout + same interior: 1 = dry outlands, 2 = green countryside (his ask, ref: lush green countryside screenshot).
+- Full-screen game view, no border; zoom ~4x at 1080p to match his TV reference; Space = punch.
+- Sources: forge/games/scape/demo/v0.5/.
+- Dev log moment: "the checker loop" (scores 2 → 3 → 4) + dry vs green side by side.
