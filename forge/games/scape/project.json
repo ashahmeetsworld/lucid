@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/0.1",
-  "dataVersion": "v0.9",
+  "dataVersion": "v0.10",
   "updated": "2026-12-05",
   "tags": {
     "his": "His words, kept as said",
@@ -317,11 +317,17 @@
         "tag": "his",
         "topic": "Tone",
         "date": "2026-12-05"
+      },
+      {
+        "text": "\"the theme of scape is about the journey into the subconscious to find yourself and reshape the reality of the world you live in.\" Full round 1 answers (5 Dec) in the story bible v0.5.",
+        "tag": "his",
+        "topic": "Theme",
+        "date": "2026-12-05"
       }
     ],
     "storyBible": {
-      "path": "forge/games/scape/story/story-bible-v0.4.md",
-      "version": "v0.4",
+      "path": "forge/games/scape/story/story-bible-v0.5.md",
+      "version": "v0.5",
       "room": "1 · The spine",
       "note": "Story runs as its own project in the story thread (his words 3 Dec 2026)."
     }

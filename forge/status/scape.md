@@ -5,6 +5,25 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-05 · Scape · story bible v0.5 · project.json v0.10 · game deck v1.7
+
+Done:
+- Logged his story round 1 answers word for word in the bible. Room 1 (the spine) is nearly closed.
+
+His calls (his words, 5 Dec 2026):
+- "the theme of scape is about the journey into the subconscious to find yourself and reshape the reality of the world you live in."
+- "yeh scape will have its own lore and what not. and there will be other games and media within the same world."
+- The one below is defeated: "its meant to symbolise \"ego death\" and the destroying of self to rebuild the self".
+- "the havens are governed by their own leaders and with their own rules and culture etc, but the outlands are a sort of lawless realm with no owner."
+
+Open asks for him:
+- Close room 1 · what made the outlands dangerous · the hero (room 2).
+
+For the A·M·W OS / Control Room:
+- 5 Dec 2026, his words: "there will be other games and media within the same world." Scape's world is a shared world for future Lucid games and media.
+
+Next: room 2, the hero.
+
 ## 2026-12-05 · Scape · story bible v0.4 · project.json v0.9 · game deck v1.7
 
 Done:

@@ -1,4 +1,4 @@
-# Scape · story bible · v0.4
+# Scape · story bible · v0.5
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -14,8 +14,11 @@ HIS (5 Dec 2026): "i nterms of the IP of Scape. bc again, if thats not clear to 
 
 HIS (5 Dec 2026), tone touchstones, INTERNAL ONLY (never in deck, brand or game text): "as for scape, i imagine the world, story and characters as being a mix of Spirited Away, Adventure Time and Earthbound"
 
-OPEN · what each of the three brings to Scape, in his words.
-OPEN · does the IP mean these characters and this world live past the game (other games, shows, merch)?
+HIS (5 Dec 2026): "to me they all have this surreal type world, its kind of real world mixed with fantastical and dreamlike in some senses. adventure time has a whimsy to it so does earthbound, spirited away is more sentimental and adventure time also carries that sentimentality."
+HIS (5 Dec 2026): "i think across them are a lot of themes that we can incorporate into a "philosophy of scape" ... how adventure time is like a fun short show but its like kind of poetic and packed with symbolism and meaning."
+HIS (5 Dec 2026): "in terms of the settings and visual style...its like serene and mystical, quite bright and vivid. theres a magic to it."
+HIS (5 Dec 2026): "the characters to like the vast cast of Adventure Time or the sort of protagonist of each of them and all that connect well."
+HIS (5 Dec 2026): "yeh scape will have its own lore and what not. and there will be other games and media within the same world."
 
 ## 0 · Why this is its own project
 
@@ -53,7 +56,7 @@ HIS (3 Dec 2026): "i feel like this could be some philsoophical themed story und
 
 DRAFT · what that asks of the build: the surface story plays straight. The deeper layer hides in item notes, signs, dreams and the way the world reacts, for superfans to dig out.
 
-OPEN · the theme in one line, in his words.
+HIS (5 Dec 2026): "the theme of scape is about the journey into the subconscious to find yourself and reshape the reality of the world you live in. thats the main overarching theme, while other themes, meanings and even fables and allegories or whatever theyre called will be weaved into the world and plot."
 
 ### 1b · What's wrong in the world
 
@@ -61,19 +64,20 @@ HIS: "lands around the havens are become less and less habitable. or likee...mor
 
 DRAFT · a link to test: **neglect is the shadow's home.** The shadow is what a person stops looking after. The outlands are what a city stops looking after. So the world outside could be the same wound as the hero's, just bigger. Fixing one might mend the other.
 
-OPEN · does that link ring true, or is the neglect just the world's own trouble?
-OPEN · who stopped caring for the outlands, and why?
+HIS (5 Dec 2026): "the havens are governed by their own leaders and with their own rules and culture etc, but the outlands are a sort of lawless realm with no owner. people would naturally traverse these areas to get from one place to another, but overitme it became more and more dangerous, and people stick more and more to staying in the havens and not venturing too far."
+
+OPEN · what made the outlands grow dangerous over time? (Does the neglect link above fit?)
 
 ### 1c · Who is below
 
 HIS: "the idea of someone being below is strong" · "the someone in the dream makes most sense, and in a way its their shadow self."
 
-OPEN · what the hero feels the first time they see the one below.
+HIS (5 Dec 2026): "i think when they confront htemselves its a recognition and a sense of like revelation even."
 OPEN · does the one below look like the hero?
 
 ### 1d · How it ends
 
-OPEN · does the hero beat the one below, or take them back in? (The shadow idea leans to the second. It's his call.)
+HIS (5 Dec 2026): "maybe yeh you do defeat the one below and its meant to symbolise "ego death" and the destroying of self to rebuild the self, killing the "boy" to become a man type of thing."
 
 ---
 
@@ -96,9 +100,12 @@ HIS: havens are people, shops and story. Different cities with different styles.
 HIS: outlands are explore and scavenge, and falling apart through neglect.
 HIS: dungeons go shallow (spirits, an accepted part of the world) to deepest (deities: cosmic, surreal, godlike, even interdimensional).
 
-HIS (3 Dec 2026): "\"scape\" is this play on \"landscape\" and \"mindscape\" like this enviromment."
-HIS (3 Dec 2026): "\"dreamscape\" is another scape. its this use of the word scape that carries the meaning"
-OPEN · the main city's name, and who runs it.
+HIS (3 Dec 2026): ""scape" is this play on "landscape" and "mindscape" like this enviromment."
+HIS (3 Dec 2026): ""dreamscape" is another scape. its this use of the word scape that carries the meaning"
+HIS (5 Dec 2026): "the name Scape, i think i already establisehd with this suffix of Mind, Dream, and Land. its like all 3 are sort of correlated to create an environment, a place, and its malleable and what not."
+HIS (5 Dec 2026): "the havens are governed by their own leaders and with their own rules and culture etc"
+
+OPEN · the main city's name, and its leaders.
 OPEN · the outlands' third job: salvage, survival, or a word only Scape has?
 
 ## 5 · The party
@@ -127,6 +134,7 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.5 · 5 Dec 2026 · his round 1 answers logged word for word: touchstones, IP reach, theme line, first meeting, ego death, havens and outlands, Scape. Room 1 (the spine) nearly closed.
 - v0.4 · 5 Dec 2026 · new section 00 (IP line corrected to Lucid, his edit): the IP framing and his three tone touchstones (internal only), his words.
 - v0.3 · 3 Dec 2026 · logged his words: dreamscape is another scape; the word scape carries the meaning.
 - v0.2 · 3 Dec 2026 · logged his words on the hidden philosophical layer, "the mind creates reality", and what Scape means (landscape + mindscape).
