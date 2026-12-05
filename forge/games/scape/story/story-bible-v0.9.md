@@ -1,4 +1,4 @@
-# Scape · story bible · v0.8
+# Scape · story bible · v0.9
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -123,6 +123,8 @@ HIS (5 Dec 2026): "maybe yeh you do defeat the one below and its meant to symbol
 
 HIS: "doesnt necessarily have to be a kid but i do imagine young"
 HIS (5 Dec 2026): three chapters, "boy, teen, young man and then u defeat at the end to become the man".
+HIS (5 Dec 2026, tentative, said in the art style thread about the sunset haven corner scene): "im feeling it out as maybe like...this is where the story starts. maybe his family were exiled or something and he grew up without a haven. thats why hes embraces the outlands and doesnt hide in havens, and his family tend to stick to this sort of idk. looks like a ranch type of thing."
+DRAFT · read-back: an outsider by birth. Everyone else hides in the havens; he grew up outside them, so the outlands are home, not danger. That makes him the one person who can break the loop of fear. Open: why was the family exiled, and from which haven?
 
 OPEN · what the hero wants at the start (the thing they'd say out loud).
 OPEN · what the hero won't look at (the thing the shadow holds).
@@ -173,6 +175,7 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.9 · 5 Dec 2026 · his tentative origin: exiled family, grew up without a haven on a ranch-type place.
 - v0.8 · 5 Dec 2026 · hero is a boy across 3 chapters (boy, teen, young man); full-circle moments; spirits befriended, never party.
 - v0.7 · 5 Dec 2026 · his answers to the read-backs: R2, R4, R5 locked; story vs meaning split; day/night; a fourth touchstone (internal).
 - v0.6 · 5 Dec 2026 · section R: read-backs of his 5 Dec riffs (draft), at his ask.
