@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/0.1",
-  "dataVersion": "v0.10",
+  "dataVersion": "v0.11",
   "updated": "2026-12-05",
   "tags": {
     "his": "His words, kept as said",
@@ -196,6 +196,10 @@
     "cut": [],
     "openQuestions": [
       {
+        "group": "Play",
+        "q": "Day and night clock: different things unlock at different times of day. In First dive, or later? (His idea, 5 Dec 2026, from the story thread. Draft lean: later, since First dive is one dungeon.)"
+      },
+      {
         "group": "Story",
         "q": "Who is the first friend, and how do they join?",
         "owner": "story thread"
@@ -384,6 +388,10 @@
       {
         "t": "Host-your-own server, final score",
         "why": "His words: server later; music free stand-ins for now."
+      },
+      {
+        "t": "Day and night clock, things unlock by time of day",
+        "why": "His idea (5 Dec 2026). Shapes the havens and outlands more than one dungeon. Draft: later, his call."
       }
     ],
     "cut": [
