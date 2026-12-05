@@ -48,6 +48,8 @@ HIS on R6: "the growing up thing is cool. i think part of it is each character i
 
 Two layers, settled: the STORY is a simple hero's journey (journey, characters, choices). The MEANING underneath is the subconscious descent. Players can enjoy the first without ever seeing the second.
 
+R7 · The childhood JRPG touchstone (DRAFT read-back, 5 Dec, internal only). What it teaches, not what to copy: a life told in chapters with time jumps, so the hero grows up on screen · an ordinary hero, not the chosen one · real loss early gives the warmth its weight · one or two huge personal choices that change the story · befriended monsters join the party, and a wagon holds the ones not fighting. For Scape: the hero could age across chapters; spirits from below could become friends (befriending what's below = the theme in play); "pick who dives, the rest wait by the fire" already rhymes with the wagon. Caution: a whole life is a big scope; First dive stays one chapter. Take the feeling, never the plot.
+
 ## 0 · Why this is its own project
 
 HIS (3 Dec 2026): "i really think i wanna make the story and character development a real almost projecti n its own like its truly crucial to the game so it needs really thorough work"
