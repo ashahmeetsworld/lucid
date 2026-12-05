@@ -1,4 +1,4 @@
-# Scape · story bible · v0.7
+# Scape · story bible · v0.8
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -49,6 +49,14 @@ HIS on R6: "the growing up thing is cool. i think part of it is each character i
 Two layers, settled: the STORY is a simple hero's journey (journey, characters, choices). The MEANING underneath is the subconscious descent. Players can enjoy the first without ever seeing the second.
 
 R7 · The childhood JRPG touchstone (DRAFT read-back, 5 Dec, internal only). What it teaches, not what to copy: a life told in chapters with time jumps, so the hero grows up on screen · an ordinary hero, not the chosen one · real loss early gives the warmth its weight · one or two huge personal choices that change the story · befriended monsters join the party, and a wagon holds the ones not fighting. For Scape: the hero could age across chapters; spirits from below could become friends (befriending what's below = the theme in play); "pick who dives, the rest wait by the fire" already rhymes with the wagon. Caution: a whole life is a big scope; First dive stays one chapter. Take the feeling, never the plot.
+
+### His answers on R7 (5 Dec 2026)
+
+HIS: "i cant really remember exactly everything i really loved when things would come full circle like when u find ur old pet or something after ages and just the kind of child growing up narrative and what not it just felt like u really lived it with them as u said."
+HIS: "yeh i think maybe 3 chapters, boy, teen, young man and then u defeat at the end to become the man or something along those lines" → the hero is a boy who grows up across three chapters.
+HIS: "they wont join the party but i do like the theme of befriending them." → spirits from below never join the party; befriending them stays as a theme.
+
+DRAFT · read-backs: full circle = plant something early, pay it off late (every chapter plants, a later one harvests). Three ages could match three depths: boy = shallow, teen = deeper (the rules bend, like being a teen), young man = deepest, then the man. Befriended spirits could turn up later in the havens: befriending and full circle in one move. First dive = chapter 1, so the demo hero is a boy.
 
 ## 0 · Why this is its own project
 
@@ -114,6 +122,7 @@ HIS (5 Dec 2026): "maybe yeh you do defeat the one below and its meant to symbol
 ## 2 · The hero
 
 HIS: "doesnt necessarily have to be a kid but i do imagine young"
+HIS (5 Dec 2026): three chapters, "boy, teen, young man and then u defeat at the end to become the man".
 
 OPEN · what the hero wants at the start (the thing they'd say out loud).
 OPEN · what the hero won't look at (the thing the shadow holds).
@@ -164,6 +173,7 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.8 · 5 Dec 2026 · hero is a boy across 3 chapters (boy, teen, young man); full-circle moments; spirits befriended, never party.
 - v0.7 · 5 Dec 2026 · his answers to the read-backs: R2, R4, R5 locked; story vs meaning split; day/night; a fourth touchstone (internal).
 - v0.6 · 5 Dec 2026 · section R: read-backs of his 5 Dec riffs (draft), at his ask.
 - v0.5 · 5 Dec 2026 · his round 1 answers logged word for word: touchstones, IP reach, theme line, first meeting, ego death, havens and outlands, Scape. Room 1 (the spine) nearly closed.

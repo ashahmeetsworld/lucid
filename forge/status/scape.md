@@ -27,6 +27,8 @@ Story bible v0.7 (5 Dec): his answers to the read-backs. Locked: the outlands = 
 
 For the A·M·W OS: his words, 5 Dec 2026: "Scape can be like a DQ or a Final Fantasy like a whole franchise." (Reference names internal only.)
 
+Story bible v0.8 (5 Dec, his words): the hero is a boy across "3 chapters, boy, teen, young man and then u defeat at the end to become the man". Spirits from below "wont join the party but i do like the theme of befriending them." For the kick-off thread: First dive (chapter 1) has a boy hero; sprites may need three ages later.
+
 Next: room 2, the hero.
 
 ## 2026-12-05 · Scape · story bible v0.5 · project.json v0.10 · game deck v1.7
