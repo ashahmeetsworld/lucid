@@ -244,3 +244,11 @@ For the A·M·W OS / Control Room:
 - Flag, not a change: the Scape project has put a question to him about what "Scape drops Apr 2027" should mean (full game or a first public demo). No roadmap fact has changed yet. If he decides, it will be logged here in his words.
 
 Next: his answers to round 1, then round 2 (until the brief has no gaps that block the first playable). Then deck v1.7 pages.
+
+## 2026-12-06 01:15 AEDT · Ranch demo v0.4 (style kit, Enter prompt, cosy house)
+- Published over the ranch demo: https://claude.ai/artifact/RALTnPQQJ9Y3ZgiiQjighX (version 1796480024-19ce).
+- Style kit: hand-drawn stamps, no global dither. Three world looks live in the demo (keys 1/2/3): A Clean, B Warm and rich, C Storybook bold. Awaiting his pick.
+- Interact key is Enter only (his words: "it can just say Enter"). Three prompt designs (key P): parchment tag, warm bubble, chunky keycap. Tutorial text for the first two entries, then the key alone.
+- House inside rebuilt from his cosy reference: wide and shallow like the outside (kitchen, living room, bedroom nook), lamp and hearth glow, window light by time of day (moonlight blue at night), a cat in the beam. Barn inside unchanged for now.
+- Sources: forge/games/scape/demo/ (kit.py, interior.py, ranch5.py, r5.js, r5_head.html).
+- Dev log moment: "From halftone to a hand-drawn kit" + the cosy house.
