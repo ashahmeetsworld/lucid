@@ -177,6 +177,9 @@ FIRM: 7 havens = 7 energy centres (chakras), rising: Act 1 Root (first haven, bu
 DRAFT (he likes the frame, sequence pending his yes): 9 dungeons = nine layers of mind, descending. Act 1 boy (senses): 1 Sight (dark, light shows truth = spirit wood, the trespass is an act of looking), 2 Hearing (echoes, sound paths), 3 Smell (scent trails, fog, memory) · Act 2 teen: 4 Taste (hunger, temptation, power with a cost), 5 Touch (weight, contact, pain), 6 Thinking (rearranging rooms, doubt) · Act 3 young man: 7 Ego (mirror palace, meet the god, can't win yet), 8 Storehouse (memories, roots of the rot), 9 Pure awareness (rules dissolve, ego dies). Rot = layer 7 gripping layer 8.
 DRAFT · tragedy: grandparent's dog. Grandparent passes gently early Act 1, the dog becomes his and follows all Act 1 (sniffs trails, helps in Smell), lost protecting him at the end of Act 1 = the one-way door. Returns as a spirit at the Heart haven in Act 2, carrying something of the grandparent, and stays to the end as a companion, not a fighter (spirits never join the party). OPEN: his yes.
 
+HIS (6 Dec 2026, round 4): "yeh this sounds so good. i like the 9. again its not gonna be explicit. but yeh the way sight works, i realised when i was fighting the spirits in the first dungeon the one thing that i needed was to "observe" their attack patterns, and this is osmething that will carry through the game so its cool that its introduced here as sight. and yeh dark clearing, glowing spirits, the peaking behind the veil. its too good."
+FIRM: 9 dungeons = nine layers of mind, sequence as drafted above (never explicit). Dungeon 1 = Sight = spirit wood; "observe" (reading attack patterns) is the core skill it teaches, carried through the whole game.
+
 OPEN · does "he caused it" land, or is it too heavy for the boy?
 OPEN · what shuts each door for good (loss, choice, call, time)? Draft above is loss, choice, call.
 OPEN · does the very end bring him back to the ranch (full circle)?
@@ -241,7 +244,7 @@ OPEN · Room 8.
 
 ## Change log
 
-- v0.12 · 6 Dec 2026 · round 3: FIRM 7 havens = chakras (Root = first haven); 2/3/2 + 3/3/3 + 2/2/2 split; rot = ego's dominion; meaning intentional never explicit; nine layers of mind sequence + dog tragedy drafted. Round 2: FIRM 7 havens, 9 dungeons, 6 crew + hero; curiosity start + early tragedy; Act 2 big city; ego as final deity, rot = limiting beliefs; intuition guide in Act 2. Round 1: three acts: mix of all three spines; Hero's Journey + descent framing; familiar but novel, no cliche initiation; per act 2-4 havens, 3-5 dungeons, 2-3 crew from anywhere. Draft skeleton added.
+- v0.12 · 6 Dec 2026 · round 4: FIRM nine layers of mind for the 9 dungeons; Sight = observe. Round 3: FIRM 7 havens = chakras (Root = first haven); 2/3/2 + 3/3/3 + 2/2/2 split; rot = ego's dominion; meaning intentional never explicit; nine layers of mind sequence + dog tragedy drafted. Round 2: FIRM 7 havens, 9 dungeons, 6 crew + hero; curiosity start + early tragedy; Act 2 big city; ego as final deity, rot = limiting beliefs; intuition guide in Act 2. Round 1: three acts: mix of all three spines; Hero's Journey + descent framing; familiar but novel, no cliche initiation; per act 2-4 havens, 3-5 dungeons, 2-3 crew from anywhere. Draft skeleton added.
 - v0.11 · 6 Dec 2026 · his plan: three acts and cast first; one-way chapters; a spirit niche and rule per dungeon; iconic looks after the cast.
 - v0.10 · 5 Dec 2026 · the ranch in the outlands is firm as the starting point (his words).
 - v0.9 · 5 Dec 2026 · his tentative origin: exiled family, grew up without a haven on a ranch-type place.
