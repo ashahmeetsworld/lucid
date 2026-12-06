@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.0
+# forge/SYNC.md · Lucid house facts for the game projects · v1.1
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -56,6 +56,10 @@ Feel (his words): "very energised, a bit of that PS2 era video game vibe, retro 
 | Pinterest | au.pinterest.com/woooooozy/lucid (/scape/, /fatal-frenzy/) | Private; via Claude in Chrome on his PC |
 | Venture decks (Drive) | https://drive.google.com/drive/folders/1kAAU_cH5-0u4EHILq3ZwoTO7_Ms2_sqR | Read only |
 
+## The shared folder (his call, 6 Dec 2026)
+
+forge/studio/ (the Lucid Studio Book) is the one shared folder game projects may write to. SYNC.md wins if they disagree.
+
 ## Standing rules
 
 1. Do only what he asked. Nothing extra, nothing bigger.
@@ -74,3 +78,4 @@ Feel (his words): "very energised, a bit of that PS2 era video game vibe, retro 
 ## Change log
 
 - 2026-11-29 · v1.0 · seeded from house brief v1.0 (Fatal Frenzy project).
+- 2026-12-06 · v1.1 · his call: forge/studio/ (the Lucid Studio Book) is the one shared folder game projects may write to. SYNC.md wins if they disagree. (A·M·W OS, Operations)
