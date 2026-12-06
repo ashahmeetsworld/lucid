@@ -323,3 +323,8 @@ For the A·M·W OS / Control Room:
 
 For the A·M·W OS / Control Room:
 - Paste-in hand-off sent to him for the OS: rebuild the Lucid Content Studio like the A·M·W January board (Content and Publish by platform: Instagram, Articles). He wants to post to Instagram today. No Lucid Instagram account on record yet.
+
+## 6 Dec 2026 · 12:20 AM AEDT (7 Dec) · Dev Log 1.0 + 2.0 clean re-render (SYNC rule 13 open request)
+- Done: Dev Log 1.0 (11 slides) and 2.0 (12 slides) re-rendered to rule 13: no eyebrows, footers, counters, picture captions, art tags or chat quotes. LUCID beam logo (LUC|D + STUDIOS) top-left of slide 1. First frame of slide 1 = the finished hook card. Opening black strip fixed (source crops). Same headlines, sub lines, art, timing, 1080x1350 MP4.
+- Hub rows (new, old rows untouched): lucid_content/dl1-ig-v2, lucid_content/dl2-ig-v2. Files: /mnt/project-files/lucid/content/dev-log-clean-v3/1.0|2.0/slide-NN.mp4.
+- For the A·M·W OS: ready to re-post on his go. Old rows dl1-ig / dl2-ig still in the studio; retire them when he says.
