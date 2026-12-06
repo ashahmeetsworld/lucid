@@ -1,0 +1,1 @@
+A 12-slide motion dev log for the pixel-art game Scape: a stone circle opening into a stair, a night forest dungeon with three spirits, the calm-the-spirit fight with open and guarded states, the Dream slip skill, three haven layouts, the haven town with its koi pond square, and the hall.
