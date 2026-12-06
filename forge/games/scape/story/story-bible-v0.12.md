@@ -194,6 +194,11 @@ DEFERRED (his call): whether the spirit dog fights. Decide while building.
 DRAFT · push-back: "family vanishes, hero has to leave home" is a well-worn opening. What makes it his: (1) they VANISHED, not died, so it is a mystery Act 2 unravels in the big city; (2) it follows his trespass, so the player wonders if his curiosity caused it (ties to "he caused it", never answered outright); (3) the dog's death comes first, so the grief is personal before it's a plot.
 OPEN: where is the grandmother when the parents vanish (gone too, or the one who sends him out)? Was the dog the grandfather's?
 
+HIS (6 Dec 2026, round 7): "i feel like maybe the ranch is the grandmother's and idk if there should be parent sor not. the grandmother does the sending off and if there are parents they all disappear. we can add the parents after if they feel right... theres only one bed... so i feel like tis a small household. like the boy and one other."
+HIS (6 Dec 2026): "its just the family dog at the ranch. the boy is a boy so ig technically its the grandparent sbut u know."
+FIRM: the ranch is the grandmother's. Household = the boy + his grandmother (small, one bed). She sends him off ("take the dog with you"). Parents: not in for now, may be added later if they feel right; if they exist, they vanish too. The dog = the family dog.
+OPEN: does the grandmother vanish too when he returns after the dog dies (draft read of "they all disappear": yes, the ranch is empty)?
+
 OPEN · does "he caused it" land, or is it too heavy for the boy?
 OPEN · what shuts each door for good (loss, choice, call, time)? Draft above is loss, choice, call.
 OPEN · does the very end bring him back to the ranch (full circle)?
@@ -258,7 +263,7 @@ OPEN · Room 8.
 
 ## Change log
 
-- v0.12 · 6 Dec 2026 · round 6: dog = autonomous companion, never party; dog dies early, parents vanish, he must leave; grandmother alive, grandfather passed. Round 5: Act 1 opening (talk, take the dog, dog as temporary fighter), free order haven/dungeon. Round 4: FIRM nine layers of mind for the 9 dungeons; Sight = observe. Round 3: FIRM 7 havens = chakras (Root = first haven); 2/3/2 + 3/3/3 + 2/2/2 split; rot = ego's dominion; meaning intentional never explicit; nine layers of mind sequence + dog tragedy drafted. Round 2: FIRM 7 havens, 9 dungeons, 6 crew + hero; curiosity start + early tragedy; Act 2 big city; ego as final deity, rot = limiting beliefs; intuition guide in Act 2. Round 1: three acts: mix of all three spines; Hero's Journey + descent framing; familiar but novel, no cliche initiation; per act 2-4 havens, 3-5 dungeons, 2-3 crew from anywhere. Draft skeleton added.
+- v0.12 · 6 Dec 2026 · round 7: grandmother's ranch, boy + grandmother household, parents optional, family dog. Round 6: dog = autonomous companion, never party; dog dies early, parents vanish, he must leave; grandmother alive, grandfather passed. Round 5: Act 1 opening (talk, take the dog, dog as temporary fighter), free order haven/dungeon. Round 4: FIRM nine layers of mind for the 9 dungeons; Sight = observe. Round 3: FIRM 7 havens = chakras (Root = first haven); 2/3/2 + 3/3/3 + 2/2/2 split; rot = ego's dominion; meaning intentional never explicit; nine layers of mind sequence + dog tragedy drafted. Round 2: FIRM 7 havens, 9 dungeons, 6 crew + hero; curiosity start + early tragedy; Act 2 big city; ego as final deity, rot = limiting beliefs; intuition guide in Act 2. Round 1: three acts: mix of all three spines; Hero's Journey + descent framing; familiar but novel, no cliche initiation; per act 2-4 havens, 3-5 dungeons, 2-3 crew from anywhere. Draft skeleton added.
 - v0.11 · 6 Dec 2026 · his plan: three acts and cast first; one-way chapters; a spirit niche and rule per dungeon; iconic looks after the cast.
 - v0.10 · 5 Dec 2026 · the ranch in the outlands is firm as the starting point (his words).
 - v0.9 · 5 Dec 2026 · his tentative origin: exiled family, grew up without a haven on a ranch-type place.
