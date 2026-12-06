@@ -264,6 +264,11 @@ SUPERSEDED: the feeling-class sheets above (Spark/Tide/Watcher/Furnace/Ward/Wild
 DRAFT · combat roles first: Breaker (tank, cracks guards) · Striker (fast melee, punishes OPEN, best finisher) · Ranger (ranged, interrupts tells) · Controller (slows/zones, holds OPEN longer) · Mender (heals/shields/revives) · Trickster (decoys, swaps, set-ups). Boy = all-rounder who observes and passes the combo. Dive = boy + 2.
 OPEN: right spread? any role missing (summoner, tamer)?
 
+HIS (6 Dec 2026): "yeh tihs set up makes sense i like how we start from the class/style and then we can introduce the temperaments onto that. im leaning feeling so lets just not do the 6 strengths/perfections. i do like the idea of a summoner, thats almost like trickster or mage in a way. now lets map them onto their meaning first and then flesh out their complexities."
+FIRM: crew frame = the six feelings (hidden). Strengths/perfections dropped. Order: class/style first, then temperament on top, then complexities. Summoner liked.
+DRAFT · role ↔ hidden feeling: 2 Hearing Ranger/fear · 3 Smell Controller/disgust · 4 Taste Striker/joy · 6 Thinking Summoner-trickster/surprise · 7 Ego Breaker/anger · 8 Storehouse Mender/sadness. Flag: healer only in Act 3.
+NEXT: complexities one by one, starting with the Hearing recruit (age, why in the dungeon, contradiction).
+
 ## 6 · The descent
 
 HIS: each depth bends one rule. Shallow = spirits · deeper = dream beasts (draft) · deepest = deities.
