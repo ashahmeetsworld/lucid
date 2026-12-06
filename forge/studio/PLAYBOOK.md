@@ -104,6 +104,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** two neighbouring images about different things must look clearly different (place, palette, framing). Evolution of the same thing (round 1 to round 3) is fine. The checker scans the cover sequence and each pair of neighbouring slides. Closing slides end on a "Follow for more" call to action. New logs copy the approved Dev Log 1.0 slide types (brief, tiles then pick, big + two small, rounds then in-game pick).
 - **Proof:** "two images back to back from the dungeon... too similar as images so it looks weird. can u make sure as a quality rule this doesnt happen" and "redo 2.0 to feel more like how we did 1.0" (6 Dec 2026, Scape).
 
+### Gameplay clips at true on-screen pace · Always (content QA)
+- **When:** any gameplay clip in a post.
+- **Do:** zooming into a clip speeds up how fast things cross the frame. Show fights and walking at (or near) the game's own framing; if a slide must zoom in, slow the hero in the recording by the same factor. Line up repeated tiles on a shared anchor (e.g. health bars level, each tile centred on its subject). When he asks for new copy, change the headline words, not just add a button.
+- **Proof:** "slow down the fucking gameplay videos. make it the pace its actually at in the game. i keep saying it OVER AND OVER" and "make sure everytihng is aligned, symmetrical, centered" and "you just put this tiny little box in... when i told u to update the copy" (6 Dec 2026, Scape).
+
 ### Catch dev log moments as they happen · Try
 - **When:** something share-worthy happens mid-build.
 - **Do:** one line in the game's capture log, in four bins: Then vs Now · It Broke · Why We Chose · First Look.
