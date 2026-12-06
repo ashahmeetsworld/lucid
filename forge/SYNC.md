@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.1
+# forge/SYNC.md · Lucid house facts for the game projects · v1.2
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -60,6 +60,10 @@ Feel (his words): "very energised, a bit of that PS2 era video game vibe, retro 
 
 forge/studio/ (the Lucid Studio Book) is the one shared folder game projects may write to. SYNC.md wins if they disagree.
 
+## The hub's lucid_content db (6 Dec 2026)
+
+Add new rows, never overwrite an existing row. The hub's Lucid Content Studio stores Ashah's slide approvals, status and Publish fields on those rows, so a write would wipe them. For a new version, use a new id (e.g. dl1-ig-v2).
+
 ## Standing rules
 
 1. Do only what he asked. Nothing extra, nothing bigger.
@@ -79,3 +83,4 @@ forge/studio/ (the Lucid Studio Book) is the one shared folder game projects may
 
 - 2026-11-29 · v1.0 · seeded from house brief v1.0 (Fatal Frenzy project).
 - 2026-12-06 · v1.1 · his call: forge/studio/ (the Lucid Studio Book) is the one shared folder game projects may write to. SYNC.md wins if they disagree. (A·M·W OS, Operations)
+- 2026-12-06 · v1.2 · rule for the hub's lucid_content db: add new rows, never overwrite an existing row (his approvals, status and Publish fields live on them); a new version gets a new id, e.g. dl1-ig-v2. (A·M·W OS, Operations)
