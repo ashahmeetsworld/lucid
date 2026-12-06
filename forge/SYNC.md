@@ -82,7 +82,7 @@ Add new rows, never overwrite an existing row. The hub's Lucid Content Studio st
 
 ## Open requests from A·M·W OS
 
-- 2026-12-06 · Scape · Re-render Dev Log 1.0 (11 slides) and 2.0 (12 slides) Instagram clips to rule 13: strip every eyebrow, footer, counter, picture caption, art tag ("DEMO 1 · A CLEARING", "V0.2 · THE RANCH", "NOW · IN GAME") and chat quote; every frame filled edge to edge (the opening scenes leave a black strip along the bottom); first slide also carries the LUCID beam logo (his idea, "maybe"; show him where). Keep everything else exact (same headlines, sub lines, art, timing, 1080x1350 mp4, first frame = the finished hook card, no custom cover on upload). Add as NEW hub rows dl1-ig-v2 / dl2-ig-v2 in lucid_content, and note it in forge/status/scape.md. A·M·W OS re-posts them on his go.
+- 2026-12-07 · Scape · DEV LOG SPLIT (his call, 7 Dec 2026): Scape makes the game and drops the raw material; A·M·W OS builds, fixes and posts the dev log slides in the hub. Hand over Dev Log 1.0 + 2.0 to forge/games/scape/devlog/ (see the prompt he pastes). Do not re-render them yourself.
 
 ## Change log
 
