@@ -314,3 +314,12 @@ His call (6 Dec, his words): "why do u need my go? ... you gave me 3 options, i 
 
 For the A·M·W OS / Control Room:
 - Zeitgeist Hub changed: new Lucid flow card "Content Studio" + db collection `lucid_content`. A·M·W and Relative Minds studios untouched.
+
+## 2026-12-06 18:00 AEDT · Lucid content: both dev logs as carousels + articles; studio handed to the OS
+- His calls (6 Dec, his words): v0.1 studio "is wack... we need to pass this to AMW OS"; "the content and publish section should be organised by platform like the pre-existing content studios"; "you need to actually create the carousel and the article from the slideshow"; "we dont need to make seperate posts for reddit and susbtack. its all just one thing"; "make sure both dev logs become carousels and articles. and yeh store them in the content studio when ready. ill review them from there."
+- Split (his pick): the A·M·W OS rebuilds the studio (hand-off: forge/content/lucid-studio/amw-os-handoff-v1.0.md). Scape makes the pieces.
+- Made: forge/content/scape/dev-log-1.0/ (carousel 11 slides 1080x1350 + caption-v1.0.md; article-v1.0.md + img/) and dev-log-2.0/ (carousel 14 slides + caption; article + img/). Checked by a separate checker (1.0: 3 rounds; 2.0: 1 round + fixes).
+- Stored in the hub: db lucid_content rows dl1-ig, dl1-ss, dl2-ig, dl2-ss (status final; slides as hub assets /_blob/...; IG caption drafts in field `publish`; article markdown in `caption`). dl1-rd deleted (one article per log).
+
+For the A·M·W OS / Control Room:
+- Paste-in hand-off sent to him for the OS: rebuild the Lucid Content Studio like the A·M·W January board (Content and Publish by platform: Instagram, Articles). He wants to post to Instagram today. No Lucid Instagram account on record yet.
