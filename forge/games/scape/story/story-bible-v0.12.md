@@ -245,6 +245,17 @@ HIS: "i dont wanna quite decide when the first characer is met."
 
 OPEN · who joins, why them, in what order. Room 5.
 
+### 5a · Crew structure (6 Dec 2026)
+
+HIS: "i feel like we gotta consider the structure that all 6 might take. the same way theres 7 havens 9 dungeons. i think they each gotta represent something to the story, to its underlying meaning, and the fighting mechanics. they need to be well rounded."
+HIS: "i quite like both feelings and strenghts. both translate well to combat and to the story at large. i feel like feelings might be easier to translate into characters... itll be good to make them stylised according to each of the feelings but again its not explicit that thats what they are."
+HIS (ages): "they can be varying ages, i dont think they need to be kids, but i think i guess they need to grow older as the boy does... act 1 could ahve a kid a teen and a young adult, but no like elders and children in one party"
+HIS: "i dont really have anyone in my head just yet, but i do having a feeling ill be able to identify and direct towards."
+HIS (classes): "i dont mean "joy is priest and anger is warrior" but that the way we understand RPG classes is how we should think about each of the fighting styles. so essential we can consider the feelings themselves or the strenghts thesmelves as the classes. anb im happy ofr it to feel like an odd mix too. the world sits nicely in this like modern magical realism ambiguous era and cross overs between fantasy and surrealism and realism"
+RULE (his): co-create the cast with him; never hand over a finished cast.
+DRAFT · feeling classes (role · weapon · signature · weakness): Joy/Spark skirmisher-buffer (yo-yo, Cheer keeps combos alive, fragile) · Sadness/Tide healer (umbrella rain, Sorrow heals + calms faster, slow) · Fear/Watcher scout-counter (flashlight + slingshot, reveals tells, perfect flinch-dodge, panics surrounded) · Anger/Furnace bruiser (wrench/bat, Heat overheats, burns own hearts) · Disgust/Ward controller (spray bottle/broom, boundaries and push-back, weak close) · Surprise/Wildcard trickster (cards, random effects, unreliable).
+OPEN: right level of "class"? strengths as classes too? which frame leads?
+
 ## 6 · The descent
 
 HIS: each depth bends one rule. Shallow = spirits · deeper = dream beasts (draft) · deepest = deities.
@@ -263,7 +274,7 @@ OPEN · Room 8.
 
 ## Change log
 
-- v0.12 · 6 Dec 2026 · round 7: grandmother's ranch, boy + grandmother household, parents optional, family dog. Round 6: dog = autonomous companion, never party; dog dies early, parents vanish, he must leave; grandmother alive, grandfather passed. Round 5: Act 1 opening (talk, take the dog, dog as temporary fighter), free order haven/dungeon. Round 4: FIRM nine layers of mind for the 9 dungeons; Sight = observe. Round 3: FIRM 7 havens = chakras (Root = first haven); 2/3/2 + 3/3/3 + 2/2/2 split; rot = ego's dominion; meaning intentional never explicit; nine layers of mind sequence + dog tragedy drafted. Round 2: FIRM 7 havens, 9 dungeons, 6 crew + hero; curiosity start + early tragedy; Act 2 big city; ego as final deity, rot = limiting beliefs; intuition guide in Act 2. Round 1: three acts: mix of all three spines; Hero's Journey + descent framing; familiar but novel, no cliche initiation; per act 2-4 havens, 3-5 dungeons, 2-3 crew from anywhere. Draft skeleton added.
+- v0.12 · 6 Dec 2026 · crew structure: feelings/strengths as classes, ages, magical-realism era. Round 7: grandmother's ranch, boy + grandmother household, parents optional, family dog. Round 6: dog = autonomous companion, never party; dog dies early, parents vanish, he must leave; grandmother alive, grandfather passed. Round 5: Act 1 opening (talk, take the dog, dog as temporary fighter), free order haven/dungeon. Round 4: FIRM nine layers of mind for the 9 dungeons; Sight = observe. Round 3: FIRM 7 havens = chakras (Root = first haven); 2/3/2 + 3/3/3 + 2/2/2 split; rot = ego's dominion; meaning intentional never explicit; nine layers of mind sequence + dog tragedy drafted. Round 2: FIRM 7 havens, 9 dungeons, 6 crew + hero; curiosity start + early tragedy; Act 2 big city; ego as final deity, rot = limiting beliefs; intuition guide in Act 2. Round 1: three acts: mix of all three spines; Hero's Journey + descent framing; familiar but novel, no cliche initiation; per act 2-4 havens, 3-5 dungeons, 2-3 crew from anywhere. Draft skeleton added.
 - v0.11 · 6 Dec 2026 · his plan: three acts and cast first; one-way chapters; a spirit niche and rule per dungeon; iconic looks after the cast.
 - v0.10 · 5 Dec 2026 · the ranch in the outlands is firm as the starting point (his words).
 - v0.9 · 5 Dec 2026 · his tentative origin: exiled family, grew up without a haven on a ranch-type place.
