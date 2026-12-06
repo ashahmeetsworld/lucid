@@ -99,6 +99,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** each slide is its own MP4 in the content studio. On notes, re-render and swap only the slides he names; never re-render the whole post. Keep slide-level reveals and title slides he liked; tweaks change only what he flagged. Most slides are living stills (fixed camera, the setting moves), real play speed.
 - **Proof:** "just update the slides that i request updates to instead of rerenderign the same parts over and over" and "each of the slides in content studio should be .mp4" (6 Dec 2026, Scape). "i never said to change the 'home' title slide" (6 Dec 2026, Scape).
 
+### No look-alike images side by side · Always (content QA)
+- **When:** every carousel, cover sequence and slide order.
+- **Do:** two neighbouring images about different things must look clearly different (place, palette, framing). Evolution of the same thing (round 1 to round 3) is fine. The checker scans the cover sequence and each pair of neighbouring slides. Closing slides end on a "Follow for more" call to action. New logs copy the approved Dev Log 1.0 slide types (brief, tiles then pick, big + two small, rounds then in-game pick).
+- **Proof:** "two images back to back from the dungeon... too similar as images so it looks weird. can u make sure as a quality rule this doesnt happen" and "redo 2.0 to feel more like how we did 1.0" (6 Dec 2026, Scape).
+
 ### Catch dev log moments as they happen · Try
 - **When:** something share-worthy happens mid-build.
 - **Do:** one line in the game's capture log, in four bins: Then vs Now · It Broke · Why We Chose · First Look.
