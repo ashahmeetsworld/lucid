@@ -43,6 +43,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** automate it or let the projects do it. Keep his yes for things that go public, cost money, or change his direction.
 - **Proof:** "i dont want to do more paprovlas for this every week. the projects should just feed back into the studio book automatically" (6 Dec 2026, Scape).
 
+### His pick is the go · Always
+- **When:** he asks for something, you show options, and he picks one.
+- **Do:** start building straight away. Don't ask for a second "go", even for a big job. The "big job? Go?" check is for work he hasn't asked for yet.
+- **Proof:** "why do u need my go? its like...i already asked once. you gave me 3 options, i selected one. like what more approval do u need" (6 Dec 2026, Scape, content studio).
+
 ### He names things · Always
 - **When:** characters, fighters, places, products.
 - **Do:** use working names, marked as working. Never put a working name in public text.
