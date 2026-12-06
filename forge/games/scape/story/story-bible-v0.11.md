@@ -1,4 +1,4 @@
-# Scape · story bible · v0.10
+# Scape · story bible · v0.11
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -57,6 +57,18 @@ HIS: "yeh i think maybe 3 chapters, boy, teen, young man and then u defeat at th
 HIS: "they wont join the party but i do like the theme of befriending them." → spirits from below never join the party; befriending them stays as a theme.
 
 DRAFT · read-backs: full circle = plant something early, pay it off late (every chapter plants, a later one harvests). Three ages could match three depths: boy = shallow, teen = deeper (the rules bend, like being a teen), young man = deepest, then the man. Befriended spirits could turn up later in the havens: befriending and full circle in one move. First dive = chapter 1, so the demo hero is a boy.
+
+### His plan for the next story work (6 Dec 2026, said in the art thread)
+
+HIS: "i think i want to figure out more of the story...the three act structure and how everything unfolds...that way i can figure out how to bridge everything to match the story. if we get down a rough 3 act structure, and figure out our main cast of characters first, we can maybe develop the first few havens and dungeons for chapter 1, and also experiment with the entire party together. almost like a new game+ where you have everything from the endg ame (like the party and more stuff i have in mind) and we can figure out how it all works from that position, and then we can link the outlands up and do that kind of thing."
+HIS: "when we develop each of the dungeons we can figure out a core rule and vibe around it. itd be like a different niche of spirit in each dungeon, maybe with some familiar spirits from previous dungeons here and there in further dungeons. but the niche is where the combat dynamics can change a bit."
+HIS: "with the three act structure, that its like...once you go into the next chapter you cant really go back. your sprite grows up in age a bit, youre in a new location and cant access the previous havens and open world areas...and that kind of thing."
+HIS: "after we build the full cast, i think we will also need to take the time to develop each characters (including the hero's) iconic look and appearance. i quite like the protagonist look now, but he doesnt quite read as memorable just yet."
+
+ORDER (his): 1 rough three-act structure · 2 main cast · 3 chapter 1 havens and dungeons · 4 iconic looks for every character, hero included.
+
+DRAFT · read-back: three acts = three chapters = boy, teen, young man. Each is a one-way door, like growing up: you can't go home as a kid. Because you can't go back, full-circle payoffs must come to you. Each dungeon = one spirit niche + one core rule, matching "each depth bends one rule".
+
 
 ## 0 · Why this is its own project
 
@@ -176,6 +188,7 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.11 · 6 Dec 2026 · his plan: three acts and cast first; one-way chapters; a spirit niche and rule per dungeon; iconic looks after the cast.
 - v0.10 · 5 Dec 2026 · the ranch in the outlands is firm as the starting point (his words).
 - v0.9 · 5 Dec 2026 · his tentative origin: exiled family, grew up without a haven on a ranch-type place.
 - v0.8 · 5 Dec 2026 · hero is a boy across 3 chapters (boy, teen, young man); full-circle moments; spirits befriended, never party.

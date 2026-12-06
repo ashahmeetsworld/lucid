@@ -330,8 +330,8 @@
       }
     ],
     "storyBible": {
-      "path": "forge/games/scape/story/story-bible-v0.10.md",
-      "version": "v0.10",
+      "path": "forge/games/scape/story/story-bible-v0.11.md",
+      "version": "v0.11",
       "room": "1 · The spine",
       "note": "Story runs as its own project in the story thread (his words 3 Dec 2026)."
     }
