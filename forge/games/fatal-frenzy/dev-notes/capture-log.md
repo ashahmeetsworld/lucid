@@ -1,4 +1,4 @@
-# Fatal Frenzy · dev notes capture log · v1.0
+# Fatal Frenzy · dev notes capture log · v1.1
 
 Moments worth sharing, caught while we build. Newest on top.
 Goal (his words, 3 Dec 2026): "maybe 1 dev notes per week or a couple per month", on Instagram and maybe Reddit.
@@ -36,3 +36,11 @@ Status: `new` → `picked` → `posted` (with the post link).
 |---|---|---|---|---|---|
 | 2026-12-03 | Why We Chose | frenzy | The one rule: a frenzy meter that chaos fills, and going frenzy makes the arena go wild | live deck v1.5, page 29 | new |
 | 2026-12-03 | Why We Chose | art, paint-over | Art route picked: paint over 3D, to keep a hand-drawn look with full 3D moves | live deck v1.5, page 32 | new |
+
+## Saved references (inspiration, not our moments)
+
+Links Ashah drops that could shape a post or the build. Internal only.
+
+| Date | What it shows | Link | Why he saved it | Status |
+|---|---|---|---|---|
+| 2026-12-06 | Talking-head reel: "10 GitHub repos" for building big-looking games with an AI coder (physics, terrain, particle effects, voxel worlds, enemy pathfinding). Comment-a-keyword-to-get-the-list hook. | https://www.instagram.com/reel/DgjWcLvh2iY/ | open (asked 6 Dec) | new |
