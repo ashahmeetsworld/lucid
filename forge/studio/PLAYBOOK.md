@@ -1,4 +1,4 @@
-# Lucid Studio Book · PLAYBOOK · v0.2 (6 Dec 2026)
+# Lucid Studio Book · PLAYBOOK · v0.3 (6 Dec 2026)
 
 Quotes are his words exactly as typed. Seeded by the Scape project from its record (29 Nov to 6 Dec 2026), plus the Fatal Frenzy status file. Every entry: When · Do · Proof. **Always** = do it without being asked. **Try** = use when it fits; add a proof line if it works.
 
@@ -28,6 +28,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** 3 genuinely different directions, each shown, not described. Put them on a decision card. Expect him to combine them; build the blend.
 - **Proof:** dev log slides: "use both A and C" (6 Dec 2026, Scape). Combat: "lets do both A and B. A might specifically be for this fight only, while B might be one of the general skills my character has" (6 Dec 2026, Scape). Fatal Frenzy: "i like a bit of B too" (3 Dec 2026).
 
+### His pick is the go · Always
+- **When:** he asked for something and picked an option (a card, "A", "both A and C").
+- **Do:** build it straight away. The pick counts as the "Go?" for a big job. Never ask for a second go on the same ask.
+- **Proof:** "why do u need my go? its like...i already asked once. you gave me 3 options, i selected one. like what more approval do u need" (6 Dec 2026, Scape).
+
 ### Locks stay locked · Always
 - **When:** he says keeper, locked, "wouldnt change a thing", "is the best".
 - **Do:** write the lock down in the game's files with his words. Never touch it again. A tweak changes only what he flagged.
@@ -42,6 +47,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **When:** any repeat step that would land on him (approvals, copying files between projects, reminders).
 - **Do:** automate it or let the projects do it. Keep his yes for things that go public, cost money, or change his direction.
 - **Proof:** "i dont want to do more paprovlas for this every week. the projects should just feed back into the studio book automatically" (6 Dec 2026, Scape).
+
+### His pick is the go · Always
+- **When:** he asks for something, you show options, and he picks one.
+- **Do:** start building straight away. Don't ask for a second "go", even for a big job. The "big job? Go?" check is for work he hasn't asked for yet.
+- **Proof:** "why do u need my go? its like...i already asked once. you gave me 3 options, i selected one. like what more approval do u need" (6 Dec 2026, Scape, content studio).
 
 ### He names things · Always
 - **When:** characters, fighters, places, products.
