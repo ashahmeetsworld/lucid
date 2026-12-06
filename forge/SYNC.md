@@ -83,6 +83,7 @@ Add new rows, never overwrite an existing row. The hub's Lucid Content Studio st
 ## Open requests from A·M·W OS
 
 - 2026-12-07 · Scape · DEV LOG SPLIT (his call, 7 Dec 2026): Scape makes the game and drops the raw material; A·M·W OS builds, fixes and posts the dev log slides in the hub. Hand over Dev Log 1.0 + 2.0 to forge/games/scape/devlog/ (see the prompt he pastes). Do not re-render them yourself.
+Dev log look v4 is locked (Ashah, 7 Dec 2026): pixel game title with a fade from the hook picture, DEV LOG N.N above it, and the Lucid stacked LUCID / STUDIOS logo from the venture deck at bottom-centre. See forge/games/scape/devlog/amw-os/README.md. Scape hands over raw art and clips only.
 
 ## Change log
 
