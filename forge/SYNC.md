@@ -78,11 +78,11 @@ Add new rows, never overwrite an existing row. The hub's Lucid Content Studio st
 10. Never name his reference games or films in deck or brand text.
 11. Lead every reply with the answer in bold. Short sentences. Show, don't tell.
 12. Before a substantial task, name the right model and effort.
-13. Slides and posts carry NO little labels (his 6 Dec 2026, asked before): no eyebrow/kicker text ("01 · THE HERO", "THE BRIEF", "Section 02" pills), no footers or page counters ("SCAPE · DEV LOG 1.0", "02 / 11", "SWIPE →"), no small captions under pictures ("ROUND 1 · STORYBOOK"). Never put his chat messages on a slide as quotes ("this officially marks the start of dev note 2.0" is a chat line, not copy). Headline, one sub line, the picture. Nothing else.
+13. Slides and posts carry NO little labels (his 6 Dec 2026, asked before): no eyebrow/kicker text ("01 · THE HERO", "THE BRIEF", "Section 02" pills), no footers or page counters ("SCAPE · DEV LOG 1.0", "02 / 11", "SWIPE →"), no small captions under pictures ("ROUND 1 · STORYBOOK"), no tags on the art ("DEMO 1 · A CLEARING", "NOW · IN GAME"). Never put his chat messages on a slide as quotes ("this officially marks the start of dev note 2.0" is a chat line, not copy). Headline, one sub line, the picture. Nothing else.
 
 ## Open requests from A·M·W OS
 
-- 2026-12-06 · Scape · Re-render Dev Log 1.0 (11 slides) and 2.0 (12 slides) Instagram clips to rule 13: strip every eyebrow, footer, counter, picture caption and chat quote; first slide also carries the LUCID beam logo (his idea, "maybe"; show him where). Keep everything else exact (same headlines, sub lines, art, timing, 1080x1350 mp4, first frame = the finished hook card, no custom cover on upload). Add as NEW hub rows dl1-ig-v2 / dl2-ig-v2 in lucid_content, and note it in forge/status/scape.md. A·M·W OS re-posts them on his go.
+- 2026-12-06 · Scape · Re-render Dev Log 1.0 (11 slides) and 2.0 (12 slides) Instagram clips to rule 13: strip every eyebrow, footer, counter, picture caption, art tag ("DEMO 1 · A CLEARING", "V0.2 · THE RANCH", "NOW · IN GAME") and chat quote; every frame filled edge to edge (the opening scenes leave a black strip along the bottom); first slide also carries the LUCID beam logo (his idea, "maybe"; show him where). Keep everything else exact (same headlines, sub lines, art, timing, 1080x1350 mp4, first frame = the finished hook card, no custom cover on upload). Add as NEW hub rows dl1-ig-v2 / dl2-ig-v2 in lucid_content, and note it in forge/status/scape.md. A·M·W OS re-posts them on his go.
 
 ## Change log
 
