@@ -150,6 +150,21 @@ DRAFT · familiar but novel: keep the shape players know (leave home, gather fri
 2. The guide is suspect: the voice leading him down is the one below. The guide and the goal are the same person.
 3. No dark lord. The rot is what everyone, the hero too, stopped looking after.
 
+HIS (6 Dec 2026, round 2): "barn looks perfect now1 thanks!"
+HIS (6 Dec 2026): "yeh i think we should go 7 havens , maybe 9 dungeons and a 6 members of the crew + the protagonist. im wondering if someway we can model how the 7 havens or the 9 dungeons can represent something else in philosophy or spritiuality or mythology... i know theres stuff like 7 deadly sins and 9 circles of hell, idk if i wanna use these specifically, id rather it be something else that makes sense to the story."
+HIS (6 Dec 2026): "i do like this idea of Act 1 being initiated through curiosity. i tihnk there needs to be a level of early tragedy in the game that maybe circles back to like a heartfelt moment in the second act."
+HIS (6 Dec 2026): "act 2 will feel more like hes out in the big world. imagine act 1 being some rural town and act 2 being like new york in the sense fo thes cale size up. its truly far from home and maturing... this is where a lot of the story is driven around developing lore and unravelling whats really going on, and the protagonist has to make some difficult choices."
+HIS (6 Dec 2026): "act 3 - this is the part im not so sure of... the twist at the end is where he revelas and realises that its his own ego embodied as a deific final boss, that he needs to defeat to stop the world from rotting. the rot is almost like brain rot, and like negative mindset... limiting beliefs etc. he breaks through at the end to realise that reality (the landscape) is a reflection of his consciousness (the mindscape)."
+HIS (6 Dec 2026), twist 1: "i think there should be a guide/wise mentor, but thats something that becomes atypical, it might represent intuition... personified somewhere...not as a party member that follows along, but like a temporary moment that might offer a profound paradigm shift... maybe the paradigm shift is what intiaites act 3 and the guide is there through all of act 2 but nowehre in act 1. the trespass thing is smart too...its like peaking behin the veil thing, once you look you cant unsee"
+HIS (6 Dec 2026), twist 2 (guide = goal): "thats cool i like it. its actually really clever". Twist 3: unanswered (message cut off).
+
+FIRM: 7 havens · 9 dungeons · 6 crew + the hero.
+DRAFT · split: havens 2 / 3 / 2 · dungeons 3 / 3 / 3 · crew 2 / 2 / 2.
+DRAFT · 7 options (internal frames only): A seven colours of light (all seven = white light) · B seven body centres, root to crown · C seven stages of alchemy. 9 options: A nine layers of mind (5 senses, thinking, ego = 7, storehouse/subconscious = 8, pure awareness = 9; each dungeon bends one sense) · B nine limiting beliefs · C nine months (descent = womb, dungeon 9 = birth). Recommended: havens A + dungeons A, with B as spirit flavour.
+DRAFT · early tragedy options: 1 the ranch dog lost the night of the rune, found in Act 2 old or as a spirit, still knows him · 2 a family member lost, Act 2 dream goodbye · 3 trespass costs a childhood friend, met grown and hurt in the Act 2 city, forgives him.
+DRAFT · two voices: the voice below (Act 1 on, feels friendly) = the ego (guide = goal). Intuition = true guide, Act 2 only, in moments, never a follower; it is the shadow he was taught to fear. Paradigm shift opening Act 3 = he has followed the wrong voice. Befriend the shadow, defeat the ego.
+OPEN · which 7 and which 9 · which tragedy · twist 3.
+
 OPEN · does "he caused it" land, or is it too heavy for the boy?
 OPEN · what shuts each door for good (loss, choice, call, time)? Draft above is loss, choice, call.
 OPEN · does the very end bring him back to the ranch (full circle)?
@@ -214,7 +229,7 @@ OPEN · Room 8.
 
 ## Change log
 
-- v0.12 · 6 Dec 2026 · three acts: mix of all three spines; Hero's Journey + descent framing; familiar but novel, no cliche initiation; per act 2-4 havens, 3-5 dungeons, 2-3 crew from anywhere. Draft skeleton added.
+- v0.12 · 6 Dec 2026 · round 2: FIRM 7 havens, 9 dungeons, 6 crew + hero; curiosity start + early tragedy; Act 2 big city; ego as final deity, rot = limiting beliefs; intuition guide in Act 2. Round 1: three acts: mix of all three spines; Hero's Journey + descent framing; familiar but novel, no cliche initiation; per act 2-4 havens, 3-5 dungeons, 2-3 crew from anywhere. Draft skeleton added.
 - v0.11 · 6 Dec 2026 · his plan: three acts and cast first; one-way chapters; a spirit niche and rule per dungeon; iconic looks after the cast.
 - v0.10 · 5 Dec 2026 · the ranch in the outlands is firm as the starting point (his words).
 - v0.9 · 5 Dec 2026 · his tentative origin: exiled family, grew up without a haven on a ranch-type place.
