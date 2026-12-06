@@ -256,6 +256,14 @@ RULE (his): co-create the cast with him; never hand over a finished cast.
 DRAFT · feeling classes (role · weapon · signature · weakness): Joy/Spark skirmisher-buffer (yo-yo, Cheer keeps combos alive, fragile) · Sadness/Tide healer (umbrella rain, Sorrow heals + calms faster, slow) · Fear/Watcher scout-counter (flashlight + slingshot, reveals tells, perfect flinch-dodge, panics surrounded) · Anger/Furnace bruiser (wrench/bat, Heat overheats, burns own hearts) · Disgust/Ward controller (spray bottle/broom, boundaries and push-back, weak close) · Surprise/Wildcard trickster (cards, random effects, unreliable).
 OPEN: right level of "class"? strengths as classes too? which frame leads?
 
+HIS (6 Dec 2026): "we can consider also like...if we have an order of 6... and we have already decided what the dungeons are sequentially, maybe like recruiting a party member can make a certain dungeon idk make sense somehow"
+HIS (6 Dec 2026): "make the "joy" signature cheer is going straight against my specific request that all of this symbolism is NOT explicit... its just a guide and something that a literary video game breakdowner could figure out if they looked enough... if we had them all together in a dungeon how tdo they play off each other, how is it that each one has a celar role and fits into an understandable combat archetype... i do like however how you have lined up the 9 dungeons and insert the different characters there... theyre still complex characters underneath not completely archetypical"
+RULE (his, firm): the symbolism is never visible to players, not even in mechanic or class names. Three layers: how they fight (clear role) · who they are (complex people) · what they mean (hidden).
+LIKED (his): recruit line-up: 1 Sight boy+dog · 2 Hearing (fear thread) · 3 Smell (disgust thread) · 4 Taste (joy thread) · 5 Touch none · 6 Thinking (surprise thread) · 7 Ego (anger thread) · 8 Storehouse (sadness thread) · 9 alone.
+SUPERSEDED: the feeling-class sheets above (Spark/Tide/Watcher/Furnace/Ward/Wildcard), because they were too explicit.
+DRAFT · combat roles first: Breaker (tank, cracks guards) · Striker (fast melee, punishes OPEN, best finisher) · Ranger (ranged, interrupts tells) · Controller (slows/zones, holds OPEN longer) · Mender (heals/shields/revives) · Trickster (decoys, swaps, set-ups). Boy = all-rounder who observes and passes the combo. Dive = boy + 2.
+OPEN: right spread? any role missing (summoner, tamer)?
+
 ## 6 · The descent
 
 HIS: each depth bends one rule. Shallow = spirits · deeper = dream beasts (draft) · deepest = deities.
