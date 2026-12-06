@@ -94,6 +94,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Proof:** slides "use both A and C" (6 Dec 2026, Scape). "ill lyk when dev log 1.0 ends" (6 Dec 2026, Scape). The Scape project holds the slide generator; ask it for a copy.
 - **Note:** the Hub artifact is near its 512-file cap: overwrite pages in place.
 
+### Content slides: one MP4 per slide, edit only what he names · Always
+- **When:** any animated post (carousel) and every round of notes on it.
+- **Do:** each slide is its own MP4 in the content studio. On notes, re-render and swap only the slides he names; never re-render the whole post. Keep slide-level reveals and title slides he liked; tweaks change only what he flagged. Most slides are living stills (fixed camera, the setting moves), real play speed.
+- **Proof:** "just update the slides that i request updates to instead of rerenderign the same parts over and over" and "each of the slides in content studio should be .mp4" (6 Dec 2026, Scape). "i never said to change the 'home' title slide" (6 Dec 2026, Scape).
+
 ### Catch dev log moments as they happen · Try
 - **When:** something share-worthy happens mid-build.
 - **Do:** one line in the game's capture log, in four bins: Then vs Now · It Broke · Why We Chose · First Look.

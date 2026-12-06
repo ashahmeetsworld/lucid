@@ -323,3 +323,8 @@ For the A·M·W OS / Control Room:
 
 For the A·M·W OS / Control Room:
 - Paste-in hand-off sent to him for the OS: rebuild the Lucid Content Studio like the A·M·W January board (Content and Publish by platform: Instagram, Articles). He wants to post to Instagram today. No Lucid Instagram account on record yet.
+
+## 6 Dec 2026 19:15 AEDT · Lucid content studio: MP4 slides
+- Every content studio slide is now an MP4 (his ask). Rows: dl1-ig (Dev Log 1.0, 11 slides), dl21-ig / dl22-ig / dl23-ig (Dev Log 2.1 Into the dream 7, 2.2 Calm the spirit 5, 2.3 The first haven 4). Old 2.0 stills row retired (hidden, kept).
+- Studio module patched to play video for rows with media:'mp4' (hub version 1796544842-6ddd). For the A·M·W OS: keep this when you touch the studio.
+- His rule (6 Dec): edit only the slides he names, no full re-renders. Logged in forge/studio/PLAYBOOK.md.
