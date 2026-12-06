@@ -291,3 +291,15 @@ Next: his answers to round 1, then round 2 (until the brief has no gaps that blo
 - Full-screen game view, no border; zoom ~4x at 1080p to match his TV reference; Space = punch.
 - Sources: forge/games/scape/demo/v0.5/.
 - Dev log moment: "the checker loop" (scores 2 → 3 → 4) + dry vs green side by side.
+
+## 2026-12-06 16:50 AEDT · Lucid content studio v0.1 (planned, not built)
+- His ask (6 Dec, his words): a "content studio" for Lucid Studios "just like AMW and Relative Minds", but only "content" and "publish" (no macro/micro), "it wont be organised via month", a library "(not a calendar)" for dev log IG carousels and Substack/Reddit articles. Once final he approves it, it moves to Publish, where he can "set a schedule date or just click publish now". Lucid posts at "random times no schedule or batching" for now.
+- Where: Zeitgeist Hub > Lucid Studios > Flows, a Content Studio card next to Dev Logs. The hub is at 512/512 files, so pieces will be db rows and pictures uploaded assets (no new files).
+- His pick (6 Dec): look C · Spotlight (list left, chosen piece big right, Approve beside it). Mock-ups: project files lucid/content-studio/ (v0.1 A/B/C).
+- Channel truth (checked 6 Dec): Typefully does X, LinkedIn, Threads, Bluesky, Mastodon and Substack Notes only; no Instagram, Reddit or full Substack articles. Plan: Claude in Chrome on his PC loads Instagram into Meta Business Suite's scheduler and articles into Substack's scheduler; Reddit posts go out at the set time through Chrome. Nothing posts without his Approve.
+- Status: waiting on his "go" to build, and on which Lucid Instagram / Substack / Reddit accounts exist.
+
+For the A·M·W OS / Control Room:
+- New Lucid flow coming in the Zeitgeist Hub: Lucid Studios > Flows > Content Studio (Content + Publish, library not calendar). It does not touch the A·M·W or Relative Minds studios or the month boards.
+- Lucid content posts on its own, at random times, not in the A·M·W monthly batch. The OS content seats should not schedule Lucid pieces unless he says so.
+- Flag: Lucid has no confirmed Instagram, Substack or Reddit accounts on record yet.
