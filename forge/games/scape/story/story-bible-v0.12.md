@@ -1,4 +1,4 @@
-# Scape · story bible · v0.11
+# Scape · story bible · v0.12
 
 L—001 · started 3 Dec 2026 · lives at `forge/games/scape/story/` on branch `forge`
 
@@ -129,6 +129,32 @@ OPEN · does the one below look like the hero?
 
 HIS (5 Dec 2026): "maybe yeh you do defeat the one below and its meant to symbolise "ego death" and the destroying of self to rebuild the self, killing the "boy" to become a man type of thing."
 
+### 1e · The three acts
+
+HIS (6 Dec 2026): "yeh im feeling a mix of all 3 tbh." (the three spine takes: A Leaving home, B The call from below, C The dying land)
+HIS (6 Dec 2026): "I do want the story to feel simultaneously like the Hero's Journey and almost like Divine Comedy but in terms of the descent into the subconscious rather than hell in a way."
+HIS (6 Dec 2026): "i dont mind using classic story structures but i do want to make it feel my own...i dont want the story to have this predictability to it, or like the initiation especially i dont want it to feel too cliche, tropey. its gotta be familiar but novel at the same time."
+HIS (6 Dec 2026): "theres roughly 2-4 havens in each act, 3-5 dungeons per act, and you pick up 2-3 people per act. the crew can come from anywhere - a haven, the outlands, even at the end of a dungeon or something."
+
+DRAFT · totals: 6-12 havens, 9-15 dungeons, 6-9 crew across the game. Scope push-back: First dive (April demo) = a slice of Act 1 only. Act 1 at the low end (2 havens, 3 dungeons, 2 crew) teaches the game; later acts grow.
+
+DRAFT · three engines, all running, one leads per act: Act 1 = home (loss, A) · Act 2 = the land (rot, C) · Act 3 = the call (below, B).
+
+DRAFT · skeleton:
+- **Act 1 · Boy · the shallows (spirits).** Ranch life, odd dreams. Nobody chooses him: he trespasses. Cheeky and curious, he breaks the rune himself (the demo already does this). What he lets loose up top changes the ranch. One-way door: his own act costs him home. Mind creates reality, played straight on day one. Crew 2.
+- **Act 2 · Teen · the middle (dream beasts).** The big havens: rules, cultures, belonging. The land is rotting, and he learns the rot follows what people stop looking at, him included. The voice below starts knowing things only he knows. One-way door: a choice between belonging in a haven and going further down. Crew 2-3, at least one found at a dungeon's end.
+- **Act 3 · Young man · the deep (deities).** Havens failing; the descent becomes the main road. Meet the one below: recognition ("that's me"). Ego death. Come back up and the world above has changed. Crew 2-3.
+
+DRAFT · familiar but novel: keep the shape players know (leave home, gather friends, go down, come back) and twist the reasons:
+1. No chosen one, no refused call, no wise mentor. He trespasses, and it costs him.
+2. The guide is suspect: the voice leading him down is the one below. The guide and the goal are the same person.
+3. No dark lord. The rot is what everyone, the hero too, stopped looking after.
+
+OPEN · does "he caused it" land, or is it too heavy for the boy?
+OPEN · what shuts each door for good (loss, choice, call, time)? Draft above is loss, choice, call.
+OPEN · does the very end bring him back to the ranch (full circle)?
+OPEN · the main cast in his head.
+
 ---
 
 ## 2 · The hero
@@ -188,6 +214,7 @@ OPEN · Room 8.
 
 ## Change log
 
+- v0.12 · 6 Dec 2026 · three acts: mix of all three spines; Hero's Journey + descent framing; familiar but novel, no cliche initiation; per act 2-4 havens, 3-5 dungeons, 2-3 crew from anywhere. Draft skeleton added.
 - v0.11 · 6 Dec 2026 · his plan: three acts and cast first; one-way chapters; a spirit niche and rule per dungeon; iconic looks after the cast.
 - v0.10 · 5 Dec 2026 · the ranch in the outlands is firm as the starting point (his words).
 - v0.9 · 5 Dec 2026 · his tentative origin: exiled family, grew up without a haven on a ranch-type place.
