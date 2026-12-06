@@ -5,6 +5,22 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 2026-12-06 15:45 AEDT · Scape · Lucid Studio Book v0.2 started
+
+Done:
+- Created `forge/studio/` (README, PLAYBOOK, CAPTURE, new-game/START-HERE, CHANGELOG). Seeded 9 "how Ashah works" and 6 "how we build" entries from the Scape and Fatal Frenzy records. A separate reviewer checked it; fixes applied.
+- Studio Book: created v0.2.
+
+His calls (his words, dated):
+- 6 Dec 2026: "i dont want to do more paprovlas for this every week. the projects should just feed back into the studio book automatically...what it learns from my ideas, suggestions and feedback. jsut make sure it collects stuff intelligently and captures them in a way that can be mimicked for other proejcts."
+- 6 Dec 2026: "if i start working on Fatal Frnezy for example, it automaticlaly knows now from the Scape project to quality check everything, to request references and to give me read backs, make the dev process more discussion based"
+
+For the A·M·W OS / Control Room:
+- New shared folder: `forge/studio/` = the Lucid Studio Book. Every game project reads it each session and writes lessons straight in, no approvals (his call above). Please add a line to `forge/SYNC.md`: "`forge/studio/` is the one shared folder game projects may write to." Operations tidies it monthly (merge duplicates, about 30 entries max), never removes his rules.
+- Drift flag: the mailbox and Operations skills (7 Nov) still say Lucid is removed. Lucid is live (SYNC.md, his 25 Nov words).
+
+Next: paste prompts to the OS and Fatal Frenzy (in the thread's doc).
+
 ## 2026-12-05 · Scape · dev log plan v0.2 (draft)
 
 Done:
