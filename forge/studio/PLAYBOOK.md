@@ -53,6 +53,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** start building straight away. Don't ask for a second "go", even for a big job. The "big job? Go?" check is for work he hasn't asked for yet.
 - **Proof:** "why do u need my go? its like...i already asked once. you gave me 3 options, i selected one. like what more approval do u need" (6 Dec 2026, Scape, content studio).
 
+### "Model it on X" means how X works, not just how it looks · Always
+- **When:** he says build it like an existing tool, studio or page.
+- **Do:** open X and list how it flows (tabs, what each step holds, how it's grouped) before building. Copy the flow first, then the look. If he asked for content to be made inside it, make the content; an empty shell isn't done.
+- **Proof:** "i told you to model it off of the already excisting content studios... the content and publish section should be organised by platform... you need to actually create the carousel and the article from the slideshow like i specifcally asked" (6 Dec 2026, Scape, Lucid content studio v0.1 rejected as "wack").
+
 ### He names things · Always
 - **When:** characters, fighters, places, products.
 - **Do:** use working names, marked as working. Never put a working name in public text.
