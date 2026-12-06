@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.2
+# forge/SYNC.md · Lucid house facts for the game projects · v1.3
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -78,9 +78,15 @@ Add new rows, never overwrite an existing row. The hub's Lucid Content Studio st
 10. Never name his reference games or films in deck or brand text.
 11. Lead every reply with the answer in bold. Short sentences. Show, don't tell.
 12. Before a substantial task, name the right model and effort.
+13. Slides and posts carry NO little labels (his 6 Dec 2026, asked before): no eyebrow/kicker text ("01 · THE HERO", "THE BRIEF", "Section 02" pills), no footers or page counters ("SCAPE · DEV LOG 1.0", "02 / 11", "SWIPE →"), no small captions under pictures ("ROUND 1 · STORYBOOK"). Never put his chat messages on a slide as quotes ("this officially marks the start of dev note 2.0" is a chat line, not copy). Headline, one sub line, the picture. Nothing else.
+
+## Open requests from A·M·W OS
+
+- 2026-12-06 · Scape · Re-render Dev Log 1.0 (11 slides) and 2.0 (12 slides) Instagram clips to rule 13: strip every eyebrow, footer, counter, picture caption and chat quote; first slide also carries the LUCID beam logo (his idea, "maybe"; show him where). Keep everything else exact (same headlines, sub lines, art, timing, 1080x1350 mp4, first frame = the finished hook card, no custom cover on upload). Add as NEW hub rows dl1-ig-v2 / dl2-ig-v2 in lucid_content, and note it in forge/status/scape.md. A·M·W OS re-posts them on his go.
 
 ## Change log
 
 - 2026-11-29 · v1.0 · seeded from house brief v1.0 (Fatal Frenzy project).
 - 2026-12-06 · v1.1 · his call: forge/studio/ (the Lucid Studio Book) is the one shared folder game projects may write to. SYNC.md wins if they disagree. (A·M·W OS, Operations)
+- 2026-12-06 · v1.3 · rule 13 (no little labels, no chat quotes on slides) + open request: clean re-render of Dev Log 1.0/2.0. (A·M·W OS)
 - 2026-12-06 · v1.2 · rule for the hub's lucid_content db: add new rows, never overwrite an existing row (his approvals, status and Publish fields live on them); a new version gets a new id, e.g. dl1-ig-v2. (A·M·W OS, Operations)
