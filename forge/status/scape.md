@@ -303,3 +303,14 @@ For the A·M·W OS / Control Room:
 - New Lucid flow coming in the Zeitgeist Hub: Lucid Studios > Flows > Content Studio (Content + Publish, library not calendar). It does not touch the A·M·W or Relative Minds studios or the month boards.
 - Lucid content posts on its own, at random times, not in the A·M·W monthly batch. The OS content seats should not schedule Lucid pieces unless he says so.
 - Flag: Lucid has no confirmed Instagram, Substack or Reddit accounts on record yet.
+
+## 2026-12-06 17:00 AEDT · Lucid content studio v0.1 (built, live in the Zeitgeist Hub)
+- Live: Zeitgeist Hub > Lucid Studios > Flows > Content Studio (hub version 1796536620-6f01). Look C · Spotlight (his pick). Tabs: Content (library: IG carousels, Substack articles, Reddit posts; Idea / Making / Final; Approve → Publish) and Publish (Publish now, or schedule a date + time; Ready / Waiting / Scheduled / Live).
+- Data: hub db collection `lucid_content` (new rule, read view / write admin). Pictures upload as hub assets (no new files; hub stays at 512). Source: forge/content/lucid-studio/content-studio-v0.1.html (injected before </body>; small hooks in FL, SD and td()).
+- Seeded 4 pieces: Dev Log 1.0 IG carousel (Making), its Substack long read and Reddit post (Idea), Dev Log 2.0 IG carousel (Idea).
+- Quality loop: separate checker, 3 rounds (round 2: honesty 5, others 3-4; round 3 fixes applied: slide strip, actions row, "Not posting yet" banner).
+- Not posting yet: no Lucid Instagram / Substack / Reddit accounts linked. The page says so on every Publish screen.
+His call (6 Dec, his words): "why do u need my go? ... you gave me 3 options, i selected one. like what more approval do u need" → Studio Book entry "His pick is the go".
+
+For the A·M·W OS / Control Room:
+- Zeitgeist Hub changed: new Lucid flow card "Content Studio" + db collection `lucid_content`. A·M·W and Relative Minds studios untouched.

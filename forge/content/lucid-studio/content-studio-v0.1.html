@@ -1,0 +1,152 @@
+<style id="lcs-css">
+/* Lucid Studios · Content Studio v0.1 (6 Dec 2026): look C Spotlight */
+#lcs{--lp:#FF4FB0;--ok:#45E992;--gold:#FFC56B;--ln:rgba(255,255,255,.09);color:#F5F3F7;font-family:Inter,'DM Sans',system-ui,sans-serif}
+#lcs .lc-chips{display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+#lcs .lc-chip{font:inherit;font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--ln);color:var(--dim,#8d90b0);background:none;cursor:pointer}
+#lcs .lc-chip.on{color:#fff;border-color:rgba(255,79,176,.6);background:rgba(255,79,176,.12)}
+#lcs .lc-new{margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px dashed rgba(255,79,176,.6);color:#FFC9E8;background:none;cursor:pointer}
+#lcs .lc-sp{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:18px;align-items:start}
+#lcs .lc-lst{display:flex;flex-direction:column;gap:8px}
+#lcs .lc-sec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim,#8d90b0);margin:8px 0 2px}
+#lcs .lc-li{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:8px;background:rgba(255,255,255,.035);cursor:pointer;text-align:left;color:inherit;font:inherit}
+#lcs .lc-li:hover{border-color:rgba(255,79,176,.4)}
+#lcs .lc-li.on{border-color:rgba(255,79,176,.7);background:rgba(255,79,176,.08);box-shadow:0 0 22px rgba(255,79,176,.18)}
+#lcs .lc-th{width:48px;height:60px;border-radius:6px;object-fit:cover;object-position:left center;background:linear-gradient(160deg,#2a1235,#0b0b22);display:block}
+#lcs .lc-t{font-size:13px;font-weight:600;line-height:1.25}
+#lcs .lc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:5px}
+#lcs .lc-fmt{font:500 10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;padding:3px 8px;border-radius:6px;border:1px solid}
+#lcs .f-ig{color:#FF8FD0;border-color:rgba(255,79,176,.5)}#lcs .f-ss{color:#FFB37A;border-color:rgba(255,140,60,.5)}#lcs .f-rd{color:#FF7A5C;border-color:rgba(255,90,60,.5)}
+#lcs .lc-st{font-size:11.5px;display:inline-flex;align-items:center;gap:6px;color:var(--dim,#8d90b0)}
+#lcs .lc-st i{width:7px;height:7px;border-radius:50%;background:#555a80}
+#lcs .s-making i{background:#7FD8F0;box-shadow:0 0 8px #7FD8F0}#lcs .s-final i,#lcs .s-scheduled i,#lcs .s-queued i{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+#lcs .s-approved i,#lcs .s-live i{background:var(--ok);box-shadow:0 0 8px var(--ok)}#lcs .s-approved,#lcs .s-live{color:var(--ok)}
+#lcs .lc-stage{border:1px solid var(--ln);border-radius:20px;background:rgba(0,0,0,.25);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+#lcs .lc-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#lcs .lc-title{font:inherit;font-size:19px;font-weight:600;color:#fff;background:none;border:1px solid transparent;border-radius:8px;padding:4px 6px;margin:-4px -6px;width:100%}
+#lcs .lc-title:hover,#lcs .lc-title:focus{border-color:var(--ln);outline:none}
+#lcs .lc-m{font-size:11.5px;color:var(--dim,#8d90b0)}
+#lcs .lc-seg{display:inline-flex;border:1px solid var(--ln);border-radius:99px;overflow:hidden;flex:none}
+#lcs .lc-seg button{font:inherit;font-size:11.5px;padding:6px 11px;background:none;border:0;color:var(--dim,#8d90b0);cursor:pointer}
+#lcs .lc-seg button.on{background:rgba(255,79,176,.16);color:#fff}
+#lcs .lc-film{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;align-items:flex-start}
+#lcs .lc-film img{height:188px;border-radius:10px;border:1px solid var(--ln);flex:none;cursor:zoom-in;display:block}
+#lcs .lc-film{flex-wrap:wrap;overflow:visible}#lcs .lc-film img{height:110px;max-width:100%}#lcs .lc-br{flex-basis:100%;height:0}#lcs .lc-film img.big{height:auto;width:min(100%,520px)}#lcs .lc-more{height:110px;min-width:120px;border-radius:10px;border:1px dashed var(--ln);background:none;color:var(--dim,#8d90b0);font:inherit;font-size:12px;cursor:pointer}#lcs .lc-seg{opacity:.8}
+#lcs .lc-add{height:188px;min-width:150px;border-radius:10px;border:1px dashed rgba(255,79,176,.5);display:grid;place-items:center;color:#FFC9E8;font-size:12px;cursor:pointer;flex:none;text-align:center;padding:10px;background:none;font-family:inherit}
+#lcs .lc-empty{color:var(--dim,#8d90b0);font-size:13px;line-height:1.5}
+#lcs label.lc-l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim,#8d90b0)}
+#lcs textarea{width:100%;min-height:110px;font:inherit;font-size:13px;line-height:1.5;color:#e6e7f5;background:rgba(0,0,0,.3);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;resize:vertical}
+#lcs textarea:focus,#lcs input:focus,#lcs select:focus{outline:none;border-color:rgba(255,79,176,.55)}
+#lcs .lc-notes{display:flex;flex-direction:column;gap:6px}
+#lcs .lc-note{font-size:12.5px;color:#cfd2ec;border-left:2px solid rgba(255,79,176,.5);padding:2px 0 2px 10px}
+#lcs .lc-note small{color:var(--dim,#8d90b0);margin-left:6px}
+#lcs .lc-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#lcs .lc-btn{font:inherit;font-size:13px;font-weight:600;padding:10px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.18);color:#fff;background:rgba(255,255,255,.05);cursor:pointer;white-space:nowrap}
+#lcs .lc-btn:hover{border-color:rgba(255,255,255,.4)}
+#lcs .lc-btn.p{background:var(--lp);border-color:var(--lp);color:#1a0010;box-shadow:0 0 18px rgba(255,79,176,.5)}
+#lcs .lc-btn.sm{font-size:12px;padding:7px 13px}
+#lcs .lc-btn[disabled]{opacity:.4;cursor:default}
+#lcs input.lc-in,#lcs select.lc-in{font:inherit;font-size:13px;color:#fff;background:rgba(0,0,0,.3);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;color-scheme:dark}
+#lcs .lc-ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#lcs .lc-chn{border:1px solid var(--ln);border-radius:14px;padding:12px;background:rgba(255,255,255,.03);opacity:.45}
+#lcs .lc-chn.on{border-color:rgba(255,79,176,.6);opacity:1}
+#lcs .lc-chn b{font-size:13px}
+#lcs .lc-hint{font-size:12px;color:var(--dim,#8d90b0);line-height:1.5}
+#lcs .lc-ok{color:var(--ok)}
+#lcs .lc-warn{font-size:13px;line-height:1.5;color:#FFE2B0;border:1px solid rgba(255,197,107,.45);background:rgba(255,197,107,.08);border-radius:12px;padding:10px 14px}#lcs .lc-warn b{color:var(--gold)}
+#lcs .lc-svd{font-size:11.5px;color:var(--dim,#8d90b0)}
+#lcs .lc-form{display:grid;grid-template-columns:1fr 200px auto;gap:10px;margin-bottom:14px;align-items:center;border:1px solid rgba(255,79,176,.35);border-radius:14px;padding:12px;background:rgba(255,79,176,.05)}
+#lcsbox{position:fixed;inset:0;z-index:9500;background:rgba(2,3,10,.9);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#lcsbox.on{display:flex}#lcsbox img{max-width:94vw;max-height:92vh;border-radius:10px}
+@media(max-width:900px){#lcs .lc-sp{grid-template-columns:1fr}#lcs .lc-ch{grid-template-columns:1fr}#lcs .lc-form{grid-template-columns:1fr}}
+</style>
+<div id="lcsbox"><img alt=""></div>
+<script>
+// Lucid Studios · Content Studio v0.1 (6 Dec 2026). Look C · Spotlight (his pick). Tabs: Content (library) and Publish.
+// Pieces live in the hub db, collection 'lucid_content'. Pictures are uploaded assets (no new hub files).
+// Piece: {title, format:'ig'|'ss'|'rd', status:'idea'|'making'|'final'|'approved'|'queued'|'scheduled'|'live', ref, caption, slides:[url], notes:[{t,at}], when, liveUrl, liveAt, approvedAt, at}
+(()=>{
+const FMT={ig:['IG carousel','Instagram','Through Meta Business Suite'],ss:['Substack article','Substack','Through Substack'],rd:['Reddit post','Reddit','Straight to Reddit']};
+const ST={idea:'Idea',making:'Making',final:'Final',approved:'Ready',queued:'Waiting to go out',scheduled:'Scheduled',live:'Live'};
+const REFS=()=>{const o={};((window.LDEV&&LDEV.logs)||[]).forEach(l=>{o[l.id]={name:l.title+' · '+l.name,pages:l.pages}});return o};
+const CONTENT=['idea','making','final'],PUBLISH=['approved','queued','scheduled','live'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{u=String(u||'');return /^https:\/\//.test(u)||/^\/_blob\//.test(u)||/^lucid\/[\w./-]+$/.test(u)?u:''};
+let DB=null,AS=null,P={},ready=false,tab='Content',sel={Content:null,Publish:null},filt='all',adding=false,saved='';
+(async()=>{try{DB=window.claude?await window.claude.use('db'):null}catch(_){DB=null}
+ try{AS=window.claude?await window.claude.use('assets'):null}catch(_){AS=null}
+ if(!DB){ready=true;draw();return}
+ const t=setTimeout(()=>{ready=true;draw()},10000);
+ DB.collection('lucid_content').onSnapshot(s=>{clearTimeout(t);const o={};s.docs.forEach(d=>{o[d.id]=Object.assign({id:d.id},d.data())});P=o;ready=true;draw();if(window.LCS)LCS.retab()},()=>{clearTimeout(t);ready=true;draw()})})();
+const list=k=>Object.values(P).filter(p=>k.includes(p.status||'idea')&&(tab!=='Content'||filt==='all'||p.format===filt)).sort((a,b)=>(b.at||0)-(a.at||0));
+async function put(id,ch){const p=Object.assign({},P[id]||{},ch,{at:Date.now()});delete p.id;P[id]=Object.assign({id},p);draw();if(!DB)return;
+ try{await DB.collection('lucid_content').doc(id).set(p);saved='Saved'}catch(e){saved='Not saved: '+(e&&e.message||'error')}const s=document.querySelector('#lcs .lc-svd');if(s)s.textContent=saved}
+const cover=p=>{const s=(p.slides||[])[0]||(REFS()[p.ref]&&REFS()[p.ref].pages[0]);return safeUrl(s)};
+const th=p=>{const c=cover(p);return c?`<img class="lc-th" src="${esc(c)}" alt="">`:'<span class="lc-th"></span>'};
+const fmt=p=>{const f=FMT[p.format]||FMT.ig;return `<span class="lc-fmt f-${esc(p.format||'ig')}">${f[0]}</span>`};
+const st=p=>`<span class="lc-st s-${esc(p.status||'idea')}"><i></i>${ST[p.status||'idea']}</span>`;
+const li=(p,on)=>`<button class="lc-li${on?' on':''}" data-lsel="${esc(p.id)}">${th(p)}<div><div class="lc-t">${esc(p.title||'Untitled')}</div><div class="lc-row">${fmt(p)}${st(p)}</div></div></button>`;
+const defWhen=ms=>{const d=new Date(ms||Date.now()+3600e3);if(!ms){d.setMinutes(0,0,0)}const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`};
+const when=ms=>{try{return new Date(ms).toLocaleString('en-AU',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(_){return ''}};
+function film(p){const sl=(p.slides||[]).map(safeUrl).filter(Boolean),R=p.ref&&REFS()[p.ref];
+ const strip=(arr,cls)=>{const n=arr.length,sh=arr.slice(0,4);return `<div class="lc-film">${sh.map((u,i)=>`<img src="${esc(u)}" class="${i?'':'big'}" alt="" data-lzoom>`+(i?'':'<span class="lc-br"></span>')).join('')}${n>4?`<button class="lc-more" data-lmore>+${n-4} more</button>`:''}</div>`};
+ const up=tab==='Content'&&AS?`<button class="lc-btn sm" data-lup>+ Add ${p.format==='ig'?'slides':'pictures'}</button>`:'';
+ if(sl.length)return `${strip(sl)}${up?`<div class="lc-btns">${up}</div>`:''}`;
+ if(R)return `${strip(R.pages,1)}<div class="lc-btns"><span class="lc-hint">Showing the source: ${esc(R.name)}. The ${p.format==='ig'?'carousel slides':'pictures'} aren't made yet.</span>${up}</div>`;
+ return `<div class="lc-btns"><span class="lc-hint">No ${p.format==='ig'?'slides':'pictures'} yet.</span>${up}</div>`}
+function stageContent(p){if(!p)return `<div class="lc-stage"><div class="lc-empty">Nothing here yet. Tap <b>+ New piece</b> to start one.</div></div>`;
+ const s=p.status||'idea';
+ return `<div class="lc-stage" data-lid="${esc(p.id)}"><div class="lc-h"><div style="flex:1;min-width:0"><input class="lc-title" data-lf="title" value="${esc(p.title||'')}" placeholder="Name this piece"><div class="lc-m" style="margin-top:6px">${(FMT[p.format]||FMT.ig)[0]}${(p.slides||[]).length?' · '+p.slides.length+' '+(p.format==='ig'?'slides':'pictures'):''}${p.ref&&REFS()[p.ref]?' · from '+esc(REFS()[p.ref].name):''}</div></div>
+ <div class="lc-seg">${CONTENT.map(k=>`<button data-lst="${k}" class="${s===k?'on':''}">${ST[k]}</button>`).join('')}</div></div>
+ ${film(p)}
+ <label class="lc-l">${p.format==='ss'?'Article':p.format==='rd'?'Post text':'Caption'}</label><textarea data-lf="caption" placeholder="${p.format==='ss'?'The long read goes here.':'Words for the post.'}">${esc(p.caption||'')}</textarea>
+ <div class="lc-btns"><button class="lc-btn p" data-lapp>Approve → Publish</button><span class="lc-svd">${esc(saved)}</span></div>
+ <label class="lc-l">Notes</label><div class="lc-notes">${(p.notes||[]).map(n=>`<div class="lc-note">${esc(n.t)}<small>${esc(when(n.at))}</small></div>`).join('')||'<div class="lc-empty">No notes yet.</div>'}</div>
+ <div class="lc-btns"><input class="lc-in" data-lnote placeholder="Add a note or a change you want" style="flex:1;min-width:200px"><button class="lc-btn sm" data-lnadd>Add note</button></div>
+ </div>`}
+function stagePublish(p){if(!p)return `<div class="lc-stage"><div class="lc-empty">Nothing approved yet. Approve a piece in Content and it lands here.</div></div>`;
+ const s=p.status,f=FMT[p.format]||FMT.ig;let act='';
+ if(s==='approved')act=`<div class="lc-btns"><button class="lc-btn p" data-lnow>Publish now</button><input type="datetime-local" class="lc-in" data-lwhen value="${esc(defWhen())}"><button class="lc-btn" data-lsch>Schedule</button><button class="lc-btn sm" data-lback style="margin-left:auto">Back to Content</button></div>`;
+ else if(s==='queued')act=`<div class="lc-btns"><span class="lc-st s-queued"><i></i>Goes out at the next posting check</span><button class="lc-btn sm" data-lcancel>Stop it</button></div>`;
+ else if(s==='scheduled')act=`<div class="lc-hint"><span class="lc-st s-scheduled"><i></i>Scheduled · ${esc(when(p.when))}</span></div><div class="lc-btns"><input type="datetime-local" class="lc-in" data-lwhen value="${esc(defWhen(p.when))}"><button class="lc-btn sm" data-lsch>Change time</button><button class="lc-btn sm" data-lcancel>Unschedule</button></div>`;
+ else if(s==='live')act=`<div class="lc-hint"><span class="lc-st s-live"><i></i>Live${p.liveAt?' · '+esc(when(p.liveAt)):''}</span>${safeUrl(p.liveUrl)?` &nbsp;<a href="${esc(safeUrl(p.liveUrl))}" target="_blank" rel="noopener" class="lc-ok">Open post ↗</a>`:''}</div>`;
+ return `<div class="lc-stage" data-lid="${esc(p.id)}"><div class="lc-h"><div><div class="lc-t" style="font-size:19px">${esc(p.title||'Untitled')}</div><div class="lc-m" style="margin-top:4px">${p.approvedAt?'Approved '+esc(when(p.approvedAt)):''}${(p.slides||[]).length?' · '+p.slides.length+' '+(p.format==='ig'?'slides':'pictures'):''}</div></div>${st(p)}</div>
+ ${film(p)}
+ <label class="lc-l">Where it goes</label><div class="lc-ch">${Object.keys(FMT).map(k=>`<div class="lc-chn${k===p.format?' on':''}"><b>${FMT[k][1]}</b><div class="lc-hint">${k===p.format?FMT[k][2]:'Needs its own version'}</div></div>`).join('')}</div>
+ <div class="lc-warn"><b>Not posting yet.</b> The Lucid ${esc(f[1])} account isn't linked, so nothing goes out for now. Once it is, Publish now goes out at the next posting check (about 30 minutes) and a scheduled piece goes out at its time.</div>
+ ${act}</div>`}
+function draw(){const E=document.getElementById('lcs');if(!E)return;
+ if(!ready){E.innerHTML='<div class="lc-empty">Opening the library…</div>';return}
+ const keys=tab==='Content'?CONTENT:PUBLISH,L=list(keys);
+ let cur=P[sel[tab]];if(!cur||!keys.includes(cur.status||'idea')){cur=L[0]||null;sel[tab]=cur&&cur.id}
+ let left='';
+ if(tab==='Content')left=L.map(p=>li(p,cur&&p.id===cur.id)).join('')||'<div class="lc-empty">No pieces yet.</div>';
+ else[['approved','Ready'],['queued','Waiting to go out'],['scheduled','Scheduled'],['live','Live']].forEach(([k,n])=>{const g=L.filter(p=>p.status===k);if(g.length)left+=`<div class="lc-sec">${n}</div>`+g.map(p=>li(p,cur&&p.id===cur.id)).join('')});
+ if(tab==='Publish'&&!left)left='<div class="lc-empty">Nothing approved yet.</div>';
+ const top=tab==='Content'?`<div class="lc-chips">${[['all','All'],['ig','IG carousels'],['ss','Substack articles'],['rd','Reddit posts']].map(([k,n])=>`<button class="lc-chip${filt===k?' on':''}" data-lfilt="${k}">${n}</button>`).join('')}<button class="lc-new" data-lnew>+ New piece</button></div>${adding?`<div class="lc-form"><input class="lc-in" data-lnt placeholder="What's the piece called?"><select class="lc-in" data-lnf>${Object.keys(FMT).map(k=>`<option value="${k}">${FMT[k][0]}</option>`).join('')}</select><button class="lc-btn p sm" data-lmake>Add to library</button></div>`:''}${DB?'':'<div class="lc-hint" style="margin-bottom:10px">Open the hub inside Claude so pieces can be saved.</div>'}`:'';
+ E.innerHTML=top+`<div class="lc-sp"><div class="lc-lst">${left}</div>${tab==='Content'?stageContent(cur):stagePublish(cur)}</div>`}
+function mount(t){tab=t||'Content';draw()}
+const td=t=>{const n=Object.values(P).filter(p=>(t==='Content'?CONTENT:PUBLISH).includes(p.status||'idea')).length;return [ready?String(n):'',t==='Content'?"Every piece we're making":'Approved, waiting to go out']};
+function retab(){document.querySelectorAll('#studio .wtab[data-stab]').forEach(w=>{const n=w.querySelector('.n');if(n&&document.getElementById('lcs'))n.textContent=td(w.dataset.stab)[0]})}
+const cid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const box=document.getElementById('lcsbox');box.addEventListener('click',()=>box.classList.remove('on'));
+document.addEventListener('click',async e=>{const E=document.getElementById('lcs');if(!E||!E.contains(e.target))return;const t=e.target;const id=(t.closest('[data-lid]')||{}).dataset?.lid;
+ const s=t.closest('[data-lsel]');if(s){sel[tab]=s.dataset.lsel;draw();return}
+ const f=t.closest('[data-lfilt]');if(f){filt=f.dataset.lfilt;draw();return}
+ if(t.closest('[data-lnew]')){adding=!adding;draw();const i=E.querySelector('[data-lnt]');i&&i.focus();return}
+ if(t.closest('[data-lmake]')){const ti=E.querySelector('[data-lnt]').value.trim(),fo=E.querySelector('[data-lnf]').value;if(!ti){E.querySelector('[data-lnt]').focus();return}const n=cid();adding=false;sel.Content=n;filt='all';await put(n,{title:ti,format:fo,status:'idea',slides:[],notes:[],caption:''});return}
+ if(t.closest('[data-lmore]')){const f=t.closest('.lc-film');const p2=P[id||((t.closest('[data-lid]')||{}).dataset||{}).lid];const arr=p2?(((p2.slides||[]).length?p2.slides:((REFS()[p2.ref]||{}).pages||[]))):[];f.innerHTML=arr.map((u,i)=>`<img src="${esc(safeUrl(u))}" class="${i?'':'big'}" alt="" data-lzoom>`).join('');return}
+ const z=t.closest('[data-lzoom]');if(z){box.querySelector('img').src=z.src;box.classList.add('on');return}
+ if(!id)return;const p=P[id];if(!p)return;
+ const k=t.closest('[data-lst]');if(k){put(id,{status:k.dataset.lst});return}
+ if(t.closest('[data-lnadd]')){const i=E.querySelector('[data-lnote]');const v=i.value.trim();if(!v)return;put(id,{notes:(p.notes||[]).concat([{t:v,at:Date.now()}])});return}
+ if(t.closest('[data-lapp]')){sel.Publish=id;put(id,{status:'approved',approvedAt:Date.now()});return}
+ if(t.closest('[data-lback]')){sel.Content=id;put(id,{status:'final',when:null});return}
+ if(t.closest('[data-lnow]')){put(id,{status:'queued',when:Date.now()});return}
+ if(t.closest('[data-lcancel]')){put(id,{status:'approved',when:null});return}
+ if(t.closest('[data-lsch]')){const w=E.querySelector('[data-lwhen]');const ms=w&&w.value?new Date(w.value).getTime():NaN;if(!(ms>Date.now())){w&&(w.style.borderColor='#FF7A5C');w&&w.focus();return}put(id,{status:'scheduled',when:ms});return}
+ if(t.closest('[data-lup]')&&AS){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.onchange=async()=>{const b=E.querySelector('[data-lup]');if(b)b.textContent='Uploading…';const urls=[];for(const fl of inp.files){try{const r=await AS.upload(fl);if(r&&r.url)urls.push(r.url)}catch(_){}}if(urls.length)put(id,{slides:(p.slides||[]).concat(urls)});else draw()};inp.click()}});
+let tm=null;document.addEventListener('input',e=>{const E=document.getElementById('lcs');if(!E||!E.contains(e.target))return;const k=e.target.dataset.lf;if(!k)return;const id=(e.target.closest('[data-lid]')||{}).dataset?.lid;if(!id)return;const v=e.target.value;P[id]=Object.assign({},P[id],{[k]:v});const s=E.querySelector('.lc-svd');if(s)s.textContent='…';clearTimeout(tm);tm=setTimeout(()=>{const p=Object.assign({},P[id],{at:Date.now()});delete p.id;if(DB)DB.collection('lucid_content').doc(id).set(p).then(()=>{const s=document.querySelector('#lcs .lc-svd');if(s)s.textContent='Saved'}).catch(()=>{});if(k==='title'){const r=E.querySelector(`[data-lsel="${CSS.escape(id)}"] .lc-t`);if(r)r.textContent=v||'Untitled'}},700)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on')){box.classList.remove('on');e.stopImmediatePropagation()}},true);
+window.LCS={mount,td,retab};
+})();
+</script>
