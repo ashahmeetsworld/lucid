@@ -269,6 +269,11 @@ FIRM: crew frame = the six feelings (hidden). Strengths/perfections dropped. Ord
 DRAFT · role ↔ hidden feeling: 2 Hearing Ranger/fear · 3 Smell Controller/disgust · 4 Taste Striker/joy · 6 Thinking Summoner-trickster/surprise · 7 Ego Breaker/anger · 8 Storehouse Mender/sadness. Flag: healer only in Act 3.
 NEXT: complexities one by one, starting with the Hearing recruit (age, why in the dungeon, contradiction).
 
+HIS (6 Dec 2026): "i did consider why we have mender at the end. i do actually feel it should be sooner. probs act 2... i wanna consdier how it would fit into the story and teh dungeons if we put it sooner and how the whole dungeon + party arc goes together with a rearrange."
+HIS (6 Dec 2026): "i imagine fear as the ranger and its like, a PTSD veteran type of thing. but that would age them way above the boy so not sure. let me see the story arc with the party introductions..."
+DRAFT · rearranged arc: Act 1 Root haven + D1 Sight (either order) → dog dies, ranch empty, leaves → D2 Hearing (Ranger, fear) → Sacral haven → D3 Smell (Controller, disgust). Act 2 Solar plexus haven (big city) → D4 Taste (Striker, joy) → Heart haven (dog spirit returns) → D5 Touch (Mender, sadness) → Throat haven (truth, hard choices) → D6 Thinking alone (intuition guide, paradigm shift). Act 3 Third eye haven → D7 Ego (meets the god, can't win; Breaker, anger) → D8 Storehouse (memories, family thread?; Summoner-trickster, surprise) → Crown haven → D9 alone, ego death.
+OPEN · Ranger age: 1 young veteran ~20, a survivor of the outlands (my lean) · 2 truly older, one exception · 3 move fear later.
+
 ## 6 · The descent
 
 HIS: each depth bends one rule. Shallow = spirits · deeper = dream beasts (draft) · deepest = deities.
