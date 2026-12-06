@@ -329,3 +329,8 @@ For the A·M·W OS / Control Room:
 - Hub rows (new, old rows untouched): lucid_content/dl1-ig-v2, lucid_content/dl2-ig-v2. Files: /mnt/project-files/lucid/content/dev-log-clean-v3/1.0|2.0/slide-NN.mp4.
 - For the A·M·W OS: ready to re-post on his go. Old rows dl1-ig / dl2-ig still in the studio; retire them when he says.
 - 7 Dec 2026 (AEDT) · Dev Log 1.0 + 2.0 raw material handed over for the A·M·W OS: forge/games/scape/devlog/dev-log-1.0/ and dev-log-2.0/ (source/, art/images, art/clips, slides.md, notes.md). From now on the OS builds, fixes and posts dev log slides; Scape drops a new dev-log-X/ per chapter.
+
+## 7 Dec 2026 (AEDT) · demo v0.13 → v0.15, story beats v0.1, narrative QA
+- Demo v0.15 live (artifact RALTnPQQJ9Y3ZgiiQjighX): TV grade on the title menu only, no sound effects, seamless walk-in havens, world-space fireflies, chores teach controls (keycaps only), no "don't go there" lines, 3/4 outlands props, 57 roadside stops (~6 s apart), dream depth grows only in the wild/at night/at the stones, steadier dog + Ranger, two-dogs bug fixed.
+- Story beats v0.1 (draft) + narrative checker r1: forge/games/scape/story/beats/. Narrative QA spec (his question bank + world memory test): forge/games/scape/qa/narrative-qa-v0.1.md.
+- For the A·M·W OS: his rule (7 Dec): every story/world round in Lucid games gets a separate narrative checker using that spec.
