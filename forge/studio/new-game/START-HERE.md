@@ -1,0 +1,24 @@
+# New Lucid game · start here · v0.2 (6 Dec 2026)
+
+For L—003 and every game after. A new game project starts from what Scape and Fatal Frenzy already learned.
+
+## 1. Paste this into the new project's instructions
+
+```
+This project builds <GAME> (L—00X), a Lucid Studios game.
+READ FIRST, EVERY SESSION: pull branch forge of github ashahmeetsworld/lucid, then read forge/SYNC.md, forge/studio/PLAYBOOK.md and forge/studio/CAPTURE.md.
+Follow every "Always" entry in the playbook without being asked.
+Each time I react to how we work, follow forge/studio/CAPTURE.md: write what you learned about how I work and what works straight into the Studio Book. No approval needed.
+Game facts live in forge/games/<game>/. News goes out in forge/status/<game>.md.
+Never push or merge to main.
+```
+
+Also add the repo ashahmeetsworld/lucid to the new project (Project settings > repositories).
+
+## 2. Day one
+
+1. Read the playbook and say back, in one short list, how you'll work with him (read-backs, references first, 3 options, checker loop).
+2. Ask for his references: a Pinterest board or screenshots. Set up `forge/games/<game>/qa/` with them.
+3. Run the kick-off interview: the feeling when you put it down · real limits · the one move only this game has · the hero and what they want · the party or cast. Read back each answer.
+4. Make `forge/games/<game>/project.json` (copy the shape of `forge/games/scape/project.json`) and `forge/status/<game>.md`.
+5. Start the dev log capture (see the playbook).

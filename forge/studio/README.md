@@ -1,0 +1,24 @@
+# Lucid Studio Book · v0.2 (6 Dec 2026)
+
+How Lucid makes games, learned from the games themselves. Every Lucid game project reads it at the start of every session and writes to it as it learns. **No approvals:** his call, 6 Dec 2026, his words: "the projects should just feed back into the studio book automatically...what it learns from my ideas, suggestions and feedback."
+
+| File | What it holds |
+|---|---|
+| `PLAYBOOK.md` | Part 1: how Ashah works. Part 2: how we build. Each entry is a recipe any project can copy. |
+| `CAPTURE.md` | How a project spots a lesson and writes it in. Read it before you write. |
+| `new-game/START-HERE.md` | What a brand-new game project pastes and does on day one. |
+| `CHANGELOG.md` | One line per change: date · project · what changed. |
+
+## Every session, every game
+
+1. **Start:** `git pull origin forge`. Read `forge/SYNC.md`, then `PLAYBOOK.md` and `CAPTURE.md`. Follow every **Always** entry without being asked. Use **Try** entries when they fit. His words in this session beat anything in the Book.
+2. **Checkpoint:** each time he reacts to how we work (praise, a lock, a rejection, a blend, a repeated or process ask), run `CAPTURE.md` then. Sessions have no clear end, so don't save it all for later.
+3. **Status:** in your `forge/status/<game>.md` entry, add a line `Studio Book: <what you added>` or `Studio Book: checked, nothing new`.
+
+## Rules
+
+- Branch `forge` only. Never push or merge to `main` (it is the live Lucid site).
+- Game facts (names, story, a game's locked art) stay in `forge/games/<game>/`. Only what another game could use comes here.
+- `forge/SYNC.md` wins over the Book if they disagree. `forge/studio/` is the one shared folder game projects may write to; SYNC.md stays read-only for them.
+- His words are the proof. Quote them exactly, with the date and the project.
+- The A·M·W OS (Operations seat) tidies this folder once a month: merges duplicates, keeps `PLAYBOOK.md` under about 30 entries and 3 proof lines each. It never removes one of his rules; it only merges.
