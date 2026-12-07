@@ -1,4 +1,4 @@
-# Scape · Dev Log 3.0 · Faces · slides v0.2 (draft words, for his review)
+# Scape · Dev Log 3.0 · Faces · slides v1.0 (APPROVED by him, 7 Dec 2026, 10:47 PM AEDT)
 17 slides, 1080x1350. Characters only: no names, no story roles, no game context. Captions say only what you can see. "(none)" = no headline.
 **Sprite slides (his call, 7 Dec 2026):** raw sprites on a plain background, centred, nearest-neighbour, whole-number scale. Main cast = full turnaround (front, diagonal, side, back). Locals = front views, grouped.
 **Layout:** a turnaround can sit as one row of four or as a 2x2 grid (front, diagonal / side, back) so the sprites read bigger; each view is an equal-width cell of the PNG.
