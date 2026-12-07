@@ -11,7 +11,7 @@ Images = `art/images/<name>.png` (sprites are transparent PNGs at 8x). Clips = `
 | 2 | MAIN CAST | (none) | scene-grandma-yard full bleed (or clip `s_gran` live). |
 | 3 | Short and dusty. | (none) | hero-turnaround big and centred. hero-first-draft small above it as the "before". |
 | 4 | A wide straw hat. | (none) | grandma-turnaround, centred. |
-| 5 | Black and white, ears up. | (none) | dog-poses (stand, mid-stride, crouch, lie), centred. |
+| 5 | Black and white, ears up. | (none) | dog-poses, 2x2 (stand, mid-stride / crouch, lie), centred. |
 | 6 | (none) | (none) | scene-ranger-water full bleed. |
 | 7 | A red scarf and a crossbow. | (none) | ranger-turnaround, centred. |
 | 8 | A blazer, a bow and a little light. | (none) | crew-1-turnaround, centred. |

@@ -16,7 +16,10 @@ L = lambda f: Image.open(f'{S}/{f}').convert('RGBA')
 hero = L('hero8-v0.1.png'); save(strip([cell(hero, 16, 28, 0, r) for r in ROWS.values()]), 'hero-turnaround')
 rg = L('ranger.png'); save(strip([cell(rg, 28, 34, 0, r) for r in ROWS.values()]), 'ranger-turnaround')
 gr = L('gran.png'); save(strip([cell(gr, 32, 32, 0, r) for r in ROWS.values()]), 'grandma-turnaround')
-dg = L('dogRun.png'); n = dg.width // 22; save(strip([cell(dg, 22, 19, i, 0) for i in (0, 3, 4, 7)]), 'dog-poses')
+dg = L('dogRun.png'); n = dg.width // 22; dcs = [cell(dg, 22, 19, i, 0) for i in (0, 3, 4, 7)]; dcs = [c.crop(c.getbbox()) for c in dcs]      # his ask: 2x2, he's small
+dw = max(c.width for c in dcs) + 8; dh = max(c.height for c in dcs) + 8; dgo = Image.new('RGBA', (dw * 2, dh * 2), (0, 0, 0, 0))
+for i, c in enumerate(dcs): dgo.alpha_composite(c, ((i % 2) * dw + (dw - c.width) // 2, (i // 2) * dh + dh - 4 - c.height))
+save(dgo, 'dog-poses')
 folks = []
 for f, n in (('folk.png', 10), ('folk2.png', 12), ('hnpc.png', 4)):
     im = L(f); folks += [cell(im, 24, 31, 0, r) for r in range(im.height // 31)]
