@@ -73,7 +73,11 @@ function granTalk13() {
       !story.wood ? 'That round\'s got a knot in it like a fist. Put your whole weight behind it.' : 'The pump\'s by the garden. Lean on it.']);
     if (!S.jam) return say2(GRAN_JAM, () => beat('jam'));
     if (!S.jamDone) return L(['West along the back track, love. Past the scarecrow.', 'Don\'t you eat that jam on the way.']);
-    return L(['Supper\'s nearly on. Wash your hands.', 'Did they like the jam? Course they did.', 'Funny light tonight. Bed soon.']);
+    if (!S.backSaid19) { S.backSaid19 = true; const h = hour;   // v0.19: she notices what time he got back
+      return talkOpen(h < 15 ? 'Back already? Did you run the whole way?' : h < 17.5 ? 'There he is. Did they like the jam?' : h < 19.5 ? 'What took so long? Supper\'s on the table.' : h < 21.5 ? 'Look at the time! Supper\'s gone cold. Sit.' : 'It\'s past ten! I was about to come looking with the lantern.', 'gran'); }
+    return L(hour < 17 ? ['Did they like the jam? Course they did.', 'Go and get yourself washed. Supper\'s at six.', 'Funny light today.']
+      : hour < 19.5 ? ['Supper\'s nearly on. Wash your hands.', 'Did they like the jam? Course they did.', 'Funny light tonight.']
+      : ['Bed. Go on. Long day.', 'Leave the dishes, love. I\'ve got them.', 'Funny light tonight. Bed soon.']);
   }
   if (S.day === 2) {
     if (!S.eggs) return say2(GRAN_D2, () => beat('eggs'));

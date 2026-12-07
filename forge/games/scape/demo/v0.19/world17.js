@@ -42,17 +42,20 @@ function v17Build() {
       if (c.dir === 'h') { x = a; y = c.hi === 'n' ? c.E[u] + (c.F[u] >> 1) : c.E[u]; } else { y = a; x = c.E[u] - (V17_SW >> 1); }
       const cl = wlClass(x, y, segsNear(x - 1, y - 1, x + 1, y + 1, 30)); c.ST[u] = cl === 1 || cl === 4 ? 1 : cl === 2 ? 2 : 0; }
     for (const v of [1, 2]) { const runs = []; let s = -1; for (let u = 0; u <= n; u++) { const on = u < n && c.ST[u] === v; if (on && s < 0) s = u; if (!on && s >= 0) { runs.push([s, u - 1]); s = -1; } }
-      for (const [s0, s1] of runs) for (let u = Math.max(0, s0 - 4); u <= Math.min(n - 1, s1 + 4); u++) if (!c.ST[u] || c.ST[u] === v) c.ST[u] = v; } }
+      const ext = v === 1 ? 10 : 4; for (const [s0, s1] of runs) { for (let u = Math.max(0, s0 - ext); u <= Math.min(n - 1, s1 + ext); u++) if (!c.ST[u] || c.ST[u] === v) c.ST[u] = v;
+        if (v === 1) { const m = (s0 + s1) >> 1, e = c.E[m], f = c.F[m]; for (let u = Math.max(0, s0 - ext); u <= Math.min(n - 1, s1 + ext); u++) { c.E[u] = e; c.F[u] = f; } } } } }   // v0.19: a stair is cut square: one straight top edge, straight treads
   // the lookout's ledge: a stair down to the creek from the lookout bench, and one by the washed-out bridge
   V17_CL = CL; return CL;
 }
 function v17Lv(x, y) {
-  if (x > 8450 && y < 2300 && y > 236) return 4;
-  if (y < 236 && x > 7600) return 5;                               // the sea
-  const c = (V17_CL || v17Build())[0], u = Math.max(0, Math.min(c.E.length - 1, Math.round(x)));
+  // v0.19 s2: the step colours change under their cliff's own (wavy) line, not along a ruled y: no straight seam on the ground above a lip
+  const CL_ = V17_CL || v17Build(), cy_ = (i, x) => { const c = CL_[i], u = Math.max(0, Math.min(c.E.length - 1, Math.round(x) - c.a0)); return c.E[u] + (c.hi === 'n' ? c.F[u] >> 1 : 0); };
+  if (x > 8450 && y < (x >= CL_[7].a0 ? cy_(7, x) : 2300) && y > 236) return 4;
+  if (x > 7600 && y < cy_(8, x)) return 5;                               // the sea
+  const c = CL_[0], u = Math.max(0, Math.min(c.E.length - 1, Math.round(x)));
   if (y > c.E[u] + c.F[u]) return 0;
   if (x > 6900 || (x > 5900 && y > 1650)) return 3;
-  if (x > 3300 && y < 1650) return 2;
+  if (x > 3300 && y < (x < 5900 ? cy_(1, x) : 1650)) return 2;
   return 1;
 }
 // what part of a cliff a ground pixel is: null, or {c, u, k: 'lip'|'face'|'foot'|'shade'|'rim', d (depth into it), st (0 rock, 1 stair, 2 fall)}
@@ -100,11 +103,19 @@ function v17RockCol(q, x, y) {
   return RKT[t];
 }
 function v17StairCol(q, x, y) {
-  const c = q.c, d = q.d, fh = q.fh, along = c.dir === 'v' ? y : x, u = q.u;
-  const L = c.ST[Math.max(0, u - 2)] !== 1 || c.ST[Math.max(0, u - 1)] !== 1, R = c.ST[Math.min(c.ST.length - 1, u + 2)] !== 1 || c.ST[Math.min(c.ST.length - 1, u + 1)] !== 1;
-  if (L) return c.dir === 'v' ? RKST.lit : RKST.lit; if (R) return RKST.ed;                // the kerbs: lit on the left, dark on the right
-  if (d >= fh - 1) return RKST.rs;
-  const r = d % 5; return r === 0 ? RKST.lit : r === 4 ? RKST.rs : RKST.tr;                  // treads: a lit nose, a face, a dark riser
+  // v0.19: a stair cut into the rock, seen in 3/4: a cheek wall each side (lit cap, a shaded inner face on the left, a lit one on the
+  // right, a dark outline), the left cheek's shadow across the treads, and treads with a lit nose, a top, a cool riser and a dark crease
+  const c = q.c, d = q.d, fh = q.fh, u = q.u, n = c.ST.length;
+  let dl = 11, dr = 11; for (let i = 1; i <= 11; i++) { if (dl > 10 && c.ST[Math.max(0, u - i)] !== 1) dl = i - 1; if (dr > 10 && c.ST[Math.min(n - 1, u + i)] !== 1) dr = i - 1; }
+  if (u - dl <= 0) dl = 11; if (u + dr >= n - 1) dr = 11;
+  if (d >= fh - 1) return dl < 7 || dr < 7 ? RK.ft : RKST.ed;                                 // the dark ground line at the foot
+  if (dl < 7) { if (dl === 0) return RK.ln; if (d < 2) return RK.lip; if (dl < 4) return d % 11 === 10 ? RK.ln : d % 11 === 0 ? RK.lip : RK.l; if (dl === 6) return RK.ln; return d % 11 === 10 ? RK.ln : RKT[4]; }   // left cheek: cap lit, inner face in shade
+  if (dr < 7) { if (dr === 0) return RK.ln; if (d < 2) return RK.lip; if (dr < 4) return d % 11 === 10 ? RK.ln : d % 11 === 0 ? RK.l : RK.m; if (dr === 6) return RK.ln; return d % 11 === 10 ? RK.d : RKT[0]; }   // right cheek: inner face catches the light
+  if (d < 2) return RKST.lit;                                                                 // the lit top lip of the stair
+  const r = d % 6; let col = r === 0 ? RKST.lit : r < 3 ? RKST.tr : r < 5 ? RKST.rs : RKST.ed;  // a lit nose, the tread, the riser, the crease
+  if (dl < 10 && r !== 5) col = r === 0 ? RKST.tr : RKST.rs;                                     // the left cheek's shadow on the treads
+  if (dr === 7 && r === 0) col = RKST.tr;
+  return col;
 }
 function v17FallCol(q, x, y) {
   const c = q.c, d = q.d, fh = q.fh, u = q.u;
@@ -130,7 +141,7 @@ function v17Block(px, py) {
   if (q.k === 'lip') return q.d >= -1;
   return false;
 }
-function v17StairInner(q) { const c = q.c, u = q.u; for (let i = -3; i <= 3; i++) if (c.ST[Math.max(0, Math.min(c.ST.length - 1, u + i))] !== 1) return false; return true; }
+function v17StairInner(q) { const c = q.c, u = q.u; for (let i = -9; i <= 9; i++) if (c.ST[Math.max(0, Math.min(c.ST.length - 1, u + i))] !== 1) return false; return true; }
 // ---- ground colour per step --------------------------------------------------------------------------------------------------
 const V17_PAL = {   // base, sprig light, sprig dark / rim, floor
   0: ['96aa44', 'b4c25a', '768a36', '6e8032'], 1: ['5ea24a', '79bd52', '4a8a40', '447e3c'], 2: ['4f9a5c', '68b46a', '3c8050', '36744a'],
@@ -146,7 +157,7 @@ function v17Pal(x, y, t) {
 }
 function v17Sprig(x, y, lv, col, pal) {     // the step's own flecks: fallen petals on the terraces, heather on the heath
   const cx = Math.floor(x / 11), cy = Math.floor(y / 9), h = wlH(cx, cy, 133);
-  if (lv === 1 && x < 3300 && h < .3 && wlH(cx, cy, 181) < .22) return V17_PINK[h < .12 ? 1 : 0];
+  if (lv === 1 && x < 3300 && h < .3 && wlH(cx, cy, 181) < .5 && v17CherryZone(x, y)) return V17_PINK[h < .12 ? 1 : 0];
   if (lv === 3 && x < 7300 && h < .3 && wlH(cx, cy, 182) < .5) return V17_HEATHER[h < .12 ? 1 : 0];
   return col;
 }
@@ -157,7 +168,13 @@ function v17Forest(x, y) {
   const q = v17CliffAt(x, y + 6, V17_CL || v17Build()) || v17CliffAt(x, y, V17_CL) || v17CliffAt(x, y - 8, V17_CL); if (q) cut += 3;
   return cut;
 }
-function v17TreeKind(x, y) { const lv = v17Lv(x, y); if (lv === 1 && x < 3300 && wlH(x, y, 191) < .34) return 'cherry17_' + (wlH(x, y, 192) * 3 | 0); return null; }
+// v0.19: cherries are their own trees now, and few: a grove round the cherry stair and a ring of them outside the haven's wall
+function v17CherryZone(x, y) {
+  if (Math.hypot(x - 2560, y - 3400) < 320) return true;
+  const H = HAVEN_W, ex = Math.max(H.x0 - x, 0, x - H.x1), ey = Math.max(H.y0 - y, 0, y - H.y1), e = Math.hypot(ex, ey);
+  return e > 20 && e < 340 && y > H.y1 - 40;
+}
+function v17TreeKind(x, y) { const lv = v17Lv(x, y); if (lv === 1 && x < 3300 && v17CherryZone(x, y) && wlH(x, y, 191) < .5) return 'cherry17_' + (wlH(x, y, 192) * 3 | 0); return null; }
 function v17KeepOut() {   // the cliffs keep things off them (and a little clear of their top edges)
   for (const c of V17_CL || v17Build()) { const n = c.a1 - c.a0 + 1;
     for (let u = 0; u < n; u += 6) { const a = c.a0 + u;
@@ -185,23 +202,45 @@ function v17Region(x, y) {
   return null;
 }
 
-// ---- the old highway: cracked asphalt, a faded centre line, weeds in the cracks, its edges crumbling into the grass ------------------
-const HW = {a: hexC('7e7a74'), b: hexC('706c68'), l: hexC('9a958c'), d: hexC('57534f'), cr: hexC('48443f'), ln: hexC('d8c890'), lnd: hexC('b0a47a'), wd: hexC('6e9a44')};
+// ---- the old highway, decades gone: faded slabs, a broken ghost of a centre line, potholes holding rain or weeds, edges crumbled
+// back into the grass in ragged bites, and grass pushing up through every joint and crack (all placed by hand-rules per bay, no noise)
+const HW = {a: hexC('8a847a'), b: hexC('7e786f'), l: hexC('a8a294'), d: hexC('645e56'), cr: hexC('4c463f'), ln: hexC('c8bc96'), lnd: hexC('a69e86'),
+  wd: hexC('6e9a44'), wl: hexC('94bc56'), wk: hexC('4e7a38'), pw: hexC('5e8290'), pwl: hexC('a4c8cc'), pwd: hexC('3e5866'), mud: hexC('5a4a3a')};
 const V17_HWSEG = () => WL_SEGS.filter(s => s.k === 'hwy');
 let V17_HWS = null;
-function v17Hwy(x, y, C, i, j) {
-  const pq = q => q === 11, up = pq(C(i, j - 1)), dn = pq(C(i, j + 1)), lf = pq(C(i - 1, j)), rt = pq(C(i + 1, j));
-  if (!up) return HW.cr; if (!dn) return HW.l; if (!lf || !rt) return HW.d;
-  // slabs: the road was poured in bays; each bay a touch different, joints between
-  const segs = V17_HWS || (V17_HWS = V17_HWSEG()); let bd = 99, bs = null, bt = 0;
-  for (const s of segs) { const dx = s.bx - s.ax, dy = s.by - s.ay, L = dx * dx + dy * dy, t = L ? ((x - s.ax) * dx + (y - s.ay) * dy) / L : 0, tc = Math.max(0, Math.min(1, t)), ex = s.ax + dx * tc - x, ey = s.ay + dy * tc - y, dd = Math.hypot(ex, ey); if (dd < bd) { bd = dd; bs = s; bt = tc; } }
-  const along = bs ? Math.round((bs.ay + (bs.by - bs.ay) * bt) * 1) : y, bay = Math.floor(along / 23);
+function v17Hwy(x, y, C, i, j, pal) {
+  const pq = q => q === 11, G = pal || [HW.wd, HW.wl, HW.wk];
+  if (!pq(C(i, j - 1)) && !pq(C(i, j - 2))) return HW.cr;
+  // nearest centre line: along (down the road) and across (signed, + = east)
+  const segs = V17_HWS || (V17_HWS = V17_HWSEG()); let bd = 99, bs = null, bt = 0, sx = 1;
+  for (const s of segs) { const dx = s.bx - s.ax, dy = s.by - s.ay, L = dx * dx + dy * dy, t = L ? ((x - s.ax) * dx + (y - s.ay) * dy) / L : 0, tc = Math.max(0, Math.min(1, t)), ex = s.ax + dx * tc - x, ey = s.ay + dy * tc - y, dd = Math.hypot(ex, ey); if (dd < bd) { bd = dd; bs = s; bt = tc; sx = ex < 0 ? 1 : -1; } }
+  const along = bs ? Math.round(bs.ay + (bs.by - bs.ay) * bt) : y, across = bd * sx, bay = Math.floor(along / 23), k = ((along % 23) + 23) % 23;
+  const edge = 15 - Math.abs(across);                                   // px in from the road's edge
+  // 1 crumbled edges: each 7 px of edge, on each side, a hand-cut bite 0-7 px deep (deeper bites every few metres)
+  const side = across < 0 ? 0 : 1, bi = Math.floor(along / 7), bh = wlH(bi, side, 251), bite = bh < .3 ? 0 : bh < .55 ? 2 : bh < .8 ? 4 : 7;
+  const step = [0, 1, 1, 0, 0, -1, 0][((along % 7) + 7) % 7], bw = Math.max(0, bite + (bite ? step : 0));
+  if (edge < bw) { const tf = ((x * 3 + y) % 5 === 0); return tf ? G[1] : G[0]; }                      // grass has the edge back
+  if (edge < bw + 1) return across < 0 ? HW.l : HW.d;                                                     // the broken lip of the slab
+  if (edge < bw + 2 && wlH(bi, side, 252) < .5) return HW.cr;                                             // a crack along the break
+  // 2 potholes: one in most bays, sat off the line; rain in some, weeds and mud in the rest
+  if (wlH(bay, 7, 253) < .62) { const pc = along - k + 11 + ((wlH(bay, 8, 254) * 6 | 0) - 3), pa = (wlH(bay, 9, 255) - .5) * 18, rx = 3 + (wlH(bay, 10, 256) * 4 | 0), ry = 2 + (wlH(bay, 11, 257) * 2 | 0);
+    const ex = (across - pa) / rx, ey = (along - pc) / ry, e = ex * ex + ey * ey;
+    if (e < 1.7) { const wet = wlH(bay, 12, 258) < .5;
+      if (e >= 1) return ey < -.2 || ex < -.4 ? HW.d : HW.l;                                              // the rim: shaded far wall, lit near edge
+      if (ey < -.45) return HW.cr;                                                                          // the hole's own shadow under its top-left wall
+      if (wet) return (ey < 0 && ex > -.2 && ex < .5) ? HW.pwl : ey > .5 ? HW.pwd : HW.pw;                 // standing rain, a sky glint
+      return ((Math.round(across) + along) % 3 === 0) ? G[1] : ey > .3 ? HW.mud : G[0]; } }
+  // 3 the slabs: poured in bays, each bay faded a touch differently
   let col = wlH(bay, 3, 241) < .5 ? HW.a : HW.b;
-  if (((along % 23) + 23) % 23 === 0) col = HW.cr;
-  if (bd < 1 && ((along % 14) + 14) % 14 < 7 && wlH(bay, 4, 242) < .7) col = ((along % 14) + 14) % 14 === 0 ? HW.ln : HW.lnd;   // the centre line, half worn away
-  // cracks: hand-cut zigzags from the bay joints (per bay, one or none)
-  if (wlH(bay, 5, 243) < .55) { const cx0 = Math.round((bs ? bs.ax + (bs.bx - bs.ax) * bt : x) + (wlH(bay, 6, 244) - .5) * 18), k = ((along % 23) + 23) % 23, zx = cx0 + [0, 1, 1, 2, 1, 1, 0, -1, -1, 0, 1, 2, 2, 3][k % 14];
-    if (x === zx && k < 14) return k < 2 || k > 11 ? HW.wd : HW.cr; if (x === zx + 1 && k < 14 && k % 4 === 1) return HW.l; }
+  if (k === 0) { const tx = Math.round(across) + 15; return (wlH(bay, tx >> 2, 259) < .45) ? (tx % 4 === 1 ? G[1] : G[0]) : HW.cr; }   // the joint: grass in it
+  if (k === 1 && wlH(bay, (Math.round(across) + 15) >> 2, 259) < .45 && (Math.round(across) & 1)) return G[2];
+  // 4 the centre line: a ghost of a dash here and there, flaked
+  if (Math.abs(across) < 1 && wlH(bay, 4, 242) < .45 && k > 4 && k < 15) return (k + Math.round(along / 3)) % 4 === 0 ? col : k === 5 ? HW.ln : HW.lnd;
+  // 5 cracks: hand-cut zigzags off the joints, each with weeds pushing out of it
+  if (wlH(bay, 5, 243) < .7) { const cx0 = Math.round((wlH(bay, 6, 244) - .5) * 22), zx = cx0 + [0, 1, 1, 2, 1, 1, 0, -1, -1, 0, 1, 2, 2, 3, 3, 2][k % 16], ax = Math.round(across);
+    if (ax === zx && k < 16) return k < 4 || (k > 8 && k < 11) ? G[0] : HW.cr; if (ax === zx + 1 && k < 16) return k < 3 ? G[1] : k % 4 === 1 ? HW.l : col; if (ax === zx - 1 && k === 1) return G[2]; }
+  // a lit top lip where the slab meets the north, a shaded south edge
+  if (!pq(C(i, j - 1))) return HW.l; if (!pq(C(i, j + 1))) return HW.d;
   return col;
 }
 V17_ON = true;
@@ -222,4 +261,64 @@ function v17K15(k) {
   if (k === 'ruinsign') return {props: [['sign17', 0, 0], ['rock15_1', 14, 4]], lines: ['A sign to a town that isn\'t there. Someone has scratched the name off and written another. That one isn\'t there either.']};
   if (k === 'polepair') return {props: [['pole17_0', 0, 0], ['wire15', -16, 4]], r: 18, lines: ['A dead power pole. The wire runs off into the grass and stops, joined to nothing.']};
   return null;
+}
+
+// ---- v0.19 s2: the creek crossing under the cherry stair, drawn as one piece ------------------------------------------------------
+// a plank bridge in 3/4 squared to the path (the road now runs straight north-south over the creek), rails with lit tops and dark
+// sides, posts standing on a dark ground line, the water's cool shadow under the deck's lee; and the stair's cheek walls stood up
+// as parapets that sort with the boy, so the wall in front of him covers him
+let V17_BR = null;
+function v17BrInit() {
+  if (V17_BR) return V17_BR; const x = 2622; let y0 = 0, y1 = 0;
+  for (let y = 3440; y < 3600; y++) { const c = wlClass(x, y, segsNear(x - 1, y - 1, x + 1, y + 1, 30)); if (c === 4 || c === 2) { if (!y0) y0 = y; y1 = y; } else if (y0) break; }
+  if (!y0) { y0 = 3482; y1 = 3522; }
+  const B = {x, y0: y0 - 6, y1: y1 + 5, wy0: y0, wy1: y1, st: null};
+  const cl = (V17_CL || v17Build()).find(c => c.dir === 'h' && c.hi === 'n' && c.a0 <= 2560 && c.a1 >= 2660);
+  if (cl) { let u = 2600 - cl.a0, s0 = -1, s1 = -1; for (let k = 0; k < 120 && s0 < 0; k++) for (const d of [k, -k]) if (cl.ST[u + d] === 1 && s0 < 0) { u += d; s0 = s1 = u; }
+    if (s0 >= 0) { while (cl.ST[s0 - 1] === 1) s0--; while (cl.ST[s1 + 1] === 1) s1++; B.st = {xl: cl.a0 + s0, xr: cl.a0 + s1, top: cl.E[s0], foot: cl.E[s0] + cl.F[s0]}; } }
+  V17_BR = B; return B;
+}
+const BRC = {ol: '#4a2c22', lit: '#f0c486', hi: '#d8a062', m: '#b07a48', d: '#865838', sh: '#5e4040', wsh: 'rgba(28,64,88,.42)', fo: '#d8f4ee', gl: '#3e3032'};
+function v17BrDeck() {
+  const B = v17BrInit(), x0 = B.x - 15, x1 = B.x + 14, R = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  R(BRC.wsh, x1 + 1, B.wy0, 4, B.wy1 - B.wy0 + 1); R(BRC.wsh, x0 + 3, B.y1 + 1, x1 - x0, 2);          // the deck's shadow on the water (light from the top left)
+  const f = Math.floor(anim * 6) % 6;                                                                   // the water slipping under: a few hand-set foam marks, moving
+  for (const [dx, dy] of [[-4, 6], [-6, 15], [-3, 24], [-5, 33]]) if (B.wy0 + dy < B.wy1 - 1) { R(BRC.fo, x0 + dx - ((f + dy) % 3), B.wy0 + dy, 2, 1); R(BRC.fo, x1 + 6 + ((f + dy) % 3), B.wy0 + dy + 2, 2, 1); }
+  R(BRC.ol, x0, B.y0, x1 - x0 + 1, B.y1 - B.y0 + 1);                                                    // the outline
+  const knots = [3, 11, 7, 19, 14, 5, 22, 9, 17, 2, 12, 20];
+  for (let y = B.y0 + 1, k = 0; y < B.y1 - 2; y += 4, k++) { const sh = k % 3 === 1 ? 1 : 0;            // planks across the way, each 4 px: lit edge, two mid, a cool seam
+    R(BRC.hi, x0 + 1 + sh, y, x1 - x0 - 1 - sh, 1); R(BRC.m, x0 + 1, y + 1, x1 - x0 - 1, 2); R(BRC.sh, x0 + 1, y + 3, x1 - x0 - 1, 1);
+    R(BRC.lit, x0 + 2 + sh, y, 6 + (k % 4), 1); R(BRC.d, x0 + 1 + knots[k % 12], y + 1, 2, 1);                // a sun-bleached end; a knot
+    R(BRC.d, x0 + 3, y + 1, 1, 1); R(BRC.d, x1 - 3, y + 1, 1, 1); }                                     // the nails over the stringers
+  R(BRC.d, x0 + 1, B.y0 + 1, 2, B.y1 - B.y0 - 2); R(BRC.sh, x1 - 2, B.y0 + 1, 2, B.y1 - B.y0 - 2);         // the stringers: the left one lit, the right in shade
+  R(BRC.hi, x0 + 1, B.y0 + 1, 1, B.y1 - B.y0 - 2);
+  R(BRC.d, x0 + 1, B.y1 - 2, x1 - x0 - 1, 2); R(BRC.gl, x0, B.y1, x1 - x0 + 1, 1);                      // the deck's front face and its ground line
+}
+function v17BrPost(x, y, top) {   // a post standing on its foot (x, y): lit left, cool right, a lit cap, the ground line round its foot
+  const R = (c, xx, yy, w, h) => { g.fillStyle = c; g.fillRect(xx, yy, w, h); };
+  R(BRC.gl, x - 3, y, 7, 1); R('rgba(40,30,40,.3)', x + 2, y - 1, 4, 2);
+  R(BRC.ol, x - 2, y - 12, 5, 12); R(BRC.hi, x - 1, y - 11, 1, 10); R(BRC.m, x, y - 11, 1, 10); R(BRC.sh, x + 1, y - 11, 1, 10); R(BRC.lit, x - 1, y - 12, 2, 1);
+  if (top) R(BRC.fo, x - 3, y + 1, 2, 1);
+}
+function v17BrRail(x, ya, yb) {   // the rail between two posts: a lit top and a dark side
+  const R = (c, xx, yy, w, h) => { g.fillStyle = c; g.fillRect(xx, yy, w, h); };
+  R(BRC.ol, x - 2, ya - 10, 5, yb - ya + 3); R(BRC.lit, x - 1, ya - 10, 3, yb - ya); R(BRC.d, x - 1, yb - 10, 3, 1);
+  R(BRC.sh, x + 1, ya - 9, 1, yb - ya - 1);
+}
+function v17Parapet(xl, top, foot, left) {   // a cheek wall of the stair stood up 6 px above the lip: cap lit, inner face (left: shade, right: lit)
+  const R = (c, x, y, w, h) => { g.fillStyle = `rgb(${c})`; g.fillRect(x, y, w, h); }, h = foot - top;
+  R(RK.ln, xl, top - 6, 7, h + 6);
+  R(RK.lip, xl + 1, top - 5, 5, 2); R(RK.l, xl + 1, top - 3, 5, 2);
+  for (let y = top - 1; y < foot - 1; y++) { const r = (y - top + 11) % 11;
+    if (left) { R(r === 10 ? RK.ln : RK.l, xl + 1, y, 3, 1); R(r === 10 ? RK.ln : RKT[4], xl + 4, y, 2, 1); }
+    else { R(r === 10 ? RK.ln : RKT[0], xl + 1, y, 2, 1); R(r === 10 ? RK.d : RK.m, xl + 3, y, 3, 1); } }
+  R(RK.ft, xl - 1, foot - 1, 9, 2);
+}
+function v17CrossItems(out) {
+  if (scene !== 'wild') return; const B = v17BrInit(); if (Math.abs(hero.x - B.x) > 700 || Math.abs(hero.y - B.y0) > 500) return;
+  out.push({x: B.x, y: B.y0 - 40, hw: 18, hh: 1, d: v17BrDeck});
+  const ys = [B.y0 + 2, (B.y0 + B.y1) >> 1, B.y1]; for (const px of [B.x - 15, B.x + 15]) for (let i = 0; i < 3; i++) { const y = ys[i];
+    out.push({x: px, y, hw: 3, hh: 12, d: () => { if (i) v17BrRail(px, ys[i - 1], y); v17BrPost(px, y, i === 1); }}); }
+  if (B.st) { const S = B.st; out.push({x: S.xl + 3, y: S.foot, hw: 4, hh: S.foot - S.top + 6, d: () => v17Parapet(S.xl, S.top, S.foot, true)});
+    out.push({x: S.xr - 3, y: S.foot, hw: 4, hh: S.foot - S.top + 6, d: () => v17Parapet(S.xr - 6, S.top, S.foot, false)}); }
 }

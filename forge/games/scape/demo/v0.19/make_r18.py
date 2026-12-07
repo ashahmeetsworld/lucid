@@ -8,7 +8,7 @@
 import sys, os, json
 SRC = os.path.dirname(os.path.abspath(__file__))
 js = open('/tmp/hero/r19.js').read()
-V17_FILES = [f for f in ('paint17.js', 'world17.js', 'witch17_png.js', 'rooms17.js', 'story17.js', 'haven17.js', 'night17.js', 'stubs17.js', 'fix18.js', 'night18.js') if os.path.exists(os.path.join(SRC, f))]
+V17_FILES = [f for f in ('paint17.js', 'world17.js', 'witch17_png.js', 'rooms17.js', 'story17.js', 'haven17.js', 'night17.js', 'stubs17.js', 'fix18.js', 'night18.js', 'g19.js', 's19.js') if os.path.exists(os.path.join(SRC, f))]
 def _rd(f):
     t = open(os.path.join(SRC, f)).read()
     if f == 'world.js':   # v0.17: the Climb's data goes in before the geometry helpers, so v16's road smoothing sees it
@@ -156,6 +156,8 @@ exec(open(os.path.join(SRC, 'patch15.py')).read())
 exec(open(os.path.join(SRC, 'patch16.py')).read())
 exec(open(os.path.join(SRC, 'patch17.py')).read())
 if os.path.exists(os.path.join(SRC, 'patch18.py')): exec(open(os.path.join(SRC, 'patch18.py')).read())
+for _p in ('patch_g19.py', 'patch_s19.py'):
+    if os.path.exists(os.path.join(SRC, _p)): exec(open(os.path.join(SRC, _p)).read())
 open('/tmp/v19/r.js', 'w').write(js)
 head = open(os.path.join(SRC, 'r20_head.html')).read()
 import re as _re

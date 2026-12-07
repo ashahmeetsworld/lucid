@@ -20,6 +20,7 @@ function v17Paint(x_, X0, Y0, Wd) {
     if (opt.outline !== false) { const oc = opt.o || '#3a2a22', add = [];
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!buf[y * w + x] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const q = S.get(x + dx, y + dy); return q && q !== '#000001'; })) add.push(y * w + x);
       for (const i of add) buf[i] = oc; }
+    if (opt.post) opt.post(S);
     if (cx + w > Wd) { cx = 0; cy += rowH + 2; rowH = 0; }
     if (cy + h > V17_ATLAS_H) console.warn('v17: atlas full at', name);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = buf[y * w + x]; if (!c || c === '#000001') continue; x_.fillStyle = c; x_.fillRect(X0 + cx + x, Y0 + cy + y, 1, 1); }
@@ -152,9 +153,9 @@ function v17Paint(x_, X0, Y0, Wd) {
   // ---- the bus home: a long cream bus on blocks, its side to us, the front receding right; curtains, tomato tins on the roof
   mk('bus17', 100, 50, 46, 47, S => {
     const yb = 44, x0 = 4, x1 = 82, top = yb - 24, d = 7, s = 5;
-    S.poly([[x1, yb], [x1, top], [x1 + s, top - d], [x1 + s, yb - d]], '#a89870');                     // the front, in shade
-    S.poly([[x0, top], [x1, top], [x1 + s, top - d], [x0 + s, top - d]], (x, y) => y < top - d + 2 ? '#fbf4dc' : '#efe4c2');   // the roof, lit
-    S.rect(x0, top, x1 - x0, 24, (i, j) => j === 0 ? '#fbf4dc' : j < 13 ? (i < 2 ? '#f2e8c8' : '#e2d4ac') : j < 17 ? (j === 13 ? '#5aaaa4' : '#3e8a86') : j === 23 ? '#8a7c58' : '#cfc096');   // cream body, a teal stripe
+    S.poly([[x1, yb], [x1, top], [x1 + s, top - d], [x1 + s, yb - d]], '#b08a34');                     // the front, in shade
+    S.poly([[x0, top], [x1, top], [x1 + s, top - d], [x0 + s, top - d]], (x, y) => y < top - d + 2 ? '#fae08a' : '#ecc45a');   // the roof, lit
+    S.rect(x0, top, x1 - x0, 24, (i, j) => j === 0 ? '#fae08a' : j < 13 ? (i < 2 ? '#f4cc56' : ((i * 7 + j * 3) % 23 === 0 ? '#b8762e' : '#e6b440')) : j < 17 ? (j === 13 ? '#4a3a40' : '#2e2630') : j === 23 ? '#7a5426' : ((i * 5 + j) % 19 === 0 ? '#9a5a28' : '#cf9a34'));   // cream body, a teal stripe
     for (let i = 0; i < 7; i++) { const wx = x0 + 6 + i * 10; S.rect(wx, top + 3, 8, 7, (a, b) => b === 0 ? '#e6f2f2' : '#94bcc4');
       const cc = ['#e89aa8', '#e8c860', '#e89aa8', '#a8c8e8', '#e8c860', '#e89aa8', '#c8a8e0'][i]; S.rect(wx, top + 3, 3, 6, cc); S.rect(wx + 6, top + 3, 2, 6, cc); S.px(wx + 3, top + 3, cc); }   // curtains, drawn back
     S.rect(x0 + 74, top + 3, 4, 17, '#6a5a3e'); S.rect(x0 + 75, top + 4, 2, 15, '#94bcc4');             // the door
@@ -164,6 +165,8 @@ function v17Paint(x_, X0, Y0, Wd) {
       S.px(tx + 1, ty - 1, '#5a9a40'); S.px(tx + 2, ty - 2, '#7cb944'); S.px(tx + 3, ty - 1, '#5a9a40'); if (i % 2) S.px(tx + 2, ty - 1, '#e0483a'); }
     S.rect(x0 + 72, yb - 1, 8, 3, (i, j) => j === 0 ? '#c4a676' : '#8a6e48');                           // a step
     S.line(x0 - 2, top + 2, x0 - 2, yb, '#7a6a52');
+    for (const [rx, ry, n] of [[x0 + 16, top + 10, 6], [x0 + 41, top + 11, 5], [x0 + 63, top + 9, 7]]) for (let k = 0; k < n; k++) S.px(rx + (k % 2), ry + k, k > n - 3 ? '#8a4a22' : '#a8642a');   // rust runs from the window seals
+    S.rect(x0 - 3, top + 6, 3, 5, (a, b) => b === 0 ? '#e0483a' : '#b8302a'); S.px(x0 - 3, top + 11, '#6a5a3e');   // the stop sign, folded out and stuck
   }, {o: '#4a3e2e', b: [[[-42, 0], [38, 0], [38, -9], [-42, -9]]], s: ['blob', 2, 0, 46, 4]});
   mk('tins17', 22, 12, 11, 11, S => { for (let i = 0; i < 3; i++) { const tx = 2 + i * 7; S.rect(tx, 5, 5, 6, (a, b) => b === 0 ? '#d8d8d0' : a < 2 ? '#c8463a' : '#a0342c'); S.px(tx + 1, 4, '#5a9a40'); S.px(tx + 2, 2, '#7cb944'); S.px(tx + 2, 3, '#5a9a40'); S.px(tx + 3, 4, '#7cb944'); S.px(tx + 2, 4, '#e0483a'); } }, {o: '#4a2a24', s: ['blob', 0, 0, 10, 2]});
   // ---- a sign to towns that aren't there: green board, two posts, lettering worn past reading
@@ -210,17 +213,31 @@ function v17Paint(x_, X0, Y0, Wd) {
     S.poly([[118, 10], [128, 10], [124, 22], [118, 24]], '#7a7466');                                      // the broken end
     for (let x = 0; x < 136; x += 3) tuft(S, x, 54);
   }, {o: '#3a3632', b: [[[-36, 0], [-24, 0], [-24, -6], [-36, -6]], [[24, 0], [36, 0], [36, -6], [24, -6]]], s: ['blob', 6, 0, 62, 4]});
-  // ---- cherry trees for the terraces (the haven's blossom, out in the country): soft pink clusters, lit top-left
-  const PK = ['#fde2ea', '#f6b8cc', '#e88aac', '#c46a90'];
-  for (let v = 0; v < 3; v++) mk('cherry17_' + v, 50, 56, 25, 55, S => {
-    for (let y = 30; y < 55; y++) { const lean = Math.round((55 - y) / 18 * (v - 1)); S.px(23 + lean, y, '#9a6a4a'); S.px(24 + lean, y, '#7a4e34'); S.px(25 + lean, y, '#5e3a28'); if (y > 50) { S.px(22 + lean, y, '#7a4e34'); S.px(26 + lean, y, '#5e3a28'); } }
-    S.line(24, 38, 15, 28, '#7a4e34'); S.line(25, 36, 34, 27, '#5e3a28');
-    const blobs = []; for (let i = 0; i < 9; i++) blobs.push([10 + H_(i, v, 231) * 30, 10 + H_(i, v, 232) * 20, 7 + H_(i, v, 233) * 6]);
-    blobs.sort((a, b) => a[1] - b[1]);
-    for (const [bx, by, br] of blobs) S.ell(bx, by, br, br * .82, (x, y) => { const l = -(x - bx) / br * .6 - (y - by) / br; const gl = (24 - x) / 30 + (20 - y) / 30;
-      return l + gl > 1 ? PK[0] : l + gl > .3 ? PK[1] : l + gl > -.4 ? PK[2] : PK[3]; });
-    for (let i = 0; i < 26; i++) { const x = 6 + H_(i, v, 234) * 38 | 0, y = 4 + H_(i, v, 235) * 30 | 0; if (S.get(x, y) === PK[2]) S.px(x, y, PK[1]); else if (S.get(x, y) === PK[1] && H_(i, v, 236) < .4) S.px(x, y, PK[0]); }
-  }, {o: '#8a3e66', b: [[[-3, 0], [3, 0], [3, -3], [-3, -3]]], s: ['blob', 3, 0, 15, 3]});
+  // ---- cherry trees (v0.19): their own tree, not pink on an oak. A low spreading crown built from blossom clusters in four pinks
+  // (warm light top-left, a cool mauve shade underneath), gaps where the dark branches show, a dark trunk, fallen petals under it
+  const PK = ['#fde4ec', '#f4b4ca', '#de88ac', '#a8688e'], BR = ['#7a4e3c', '#5a3a2e', '#3e2a26'];
+  for (let v = 0; v < 3; v++) mk('cherry17_' + v, 62, 62, 31, 59, S => {
+    const lean = v - 1;
+    for (let y = 34; y < 60; y++) { const o = Math.round((60 - y) / 22 * lean), w = y > 55 ? 4 : 3;
+      for (let i = 0; i < w; i++) S.px(29 + o + i - (y > 55 ? 1 : 0), y, i === 0 ? BR[0] : i === w - 1 ? BR[2] : BR[1]); }
+    S.px(26, 59, BR[1]); S.px(34, 59, BR[2]);                                                     // root flare
+    // limbs: forked, spreading wide (a cherry is wider than tall)
+    const limbs = [[30, 40, 14, 26], [31, 38, 48, 24], [30, 36, 26, 16], [31, 36, 38, 14], [20, 30, 9, 30], [42, 30, 54, 31]];
+    for (const [x0, y0, x1, y1] of limbs) { S.line(x0 + lean, y0, x1 + lean, y1, BR[1]); S.line(x0 + lean, y0 - 1, x1 + lean, y1 - 1, BR[0]); }
+    // blossom clusters: a spread crown of rounded clumps; three left out to open gaps where the limbs show
+    const cl = [[16, 22, 8], [26, 15, 8], [37, 14, 8], [47, 20, 8], [11, 30, 6], [52, 29, 6], [22, 27, 7], [33, 24, 8], [43, 27, 7], [29, 31, 6], [19, 12, 5], [44, 9, 5], [31, 7, 6]];
+    const skip = [[4, 9], [9, 5], [7, 4]][v];
+    cl.forEach(([bx, by, br], i) => { if (skip.includes(i)) return; bx += lean; by += (H_(i, v, 233) * 3 | 0) - 1;
+      S.ell(bx, by, br, br * .8, (x, y) => { const l = -(x - bx) / br * .7 - (y - by) / br, g = (31 - x) / 40 + (20 - y) / 22, t = l * .8 + g;
+        return t > .95 ? PK[0] : t > .2 ? PK[1] : t > -.5 ? PK[2] : PK[3]; }); });
+    // single blossoms placed on cluster edges (soft, broken silhouette), and a few dark gaps into the crown
+    for (let i = 0; i < 18; i++) { const [bx, by, br] = cl[i % cl.length], a = H_(i, v, 234) * 6.28, x = Math.round(bx + lean + Math.cos(a) * (br + 1)), y = Math.round(by + Math.sin(a) * br * .8);
+      if (!S.get(x, y)) { S.px(x, y, y < 20 ? PK[1] : PK[2]); S.px(x + 1, y, y < 20 ? PK[0] : PK[1]); } }
+    for (let i = 0; i < 5; i++) { const x = 14 + (H_(i, v, 235) * 34 | 0), y = 16 + (H_(i, v, 236) * 14 | 0); if (S.get(x, y) === PK[2] || S.get(x, y) === PK[1]) { S.px(x, y, BR[2]); S.px(x + 1, y, PK[3]); } }
+  }, {o: '#8a3e66', b: [[[-3, 0], [3, 0], [3, -3], [-3, -3]]], s: ['blob', 3, 0, 22, 4], post: S => {
+    // fallen petals round the foot (after the outline, so they stay soft single flecks on the grass)
+    const pts = [[12, 58], [17, 60], [21, 57], [38, 60], [43, 58], [48, 61], [26, 61], [35, 57], [9, 61], [52, 59], [15, 56], [45, 56]];
+    pts.forEach(([x, y], i) => { if (!S.get(x, y)) S.px(x, y, i % 3 ? PK[1] : PK[0]); if (i % 4 === 0 && !S.get(x + 1, y)) S.px(x + 1, y, PK[2]); }); }});
   // ---- a campfire: a ring of stones, crossed logs (the flames are drawn live)
   mk('fire17', 22, 12, 11, 10, S => {
     for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, x = 11 + Math.cos(a) * 8, y = 6 + Math.sin(a) * 3.6; S.rect(Math.round(x) - 1, Math.round(y) - 1, 3, 2, (u, w) => w === 0 ? '#c4beac' : '#7e786a'); }
