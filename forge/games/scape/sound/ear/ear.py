@@ -1,4 +1,4 @@
-"""Scape listening harness ("the ear") v0.1
+"""Scape listening harness ("the ear") v0.2
 YAMNet (AudioSet, 521 sound classes) for what a clip sounds like + a 1024-d fingerprint,
 plus librosa measurements for warmth, brightness, harshness, loudness, key and tempo.
 Usage: python ear.py file1 [file2 ...] > report.json
@@ -34,7 +34,9 @@ def key_of(chroma):
 
 def listen(path, max_s=120):
     y, sr = librosa.load(path, sr=16000, mono=True, duration=max_s)
-    scores, emb, _ = _M(y.astype(np.float32))
+    # v0.2: hear every clip at the same level (-20 dBFS), so a quiet in-game level is not misheard as noise
+    y = y * (10 ** (-20 / 20) / (np.sqrt(np.mean(y ** 2)) + 1e-9))
+    scores, emb, _ = _M(np.clip(y, -1, 1).astype(np.float32))
     s = scores.numpy().mean(0)
     top = [(_C[i], round(float(s[i]), 3)) for i in np.argsort(s)[::-1][:6]]
     y2, sr2 = librosa.load(path, sr=44100, mono=True, duration=max_s)
