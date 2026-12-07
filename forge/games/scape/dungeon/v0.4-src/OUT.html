@@ -1167,7 +1167,8 @@ function allyAI(u, dt) {
     if (u.id === 'ranger') {                                                                // long leash: covers the fight from range, flanking your side
       if (d < 44 && A.hopCd <= 0 && !u.dodge && u.chg == null) { startHop(u); A.hopCd = rnd(1.8, 2.6); }
       const side = (i_ % 2 ? 1 : -1) * .75, ang = Math.atan2(L.y - t.y, L.x - t.x) + side;
-      gx = t.x + Math.cos(ang) * 100; gy = t.y + Math.sin(ang) * 72; want = 16;
+      gx = t.x + Math.cos(ang) * 112; gy = t.y + Math.sin(ang) * 80; want = 8;
+      if (dl < 40) { const ox = u.x - L.x, oy = u.y - L.y, on = hyp(ox, oy) || 1; gx = u.x + ox / on * 50; gy = u.y + oy / on * 40; want = 4; }
       if (dl > 170) { gx = L.x; gy = L.y; want = 110; }
       if (A.cd <= 0 && d < 170 && open) { u.dir = dirOf(t.x - u.x, (t.y - u.y) * 1.2); I.tap = true; A.cd = rnd(.6, .95); }
     } else {                                                                                 // melee: shoulder to shoulder with you, between you and it
@@ -1249,10 +1250,10 @@ function drawArrow(o) { const n = hyp(o.vx, o.vy) || 1, ux = o.vx / n, uy = o.vy
 // When you leave a mark, the friend who answers it pops up over the spirit (face + Tab). Tab = they swap in and finish it
 // (pass the swing). Their finisher leaves a new mark, so the chain carries on through the party, each friend once per chain.
 const MARK_T = {open: 2.0, off: 2.0, pin: 2.2};
-const MARK_COL = {open: '214,196,255', off: '255,112,84', pin: '255,198,92'};
+const MARK_COL = {open: '214,196,255', off: '255,112,84', pin: '110,224,206'};
 const PAYOFF = {open: ['breaker', 'ranger', 'boy'], off: ['ranger', 'boy', 'breaker'], pin: ['boy', 'breaker', 'ranger']};
-const FACE = {boy: ['hero', 0, 3], ranger: ['ranger', 4, 6], breaker: ['breaker_body', 10, 20]};
-let pass = null, focusS = null, focusT = 0;
+const FACE = {boy: ['hero', 0, 3], ranger: ['ranger', 4, 7], breaker: ['breaker_body', 10, 20]};
+let pass = null, focusS = null, focusT = 0, passGone = 9;
 const chain = {n: 0, t: 0, used: new Set(), pop: 0};
 const uid = u => u === BOY ? 'boy' : u.id;
 function setMark(s, k, by) {
@@ -1264,7 +1265,7 @@ function setMark(s, k, by) {
   pass = {s, k, to: cand[0], t: MARK_T[k], max: MARK_T[k], born: 0};
 }
 function doPass() {
-  const P = pass; pass = null;
+  const P = pass; if (!P) return passGone < .3; pass = null;
   if (!P || P.to.down || !spirits.includes(P.s) || P.s.state === 'calm' || P.s.state === 'rise') return false;
   const u = P.to, s = P.s;
   if (!chain.n) chain.used.clear();
@@ -1294,7 +1295,7 @@ function tagIn(u, s, k) {
       const ex = s.x - u.x, ey = s.y - u.y, d = hyp(ex, ey) || 1; s.vx = ex / d * 230; s.vy = ey / d * 160; s.thrown = {t: .5, by: u, hit: new Set([s])};
       setMark(s, 'off', u); }
   } else if (u.id === 'ranger') {
-    const d = hyp(s.x - u.x, s.y - u.y); if (d > 150) blinkTo(u, s, 90);
+    const d = hyp(s.x - u.x, s.y - u.y); if (d > 105) blinkTo(u, s, 80);
     u.chg = null; u.charged = false; u.dir = dirOf(s.x - u.x, (s.y - u.y) * 1.2); u.shotAnim = .35;
     const a0 = Math.atan2(s.y - s.z - 6 - (u.y - 14), s.x - u.x), n = 3;
     for (let i = 0; i < n; i++) later(i * .07, () => { if (!spirits.includes(s)) return; const a = a0 + (i - 1) * .12;
@@ -1331,7 +1332,10 @@ function pinIt(u, s) { if (!spirits.includes(s) || s.state === 'calm') return; d
 function teamStep(rdt, wdt) {
   focusT -= rdt; chain.pop = Math.max(0, chain.pop - rdt);
   if (chain.n && (chain.t -= rdt) <= 0 && !pass) { chain.n = 0; chain.used.clear(); }
-  if (pass) { pass.t -= wdt; pass.born += rdt; if (pass.t <= 0 || pass.to.down || !spirits.includes(pass.s) || pass.s.state === 'calm' || isLead(pass.to)) pass = null; }
+  passGone += rdt;
+  if (pass && (!spirits.includes(pass.s) || pass.s.state === 'calm') && pass.t > .2) { const L = units[lead], n = nearestSpirit(L.x, L.y, 110);
+    if (n) { pass.s = n; n.mark = {k: pass.k, t: pass.t, max: pass.max, by: 'pass'}; fx.push({k: 'ring', x: n.x, y: n.y - n.z - 6, r0: 2, r1: 14, t: 0, max: .3, col: MARK_COL[pass.k], w: 1}); } }
+  if (pass) { pass.t -= wdt; pass.born += rdt; if (pass.t <= 0 || pass.to.down || !spirits.includes(pass.s) || pass.s.state === 'calm' || isLead(pass.to)) { pass = null; passGone = 0; } }
   for (const s of spirits) {
     if (s.mark && (s.mark.t -= wdt) <= 0) s.mark = null;
     if (s.state === 'calm') s.mark = null;
@@ -1364,7 +1368,7 @@ function drawMark(s) { const M = s.mark; if (!M) return; const k = M.t / M.max, 
 function drawPass() {                                                                          // HUD canvas, game pixels
   if (!pass) return; const P = pass, s = P.s, F = FACE[uid(P.to)], col = MARK_COL[P.k];
   let cx = Math.round(s.x - CAM.x), cy = Math.round(s.y - s.z - CAM.y - 34 + Math.sin(P.born * 7) * 1.2);
-  cx = clamp(cx, 26, VW - 26); cy = clamp(cy, 34, VH - 26);
+  cx = clamp(cx, 26, VW - 26); cy = clamp(cy, 26, VH - 40); if (cx < 120 && cy < 76) cy = 76; if (cx > VW - 112 && cy < 34) cy = 34;
   const a = Math.min(1, P.born * 8), w = 42, h = 22, x = cx - w / 2, y = cy - h / 2;
   g.globalAlpha = a; keyPlate(x, y, w, h);
   g.fillStyle = `rgb(${col})`; g.fillRect(x + 2, y + 2, 20, 1); g.fillRect(x + 2, y + h - 3, 20, 1); g.fillRect(x + 2, y + 2, 1, h - 4); g.fillRect(x + 21, y + 2, 1, h - 4);
@@ -1374,7 +1378,7 @@ function drawPass() {                                                           
   g.globalAlpha = 1; txt('Tab', x + 31.5, y + 11.5, '#fff3dc', 'center', 6, a);
 }
 function drawChainPop() { if (chain.pop <= 0 || chain.n < 1) return; const a = Math.min(1, chain.pop * 3), L = units[lead];
-  txt('x' + (chain.n + 1), Math.round(L.x - CAM.x), Math.round(L.y - CAM.y - 46 - (1 - chain.pop) * 8), '#fff3dc', 'center', 10, a); }
+  txt('x' + (chain.n + 1), VW / 2, VH - 22 - (1 - chain.pop) * 6, '#fff3dc', 'center', 12, a); }
 
 // ===== the horde =========================================================================================================
 function scale2x(G) { const h = G.length, w = G[0].length, at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? '.' : G[y][x], out = [];
@@ -1662,7 +1666,7 @@ function drawHUD() {
   if (banner.t > 0) { const a = Math.max(0, Math.min(1, banner.t * 2, (2.4 - banner.t) * 4)); txt(banner.text, VW / 2, VH * .3, '#fff3dc', 'center', 16, a); if (banner.sub) txt(banner.sub, VW / 2, VH * .3 + 15, '#c8b4ff', 'center', 7, a); }
   drawPass(); drawChainPop();
   // body swap, as keycaps only, under the one you're in for the first seconds
-  if (units.length > 1 && wave === 1 && anim < 8 && !U.down) { const a = Math.min(1, (8 - anim) / 1.2), cx = Math.round(U.x - CAM.x), cy = Math.round(U.y - CAM.y + 18);
+  if (units.length > 1 && wave === 1 && anim < 8 && !U.down && !pass) { const a = Math.min(1, (8 - anim) / 1.2), cx = Math.round(U.x - CAM.x), cy = Math.round(U.y - CAM.y + 18);
     g.globalAlpha = a; keyPlate(cx - 33, cy - 4, 30, 10); keyPlate(cx + 7, cy - 4, 22, 10);
     g.fillStyle = '#c8b4ff'; g.fillRect(cx - 1, cy, 3, 1); g.fillRect(cx - 1, cy - 1, 1, 1); g.fillRect(cx + 1, cy + 1, 1, 1);
     g.globalAlpha = 1; txt('1 2 3', cx - 18, cy + .5, '#e9e4f2', 'center', 7, a); txt('Tab', cx + 18, cy + .5, '#e9e4f2', 'center', 7, a); }
