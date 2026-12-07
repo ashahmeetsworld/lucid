@@ -55,6 +55,7 @@ Feel (his words): "very energised, a bit of that PS2 era video game vibe, retro 
 | Fatal Frenzy game deck | https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp | Owned by the Fatal Frenzy project from v1.5 |
 | Pinterest | au.pinterest.com/woooooozy/lucid (/scape/, /fatal-frenzy/) | Private; via Claude in Chrome on his PC |
 | Venture decks (Drive) | https://drive.google.com/drive/folders/1kAAU_cH5-0u4EHILq3ZwoTO7_Ms2_sqR | Read only |
+| Slideshow Rules v1.0 (his source of truth for all slides) | forge/studio/slideshow-rules.md · Notion https://app.notion.com/p/42fcc99792cd8153a476cf9b3891aa4a | Read before any slides; update on his refinements |
 
 ## The shared folder (his call, 6 Dec 2026)
 

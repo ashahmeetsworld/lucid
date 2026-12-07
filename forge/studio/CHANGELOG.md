@@ -2,6 +2,7 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-07 · A·M·W OS · Slideshow Rules v1.0 added (`slideshow-rules.md`, mirror of the Notion page) + PLAYBOOK entry "Read the Slideshow Rules before any slides" (his ask, 7 Dec 2026).
 - 2026-12-06 · Scape · v0.2 · Added "Model it on X means how X works" (Part 1, Always), from the content studio miss.
 - 2026-12-06 · Scape · v0.3 · New Always entry "His pick is the go" (his push-back in the content studio thread).
 - 2026-12-06 · Scape · v0.2 · Added "His pick is the go" (Part 1, Always): picking an option is the go; no second ask.

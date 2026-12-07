@@ -88,6 +88,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** one HTML artifact, republished on the same link, version in the title (v0.2, v0.3...). Each round: his notes → read-back → next version. Copy the sources to `forge/games/<game>/` the same day (scratch disks get wiped).
 - **Proof:** Scape demo v0.2 → v0.8 in one day on one link. His feedback drove each round: "the fight mechanics are cool af" (6 Dec 2026, Scape).
 
+### Read the Slideshow Rules before any slides · Always
+- **When:** before building any slideshow, deck page, dev log or story walkthrough.
+- **Do:** read `forge/studio/slideshow-rules.md` (v1.0) and build to it, in the game's own visual style (its section 14). When he refines a slideshow rule, update that file the same session, bump its version and add a line to `CHANGELOG.md`; the A·M·W OS carries it into Notion.
+- **Proof:** his ask, 7 Dec 2026: "Make sure the Slideshow Rules are relevant to any project we make outside of this chat as well, and becomes a source of truth for them to reference."
+
 ### Dev logs as slides · Always
 - **When:** a chapter of work ends (he says when).
 - **Do:** Lucid look. Beam pages for ideas, Full bleed pages for art. Section title pages, then notes and his picks side by side. No little labels anywhere (no eyebrows, footers, page counters, picture captions) and never his chat messages as quotes (SYNC.md rule 13, his 6 Dec 2026). First slide carries the LUCID logo. File in Zeitgeist Hub > Lucid Studios > Flows > Dev Logs. A log stays open and grows until he ends it.
