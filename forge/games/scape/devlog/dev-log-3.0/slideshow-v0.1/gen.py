@@ -68,7 +68,7 @@ S = [
  sprite('crew-2-turnaround.png', 'Bucket hat. Heavy chains.'),
  sprite('crew-3-turnaround.png', 'A cardigan and a leather satchel.'),
  sprite('crew-4-turnaround.png', 'A puffer jacket and a car door.'),
- sprite('crew-5-turnaround.png', 'A pink parasol and a black cat.'),
+ sprite('crew-5-turnaround.png', 'A pink umbrella and a black cat.'),
  bleed('wide-outlands-local.png', 'LOCALS'),
  sprite('locals-1.png', ''),
  bleed('wide-haven-local.png', ''),

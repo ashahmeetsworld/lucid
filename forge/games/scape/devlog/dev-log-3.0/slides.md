@@ -18,7 +18,7 @@ Images = `art/images/<name>.png` (sprites are transparent PNGs at 8x). Clips = `
 | 9 | Bucket hat. Heavy chains. | (none) | crew-2-turnaround, centred. |
 | 10 | A cardigan and a leather satchel. | (none) | crew-3-turnaround, centred. |
 | 11 | A puffer jacket and a car door. | (none) | crew-4-turnaround, centred. |
-| 12 | A pink parasol and a black cat. | (none) | crew-5-turnaround, centred. |
+| 12 | A pink umbrella and a black cat. | (none) | crew-5-turnaround, centred. |
 | 13 | LOCALS | (none) | scene-outlands-local full bleed. |
 | 14 | (none) | (none) | locals-1 (9 front views, 3x3), centred. |
 | 15 | (none) | (none) | scene-haven-local full bleed (a lamplighter in the lantern town, late afternoon). |
