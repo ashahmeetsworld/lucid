@@ -24,6 +24,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** work in short steps and answer his questions between them, within minutes (an ETA question gets an ETA). Commit checkpoints to forge as you go. If work is lost, tell him at once and say how much. After each build, remind him to start a New Game so an old save doesn't hide changes.
 - **Proof:** 7 Dec 2026, Scape: "i asked for an ETA ages ago bro can u fkn talk to me"; "u just had a fkn restart from scratch and didnt say anything"; "pls actually respond to me when i ahve questions".
 
+### Big design in milestones he can play; internal calls stay internal · Always
+- **When:** a large rework (a world, an act, a system).
+- **Do:** split it in story order into milestones that each make a real, playable change, and publish each so he plays one while the next is built; bring in each system when the story first needs it. Weigh options for design calls (water, roads, layouts) inside your own quality check and decide; don't ask him to pick between mock-ups or report the reasoning. Show him results.
+- **Proof:** 8 Dec 2026, Scape: "i dont want 3 mockups now... go off and figure out the best option possible through ur quality check"; "do it incrementally but each milestone needs to be a big change"; "i didnt need to hear ur final decision on the lake creek highway thing, thats all just part of ur thinking".
+
 ### Ask for references before making anything visual · Always
 - **When:** any new art, place, character, UI or format.
 - **Do:** ask for his pins or screenshots first. Make a one-page reference read (what each ref brings). Build to them. Keep them in `forge/games/<game>/qa/` for the checker.
