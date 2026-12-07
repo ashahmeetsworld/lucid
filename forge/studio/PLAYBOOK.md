@@ -17,6 +17,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **When:** any design call, story, mechanic or look.
 - **Do:** he is the initiator. Draw ideas out with a few sharp questions. Offer options with a recommendation. Never invent his voice, story or choices. Mark everything: his words / draft / open.
 - **Proof:** "make the dev process more discussion based" (6 Dec 2026, Scape). Interview rounds 1 to 3 drove both game decks (Scape 3 Dec, Fatal Frenzy 3 Dec).
+- **Also:** when he sends new riffs while work is running, answer each one at once with a short read-back and talk it through. Never fold his new ideas silently into a batch of building. Build only after he says yes to the plan (7 Dec 2026, Scape: "ill keep sending u prompts... u wont say anything for ages and then u just go off and do stuff... i dont get a chance to discuss").
 
 ### Ask for references before making anything visual · Always
 - **When:** any new art, place, character, UI or format.
@@ -73,6 +74,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 ## Part 2 · How we build
 
 ### The quality checker loop · Always (all visual work)
+- **One style, everything:** the bar is the ranch and first haven in EVERY way: 3/4 perspective, drawing, outlines, texture, palette, light. Not one asset type at a time (7 Dec 2026, Scape: "its not just fences. like everything is this isometric view").
 - **When:** any art, screen, slide or demo round.
 - **Do:** makers (one per part) build. A fresh checker agent, who didn't make it, scores renders side by side with his shortlisted refs and approved bars, 1 to 5 on: detail, craft, cohesion, depth, charm, commercial feel. Pass = every line 4+. Makers fix what the checker names. Max 3 rounds; if still failing, tell him what's stuck.
 - **Template:** `forge/games/scape/qa/art-qa-pipeline-v0.1.md` (Scape's version: swap in your own game's refs and locks).
