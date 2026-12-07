@@ -1,0 +1,9 @@
+# Outlands rework brief (his words, 7 Dec 2026 11:37-11:44pm AEDT, on v0.17)
+- "im still doing so much walking around the outlands, not really sure where to go, not much going on...its like kinda boring and confusing."
+- "with Earthbound you explore for awhile but the terrain and things u run into are always changing and interesting, things to explore and little like short dead ends. its likely way more collapsed"
+- "as much as i want outlands to feel like a vast space, right now its feeling like its not doing much. it doesnt yet feel like where the outlanders live... it still feels too farmland neighbourly. i like the lushness but its gotta have more character to it and with the varying colours and changing biomes... thats how u get some life into it too."
+- "making it shorter and just having more to explore and go and do, like actual pit stops this time, rather than just constant walking about."
+- "the dog barely even leads u where u need to go which was half the point and that makes the size of it feel more justifiable."
+- "i literally am so lost trying to find this bus and its right at the start of the game. it should still be like a bit of a journey to get there but not getting lost"
+- Sunk cars (his-flag-v017-sunk-cars.png in scape/qa/): "two basically identical cars sunk in the dirt right next to each other and you cant even tell what they are from first look isnt right."
+Agreed plan: ~half the walking distance; distinct biome per area with its own colours; outlander life (scavenger camps, junk shanties, lookouts, a trader); short dead ends each with a find; real stops; the dog leads (bus on day 1 first); far landmarks; each wreck a distinct readable 3/4 vehicle, spaced, showing outlander use. No quest arrows, no "go here" text (his no-nudge rule). Map = The Climb (scape/map/sketches/), his map refs: classic RPG world maps with distinct coloured regions + landmark towns.
