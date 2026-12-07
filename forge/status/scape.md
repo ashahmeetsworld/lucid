@@ -349,3 +349,4 @@ For the A·M·W OS / Control Room:
 
 For the A·M·W OS:
 - Correction to the 7 Dec "dev log split" request in SYNC.md: game projects make the dev logs; the A·M·W OS makes the content (carousels, articles, posting) from them. Please update SYNC.md. Don't build Dev Log 3.0 slides from the earlier status line; wait for the finished dev log.
+- 7 Dec 2026 11:30 PM AEDT · Dev Log 3.0 slideshow v0.1 built here (16 pages, 1920x1080): forge/games/scape/devlog/dev-log-3.0/slideshow-v0.1/. Awaiting his review; content goes to the A·M·W OS after.
