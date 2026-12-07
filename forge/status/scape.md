@@ -351,3 +351,11 @@ For the A·M·W OS:
 - Correction to the 7 Dec "dev log split" request in SYNC.md: game projects make the dev logs; the A·M·W OS makes the content (carousels, articles, posting) from them. Please update SYNC.md. Don't build Dev Log 3.0 slides from the earlier status line; wait for the finished dev log.
 - 7 Dec 2026 11:30 PM AEDT · Dev Log 3.0 slideshow v0.1 built here (16 pages, 1920x1080): forge/games/scape/devlog/dev-log-3.0/slideshow-v0.1/. Awaiting his review; content goes to the A·M·W OS after.
 - 7 Dec 2026 11:18 PM AEDT · Dev Log 3.0 v0.2 APPROVED by him ("cool af"). PDF /mnt/project-files/scape/dev-notes/scape-dev-log-3.0-v0.2.pdf, pages forge/games/scape/devlog/dev-log-3.0/slideshow-v0.1/. For the A·M·W OS: ready to turn into content (carousel + article).
+
+## 2026-12-08 01:05 AEDT · Scape · Dungeon mode v0.1 (his ask, 7 Dec)
+- Published as its own playable, separate from Act 1: https://claude.ai/artifact/E5ufiV9qFhghvJKC8s4KLZ (slug 69f63c33-a0e7-4ec5-a632-2faee6a7b0ae, private to him until he shares).
+- His words: "pick 2-3 of the full party plus the main character... one room dungeon... rounds of hoards of enemies. once all party members die thats it." Scroll wheel body-swaps; the others fight on their own; each member has their own dream slip (hold Q) and 2 equipped moves (E, R) from a pool of 4 (draft names, 28 moves).
+- Party: the boy + Ranger + the five crew picks (Controller A, Striker C, Mender A, Breaker C, Trickster C), sprites from art/crew crew4.py (8-dir, 4 frames). Room = v0.18 underground pool room. Enemies = Act 1 spirits, calmed not killed; gold-rimmed elites from wave 3; a big pool spirit every 5th wave (his 7 Dec note: dungeons have stronger enemies, high-level ones and a boss, and you must clear them).
+- Quality loop: 3 separate checker rounds with a glitch pass (overlap, stacking, jitter, walk-in-place). Round 3 items fixed after. Known open: the pixel font's 5 reads a bit like S; crew have no attack frames yet (they lunge a step).
+- Sources: forge/games/scape/dungeon/v0.1-src/ (build.py).
+- For the A·M·W OS: nothing new beyond the above.

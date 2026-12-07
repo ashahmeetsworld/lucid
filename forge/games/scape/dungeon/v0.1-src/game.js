@@ -160,8 +160,12 @@ const KINDS = {
     grid: half(['a.a......', '.aa......', '..aa.LLLL', '...LLWWWW', '..LWWWWWW', '..LWWWWWW', '..LWeWWWW', '..LWeWWWW', '..LWcWWWm', '...LWWWWW', '..LLWWWWW', '.LWWWWWWW', 'LWWWWWWWW', 'LWWWWWWWW', '.LWWWWWWW', '.LWWWWWWW', '..MLWWLWW', '..M.MLM.L', '...M..M..']),
     col: {W: '#f2f4ff', L: '#c0c8fa', M: '#8090e0', e: '#1a1e40', m: '#4a5090', c: '#ffc8e0', a: '#e8dcff'}, glow: [175, 195, 255]},
 };
-KINDS.boss = {hp: 650, r: 15, speed: 14, range: 130, keep: 64, wind: .95, recover: .9, cool: 1.5, attack: 'boss', lunge: 150, dmg: 14, float: 12, scale: 2,
-  grid: KINDS.elder.grid, col: {W: '#f6f0ff', L: '#cfc0fa', M: '#8c78e0', e: '#1a1440', m: '#4a3a90', c: '#ffc8e0', a: '#f4e4ff'}, glow: [205, 180, 255]};
+function scale2x(G) { const h = G.length, w = G[0].length, at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? '.' : G[y][x], out = [];
+  for (let y = 0; y < h; y++) { let r0 = '', r1 = ''; for (let x = 0; x < w; x++) { const P = at(x, y), A = at(x, y - 1), B = at(x + 1, y), C = at(x - 1, y), D = at(x, y + 1);
+    r0 += (C === A && C !== D && A !== B) ? A : P; r0 += (A === B && A !== C && B !== D) ? B : P; r1 += (D === C && D !== B && C !== A) ? C : P; r1 += (B === D && B !== A && D !== C) ? D : P; }
+    out.push(r0, r1); } return out; }
+KINDS.boss = {hp: 650, r: 15, speed: 14, range: 130, keep: 64, wind: .95, recover: .9, cool: 1.5, attack: 'boss', lunge: 150, dmg: 14, float: 12,
+  grid: scale2x(KINDS.elder.grid), col: {W: '#f6f0ff', L: '#cfc0fa', M: '#8c78e0', e: '#1a1440', m: '#4a3a90', c: '#ffc8e0', a: '#f4e4ff'}, glow: [205, 180, 255]};
 // pre-render each kind (normal + white flash) once
 const SPR = {};
 function bakeSpirits() {
@@ -401,6 +405,7 @@ function allyStep(u, dt) {
     else if (u.atkT <= 0 && R.heals && d < 26) basicAttack(u, false);
   } else { // no spirits: walk with the one you're playing, a little behind and to the side
     const i = party.indexOf(u), a = (i + 1) * 2.1; gx = leader.x + Math.cos(a) * 24; gy = leader.y + 8 + Math.sin(a) * 10; want = 6; }
+  gx = clamp(gx, ROOM.x0 + 8, ROOM.x1 - 8); gy = clamp(gy, ROOM.y0 + 8, ROOM.y1 - 8);
   let dx = 0, dy = 0;
   const dist = hyp(gx - u.x, gy - u.y);
   if (want === 999) u.mv = false; else if (!u.mv && dist > want + 10) u.mv = true; else if (u.mv && dist < want + 3) u.mv = false;   // dead-zone: no stop-start twitching
@@ -422,7 +427,7 @@ function faceToward(u, d, dt) { if (d === u.dir) { u.dirHold = 0; return; } if (
 // friends never stand inside each other: a hard push-apart after everyone has moved
 function separate() { const P = party.filter(p => p.alive);
   for (let it = 0; it < 2; it++) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j]; let ex = b.x - a.x, ey = (b.y - a.y) * .95, d = hyp(ex, ey);
-    if (d >= 18) continue; if (d < .01) { ex = 1; ey = 0; d = 1; } const push = (18 - d) / 2, nx = ex / d, ny = ey / d / .95;
+    if (d >= 17) continue; if (d < .01) { ex = 1; ey = 0; d = 1; } const push = (18 - d) / 2, nx = ex / d, ny = ey / d / .95;
     const la = a === party[lead], lb = b === party[lead];            // the body you're in gives way less
     moveBy(a, -nx * push * (la ? .3 : 1), -ny * push * (la ? .3 : 1)); moveBy(b, nx * push * (lb ? .3 : 1), ny * push * (lb ? .3 : 1)); } }
 function unitStep(u, dt) {
@@ -487,7 +492,7 @@ function spiritStep(s, dt) {
       if (s.lunging && s.root <= 0) { s.x += s.lx * K.lunge * sm * dt; s.y += s.ly * K.lunge * sm * dt * .8;
         const victims = T === decoy || T.K ? [T] : party;
         for (const p of victims) { if (p === decoy) continue; if (p.K) { if (!s.hitSet.has(p) && hyp(p.x - s.x, p.y - s.y) < 12) { s.hitSet.add(p); hitSpirit(p, 8, p.x - s.x, p.y - s.y, 80); } continue; }
-          if (p.alive && !s.hitSet.has(p) && hyp(p.x - s.x, (p.y - s.y) * 1.2) < 11 + K.r * .4) { s.hitSet.add(p); hurtUnit(p, K.dmg * s.dmgM, s.x, s.y); if (s.boss) continue; s.lunging = false; s.vx = -s.lx * 70; s.vy = -s.ly * 50; s.t = 0; break; } } }
+          if (p.alive && !s.hitSet.has(p) && hyp(p.x - s.x, (p.y - s.y) * 1.2) < 11 + K.r * .4) { s.hitSet.add(p); hurtUnit(p, K.dmg * s.dmgM, s.x, s.y); s.lunging = false; s.vx = -s.lx * 70; s.vy = -s.ly * 50; s.t = 0; break; } } }
       if (s.t <= 0) { s.state = 'recover'; s.t = K.recover; }
       break;
     case 'recover': if (s.t <= 0) { s.state = 'idle'; s.t = K.cool * rnd(.7, 1.3) / (1 + wave * .05); } break;
@@ -520,6 +525,8 @@ function update(rdt) {
   if (mode === 'play' && U && U.alive && !AUTO.on) playerStep(U, pdt);
   for (const p of party) { unitStep(p, p === U ? pdt : adt); if ((p !== U || AUTO.on) && p.alive && mode === 'play') allyStep(p, adt); }
   separate();
+  for (const s of spirits) if (s.boss && s.calm === 0) { for (const p of party) if (p.alive) { const ex = p.x - s.x, ey = (p.y - s.y) * 1.4, d = hyp(ex, ey), r = s.K.r * .9 + 6; if (d < r) { const n = d || 1; moveBy(p, (d ? ex / n : 1) * (r - d), (d ? ey / n / 1.4 : 0) * (r - d)); } }
+    for (const [px, py, pr] of PILLARS) { const ex = s.x - px, ey = s.y - py, d = hyp(ex, ey), r = pr + s.K.r * .6; if (d < r) { const n = d || 1; s.x = px + ex / n * r; s.y = py + ey / n * r; } } }
   if (slipping && U.id === 'mender') for (const p of party) if (p.alive) p.hp = Math.min(p.max, p.hp + 7 * rdt);
   if (slipping && U.id === 'controller') for (const s of living()) if (hyp(s.x - U.x, s.y - U.y) < 110) s.slow = Math.max(s.slow, .5);
   decoy.t -= wdt;
@@ -632,7 +639,7 @@ function draw() {
 // the low-res world goes up at a whole-number scale; text is drawn at the screen's own resolution so it stays sharp
 function present() {
   const k = SC * DPR; hg.imageSmoothingEnabled = false; hg.drawImage(low, 0, 0, W * k, H * k);
-  hg.textBaseline = 'middle';
+  hg.textBaseline = 'middle'; if ('letterSpacing' in hg) hg.letterSpacing = '0.4px'; if ('fontVariantCaps' in hg) hg.fontKerning = 'none';
   for (const T of TEXTQ) { hg.globalAlpha = T.a; hg.font = `${T.size === 16 ? 600 : 400} ${Math.round(T.size * k)}px "Pixelify Sans", sans-serif`; hg.textAlign = T.align;
     hg.fillStyle = '#080a14'; hg.fillText(T.s, (T.x + .6) * k, (T.y + .6) * k); hg.fillStyle = T.col; hg.fillText(T.s, T.x * k, T.y * k); }
   hg.globalAlpha = 1;
@@ -661,7 +668,7 @@ function drawHUD() {
     if (!p.alive) { g.fillStyle = 'rgba(8,10,20,.6)'; g.fillRect(x + 1, y0 + 1, pw - 2, 19); }
   });
   const B = spirits.find(s => s.boss && s.calm === 0);
-  if (B) { const bw2 = 160, bx2 = W / 2 - bw2 / 2; keyPlate(bx2, 21, bw2, 8); g.fillStyle = '#0e1122'; g.fillRect(bx2 + 3, 24, bw2 - 6, 2); g.fillStyle = '#cfc0fa'; g.fillRect(bx2 + 3, 24, Math.round((bw2 - 6) * Math.max(0, B.hp) / B.max), 2); }
+  if (B) { const bw2 = 160, bx2 = W / 2 - bw2 / 2; keyPlate(bx2, 21, bw2, 8); g.fillStyle = '#0e1122'; g.fillRect(bx2 + 3, 24, bw2 - 6, 2); g.fillStyle = '#cfc0fa'; g.fillRect(bx2 + 3, 24, Math.round((bw2 - 6) * Math.max(0, B.hp) / B.max), 2); txt('Pool spirit', bx2 - 4, 25, '#cfc0fa', 'right', 7); }
   const U = party[lead]; if (!U) return;
   const bw = 170, bx = W - bw - 4, by = H - 26; keyPlate(bx, by, bw, 22);
   const cap = (k, x, y) => { keyPlate(x, y - 4, 11, 9); txt(k, x + 5.5, y + .5, '#e9e4f2', 'center', 7); };

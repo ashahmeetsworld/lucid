@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#06050a;--panel:#161a30;--edge:#2c3254;--rim:#4a5488;--ink:#e9e4f2;--dim:#9a94b4;--amber:#f2b45a;--slip:#c8b4ff}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Pixelify Sans",system-ui,sans-serif;overflow:hidden}
+*{box-sizing:border-box;font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0}
+html,body{font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0;margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Pixelify Sans",system-ui,sans-serif;overflow:hidden}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 canvas#c{image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#1a1530 0%,#07060c 75%);padding:20px;overflow:auto}
