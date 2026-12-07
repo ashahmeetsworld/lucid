@@ -187,7 +187,8 @@ function allyAI(u, dt) {
     if (u.id === 'ranger') {                                                                // long leash: covers the fight from range, flanking your side
       if (d < 44 && A.hopCd <= 0 && !u.dodge && u.chg == null) { startHop(u); A.hopCd = rnd(1.8, 2.6); }
       const side = (i_ % 2 ? 1 : -1) * .75, ang = Math.atan2(L.y - t.y, L.x - t.x) + side;
-      gx = t.x + Math.cos(ang) * 100; gy = t.y + Math.sin(ang) * 72; want = 16;
+      gx = t.x + Math.cos(ang) * 112; gy = t.y + Math.sin(ang) * 80; want = 8;
+      if (dl < 40) { const ox = u.x - L.x, oy = u.y - L.y, on = hyp(ox, oy) || 1; gx = u.x + ox / on * 50; gy = u.y + oy / on * 40; want = 4; }
       if (dl > 170) { gx = L.x; gy = L.y; want = 110; }
       if (A.cd <= 0 && d < 170 && open) { u.dir = dirOf(t.x - u.x, (t.y - u.y) * 1.2); I.tap = true; A.cd = rnd(.6, .95); }
     } else {                                                                                 // melee: shoulder to shoulder with you, between you and it
