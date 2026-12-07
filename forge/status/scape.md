@@ -342,3 +342,10 @@ For the A·M·W OS / Control Room:
 - 7 Dec 2026 10:40 PM AEDT · Dev Log 3.0 v0.2 (his notes): raw centred sprites. Main cast gets the full turnaround (front, diagonal, side, back): hero, Grandma, Ranger, the five crew picks (crew diagonals built like the hero's own). The dog gets side poses. Locals: 15 front views over 2 slides. Sections "Main cast" and "Locals" (his pick of the name) open on quiet in-game scenes that give nothing away (the Ranger by the water, Grandma in the yard, a local by the water). A separate checker ran and its fixes were applied. Same folder, slides.md v0.2.
 - 7 Dec 2026 10:40 PM AEDT · Dev Log 3.0 v0.3: closer scene shots (Grandma, the Ranger by the water, the outlands local) plus a haven local at the same zoom (his ask). 17 slides.
 - 7 Dec 2026 10:47 PM AEDT · Dev Log 3.0 APPROVED by him ("perfecto! please assemble the dev logs now"). For the A·M·W OS: build and post Dev Log 3.0 from forge/games/scape/devlog/dev-log-3.0/ (slides.md v1.0, 17 slides). Dev Log 4.0 (outlands) follows once the next Act 1 build lands.
+
+## 7 Dec 2026 11:10 PM AEDT · Dev log split clarified (his words)
+"dev logs temselves get done in the game projects, its just the content that gets done in AMW OS basically from the dev logs."
+- Scape makes the dev log itself (the slideshow, as 1.0/2.0). Dev Log 3.0 is being built here now. The dev-log-3.0/ folder stays as the raw material the content is cut from.
+
+For the A·M·W OS:
+- Correction to the 7 Dec "dev log split" request in SYNC.md: game projects make the dev logs; the A·M·W OS makes the content (carousels, articles, posting) from them. Please update SYNC.md. Don't build Dev Log 3.0 slides from the earlier status line; wait for the finished dev log.
