@@ -54,6 +54,8 @@ function steer(u, tx, ty) {
   const ax = u.x + dx * 14, ay = u.y + dy * 14;
   if (inPool(ax, ay, 8)) { const px = u.x - POOL.x, py = (u.y - POOL.y) * (POOL.rx / POOL.ry); let tx_ = -py, ty_ = px;
     if (tx_ * dx + ty_ * dy < 0) { tx_ = -tx_; ty_ = -ty_; } const n = hyp(tx_, ty_) || 1; dx = tx_ / n * .9 + dx * .1; dy = ty_ / n * .9 + dy * .1; }
+  if (!walkable(u.x + dx * 8, u.y + dy * 8)) { const a0 = Math.atan2(dy, dx), side = u.side || (u.side = Math.random() < .5 ? 1 : -1);
+    for (const o of [.52, -.52, 1.05, -1.05, 1.57, -1.57, 2.1, -2.1]) { const a = a0 + o * side; if (walkable(u.x + Math.cos(a) * 8, u.y + Math.sin(a) * 8)) { dx = Math.cos(a); dy = Math.sin(a); break; } } }
   return [dx, dy, d];
 }
 
@@ -158,13 +160,17 @@ const KINDS = {
     grid: half(['a.a......', '.aa......', '..aa.LLLL', '...LLWWWW', '..LWWWWWW', '..LWWWWWW', '..LWeWWWW', '..LWeWWWW', '..LWcWWWm', '...LWWWWW', '..LLWWWWW', '.LWWWWWWW', 'LWWWWWWWW', 'LWWWWWWWW', '.LWWWWWWW', '.LWWWWWWW', '..MLWWLWW', '..M.MLM.L', '...M..M..']),
     col: {W: '#f2f4ff', L: '#c0c8fa', M: '#8090e0', e: '#1a1e40', m: '#4a5090', c: '#ffc8e0', a: '#e8dcff'}, glow: [175, 195, 255]},
 };
+KINDS.boss = {hp: 650, r: 15, speed: 14, range: 130, keep: 64, wind: .95, recover: .9, cool: 1.5, attack: 'boss', lunge: 150, dmg: 14, float: 12, scale: 2,
+  grid: KINDS.elder.grid, col: {W: '#f6f0ff', L: '#cfc0fa', M: '#8c78e0', e: '#1a1440', m: '#4a3a90', c: '#ffc8e0', a: '#f4e4ff'}, glow: [205, 180, 255]};
 // pre-render each kind (normal + white flash) once
 const SPR = {};
 function bakeSpirits() {
   for (const [k, K] of Object.entries(KINDS)) {
-    const w = K.grid[0].length, h = K.grid.length, mk = white => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
-      K.grid.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === '.') return; x.fillStyle = white ? '#ffffff' : (K.col[ch] || K.col.W); x.fillRect(i, j, 1, 1); })); return c; };
-    SPR[k] = {n: mk(false), w: mk(true), gw: w, gh: h};
+    const S = K.scale || 1, w = K.grid[0].length * S, h = K.grid.length * S, mk = tone => { const c = document.createElement('canvas'); c.width = w + 2; c.height = h + 2; const x = c.getContext('2d');
+      const paint = (col, ox, oy) => K.grid.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === '.') return; x.fillStyle = col || K.col[ch] || K.col.W; x.fillRect(1 + ox + i * S, 1 + oy + j * S, S, S); }));
+      if (tone === 'gold') { for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) paint('#f2b45a', ox, oy); paint(null, 0, 0); }   // elites: a gold rim
+      else paint(tone === 'white' ? '#ffffff' : null, 0, 0); return c; };
+    SPR[k] = {n: mk(), w: mk('white'), gold: mk('gold'), gw: w + 2, gh: h + 2};
   }
 }
 
@@ -196,19 +202,22 @@ function nextWave(first) {
     if (wave >= 4 && r > (wave >= 7 ? .78 : .86)) k = 'elder';
     q.push(k);
   }
-  if (wave % 5 === 0) for (let i = 0; i < Math.floor(wave / 5) + 1; i++) q.push('elder');
+  for (let i = 0; i < Math.floor(wave / 3); i++) q.splice(Math.floor(rnd(0, q.length)), 0, '*' + (wave >= 6 && i % 2 ? 'elder' : 'moss'));   // elites, gold-rimmed
+  if (wave % 5 === 0) { q.length = Math.ceil(q.length * .5); q.unshift('!boss'); }                                                          // the big one, then its escort
   spawnQ = q; spawnT = first ? 1.2 : 2.2;
-  banner = {t: 2.4, text: 'WAVE ' + wave, sub: wave % 5 === 0 ? 'The elders wake' : first ? 'They rise from the pool' : ''};
+  banner = {t: 2.4, text: 'WAVE ' + wave, sub: wave % 5 === 0 ? 'Something big stirs in the pool' : first ? 'They rise from the pool' : ''};
   if (!first) for (const p of party) if (p.alive) p.hp = Math.min(p.max, p.hp + p.max * .3);
 }
 const GATES = [[224, 54, 'door'], [224, 272, 'stairs'], ['pool']];
 function spawnOne(k) {
-  const K = KINDS[k], m = 1 + (wave - 1) * .12; let x, y, z = 0, rise = 0;
-  const gate = GATES[Math.floor(Math.random() * 3)];
-  if (gate[0] === 'pool') { const a = rnd(0, 6.28), r = rnd(.2, .8); x = POOL.x + Math.cos(a) * POOL.rx * r; y = POOL.y + Math.sin(a) * POOL.ry * r; rise = 1; }
+  const elite = k[0] === '*', boss = k[0] === '!'; k = k.replace(/^[*!]/, '');
+  const K = KINDS[k], m = (1 + (wave - 1) * .12) * (elite ? 2.4 : 1) * (boss ? 1 + (wave / 5 - 1) * .6 : 1); let x, y, z = 0, rise = 0;
+  const gate = boss ? ['pool'] : GATES[Math.floor(Math.random() * 3)];
+  if (gate[0] === 'pool') { const a = rnd(0, 6.28), r = boss ? 0 : rnd(.2, .8); x = POOL.x + Math.cos(a) * POOL.rx * r; y = POOL.y + Math.sin(a) * POOL.ry * r; rise = 1; }
   else { x = gate[0] + rnd(-12, 12); y = gate[1]; }
   spirits.push({k, K, x, y, z, hp: K.hp * m, max: K.hp * m, state: 'rise', t: .8, rise, vx: 0, vy: 0, flash: 0, slow: 0, stun: 0, root: 0, frozen: 0, confuse: 0,
-    bob: rnd(0, 6), calm: 0, tgt: null, hitSet: null, fanN: 0, speedM: rnd(.9, 1.15)});
+    bob: rnd(0, 6), calm: 0, tgt: null, hitSet: null, fanN: 0, speedM: rnd(.9, 1.15), elite, boss, rise: boss ? 1 : rise, dmgM: elite ? 1.3 : 1});
+  if (boss) { shake = .4; ring(x, y, 60, '205,180,255'); }
 }
 
 // ---- input ------------------------------------------------------------------------------------------------------------------
@@ -242,7 +251,7 @@ function dmgMul(u) { let m = 1; if (slipOf(u) && u.id === 'hero') m *= 2; if (sl
 function hitSpirit(s, dmg, kbx, kby, kb, opt = {}, src) {
   if (s.calm > 0 || s.state === 'rise') return;
   s.hp -= dmg; s.flash = .12; hitstop = Math.max(hitstop, dmg >= 18 ? .07 : .035); if (dmg >= 18) shake = Math.max(shake, .14);
-  const n = hyp(kbx, kby) || 1; if (kb) { const km = src && slipOf(src) && src.id === 'breaker' ? 2 : 1; s.vx += kbx / n * kb * km; s.vy += kby / n * kb * .8 * km; }
+  const n = hyp(kbx, kby) || 1; if (s.boss) kb *= .15; else if (s.elite) kb *= .6; if (opt.stun && s.boss) opt = {...opt, stun: opt.stun * .3}; if (kb) { const km = src && slipOf(src) && src.id === 'breaker' ? 2 : 1; s.vx += kbx / n * kb * km; s.vy += kby / n * kb * .8 * km; }
   if (opt.slow) s.slow = Math.max(s.slow, opt.slow);
   if (opt.stun) { s.stun = Math.max(s.stun, opt.stun); if (s.state === 'windup' || s.state === 'attack') { s.state = 'recover'; s.t = opt.stun; } }
   if (opt.root) s.root = Math.max(s.root, opt.root);
@@ -250,7 +259,7 @@ function hitSpirit(s, dmg, kbx, kby, kb, opt = {}, src) {
   if (src && slipOf(src) && src.id === 'trickster') s.confuse = Math.max(s.confuse, 2);
   sparks(s.x, s.y - s.z - 6, s.K.glow.join(','), dmg >= 18 ? 12 : 6);
   if (src) { src.slip = Math.min(1, src.slip + .025); }
-  if (s.state !== 'attack' && s.state !== 'windup') { s.state = 'hurt'; s.t = .22; }
+  if (s.state !== 'attack' && s.state !== 'windup' && !s.boss) { s.state = 'hurt'; s.t = .22; }
   if (s.hp <= 0) calmSpirit(s);
 }
 function calmSpirit(s) {
@@ -300,8 +309,8 @@ function leap(u, dist, blink) {
 function heal(p, n) { if (!p.alive) return; p.hp = Math.min(p.max, p.hp + n); floaters.push({x: p.x + rnd(-6, 6), y: p.y - 34 - floaters.length % 3 * 6, text: '+' + Math.round(n), col: '#bdf08a', t: 0}); ring(p.x, p.y - 8, 14, '200,240,130'); }
 function revive(u) { const p = party.find(q => !q.alive); if (!p) return false; p.alive = true; p.hp = p.max * .4; p.inv = 1.2; ring(p.x, p.y - 10, 24, '255,240,190'); floaters.push({x: p.x, y: p.y - 34, text: 'Back up', col: '#fff3dc', t: 0}); return true; }
 function trap(u) { const [dx, dy] = DIRV[u.dir]; let x = u.x + dx * 30, y = u.y + dy * 22; if (!walkable(x, y)) { x = u.x; y = u.y; } traps.push({x, y, t: 8, r: 18}); }
-function freezeNearest(u, r, t) { const s = nearestSpirit(u.x, u.y, r); if (!s) return; s.frozen = t; s.state = 'recover'; s.t = t; ring(s.x, s.y - s.z - 6, 14, '200,240,255'); hitSpirit(s, 4, 0, 0, 0, {}, u); }
-function swapWith(u) { const s = nearestSpirit(u.x, u.y, 120); if (!s) return; const ox = u.x, oy = u.y; if (!walkable(s.x, s.y)) return; ring(u.x, u.y - 10, 12, '240,150,210'); u.x = s.x; u.y = s.y; s.x = ox; s.y = oy; s.stun = 1.6; s.state = 'recover'; s.t = 1.6; ring(u.x, u.y - 10, 12, '240,150,210'); }
+function freezeNearest(u, r, t) { const s = nearestSpirit(u.x, u.y, r); if (!s) return; s.frozen = s.boss ? 1 : t; s.state = 'recover'; s.t = s.frozen; ring(s.x, s.y - s.z - 6, 14, '200,240,255'); hitSpirit(s, 4, 0, 0, 0, {}, u); }
+function swapWith(u) { const s = nearestSpirit(u.x, u.y, 120); if (!s || s.boss) return; const ox = u.x, oy = u.y; if (!walkable(s.x, s.y)) return; ring(u.x, u.y - 10, 12, '240,150,210'); u.x = s.x; u.y = s.y; s.x = ox; s.y = oy; s.stun = 1.6; s.state = 'recover'; s.t = 1.6; ring(u.x, u.y - 10, 12, '240,150,210'); }
 function ring(x, y, r, col) { fx.push({k: 'ring', x, y, r0: 3, r1: r, t: 0, max: .36, col}); }
 function sparks(x, y, col, n) { for (let i = 0; i < n; i++) { const a = rnd(0, 6.28), v = rnd(30, 90); fx.push({k: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .7, t: 0, max: rnd(.2, .4), col}); } }
 
@@ -356,7 +365,7 @@ function useMove(u, m) {
   const s = nearestSpirit(u.x, u.y, 200); if (s && id !== 'hopback' && id !== 'blink') u.dir = dirOf(s.x - u.x, (s.y - u.y) * 1.2);
   if (id === 'blink' || id === 'hopback') { if (s) u.dir = dirOf(s.x - u.x, (s.y - u.y) * 1.2); if (id === 'blink') u.dir = dirOf(u.x - (s ? s.x : u.x - DIRV[u.dir][0]), u.y - (s ? s.y : u.y - DIRV[u.dir][1])); }
   M.fn(u); u.cds[m] = M.cd; u.atkAnim = .22; if (u.id === 'hero') { u.punchT = .3; u.punchDur = .3; u.punchSeq = 'hook'; }
-  let fy = u.y - (u.R.oy + 8); for (const f of floaters) if (Math.abs(f.x - u.x) < 40 && Math.abs((f.y - f.t * 10) - fy) < 9) fy = f.y - f.t * 10 - 9;
+  let fy = u.y - (u.id === 'hero' ? 30 : u.id === 'ranger' ? 36 : headTop(u.id) + 6); for (const f of floaters) if (Math.abs(f.x - u.x) < 40 && Math.abs((f.y - f.t * 10) - fy) < 9) fy = f.y - f.t * 10 - 9;
   floaters.push({x: u.x, y: fy, text: M.name, col: '#fff3dc', t: 0, small: true});
   return true;
 }
@@ -383,7 +392,10 @@ function allyStep(u, dt) {
   if (R.heals && party.some(p => p.alive && p !== u && p.hp < p.max * .7)) { const w = weakest(); gx = w.x + 10; gy = w.y + 6; want = 12; }
   else if (t) {
     const d = hyp(t.x - u.x, (t.y - u.y) * 1.2);
-    if (ranged) { if (d < R.keep * .6) { gx = u.x - (t.x - u.x); gy = u.y - (t.y - u.y); want = 0; } else if (d > R.keep * 1.4) { gx = t.x; gy = t.y; want = R.keep; } else { gx = u.x; gy = u.y; want = 999; } }
+    if (ranged) { // keep-distance with hysteresis: back off until comfortable, close in until comfortable, else hold
+      if (u.rs !== 'flee' && d < R.keep * .55) u.rs = 'flee'; else if (u.rs === 'flee' && d > R.keep * .85) u.rs = 'hold';
+      if (u.rs !== 'close' && d > R.keep * 1.5) u.rs = 'close'; else if (u.rs === 'close' && d < R.keep * 1.1) u.rs = 'hold';
+      if (u.rs === 'flee') { gx = u.x - (t.x - u.x); gy = u.y - (t.y - u.y); want = 0; } else if (u.rs === 'close') { gx = t.x; gy = t.y; want = R.keep; } else { gx = u.x; gy = u.y; want = 999; } }
     else { const a = party.indexOf(u) * 1.9 + .6; gx = t.x + Math.cos(a) * (R.melee.reach - 6); gy = t.y + Math.sin(a) * (R.melee.reach - 6) * .7; want = 3; }
     if (u.atkT <= 0 && ((ranged && d < 200) || (!ranged && d < R.melee.reach + t.K.r + 2))) basicAttack(u, false);
     else if (u.atkT <= 0 && R.heals && d < 26) basicAttack(u, false);
@@ -392,10 +404,14 @@ function allyStep(u, dt) {
   let dx = 0, dy = 0;
   const dist = hyp(gx - u.x, gy - u.y);
   if (want === 999) u.mv = false; else if (!u.mv && dist > want + 10) u.mv = true; else if (u.mv && dist < want + 3) u.mv = false;   // dead-zone: no stop-start twitching
+  if (u.detour && (u.detour.t -= dt) > 0) { gx = u.detour.x; gy = u.detour.y; u.mv = true; } else u.detour = null;
   if (u.mv) { const [sx, sy] = steer(u, gx, gy); dx = sx; dy = sy; }
   const n = hyp(dx, dy);
   let want_ = u.dir;
-  if (n > .2) { const sp = R.spd * .92; moveBy(u, dx / n * sp * dt, dy / n * sp * dt * .9); u.moving = true; u.walk += dt * 8;
+  if (n > .2) { const sp = R.spd * .92, ox = u.x, oy = u.y; moveBy(u, dx / n * sp * dt, dy / n * sp * dt * .9);
+    if (hyp(u.x - ox, u.y - oy) < sp * dt * .3) { u.stuck = (u.stuck || 0) + dt;      // blocked: stop walking on the spot, take a short way round
+      if (u.stuck > .25) { u.stuck = 0; u.side = -(u.side || 1); for (let k = 0; k < 12; k++) { const a = rnd(0, 6.28), x = u.x + Math.cos(a) * 30, y = u.y + Math.sin(a) * 22; if (walkable(x, y)) { u.detour = {x, y, t: .7}; break; } } }
+      u.moving = false; } else { u.stuck = 0; u.moving = true; u.walk += dt * 8; }
     want_ = (!t || dist > 30) ? dirOf(dx, dy) : dirOf(t.x - u.x, (t.y - u.y) * 1.2); }
   else { u.moving = false; if (t) want_ = dirOf(t.x - u.x, (t.y - u.y) * 1.2); }
   faceToward(u, want_, dt);
@@ -405,8 +421,8 @@ function allyStep(u, dt) {
 function faceToward(u, d, dt) { if (d === u.dir) { u.dirHold = 0; return; } if (d !== u.wantDir) { u.wantDir = d; u.dirHold = 0; } u.dirHold += dt; if (u.dirHold > .16) { u.dir = d; u.dirHold = 0; } }
 // friends never stand inside each other: a hard push-apart after everyone has moved
 function separate() { const P = party.filter(p => p.alive);
-  for (let it = 0; it < 2; it++) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j]; let ex = b.x - a.x, ey = (b.y - a.y) * 1.6, d = hyp(ex, ey);
-    if (d >= 18) continue; if (d < .01) { ex = 1; ey = 0; d = 1; } const push = (18 - d) / 2, nx = ex / d, ny = ey / d / 1.6;
+  for (let it = 0; it < 2; it++) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j]; let ex = b.x - a.x, ey = (b.y - a.y) * .95, d = hyp(ex, ey);
+    if (d >= 18) continue; if (d < .01) { ex = 1; ey = 0; d = 1; } const push = (18 - d) / 2, nx = ex / d, ny = ey / d / .95;
     const la = a === party[lead], lb = b === party[lead];            // the body you're in gives way less
     moveBy(a, -nx * push * (la ? .3 : 1), -ny * push * (la ? .3 : 1)); moveBy(b, nx * push * (lb ? .3 : 1), ny * push * (lb ? .3 : 1)); } }
 function unitStep(u, dt) {
@@ -460,20 +476,24 @@ function spiritStep(s, dt) {
       else if (s.t <= 0) s.t = .3;
       break; }
     case 'windup': if (s.t <= 0) { s.state = 'attack'; s.hitSet = new Set();
+        if (K.attack === 'boss') { const c = s.fanN++ % 3;
+          if (c === 2) { s.lunging = false; s.t = .3; for (let i = 0; i < 2; i++) if (living().length < 14) spawnOne('pip'); ring(s.x, s.y - 20, 40, '205,180,255'); break; }
+          if (c === 1) { s.lx = dx / d; s.ly = dy / d; s.t = .38; s.lunging = true; shake = Math.max(shake, .2); break; } }
         if (K.attack === 'lunge' || (K.attack === 'fan' && (s.fanN++ % 2 === 1) && d < 70)) { s.lx = dx / d; s.ly = dy / d; s.t = .3; s.lunging = true; }
-        else { s.lunging = false; s.t = .2; const n = K.attack === 'fan' ? 3 : 1, a0 = Math.atan2(dy, dx);
-          for (let i = 0; i < n; i++) { const a = a0 + (n > 1 ? (i - 1) * .32 : 0); shotsL.push({x: s.x, y: s.y - s.z - 6, vx: Math.cos(a) * 95, vy: Math.sin(a) * 95, from: s, dmg: K.dmg, enemy: true, col: K.glow.join(','), life: 3, hit: new Set(), orb: true}); } } }
+        else { s.lunging = false; s.t = .2; const n = K.attack === 'boss' ? 7 : K.attack === 'fan' ? 3 : 1, a0 = Math.atan2(dy, dx);
+          for (let i = 0; i < n; i++) { const a = a0 + (n > 1 ? (i - (n - 1) / 2) * (n > 3 ? .26 : .32) : 0); shotsL.push({x: s.x, y: s.y - s.z - 6, vx: Math.cos(a) * 95, vy: Math.sin(a) * 95, from: s, dmg: K.dmg * s.dmgM, enemy: true, col: K.glow.join(','), life: 3, hit: new Set(), orb: true}); } } }
       break;
     case 'attack':
       if (s.lunging && s.root <= 0) { s.x += s.lx * K.lunge * sm * dt; s.y += s.ly * K.lunge * sm * dt * .8;
         const victims = T === decoy || T.K ? [T] : party;
         for (const p of victims) { if (p === decoy) continue; if (p.K) { if (!s.hitSet.has(p) && hyp(p.x - s.x, p.y - s.y) < 12) { s.hitSet.add(p); hitSpirit(p, 8, p.x - s.x, p.y - s.y, 80); } continue; }
-          if (p.alive && !s.hitSet.has(p) && hyp(p.x - s.x, (p.y - s.y) * 1.2) < 11 + K.r * .4) { s.hitSet.add(p); hurtUnit(p, K.dmg, s.x, s.y); } } }
+          if (p.alive && !s.hitSet.has(p) && hyp(p.x - s.x, (p.y - s.y) * 1.2) < 11 + K.r * .4) { s.hitSet.add(p); hurtUnit(p, K.dmg * s.dmgM, s.x, s.y); if (s.boss) continue; s.lunging = false; s.vx = -s.lx * 70; s.vy = -s.ly * 50; s.t = 0; break; } } }
       if (s.t <= 0) { s.state = 'recover'; s.t = K.recover; }
       break;
     case 'recover': if (s.t <= 0) { s.state = 'idle'; s.t = K.cool * rnd(.7, 1.3) / (1 + wave * .05); } break;
   }
   if (s.x < ROOM.x0 || s.x > ROOM.x1) s.x = clamp(s.x, ROOM.x0, ROOM.x1);
+  if (!s.lunging) for (const p of party) if (p.alive) { const ex = s.x - p.x, ey = s.y - p.y, d = hyp(ex, ey), r = 8 + K.r * .4; if (d < r) { const n = d || 1; s.x = p.x + (d ? ex / n : 1) * r; s.y = p.y + (d ? ey / n : 0) * r; } }
 }
 
 // ---- the loop ----------------------------------------------------------------------------------------------------------------------
@@ -561,12 +581,12 @@ function drawSpirit(s) {
   // wind-up: a one-pixel crouch and a white blink, so the attack reads before it comes
   const wind = s.state === 'windup', crouch = wind ? 1 : 0, blink = wind && Math.floor(anim * 14) % 2 === 0;
   g.globalAlpha = a * (s.state === 'rise' && s.rise ? Math.min(1, 1.2 - s.t) : 1);
-  g.drawImage(s.flash > 0 || blink ? S.w : S.n, x - (S.gw >> 1), y - zz - S.gh + crouch);
+  g.drawImage(s.flash > 0 || blink ? S.w : s.elite ? S.gold : S.n, x - (S.gw >> 1), y - zz - S.gh + crouch);
   if (s.frozen > 0) { g.globalAlpha = .4; g.drawImage(S.w, x - (S.gw >> 1), y - zz - S.gh); }
   g.globalAlpha = 1;
   if (s.root > 0) { pixLine(x - 4, y, x - 2, y - zz + 2, 'rgba(200,240,130,.8)'); pixLine(x + 4, y, x + 2, y - zz + 2, 'rgba(200,240,130,.8)'); }
   if (s.stun > 0) for (let i = 0; i < 3; i++) { const aa = anim * 5 + i * 2.1; g.fillStyle = '#fff3dc'; g.fillRect(Math.round(x + Math.cos(aa) * 6), Math.round(y - zz - S.gh - 3 + Math.sin(aa) * 2), 1, 1); }
-  if (s.calm === 0 && s.hp < s.max && s.state !== 'rise') { const bw = Math.max(10, S.gw); g.fillStyle = 'rgba(8,10,20,.8)'; g.fillRect(x - (bw >> 1) - 1, y - zz - S.gh - 5, bw + 2, 3); g.fillStyle = `rgb(${s.K.glow.join(',')})`; g.fillRect(x - (bw >> 1), y - zz - S.gh - 4, Math.round(bw * s.hp / s.max), 1); }
+  if (s.calm === 0 && s.hp < s.max && s.state !== 'rise' && !s.boss) { const bw = Math.max(10, S.gw); g.fillStyle = 'rgba(8,10,20,.8)'; g.fillRect(x - (bw >> 1) - 1, y - zz - S.gh - 5, bw + 2, 3); g.fillStyle = `rgb(${s.K.glow.join(',')})`; g.fillRect(x - (bw >> 1), y - zz - S.gh - 4, Math.round(bw * s.hp / s.max), 1); }
 }
 function drawDecoy() { if (decoy.t <= 0) return; const x = Math.round(decoy.x), y = Math.round(decoy.y), b = Math.floor(anim * 8) % 2;
   shadow(x, y, 3);
@@ -640,6 +660,8 @@ function drawHUD() {
     for (const m of [0, 1]) { const ready = p.cds[m] <= 0, bx = x + 20 + m * 20; g.fillStyle = ready && p.alive ? '#f2b45a' : '#2c3254'; g.fillRect(bx, y0 + 15, 17, 3); if (!ready) { g.fillStyle = '#6a6488'; g.fillRect(bx, y0 + 15, Math.round(17 * (1 - p.cds[m] / MOVES[p.slots[m]].cd)), 3); } }
     if (!p.alive) { g.fillStyle = 'rgba(8,10,20,.6)'; g.fillRect(x + 1, y0 + 1, pw - 2, 19); }
   });
+  const B = spirits.find(s => s.boss && s.calm === 0);
+  if (B) { const bw2 = 160, bx2 = W / 2 - bw2 / 2; keyPlate(bx2, 21, bw2, 8); g.fillStyle = '#0e1122'; g.fillRect(bx2 + 3, 24, bw2 - 6, 2); g.fillStyle = '#cfc0fa'; g.fillRect(bx2 + 3, 24, Math.round((bw2 - 6) * Math.max(0, B.hp) / B.max), 2); }
   const U = party[lead]; if (!U) return;
   const bw = 170, bx = W - bw - 4, by = H - 26; keyPlate(bx, by, bw, 22);
   const cap = (k, x, y) => { keyPlate(x, y - 4, 11, 9); txt(k, x + 5.5, y + .5, '#e9e4f2', 'center', 7); };
@@ -648,9 +670,9 @@ function drawHUD() {
   for (const m of [0, 1]) { const mx = bx + 4 + m * (bw / 2 - 2), cd = U.cds[m]; cap(m ? 'R' : 'E', mx, by + 15.5);
     txt(MOVES[U.slots[m]].name, mx + 15, by + 15.5, cd > 0 ? '#6a6488' : '#e9e4f2', 'left', 7);
     if (cd > 0) txt(Math.ceil(cd) + 's', mx + bw / 2 - 8, by + 15.5, '#6a6488', 'right', 7); }
-  if (banner.t > 0) { const a = Math.max(0, Math.min(1, banner.t * 2, (2.4 - banner.t) * 4)); txt(banner.text, W / 2, 104, '#fff3dc', 'center', 16, a); if (banner.sub) txt(banner.sub, W / 2, 122, '#c8b4ff', 'center', 8, a); }
+  if (banner.t > 0) { const a = Math.max(0, Math.min(1, banner.t * 2, (2.4 - banner.t) * 4)); txt(banner.text, W / 2, 42, '#fff3dc', 'center', 16, a); if (banner.sub) txt(banner.sub, W / 2, 56, '#c8b4ff', 'center', 8, a); }
   // body swap, shown as keycaps only, over the one you're in for the first seconds
-  if (wave === 1 && anim < 8 && U.alive) { const a = Math.min(1, (8 - anim) / 1.2), cx = Math.round(U.x), cy = Math.round(U.y + 12);
+  if (wave === 1 && anim < 8 && U.alive) { const a = Math.min(1, (8 - anim) / 1.2), cx = Math.round(U.x), cy = Math.round(U.y + 18);
     g.globalAlpha = a; keyPlate(cx - 33, cy - 4, 30, 10); keyPlate(cx + 7, cy - 4, 22, 10);
     g.fillStyle = '#c8b4ff'; g.fillRect(cx - 1, cy, 3, 1); g.fillRect(cx - 1, cy - 1, 1, 1); g.fillRect(cx + 1, cy + 1, 1, 1);   // a small swap arrow
     g.globalAlpha = 1; txt('Scroll', cx - 18, cy + .5, '#e9e4f2', 'center', 7, a); txt('Tab', cx + 18, cy + .5, '#e9e4f2', 'center', 7, a); }
@@ -679,15 +701,16 @@ function buildPick() {
   document.getElementById('toLoad').disabled = picks.length < 2;
   document.getElementById('toLoad').textContent = picks.length < 2 ? `Pick ${2 - picks.length} more` : 'Choose moves';
 }
+const LONEXT = {};
 function buildLoad() {
   const box = document.getElementById('loList'); box.innerHTML = '';
   for (const id of ['hero', ...picks]) { const R = ROSTER[id]; if (!loadout[id]) loadout[id] = R.moves.slice(0, 2);
-    const el = document.createElement('div'); el.className = 'lom'; const c = spriteCanvas(id); c.style.width = (R.w * 1.6) + 'px'; c.style.height = (R.h * 1.6) + 'px'; el.appendChild(c);
+    const el = document.createElement('div'); el.className = 'lom'; const c = spriteCanvas(id); c.style.width = (R.w * 2) + 'px'; c.style.height = (R.h * 2) + 'px'; el.appendChild(c);
     const right = document.createElement('div'); right.innerHTML = `<h3>${R.name}</h3><div class="slip">Q · ${R.slip.name}: ${R.slip.desc}</div>`;
     const chips = document.createElement('div'); chips.className = 'chips';
     for (const mid of R.moves) { const M = MOVES[mid], i = loadout[id].indexOf(mid), b = document.createElement('button'); b.className = 'chip' + (i >= 0 ? ' on' : '');
       b.innerHTML = `${i >= 0 ? `<span class="k">${i === 0 ? 'E' : 'R'}</span>` : ''}${M.name}<i>${M.desc} · ${M.cd}s</i>`;
-      b.onclick = () => { const L = loadout[id]; if (L.includes(mid)) return; L.shift(); L.push(mid); buildLoad(); };
+      b.onclick = () => { const L = loadout[id]; if (L.includes(mid)) return; const s = LONEXT[id] = 1 - (LONEXT[id] ?? 0); L[s] = mid; buildLoad(); };   // fills R, then E, then R...
       chips.appendChild(b); }
     right.appendChild(chips); el.appendChild(right); box.appendChild(el); }
 }
@@ -713,4 +736,4 @@ addEventListener('resize', fit); fit();
 loadAll(() => { bakeSpirits(); buildPick(); requestAnimationFrame(frame); });
 // test hooks for the checker
 window.__dg = {get party() { return party; }, get spirits() { return spirits; }, get wave() { return wave; }, get mode() { return mode; }, get lead() { return lead; },
-  pick(ids) { picks = ids; for (const id of ['hero', ...ids]) loadout[id] = ROSTER[id].moves.slice(0, 2); startRun(); }, swapTo, keys, pressed, useMove, AUTO};
+  pick(ids) { picks = ids; for (const id of ['hero', ...ids]) loadout[id] = ROSTER[id].moves.slice(0, 2); startRun(); }, swapTo, keys, pressed, useMove, AUTO, setWave(n) { wave = n - 1; spirits.length = 0; spawnQ = []; nextWave(false); }};
