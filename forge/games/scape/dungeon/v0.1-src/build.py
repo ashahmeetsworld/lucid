@@ -3,7 +3,7 @@
 import base64, json, os, sys
 D = os.path.dirname(os.path.abspath(__file__))
 A = {}
-for n in ('hero', 'punch', 'ranger', 'room', 'controller', 'striker', 'mender', 'breaker', 'trickster'):
+for n in ('hero', 'punch', 'ranger', 'room', 'poolmask', 'pillar0', 'pillar1', 'pillar2', 'pillar3', 'controller', 'striker', 'mender', 'breaker', 'trickster'):
     A[n] = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(D, n + '.png'), 'rb').read()).decode()
 html = open(os.path.join(D, 'page.html')).read()
 js = open(os.path.join(D, 'game.js')).read()

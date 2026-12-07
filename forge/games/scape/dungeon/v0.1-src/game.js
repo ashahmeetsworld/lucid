@@ -7,23 +7,37 @@
 // =====================================================================================================================
 'use strict';
 const W = 448, H = 304;
-const cv = document.getElementById('c'), g = cv.getContext('2d');
-g.imageSmoothingEnabled = false;
+const cv = document.getElementById('c'), hg = cv.getContext('2d');            // the screen canvas (whole-number scale, crisp text)
+const low = document.createElement('canvas'); low.width = W; low.height = H;
+const g = low.getContext('2d'); g.imageSmoothingEnabled = false;                // the world, drawn at true pixel size
+let SC = 2, DPR = 1, TEXTQ = [];
 const IMG = {};
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), hyp = Math.hypot;
+// ---- pixel-true shapes: every ring, disc and line lands on whole pixels (no smooth gradients) ----------------------------------
+function pixEllipse(x, y, rx, ry, col, a0 = 0, a1 = 6.2832) { x = Math.round(x); y = Math.round(y); g.fillStyle = col;
+  const n = Math.max(16, Math.round((rx + ry) * 2.4)); let lx = 1e9, ly = 1e9;
+  for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n, px = x + Math.round(Math.cos(a) * rx), py = y + Math.round(Math.sin(a) * ry); if (px === lx && py === ly) continue; lx = px; ly = py; g.fillRect(px, py, 1, 1); } }
+function pixDisc(x, y, rx, ry, col) { x = Math.round(x); y = Math.round(y); ry = Math.max(1, Math.round(ry)); g.fillStyle = col;
+  for (let j = -ry; j <= ry; j++) { const hw = Math.round(rx * Math.sqrt(Math.max(0, 1 - (j / (ry + .5)) ** 2))); g.fillRect(x - hw, y + j, hw * 2 + 1, 1); } }
+function glow(x, y, r, rgb, a) { for (let b = 3; b >= 1; b--) pixDisc(x, y, r * b / 3, r * b / 3 * .62, `rgba(${rgb},${a / 2})`); }   // three bands, brightest in the middle
+function pixLine(x0, y0, x1, y1, col) { g.fillStyle = col; const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let i = 0; i <= n; i++) g.fillRect(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), 1, 1); }
 const DIRV = [[0, 1], [0, -1], [-1, 0], [1, 0], [-1, 1], [1, 1], [-1, -1], [1, -1]];
 const DIRS = {'0,1': 0, '0,-1': 1, '-1,0': 2, '1,0': 3, '-1,1': 4, '1,1': 5, '-1,-1': 6, '1,-1': 7};
 function dirOf(dx, dy) { const a = Math.atan2(dy, dx), o = Math.round(a / (Math.PI / 4));
   const v = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]][(o + 8) % 8]; return DIRS[v[0] + ',' + v[1]]; }
 
 // ---- the room: walls, the dream pool, pillar bases ------------------------------------------------------------------------
-const ROOM = {x0: 26, x1: 422, y0: 52, y1: 284};
+const ROOM = {x0: 26, x1: 422, y0: 52, y1: 266};
 const POOL = {x: 236, y: 148, rx: 88, ry: 46};
-const PILLARS = [[96, 104, 7], [360, 102, 7], [78, 211, 7], [380, 218, 7], [308, 94, 9], [146, 248, 10]];
-const inPool = (x, y, pad = 0) => ((x - POOL.x) / (POOL.rx + pad)) ** 2 + ((y - POOL.y) / (POOL.ry + pad * .6)) ** 2 < 1;
+const PILLARS = [[96, 108, 9], [360, 105, 8], [78, 214, 9], [380, 219, 9], [308, 94, 9], [146, 248, 10]];
+const OCCL = [[89, 73, 15, 37], [354, 75, 13, 31], [71, 187, 15, 29], [373, 184, 15, 37]];          // [x, y, w, h] of each column, cut from the room so people pass behind them
+let POOLM = null;                  // the pool's own pixels (1 = water), read from poolmask.png
+const inPoolE = (x, y, pad = 0) => ((x - POOL.x) / (POOL.rx + pad)) ** 2 + ((y - POOL.y) / (POOL.ry + pad * .6)) ** 2 < 1;
+function inPool(x, y, pad = 0) { if (!POOLM || pad < 0) return inPoolE(x, y, pad); const r = Math.max(0, Math.round(pad));
+  for (const [ox, oy] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) { const X = Math.round(x + ox), Y = Math.round(y + oy); if (X >= 0 && Y >= 0 && X < W && Y < H && POOLM[Y * W + X]) return true; } return false; }
 function walkable(x, y) {
   if (x < ROOM.x0 || x > ROOM.x1 || y < ROOM.y0 || y > ROOM.y1) return false;
-  if (inPool(x, y, 2)) return false;
+  if (inPool(x, y, 3)) return false;
   for (const [px, py, r] of PILLARS) if (hyp(x - px, (y - py) * 1.4) < r) return false;
   return true;
 }
@@ -46,7 +60,7 @@ function steer(u, tx, ty) {
 // ---- the party: who they are, how they hit, their dream slip, their move pool (all working names) ---------------------------
 // melee: {reach, arc, dmg, kb, cd}; shot: {spd, dmg, cd, col, slow, pierce}
 const ROSTER = {
-  hero: {name: 'The boy', role: 'Fists. Tap Space for the three-hit combo.', hp: 100, spd: 64, sheet: 'hero', w: 16, h: 28, ox: 8, oy: 27, cols: 6,
+  hero: {name: 'The boy', role: 'Fists. A quick three-hit combo.', hp: 120, spd: 64, sheet: 'hero', w: 16, h: 28, ox: 8, oy: 27, cols: 6,
     melee: {reach: 17, arc: 1.3, dmg: 10, kb: 70, cd: .26}, light: '255,190,120',
     slip: {name: 'Dream slip', desc: 'The world slows and every spirit opens up: your hits land double.'},
     moves: ['spin', 'dashstrike', 'shout', 'wind']},
@@ -58,7 +72,7 @@ const ROSTER = {
     shot: {spd: 190, dmg: 7, cd: .55, col: '168,224,248', slow: 1.4, len: 3, spark: true}, keep: 84, light: '168,224,248',
     slip: {name: 'Frost hour', desc: 'Everything near her nearly stops. Frost spreads off her as she walks.'},
     moves: ['icering', 'blink', 'lance', 'hold']},
-  striker: {name: 'Striker', role: 'Chains. Fast, wide swings.', hp: 95, spd: 70, sheet: 'striker', w: 40, h: 52, ox: 20, oy: 50, cols: 4,
+  striker: {name: 'Striker', role: 'Chains. Fast, wide swings.', hp: 120, spd: 70, sheet: 'striker', w: 40, h: 52, ox: 20, oy: 50, cols: 4,
     melee: {reach: 24, arc: 2.1, dmg: 9, kb: 60, cd: .3}, light: '255,214,120',
     slip: {name: 'Afterimage', desc: 'He moves at double speed and every swing hits twice.'},
     moves: ['whirl', 'uppercut', 'rush', 'stomp']},
@@ -70,7 +84,7 @@ const ROSTER = {
     melee: {reach: 22, arc: 1.6, dmg: 18, kb: 170, cd: .72}, light: '255,170,140', armour: .7,
     slip: {name: 'Stand firm', desc: 'Nothing hurts him, and his hits throw spirits across the room.'},
     moves: ['doorslam', 'shieldup', 'charge', 'quake']},
-  trickster: {name: 'Trickster', role: 'Parasol and cat. Quick pokes, mischief.', hp: 80, spd: 66, sheet: 'trickster', w: 40, h: 52, ox: 20, oy: 50, cols: 4,
+  trickster: {name: 'Trickster', role: 'Parasol and cat. Quick pokes, mischief.', hp: 100, spd: 66, sheet: 'trickster', w: 40, h: 52, ox: 20, oy: 50, cols: 4,
     melee: {reach: 20, arc: 1.2, dmg: 8, kb: 60, cd: .38}, light: '240,150,210',
     slip: {name: 'Nobody here', desc: 'She fades out. Spirits lose her, and her hits leave them muddled.'},
     moves: ['decoy', 'parasol', 'hex', 'swap']},
@@ -116,6 +130,8 @@ function loadAll(done) {
 }
 // the crew sheets are lit for daylight: put them through the same cool underground light as the boy's night sheet
 function tintCrew() {
+  { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(IMG.poolmask, 0, 0); const d = x.getImageData(0, 0, W, H).data;
+    POOLM = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) POOLM[i] = d[i * 4] > 128 ? 1 : 0; }
   for (const k of ['controller', 'striker', 'mender', 'breaker', 'trickster']) {
     const im = IMG[k], c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
     x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgb(196,188,226)'; x.fillRect(0, 0, c.width, c.height);
@@ -162,8 +178,8 @@ try { best = +localStorage.getItem('scape-dungeon-best') || 0; } catch (e) {}
 const later = (t, f) => timers.push({t, f});
 
 function makeUnit(id, i) {
-  const R = ROSTER[id], a = i / 4 * Math.PI * 2;
-  return {id, R, x: 224 + Math.cos(a) * 30, y: 236 + Math.sin(a) * 14, dir: 1, hp: R.hp, max: R.hp, alive: true, atkT: 0, atkAnim: 0, combo: 0, comboT: 0,
+  const R = ROSTER[id], SLOT = [[224, 236], [196, 226], [252, 226], [224, 216]];
+  return {id, R, x: SLOT[i][0], y: SLOT[i][1], wantDir: 1, dirHold: 0, mv: false, dir: 1, hp: R.hp, max: R.hp, alive: true, atkT: 0, atkAnim: 0, combo: 0, comboT: 0,
     cds: [0, 0], slots: loadout[id].slice(), slip: 1, slipOn: false, slipIdle: 0, slipLock: false, flash: 0, inv: 0, dodge: null, dodgeCd: 0,
     walk: 0, moving: false, ward: 0, shield: 0, kx: 0, ky: 0, shotAnim: 0, think: rnd(0, .3), tgt: null, aiMove: rnd(0, 1), downT: 0, punchF: -1};
 }
@@ -177,17 +193,17 @@ function nextWave(first) {
   for (let i = 0; i < n; i++) {
     let k = 'pip'; const r = Math.random();
     if (wave >= 2 && r < .35) k = 'moss';
-    if (wave >= 4 && r > .9) k = 'elder';
+    if (wave >= 4 && r > (wave >= 7 ? .78 : .86)) k = 'elder';
     q.push(k);
   }
   if (wave % 5 === 0) for (let i = 0; i < Math.floor(wave / 5) + 1; i++) q.push('elder');
   spawnQ = q; spawnT = first ? 1.2 : 2.2;
   banner = {t: 2.4, text: 'WAVE ' + wave, sub: wave % 5 === 0 ? 'The elders wake' : first ? 'They rise from the pool' : ''};
-  if (!first) for (const p of party) if (p.alive) p.hp = Math.min(p.max, p.hp + p.max * .2);
+  if (!first) for (const p of party) if (p.alive) p.hp = Math.min(p.max, p.hp + p.max * .3);
 }
-const GATES = [[224, 54, 'door'], [224, 282, 'stairs'], ['pool']];
+const GATES = [[224, 54, 'door'], [224, 272, 'stairs'], ['pool']];
 function spawnOne(k) {
-  const K = KINDS[k], m = 1 + (wave - 1) * .09; let x, y, z = 0, rise = 0;
+  const K = KINDS[k], m = 1 + (wave - 1) * .12; let x, y, z = 0, rise = 0;
   const gate = GATES[Math.floor(Math.random() * 3)];
   if (gate[0] === 'pool') { const a = rnd(0, 6.28), r = rnd(.2, .8); x = POOL.x + Math.cos(a) * POOL.rx * r; y = POOL.y + Math.sin(a) * POOL.ry * r; rise = 1; }
   else { x = gate[0] + rnd(-12, 12); y = gate[1]; }
@@ -281,7 +297,7 @@ function leap(u, dist, blink) {
   for (let k = 0; k < 6; k++) fx.push({k: 'ghost', x: u.x + (x - u.x) * k / 6, y: u.y + (y - u.y) * k / 6, u, t: 0, max: .3});
   u.x = x; u.y = y; u.inv = Math.max(u.inv, .2);
 }
-function heal(p, n) { if (!p.alive) return; p.hp = Math.min(p.max, p.hp + n); floaters.push({x: p.x, y: p.y - 34, text: '+' + Math.round(n), col: '#bdf08a', t: 0}); ring(p.x, p.y - 8, 14, '200,240,130'); }
+function heal(p, n) { if (!p.alive) return; p.hp = Math.min(p.max, p.hp + n); floaters.push({x: p.x + rnd(-6, 6), y: p.y - 34 - floaters.length % 3 * 6, text: '+' + Math.round(n), col: '#bdf08a', t: 0}); ring(p.x, p.y - 8, 14, '200,240,130'); }
 function revive(u) { const p = party.find(q => !q.alive); if (!p) return false; p.alive = true; p.hp = p.max * .4; p.inv = 1.2; ring(p.x, p.y - 10, 24, '255,240,190'); floaters.push({x: p.x, y: p.y - 34, text: 'Back up', col: '#fff3dc', t: 0}); return true; }
 function trap(u) { const [dx, dy] = DIRV[u.dir]; let x = u.x + dx * 30, y = u.y + dy * 22; if (!walkable(x, y)) { x = u.x; y = u.y; } traps.push({x, y, t: 8, r: 18}); }
 function freezeNearest(u, r, t) { const s = nearestSpirit(u.x, u.y, r); if (!s) return; s.frozen = t; s.state = 'recover'; s.t = t; ring(s.x, s.y - s.z - 6, 14, '200,240,255'); hitSpirit(s, 4, 0, 0, 0, {}, u); }
@@ -292,7 +308,7 @@ function sparks(x, y, col, n) { for (let i = 0; i < n; i++) { const a = rnd(0, 6
 function hurtUnit(p, dmg, sx, sy) {
   if (!p.alive || p.inv > 0) return;
   if (p.ward > 0 || p.shield > 0 || (slipOf(p) && p.id === 'breaker')) { ring(p.x, p.y - 12, 12, '255,255,255'); return; }
-  dmg *= (p.R.armour || 1); p.hp -= dmg; p.flash = .14; p.inv = .45; shake = Math.max(shake, p === party[lead] ? .16 : .06);
+  dmg *= (p.R.armour || 1) * Math.min(1.9, .65 + wave * .085); p.hp -= dmg; p.flash = .14; p.inv = .45; shake = Math.max(shake, p === party[lead] ? .16 : .06);
   const n = hyp(p.x - sx, p.y - sy) || 1; p.kx = (p.x - sx) / n * 90; p.ky = (p.y - sy) / n * 70;
   if (p.hp <= 0) { p.hp = 0; p.alive = false; p.slipOn = false; p.downT = 0; ring(p.x, p.y - 8, 20, '180,160,220');
     if (party.every(q => !q.alive)) { mode = 'ending'; later(1.6, gameOver); }
@@ -340,7 +356,8 @@ function useMove(u, m) {
   const s = nearestSpirit(u.x, u.y, 200); if (s && id !== 'hopback' && id !== 'blink') u.dir = dirOf(s.x - u.x, (s.y - u.y) * 1.2);
   if (id === 'blink' || id === 'hopback') { if (s) u.dir = dirOf(s.x - u.x, (s.y - u.y) * 1.2); if (id === 'blink') u.dir = dirOf(u.x - (s ? s.x : u.x - DIRV[u.dir][0]), u.y - (s ? s.y : u.y - DIRV[u.dir][1])); }
   M.fn(u); u.cds[m] = M.cd; u.atkAnim = .22; if (u.id === 'hero') { u.punchT = .3; u.punchDur = .3; u.punchSeq = 'hook'; }
-  floaters.push({x: u.x, y: u.y - (u.R.oy + 8), text: M.name, col: '#fff3dc', t: 0, small: true});
+  let fy = u.y - (u.R.oy + 8); for (const f of floaters) if (Math.abs(f.x - u.x) < 40 && Math.abs((f.y - f.t * 10) - fy) < 9) fy = f.y - f.t * 10 - 9;
+  floaters.push({x: u.x, y: fy, text: M.name, col: '#fff3dc', t: 0, small: true});
   return true;
 }
 
@@ -367,23 +384,31 @@ function allyStep(u, dt) {
   else if (t) {
     const d = hyp(t.x - u.x, (t.y - u.y) * 1.2);
     if (ranged) { if (d < R.keep * .6) { gx = u.x - (t.x - u.x); gy = u.y - (t.y - u.y); want = 0; } else if (d > R.keep * 1.4) { gx = t.x; gy = t.y; want = R.keep; } else { gx = u.x; gy = u.y; want = 999; } }
-    else { gx = t.x; gy = t.y; want = R.melee.reach - 4; }
+    else { const a = party.indexOf(u) * 1.9 + .6; gx = t.x + Math.cos(a) * (R.melee.reach - 6); gy = t.y + Math.sin(a) * (R.melee.reach - 6) * .7; want = 3; }
     if (u.atkT <= 0 && ((ranged && d < 200) || (!ranged && d < R.melee.reach + t.K.r + 2))) basicAttack(u, false);
     else if (u.atkT <= 0 && R.heals && d < 26) basicAttack(u, false);
   } else { // no spirits: walk with the one you're playing, a little behind and to the side
     const i = party.indexOf(u), a = (i + 1) * 2.1; gx = leader.x + Math.cos(a) * 24; gy = leader.y + 8 + Math.sin(a) * 10; want = 6; }
   let dx = 0, dy = 0;
   const dist = hyp(gx - u.x, gy - u.y);
-  if (dist > want + 2 && want !== 999) { const [sx, sy] = steer(u, gx, gy); dx = sx; dy = sy; }
-  // keep a little space from friends
-  for (const p of party) if (p !== u && p.alive) { const ex = u.x - p.x, ey = u.y - p.y, d = hyp(ex, ey); if (d < 14 && d > 0) { dx += ex / d * .6; dy += ey / d * .6; } }
+  if (want === 999) u.mv = false; else if (!u.mv && dist > want + 10) u.mv = true; else if (u.mv && dist < want + 3) u.mv = false;   // dead-zone: no stop-start twitching
+  if (u.mv) { const [sx, sy] = steer(u, gx, gy); dx = sx; dy = sy; }
   const n = hyp(dx, dy);
+  let want_ = u.dir;
   if (n > .2) { const sp = R.spd * .92; moveBy(u, dx / n * sp * dt, dy / n * sp * dt * .9); u.moving = true; u.walk += dt * 8;
-    if (!t || dist > 30) u.dir = dirOf(dx, dy); }
-  else u.moving = false;
-  if (t && !u.moving) u.dir = dirOf(t.x - u.x, (t.y - u.y) * 1.2);
+    want_ = (!t || dist > 30) ? dirOf(dx, dy) : dirOf(t.x - u.x, (t.y - u.y) * 1.2); }
+  else { u.moving = false; if (t) want_ = dirOf(t.x - u.x, (t.y - u.y) * 1.2); }
+  faceToward(u, want_, dt);
 }
 
+// facing only turns once the new heading has held for a moment (attacks still snap it)
+function faceToward(u, d, dt) { if (d === u.dir) { u.dirHold = 0; return; } if (d !== u.wantDir) { u.wantDir = d; u.dirHold = 0; } u.dirHold += dt; if (u.dirHold > .16) { u.dir = d; u.dirHold = 0; } }
+// friends never stand inside each other: a hard push-apart after everyone has moved
+function separate() { const P = party.filter(p => p.alive);
+  for (let it = 0; it < 2; it++) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j]; let ex = b.x - a.x, ey = (b.y - a.y) * 1.6, d = hyp(ex, ey);
+    if (d >= 18) continue; if (d < .01) { ex = 1; ey = 0; d = 1; } const push = (18 - d) / 2, nx = ex / d, ny = ey / d / 1.6;
+    const la = a === party[lead], lb = b === party[lead];            // the body you're in gives way less
+    moveBy(a, -nx * push * (la ? .3 : 1), -ny * push * (la ? .3 : 1)); moveBy(b, nx * push * (lb ? .3 : 1), ny * push * (lb ? .3 : 1)); } }
 function unitStep(u, dt) {
   u.flash -= dt; u.inv -= dt; u.atkT -= dt; u.atkAnim -= dt; u.comboT -= dt; u.shotAnim -= dt; u.ward -= dt; u.shield -= dt; u.dodgeCd -= dt; u.punchT = (u.punchT || 0) - dt; u.swapT = (u.swapT || 0) - dt;
   for (const m of [0, 1]) u.cds[m] = Math.max(0, u.cds[m] - dt);
@@ -419,6 +444,7 @@ function spiritStep(s, dt) {
   const fz = K.float + Math.sin(s.bob) * 1.5;
   if (s.state === 'rise') { s.t -= dt; s.z = s.rise ? fz * (1 - s.t / .8) - 10 * (s.t / .8) : fz; if (s.t <= 0) { s.state = 'idle'; s.t = rnd(.2, .6); } return; }
   s.z += (fz - s.z) * Math.min(1, dt * 6);
+  if (inPool(s.x, s.y, -4)) { const ex = s.x - POOL.x, ey = (s.y - POOL.y) * (POOL.rx / POOL.ry), n = hyp(ex, ey) || 1; s.x += ex / n * 46 * dt; s.y += ey / n * 30 * dt; }   // spirits drift off the pool onto the floor
   if (s.stun > 0) return;
   const T = targetFor(s); s.tgt = T; if (!T) return;
   const dx = T.x - s.x, dy = T.y - s.y, d = hyp(dx, dy) || 1;
@@ -445,7 +471,7 @@ function spiritStep(s, dt) {
           if (p.alive && !s.hitSet.has(p) && hyp(p.x - s.x, (p.y - s.y) * 1.2) < 11 + K.r * .4) { s.hitSet.add(p); hurtUnit(p, K.dmg, s.x, s.y); } } }
       if (s.t <= 0) { s.state = 'recover'; s.t = K.recover; }
       break;
-    case 'recover': if (s.t <= 0) { s.state = 'idle'; s.t = K.cool * rnd(.7, 1.3); } break;
+    case 'recover': if (s.t <= 0) { s.state = 'idle'; s.t = K.cool * rnd(.7, 1.3) / (1 + wave * .05); } break;
   }
   if (s.x < ROOM.x0 || s.x > ROOM.x1) s.x = clamp(s.x, ROOM.x0, ROOM.x1);
 }
@@ -473,6 +499,7 @@ function update(rdt) {
   for (let i = timers.length - 1; i >= 0; i--) { timers[i].t -= wdt; if (timers[i].t <= 0) { const f = timers[i].f; timers.splice(i, 1); f(); } }
   if (mode === 'play' && U && U.alive && !AUTO.on) playerStep(U, pdt);
   for (const p of party) { unitStep(p, p === U ? pdt : adt); if ((p !== U || AUTO.on) && p.alive && mode === 'play') allyStep(p, adt); }
+  separate();
   if (slipping && U.id === 'mender') for (const p of party) if (p.alive) p.hp = Math.min(p.max, p.hp + 7 * rdt);
   if (slipping && U.id === 'controller') for (const s of living()) if (hyp(s.x - U.x, s.y - U.y) < 110) s.slow = Math.max(s.slow, .5);
   decoy.t -= wdt;
@@ -499,16 +526,16 @@ function update(rdt) {
 }
 
 // ---- drawing ----------------------------------------------------------------------------------------------------------------------
+function shadow(x, y, rx) { pixDisc(x, y + 1, rx, 1.4, 'rgba(8,6,20,.45)'); }
 function drawUnit(u) {
   const R = u.R, x = Math.round(u.x), y = Math.round(u.y);
-  if (u.inv > 0 && !u.dodge && !u.dashing && u.alive && Math.floor(anim * 20) % 2 && u.flash <= 0) g.globalAlpha = .55;
-  if (slipOf(u) && u.id === 'trickster') g.globalAlpha = .35;
-  // shadow
-  g.fillStyle = 'rgba(8,6,20,.45)'; g.beginPath(); g.ellipse(x, y + 1, u.id === 'hero' ? 6 : 8, 2.2, 0, 0, 7); g.fill();
+  shadow(x, y, u.id === 'hero' ? 6 : 8);
   if (!u.alive) { // down: lying on the floor, dimmed
     g.save(); g.globalAlpha = .7; g.translate(x, y - 3); g.rotate(-Math.PI / 2);
     g.drawImage(IMG[R.sheet + 'N'], 0, 0, R.w, R.h, -R.oy + 2, -R.ox, R.w, R.h); g.restore(); g.globalAlpha = 1; return;
   }
+  if (u.inv > 0 && !u.dodge && !u.dashing && Math.floor(anim * 20) % 2 && u.flash <= 0) g.globalAlpha = .55;
+  if (slipOf(u) && u.id === 'trickster') g.globalAlpha = .6 + (Math.floor(anim * 8) % 2) * .1;
   let lx = 0, ly = 0; if (u.atkAnim > 0 && !R.shot) { const [dx, dy] = DIRV[u.dir]; lx = Math.round(dx * 2); ly = Math.round(dy * 2); }
   const flash = u.flash > 0;
   if (u.id === 'hero' && u.punchT > 0) {     // the punch sheet: wind-up, extend, impact, recover (the hook rides frame 5)
@@ -519,76 +546,76 @@ function drawUnit(u) {
     let col;
     if (u.id === 'hero') col = u.dodge ? 3 : u.moving ? 2 + (Math.floor(u.walk) % 4) : Math.floor(anim * 1.6) % 2;
     else if (u.id === 'ranger') col = u.shotAnim > 0 ? 6 : u.moving ? 2 + (Math.floor(u.walk) % 4) : Math.floor(anim * 1.2) % 2;
-    else col = u.moving ? Math.floor(u.walk) % 4 : Math.floor(anim * 1.4) % 2 * 2;
+    else col = u.moving ? Math.floor(u.walk) % 4 : 0;
     g.drawImage(IMG[R.sheet + (flash ? 'W' : 'N')], col * R.w, u.dir * R.h, R.w, R.h, x - R.ox + lx, y - R.oy + ly - (u.dodge ? 2 : 0), R.w, R.h);
   }
   g.globalAlpha = 1;
-  if (u.ward > 0 || u.shield > 0 || (slipOf(u) && u.id === 'breaker')) { g.strokeStyle = `rgba(${u.shield > 0 || u.id === 'breaker' ? '255,200,170' : '200,240,130'},${.5 + Math.sin(anim * 10) * .2})`; g.lineWidth = 1; g.beginPath(); g.ellipse(x, y - 12, 12, 16, 0, 0, 7); g.stroke(); }
+  if (u.ward > 0 || u.shield > 0 || (slipOf(u) && u.id === 'breaker')) pixEllipse(x, y - 12, 12, 16, `rgba(${u.shield > 0 || u.id === 'breaker' ? '255,200,170' : '200,240,130'},${Math.floor(anim * 8) % 2 ? .7 : .45})`);
 }
 function drawSpirit(s) {
   const S = SPR[s.k], x = Math.round(s.x), y = Math.round(s.y), zz = Math.round(s.z + Math.sin(s.bob) * 1.2);
   const a = s.calm > 0 ? Math.max(0, 1 - s.calm / 1.1) : 1;
-  // shadow
-  g.fillStyle = `rgba(4,8,10,${.4 * a})`; g.beginPath(); g.ellipse(x, y + 1, 3 + S.gw * .25, 1.6, 0, 0, 7); g.fill();
-  // glow
-  const gl = g.createRadialGradient(x, y - zz - S.gh / 2, 1, x, y - zz - S.gh / 2, S.gw * 1.4);
+  shadow(x, y, 2 + Math.round(S.gw * .25));
   const gc = s.calm > 0 ? '255,230,200' : s.frozen > 0 ? '200,240,255' : s.confuse > 0 ? '240,150,210' : s.K.glow.join(',');
-  gl.addColorStop(0, `rgba(${gc},${.28 * a})`); gl.addColorStop(1, `rgba(${gc},0)`); g.fillStyle = gl; g.fillRect(x - S.gw * 1.5, y - zz - S.gh / 2 - S.gw * 1.5, S.gw * 3, S.gw * 3);
-  let sx = 1, sy = 1; if (s.state === 'windup') { const k = Math.sin(anim * 30) * .5 + .5; sx = 1.1; sy = .88; if (k > .5) g.globalAlpha = a * .8; }
+  g.globalCompositeOperation = 'lighter'; glow(x, y - zz - S.gh / 2, S.gw * 1.3, gc, .16 * a); g.globalCompositeOperation = 'source-over';
+  // wind-up: a one-pixel crouch and a white blink, so the attack reads before it comes
+  const wind = s.state === 'windup', crouch = wind ? 1 : 0, blink = wind && Math.floor(anim * 14) % 2 === 0;
   g.globalAlpha = a * (s.state === 'rise' && s.rise ? Math.min(1, 1.2 - s.t) : 1);
-  const w = Math.round(S.gw * sx), h = Math.round(S.gh * sy);
-  g.drawImage(s.flash > 0 ? S.w : S.n, x - (w >> 1), y - zz - h, w, h);
-  if (s.frozen > 0) { g.fillStyle = 'rgba(200,240,255,.35)'; g.fillRect(x - (w >> 1), y - zz - h, w, h); }
-  if (s.root > 0) { g.strokeStyle = 'rgba(200,240,130,.7)'; g.beginPath(); g.moveTo(x - 4, y); g.lineTo(x - 2, y - zz + 2); g.moveTo(x + 4, y); g.lineTo(x + 2, y - zz + 2); g.stroke(); }
-  if (s.stun > 0) for (let i = 0; i < 3; i++) { const aa = anim * 5 + i * 2.1; g.fillStyle = '#fff3dc'; g.fillRect(Math.round(x + Math.cos(aa) * 6), Math.round(y - zz - h - 3 + Math.sin(aa) * 2), 1, 1); }
+  g.drawImage(s.flash > 0 || blink ? S.w : S.n, x - (S.gw >> 1), y - zz - S.gh + crouch);
+  if (s.frozen > 0) { g.globalAlpha = .4; g.drawImage(S.w, x - (S.gw >> 1), y - zz - S.gh); }
   g.globalAlpha = 1;
-  // small health line once hurt
-  if (s.calm === 0 && s.hp < s.max && s.state !== 'rise') { const bw = Math.max(10, S.gw); g.fillStyle = 'rgba(8,10,20,.8)'; g.fillRect(x - bw / 2 - 1, y - zz - h - 5, bw + 2, 3); g.fillStyle = `rgb(${s.K.glow.join(',')})`; g.fillRect(x - bw / 2, y - zz - h - 4, bw * s.hp / s.max, 1); }
+  if (s.root > 0) { pixLine(x - 4, y, x - 2, y - zz + 2, 'rgba(200,240,130,.8)'); pixLine(x + 4, y, x + 2, y - zz + 2, 'rgba(200,240,130,.8)'); }
+  if (s.stun > 0) for (let i = 0; i < 3; i++) { const aa = anim * 5 + i * 2.1; g.fillStyle = '#fff3dc'; g.fillRect(Math.round(x + Math.cos(aa) * 6), Math.round(y - zz - S.gh - 3 + Math.sin(aa) * 2), 1, 1); }
+  if (s.calm === 0 && s.hp < s.max && s.state !== 'rise') { const bw = Math.max(10, S.gw); g.fillStyle = 'rgba(8,10,20,.8)'; g.fillRect(x - (bw >> 1) - 1, y - zz - S.gh - 5, bw + 2, 3); g.fillStyle = `rgb(${s.K.glow.join(',')})`; g.fillRect(x - (bw >> 1), y - zz - S.gh - 4, Math.round(bw * s.hp / s.max), 1); }
 }
 function drawDecoy() { if (decoy.t <= 0) return; const x = Math.round(decoy.x), y = Math.round(decoy.y), b = Math.floor(anim * 8) % 2;
-  g.fillStyle = 'rgba(8,6,20,.45)'; g.fillRect(x - 3, y, 7, 1);
-  const CAT = ['.k...k.', '.kk.kk.', '.kkkkk.', '.kykyk.', '..kkk..', '.kkkkk.', 'kkkkkkk' + (b ? '' : ''), '.k.k.kk'];
-  CAT.forEach((r, j) => [...r].forEach((c, i) => { if (c === '.') return; g.fillStyle = c === 'y' ? '#e8e060' : '#141018'; g.fillRect(x - 3 + i, y - 8 + j - (b && j < 6 ? 1 : 0), 1, 1); }));
-  g.fillStyle = 'rgba(240,150,210,.5)'; g.fillRect(x - 3, y - 11 - (b ? 1 : 0), 1, 1); g.fillRect(x + 3, y - 12, 1, 1); }
+  shadow(x, y, 3);
+  const CAT = ['.k...k.', '.kk.kk.', '.kkkkk.', '.kykyk.', '..kkk..', '.kkkkk.', 'kkkkkkk', '.k.k.kk'];
+  CAT.forEach((r, j) => [...r].forEach((c, i) => { if (c === '.') return; g.fillStyle = c === 'y' ? '#e8e060' : '#141018'; g.fillRect(x - 3 + i, y - 8 + j - (b && j < 6 ? 1 : 0), 1, 1); })); }
+function drawSlip(U) {   // dream slip: the room tints toward the dream, darker in three bands toward the edges
+  g.fillStyle = 'rgba(70,40,140,.2)'; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(30,14,70,.16)'; const cx = Math.round(U.x), cy = Math.round(U.y - 10);
+  for (const b of [1.05, .85, .68]) { const rx = W * .62 * b, ry = H * .62 * b;
+    for (let y = 0; y < H; y++) { const k = 1 - ((y - cy) / ry) ** 2; if (k <= 0) { g.fillRect(0, y, W, 1); continue; } const hw = Math.round(rx * Math.sqrt(k)); g.fillRect(0, y, Math.max(0, cx - hw), 1); g.fillRect(cx + hw, y, Math.max(0, W - cx - hw), 1); } } }
 function draw() {
+  TEXTQ = [];
   g.save();
   if (shake > 0) g.translate(Math.round(rnd(-2, 2) * shake * 8), Math.round(rnd(-2, 2) * shake * 8));
   g.drawImage(IMG.room, 0, 0);
-  // the pool breathes
-  g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(120,90,200,${.05 + Math.sin(anim * 1.3) * .03})`; g.beginPath(); g.ellipse(POOL.x, POOL.y, POOL.rx * .8, POOL.ry * .75, 0, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over';
-  // warm light around each friend (soft, 'lighter')
   g.globalCompositeOperation = 'lighter';
-  for (const p of party) if (p.alive) { const gl = g.createRadialGradient(p.x, p.y - 6, 2, p.x, p.y - 6, 46); gl.addColorStop(0, `rgba(${p.R.light},.12)`); gl.addColorStop(1, `rgba(${p.R.light},0)`); g.fillStyle = gl; g.fillRect(p.x - 46, p.y - 52, 92, 92); }
+  pixDisc(POOL.x, POOL.y, POOL.rx * .7, POOL.ry * .62, `rgba(120,90,200,${Math.floor(anim * 1.2) % 2 ? .06 : .04})`);   // the pool breathes
+  for (const p of party) if (p.alive) glow(p.x, p.y - 4, 40, p.R.light, .09);                                               // the light each friend carries
   g.globalCompositeOperation = 'source-over';
-  for (const T of traps) { g.strokeStyle = `rgba(255,226,170,${.4 + Math.sin(anim * 6) * .2})`; g.beginPath(); g.ellipse(T.x, T.y, T.r, T.r * .55, 0, 0, 7); g.stroke(); g.fillStyle = '#8a6a44'; g.fillRect(Math.round(T.x) - 3, Math.round(T.y) - 1, 7, 2); }
-  // the one you're in: a ring at the feet
+  for (const T of traps) { pixEllipse(T.x, T.y, T.r, T.r * .55, `rgba(255,226,170,${Math.floor(anim * 6) % 2 ? .7 : .4})`); g.fillStyle = '#8a6a44'; g.fillRect(Math.round(T.x) - 3, Math.round(T.y) - 1, 7, 2); }
   const U = party[lead];
-  if (U && U.alive) { g.strokeStyle = `rgba(242,180,90,${.55 + Math.sin(anim * 4) * .15})`; g.beginPath(); g.ellipse(Math.round(U.x), Math.round(U.y) + 1, 9, 3.4, 0, 0, 7); g.stroke(); }
-  // ghosts under everything
+  if (U && U.alive) pixEllipse(U.x, U.y + 1, 9, 3, `rgba(242,180,90,${Math.floor(anim * 3) % 2 ? .85 : .6})`);           // the one you're in: a ring at the feet
   for (const f of fx) if (f.k === 'ghost') { const R = f.u.R; g.globalAlpha = .35 * (1 - f.t / f.max); g.drawImage(IMG[R.sheet + 'W'], (f.u.id === 'hero' ? 3 : 0) * R.w, f.u.dir * R.h, R.w, R.h, Math.round(f.x) - R.ox, Math.round(f.y) - R.oy, R.w, R.h); g.globalAlpha = 1; }
-  // y-sorted actors
+  // y-sorted: people, spirits, the cat, and the columns (so you pass behind them)
   const items = [];
   for (const p of party) items.push({y: p.alive ? p.y : p.y - 20, d: () => drawUnit(p)});
   for (const s of spirits) items.push({y: s.y, d: () => drawSpirit(s)});
   if (decoy.t > 0) items.push({y: decoy.y, d: drawDecoy});
+  OCCL.forEach(([x, y, w, h], i) => items.push({y: y + h - 2, d: () => g.drawImage(IMG['pillar' + i], x, y)}));
   items.sort((a, b) => a.y - b.y); for (const it of items) it.d();
-  // shots
-  for (const o of shotsL) { if (o.orb) { g.fillStyle = `rgba(${o.col},.35)`; g.beginPath(); g.arc(o.x, o.y, 4, 0, 7); g.fill(); g.fillStyle = '#ffffff'; g.fillRect(Math.round(o.x) - 1, Math.round(o.y) - 1, 2, 2); continue; }
-    const n = hyp(o.vx, o.vy); g.strokeStyle = `rgb(${o.col})`; g.lineWidth = 1; g.beginPath(); g.moveTo(Math.round(o.x) + .5, Math.round(o.y) + .5); g.lineTo(Math.round(o.x - o.vx / n * o.len) + .5, Math.round(o.y - o.vy / n * o.len) + .5); g.stroke(); }
-  // fx
+  for (const o of shotsL) { if (o.orb) { glow(o.x, o.y, 5, o.col, .5); g.fillStyle = '#ffffff'; g.fillRect(Math.round(o.x) - 1, Math.round(o.y) - 1, 2, 2); continue; }
+    const n = hyp(o.vx, o.vy); pixLine(o.x, o.y, o.x - o.vx / n * o.len, o.y - o.vy / n * o.len, `rgb(${o.col})`); }
   for (const f of fx) { const k = f.t / f.max;
-    if (f.k === 'ring') { g.strokeStyle = `rgba(${f.col},${1 - k})`; g.lineWidth = 1; g.beginPath(); const r = f.r0 + (f.r1 - f.r0) * Math.sqrt(k); g.ellipse(f.x, f.y, r, r * .6, 0, 0, 7); g.stroke(); }
-    else if (f.k === 'spark' || f.k === 'star') { g.fillStyle = `rgba(${f.col},${1 - k})`; g.fillRect(Math.round(f.x), Math.round(f.y), 1, 1); }
-    else if (f.k === 'arc') { g.strokeStyle = `rgba(${f.col},${.8 * (1 - k)})`; g.lineWidth = 2; g.beginPath(); g.ellipse(f.x, f.y, f.r * (0.7 + k * .3), f.r * .6 * (0.7 + k * .3), 0, f.a - f.arc / 2, f.a + f.arc / 2); g.stroke(); g.lineWidth = 1; } }
-  // dream slip: the room tints toward the dream
-  if (U && U.slipOn) { g.fillStyle = 'rgba(70,40,140,.22)'; g.fillRect(0, 0, W, H);
-    const gl = g.createRadialGradient(U.x, U.y - 10, 20, U.x, U.y - 10, 260); gl.addColorStop(0, 'rgba(200,180,255,0)'); gl.addColorStop(1, 'rgba(40,20,90,.45)'); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
-  // floaters
-  g.font = '8px "Pixelify Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (const f of floaters) { g.globalAlpha = 1 - Math.max(0, f.t - .6) / .5; const y = Math.round(f.y - f.t * 10); g.fillStyle = '#080a14'; g.fillText(f.text, Math.round(f.x) + 1, y + 1); g.fillStyle = f.col; g.fillText(f.text, Math.round(f.x), y); }
-  g.globalAlpha = 1;
+    if (f.k === 'ring') { const r = f.r0 + (f.r1 - f.r0) * Math.sqrt(k); pixEllipse(f.x, f.y, r, r * .6, `rgba(${f.col},${k < .5 ? 1 : .5})`); }
+    else if (f.k === 'spark' || f.k === 'star') { g.fillStyle = `rgba(${f.col},${k < .6 ? 1 : .5})`; g.fillRect(Math.round(f.x), Math.round(f.y), 1, 1); }
+    else if (f.k === 'arc') { const s = .75 + k * .25, c = `rgba(${f.col},${k < .5 ? .9 : .45})`; pixEllipse(f.x, f.y, f.r * s, f.r * .6 * s, c, f.a - f.arc / 2, f.a + f.arc / 2); pixEllipse(f.x, f.y, f.r * s - 1, f.r * .6 * s - 1, c, f.a - f.arc / 2, f.a + f.arc / 2); } }
+  if (U && U.slipOn) drawSlip(U);
+  for (const f of floaters) { const a = 1 - Math.max(0, f.t - .6) / .5; txt(f.text, Math.round(f.x), Math.round(f.y - f.t * 10), f.col, 'center', 7, a); }
   g.restore();
   drawHUD();
+  present();
+}
+// the low-res world goes up at a whole-number scale; text is drawn at the screen's own resolution so it stays sharp
+function present() {
+  const k = SC * DPR; hg.imageSmoothingEnabled = false; hg.drawImage(low, 0, 0, W * k, H * k);
+  hg.textBaseline = 'middle';
+  for (const T of TEXTQ) { hg.globalAlpha = T.a; hg.font = `${T.size === 16 ? 600 : 400} ${Math.round(T.size * k)}px "Pixelify Sans", sans-serif`; hg.textAlign = T.align;
+    hg.fillStyle = '#080a14'; hg.fillText(T.s, (T.x + .6) * k, (T.y + .6) * k); hg.fillStyle = T.col; hg.fillText(T.s, T.x * k, T.y * k); }
+  hg.globalAlpha = 1;
 }
 function keyPlate(x, y, w, h) {   // the game's keycap language: dark edge, light rim, navy face, a darker base lip
   g.fillStyle = '#080a14'; g.fillRect(x - 1, y, w + 2, h + 2); g.fillRect(x, y - 1, w, h + 4);
@@ -597,43 +624,36 @@ function keyPlate(x, y, w, h) {   // the game's keycap language: dark edge, ligh
   g.fillStyle = '#2c3254'; g.fillRect(x + w - 1, y + 1, 1, h - 2); g.fillRect(x + 1, y + h - 2, w - 2, 1);
   g.fillStyle = '#161a30'; g.fillRect(x + 1, y + 1, w - 2, h - 3);
 }
-function txt(s, x, y, col = '#e9e4f2', align = 'left', size = 8) { g.font = `${size}px "Pixelify Sans", sans-serif`; g.textAlign = align; g.textBaseline = 'middle'; g.fillStyle = '#080a14'; g.fillText(s, x + 1, y + 1); g.fillStyle = col; g.fillText(s, x, y); }
+function txt(s, x, y, col = '#e9e4f2', align = 'left', size = 8, a = 1) { TEXTQ.push({s, x, y, col, align, size, a}); }
 function drawHUD() {
-  // wave + calmed, top centre
-  keyPlate(W / 2 - 40, 4, 80, 13); txt('WAVE ' + wave, W / 2 - 34, 10.5, '#fff3dc'); txt(calmed + ' calmed', W / 2 + 34, 10.5, '#9a94b4', 'right');
-  // party plates, bottom left: portrait, health, slip meter
-  const n = party.length, pw = 64, gap = 4, x0 = 4, y0 = H - 26;
+  keyPlate(W / 2 - 42, 4, 84, 13); txt('WAVE ' + wave, W / 2 - 36, 10.5, '#fff3dc'); txt(calmed + ' calmed', W / 2 + 36, 10.5, '#9a94b4', 'right');
+  const pw = 64, gap = 4, x0 = 4, y0 = H - 26;
   party.forEach((p, i) => { const x = x0 + i * (pw + gap), on = i === lead, R = p.R;
     keyPlate(x, y0, pw, 22);
     if (on) { g.fillStyle = '#f2b45a'; g.fillRect(x, y0 - 2, pw, 1); }
-    // head crop from the front frame
     const hh = 13, hw = 14, sx = R.id === 'hero' ? 1 : Math.round(R.w / 2 - 7), sy = R.id === 'hero' ? 0 : R.h - 2 - (R.id === 'ranger' ? 32 : headTop(p.id));
     g.save(); g.beginPath(); g.rect(x + 2, y0 + 2, 15, 16); g.clip(); g.globalAlpha = p.alive ? 1 : .35;
     g.drawImage(IMG[R.sheet + 'N'], sx, R.id === 'ranger' ? 2 : sy, hw, hh, x + 3, y0 + 3, hw, hh); g.restore(); g.globalAlpha = 1;
     txt(String(i + 1), x + 3, y0 + 16, on ? '#f2b45a' : '#6a6488', 'left', 7);
-    // health
     g.fillStyle = '#0e1122'; g.fillRect(x + 20, y0 + 4, pw - 24, 4); g.fillStyle = p.alive ? (p.hp / p.max < .3 ? '#e0483e' : '#bde08a') : '#2c3254'; g.fillRect(x + 20, y0 + 4, Math.round((pw - 24) * p.hp / p.max), 4);
-    // slip meter
     g.fillStyle = '#0e1122'; g.fillRect(x + 20, y0 + 10, pw - 24, 2); g.fillStyle = p.slipOn ? '#ffffff' : '#a890e8'; g.fillRect(x + 20, y0 + 10, Math.round((pw - 24) * p.slip), 2);
-    // two move pips
     for (const m of [0, 1]) { const ready = p.cds[m] <= 0, bx = x + 20 + m * 20; g.fillStyle = ready && p.alive ? '#f2b45a' : '#2c3254'; g.fillRect(bx, y0 + 15, 17, 3); if (!ready) { g.fillStyle = '#6a6488'; g.fillRect(bx, y0 + 15, Math.round(17 * (1 - p.cds[m] / MOVES[p.slots[m]].cd)), 3); } }
-    if (!p.alive) txt('down', x + pw / 2 + 8, y0 + 11, '#9a94b4', 'center', 7);
+    if (!p.alive) { g.fillStyle = 'rgba(8,10,20,.6)'; g.fillRect(x + 1, y0 + 1, pw - 2, 19); }
   });
-  // the body you're in: its slip and its two moves, bottom right
   const U = party[lead]; if (!U) return;
   const bw = 170, bx = W - bw - 4, by = H - 26; keyPlate(bx, by, bw, 22);
-  const row = (k, label, cd, cdMax, y, hot) => { keyPlate(bx + 4, y - 4, 11, 9); txt(k, bx + 9.5, y, '#e9e4f2', 'center', 7);
-    txt(label, bx + 19, y, cd > 0 ? '#6a6488' : hot ? '#ffffff' : '#e9e4f2', 'left', 7);
-    if (cd > 0) txt(Math.ceil(cd) + 's', bx + bw / 2 - 4, y, '#6a6488', 'right', 7); };
-  row('Q', U.R.slip.name, 0, 0, by + 6, U.slipOn);
-  row('E', MOVES[U.slots[0]].name, U.cds[0], MOVES[U.slots[0]].cd, by + 15.5);
-  const r2x = bx + bw / 2 + 2; keyPlate(r2x, by + 11.5, 11, 9); txt('R', r2x + 5.5, by + 15.5, '#e9e4f2', 'center', 7);
-  txt(MOVES[U.slots[1]].name, r2x + 15, by + 15.5, U.cds[1] > 0 ? '#6a6488' : '#e9e4f2', 'left', 7);
-  if (U.cds[1] > 0) txt(Math.ceil(U.cds[1]) + 's', bx + bw - 4, by + 15.5, '#6a6488', 'right', 7);
+  const cap = (k, x, y) => { keyPlate(x, y - 4, 11, 9); txt(k, x + 5.5, y + .5, '#e9e4f2', 'center', 7); };
+  cap('Q', bx + 4, by + 6); txt(U.R.slip.name, bx + 19, by + 6, U.slipOn ? '#ffffff' : '#c8b4ff', 'left', 7);
   txt(U.R.name, bx + bw - 4, by + 6, '#f2b45a', 'right', 7);
-  // wave banner
-  if (banner.t > 0) { const a = Math.min(1, banner.t * 2, (2.4 - banner.t) * 4); g.globalAlpha = a; txt(banner.text, W / 2, 112, '#fff3dc', 'center', 16); if (banner.sub) txt(banner.sub, W / 2, 128, '#c8b4ff', 'center', 8); g.globalAlpha = 1; }
-  if (wave === 1 && anim < 9 && party.length) { g.globalAlpha = Math.min(1, (9 - anim) / 1.5); keyPlate(W / 2 - 66, 20, 132, 13); txt('Scroll or Tab to swap body', W / 2, 26.5, '#c8b4ff', 'center', 7); g.globalAlpha = 1; }
+  for (const m of [0, 1]) { const mx = bx + 4 + m * (bw / 2 - 2), cd = U.cds[m]; cap(m ? 'R' : 'E', mx, by + 15.5);
+    txt(MOVES[U.slots[m]].name, mx + 15, by + 15.5, cd > 0 ? '#6a6488' : '#e9e4f2', 'left', 7);
+    if (cd > 0) txt(Math.ceil(cd) + 's', mx + bw / 2 - 8, by + 15.5, '#6a6488', 'right', 7); }
+  if (banner.t > 0) { const a = Math.max(0, Math.min(1, banner.t * 2, (2.4 - banner.t) * 4)); txt(banner.text, W / 2, 104, '#fff3dc', 'center', 16, a); if (banner.sub) txt(banner.sub, W / 2, 122, '#c8b4ff', 'center', 8, a); }
+  // body swap, shown as keycaps only, over the one you're in for the first seconds
+  if (wave === 1 && anim < 8 && U.alive) { const a = Math.min(1, (8 - anim) / 1.2), cx = Math.round(U.x), cy = Math.round(U.y + 12);
+    g.globalAlpha = a; keyPlate(cx - 33, cy - 4, 30, 10); keyPlate(cx + 7, cy - 4, 22, 10);
+    g.fillStyle = '#c8b4ff'; g.fillRect(cx - 1, cy, 3, 1); g.fillRect(cx - 1, cy - 1, 1, 1); g.fillRect(cx + 1, cy + 1, 1, 1);   // a small swap arrow
+    g.globalAlpha = 1; txt('Scroll', cx - 18, cy + .5, '#e9e4f2', 'center', 7, a); txt('Tab', cx + 18, cy + .5, '#e9e4f2', 'center', 7, a); }
 }
 const HEADTOP = {};
 function headTop(id) { // first non-empty row of the front frame, from the bottom
@@ -685,9 +705,10 @@ document.getElementById('again').onclick = startRun;
 document.getElementById('repick').onclick = () => { mode = 'pick'; buildPick(); showScreen('pick'); };
 document.getElementById('resume').onclick = () => { mode = 'play'; showScreen(null); last = performance.now(); };
 document.getElementById('quit').onclick = () => { mode = 'pick'; buildPick(); showScreen('pick'); };
-addEventListener('keydown', e => { if (e.code === 'Escape' && mode === 'paused') { mode = 'play'; showScreen(null); } });
+addEventListener('keydown', e => { if (e.code === 'Escape' && mode === 'paused') { e.stopImmediatePropagation(); pressed.esc = false; keys.esc = true; mode = 'play'; showScreen(null); last = performance.now(); } }, true);
 
-function fit() { const s = Math.max(1, Math.min(innerWidth / W, innerHeight / H)); const k = s >= 2 ? Math.floor(s * 2) / 2 : s; cv.style.width = Math.round(W * k) + 'px'; cv.style.height = Math.round(H * k) + 'px'; }
+function fit() { const s = Math.min(innerWidth / W, innerHeight / H); SC = s >= 1 ? Math.floor(s) : s; DPR = devicePixelRatio || 1;
+  cv.width = Math.round(W * SC * DPR); cv.height = Math.round(H * SC * DPR); cv.style.width = Math.round(W * SC) + 'px'; cv.style.height = Math.round(H * SC) + 'px'; }
 addEventListener('resize', fit); fit();
 loadAll(() => { bakeSpirits(); buildPick(); requestAnimationFrame(frame); });
 // test hooks for the checker
