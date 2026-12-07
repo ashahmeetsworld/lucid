@@ -334,3 +334,8 @@ For the A·M·W OS / Control Room:
 - Demo v0.15 live (artifact RALTnPQQJ9Y3ZgiiQjighX): TV grade on the title menu only, no sound effects, seamless walk-in havens, world-space fireflies, chores teach controls (keycaps only), no "don't go there" lines, 3/4 outlands props, 57 roadside stops (~6 s apart), dream depth grows only in the wild/at night/at the stones, steadier dog + Ranger, two-dogs bug fixed.
 - Story beats v0.1 (draft) + narrative checker r1: forge/games/scape/story/beats/. Narrative QA spec (his question bank + world memory test): forge/games/scape/qa/narrative-qa-v0.1.md.
 - For the A·M·W OS: his rule (7 Dec): every story/world round in Lucid games gets a separate narrative checker using that spec.
+
+## 7 Dec 2026 (AEDT) · Dev Log 3.0 (characters) raw material handed over
+- His call (7 Dec, 5:50 PM): no "home" log (Dev Log 1.0 covers it); logs shouldn't feel like updates of earlier ones, so later upgrades stay unshown and players discover the newest version. Dev Log 3.0 = character designs only (party, Grandma, NPCs), with no names or game context. Dev Log 4.0 = the outlands, after the next build.
+- There: forge/games/scape/devlog/dev-log-3.0/ (source/, art/images, art/clips at true in-game speed, slides.md with draft words for his review, notes.md). A separate checker passed it after fixes (spoiler lines rewritten to visual-only, a tag-like sign removed from one turnaround, static clips dropped).
+- For the A·M·W OS: build the Dev Log 3.0 slides from that folder. Words are drafts; he reviews and approves before posting.
