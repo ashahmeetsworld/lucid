@@ -12,7 +12,7 @@ const CREW = {
 };
 const B_MOVES = {jab1: {dur: .42, live: [.3, .55], reach: 15, kind: 'light', step: 3}, jab2: {dur: .42, live: [.3, .55], reach: 15, kind: 'light', step: 3},
   shove: {dur: .62, live: [.34, .6], reach: 18, kind: 'fin', step: 9}, slam: {dur: .6, live: [.3, .4], kind: 'quake'}};
-const B_COMBO = ['jab1', 'jab2', 'shove'], B_CHARGE = 1.0, R_CHARGE = .7;
+const B_COMBO = ['jab1', 'jab2', 'shove'], B_CHARGE = .95, R_CHARGE = .6;
 const arrows = [];
 function makeCrew(id, x, y) {
   const C = CREW[id];
@@ -43,6 +43,7 @@ function swapTo(step, idx) {
   if (!units[i] || units[i].down || i === lead) return;
   const was = units[lead]; if (was.alt) was.alt.on = false; PIN.punch = false; PIN.tap = false; PIN.was = false; was.ain.was = true;
   lead = i; const p = units[lead]; CAM.glide = .3; p.ain.punch = false;
+  if (keys.slip) { if (p.alt) p.alt.lock = true; if (p === BOY) slip.lock = true; }
   for (let k = 0; k < 10; k++) { const a = k / 10 * 6.28; fx.push({k: 'star', x: p.x + Math.cos(a) * 10, y: p.y - 14 + Math.sin(a) * 8, vx: Math.cos(a) * 14, vy: Math.sin(a) * 9 - 6, t: 0, max: .4, col: '214,196,255'}); }
 }
 // the attack button, read the same way for the player and for a friend on their own
@@ -74,6 +75,7 @@ function strike(u, s, kind) {
   else if (!heavy && kind !== 'fin' && s.state !== 'dazed') { s.state = 'hurt'; s.t = .4; s.backAfter = .35; }
   hero = prev; return true;
 }
+function fizzle(x, y) { for (let k = 0; k < 5; k++) puff(x + rnd(-3, 3), y, rnd(-16, 16), rnd(-18, -4), 'rgba(206,196,180,A)', 0, 0, .35, 1); }
 function calmIt(s) { s.state = 'calm'; s.calmT = .7; shakeT = Math.max(shakeT, .12); stats.calmed++; toks.delete(s);
   for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2; puff(s.x, s.y - s.z - 5, Math.cos(a) * 70, Math.sin(a) * 40, i % 2 ? 'rgba(255,236,200,A)' : 'rgba(255,190,210,A)', 0, 0, .9, 1); } }
 function gainAlt(u) { if (u.alt && !u.alt.on) u.alt.meter = Math.min(1, u.alt.meter + .08); }
@@ -89,15 +91,16 @@ function altStep(u, rdt) {
 // ---- the Breaker ------------------------------------------------------------------------------------------------------------
 function breakerStep(u, dt) {
   const [press, down_] = readBtn(u, dt);
-  u.comboT = Math.max(0, u.comboT - dt); u.buf = Math.max(0, u.buf - dt);
-  if (press) u.buf = .3;
+  u.comboT = Math.max(0, u.comboT - dt); u.buf = Math.max(0, u.buf - dt); if (u.buf <= 0) u.bufN = 0;
+  if (press) { u.buf = .45; u.bufN = Math.min(2, (u.bufN || 0) + 1); }
   if (u.down || u.dodge) { u.chg = null; return; }
   if (u.chg != null) {                                                                     // the door goes up over his head
-    u.chg += dt; if (u.chg >= B_CHARGE && !u.charged) { u.charged = true; ring(u.x, u.y - 44, 8, '255,236,190', 1); }
-    if (!down_) { const go = u.charged; u.chg = null; u.charged = false; if (go) startB(u, 'slam'); }
+    u.chg += dt; if (u.chg >= B_CHARGE && !u.charged) { u.charged = true; ring(u.x, u.y - 56, 8, '255,236,190', 1); }
+    if (!down_) { const go = u.charged; u.chg = null; u.charged = false; if (go) startB(u, 'slam'); else fizzle(u.x, u.y - 40); }
     return; }
   if (u.atk) {
     const M = B_MOVES[u.atk.m], before = u.atk.t; u.atk.t += dt / M.dur; const t = u.atk.t;
+    if (u.bufN && (u.atk.m === 'jab1' || u.atk.m === 'jab2') && u.atk.hit && t > M.live[1] + .08) u.atk.t = 1;
     if (M.step && t < .5) { const [dx, dy] = DIRV[u.dir], k = Math.min(.5, t) - Math.min(.5, before); moveBy2(u, dx * M.step * k * 2, dy * M.step * k * 1.6); }
     if (!u.atk.hit && t >= M.live[0] && t <= M.live[1]) {
       if (u.atk.m === 'slam') { u.atk.hit = true; quake(u); }
@@ -106,13 +109,13 @@ function breakerStep(u, dt) {
         if (hits.length) { u.atk.hit = true; for (const s of u.atk.m === 'shove' ? hits : hits.slice(0, 1)) strike(u, s, M.kind); } } }
     if (t >= 1) { const m = u.atk.m; u.atk = null;
       if (m === 'jab1' || m === 'jab2') { if (u.broke) { u.combo = 0; } else { u.combo = B_COMBO.indexOf(m) + 1; u.comboT = .45; } } else { u.combo = 0; u.comboT = 0; }
-      if (down_ && u.held > .15 && !u.broke) { u.chg = 0; u.charged = false; return; }
-      if (u.buf > 0 && u.combo) startB(u, B_COMBO[u.combo]); }
+      if (down_ && u.held > .15 && !u.broke && !u.bufN) { u.chg = u.held; u.charged = false; return; }
+      if (u.buf > 0 && u.bufN && u.combo) startB(u, B_COMBO[u.combo]); }
     return; }
-  if (u.buf > 0) { const i = u.comboT > 0 ? u.combo : 0; u.comboT = 0; startB(u, B_COMBO[i]); }
-  else if (down_ && u.held > .22) { u.chg = 0; u.charged = false; }
+  if (u.buf > 0 && u.bufN && !(down_ && u.held > .22)) { const i = u.comboT > 0 ? u.combo : 0; u.comboT = 0; startB(u, B_COMBO[i]); }
+  else if (down_ && u.held > .22) { u.chg = u.held; u.charged = false; u.bufN = 0; u.buf = 0; }
 }
-function startB(u, m) { u.atk = {m, t: 0, hit: false}; u.buf = 0; u.broke = false;
+function startB(u, m) { u.atk = {m, t: 0, hit: false}; u.bufN = Math.max(0, (u.bufN || 0) - 1); if (!u.bufN) u.buf = 0; u.broke = false;
   const s = nearestSpirit(u.x, u.y, m === 'slam' ? 0 : 40); if (s) u.dir = dirOf(s.x - u.x, (s.y - u.y) * 1.2); }
 function quake(u) {                                                                         // the slam: a ring-wide shockwave through the floor
   const R = 58; shakeT = Math.max(shakeT, isLead(u) ? .35 : .12); hitstop = Math.max(hitstop, .08);
@@ -126,9 +129,10 @@ function rangerStep(u, dt) {
   u.cd = Math.max(0, u.cd - dt); u.shotAnim = Math.max(0, u.shotAnim - dt);
   if (u.down || u.dodge) { u.chg = null; return; }
   if (u.chg != null) { u.chg += dt; if (u.chg >= R_CHARGE && !u.charged) { u.charged = true; ring(u.x + DIRV[u.dir][0] * 8, u.y - 16, 6, '255,236,190', 1); }
-    if (!down_) { const go = u.charged; u.chg = null; u.charged = false; if (go) loose(u, 3); } return; }
-  if (press && u.cd <= 0) { loose(u, 1); u.cd = isLead(u) ? .16 : .9; }
-  else if (down_ && u.held > .2) { u.chg = 0; u.charged = false; }
+    if (!down_) { const go = u.charged; u.chg = null; u.charged = false; if (go) loose(u, 3); else fizzle(u.x + DIRV[u.dir][0] * 8, u.y - 16); } return; }
+  if (press) u.rbuf = .25; else u.rbuf = Math.max(0, (u.rbuf || 0) - dt);
+  if (u.rbuf > 0 && u.cd <= 0) { loose(u, 1); u.rbuf = 0; u.cd = isLead(u) ? .12 : .9; }
+  else if (down_ && u.held > .2) { u.chg = u.held; u.charged = false; u.rbuf = 0; }
 }
 function loose(u, n) {
   const home = u.alt.on, t0 = home ? nearestSpirit(u.x, u.y, 260) : null;
@@ -215,26 +219,35 @@ function drawCrew(u) {
   if (u.id === 'ranger') {
     const col = u.chg != null || u.shotAnim > 0 ? 6 : u.dodge ? 3 : u.moving ? 2 + (Math.floor(u.walk) % 4) : Math.floor(anim * 1.2) % 2;
     if (u.chg != null) { const [dx] = DIRV[u.dir], k = Math.min(1, u.chg / R_CHARGE); stepGlow(x + (dx || 1) * 8, y - 16, 3, 3, u.charged ? '255,214,140' : '255,180,110', .3 + .4 * k); }
+    if (u.alt.on) { crewG.clearRect(0, 0, 40, 52); crewG.drawImage(wsheet, col * W_, u.dir * H_, W_, H_, 0, 0, W_, H_); crewG.globalCompositeOperation = 'source-in';
+      crewG.fillStyle = Math.floor(anim * 6) % 2 ? 'rgb(255,190,90)' : 'rgb(255,222,150)'; crewG.fillRect(0, 0, 40, 52); crewG.globalCompositeOperation = 'source-over';
+      for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) g.drawImage(crewC, x - ox + a, y - oy + b); }
     g.drawImage(fl ? wsheet : sheet, col * W_, u.dir * H_, W_, H_, x - ox, y - oy, W_, H_);
-    if (u.alt.on) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .25 + .1 * Math.sin(anim * 12); g.drawImage(wsheet, col * W_, u.dir * H_, W_, H_, x - ox, y - oy, W_, H_); g.globalCompositeOperation = 'source-over'; }
     g.globalAlpha = 1; return; }
   // the Breaker: body + the car door, posed for each move
   const [dx, dy] = DIRV[u.dir], D = META.door[u.dir], dimg = IMG['door_' + D.img], dW = IMG['door_' + D.img + 'W'];
-  let fx_ = 0, fy_ = 0, bx = 0, by = 0, raised = false;
-  if (u.chg != null) { const k = Math.min(1, u.chg / .25); fy_ = -30 * k; raised = k > .4; if (u.charged) fx_ = Math.floor(anim * 30) % 2; }
+  let fx_ = 0, fy_ = 0, bx = 0, by = 0, raised = false, cen = 0, flat = 0, sq = 0;
+  if (u.chg != null) { const k = Math.min(1, u.chg / .22); fy_ = -24 * k; cen = k; raised = k > .3; if (u.charged) fy_ -= Math.floor(anim * 30) % 2; }
   else if (u.atk) { const t = u.atk.t, m = u.atk.m;
-    if (m === 'slam') { if (t < .3) { const k = t / .3; fy_ = -30 + 34 * k * k + dy * 6 * k; fx_ = dx * 8 * k; raised = fy_ < -10; by = k > .7 ? 1 : 0; } else { fy_ = 4 + dy * 6; fx_ = dx * 8; by = t < .6 ? 1 : 0; } }
+    if (m === 'slam') { if (t < .3) { const k = t / .3; fy_ = -24 - 4 * Math.sin(k * 3.1) + 30 * k * k; cen = 1 - k * .5; raised = k < .75; by = k > .7 ? 1 : 0; }
+      else { flat = 1; cen = .5; sq = t < .45 ? 2 : t < .6 ? 1 : 0; by = sq; } }
     else { const L0 = B_MOVES[m].live[0], k = t < L0 ? -.35 * (t / L0) : t < .62 ? 1 : 1 - (t - .62) / .38, dist = m === 'shove' ? 9 : 7;
       fx_ = Math.round(dx * dist * k); fy_ = Math.round(dy * dist * .7 * k); if (m === 'shove' && k > 0) { bx = dx * 2; by = dy; } } }
-  const col = u.moving ? Math.floor(u.walk) % 4 : 0, bxp = x - ox + bx, byp = y - oy + by - (u.dodge ? 2 : 0), dxp = x - ox + D.x + Math.round(fx_), dyp = y - oy + D.y + Math.round(fy_);
-  const under = D.under && !raised;
+  const col = u.moving ? Math.floor(u.walk) % 4 : 0, bxp = x - ox + bx, byp = y - oy + by - (u.dodge ? 2 : 0);
+  const cxp = x - Math.round(dimg.width / 2) - ox, dxp = Math.round((x - ox + D.x) * (1 - cen) + (cxp + ox) * cen + fx_), dyp = y - oy + D.y + Math.round(fy_);
+  const under = D.under && !raised && !u.atk && u.chg == null;
   if (u.alt.on) {                                                                            // Beast mode: a hot red rim round his body, pulsing
     crewG.clearRect(0, 0, 40, 52); crewG.drawImage(wsheet, col * W_, u.dir * H_, W_, H_, 0, 0, W_, H_); crewG.globalCompositeOperation = 'source-in';
     crewG.fillStyle = Math.floor(anim * 8) % 2 ? 'rgb(255,70,50)' : 'rgb(255,140,90)'; crewG.fillRect(0, 0, 40, 52); crewG.globalCompositeOperation = 'source-over';
     for (const [a, c] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) g.drawImage(crewC, bxp + a, byp + c); }
-  if (under) g.drawImage(fl ? dW : dimg, dxp, dyp);
-  g.drawImage(fl ? wsheet : sheet, col * W_, u.dir * H_, W_, H_, bxp, byp, W_, H_);
-  if (!under) g.drawImage(fl ? dW : dimg, dxp, dyp);
+  if (flat) { const fw = Math.max(dimg.width, 14) + 2, fxp = x - (fw >> 1) + dx * 9, fyp = Math.round(u.y) + dy * 6 - 3;
+    g.fillStyle = 'rgba(4,6,10,.4)'; g.fillRect(fxp, fyp + 4, fw, 2); g.drawImage(fl ? IMG.door_faceW : IMG.door_face, 0, 0, 14, 13, fxp, fyp, fw, 5); }
+  else if (under) g.drawImage(fl ? dW : dimg, dxp, dyp);
+  if (sq) { g.drawImage(fl ? wsheet : sheet, col * W_, u.dir * H_, W_, H_, bxp - 1, byp + sq, W_ + 2, H_ - sq); }
+  else g.drawImage(fl ? wsheet : sheet, col * W_, u.dir * H_, W_, H_, bxp, byp, W_, H_);
+  if (raised && !flat) { const sy = byp + 22, dl = dxp + 1, dr = dxp + dimg.width - 2, dby = dyp + dimg.height - 2;
+    for (const [sx, ex] of [[x - 7, dl], [x + 6, dr]]) { pixLine(sx, sy, ex, dby, '#14101a'); pixLine(sx + (sx < x ? 1 : -1), sy, ex + (sx < x ? 1 : -1), dby, '#c8403c'); } }
+  if (!under && !flat) g.drawImage(fl ? dW : dimg, dxp, dyp);
 
   if (u.atk && u.atk.m !== 'slam' && u.atk.t > B_MOVES[u.atk.m].live[0] && u.atk.t < .6) {      // a short speed tick off the door's leading edge
     g.fillStyle = 'rgba(255,240,206,.8)'; const ex = dxp + dimg.width / 2 + dx * 9, ey = dyp + dimg.height / 2 + dy * 7;

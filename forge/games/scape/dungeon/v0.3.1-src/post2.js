@@ -94,6 +94,7 @@ function update(rdt) {
     let ix = 0, iy = 0, run = false;
     if (me && mode === 'play') { ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); iy = (keys.down ? 1 : 0) - (keys.up ? 1 : 0); run = !!keys.run; }
     else if (!u.down && mode === 'play' && ws > 0) [ix, iy] = allyAI(u, udt);
+    if (!me && ws === 0) continue;
     hero = u;
     if (u === BOY) { IN = me ? PIN : u.ain; attackStep(rdt, udt, ix, iy); graceStep(udt); IN = PIN; }
     else { if (u.id === 'breaker') breakerStep(u, udt); else rangerStep(u, udt); altStep(u, rdt); }
@@ -211,7 +212,7 @@ function draw() {
     g.globalAlpha = 1; } }
   // Target mode: a small amber mark under the spirit his next arrow will find
   if (Ld.id === 'ranger' && Ld.alt.on) { const t = nearestSpirit(Ld.x, Ld.y, 260); if (t) { const x = Math.round(t.x), y = Math.round(t.y) + 3, b = Math.floor(anim * 6) % 2;
-    g.fillStyle = '#ffce78'; for (const [a, c] of [[-5 - b, 0], [4 + b, 0], [0, -2], [0, 2]]) g.fillRect(x + a, y + c, a ? 2 : 1, 1); } }
+    pixEllipse(x, y, 6 + b, 2, '#ffce78'); g.globalAlpha = .5; pixEllipse(x, y, 3, 1, '#ffce78'); g.globalAlpha = 1; } }
   drawParts(); drawFx(false);
   dreamOverlay(); altOverlay();
   if (pipQ.length) { const placed = []; for (const q of pipQ) drawPips(...q, placed); pipQ.length = 0; }
@@ -262,8 +263,8 @@ function altMeter(x, y, u) {   // the crew's Altered-state meter, in the dream m
 function altOverlay() {
   const u = units[lead]; if (!u.alt || !u.alt.on) return;
   const red = u.id === 'breaker', cx = Math.round(u.x), cy = Math.round(u.y - 10);
-  g.fillStyle = red ? 'rgba(120,20,10,.16)' : 'rgba(10,8,4,.3)';
-  for (const b of red ? [1.1, .95] : [.95, .8, .66]) { const rx = VW * .62 * b, ry = VH * .62 * b;
+  g.fillStyle = red ? 'rgba(120,20,10,.16)' : 'rgba(10,8,4,.16)';
+  for (const b of red ? [1.1, .95] : [1.0, .92, .85, .78]) { const rx = VW * .62 * b, ry = VH * .62 * b;
     for (let y = Math.max(0, Math.floor(CAM.y)); y < Math.min(H, CAM.y + VH + 1); y++) { const q = 1 - ((y - cy) / ry) ** 2; if (q <= 0) { g.fillRect(0, y, W, 1); continue; }
       const hw = Math.round(rx * Math.sqrt(q)); g.fillRect(0, y, Math.max(0, cx - hw), 1); g.fillRect(cx + hw, y, Math.max(0, W - cx - hw), 1); } }
 }
