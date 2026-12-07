@@ -359,3 +359,11 @@ For the A·M·W OS:
 - Quality loop: 3 separate checker rounds with a glitch pass (overlap, stacking, jitter, walk-in-place). Round 3 items fixed after. Known open: the pixel font's 5 reads a bit like S; crew have no attack frames yet (they lunge a step).
 - Sources: forge/games/scape/dungeon/v0.1-src/ (build.py).
 - For the A·M·W OS: nothing new beyond the above.
+
+## 2026-12-08 03:58 AEDT · Scape sound: real recordings, the "ear", his picks, handover v1.0
+- His ask (7 Dec): the code-made sounds were "high pitched, squeaky, distorted", not warm. He wants real sounds, an AI "ear" to compare against his references, music zoned by area and plot, footsteps by ground, everything subtle ("just enough", ASMR-like).
+- Built: the ear v0.2 (a sound-recognition model + warmth and noise measures) in forge/games/scape/sound/ear/. His three reference songs were measured on his PC; only the numbers are stored (refs/). Music is now played by real recorded piano and nylon guitar (Meta Open Sound, CC0). Ambience and footsteps are real recordings (Oculus Audio Pack 01, CC BY 4.0, credit required) plus CC0 fire and crickets.
+- His picks (7 Dec, 3:52 AM AEDT): ranch home in Eb major on days 1-2, then A minor on day 3 ("musical foreshadowing for a shift"); haven v0.4; dream v0.4 for the deep, psychedelic late game; dream in G# major for gentle, dream-adjacent moments. Scene mix and levels: "perfect spot on". Taste: simple chords, not jazzy.
+- Handover v1.0 (files + WIRING.md): forge/games/scape/sound/handover-v1.0/. Sent to the Act 1 build to drop in.
+- Sound test page: https://claude.ai/artifact/63C7i3NHbhXC1z6tde2rmc
+- For the A·M·W OS: Lucid credits must carry "Oculus Audio Pack 01 by Oculus VR, LLC, CC BY 4.0". The listening ear can be reused by any Lucid game (forge/games/scape/sound/ear/README.md).
