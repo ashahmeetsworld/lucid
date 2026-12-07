@@ -13,11 +13,12 @@
 - `locals-1..2`: 15 townsfolk and outlands locals, front view (in the game they turn by flipping). Of the 26 in the game, recolours of one body are capped at three so the grid doesn't repeat.
 - `hero-first-draft`: his first sketch, for the small "before" on slide 3.
 
-**Scenes (`art/images/scene-*`, 1296x1620, game at 6x, HUD hidden, demo v0.16, `source/stills.js`):**
+**Scenes (`art/images/scene-*`, 1296x1620, HUD hidden, demo v0.16):** close-ups (his ask, 7 Dec): rendered at 12x and cropped around the subject (`source/zoom.js`); the café shot is the older 6x one (`source/stills.js`).
 - `scene-ranger-water`: the Ranger sitting on a log by the pond at dusk, the boy at the water's edge. Never caption it with when or why.
 - `scene-grandma-yard`: Grandma feeding the hens, the boy nearby, morning.
 - `scene-outlands-local`: a local by the water on an outlands path, the boy walking up.
-- `scene-cafe-local`: the café counter, morning.
+- `scene-haven-local`: a lamplighter in the lantern town square, late afternoon, the boy nearby.
+- `scene-cafe-local`: the café counter, morning (spare).
 
 **Clips (true in-game speed, 32 ms clock per frame, 30 fps, `source/rec.js` + `clips3.js`):** `s_gran` (Grandma at the hens, 12 s), `w_hero8` (the boy walks 8 ways, 5.8 s, optional), `s_lantern` (townsfolk in the lantern town square at dusk, 9 s).
 

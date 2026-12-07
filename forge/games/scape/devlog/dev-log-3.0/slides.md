@@ -1,8 +1,8 @@
 # Scape · Dev Log 3.0 · Faces · slides v0.2 (draft words, for his review)
-16 slides, 1080x1350. Characters only: no names, no story roles, no game context. Captions say only what you can see. "(none)" = no headline.
+17 slides, 1080x1350. Characters only: no names, no story roles, no game context. Captions say only what you can see. "(none)" = no headline.
 **Sprite slides (his call, 7 Dec 2026):** raw sprites on a plain background, centred, nearest-neighbour, whole-number scale. Main cast = full turnaround (front, diagonal, side, back). Locals = front views, grouped.
 **Layout:** a turnaround can sit as one row of four or as a 2x2 grid (front, diagonal / side, back) so the sprites read bigger; each view is an equal-width cell of the PNG.
-**Scene slides:** quiet in-game moments that give nothing away now but click for someone who later plays that spot.
+**Scene slides:** close-ups (12x, about 108x135 game pixels) of quiet in-game moments that give nothing away now but click for someone who later plays that spot.
 Images = `art/images/<name>.png` (sprites are transparent PNGs at 8x). Clips = `art/clips/<name>.mp4` (30 fps, true in-game speed, 4:5).
 
 | # | Headline | Sub line | Art |
@@ -19,7 +19,8 @@ Images = `art/images/<name>.png` (sprites are transparent PNGs at 8x). Clips = `
 | 10 | A cardigan and a leather satchel. | (none) | crew-3-turnaround, centred. |
 | 11 | A puffer jacket and a car door. | (none) | crew-4-turnaround, centred. |
 | 12 | A pink parasol and a black cat. | (none) | crew-5-turnaround, centred. |
-| 13 | LOCALS | (none) | scene-outlands-local full bleed (scene-cafe-local as the alternative). |
+| 13 | LOCALS | (none) | scene-outlands-local full bleed. |
 | 14 | (none) | (none) | locals-1 (9 front views, 3x3), centred. |
-| 15 | (none) | (none) | locals-2 (6 front views, 3x2), centred. |
-| 16 | FOLLOW FOR MORE | And everyone in between. Next up: the outlands. | Clip `s_lantern` full bleed, looping. |
+| 15 | (none) | (none) | scene-haven-local full bleed (a lamplighter in the lantern town, late afternoon). |
+| 16 | (none) | (none) | locals-2 (6 front views, 3x2), centred. |
+| 17 | FOLLOW FOR MORE | And everyone in between. Next up: the outlands. | Clip `s_lantern` full bleed, looping. |
