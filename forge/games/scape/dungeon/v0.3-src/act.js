@@ -48,7 +48,7 @@ function softAim(ix, iy, reach) {
 const moveLog = [];                                                                           // last moves thrown (QA hook)
 function startMove(m, ix = 0, iy = 0) {
   moveLog.push(m); if (moveLog.length > 40) moveLog.shift();
-  hero.move = m; hero.punch = .0001; hero.hitDone = false; hero.wasLive = false; hero.charge = null; hero.atkBuf = 0; hero.stepped = 0; hero.dust = false;
+  hero.broke = false; hero.move = m; hero.punch = .0001; hero.hitDone = false; hero.wasLive = false; hero.charge = null; hero.atkBuf = 0; hero.stepped = 0; hero.dust = false;
   hero.cp = slip.counterT > 0 ? slip.counterT : 0;
   softAim(ix, iy, m === 'dash' ? 46 : m === 'heavy' ? 36 : 30);
   if (m === 'dash') { hero.trail = []; hero.inv = Math.max(hero.inv, .16); for (let i = 0; i < 5; i++) { const [dx, dy] = DIRV[hero.dir]; puff(hero.x - dx * 4, hero.y, -dx * 30 + (Math.random() - .5) * 20, -dy * 16 - Math.random() * 6, 'rgba(206,190,150,A)', 0, 0, .4, 1); } }
@@ -85,7 +85,7 @@ function attackStep(rdt, dt, ix, iy) {
     if (hero.punch >= 1) {
       const m = hero.move; hero.punch = 0; hero.hitDone = false; hero.cp = 0;
       if (keys.punch && hero.held > .12 && (m === 'jab1' || m === 'jab2')) { hero.charge = 0; hero.charged = false; return; }   // still holding: wind up the heavy
-      if (m === 'jab1' || m === 'jab2') { hero.combo = COMBO.indexOf(m) + 1; hero.comboT = COMBO_WIN; } else { hero.combo = 0; hero.comboT = 0; }
+      if ((m === 'jab1' || m === 'jab2') && !hero.broke) { hero.combo = COMBO.indexOf(m) + 1; hero.comboT = COMBO_WIN; } else { hero.combo = 0; hero.comboT = 0; }
       if (hero.atkBuf > 0 && hero.combo) { startMove(COMBO[hero.combo], ix, iy); }        // a press in the second half of the hit chains on at once
     }
     return; }
@@ -270,7 +270,7 @@ function hurtHero(fromX, fromY) {
   const d = Math.hypot(hero.x - fromX, hero.y - fromY) || 1; hero.kx = (hero.x - fromX) / d * 150; hero.ky = (hero.y - fromY) / d * 110;
   hero.punch = 0; hero.charge = null; hero.charged = false; hero.combo = 0; hero.comboT = 0; hero.dodge = null;
   for (let i = 0; i < 8; i++) puff(hero.x, hero.y - 12, (Math.random() - .5) * 70, (Math.random() - .5) * 40, 'rgba(255,240,230,A)', 0, 0, .45, 1);
-  if (hearts === 0) { hero.down = .9; stats.deaths++; downAll(); }
+  if (hearts === 0) { hero.down = .9; stats.deaths++; }
 }
 // dazed = OPEN, can't move or attack; stars over its head. Used by overextension and by the heavy.
 function daze(s, t) {
@@ -331,14 +331,14 @@ function spiritStep(dt) {
       case 'notice': {                                                                 // engaged: the token holder closes in and strikes,
         s.alert = Math.max(0, (s.alert || 0) - dt); s.cd -= dt * (.6 + .6 * s.mood);   // the others hover at mid range
         const free_ = !E || toks.has(s) || (toks.size < maxToks() && tokCd <= 0), ready = free_ && s.cd <= 0;
-        const keep = ready || !E ? K.keep : Math.max(K.keep, E.hoverMin);
+        const keep = Math.min(VH * .36, ready || !E ? K.keep : Math.max(K.keep, E.hoverMin));
         if (s.alert <= 0) {
           if (s.backT > 0) go(s.x - dx, s.y - dy, 1.15);                               // backing off after taking a hit
           else if (E && s.open && !ready && dist < E.shyPx) go(s.x - dx, s.y - dy, E.shy);  // soft-glowing and not about to strike: it shies off (dash in to catch it)
           else if (dist > keep + 10) go(hx, hy); else if (dist < keep - 8) go(s.x - dx, s.y - dy, .8);
           else go(s.x - dy / dist * 20 * (s.orbit || 1), s.y + dx / dist * 20 * (s.orbit || 1), .5);   // circle round him a little
         }
-        if (ready && s.alert <= 0 && s.backT <= 0 && dist < K.range && !hero.down) {
+        if (ready && s.alert <= 0 && s.backT <= 0 && dist < K.range && onScreen(s) && !hero.down) {
           s.state = 'windup'; s.t = Math.max(E ? E.minWind : 0, K.wind * (s.rage && E ? E.rageWind : 1)); s.rage = false; s.aim = [hx, hy - 10]; if (E) toks.add(s); stats.attacks = (stats.attacks || 0) + 1; }
         if (hero.down) { s.state = 'idle'; s.t = 0; }
         break; }
@@ -507,7 +507,7 @@ function landOnSpirit(s, P) {
   } else if (bounce) {                                                                    // GUARDED, 'bounce': deflected - nothing changes on it
     rage = true; stats.deflects++; hero.grace = null;
     const dx_ = hero.x - s.x, dy_ = hero.y - s.y, d_ = Math.hypot(dx_, dy_) || 1; hero.kx = dx_ / d_ * E.deflectPush; hero.ky = dy_ / d_ * E.deflectPush * .75;
-    hero.combo = 0; hero.comboT = 0; hero.atkBuf = 0;                                     // the string is broken: the next press starts a fresh combo
+    hero.combo = 0; hero.comboT = 0; hero.atkBuf = 0; hero.broke = true;                  // the string is broken: the next press starts a fresh combo
   } else if (rule === 'refill') {                                                         // GUARDED, 'refill': one lost pip comes back (never past its start)
     rage = true; stats.refills++; const was = s.steps; s.steps = Math.min(s.start, s.steps + E.refillUnits); s.lastRage = s.steps - was; s.rflash = .32; push(30);
     fx.push({k: 'ring', x: s.x, y: cy_, r0: 3, r1: 18, t: 0, max: .3, col: '255,60,90', w: 1});
@@ -595,8 +595,8 @@ function drawPips(s, cx, y, al, placed = []) {                                  
   const H = rows * 4 + 3, hitB = bt => spirits.some(t => { if (t === s || (t.state === 'calm' && t.calmK >= 1)) return false; const [bx, by, bw, bh] = spiritBox(t);
       return x0 - 1 < bx + bw + 3 && x0 + w + 1 > bx - 3 && bt - 2 < by + bh + 2 && bt - 2 + H > by - 3; }),
     hitP = bt => placed.some(([px, py, pw2, ph]) => x0 - 1 < px + pw2 && x0 + w + 1 > px && bt - 2 < py + ph && bt - 2 + H > py);
-  if (hitB(top) || hitP(top)) { let dy = 0; while (dy < 30 && (hitB(top - dy) || hitP(top - dy))) dy++;
-    if (dy >= 30) { dy = 0; while (dy < 40 && hitP(top - dy)) dy++; }                                // no spot clear of both: at least never on another bar
+  if (hitB(top) || hitP(top)) { let dy = 0; while (dy < 12 && (hitB(top - dy) || hitP(top - dy))) dy++;
+    if (dy >= 12) { dy = 0; while (dy < 14 && hitP(top - dy)) dy++; }                                // no spot clear of both: at least never on another bar
     top -= dy; }
   placed.push([x0, top - 2, w, H]);
   g.globalAlpha = al; g.fillStyle = '#1a0f0a'; g.fillRect(x0, top - 1, w, rows * 4 + 1); g.fillRect(x0 + 1, top - 2, w - 2, rows * 4 + 3);

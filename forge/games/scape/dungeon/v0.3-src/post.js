@@ -110,7 +110,7 @@ function update(rdt) {
   partsStep(wdt);
   // the waves
   if (mode === 'play') {
-    stats.t += rdt; spawnT -= wdt;
+    spawnT -= wdt;
     const alive = spirits.filter(s => s.state !== 'calm').length, cap = Math.min(9, 4 + Math.floor(wave / 2));
     if (spawnQ.length && spawnT <= 0 && alive < cap) { spawnOne(spawnQ.shift()); spawnT = rnd(.5, 1.1); }
     if (!spawnQ.length && !spirits.some(s => s.state !== 'calm')) { waveT += rdt; if (waveT > 1.6) nextWave(false); }
@@ -195,6 +195,8 @@ function draw() {
   for (const o of shots) items.push({y: o.y, d: () => drawShot(o)});
   OCCL.forEach(([x, y, w, h], i) => items.push({y: y + h - 2, d: () => g.drawImage(IMG['pil' + i], x, y)}));
   items.sort((a, b) => a.y - b.y); for (const it of items) it.d();
+  // behind a column: a faint see-through copy of him, so he never vanishes
+  if (!hero.down && OCCL.some(([x, y, w, h]) => hero.x + 6 > x && hero.x - 6 < x + w && hero.y < y + h - 2 && hero.y > y + 6)) { g.globalAlpha = .38; blitHero(hero.x, hero.y - (hero.z || 0)); g.globalAlpha = 1; }
   drawParts(); drawFx(false);
   dreamOverlay();
   if (pipQ.length) { const placed = []; for (const q of pipQ) drawPips(...q, placed); pipQ.length = 0; }
@@ -234,7 +236,7 @@ function drawHUD() {
     HEART.forEach((r, j) => { for (let k = 0; k < 7; k++) { const ch = r[k]; if (ch === '.') continue;
       g.fillStyle = ch === 'o' ? '#080a14' : !full ? '#2c3254' : fresh ? (ch === 'H' ? '#ffffff' : '#ffb0a0') : ch === 'H' ? '#ffd8c8' : '#e0483e'; g.fillRect(hx_ + k, hy_ + j, 1, 1); } }); }
   drawSlipMeter(x0, y0 + ph + 4);
-  keyPlate(VW - 74, 4, 70, 12); txt('WAVE', VW - 69, 10, '#fff3dc', 'left', 7); pixNum(wave, VW - 45, 8, '#fff3dc'); txt(calmed + ' calmed', VW - 8, 10, '#9a94b4', 'right', 7);
+  keyPlate(VW - 88, 4, 84, 12); txt('WAVE', VW - 83, 10, '#fff3dc', 'left', 7); pixNum(wave, VW - 59, 8, '#fff3dc'); txt(calmed + ' calmed', VW - 8, 10, '#9a94b4', 'right', 7);
   const B = spirits.find(s => s.boss && s.state !== 'calm');
   if (B) { const w2 = Math.min(140, VW - 200), x2 = Math.round(VW / 2 - w2 / 2); keyPlate(x2, 5, w2, 8); g.fillStyle = '#0e1122'; g.fillRect(x2 + 3, 8, w2 - 6, 2);
     g.fillStyle = openLook(B) > .5 ? '#d8c4ff' : '#ff5a80'; g.fillRect(x2 + 3, 8, Math.round((w2 - 6) * Math.max(0, B.steps) / Math.max(B.start, B.steps)), 2); txt(B.K.name, VW / 2, 19, '#cfc0fa', 'center', 6); }

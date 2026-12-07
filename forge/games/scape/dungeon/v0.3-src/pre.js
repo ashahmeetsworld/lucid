@@ -29,4 +29,5 @@ function moveSpirit(s, dx, dy) { const nx = s.x + dx, ny = s.y + dy; if (walkabl
 // the horde turns up the pressure as the waves climb: more spirits may strike at once, the gap between strikes shrinks
 const maxToks = () => wave < 3 ? 1 : wave < 7 ? 2 : 3;
 const tokGap = () => .8 * (wave < 5 ? 1 : wave < 9 ? .75 : .6);
+const onScreen = s => s.x > CAM.x + 8 && s.x < CAM.x + VW - 8 && s.y - s.z > CAM.y + 34 && s.y < CAM.y + VH - 4;
 const hitCost = () => wave >= 10 ? 2 : 1;
