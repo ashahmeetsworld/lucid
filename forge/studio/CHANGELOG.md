@@ -1,3 +1,4 @@
+- 7 Dec 2026 · PLAYBOOK: Dev logs as slides: game projects make the dev log; A·M·W OS makes content from it (his words, Scape).
 # Studio Book · change log
 
 Newest on top. `date · project · version · what changed`

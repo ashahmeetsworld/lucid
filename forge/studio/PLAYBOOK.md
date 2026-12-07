@@ -97,6 +97,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 
 ### Dev logs as slides · Always
 - **When:** a chapter of work ends (he says when).
+- **Who:** the game project makes the dev log itself; the A·M·W OS only turns it into content. "dev logs temselves get done in the game projects, its just the content that gets done in AMW OS basically from the dev logs." (7 Dec 2026, Scape)
 - **Do:** Lucid look. Beam pages for ideas, Full bleed pages for art. Section title pages, then notes and his picks side by side. No little labels anywhere (no eyebrows, footers, page counters, picture captions) and never his chat messages as quotes (SYNC.md rule 13, his 6 Dec 2026). First slide carries the LUCID logo. File in Zeitgeist Hub > Lucid Studios > Flows > Dev Logs. A log stays open and grows until he ends it.
 - **Proof:** slides "use both A and C" (6 Dec 2026, Scape). "ill lyk when dev log 1.0 ends" (6 Dec 2026, Scape). The Scape project holds the slide generator; ask it for a copy.
 - **Note:** the Hub artifact is near its 512-file cap: overwrite pages in place.
