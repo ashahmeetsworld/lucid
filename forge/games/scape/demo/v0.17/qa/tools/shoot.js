@@ -1,0 +1,25 @@
+const {chromium} = require('playwright');
+const OUT = '/tmp/ck/shots/'; require('fs').mkdirSync(OUT, {recursive: true});
+const SPOTS = JSON.parse(process.argv[2]);
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1920, height: 1080}, deviceScaleFactor: 1});
+  const errs = []; p.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+  await p.goto('file:///tmp/ck/the-ranch-v0.14.html', {waitUntil: 'domcontentloaded', timeout: 120000});
+  await p.waitForFunction(() => window.__scape && window.__scape.FOLK && window.__scape.wlReady, null, {timeout: 120000});
+  await p.evaluate(() => { localStorage.clear(); __scape.newGame(); });
+  await p.waitForTimeout(1500);
+  for (let i = 0; i < 20; i++) { const c = await p.evaluate(() => !!__scape.convo); if (!c) break; await p.keyboard.press('Enter'); await p.waitForTimeout(200); }
+  for (const s of SPOTS) {
+    if (s.pre) await p.evaluate(c => eval(c), s.pre);
+    await p.evaluate(([sc, x, y, d, h]) => { __scape.setScene(sc, x, y, d); if (h != null) __scape.setHour(h); }, [s.sc || 'wild', s.x, s.y, s.d ?? 1, s.h ?? 11]);
+    await p.waitForTimeout(s.ms || 2200);
+    await p.evaluate(h => { if (h != null) __scape.setHour(h); }, s.h ?? 11);
+    if (s.keys) for (const [k, ms, nm] of s.keys) { await p.keyboard.down(k); await p.waitForTimeout(ms); await p.keyboard.up(k); await p.waitForTimeout(300); if (nm) await p.screenshot({path: OUT + nm + '.png'}); }
+    // close any line
+    const info = await p.evaluate(() => ({scene: __scape.scene, x: Math.round(__scape.hero.x), y: Math.round(__scape.hero.y), hour: +__scape.hour.toFixed(2), dream: +(__scape.dream||0).toFixed(3), free: __scape.free(__scape.hero.x, __scape.hero.y)}));
+    if (s.n) await p.screenshot({path: OUT + s.n + '.png'});
+    console.log(s.n, JSON.stringify(info));
+  }
+  console.log('errors', JSON.stringify(errs.slice(0, 10)));
+  await b.close();
+})();

@@ -19,6 +19,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Proof:** "make the dev process more discussion based" (6 Dec 2026, Scape). Interview rounds 1 to 3 drove both game decks (Scape 3 Dec, Fatal Frenzy 3 Dec).
 - **Also:** when he sends new riffs while work is running, answer each one at once with a short read-back and talk it through. Never fold his new ideas silently into a batch of building. Build only after he says yes to the plan (7 Dec 2026, Scape: "ill keep sending u prompts... u wont say anything for ages and then u just go off and do stuff... i dont get a chance to discuss").
 
+### Answer him first, checkpoint big builds · Always
+- **When:** any long build or job runs while he is around.
+- **Do:** work in short steps and answer his questions between them, within minutes (an ETA question gets an ETA). Commit checkpoints to forge as you go. If work is lost, tell him at once and say how much. After each build, remind him to start a New Game so an old save doesn't hide changes.
+- **Proof:** 7 Dec 2026, Scape: "i asked for an ETA ages ago bro can u fkn talk to me"; "u just had a fkn restart from scratch and didnt say anything"; "pls actually respond to me when i ahve questions".
+
 ### Ask for references before making anything visual · Always
 - **When:** any new art, place, character, UI or format.
 - **Do:** ask for his pins or screenshots first. Make a one-page reference read (what each ref brings). Build to them. Keep them in `forge/games/<game>/qa/` for the checker.
