@@ -385,3 +385,11 @@ For the A·M·W OS:
 - Lesson from today: the 2am reset run read only the notes file and one thread, missed 8 notes he sent in the main project chat (8-9 Dec), and stopped after v0.27. Now the playbook entry "Every note he sends gets used". The missed notes went to the Act 1 thread on 12 Dec.
 - Studio Book: PLAYBOOK v0.4 (12 new entries, 1 duplicate merged, 1 entry extended).
 - For the A·M·W OS: Studio Book PLAYBOOK is v0.4 (32 entries, a little over the ~30 cap; merge at the monthly tidy, keep every rule).
+
+## 2026-12-12 10:45 AEDT · Pinterest board read v1.1 (his 9 Dec ask, missed at the reset)
+- His ask (9 Dec 2026): "re-scan the board, lock in more inspirations, sort them in the board document."
+- Done: whole board read in Chrome on 12 Dec: 150 pins now (61 from v1.0 + 89 new). Read: forge/games/scape/art/pinterest-read-v1.1/read-v1.1.md; board: big-picture-board-v1.1.png (new pins in gold frames); single new pins in pins/.
+- Big picture board artifact updated to v1.1: https://claude.ai/artifact/E3iLZUBz8v2iRbUAoHY9iX
+- New: water everywhere, a coast + port town section (season end), "the other side" section (spirits, ritual circles, Yes/No prompts), lived-in rooms, a big Act 1 spirit creature pool.
+- Open: which pin is his dungeon 2 (dark, fight by ear). Candidates n16, n9, n43, n54, n52, n87.
+- Handed to the Act 1 playtest thread (its review checks against the board).
