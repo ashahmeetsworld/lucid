@@ -1,6 +1,6 @@
-# Lucid Studio Book · PLAYBOOK · v0.3 (6 Dec 2026)
+# Lucid Studio Book · PLAYBOOK · v0.4 (12 Dec 2026)
 
-Quotes are his words exactly as typed. Seeded by the Scape project from its record (29 Nov to 6 Dec 2026), plus the Fatal Frenzy status file. Every entry: When · Do · Proof. **Always** = do it without being asked. **Try** = use when it fits; add a proof line if it works.
+Quotes are his words exactly as typed. Seeded by the Scape project from its record (29 Nov to 6 Dec 2026), plus the Fatal Frenzy status file. v0.4 adds Scape's lessons from 7 to 12 Dec 2026 (the Act 1 build). Every entry: When · Do · Proof. **Always** = do it without being asked. **Try** = use when it fits; add a proof line if it works.
 
 His summary of what this book is for (6 Dec 2026, Scape): "if i start working on Fatal Frnezy for example, it automaticlaly knows now from the Scape project to quality check everything, to request references and to give me read backs, make the dev process more discussion based."
 
@@ -29,9 +29,41 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** split it in story order into milestones that each make a real, playable change, and publish each so he plays one while the next is built; bring in each system when the story first needs it. Weigh options for design calls (water, roads, layouts) inside your own quality check and decide; don't ask him to pick between mock-ups or report the reasoning. Show him results.
 - **Proof:** 8 Dec 2026, Scape: "i dont want 3 mockups now... go off and figure out the best option possible through ur quality check"; "do it incrementally but each milestone needs to be a big change"; "i didnt need to hear ur final decision on the lake creek highway thing, thats all just part of ur thinking".
 
+### Stop and talk when he talks · Always
+- **When:** he messages while you are building.
+- **Do:** stop the build at once and stay in the conversation until he says build again. He may want something else done first. Never queue his words and carry on with the next build step. No long, blocking agent runs while he's around.
+- **Proof:** "stop building... so we can have a discussion" (8 Dec 2026, Scape, Act 1). Said in anger after it happened twice in one night.
+
+### Real discussion for big design ideas · Always
+- **When:** he sends paragraphs of game design (how fights work, how a death plays out, how a world fits together).
+- **Do:** answer in full sentences: what it means for play, how it fits what's locked, what you'd build, and the questions it raises. Never shrink a big idea to one dot point.
+- **Proof:** his push-back, 8 Dec 2026, Scape (fight design: outlands vs dungeon fights, the dog's death fight). Answered properly, it locked in one round.
+
+### No recaps of his references · Always
+- **When:** he talks about his reference games, films or shows, or quotes what "resonates".
+- **Do:** don't break the references down again or repeat what he already knows. Say only what they mean for THIS game, in a handful of dot points. When he quotes what resonates, keep only those parts; everything he left out is dropped and never comes back. Write the keep-list into the game's checker file.
+- **Proof:** his push-back, 7 Dec 2026, Scape (frustrated). The 6-point "what Scape should be" read that followed was approved: "THIS IS GOOD" (7 Dec 2026, Scape).
+
+### Co-create story, cast and world · Always
+- **When:** story, characters, lore, places.
+- **Do:** never draft a full set for him to react to. Build it with him one piece at a time through questions and small options. Fill gaps with your own ideas only where he hands them over (on Scape he gave us the road between havens to fill), and check those with the narrative checker.
+- **Proof:** "dont give me the 6 cast. we are workign this out together" (6 Dec 2026, Scape).
+
+### Every note he sends gets used · Always
+- **When:** he sends play notes over days ("I'll send notes all week, go through them when usage resets"), or any batch of feedback.
+- **Do:** keep one running notes file per game (`forge/games/<game>/notes/` or the project files) and append each note the same turn it arrives, from wherever it arrives: every thread AND the main project chat. When the time comes, gather from every place, then list them back to him with a count ("23 notes, here they are") before building. Then carry the whole plan through, step by step, while he's away. Don't stop after the first step.
+- **Proof:** "i did spend a whole week sending u prompts so at 2am saturday you would go and read all of them while i slept so id wake up to some stuff done. but looks like you just didnt even do what we discussed SMH" (12 Dec 2026, Scape). The reset run only read the notes file and one thread, missed 8 notes from the project chat, and stopped after its first build.
+
+### His usage is the budget · Always
+- **When:** any long build, rebuild or agent run.
+- **Do:** treat his weekly usage as real money. Checkpoint to forge so a restart loses little. Never redo lost work silently. Never ship something that makes him replay or re-report the same thing. When usage is nearly out, wrap the current step cleanly and write down exactly where to pick up.
+- **Proof:** "thats all of my usage that is wasted" (7 Dec 2026, Scape, after a restart wiped a build that was then redone without telling him).
+
 ### Ask for references before making anything visual · Always
 - **When:** any new art, place, character, UI or format.
 - **Do:** ask for his pins or screenshots first. Make a one-page reference read (what each ref brings). Build to them. Keep them in `forge/games/<game>/qa/` for the checker.
+- **Whole board first:** before a big build, read his WHOLE Pinterest board for the game (au.pinterest.com/woooooozy/lucid/..., via Claude in Chrome on his PC), not just for art: how the world evolves, what it says about story and gaps. Keep a "big picture" page of it he can open, and update it as the board grows. Proof: the Scape board read got "FUCKING SPOT ON" (8 Dec 2026), after he had asked for it 7 to 8 hours earlier and was angry it hadn't been done.
+- **Video refs:** read YouTube transcripts in Chrome (open the video, Show transcript, read the page text). Don't play long videos.
 - **Proof:** "to request references" (6 Dec 2026, Scape). The haven was built from his 4 refs; the house interior from his cosy ref: "looks fkn amazing... i wouldnt change a thing... this is a keeper" (6 Dec 2026, Scape).
 
 ### Three real options, and expect a blend · Always
@@ -41,7 +73,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 
 ### His pick is the go · Always
 - **When:** he asked for something and picked an option (a card, "A", "both A and C").
-- **Do:** build it straight away. The pick counts as the "Go?" for a big job. Never ask for a second go on the same ask.
+- **Do:** build it straight away. The pick counts as the "Go?" for a big job. Never ask for a second go on the same ask. The "big job? Go?" check is only for work he hasn't asked for yet.
 - **Proof:** "why do u need my go? its like...i already asked once. you gave me 3 options, i selected one. like what more approval do u need" (6 Dec 2026, Scape).
 
 ### Locks stay locked · Always
@@ -58,11 +90,6 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **When:** any repeat step that would land on him (approvals, copying files between projects, reminders).
 - **Do:** automate it or let the projects do it. Keep his yes for things that go public, cost money, or change his direction.
 - **Proof:** "i dont want to do more paprovlas for this every week. the projects should just feed back into the studio book automatically" (6 Dec 2026, Scape).
-
-### His pick is the go · Always
-- **When:** he asks for something, you show options, and he picks one.
-- **Do:** start building straight away. Don't ask for a second "go", even for a big job. The "big job? Go?" check is for work he hasn't asked for yet.
-- **Proof:** "why do u need my go? its like...i already asked once. you gave me 3 options, i selected one. like what more approval do u need" (6 Dec 2026, Scape, content studio).
 
 ### "Model it on X" means how X works, not just how it looks · Always
 - **When:** he says build it like an existing tool, studio or page.
@@ -99,6 +126,36 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **When:** from the first toy onward.
 - **Do:** one HTML artifact, republished on the same link, version in the title (v0.2, v0.3...). Each round: his notes → read-back → next version. Copy the sources to `forge/games/<game>/` the same day (scratch disks get wiped).
 - **Proof:** Scape demo v0.2 → v0.8 in one day on one link. His feedback drove each round: "the fight mechanics are cool af" (6 Dec 2026, Scape).
+
+### Never ship an untested fix · Always
+- **When:** any gameplay fix or feature before you publish it.
+- **Do:** play-test it with real key presses (a bot driving real input, or your own play) through the exact step that was broken, then the steps around it. Run the full story bot after. Only then publish. Never say "fixed" without that proof; give the test count.
+- **Proof:** a "fixed" crate combo shipped broken and blocked day 1 near his usage limit (8 Dec 2026, Scape; he was angry). After the rule: v0.27 shipped with 28 of 28 real-key fix tests passing and a story bot run (12 Dec 2026, Scape).
+
+### A story-beat jump menu for testing · Always (any game with a story)
+- **When:** from the first playable with more than a few minutes of story.
+- **Do:** a temporary title-screen option that starts a new game at any story beat, with the right flags, party and items set. Keep saves working across updates where you can. After a build that changes the map or story, tell him to start a New Game or jump to the beat.
+- **Proof:** "I don’t wanna lose my progress if u update" (8 Dec 2026, Scape). "im also gonna need to build in a way for me to sort, maybe like an additional temporary menu screen button, where i can sort of start a new game but i can pick what point in the game i want to jump to along the story beats" (9 Dec 2026, Scape).
+
+### Glitch check in every quality check · Always
+- **When:** every art, demo or build round.
+- **Do:** the checker also hunts glitches: sprites drawn in the wrong order (walking on top of trees, behind things they should be in front of), overlaps, followers jittering, flipping or stuck, things inside walls, seams where the style changes. Depth and layering must be right through the whole game.
+- **Proof:** his ask, 7 Dec 2026, Scape. "depth of perception and the layering ... needs to be perfect through the whole entire game" (8 Dec 2026, Scape).
+
+### A narrative checker for story and world · Always
+- **When:** every story, dialogue or world-layout round.
+- **Do:** a separate checker runs his question bank: does it match the beats of his childhood touchstones, feel like a cartoon episode or season, carry the aura he wants, stay coherent with world, lore and meaning, and let events unfold naturally? Plus a world memory test (would a player remember this place?). Touchstone names stay internal. Template: `forge/games/scape/qa/narrative-qa-v0.1.md` (swap in your game's own questions with him).
+- **Proof:** his ask, 7 Dec 2026, Scape. It caught a too-neat letter, a too-early photo and forgettable roads before he saw them.
+
+### Real sound, not code-made · Always
+- **When:** any music, ambience or effect.
+- **Do:** use real recordings (CC0 or CC BY, credited), levelled and cohesive, added early and grown over time. Measure loudness and tone with the listening "ear" (`forge/games/scape/sound/ear/`) since we can't hear. Give him a test page to hear each sound on its own. Sounds sit at real places in the world (volume by distance), not triggered flat.
+- **Proof:** code-made sound was "high pitched, squeaky, distorted" (7 Dec 2026, Scape). Real recordings + the ear: scene mix "perfect spot on" (8 Dec 2026, Scape).
+
+### The world is designed around everything in it · Try
+- **When:** laying out a map, region or level.
+- **Do:** shape the land around ALL the plot beats, side quests, people and times of day at once, so it flows like a real place where everything has a reason to be where it is. Weigh several layouts in your own check and pick; never jump to the first idea.
+- **Proof:** his correction, 8 Dec 2026, Scape: the map was built main points first and felt placed for the plot.
 
 ### Read the Slideshow Rules before any slides · Always
 - **When:** before building any slideshow, deck page, dev log or story walkthrough.

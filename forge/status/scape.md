@@ -377,3 +377,11 @@ For the A·M·W OS:
 - Lag: the poplar mile at night was the worst spot (seconds per frame headless); now cached, ~50x faster. Followers: never placed inside anything on join/catch-up.
 - Proof: real-key tests 28/28; story bot 139/142 (2 known bot timing fails + a 1-frame dog flake); zero console errors.
 - No land rebuild (his 9 Dec call). No new dungeons, havens or milestones 7-8 without co-design.
+
+## 2026-12-12 10:50 AEDT · Studio Book v0.4 + Fatal Frenzy sync (his 9 Dec ask)
+- His ask (9 Dec 2026): "can u make sure that Fatal Frenzy is perfectly synced up before i initiate it ... can you werite a prompt for me to pass over to that chat to get it started."
+- Done: PLAYBOOK v0.4 in forge/studio/ (the shared folder both games read every session) with Scape's 7 to 12 Dec lessons (see forge/studio/CHANGELOG.md). Fatal Frenzy's own files untouched (its lessons-from-scape-v1.0.md, written 12 Dec 02:10, predates these and stays its file).
+- Starter prompt v1.0: forge/studio/new-game/session-starter-prompt-v1.0.md (game-agnostic; asks him for the game's context).
+- Lesson from today: the 2am reset run read only the notes file and one thread, missed 8 notes he sent in the main project chat (8-9 Dec), and stopped after v0.27. Now the playbook entry "Every note he sends gets used". The missed notes went to the Act 1 thread on 12 Dec.
+- Studio Book: PLAYBOOK v0.4 (12 new entries, 1 duplicate merged, 1 entry extended).
+- For the A·M·W OS: Studio Book PLAYBOOK is v0.4 (32 entries, a little over the ~30 cap; merge at the monthly tidy, keep every rule).

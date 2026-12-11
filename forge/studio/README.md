@@ -7,6 +7,7 @@ How Lucid makes games, learned from the games themselves. Every Lucid game proje
 | `PLAYBOOK.md` | Part 1: how Ashah works. Part 2: how we build. Each entry is a recipe any project can copy. |
 | `CAPTURE.md` | How a project spots a lesson and writes it in. Read it before you write. |
 | `new-game/START-HERE.md` | What a brand-new game project pastes and does on day one. |
+| `new-game/session-starter-prompt-v1.0.md` | The prompt he pastes to restart an existing game project and bring it in step with the Book. |
 | `CHANGELOG.md` | One line per change: date · project · what changed. |
 | `slideshow-rules.md` | **Slideshow Rules v1.0**, his source of truth for every slideshow, deck, dev log and story walkthrough. Read it before building any slides. Mirror of the Notion page https://app.notion.com/p/42fcc99792cd8153a476cf9b3891aa4a |
 
