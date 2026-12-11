@@ -4,6 +4,31 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 02:10 AEDT · Fatal Frenzy · roster: nine at launch · lessons from Scape v1.0 · deck v1.5 · guide (not started)
+
+Done:
+- Logged his roster call in `forge/games/fatal-frenzy/project.json` (new `brief.roster`; the old "Ten fighters" line marked superseded; open question reworded).
+- Found every "ten fighters" spot. Deck v1.5 (live, artifact version 1796299241-ad15): page 2 line "Ten fighters. One arena." · contents "The ten" (p15) and "The ten, by role" (p33) · p15 caption "Your words: ten fighters, seven ideas so far..." · character dial "Ten fighters, each told through..." · lore dial "Why these ten fight" · open question "Why are these ten fighting?" · p33 note "...to fill the ten" · risks "Ten fighters, online and a campaign is years of work." Deck changes wait for his OK (deck v1.6).
+- Read the Scape record and wrote `forge/games/fatal-frenzy/lessons-from-scape-v1.0.md`.
+
+His calls (his words, dated):
+- 10 Dec 2026: "i want to start with 9 players actually for the game, and i want to make them all from scratch. i may add additional playable characters as updates after its been released. so the character list could grow quite big and creates a strong culture of awaiting the next character drops"
+
+Open asks for him:
+- His OK on deck v1.6 (ten to nine, the spots above).
+- Do the seven working-name ideas (and Cyborg vs X-Ray) retire now, or stay as grey-box stand-ins for the toy?
+- Still open: "yes, that's the game" and "go" on session 1 (the toy).
+
+For the A·M·W OS / Control Room:
+- **House fact changed, his call 10 Dec 2026: Fatal Frenzy launches with 9 fighters (was 10), all designed from scratch. More fighters come after release as character drops.** His words: "i want to start with 9 players actually for the game, and i want to make them all from scratch. i may add additional playable characters as updates after its been released. so the character list could grow quite big and creates a strong culture of awaiting the next character drops"
+- This settles the old clash (first brief 12, deck 10): it is 9.
+- Places outside this project that still say ten: the Lucid site's game page `games/fatal-frenzy/index.html` on `main` (lines 65, 83, 199, 201, 244, 515: "Ten fighters. One arena.", "The ten", "ten fighters, seven ideas so far"). Please also check the Lucid venture deck, the Google Slides copy and the Control Room for "ten fighters". Rebuild from deck v1.6 once he approves it.
+- Character drops after launch are a content stream to plan for later (not now).
+
+Next: his OK on deck v1.6, his answer on the working names, and his go on the toy.
+
+---
+
 ## 2026-12-03 · Fatal Frenzy · path v1.0 (draft) · deck v1.5 · guide (not started)
 
 Done:

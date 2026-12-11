@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/project v0.1",
-  "updated": "2026-12-03",
+  "updated": "2026-12-11",
   "game": {
     "id": "fatal-frenzy",
     "ticket": "L—002",
@@ -157,7 +157,7 @@
     "lines": [
       {
         "text": "Ten fighters. One arena. Friends online, or bots.",
-        "tag": "his words"
+        "tag": "his words (superseded 10 Dec 2026: nine at launch, see brief.roster)"
       },
       {
         "text": "Multiplayer, and single player with bots. PC.",
@@ -180,7 +180,7 @@
     "open_questions": [
       "Online after the first match feels good on one PC: fair?",
       "Games that feel closest in play (internal only)",
-      "The remaining fighters, and original names for the working names"
+      "The nine launch fighters (all from scratch) and their names"
     ],
     "limits": [
       {
@@ -240,6 +240,15 @@
       "text": "Cyborg vs X-Ray (working names): ranged gunner vs close-in bone-breaker.",
       "tag": "his words",
       "date": "2026-12-03"
+    },
+    "roster": {
+      "launch_count": 9,
+      "text": "i want to start with 9 players actually for the game, and i want to make them all from scratch. i may add additional playable characters as updates after its been released. so the character list could grow quite big and creates a strong culture of awaiting the next character drops",
+      "tag": "his words",
+      "date": "2026-12-10",
+      "replaces": "Ten fighters (deck v1.4/v1.5); twelve in his first brief (Oct 2026)",
+      "post_launch": "New fighters arrive as character drops after release (his words above).",
+      "open": "Do the seven working-name ideas and Cyborg vs X-Ray stay as grey-box stand-ins for the toy, or are they retired now?"
     },
     "art_route": {
       "text": "Paint over 3D: pose moves in free 3D, render frames, paint each frame in the ink style.",
