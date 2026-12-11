@@ -367,3 +367,13 @@ For the A·M·W OS:
 - Handover v1.0 (files + WIRING.md): forge/games/scape/sound/handover-v1.0/. Sent to the Act 1 build to drop in.
 - Sound test page: https://claude.ai/artifact/63C7i3NHbhXC1z6tde2rmc
 - For the A·M·W OS: Lucid credits must carry "Oculus Audio Pack 01 by Oculus VR, LLC, CC BY 4.0". The listening ear can be reused by any Lucid game (forge/games/scape/sound/ear/README.md).
+
+## 2026-12-12 03:20 AEDT · Scape Act 1 demo v0.27: his 9 Dec playthrough fixes
+- Live: https://claude.ai/artifact/RALTnPQQJ9Y3ZgiiQjighX (version 1797005779-fc1c). Source: forge/games/scape/demo/v0.27-src/ (k27.js + REBUILD.md: how to rebuild the page after /tmp is lost).
+- S1 (stuck at "petals under the door"): the second shed night needed ~15 real minutes of waiting with no clue. The cot now rests you till dark by day; quest lines say "come dark, the shed".
+- Dam scene: no more snap back. The light goes once the signs are in; the danger only comes when he's on the bank. An older "two throws" trigger is gated too.
+- His rule (9 Dec): outland packs only at night. Story captions: scenic lines 3x as long, plot lines stay till Enter; Enter clears either.
+- Rooster: a quick-time moment (slow-down, Shift keycap + "to dodge"). Dream slip: locked until the spirit wood shows it to him the first time something swings at him.
+- Lag: the poplar mile at night was the worst spot (seconds per frame headless); now cached, ~50x faster. Followers: never placed inside anything on join/catch-up.
+- Proof: real-key tests 28/28; story bot 139/142 (2 known bot timing fails + a 1-frame dog flake); zero console errors.
+- No land rebuild (his 9 Dec call). No new dungeons, havens or milestones 7-8 without co-design.
