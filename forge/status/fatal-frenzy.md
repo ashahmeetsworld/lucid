@@ -4,6 +4,25 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 10:35 AEDT · Fatal Frenzy · game deck v1.6 · working names retired
+
+Done:
+- Published **game deck v1.6**: every "ten fighters" spot now says nine (page 2 line, contents, pages 15 and 33 titles, page 15 caption, character and lore dials, open question, p33 note, risks). Version labels v1.5 to v1.6. Nothing else changed. Artifact version 1797031969-e3ca, https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp. Copy: /mnt/project-files/fatal-frenzy/deck-v1.6/.
+- Retired the seven working-name fighter ideas, Cyborg vs X-Ray included, in project.json (his 10 Dec words: "make them all from scratch").
+
+His calls (his words, dated):
+- 12 Dec 2026: "just fkn do it bro like im sick of having to approve shit AFTER I ALREADY ASKED FOR IT CLEARLY"
+
+Open asks for him:
+- The grey-box toy card (start now, look test first, or wait).
+
+For the A·M·W OS / Control Room:
+- **Fatal Frenzy game deck is now v1.6** (12 Dec 2026): nine fighters, not ten. Please rebuild the Google Slides copy and the site's game page from it.
+- The seven earlier fighter ideas and their working names are retired. Don't use them anywhere.
+- Pages 15 and 33 still picture the retired seven. They get redrawn once he designs the nine.
+
+---
+
 ## 2026-12-12 02:10 AEDT · Fatal Frenzy · roster: nine at launch · lessons from Scape v1.0 · deck v1.5 · guide (not started)
 
 Done:
@@ -16,7 +35,6 @@ His calls (his words, dated):
 
 Open asks for him:
 - His OK on deck v1.6 (ten to nine, the spots above).
-- Do the seven working-name ideas (and Cyborg vs X-Ray) retire now, or stay as grey-box stand-ins for the toy?
 - Still open: "yes, that's the game" and "go" on session 1 (the toy).
 
 For the A·M·W OS / Control Room:

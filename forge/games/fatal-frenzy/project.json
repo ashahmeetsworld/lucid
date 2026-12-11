@@ -9,7 +9,7 @@
     "platform": "PC (engine open: browser or Unity)",
     "deck": {
       "url": "https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp",
-      "version": "v1.5"
+      "version": "v1.6"
     },
     "target": {
       "label": "Soft target: June demo (Steam Next Fest 14–21 Jun 2027)",
@@ -238,7 +238,7 @@
     },
     "first_fighters": {
       "text": "Cyborg vs X-Ray (working names): ranged gunner vs close-in bone-breaker.",
-      "tag": "his words",
+      "tag": "his words (retired 12 Dec 2026: all nine made from scratch)",
       "date": "2026-12-03"
     },
     "roster": {
@@ -248,7 +248,7 @@
       "date": "2026-12-10",
       "replaces": "Ten fighters (deck v1.4/v1.5); twelve in his first brief (Oct 2026)",
       "post_launch": "New fighters arrive as character drops after release (his words above).",
-      "open": "Do the seven working-name ideas and Cyborg vs X-Ray stay as grey-box stand-ins for the toy, or are they retired now?"
+      "retired": "The seven earlier working-name ideas (incl. Cyborg vs X-Ray) are retired: his 10 Dec words 'make them all from scratch' (confirmed 12 Dec 2026)."
     },
     "art_route": {
       "text": "Paint over 3D: pose moves in free 3D, render frames, paint each frame in the ink style.",
@@ -286,9 +286,9 @@
   "scope": {
     "mvp": [
       {
-        "name": "Two fighters: Cyborg vs X-Ray (working names)",
+        "name": "Two fighters (grey-box stand-ins until he designs the nine)",
         "why": "Ranged vs close-in: the clearest test that no two fight the same way.",
-        "tag": "his words"
+        "tag": "his words, updated 12 Dec 2026 (working names retired)"
       },
       {
         "name": "Frenzy meter fuelled by chaos",
