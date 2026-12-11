@@ -142,3 +142,40 @@ function place27(o) { if (!o || cut || TITLE) return; if (typeof f14fight === 'f
 { const fc0 = f14Catch; f14Catch = function (o) { const r = fc0(o); if (r) place27(o); return r; }; }
 // inside something for more than a blink (0.12 s, was 0.35 s): out to the nearest open spot
 { const u0 = unstick26; unstick26 = function (o, dt) { if (o && !free(o.x, o.y)) o.in26 = Math.max(o.in26 || 0, .24); return u0(o, dt); }; }
+// ---- 10. TEMP (his ask 9 Dec): "Jump to a story beat" on the title menu, so after an update he can start where he needs to be.
+// Each beat is a real save taken by the story bot as it played through. Jumping keeps his own save safe: the first jump copies it
+// aside, and "Back to my own save" puts it back. Remove before release.
+const JUMP27 = __JUMPS__;
+const MINE27 = 'scape.save.mine27', ACT27 = 'scape.jump27.active';
+{ const st = document.createElement('style');
+  st.textContent = '#jump27{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(10,8,16,.72)}#jump27.on{display:flex}' +
+    '#jump27 .box{background:rgba(24,18,30,.94);border:2px solid rgba(243,230,207,.4);border-radius:10px;padding:18px 22px;max-height:86vh;overflow:auto;min-width:340px}' +
+    '#jump27 h3{margin:0 0 4px;font:600 20px/1.2 "Pixelify Sans",sans-serif;color:#fff3dc}#jump27 p{margin:0 0 12px;font:500 13px/1.35 "Pixelify Sans",sans-serif;color:#cdbfa8}' +
+    '#jump27 button{display:block;width:100%;text-align:left;margin:3px 0;padding:7px 10px;font:600 15px/1.2 "Pixelify Sans",sans-serif;color:#f3e6cf;background:transparent;border:1px solid transparent;border-radius:6px;cursor:pointer}' +
+    '#jump27 button.sel{background:rgba(243,230,207,.14);border-color:rgba(243,230,207,.45)}#jump27 button.mine{color:#ffd36b}';
+  document.head.appendChild(st); }
+const jump27 = {el: null, saved: null, i0: 0};
+function jump27Open() {
+  let el = jump27.el; if (!el) { el = jump27.el = document.createElement('div'); el.id = 'jump27'; document.body.appendChild(el); }
+  const mine = (() => { try { return !!localStorage.getItem(MINE27) && !!localStorage.getItem(ACT27); } catch (e) { return false; } })();
+  el.innerHTML = '<div class="box"><h3>Jump to a story beat</h3><p>For testing. Your own save is kept aside and comes back with "Back to my own save".</p></div>';
+  const box = el.firstChild, btns = [];
+  const add = (m, txt, cls) => { const b = document.createElement('button'); b.dataset.m = m; b.textContent = txt; if (cls) b.className = cls; box.appendChild(b); btns.push(b);
+    b.addEventListener('click', () => { menuI = btns.indexOf(b); menuGo(m); }); b.addEventListener('mouseenter', () => { menuI = btns.indexOf(b); menuSync(); }); };
+  if (mine) add('jmine', 'Back to my own save', 'mine');
+  JUMP27.forEach((j, k) => add('j' + k, j[1]));
+  add('jback', 'Back');
+  jump27.saved = MENU.splice(0, MENU.length, ...btns); jump27.i0 = menuI; menuI = 0; el.classList.add('on'); menuSync();
+}
+function jump27Close() { if (!jump27.saved) return; MENU.splice(0, MENU.length, ...jump27.saved); jump27.saved = null; jump27.el.classList.remove('on'); menuI = jump27.i0; menuSync(); }
+{ const go28 = menuGo; menuGo = function (m) {
+    if (m === 'jump') return jump27Open();
+    if (m === 'jback') return jump27Close();
+    if (m === 'jmine') { try { localStorage.setItem(SAVE_KEY, localStorage.getItem(MINE27)); localStorage.removeItem(MINE27); localStorage.removeItem(ACT27); } catch (e) {} jump27Close(); return go28('cont'); }
+    if (/^j\d+$/.test(m)) { const j = JUMP27[+m.slice(1)]; if (!j) return;
+      try { if (!localStorage.getItem(ACT27)) { const cur = localStorage.getItem(SAVE_KEY); if (cur) localStorage.setItem(MINE27, cur); localStorage.setItem(ACT27, '1'); }
+        localStorage.setItem(SAVE_KEY, j[2]); } catch (e) {}
+      jump27Close(); return go28('cont'); }
+    return go28(m); }; }
+// the title's own key handler keeps working on the beat list (it walks MENU); keep the Continue lookup safe while the list is up
+{ const ms0 = menuSync; menuSync = function () { if (jump27.saved) { MENU.forEach((b, i) => b.classList.toggle('sel', i === menuI)); const b = MENU[menuI]; if (b) b.scrollIntoView({block: 'nearest'}); return; } return ms0(); }; }

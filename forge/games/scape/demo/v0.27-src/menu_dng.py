@@ -5,7 +5,7 @@ i, o, title = sys.argv[1], sys.argv[2], sys.argv[3]
 t = open(i).read()
 def rep(a, b):
     global t; assert t.count(a) == 1, (t.count(a), a[:80]); t = t.replace(a, b)
-rep('<button data-m="cont">Continue</button>', '<button data-m="cont">Continue</button>\n    <button data-m="dng">Dungeon Mode</button>')
+rep('<button data-m="cont">Continue</button>', '<button data-m="cont">Continue</button>\n    <button data-m="dng">Dungeon Mode</button>\n    <button data-m="jump">Jump to a story beat</button>')
 t = re.sub(r'<title>.*?</title>', '<title>%s</title>' % title, t, count=1)
 d = open('/mnt/project-files/scape/dungeon/scape-dungeon-v0.4.html', 'rb').read()
 js = r"""

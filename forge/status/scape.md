@@ -393,3 +393,6 @@ For the A·M·W OS:
 - New: water everywhere, a coast + port town section (season end), "the other side" section (spirits, ritual circles, Yes/No prompts), lived-in rooms, a big Act 1 spirit creature pool.
 - Open: which pin is his dungeon 2 (dark, fight by ear). Candidates n16, n9, n43, n54, n52, n87.
 - Handed to the Act 1 playtest thread (its review checks against the board).
+
+## 2026-12-12 10:45 AEDT · Scape Act 1 v0.27.1: story-beat jump menu (his ask 9 Dec)
+- Title menu "Jump to a story beat": 17 real saves from the story bot (day 1 to the papermaker). His own save is kept aside; "Back to my own save" restores it. Live 1797032668-cc43. Tests: jumpt.js 10/10, jumpall.js 17/17.
