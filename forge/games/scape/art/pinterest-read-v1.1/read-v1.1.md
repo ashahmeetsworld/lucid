@@ -1,0 +1,59 @@
+# Scape · Pinterest board read · v1.1 (12 Dec 2026)
+
+Source: his board `_project-scape`, read pin by pin in Chrome on 12 Dec 2026. **150 pins now: the 61 from v1.0 + 89 new since 7 Dec** (new pins sit at the top of the board; matched to v1.0 by image fingerprint).
+Board: `big-picture-board-v1.1.png` (old pins = p + v1.0 number; new pins = n + 0-88 in board order from the top, gold frame). New single pins: `pins/nNN.png`. v1.0 stays in `../pinterest-read-v1.0/`.
+Status: DRAFT (my read). His words win. Touchstones stay internal; nothing here goes in game or brand text.
+
+## The big picture, v1.1
+Still one vertical world (land in the middle, havens up, dungeons down). The new pins add three things:
+1. **Water everywhere**: falls, dams, jetties, canals, a harbour. The v1.0 "no water up close" gap is filled.
+2. **The other side**: a whole layer of spirits, ritual circles and hooded watchers. Act 1 is about the stones, so this is its look.
+3. **Lived-in insides**: cutaway homes, shops, labs, rooms lit by one lamp. Every haven door can open onto something.
+
+## What the new pins mean for Scape
+
+**World (n62, n82)**
+- Some places are small islands of their own: a tree you step into, a hut on a floating rock. Good shape for secret spots and later havens up high.
+
+**Ranch + home country (n60, n74, n73, n77, n24)**
+- Fishing off a jetty with critters about = a real ranch-day activity, not just scenery.
+- Neighbours' cottages swallowed by ivy by a creek: the valley has other homes, old and loved.
+
+**Outlands (n1, n3, n4, n71, n64, n61, n33, n34, n70, n63, n47, n58, n48)**
+- Cliff bowls with waterfalls (n4, n71) = his "tall cliff bowls", now with a picture.
+- A stone bridge over falls (n1) = the dam and creek crossings on Day 3.
+- Rune stones, ritual circles, a toad shrine, overgrown temples = the old stones beat has a whole family. Hide them off the path (his "runes too easy to find" note).
+- Each stretch gets one odd landmark you remember it by.
+
+**Coast + port town (n2, n44, n55, n75), new section**
+- The season-end outlaw port finally has a look: canals through town, a tall ship at a stone quay, stilt houses over shallow sea, warm lamp light on wet stone.
+
+**Havens (n12, n37, n69, n50, n59, n56, n5, n36, n79)**
+- A guarded gate into a market lane, a packed tavern, a grand hall at the end of an avenue, a moonlit garden fountain.
+- Night havens = dark streets with one lit stall or window. Matches the lamp-pool rule.
+
+**Big city, Act 2 (n6, n10, n11, n13, n42, n38, n81, n83, n17, n8, n53)**
+- Busy, funny, stacked streets with pipes, awnings and odd folk; a train crossing; a carnival mouth; a tower in the clouds. Act 2 is louder and sillier before it turns.
+
+**Rooms inside (n7, n25, n26, n76, n67, n68, n72)**
+- Clutter tells you who lives there. A lab and an aquarium room glowing in the dark = good haven side-quest rooms.
+
+**Going down (n0, n49, n46, n15, n57, n54, n87, n52, n43, n9, n16, n31, n51)**
+- More depth layers: graveyards and crypt doors, sewer grates, a blue throne room, a red boss hall.
+- **Dungeon 2 (his dark, fight-by-ear idea): candidates are n16, n9, n43, n54, n52, n87**, all dark rooms with small pools of light. OPEN: which pin is the one he meant.
+
+**The other side (n18, n23, n22, n19, n29, n45, n41, n66, n27), new section**
+- Choices framed as a little Yes/No box ("enter the hidden realm?", "call the spirits?", "venture into the tree?") = a lovely way to ask before a dungeon or a ritual.
+- Hooded watchers in circles and a summoning in blue fire = the Act 1 spirit side.
+
+**Creatures + kit (n14, n20, n21, n28, n30, n32, n35, n39, n40, n84, n85, n88, n86, n65, n78, n80)**
+- A big spirit pool: ghosts, flame skulls, shadow folk with too many hands and eyes, black-on-white silhouettes. This feeds the creature pool he asked for (Act 1 spirits first).
+- Two full creature sheets (n84, n85) = the bar for variety: each one funny, chunky and readable at a glance.
+- A hero walk/run sheet (n88) and a forest tile kit (n86) = craft refs for frames and tiles.
+
+## Gaps still open
+- Snow and high ground: still only on the big map.
+- Act 2 long outlands between the city and the next haven: still no pin of its own.
+
+## Question for him
+1. Which pin is your dungeon 2 (dark, fight by ear)? Candidates: n16, n9, n43, n54, n52, n87.
