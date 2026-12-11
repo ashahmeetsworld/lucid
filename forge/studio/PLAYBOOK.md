@@ -76,6 +76,16 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** build it straight away. The pick counts as the "Go?" for a big job. Never ask for a second go on the same ask. The "big job? Go?" check is only for work he hasn't asked for yet.
 - **Proof:** "why do u need my go? its like...i already asked once. you gave me 3 options, i selected one. like what more approval do u need" (6 Dec 2026, Scape).
 
+### His words are the go · Always
+- **When:** he states a change as a fact ("i want to start with 9 players").
+- **Do:** make the change everywhere it lives (game data, deck, status) straight away, then tell him it's done with proof. Never ask "can I update this?" about something he already said. Only ask about a real gap his words leave open.
+- **Proof:** "dont fkn ask me shit like that... just fkn do it bro like im sick of having to approve shit AFTER I ALREADY ASKED FOR IT CLEARLY" (12 Dec 2026, Fatal Frenzy).
+
+### After a usage reset, read everything missed · Always
+- **When:** a session picks up after a usage limit or a long gap.
+- **Do:** read every message he sent since the last reply, in every thread and the project chat, and act on all of them, not just the last one. Say which ones you picked up.
+- **Proof:** "whenever the usage resets... go and actually review everything you have missed. that should be the whole fkn point" (12 Dec 2026, Fatal Frenzy).
+
 ### Locks stay locked · Always
 - **When:** he says keeper, locked, "wouldnt change a thing", "is the best".
 - **Do:** write the lock down in the game's files with his words. Never touch it again. A tweak changes only what he flagged.
