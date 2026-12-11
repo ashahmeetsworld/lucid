@@ -1,0 +1,23 @@
+# Lucid platform service · v0.1
+name = "lucid-platform"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lucid-platform"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "FILES"
+id = "REPLACE_WITH_KV_ID"
+
+[vars]
+SERVICE_VERSION = "0.1.0"
+FORGE_RAW = "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge"
+# Secret (set with `wrangler secret put PUBLISH_KEY_SHA256`): sha256 hex of the publisher key game projects use.
+
+[triggers]
+crons = ["*/30 * * * *"]   # pull new builds from the forge shelf

@@ -1,0 +1,3 @@
+{ "name": "lucid-platform-service", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": { "dev": "wrangler dev --local --port 8787", "migrate:local": "wrangler d1 migrations apply lucid-platform --local", "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" } }

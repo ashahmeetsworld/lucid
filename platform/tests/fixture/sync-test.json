@@ -1,0 +1,2 @@
+{ "id": "sync-test", "title": "Sync Test", "ticket": "T—000", "tagline": "Test cartridge for cloud save checks.", "description": "Counts clicks into a save. Only on the local test service.", "genre": "Test", "status": "playable", "access": "free", "runtime": "web", "sort": 50,
+  "save_adapter": { "type": "web-storage", "prefix": "st.", "slot": "main" }, "art": { "accent": "#7CF7FF" } }

@@ -1,0 +1,22 @@
+{
+  "name": "lucid-launcher",
+  "productName": "Lucid",
+  "version": "0.1.0",
+  "description": "Lucid platform desktop client: account, library, installs, cloud saves.",
+  "main": "src/main.js",
+  "author": "Lucid Studios",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": { "start": "electron .", "dist:win": "electron-builder --win nsis zip --x64", "dist:linux": "electron-builder --linux AppImage --x64" },
+  "devDependencies": { "electron": "^39.0.0", "electron-builder": "^26.0.0", "@fontsource/unbounded": "^5.0.0", "@fontsource/space-mono": "^5.0.0", "@fontsource/inter": "^5.0.0" },
+  "build": {
+    "appId": "studio.lucid.launcher",
+    "productName": "Lucid",
+    "artifactName": "Lucid-${version}-${os}-${arch}.${ext}",
+    "files": ["src/**", "ui/**", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "signAndEditExecutable": false, "target": ["nsis", "zip"] },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "Lucid" },
+    "linux": { "target": ["AppImage"], "category": "Game" }
+  }
+}

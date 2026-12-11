@@ -1,0 +1,14 @@
+{
+  "id": "scape",
+  "title": "Scape",
+  "ticket": "L—001",
+  "tagline": "A gentle, strange world of havens, outlands and dreams.",
+  "description": "Top-down pixel hack and slash. Wander the havens, scavenge the outlands, and run the dungeons that open beneath them. Act 1 demo.",
+  "genre": "Action RPG · Solo",
+  "status": "playable",
+  "access": "free",
+  "runtime": "web",
+  "sort": 1,
+  "save_adapter": { "type": "web-storage", "prefix": "scape.", "slot": "main" },
+  "art": { "cover": "art/scape-cover.jpg", "hero": "art/scape-hero.jpg", "accent": "#7CF7FF" }
+}

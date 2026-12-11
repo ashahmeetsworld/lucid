@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Sync test cartridge</title>
+<style>body{background:#05060A;color:#F2F4FF;font:20px monospace;display:grid;place-items:center;height:100vh;margin:0}button{font:inherit;padding:12px 24px}</style></head>
+<body><div><p>TEST CARTRIDGE (not a game). Progress: <b id="n">0</b></p><button id="up">+1</button></div>
+<script>
+const KEY='st.progress';
+let s=JSON.parse(localStorage.getItem(KEY)||'{"n":0,"log":[]}');
+const show=()=>document.getElementById('n').textContent=s.n;
+document.getElementById('up').onclick=()=>{s.n++;s.log.push(Date.now());localStorage.setItem(KEY,JSON.stringify(s));show();};
+show();
+</script></body></html>

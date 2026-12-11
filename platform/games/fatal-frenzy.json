@@ -1,0 +1,14 @@
+{
+  "id": "fatal-frenzy",
+  "title": "Fatal Frenzy",
+  "ticket": "L—002",
+  "tagline": "A brutal platform arena fighter.",
+  "description": "High-adrenaline platform brawler. Online and local multiplayer, with bots for solo play. In development.",
+  "genre": "Arena fighter · Multiplayer",
+  "status": "in-development",
+  "access": "free",
+  "runtime": "web",
+  "sort": 2,
+  "save_adapter": { "type": "web-storage", "prefix": "ff.", "slot": "main" },
+  "art": { "cover": "art/ff-cover.jpg", "hero": "art/ff-hero.jpg", "accent": "#FF6BD6" }
+}
