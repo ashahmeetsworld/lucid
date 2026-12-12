@@ -124,6 +124,13 @@
           "size": 971346,
           "sha256": "6a5e198263b692c722131beb1abd37123c304773085b1f83b7f1438c1809f641",
           "notes": "The Assassin joins: first of the nine, with her own moves, Ghost frenzy and Lights Out"
+        },
+        {
+          "version": "0.2.1",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.1/index.html",
+          "size": 982068,
+          "sha256": "1905e7b94a5b80e1fe7bbc0cc7dadb31e9d23020d8775a61cba7bd4c52aab78c",
+          "notes": "VFX v2 from his pins: painted flame bursts, glowing beams, cream crescent shockwaves, sigil circles, smoke trails with a neon core, prism shards for frenzy and finishers. The Assassin's blade and slash restyled."
         }
       ]
     }
