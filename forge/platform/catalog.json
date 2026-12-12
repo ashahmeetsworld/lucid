@@ -180,6 +180,13 @@
           "size": 1032904,
           "sha256": "d4336fa703b8c5ad08465b5f1ad593b813788b91645d0177a656731194ddcbf7",
           "notes": "x-ray front and centre: runes off, x-ray on frenzies and near-death hits, slow-mo zoom finisher"
+        },
+        {
+          "version": "0.2.8",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.8/index.html",
+          "size": 1036869,
+          "sha256": "2123f030c87a8ffd22270c943838177aec04eb7e9c41e871c6d18253a91da48b",
+          "notes": "x-ray from each fighter's own skeleton, runes removed, finisher zoom only on stage, lights-out x-ray beat"
         }
       ]
     }
