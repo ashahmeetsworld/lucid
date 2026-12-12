@@ -187,6 +187,13 @@
           "size": 1036869,
           "sha256": "2123f030c87a8ffd22270c943838177aec04eb7e9c41e871c6d18253a91da48b",
           "notes": "x-ray from each fighter's own skeleton, runes removed, finisher zoom only on stage, lights-out x-ray beat"
+        },
+        {
+          "version": "0.2.9",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.9/index.html",
+          "size": 1037835,
+          "sha256": "aba8425ad8e0b855b63aa941e1eef7e50bd48c1a016bfbb5f2a6cefb8910eda3",
+          "notes": "FINISHED as big mid-screen text with the slow-mo zoom; corner card removed"
         }
       ]
     }

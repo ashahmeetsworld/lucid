@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-13 02:50 Melbourne · toy 0.2.9: FINISHED becomes screen text
+- His note 02:42: no corner thumbnail; FINISHED as text in the middle that matches the slow-mo zoom; ship straight to Catalyst.
+- Built: corner poster removed; big FINISHED text in the lower middle, slam-in with RGB split, light sweep, fade. Skeleton stays clear above it.
+- Tests: all suites pass (keys 28, combos 26 on re-run of the known flaky up-throw, tutorial 10, ass 13, rush 9, routes 16, mouse 20).
+
 ## 2026-12-13 02:40 Melbourne · toy 0.2.8: the x-ray is the fighter's own skeleton
 - His notes 02:27 to 02:32: skeleton must follow each fighter's bones joint to joint; runes gone for good; finisher zoom weird when they fly off; make the x-ray a noticeable, bone-crushing, pure-energy beat as an aesthetic choice.
 - Built: per-frame rig joints for Assassin (18 frames) and Rushdown (12) baked in; x-ray drawn from them; rune/sigil code deleted; finisher camera locks on the finish point and only zooms for on-stage finishes; every x-ray hit = lights-out radiograph beat + shock ring + bone flare and chips.
