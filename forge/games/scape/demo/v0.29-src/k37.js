@@ -152,6 +152,7 @@ function hook37(f) { const e = E37(), s = R24();
   if (e.kept) return say2([['crewA24', cyc37(f, ['Kept it, then. Your name. Fair enough. Heavy, though, isn\'t it?', 'It bit me twice. Same arm. It\'s got a favourite.'])]]);
   say2([['crewA24', cyc37(f, ['Hook\'s for drains. You\'d be amazed what goes down a drain.', 'Nobody asks you anything here. It\'s restful. You\'ll see.', 'Fridge has sat on the stash three nights. Hums like it\'s still plugged in somewhere.'])]]); }
 function cap37(f) { const e = E37();
+  if (after37() && !e.capAfter) { e.capAfter = 1; return say2([['crewB24', 'New hubcap. Shinier. Still get called the same.']]); }
   if (e.kept) return say2([['crewB24', cyc37(f, ['You could still change your mind. Nobody\'d ask why. That\'s sort of the point.', 'Debt\'s not a bad thing. Means somebody\'s expecting you.'])]]);
   say2([['crewB24', cyc37(f, ['I\'ve got a hubcap, so that\'s what I get called. Could be worse. Could be Spoon.', 'Havens have walls. We\'ve got a car door. Works about the same.', 'That overpass goes nowhere. Best roof for miles.'])]]); }
 // ---- the law: a red car door on a post by the pillar -------------------------------------------------------------------------------------
@@ -179,6 +180,10 @@ function offer37() { const e = E37();
         ['boy', 'It stays where it is. It won\'t come out just to be thrown away.'], ['boss24', '...Yeah. They mostly don\'t, the first time.'], ...tail]
         : [['boy', 'I\'m keeping it.'], ...tail];
       say2(lines, () => { e.kept = 1; e.tried = o.k === 'leave' ? 1 : 0; questSync(); saveGame('crew-kept'); R37.deal = 1; }); })); }
+// r2 · after-state (later visits, once ep 12 is done): their fire, and a new hubcap
+const after37 = () => done37() && typeof done38 === 'function' && done38();
+INTERACT.wild.push({x: CREW24.fire[0] + 2, y: CREW24.fire[1] + 16, r: 18, label: 'to look', badge: [CREW24.fire[0], CREW24.fire[1] - 30], when: () => after37() && !convo,
+  act() { say2([['boy', 'Their fire, going like it never went out. A new hubcap nailed up by the door, shinier than the last.']]); }});
 // ---- the chalk debt: lamp oil for a favour later ------------------------------------------------------------------------------------------
 function deal37() { const e = E37(), s = R24(); if (e.deal) return;
   say2([['boy', 'There\'s a lighthouse out on the heath. It\'s dark.'], ['boss24', 'Saw. First dark night in forty-one years. The old fella\'ll be beside himself.'],

@@ -292,6 +292,7 @@ const rngSleep33 = nt24(function () { const X = CAMP33.x - 24, Y = CAMP33.y - 25
 const TREE33_LOOK = ['Arrows from the foot of it to the last thin branch. Some as grey as the wood. Some still have colour in the feathers.',
   'Low down they\'re packed close. Higher up they\'re further apart, like whoever shot them got taller.',
   'The newest ones are on the side that faces the haven.'];
+const TREE33_GAP = 'Low down, where they\'re thickest, one small clean hole. Where yours came out.';   // r2 · after-state
 function arrive33() { const e = E33(); if (e.saw33) return; e.saw33 = 1; questSync();
   say('A dead tree out on its own, grey as bone. Arrows in it. Hundreds of them.', 4.2); }
 function wake33() { const e = E33(); if (e.woke33) return;
@@ -322,7 +323,9 @@ INTERACT.wild.push({x: () => rangerNpc.x, y: () => rangerNpc.y + 2, r: 22, label
   act() { const e = E33(); say2([['ranger', ['Take one if you want. I\'ve got plenty.', 'Bedroll\'s done. Whenever you\'re ready.', 'Don\'t count them.'][(e.rl33 = (e.rl33 || 0) + 1) % 3]]]); }});
 INTERACT.wild.push({x: TREE33.x, y: TREE33.y + 6, r: 22, label: () => (E33().woke33 && !E33().pull33) ? 'to pull one out' : 'to look', badge: [TREE33.x, TREE33.y - 96],
   when: () => !!E33().arrows || !!story.ranger,
-  act() { const e = E33(); if (e.woke33 && !e.pull33 && !story.ranger) return pull33(); e.tl33 = (e.tl33 || 0) + 1; say2([['boy', TREE33_LOOK[(e.tl33 - 1) % TREE33_LOOK.length]]]); }});
+  act() { const e = E33(); if (e.woke33 && !e.pull33 && !story.ranger) return pull33();
+    if (e.pull33) { e.tl33b = (e.tl33b || 0) + 1; return say2([['boy', [TREE33_GAP, TREE33_LOOK[1], TREE33_LOOK[2]][(e.tl33b - 1) % 3]]]); }
+    e.tl33 = (e.tl33 || 0) + 1; say2([['boy', TREE33_LOOK[(e.tl33 - 1) % TREE33_LOOK.length]]]); }});
 // the food post: there all along; a look line only once you know what it was for
 INTERACT.wild.push({x: POST33.x, y: POST33.y + 6, r: 18, label: 'to look', badge: [POST33.x, POST33.y - 40], when: () => !!story.ranger && !!E33().pull33,
   act() { const e = E33(); e.pl33 = (e.pl33 || 0) + 1;

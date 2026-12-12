@@ -144,8 +144,8 @@ function pic45(on) { PAPER45.picOn = on; if (on) PAPER45.picT = 0; }
 // ---- the gate: shut, papers or no -----------------------------------------------------------------------------------------------
 function gate45Before() { say2([['captain', ['Out\'s papers, same as in. Council\'s, not mine.', 'Papers, son. Either way through.', '(Through the bars, he looks at the street behind you, not at you.)'][(E45().gn = (E45().gn || 0) + 1) % 3]]]); }
 function gate45() { const e = E45(), s = S17(); if (e.shut) return; e.shut = 1; clear45(); const r = {x: GATE45.x - 60, y: 1470}; PAPER45.runner = null;
-  const show = s.papers === 'false' ? [['boy', 'You hold the papers up to the bars. He doesn\'t take them. He reads the name, then looks at you a while, and nods like it\'ll do.']]
-    : [['boy', 'You hold up the tag. He reads the number and nods, as if a number\'s about right.']];
+  const show = s.papers === 'false' ? [['boy', 'You hold the papers up to the bars. He doesn\'t take them. He reads the name off the top line, out loud.'], ['boy', 'You\'re still waiting for him to call yours.'], ['captain', '...Well? That you or not?'], ['boy', 'You nod. A beat late. He looks at you a while, and lets it do.']]
+    : [['boy', 'You hold up the tag.'], ['captain', '(He reads it out.) Two-oh-nine.'], ['boy', 'He nods, as if a number\'s about right.']];
   say2([['captain', 'Off, then?'], ...show, ['captain', 'Right. Bar\'s coming up—']], () => {
     runCut([{at: 0, fn: () => { PAPER45.runner = r; say('Boots on the cobbles behind you. A boy in a council coat, running, a note in his fist.', 3); }},
       {at: 0, dur: 2.4, during: k => { r.x = GATE45.x - 60 + 40 * k; r.y = 1470 + 120 * k; }},
@@ -173,6 +173,14 @@ function crate45() { const e = E45(), w = hasWitch45();
       ['ranger', 'There were tunnels at the bottom, past the leak. Old ones. They ran towards the sea.'], ['ranger', 'Down, then.']];
   say2(L, () => { e.crate = 1; e.done = 1; e.at = Date.now(); saveGame('e45'); questSync(); }); }
 // ---- hooks ---------------------------------------------------------------------------------------------------------------------
+// r2 · a known face turns away: once he has his papers (or his tag), the render boss from the vats ("Good lad") turns his back on him
+const boss45 = FOLK.find(f => f.id === 'boss40');
+const turn45 = () => on45() && !!E45().chose && !E45().shut;
+function turn45Step() { const e = E45(); if (!boss45 || !turn45() || scene !== 'wild' || !(boss45.when && boss45.when())) return;
+  boss45.face = hero.x > boss45.x ? -1 : 1;
+  if (!e.turned && !cut && !convo && Math.hypot(hero.x - YARD45.pm[0], hero.y - YARD45.pm[1]) > 40 && Math.hypot(hero.x - boss45.x, hero.y - boss45.y) < 320) { e.turned = 1;
+    say('Over at the vats, the loud man from the render crew looks up and sees you. He turns round to his copper, and stays turned.', 4.6); } }
+if (boss45) { const ie = INTERACT.wild.find(q => q.when === boss45.when); if (ie) { const a0 = ie.act; ie.act = function () { if (turn45()) { boss45.face = hero.x > boss45.x ? -1 : 1; return say2([['boy', 'He doesn\'t turn round. He stirs the copper like it needs all of him.']]); } return a0.apply(this, arguments); }; } }
 // the papermaker: re-staged in her yard from ep 18 on; her talk replaced while it runs
 { const pe = INTERACT.wild.find(e => typeof e.x === 'function' && e.label === 'to talk' && Math.abs(e.x() - paperF.x) < 1 && Math.abs(e.y() - paperF.y) < 1);
   if (pe) { const act0 = pe.act; pe.act = function () { if (pre45()) { paperF.hop = .2; return paper45Talk(paperF); } return act0.apply(this, arguments); }; } }
@@ -181,6 +189,7 @@ const PF45 = {x: paperF.x, y: paperF.y};
     if (pre45()) { paperF.x = YARD45.pm[0]; paperF.y = YARD45.pm[1]; paperF.face = 1; } else { paperF.x = PF45.x; paperF.y = PF45.y; }
     PAPER45.pic = PAPER45.picOn ? Math.min(1, PAPER45.pic + dt * 1.6) : Math.max(0, PAPER45.pic - dt * 1.6); if (PAPER45.pic > 0) PAPER45.picT += dt;
     if (done45() || E45().shut) PAPER45.shut = Math.max(PAPER45.shut, E45().crate || done45() ? 1 : PAPER45.shut);
+    turn45Step();
     if (on45() && S17().papers && !E45().shut && scene === 'wild' && hero.x > 4420 && hero.x < 4506 && hero.y > 1570 && hero.y < 1614 && !cut && !convo) gate45();
     const k = JSON.stringify([E45(), S17().papers]); if (k !== q45) { q45 = k; questSync && questSync(); } }; }
 { const so = storyOverlay; storyOverlay = function () { so(); if (PAPER45.pic > 0) PIC45.show(PAPER45.pic, PAPER45.picT); }; }

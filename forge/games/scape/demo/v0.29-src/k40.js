@@ -570,6 +570,14 @@ INTERACT.wild.push({x: KW40.sign[0], y: KW40.lw[1] - 4, r: 18, label: 'to look',
     cart40Step(dt); smoke40Step(dt);
     if (on40() && !E40().turned && !in40() && scene === 'wild' && hero.x > 4420 && hero.x < 4580 && hero.y > 1612 && hero.y < 1680 && !cut && !convo) south40();
     const k = JSON.stringify([E40(), chNight() > .4]); if (k !== q40) { q40 = k; questSync && questSync(); } }; }
+// ---- r2 · the Ranger at the bells (k25's beat, cut by the stage above) plays once, on a later Kindlewick night: from the end of
+// ep 14 until ep 17's cellar is cleared, when he comes by the cart gate (the way out to the orchard, where k25 puts them under the wall),
+// never while the hive is out (ep 15). k25 keeps its own conditions (21:00-23:30, in town, the Ranger along).
+{ const bs = bells25Step; bells25Step = function () { const s = S17(); if (!story.s17 || !pre40()) return bs();
+    if (s.bellsR2 || typeof done41 !== 'function' || !done41() || (typeof E44 === 'function' && (E44().a || E44().done))) return;
+    if (typeof on42 === 'function' && on42() && E42().ph >= 2) return;
+    if (Math.hypot(hero.x - WALL25[0], hero.y - WALL25[1]) > 170) return;
+    const was = s.bells25; s.bells25 = 0; bs(); if (s.bells25) s.bellsR2 = 1; else s.bells25 = was || 1; }; }
 // ---- fix r1 -----------------------------------------------------------------------------------------------------------------------
 // the old plaza's folk leave the square once Kindlewick is the candle town (the crier stood inside a bench); the lane's day folk go home at night
 { const hideF = (id, cond) => { const f = FOLK.find(q => q.id === id && q.scene === 'wild'); if (!f) return; const w0 = f.when; f.when = () => !cond() && (!w0 || w0());

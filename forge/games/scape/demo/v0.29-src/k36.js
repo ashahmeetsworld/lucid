@@ -383,6 +383,7 @@ INTERACT.cont36.push({x: SEAT36.names[0], y: SEAT36.names[1], r: 11, label: () =
       ['boy', 'Your name. You go over it twice, so the rain can\'t have it.'], ['boy', 'Last time you saw it written anywhere, somebody had cut it through.'],
       ['boy', 'He takes the knife back. Then he crouches, and under yours he scratches something small.'], ['boy', 'A dog. Badly. Four legs, a tail, one ear up.'], ['ranger', 'Didn\'t know how to spell it.']],
       () => { e.name = 1; tick36(1.5); hour = Math.max(hour, 18.1); soon36(); });
+    if (e.name && typeof done37 === 'function' && done37()) return say2([['boy', 'Your name, gone over twice, and the dog under it. Under the dog, a name you don\'t know. The scratches are still pale.']]);
     if (e.name) return say2([['boy', 'Down by the hinge, under all the others: your name, gone over twice. Under it, a dog with one ear up.']]);
     const first = !e.read; e.read = 1;
     say2(first ? [['boy', 'The inside of the door is scratched all over with names. Dozens. Over and under each other, years of them.'], ['boy', 'Some have dates. One\'s a row of tally marks somebody gave up on. One\'s just a drawing of a duck.'],

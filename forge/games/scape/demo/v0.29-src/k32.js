@@ -52,7 +52,7 @@ function told32() { const s = S17(), e = E32(); if (e.told) return;
     ['guard17b', 'Visiting hour\'s noon. One hour, outlanders. The bell brings you out.'], ['guard17', 'Nothing personal. It\'s the same for everyone with no name on the wall.']],
     () => { e.told = 1; s.atGate = true; RNG17.st = 'off'; questSync(); saveGame('vh-told'); }); }
 { const gs0 = gateScene; gateScene = function () { if (m2On()) { S17().atGate = true; return told32(); } return gs0(); }; }
-const insideHaven32 = () => scene === 'haven' || (scene === 'wild' && inHavenW(hero.x, hero.y) && hero.y < GATE17.y - 6);
+const insideHaven32 = () => scene === 'haven' || scene === 'hall17' || (scene === 'wild' && inHavenW(hero.x, hero.y) && hero.y < GATE17.y - 6);
 { const gt0 = gateTalk; gateTalk = function (f, who) { const S = story, s = S17(), e = E32(), me = who ? 'guard17b' : 'guard17';
     if (!m2On() || s.vouched) return gt0(f, who);
     if (!e.told) return told32();
@@ -90,6 +90,35 @@ const VHF32 = [['vh32a', 250, 262, 4, false, 'If she\'s not on the wall, she\'s 
   ['vh32c', 586, 262, 8, false, 'Visiting, are you? Lovely. Mind the bell, love.']];
 for (const [id, x, y, row, two, line] of VHF32) npc17(id, 'haven', x, y, row, two, () => m2On() && !S17().vouched && vhOpen(), f => { const e = E32(); e.asked = (e.asked || 0) + 1;
   say2([['boy', 'You ask after her. Grandma. The ranch woman.'], [id, line]], () => { hour = Math.min(12.9, hour + .17); questSync(); }); });
+// r2 · the old haven-plaza step (r19 havenStep) shuts any talk box whose speaker isn't one of its own NPCS, every frame, so say2 lines
+// in the plaza never showed. While a say2 convo runs in the plaza (from the visiting hour on, never in days 1-3), the convo owns the box.
+{ const tc0 = talkClose; talkClose = function () { if (scene === 'haven' && convo && m2On()) return; return tc0(); }; }
+// r2 · the hour runs where he can see it: the handbell woman walks once round the fountain, noon to one, and ends at the stair down
+const RING32 = {c: [320, 330], rx: 70, ry: 44, v: 24};
+const ringT32 = () => Math.max(0, Math.min(1, hour - 12));
+const ringAt32 = () => { const a = Math.PI / 2 + Math.PI * 2 * ringT32(); return [RING32.c[0] + Math.cos(a) * RING32.rx, RING32.c[1] + Math.sin(a) * RING32.ry]; };
+const ring32 = npc17('ring32', 'haven', 320, 374, 9, true, () => m2On() && !S17().vouched && E32().told && vhOpen() && !E32().hands, f => { const t = ringT32();
+  say2([['ring32', t < .4 ? '(She rings it once, at you.) Once round, love. Then the bell.' : t < .75 ? 'Can\'t stop. The hour doesn\'t.' : 'Nearly round.']]); });
+ring32.still = true;
+{ const df = drawFolk; drawFolk = function (f, a, b, t) { const r = df(f, a, b, t); if (f !== ring32) return r;
+    const sw = Math.round(Math.sin(performance.now() / 260) * 1.2), bx = Math.round(f.x) + 7 * (f.face < 0 ? -1 : 1) + sw, by = Math.round(f.y) - 13;
+    g.fillStyle = '#5a3d1e'; g.fillRect(bx, by - 2, 1, 2); g.fillStyle = '#d9a83a'; g.fillRect(bx - 1, by, 3, 2); g.fillRect(bx - 2, by + 2, 5, 1); g.fillStyle = '#fff0b0'; g.fillRect(bx - 1, by, 1, 1); g.fillStyle = '#3a2a14'; g.fillRect(bx, by + 3, 1, 1); return r; }; }
+function ring32Step(dt) { if (scene !== 'haven' || !ring32.when()) { ring32.snap = true; return; } const [tx, ty] = ringAt32();
+  if (ring32.snap) { ring32.x = tx; ring32.y = ty; ring32.snap = false; return; } if (convo || cut) return;
+  const dx = tx - ring32.x, dy = ty - ring32.y, d = Math.hypot(dx, dy), m = Math.min(d, RING32.v * dt); if (d < .3) return;
+  ring32.x += dx / d * m; ring32.y += dy / d * m; if (Math.abs(dx) > .4) ring32.face = dx > 0 ? 1 : -1; }
+// r2 · during the hour the hall doors are open to visitors: the wall of names, and no way to know which branch is hers
+{ const hd0 = v17HallDoor; v17HallDoor = function () { const e = E32(); if (m2On() && !S17().vouched && e.told && vhOpen() && !e.hands) { go({to: 'hall17', at: A.hall17.entry, dir: 1}); return true; } return hd0(); }; }
+{ const w = INTERACT.hall17.find(i => i.x === 150 && i.y === 76); if (w) { const a0 = w.act; w.act = function () { const e = E32();
+    if (!(m2On() && !S17().vouched && e.told && vhOpen() && !e.hands)) return a0.call(this);
+    const far = ringT32() < .55 ? 'Outside, the handbell. Somewhere round the far side.' : 'Outside, the handbell. Nearly back round.';
+    const n = e.wall = (e.wall || 0) + 1;
+    say2(n === 1 ? [['boy', 'Names. Hundreds of them, carved in branches. Families, all the way back.'], ['boy', 'You look for hers. You don\'t know which branch to look on.'], ['boy', 'One branch is scratched right out. You look at that one longest.'], ['boy', far]]
+      : [['boy', ['You start again at the top. Hers could be any of them.', 'The low branches, where the new names are. Then the old ones.'][n % 2]], ['boy', far]],
+      () => { hour = Math.min(12.9, hour + .17); questSync(); }); }; } }
+// r2 · the old road folk (story13 roadFolk, live from the empty house until the Ranger joins): the kid's line about a lady at the mound
+// who trims the lanterns is old lore the rebuilt season contradicts, so it is dropped; her other two lines stay
+{ const kid = FOLK.find(f => f.id === 'kid' && f.scene === 'wild'); if (kid && Array.isArray(kid.lines)) kid.lines = kid.lines.filter(L => !L.some(l => /by the mound who trims/.test(l[1] || ''))); }
 // ---- 5 · THE TREE ON THE LINE -----------------------------------------------------------------------------------------------------
 const MSG32 = {mm: ['Tell him his rooster sounds like a gate that wants oil. And so does he.',
     'Tell him when he\'s gone I\'ll plant pumpkins on him, and they\'ll be the first thing he ever grew.',
@@ -158,12 +187,16 @@ for (const [k, c] of [['mm', FARM32.mm.cot], ['nm', FARM32.nm.cot]]) INTERACT.wi
 // ---- 6 · THE NIGHT BUS ------------------------------------------------------------------------------------------------------------
 const BUS32 = {st: 'off', t: 0, x: 0, y: 0, a: 0, arr: [], wisps: [], marks: []};
 function coatTalk(f) { const e = E32();
+  if (e.bus === 3 && e.arrows && story.h2done && !e.coatAfter) { e.coatAfter = 1; return say2([['coat32', '(She moves her bag along the bench so you can sit. She doesn\'t look away from the road.)']]); }
   if (e.bus === 3) return say2([['coat32', ['It\'s late tonight. He\'ll be on the next one.', 'He always sits on the left. For the view.', '(She doesn\'t look at you. She\'s looking down the road.)'][f.line++ % 3]]]);
   if (!e.trade) return say2([['coat32', ['I\'m waiting for the twenty-past. He\'s on it.', 'It\'s late tonight. It\'s often late.'][f.line++ % 2]]]);
   if (hour < 20.3 && BUS32.st === 'off') return say2([['coat32', 'The twenty-past. He\'s on it. He\'s always on it.'], ['coat32', 'You can wait, if you\'re waiting.']]);
   say2([['coat32', 'Any minute.']]); }
 INTERACT.wild.push({x: STOP32.x + 14, y: STOP32.y + 2, r: 16, label: 'to wait with her', badge: [STOP32.x + 14, STOP32.y - 24], when: () => !!E32().trade && !E32().bus && coatHere() && hour < 20.2 && BUS32.st === 'off',
   act() { card32('You sit at the other end of the bench. She smooths her coat. Neither of you says anything for a long time.', () => { hour = 20.2; }, () => {}); }});
+// r2 · after-state (later visits, once ep 8 is done): one changed look at the stop
+INTERACT.wild.push({x: STOP32.x + 15, y: STOP32.y + 4, r: 16, label: 'to look', badge: [STOP32.x + 15, STOP32.y - 48], when: () => !!E32().arrows && !!story.h2done && (E32().bus === 2 || E32().bus === 3) && !convo,
+  act() { say2([['boy', E32().bus === 2 ? 'Her flowers have dried on the bench. Nobody\'s moved them.' : 'The timetable on the post has faded white. You can still make out the twenty-past.']]); }});
 function bus32Step(dt) { const e = E32(); if (scene !== 'wild') return;
   const near = Math.hypot(hero.x - STOP32.x, hero.y - STOP32.y) < 230;
   if (BUS32.st === 'off' && e.trade && !e.bus && near && hour >= 20.25 && hour < 23 && !cut && !convo) { BUS32.st = 'come'; BUS32.t = 0; hour = Math.max(hour, 20.3);
@@ -255,7 +288,7 @@ if (!window.__k32) {
     if (BUS32.wisps.length || BUS32.arr.length) items_.push({x: hx, y: hy + 400, hw: 1, hh: 1, d: wisps32Draw});
     if (E32().arrows && !story.ranger) for (const [x, y] of (E32().fell || [])) if (near(x, y, 600)) items_.push({x, y, hw: 4, hh: 10, d: () => f32('mark', x, y)});
     if (E32().arrows && !story.ranger) for (const [x, y] of MARKS32) if (near(x, y, 600)) items_.push({x, y, hw: 4, hh: 10, d: () => f32('mark', x, y)}); };
-  const sa = story13After; story13After = function (dt) { sa(dt); vhStep(); bus32Step(dt); const e = E32();
+  const sa = story13After; story13After = function (dt) { sa(dt); vhStep(); ring32Step(dt); bus32Step(dt); const e = E32();
     if (e.bus === 2 && !e.flowers && (S17().hd || 0) > 0 && hour > 5 && hour < 16 && scene === 'wild' && Math.hypot(hero.x - STOP32.x, hero.y - STOP32.y) > 400) e.flowers = 1;
     if (e.bus === 3) { const days = Math.max(0, (S17().hd || 0) - (e.busHd || 0)); coat32.pale = 1 - Math.min(.45, days * .15); coat32.grey = days; }
     if (e.arrows && !story.ranger && scene === 'wild' && Math.hypot(hero.x - CAMP_BACK.x, hero.y - CAMP_BACK.y) < 90 && !cut && !convo) meet32(); };

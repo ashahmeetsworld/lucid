@@ -190,7 +190,7 @@ function cleared44(key) { const e = E44(); F44.enc = null;
   saveGame('ep17-' + key); questSync(); }
 // ---- the kitchen ---------------------------------------------------------------------------------------------------------------------------
 const KLINES44 = [
-  [['boy', 'Her kitchen.'], ['boy', 'The stove\'s going. Tea towel on the rail. The kettle\'s on, just starting to tick.'], ['boy', 'Your chair\'s pulled out for you.'], ['boy', 'The kettle ticks. And ticks. It doesn\'t come to the boil.'], ['boy', 'It\'s been ticking a long time.']],
+  [['boy', 'Her kitchen.'], ['boy', 'The stove\'s going. Tea towel on the rail. The kettle\'s on, just starting to tick.'], ['boy', 'Your chair\'s pulled out for you.'], ['boy', 'The rug by the stove, nothing on it. Your hand goes down by your knee anyway.'], ['boy', 'The kettle ticks. And ticks. It doesn\'t come to the boil.'], ['boy', 'It\'s been ticking a long time.']],
   [['boy', 'Her kitchen again. The dusk in the window. Plates on the dresser, the blue ones.'], ['boy', 'Her cardigan on the back of her chair.'], ['boy', 'The cardigan sits up.']],
   [['boy', 'Her kitchen.'], ['boy', 'Everything where it goes. Her apron on the hook. The bread board out.'], ['boy', 'The lamp hook by the door is empty. You\'ve got that lamp.'], ['boy', 'So whose kitchen is this.']]];
 function kitchenIn44() { const e = E44(), n = Math.min(3, (e.kv || 0) + 1); e.kv = (e.kv || 0) + 1; F44.wrong = 0; F44.bare = 0; F44.kn = n;

@@ -127,12 +127,14 @@ const night38 = () => { const e = E38(); return on38() && e.met && !(e.n === 1 ?
 const lit38 = () => !!R24().lh24;
 function to38(h) { if (NK38(h) > NK38(hour)) hour = h; }
 // ---- the keeper at the foot ------------------------------------------------------------------------------------------------------------
+const after38 = () => done38() && !!(S17().e40 && S17().e40.done);   // r2 · later visits: ep 13 done
 function keeperTalk38(f) { const e = E38(), s = R24();
   if (!on38() && !done38()) {          // before the oil comes: just what happened, nothing asked
     return say2(!s.keeper24 ? [['keeper24', 'Forty-one years I\'ve lit her. Every night.'], ['keeper24', 'Last night I got halfway up and my knees said no. First dark night since my dad\'s time.'],
       ['boy', 'There\'s no sea. Not for days, any way you walk.'], ['keeper24', 'Ships\'d think there was nothing here. Can\'t have that.']]
       : [['keeper24', ['Dark again tonight. Two nights. Never been two.', 'Knees. Don\'t get old. Or do. Better than the other thing.', 'Forty-one years. I kept count on the stairs, not the years.'][f.line++ % 3]]], () => { s.keeper24 = 1; saveGame('keeper'); });
   }
+  if (done38() && after38() && !e.kAfter) { e.kAfter = 1; return say2([['keeper24', 'Lit her every night since. I go up on my hands and knees. Takes me all evening.']]); }
   if (done38()) return say2([['keeper24', ['She\'ll go tonight. I\'ll sit at the bottom and listen to her turn.', 'Forty-two years. Some of it yours.', 'Mind the oil. It\'s not for anything but you.'][f.line++ % 3]]]);
   if (!e.met) return meet38();
   if (e.n === 1 && !e.dawn1) return say2([['keeper24', ['Hundred and twelve. Count them. It helps.', 'Listen to her going round. That ticking. Forty-one years of that.', 'Don\'t mind them out there. They don\'t come into the light. Never have.'][f.line++ % 3]]]);
@@ -172,7 +174,7 @@ INTERACT.wild.push({x: FOOT38.drum[0], y: FOOT38.drum[1] + 6, r: 14, label: () =
     say2([[['boy', 'You tip the drum and the oil comes out slow, gold, into the can. It glugs like it\'s been waiting.']], [['boy', 'The can again. Your hands know how now.']],
       [['boy', 'Oil in the can. Out past the light, something moves, and then doesn\'t.']], [['boy', 'The can. The drum\'s lighter. You\'re not.']]][(k - 1) % 4], () => questSync()); }});
 INTERACT.wild.push({x: FOOT38.log[0], y: FOOT38.log[1] + 8, r: 12, label: 'to read the logbook', badge: [FOOT38.log[0] - 4, FOOT38.log[1] - 26], when: () => onRoad24() && (!!R24().keeper24 || on38() || done38()),
-  act() { const e = E38(); say2(e.measure ? [['boy', 'Forty-one years of his: "No ships again." Then two lines in yours.'], ['boy', '"No ships again. Lit all night." And under it: "Lights on the fells."']]
+  act() { const e = E38(); if (e.measure && after38()) return say2([['boy', 'Your two lines. Under them, in his hand, shaky, one word a night: "Lit." "Lit." "Lit."']]); say2(e.measure ? [['boy', 'Forty-one years of his: "No ships again." Then two lines in yours.'], ['boy', '"No ships again. Lit all night." And under it: "Lights on the fells."']]
     : e.dawn1 ? [['boy', 'Forty-one years in one hand: "No ships again." "No ships again." "No ships again."'], ['boy', 'Last night\'s line is in the same hand, shakier: "No ships again. Lit all night."']]
     : [['boy', 'A logbook on a nail by the door. Every line the same, forty-one years of it: "No ships again."'], ['boy', 'The last line is just a date.']]); }});
 // the door: up the hundred and twelve steps (a card), into the lamp room

@@ -171,22 +171,32 @@ function nightIn42(first) { const e = E42(); e.ph = 2;
     ['boy', 'All the hives have gone quiet. All but one, right down the far end.']], () => { questSync(); saveGame('e42-night'); }); }
 function keep42Talk(f) { const e = E42();
   if (!in42()) return say2([['mend26', ['A row closer. Same as yesterday, only greyer.', 'I don\'t mind the grey. I mind it being quiet.', 'Birds don\'t sing in it. They just sit.'][f.line++ % 3]]]);
-  if (C42.carry) return say2([['boy', 'She looks at the box in your arms for a long time.'], ['mend26', '...']]);
-  if (done42() || e.home) return say2([['mend26', ['It\'s still going. I put my hand on the stone this morning to make sure.', 'A row closer. Same as yesterday, only greyer.', 'Birds don\'t sing in it. They just sit.'][f.line++ % 3]]]);
-  if (e.ph >= 2) return say2([['mend26', ['Every night a few less of them get up and walk home.', 'I don\'t mind the grey. I mind it being quiet.'][f.line++ % 2]]]);
+  if (C42.carry) return say2([['boy', 'She looks at the box in your arms for a long time.'], ['mend26', '(Quietly.) Walk like it\'s asleep on you.']]);
+  if (done42() || e.home) return say2([['mend26', 'It\'s still going. I put my hand on the stone this morning to make sure.']]);
+  if (e.ph >= 2) return say2([['mend26', 'Every night a few less of them get up and walk home.']]);
   if (!e.met) return say2([['mend26', 'Forty hives, this side of the fells. Every candle in that town started out in one of these boxes.'], ['mend26', 'It came over from the far trees. Not dead. Grey. Like it\'s finished with being anything.'],
       ['mend26', 'Every morning it\'s a row closer. Every morning I move the fence back a row.'], ['boy', 'The hives on the grey side don\'t make a sound.'], ['mend26', 'You used to have to shout out here.'],
       ['mend26', 'The lanterns come out of town at night and sit in the grey rows. Don\'t know what they reckon they\'re doing.'], ['mend26', 'I sit with them. Somebody should.']], () => { e.met = 1; questSync(); saveGame('e42-met'); });
-  return say2([['mend26', ['A row closer. Same as yesterday, only greyer.', 'I don\'t mind the grey. I mind it being quiet.', 'Birds don\'t sing in it. They just sit.'][f.line++ % 3]]]); }
+  return say2([['mend26', 'You get so you can hear one giving up. The middle goes quiet first.']]); }
 function sit42() { const e = E42();
-  card32('You sit with her on the upturned crates. Neither of you says much. The light goes off the fells, and behind the wall the town starts lighting candles.',
+  card42q('You wait with her on the crates. Then it\'s dark.',
     () => { hour = 21.4; e.ph = 2; hero.x = CRATE42[0] + 2; hero.y = CRATE42[1] + 12; hero.dir = 3; C42.nts.length = 0; }, () => nightIn42(false)); }
 function home42() { const e = E42(); C42.carry = false; C42.bees.length = 0; e.home = 1; C42.p = 0; questSync(); saveGame('e42-home');
   say2([['boy', 'You slide it into the middle hole, where the stone\'s still warm from the day.'], ['boy', 'The hum goes low. Lower. And stays there.'], ['mend26', 'My nan built that. For the bad winters.'], ['mend26', 'Nobody\'s needed it in sixty years.'],
     ['ranger', 'You had the tune wrong.'], ['boy', 'There\'s no tune.'], ['ranger', 'Still wrong.']], () => dawn42()); }
 function dawn42() { const e = E42();
   card32('You sit against the wall with her till the hum goes slow and even. Somewhere in there the dark goes grey, then gold.',
-    () => { hour = 6.6; e.cols = 4; e.ph = 5; e.lt = 0; C42.nts.length = 0; C42.rings.length = 0; hero.x = 5396; hero.y = 1034; hero.dir = 7; const rg = party.find(q => q.id === 'ranger'); if (rg) { rg.x = 5372; rg.y = 1046; rg.dir = 7; } }, () => end42()); }
+    () => { hour = 6.6; e.cols = 4; e.ph = 5; e.lt = 0; C42.nts.length = 0; C42.rings.length = 0; hero.x = SH42.x - 3; hero.y = SH42.y + 12; hero.dir = 1; const rg = party.find(q => q.id === 'ranger'); if (rg) { rg.x = SH42.x + 24; rg.y = SH42.y + 22; rg.dir = 1; } }, () => still42()); }
+// r2 · the after-image at dawn: no words, his hand on the warm stone; the Ranger copies him
+function still42() { const rg = party.find(q => q.id === 'ranger'), r0 = [SH42.x + 24, SH42.y + 22], r1 = [SH42.x + 14, SH42.y + 12], T = rg ? 8.6 : 4.3;
+  const hold = k => { hero.x = SH42.x - 3; hero.y = SH42.y + 12; hero.dir = 1; hero.moving = false; if (!rg) return; const t = k * T, q = Math.max(0, Math.min(1, (t - 3.9) / .9)); rg.x = r0[0] + (r1[0] - r0[0]) * q; rg.y = r0[1] + (r1[1] - r0[1]) * q; rg.dir = 1; rg.moving = q > 0 && q < 1; };
+  runCut([{at: 0, dur: T, during: hold}, {at: .3, fn: () => say('Your hand flat on the stone. Warm. You stand there and don\'t move.', 3.6)},
+    ...(rg ? [{at: 4.9, fn: () => say('The Ranger puts his hand on it too. He doesn\'t move either.', 3.4)}] : []),
+    {at: T + .05, fn: () => end42()}]); }
+function card42q(text, change, after) { runCut([{at: 0, fn: () => { talkClose(); sayEl && sayEl.classList.remove('on'); document.body.classList.add('carding'); }}, {at: 0, dur: .6, during: k => { cardDim = k; }},
+  {at: .7, fn: () => { cardText = text; }}, {at: 3.1, fn: () => { cardText = ''; change && change(); }},
+  {at: 3.2, dur: .8, during: k => { cardDim = 1 - k; if (k > .5) document.body.classList.remove('carding'); }},
+  {at: 4.1, fn: () => { cardDim = 0; document.body.classList.remove('carding'); saveGame('card42'); questSync(); after && after(); }}]); }
 function end42() { const e = E42(), hx = hero.x, hy = hero.y - 14, ox = OLD26.x, oy = OLD26.y + 10;
   say2([['boy', 'Morning. The grey\'s come another row in the night.'], ['boy', 'It isn\'t even, though. It lies in streaks, like a broom\'s been through it.'], ['boy', 'Every streak runs the same way.']], () => {
     runCut([{at: 0, fn: () => { C42.pan = {x: hx, y: hy}; }}, {at: 0, dur: 4.5, during: k => { const q = k * k * (3 - 2 * k); C42.pan = {x: hx + (ox - hx) * q, y: hy + (oy - hy) * q}; }},
