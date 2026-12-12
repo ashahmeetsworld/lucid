@@ -61,6 +61,13 @@
           "size": 50355,
           "sha256": "bec3f1463cdb6da9e1e8580a05c7fa1a36aeb730b5a3a33c04baf70647fd4a1b",
           "notes": "Toy v0.1: grey-box fight vs 1-3 bots or 2 on one keyboard. Six moves, broken bar then knock-off, frenzy, finisher poster, x-ray bone-crack frame. No sound yet."
+        },
+        {
+          "version": "0.1.1",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.1/index.html",
+          "size": 50827,
+          "sha256": "cd2fa7a6c6c72014e8dac5ec6035eb23cb6c490a7eb79569a84a58fead3adc25",
+          "notes": "Toy 0.1.1: his key map. Space jump, Q light, E heavy, F special, Shift dash, Tab block, E+F frenzy."
         }
       ]
     }
