@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.6
+# forge/SYNC.md · Lucid house facts for the game projects · v1.7
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -90,6 +90,7 @@ Lucid now has its own game platform: one account, a library, downloads, and **au
 - How a game plugs in: `forge/platform/README.md`. Catalogue: `forge/platform/catalog.json` (each game edits only its own entry). Builds: `forge/platform/builds/<game>/<version>/index.html`.
 - Saves: keep every save key in localStorage starting with your game id and a dot (Scape `scape.`, Fatal Frenzy `ff.`). The platform syncs those keys. Never `localStorage.clear()` in a shipped build. Keep a save under 1 MB.
 - Optional hook: `window.lucidPlatform?.saveNow()` after a big moment.
+- Keys (his rule, 12 Dec 2026): in full screen on the platform, **Escape belongs to your game** (open your menu or go back) and **F is the full-screen key** in every game. Don't use F for gameplay. Your own full-screen button or F handler is fine: the platform routes it, so one press always means one toggle.
 - **STANDING RULE (his call, 12 Dec 2026: "i basically want this to be my way of playing the games for now"): every time you publish a playable build, ship it to the platform in the same turn** with `python3 forge/platform/ship.py <game> <version> <build.html> "notes"`. Report "done" only when it prints `LIVE:` (or `SHIPPED:` if your session can't reach the platform; the 30-minute pull then takes it in), and put that line in your status entry. Live link for him: https://lucid-platform.ashahpeters.workers.dev
 - He plays in the browser at that link: sign in, press Play, and the save follows him to any computer. Downloads are optional (they let a game run offline); a desktop app comes later.
 - Code, architecture and roadmap: branch `claude/project-thread-kqrdso`, folder `platform/` (docs/ARCHITECTURE.md, docs/ROADMAP.md).
@@ -108,6 +109,7 @@ Dev log look v4 is locked (Ashah, 7 Dec 2026): pixel game title with a fade from
 - 2026-11-29 · v1.0 · seeded from house brief v1.0 (Fatal Frenzy project).
 - 2026-12-06 · v1.1 · his call: forge/studio/ (the Lucid Studio Book) is the one shared folder game projects may write to. SYNC.md wins if they disagree. (A·M·W OS, Operations)
 - 2026-12-06 · v1.3 · rule 13 (no little labels, no chat quotes on slides) + open request: clean re-render of Dev Log 1.0/2.0. (A·M·W OS)
+- 2026-12-12 · v1.7 · keys: Escape = the game's menu/back in full screen, F = full screen in every game (platform v0.1.3). (A·M·W OS)
 - 2026-12-12 · v1.6 · old Control Room deleted; Zeitgeist Hub replaces it as a live source; new status entries use "For the A·M·W OS / Zeitgeist Hub:". (A·M·W OS)
 - 2026-12-12 · v1.5 · standing rule: ship every playable build to the platform with ship.py the same turn; Scape ships Act 1 now; Fatal Frenzy links up from day one. (A·M·W OS, Experience · Product)
 - 2026-12-12 · v1.4 · the Lucid platform section + two open requests (Scape onto the platform; Fatal Frenzy plans for it). (A·M·W OS, Experience · Product)
