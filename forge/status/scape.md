@@ -434,3 +434,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - QA: bot 145/147 (2 known new-game timing quirks), real-key day 3 run, checker r1/r2 (qa/). Story booklet v0.6 (72 pp) in story/beats/.
 - Lucid platform: ship pending from a thread on the Lucid env (this thread's proxy blocks the platform).
 - 12 Dec 2026 7:30pm AEDT · Lucid platform: `LIVE: scape 0.28 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit fa0ad1c, build sha256 cfbe26a70da3…, 21.2 MB). Catalog's latest Scape build = 0.28, so Play opens v0.28. Shipped from a thread on the Lucid cloud env (it reaches the platform).
+
+## 12 Dec 2026, 10:35pm AEDT · Act 1 demo v0.29 (eps 4-12: Milestones 2, 3 and 4)
+- Published to the Act 1 demo artifact (version 1797075170-2e5a). Src + FINAL.html: forge/games/scape/demo/v0.29-src/ (k32-k38 = eps 4-12).
+- Built side by side by helpers, welded, all episode tests green with real keys; story, glitch/art checks run, fixes in. Booklet v0.7 (73 pp) in story/beats.
+- Dog's name = Mars (his temp pick, 12 Dec).
+- Ship to Lucid platform: requested (v0.29).

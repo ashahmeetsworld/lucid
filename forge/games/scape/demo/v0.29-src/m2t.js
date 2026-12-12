@@ -1,0 +1,61 @@
+// M2 run: eps 4-6 with real key presses for every talk/act; travel by short teleports + key walks
+const {chromium} = require('playwright'); const fs = require('fs');
+const OUT = '/mnt/project-files/scape/qa/m2-v0.29/';
+(async () => { const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1280, height: 800}});
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.goto('file:///tmp/v21/PAGE.html', {waitUntil: 'domcontentloaded', timeout: 180000});
+  await p.waitForFunction(() => window.__scape && window.__scape.wlReady, null, {timeout: 180000});
+  await p.evaluate(() => localStorage.clear());
+  const E = s => p.evaluate(s => __k32.ev(s), s), wait = ms => p.waitForTimeout(ms);
+  const hold = async (k, ms) => { await p.keyboard.down(k); await wait(ms); await p.keyboard.up(k); };
+  const log = []; const L = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); log.push(s); console.log(s); };
+  const caps = []; const cap = async () => { const s = await E('(sayEl && sayEl.classList.contains("on") ? sayEl.textContent : "") + "|" + (talkEl.classList.contains("on") ? talkLine.textContent : "") + (typeof CH17 !== "undefined" && CH17 && ch17El.classList.contains("on") ? " [choice]" : "")').catch(() => ''); if (s !== '|' && caps[caps.length - 1] !== s) { caps.push(s); } };
+  const drain = async (pick) => { for (let i = 0; i < 60 && await E('!!(convo || cut || (ch17El && ch17El.classList.contains("on")))'); i++) { await cap();
+      if (await E('!!(ch17El && ch17El.classList.contains("on"))')) { if (pick) for (let k = 0; k < pick; k++) { await p.keyboard.press('ArrowDown'); await wait(150); } await p.keyboard.press('Enter'); await wait(500); continue; }
+      await p.keyboard.press('Enter'); await wait(420); } };
+  const shot = async n => { await p.screenshot({path: OUT + n + '.png'}); };
+  const tp = async (sc, x, y, d = 0) => { await E(`__scape.setScene('${sc}', ${x}, ${y}, ${d}); 1`); await wait(500); };
+  const act = async (pick) => { await p.keyboard.press('Enter'); await wait(500); await drain(pick); };
+  const q = () => E('questText()');
+  await p.keyboard.press('Enter'); await wait(800); await p.keyboard.press('Enter'); await wait(5000);
+  const J = JSON.parse(fs.readFileSync('/tmp/v21/jumps.json')); const snap = JSON.parse(J[7][2]);
+  const st = snap.story; const s17 = st.s17; for (const k of ['atGate', 'vouched', 'chair', 'shedOK', 'jobOn', 'e32']) delete s17[k];
+  await E(`Object.assign(story, ${JSON.stringify(st)}); hour = 9; 1`); L('loaded: after the dam, one thing from home taken (keep =', s17.keep, ')');
+  L('quest', await q());
+  // 4 · at the gate, morning
+  await tp('wild', 880, 2900, 0); await act(); L('4a gate (9am):', await E('[E32().told, questText()]'));
+  await tp('wild', 919, 2880, 0); await hold('ArrowUp', 900); L('   walk in before noon blocked:', await E('[hero.y|0, insideHaven32()]'));
+  await tp('wild', 1004, 2904, 0); await shot('e4-bench'); await act(); await wait(7000); await drain(); L('4b bench:', await E('[hour.toFixed(2), questText()]'));
+  await tp('wild', 919, 2880, 0); await hold('ArrowUp', 1600); L('   walk in at noon:', await E('[scene, hero.x|0, hero.y|0, insideHaven32(), questText()]'));
+  await tp('haven', 420, 346, 0); await act(); L('4c stallholder early:', await E('[E32().hands]'));
+  await shot('e4-plaza');
+  await E('hour = 12.9; 1'); await wait(4500); await drain(); await wait(5000); await drain(); L('4d hands + bell:', await E('[E32().hands, scene, hero.x|0, hero.y|0, hour.toFixed(2), questText()]'));
+  await shot('e4-after-bell');
+  // 5 · the farms: morning man first (it's afternoon: rest till... no bed yet; go at dusk to the night man)
+  await E('hour = 18.6; 1'); await tp('wild', 510, 3030, 2); await shot('e5-nightman'); await hold('ArrowLeft', 120); await act(); await wait(600); await drain(); L('5a night man:', await E('[E32().met, E32().carry, JSON.stringify(E32().sent), questText()]'));
+  await tp('wild', 440, 3014, 0); await act(); await wait(7000); await drain(); L('5b cot:', await E('[hour.toFixed(2), questText()]'));
+  await tp('wild', 668, 3016, 1); await act(); await wait(600); await drain(); L('5c morning man:', await E('[E32().carry, JSON.stringify(E32().sent), questText()]'));
+  await shot('e5-morningman');
+  await tp('wild', 726, 3012, 0); await E('hour = 12; 1'); await wait(300); await p.keyboard.press('Enter'); await wait(7500); L('5d rest till dark:', await E('[hour.toFixed(2)]'));
+  await tp('wild', 510, 3030, 2); await act(); L('5e night man 2:', await E('[E32().carry, JSON.stringify(E32().sent), E32().dn, questText()]'));
+  await tp('wild', 440, 3014, 0); await act(); await wait(7000); await drain();
+  await tp('wild', 668, 3016, 1); await act(); L('5f morning man 2:', await E('[E32().carry, JSON.stringify(E32().sent), questText()]'));
+  await E('hour = 19; 1'); await tp('wild', 510, 3030, 2); await act(); L('5g night man sick?:', await E('[E32().sick, questText()]'));
+  await shot('e5-sick');
+  await tp('wild', 440, 3014, 0); await act(); await wait(7000); await drain();
+  await tp('wild', 668, 3016, 1); await act(); L('5h tell him to eat:', await E('[E32().eat, items.has("soup32"), questText()]'));
+  await tp('wild', 486, 3008, 0); await act(); L('5i soup:', await E('[E32().salt, questText()]'));
+  await tp('wild', 587, 3004, 0); await act(); await act(); await act(); await act(); await shot('e5-tree');
+  await E('hour = 7; 1'); await tp('wild', 668, 3016, 1); await act(); L('5j paid:', await E('[E32().paid, E32().trade, S17().vouched, questText()]'));
+  // 6 · the night bus
+  await E('hour = 19.6; 1'); await tp('wild', 2030, 3632, 3); await act(); await wait(400); L('6a woman:', await E('[coatHere(), questText()]'));
+  await tp('wild', 2014, 3620, 0); await act(); await wait(7000); await drain(); L('6b wait:', await E('[hour.toFixed(2), BUS32.st]'));
+  for (let i = 0; i < 30 && await E('BUS32.st') !== 'stop'; i++) await wait(400); await wait(600); await shot('e6-bus');
+  await drain(+(process.env.PICK || 0)); L('6c choice:', await E('[E32().bus, BUS32.st]'));
+  for (let i = 0; i < 40 && await E('BUS32.st') !== 'gone'; i++) await wait(300); await wait(4500); await shot('e6-arrows');
+  for (let i = 0; i < 60 && await E('!E32().arrows || !!cut'); i++) await wait(400); await drain(); L('6d morning:', await E('[E32().arrows, hour.toFixed(2), questText()]'));
+  await shot('e6-morning');
+  await tp('wild', 1840, 3000, 0); await shot('e6-marks');
+  await tp('wild', 1509, 2178, 0); await wait(1500); await drain(); L('6e the fire under the wall:', await E('[story.ranger, questText()]'));
+  L('errors', errs.slice(0, 8));
+  fs.writeFileSync(OUT + 'm2-run.txt', log.join('\n') + '\n\ncaptions:\n' + caps.join('\n')); await b.close(); })();
