@@ -194,6 +194,13 @@
           "size": 1037835,
           "sha256": "aba8425ad8e0b855b63aa941e1eef7e50bd48c1a016bfbb5f2a6cefb8910eda3",
           "notes": "FINISHED as big mid-screen text with the slow-mo zoom; corner card removed"
+        },
+        {
+          "version": "0.2.10",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.10/index.html",
+          "size": 1039539,
+          "sha256": "055313fe2dd40691f339bd678fb281f00fce15e2c8c3381f78675131191f75ff",
+          "notes": "self-play tuning: combo decay + breakout, bots punish and escape, Rushdown/Assassin tuning"
         }
       ]
     }
