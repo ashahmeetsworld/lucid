@@ -72,6 +72,13 @@
           "size": 21876892,
           "sha256": "8375fc71358e7cf60fc38c617f1c89ebe7e9306186ad544a6aff32de16dcee8e",
           "notes": "Act 1 demo v0.32 (final pass: fixes + deepened eps 4, 15, 16, 18)"
+        },
+        {
+          "version": "0.32.1",
+          "path": "forge/platform/builds/scape/0.32.1/index.html",
+          "size": 21877585,
+          "sha256": "f2476c84a18a5e174963e74d9e1e3f9f262177527af62667d3980b8a9505c056",
+          "notes": "Act 1 demo v0.32.1 (final pass round 3: ep 18, bells beat, ep 15 polish)"
         }
       ]
     },
