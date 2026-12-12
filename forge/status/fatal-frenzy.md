@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 23:10 Melbourne · nine v2.6 (Grappler fitted, line-up evened)
+- His notes 22:58: Grappler to fit the other eight; all fighters on one ground line, rocket rider centred.
+- Delivered: art/nine-v2.6/fatal-frenzy-nine-v2.6.png + native/v26_GRAPPLER.png + tools var26.py, sheet26.py. Grappler: same pose, mech arm and red hawk; near-black body, long coat over the shoulders, red only in hawk/rim/arm glow.
+- Checker: ground + centring 9 PASS; Grappler B 7 PASS (A 6, C 5 failed and dropped); B's coat and arm fixes applied after, not re-checked.
+
 ## 2026-12-12 23:15 Melbourne · nine v2.5 (the cast as it stands)
 - His words 22:47: likes Newsie (Rushdown) and Drowned noir (Anchor); "an earlier bouncer version i liked" (read as Velvet rope, v2.2, his 22:02 pick; open for his correction); rocket rider = shark rocket (v2.2 A) + lying flat (v2.2 B) combined.
 - Delivered: art/nine-v2.5/fatal-frenzy-nine-v2.5.png (all nine on the moonlit card, Hunters/Holders/Twisters) + native/v25_ROCKET_RIDER_shark-flat.png + tools var25.py, sheet25.py.
