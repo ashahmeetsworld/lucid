@@ -410,3 +410,7 @@ For the A·M·W OS:
 - Proof: bot 140/142 (2 known slow-start timing fails), real-key tests in games/scape/demo/v0.27-src/qa28/.
 - Sent him one discussion of all open talk items (petals -> lineage, pacing, Ranger intro, Kindlewick, Pinterest v1.1 picks, dungeon 2 pin). Waiting on his answers.
 - v0.27.3 (1797036738-db6c): the track to the old stones gives out in the trees and the stones' south spur is grassed over; the dog woofs toward the stones before the rune breaks; 27 new breakable pots/crates/barrels/sacks/bales at outland stops; mushrooms, ferns and reeds give to a punch. Bot 140/142. Next: Kindlewick interiors (his call: open more) through the art check.
+
+## 2026-12-12 12:20 AEDT · Story beats booklet v0.5.1: clickable
+- His ask (12 Dec 2026): "can u make sure the .pdf has clickable links on any of the content type pages. where possible"
+- Done: new Contents page (p3); the season page, episode tables, Act 1 at a glance, dungeon ladder, what's new and threads all jump to their pages; each page's top-left label jumps back to Contents; a link to the live build. Proof: 268 links in the PDF, all internal links resolve (56 destinations), word and layout checks clean.
