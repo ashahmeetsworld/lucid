@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 12 Dec 2026 · Hunters idle sprites v1.4 (hand-placed, all nine passed QA)
+- His orders (note 44): take time, QA every round against the key board tiles and the whole board, give many variations, send only passes.
+- Rebuilt by hand, pixel by pixel: one settled body per archetype, 3 looks each with their own silhouette. 9 looks total.
+- Separate checker vs north star + board: 1/9 → 5/9 → 7/9 → 9/9 pass over 7 rounds. Sheet + natives + tools: forge/games/fatal-frenzy/art/sprites-v1.4/.
+- Next: his picks per fighter, then Holders and Twisters in the picked style.
+
 ## 12 Dec 2026 19:45 AEDT · Hunters idle sprites v1.2 (nine new designs, three styles)
 - His calls 18:29 and 18:31: rebuild all from scratch (none of v1.0/v1.1 hit) and vary the sprite style across the mock-ups. Nine new designs; each fighter's A/B/C = style 1 chunky knight / 2 neon ink / 3 painted hi-res.
 - Checker: FAIL (top crops, ink too close to knight, 3 captions), all fixed. Files: forge/games/fatal-frenzy/art/sprites-v1.2/.

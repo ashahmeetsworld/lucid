@@ -1,654 +1,677 @@
 {
- "schema": "lucid-guide/project v0.1",
- "updated": "2026-12-12",
- "game": {
-  "id": "fatal-frenzy",
-  "ticket": "L—002",
-  "name": "Fatal Frenzy",
-  "genre": "Platform arena fighter",
-  "platform": "PC (engine open: browser or Unity)",
-  "deck": {
-   "url": "https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp",
-   "version": "v1.7"
-  },
-  "target": {
-   "label": "Soft target: June demo (Steam Next Fest 14–21 Jun 2027)",
-   "date": "2027-06-14",
-   "source": "his decision, 3 Dec 2026",
-   "firm": false
-  }
- },
- "stage": "toy",
- "path": [
-  {
-   "id": "brief",
-   "name": "Brief",
-   "gate": "He says \"yes, that's the game\".",
-   "status": "in progress",
-   "passed": false,
-   "proof": null,
-   "target": "3 Dec 2026",
-   "light": "waiting",
-   "light_note": "Waiting: his yes",
-   "tag": "draft"
-  },
-  {
-   "id": "toy",
-   "name": "Toy",
-   "gate": "Someone plays it twice without being asked.",
-   "status": "not started",
-   "passed": false,
-   "proof": null,
-   "target": "Dec 2026",
-   "light": "ready",
-   "light_note": "Ready on his go",
-   "tag": "draft"
-  },
-  {
-   "id": "first-playable",
-   "name": "First playable",
-   "gate": "A 5-minute session: one full match, start to end, then a rematch. 3 to 5 testers.",
-   "status": "not started",
-   "passed": false,
-   "proof": null,
-   "target": "Jan 2027",
-   "light": "ready",
-   "light_note": "Ready after the toy",
-   "tag": "draft"
-  },
-  {
-   "id": "vertical-slice",
-   "name": "Vertical slice",
-   "gate": "It looks and feels like the real game for 10 minutes.",
-   "status": "not started",
-   "passed": false,
-   "proof": null,
-   "target": "Feb to Mar 2027",
-   "light": "at-risk",
-   "light_note": "At risk: painting time (the art test sets the real date)",
-   "tag": "draft"
-  },
-  {
-   "id": "mvp",
-   "name": "MVP",
-   "gate": "5 people who've never seen it play it, and 3 ask to go again.",
-   "status": "not started",
-   "passed": false,
-   "proof": null,
-   "target": "By 17 May 2027 (register by 25 Apr, last call 31 May)",
-   "light": "at-risk",
-   "light_note": "Goal: his OK on the US$100 Steam fee by mid-March (draft)",
-   "tag": "draft"
-  },
-  {
-   "id": "alpha",
-   "name": "Alpha",
-   "gate": "All features in.",
-   "status": "not started",
-   "passed": false,
-   "proof": null,
-   "target": "After June 2027",
-   "light": "not-set",
-   "light_note": "Not set",
-   "tag": "draft"
-  },
-  {
-   "id": "beta",
-   "name": "Beta",
-   "gate": "All content in, bugs down.",
-   "status": "not started",
-   "passed": false,
-   "proof": null,
-   "target": "Later",
-   "light": "not-set",
-   "light_note": "Not set",
-   "tag": "draft"
-  },
-  {
-   "id": "launch",
-   "name": "Launch",
-   "gate": "It ships.",
-   "status": "not started",
-   "passed": false,
-   "proof": null,
-   "target": "Later",
-   "light": "not-set",
-   "light_note": "Not set",
-   "tag": "draft"
-  }
- ],
- "brief": {
-  "feeling": {
-   "text": "Chaos on the couch. Everyone yelling, nobody safe.",
-   "tag": "his words",
-   "note": "Picked option C, 3 Dec 2026 (option wording drafted by Claude, chosen by him)."
-  },
-  "design_goals": [],
-  "core_loop": [
-   {
-    "text": "Drop in: pick a fighter and a stage, land on the platforms.",
-    "tag": "draft"
-   },
-   {
-    "text": "Brawl: jump, hit, block, dodge across a stage that moves.",
-    "tag": "draft"
-   },
-   {
-    "text": "Knock out: knock them off the stage, or drain a health bar?",
-    "tag": "open"
-   },
-   {
-    "text": "Run it back: rematch in two seconds, one button.",
-    "tag": "draft"
-   }
-  ],
-  "one_mechanic": {
-   "text": "A frenzy meter. Hits fill it. Full means 8 seconds of frenzy: moves change and the psychic aura explodes.",
-   "tag": "his words",
-   "date": "2026-12-03",
-   "note": "Twist that makes it his own: round 2.",
-   "twist": {
-    "text": "Chaos fuels it: the meter fills faster the more fighters pile onto you. A bit of 'it spreads': going frenzy makes the stage go wild too.",
-    "tag": "his words",
-    "date": "2026-12-03",
-    "note": "Picked A, 'i like a bit of B too'."
-   }
-  },
-  "lines": [
-   {
-    "text": "Ten fighters. One arena. Friends online, or bots.",
-    "tag": "his words (superseded 10 Dec 2026: nine at launch, see brief.roster)"
-   },
-   {
-    "text": "Multiplayer, and single player with bots. PC.",
-    "tag": "his words"
-   },
-   {
-    "text": "Campaign: yes, but the arena comes first.",
-    "tag": "his words"
-   },
-   {
-    "text": "Painterly light, meets bold graphic art direction, meets graphic novel.",
-    "tag": "his words"
-   },
-   {
-    "text": "Combos, finishers, charge-ups, dynamic arenas. Controls must feel intuitive.",
-    "tag": "his words"
-   }
-  ],
-  "cut": [],
-  "open_questions": [
-   "Online after the first match feels good on one PC: fair?",
-   "Games that feel closest in play (internal only)",
-   "The nine launch fighters (all from scratch) and their names"
-  ],
-  "limits": [
-   {
-    "text": "\"dont need to set a time, this is just creative fun for now\"",
-    "tag": "his words",
-    "date": "2026-12-03"
-   },
-   {
-    "text": "He sets art direction and final picks; Claude builds.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   },
-   {
-    "text": "Fighter art: free tools and AI make the parts, finished by hand, OR free 3D (Blender) with an ink look. Decided by the 2D/3D question.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   },
-   {
-    "text": "Money: A$0 now; ask before the US$100 Steam fee.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   }
-  ],
-  "match_rules": [
-   {
-    "text": "2 to 4 on one stage, built as 1 v 1 first.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   },
-   {
-    "text": "Win: both. Drain the bar, then knock them off for the kill.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   },
-   {
-    "text": "3 lives each, with a 3-minute cap.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   },
-   {
-    "text": "Items: a full item box, later. The charge-up is the one item in the MVP.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   }
-  ],
-  "look_tech": {
-   "text": "Prefers 2D hand-drawn frames for the look, but wants to be sure it doesn't give up what a 3D space could do for the mechanics.",
-   "tag": "his words",
-   "date": "2026-12-03"
-  },
-  "controls": {
-   "text": "Controller and keyboard equal, including two players on one keyboard.",
-   "tag": "his words",
-   "date": "2026-12-03"
-  },
-  "first_fighters": {
-   "text": "Cyborg vs X-Ray (working names): ranged gunner vs close-in bone-breaker.",
-   "tag": "his words (retired 12 Dec 2026: all nine made from scratch)",
-   "date": "2026-12-03"
-  },
-  "roster": {
-   "launch_count": 9,
-   "text": "i want to start with 9 players actually for the game, and i want to make them all from scratch. i may add additional playable characters as updates after its been released. so the character list could grow quite big and creates a strong culture of awaiting the next character drops",
-   "tag": "his words",
-   "date": "2026-12-10",
-   "replaces": "Ten fighters (deck v1.4/v1.5); twelve in his first brief (Oct 2026)",
-   "post_launch": "New fighters arrive as character drops after release (his words above).",
-   "retired": "The seven earlier working-name ideas (incl. Cyborg vs X-Ray) are retired: his 10 Dec words 'make them all from scratch' (confirmed 12 Dec 2026)."
-  },
-  "art_route": {
-   "text": "for me i feel ike the gameplay is pixel art but compared to scape its a little more high res to get some of the painterly vibes like in hits and effects and in fighters in motion. some of the living arenas shoudl reveal how the fights actually look and feel in game, with special effects and what not. the neon commic action, psychic power, etc are part of the visual style and effects vibe the game will have in teh game as well as aesthetically for posters and shti like that. the red and black cut ins and menu screen stuff looks strong too for like UI/UX finisher graphics and home screens etc.",
-   "tag": "his words",
-   "date": "2026-12-12",
-   "replaces": "Paint over 3D (his words, 3 Dec 2026)",
-   "refs": "qa/pinterest-read-v1.0/ (groups: fighters in motion, hits and effects, living arenas, neon comic action, psychic power, red and black cut-ins, menus)",
-   "open": "Fighter size on screen (how hi-res): show three sizes side by side at the art step."
-  },
-  "story": [
-   {
-    "text": "The frenzy is both a power (a psychic surge inside the fighters) and a place (the arena is alive and feeds on the fight).",
-    "tag": "his words",
-    "date": "2026-12-03"
-   },
-   {
-    "text": "They fight for glory: an underground league the whole city watches.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   },
-   {
-    "text": "The arena is somewhere new every fight.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   },
-   {
-    "text": "Campaign: pick any fighter; each gets a short path.",
-    "tag": "his words",
-    "date": "2026-12-03"
-   }
-  ],
-  "names": {
-   "text": "\"i will carefully craft all the names and we might experiment with different fighter ideas before narrowing down. these fighters will be IP driven so the character design is a big part.\"",
-   "tag": "his words",
-   "date": "2026-12-03"
-  },
-  "platform": {
-   "text": "fatal frenzy since we're basically starting now, should link up straight away and we can quickly build the multiplayer aspect as soon as we can and it easily intergates into this platform directly from the game project chat.",
-   "tag": "his words",
-   "date": "2026-12-12",
-   "rules": [
-    "Save keys under ff. in localStorage",
-    "Lucid account = multiplayer identity (friends, lobbies, matchmaking on the platform)",
-    "Ship every playable build with forge/platform/ship.py fatal-frenzy <version> <build.html> \"notes\" (SYNC.md v1.5)"
-   ],
-   "call": {
-    "text": "oh yeh. build it for the Zeitgeist platform so its ready for online, but we will start with one-player local hosted with bots to build the game and then online can basically be switched on.",
-    "tag": "his words",
-    "date": "2026-12-12"
-   }
-  },
-  "xray": {
-   "his_words": "i dont want it to feel gory like MK, but i think the sort of x-ray skeleton moves ... could be related to the frenzies or the finishers or just the overall aesthetics...instead of blood and gore, its like broken bones and that sort of x-ray flash vibe u know.",
-   "his_pick": "The break and the finisher (card, 12 Dec 2026)",
-   "built": "toy v0.1: 2 f red, then an 8 f x-ray frame when a bar breaks; finisher poster shows the broken bones",
-   "note": "reference games stay out of deck and brand text"
-  },
-  "controls_keys": {
-   "his_words": [
-    "spadce is for jump. q, e, shift, and tab should be different keys for fighting and doing combos",
-    "i dont remember asking for F. i gave u specific keys. this needs to be intuitive for a keyboard dude ... it needs to feel native to keyboard gaming."
-   ],
-   "date": "2026-12-12",
-   "map_v0_1_2": "A/D move, Space jump, S drop, Q light (x3 chain), E heavy, Q Q E combo, Tab special, hold Shift block, double-tap A or D dash, Q+E frenzy",
-   "build_to": "button sequences that create combos, directional moves (his words above); basics first",
-   "map_v0_1_4": {
-    "tag": "his words 12 Dec 16:34 (Space, Shift, W) + draft (Q, E, Tab)",
-    "p1": "A/D move, W jump, S drop, Space attack, E heavy, Space Space E combo, Q special, hold Shift block, double-tap A or D dash, Tab frenzy",
-    "p2": "arrows, comma attack, full stop heavy, slash special, quote block, semicolon frenzy",
-    "pad": "A jump, X attack, Y heavy, B special, RB block, LB dash, LT frenzy"
-   },
-   "combo_grammar_draft": "BUILT in 0.1.5 (his OK 12 Dec 16:39): hold a direction as you press Space/E/Q = neutral/forward/up/down versions (12 per fighter, air versions too); strings Space x3 and Space Space E; up+E launcher then jump and Space to chase; any hit cancels into Q; Shift+Space grab and throws by held direction; Shift+direction roll, Shift+down dodge in place, Shift in the air air dodge; Tab frenzy alone.",
-   "map_v0_1_5": {
-    "tag": "his words 12 Dec 16:39 + his OK on the combo layout",
-    "solo": "two hands: arrows (or WASD) move/jump/drop; Space attack, E heavy, Q special, Shift block, Tab frenzy",
-    "shared_keyboard": "REMOVED 12 Dec 17:02 (his call)",
-    "pad": "stick (up jumps too), A jump, X attack, Y heavy, B special, RB block, LB dash, LT frenzy"
-   },
-   "one_keyboard_one_player": {
-    "tag": "his words 12 Dec 2026 17:02",
-    "call": "One keyboard = one player, both hands. A second player on the same computer brings a controller (controllers properly later). Online later on the Lucid platform.",
-    "built": "toy 0.1.6"
-   }
-  },
-  "momentum": {
-   "his_words": "the game should never feel like it puases, the whole point of the fighting is the building momentum, chaos ad frenzy. it should almost start off light and just naturallly build",
-   "date": "2026-12-12",
-   "built": "toy 0.1.2: no global freezes, corner finisher cut-in, heat-scaled effects"
-  },
-  "menus": {
-   "tag": "his words 12 Dec 2026",
-   "flow": "Title: BRAWL / CAMPAIGN (soon) / TUTORIAL as three slanted bands, settings gear top right (his call 12 Dec 17:47) > Brawl > fighter select > FIGHT. Tutorial = 13-step guided practice vs a dummy.",
-   "built": "toy 0.1.3"
-  },
-  "arena_1": {
-   "tag": "his words 12 Dec 2026",
-   "ask": "can u make the first arena look like a combo of these",
-   "refs": [
-    "his image: blue moonlit gothic window with vine tracery",
-    "pinterest pin 333477547434462398: mossy pixel ruins in rain"
-   ],
-   "built": "toy 0.1.3: a ruined moonlit chapel. Pixel window with vine tracery, pillars, cobwebs, bevelled mossy stone floor and ledges, hanging vines, rain, light shafts, dust",
-   "draft": "window shifts from blue to red as the fight heats up (Claude addition, open to his call)",
-   "name": "open: he names it"
-  },
-  "cast_group": {
-   "tag": "his words 12 Dec 2026",
-   "ask": "all 9 need to be specially designed so it makes sense as a group... like the party in Scape... fully rounded as a whole",
-   "how": "role framework first, then each fighter built with him one at a time",
-   "vfx": "visceral and chaotic; meteor rain could be one fighter special; frenzy moves at full psychic-anime energy",
-   "archetypes": {
-    "tag": "his words 12 Dec 2026 17:19 (APPROVED, word for word)",
-    "buckets": {
-     "HUNTERS": "get in your face",
-     "HOLDERS": "own the space",
-     "TWISTERS": "bend the fight"
+  "schema": "lucid-guide/project v0.1",
+  "updated": "2026-12-12",
+  "game": {
+    "id": "fatal-frenzy",
+    "ticket": "L—002",
+    "name": "Fatal Frenzy",
+    "genre": "Platform arena fighter",
+    "platform": "PC (engine open: browser or Unity)",
+    "deck": {
+      "url": "https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp",
+      "version": "v1.7"
     },
-    "approved": [
-     "Rushdown: the one who never lets you breathe.",
-     "Grappler: the one who wants you close and then ruins your day.",
-     "Assassin: the one you never see coming. Hits and is gone, but breaks if you catch them."
-    ],
-    "resonate_not_shortlisted": [
-     "Punisher: the one who waits for your mistake. Parries and counters, so every whiffed swing costs you.",
-     "Pusher: the one who doesn't need to hurt you to beat you. Low damage, huge shoves, ring-outs.",
-     "Berserker: the one who gets scarier the more they bleed. The lower their bar, the harder they hit. Hurting them is a risk."
-    ],
-    "open_slots": "none: nine set (12 Dec 17:46)",
-    "rule": "replace what he passes over with new ideas, never recycle; never change his approved words",
-    "picked_12dec_1726": {
-     "tag": "his words \"these are cool\" 12 Dec 17:26",
-     "HOLDERS": [
-      "Anchor: the one who drags everything toward them."
-     ],
-     "TWISTERS": [
-      "Hexer: the one who curses you, with reversed controls and heavy limbs for a few seconds.",
-      "Echo: the one who's in two places at once. A shadow copy repeats their last move."
-     ]
-    },
-    "merge_draft": {
-     "tag": "draft, from his \"all 3 could lowkey be consolidated into one\" (Pusher + Edge Guard + Punisher)",
-     "HOLDERS": "Bouncer: the one who throws you out. Counters your mistakes, shoves you off, then waits at the edge so you never get back in."
-    },
-    "passed_over": [
-     "Zoner",
-     "Juggernaut",
-     "Trapper",
-     "Summoner",
-     "Aerial",
-     "Trickster",
-     "Controller",
-     "Wildcard",
-     "Vulture",
-     "Duelist",
-     "Showboat",
-     "Mimic",
-     "Two-Face",
-     "Puppeteer",
-     "Swapper",
-     "Thief",
-     "Conductor",
-     "Blackout",
-     "Reflector",
-     "Tide"
-    ],
-    "approved_12dec_1731": {
-     "tag": "his words 12 Dec 17:31",
-     "HOLDERS": [
-      "Anchor: the one who drags everything toward them.",
-      "Bouncer: the one who throws you out. Counters your mistakes, shoves you off, then waits at the edge so you never get back in.",
-      "Warden: the one who builds walls. Throws up barriers that reshape the stage."
-     ],
-     "TWISTERS": [
-      "Hexer: the one who curses you, with reversed controls and heavy limbs for a few seconds.",
-      "Echo: the one who's in two places at once. A shadow copy repeats their last move."
-     ]
-    },
-    "twister_3": {
-     "tag": "his OK 12 Dec 17:46 (\"the rocket rider is cool for the last twister\")",
-     "seed": "rocket rider ref",
-     "line_draft": "Gremlin: the one who turns the fight into a toy box."
+    "target": {
+      "label": "Soft target: June demo (Steam Next Fest 14–21 Jun 2027)",
+      "date": "2027-06-14",
+      "source": "his decision, 3 Dec 2026",
+      "firm": false
     }
-   },
-   "map_shakeup": {
-    "tag": "his words 12 Dec 2026 17:19",
-    "rule": "All 9 fighters have a move that affects the map or shakes it up for a moment (meteor rain is one example)."
-   },
-   "refs": {
-    "where": "/mnt/project-files/fatal-frenzy/refs-v1.0/cast-and-menus/ 12dec-0453-* and 0454 (private, not in forge)",
-    "his_words": "based on those, i want to build characters for each... these sorts of character designs exhibit the range of charatcers and their vibes",
-    "rule": "take the vibe and design lessons, never copy a character; never name the source in deck or brand text"
-   },
-   "seeds": {
-    "tag": "his OK 12 Dec 17:46 (\"assigned perfectly\"); Anchor + Warden are Claude drafts",
-    "Rushdown": "neon runner ref",
-    "Grappler": "street bruiser (rainy brawl ref)",
-    "Assassin": "masked crew poster ref",
-    "Bouncer": "door brawler under the BAR sign (rainy brawl ref)",
-    "Echo": "helmeted DJ ref; shake-up: drops the bass, floor pulses",
-    "Hexer": "undercity gunner ref, toxic smog",
-    "Gremlin": "rocket rider ref; shake-up: rocket ride across the arena",
-    "Anchor": "DRAFT: harbour diver, brass helmet, ship anchor on a chain; rust, brass, deep teal; shake-up: drops the anchor, the stage tilts toward them",
-    "Warden": "DRAFT: tall jailer, long coat, riot shield, ring of keys; bone white + hazard yellow; shake-up: lockdown, bars slam down and cut the arena into cells"
-   }
   },
-  "sprites": {
-   "hunters_v1_0": {
-    "tag": "draft for his picks, 12 Dec 2026 18:40",
-    "ask": "his words: \"maybe 3 mock ups each... lets start with the hunters... just do the most basic facing right idle stance frame for each\"",
-    "style_rule": "his words 17:55: reference the board's sprite styles + each character's references + the overall Fatal Frenzy art direction",
-    "size": "80x88 canvas, fighters ~60 px tall (Scape hero 16x27), 4-5 tone ramps, coloured outline, cool moon rim, glossy floor reflection",
-    "options": {
-     "rushdown": [
-      "A LIVE WIRE",
-      "B LOW BOUNCE",
-      "C VOLT BOXER"
-     ],
-     "grappler": [
-      "A CHAIN GANG",
-      "B BIG DOOR",
-      "C DOCK HEAVY"
-     ],
-     "assassin": [
-      "A PORCELAIN",
-      "B GRIN",
-      "C CRACKED"
-     ]
+  "stage": "toy",
+  "path": [
+    {
+      "id": "brief",
+      "name": "Brief",
+      "gate": "He says \"yes, that's the game\".",
+      "status": "in progress",
+      "passed": false,
+      "proof": null,
+      "target": "3 Dec 2026",
+      "light": "waiting",
+      "light_note": "Waiting: his yes",
+      "tag": "draft"
     },
-    "files": "forge/games/fatal-frenzy/art/sprites-v1.0/ (tools/ builds every image)",
-    "checker": "round 1 FAIL (too close to refs, options too alike), round 2 one caption, fixed",
-    "status": "waiting on his picks; Holders and Twisters batches follow the picked style",
-    "labels_note": "working labels for the mock-ups only, NOT names: he crafts all names himself (his 3 Dec rule)"
-   },
-   "hunters_v1_1": {
-    "tag": "draft for his picks, 12 Dec 2026 19:10",
-    "why": "his note 42: v1.0 blobby, wonky proportions and shading; north star = chunky retro knight-platformer pixel look (3 images, refs-v1.0/sprite-north-star/) + graphic novel, visceral, dynamic, psychic-anime vibe",
-    "style": "64x64 canvas, ~48 px fighters, ~3.4 heads tall, big hands and boots, dark outlines inside and out, flat cel shading (shadow, base, light, shine), frenzy = wobbly psychic aura in the power colour",
-    "files": "forge/games/fatal-frenzy/art/sprites-v1.1/",
-    "checker": "FAIL (Grappler A caption + line-up crop), fixed",
-    "status": "waiting on his picks",
-    "labels_note": "working labels for the mock-ups only, NOT names: he crafts all names himself (his 3 Dec rule)"
-   },
-   "hunters_v1_2": {
-    "tag": "draft for his picks, 12 Dec 2026 19:45",
-    "why": "his words 18:29: \"These are all the same … u didn't rebuild any of them. I need these all from scratch... I never mentioned any of them hit\"; 18:31: \"vary the sprite style so we can pick the right direction, as well as the visual look for each character\"",
-    "styles": {
-     "A": "chunky knight (bold black outlines, flat 4-tone)",
-     "B": "neon ink (spot blacks, halftone, neon rim, heavy line weight)",
-     "C": "painted hi-res (128 px canvas, soft shading, coloured edges)"
+    {
+      "id": "toy",
+      "name": "Toy",
+      "gate": "Someone plays it twice without being asked.",
+      "status": "not started",
+      "passed": false,
+      "proof": null,
+      "target": "Dec 2026",
+      "light": "ready",
+      "light_note": "Ready on his go",
+      "tag": "draft"
     },
-    "options": {
-     "rushdown": [
-      "A SPRINGHEEL",
-      "B STATIC",
-      "C ROLLER"
-     ],
-     "grappler": [
-      "A TOWLINE",
-      "B SUMO PUNK",
-      "C SCRAPPER"
-     ],
-     "assassin": [
-      "A MOTH",
-      "B LANTERN",
-      "C NEEDLE"
-     ]
+    {
+      "id": "first-playable",
+      "name": "First playable",
+      "gate": "A 5-minute session: one full match, start to end, then a rematch. 3 to 5 testers.",
+      "status": "not started",
+      "passed": false,
+      "proof": null,
+      "target": "Jan 2027",
+      "light": "ready",
+      "light_note": "Ready after the toy",
+      "tag": "draft"
     },
-    "v1_0_v1_1": "all 9 earlier designs rejected (none picked)",
-    "checker": "FAIL (crops, ink style too close to knight, 3 captions), fixed",
-    "status": "waiting on his picks: design + style",
-    "labels_note": "working labels for the mock-ups only, NOT names: he crafts all names himself (his 3 Dec rule)"
-   }
-  }
- },
- "scope": {
-  "mvp": [
-   {
-    "name": "Two fighters (grey-box stand-ins until he designs the nine)",
-    "why": "Ranged vs close-in: the clearest test that no two fight the same way.",
-    "tag": "his words, updated 12 Dec 2026 (working names retired)"
-   },
-   {
-    "name": "Frenzy meter fuelled by chaos",
-    "why": "The one rule. Must be in the first playable.",
-    "tag": "his words"
-   },
-   {
-    "name": "Charge-up (one item)",
-    "why": "Tests the charge-up pillar without a full item box.",
-    "tag": "draft"
-   },
-   {
-    "name": "2 to 4 on one PC, bots fill seats",
-    "why": "His feeling is couch chaos; built 1 v 1 first.",
-    "tag": "his words"
-   }
+    {
+      "id": "vertical-slice",
+      "name": "Vertical slice",
+      "gate": "It looks and feels like the real game for 10 minutes.",
+      "status": "not started",
+      "passed": false,
+      "proof": null,
+      "target": "Feb to Mar 2027",
+      "light": "at-risk",
+      "light_note": "At risk: painting time (the art test sets the real date)",
+      "tag": "draft"
+    },
+    {
+      "id": "mvp",
+      "name": "MVP",
+      "gate": "5 people who've never seen it play it, and 3 ask to go again.",
+      "status": "not started",
+      "passed": false,
+      "proof": null,
+      "target": "By 17 May 2027 (register by 25 Apr, last call 31 May)",
+      "light": "at-risk",
+      "light_note": "Goal: his OK on the US$100 Steam fee by mid-March (draft)",
+      "tag": "draft"
+    },
+    {
+      "id": "alpha",
+      "name": "Alpha",
+      "gate": "All features in.",
+      "status": "not started",
+      "passed": false,
+      "proof": null,
+      "target": "After June 2027",
+      "light": "not-set",
+      "light_note": "Not set",
+      "tag": "draft"
+    },
+    {
+      "id": "beta",
+      "name": "Beta",
+      "gate": "All content in, bugs down.",
+      "status": "not started",
+      "passed": false,
+      "proof": null,
+      "target": "Later",
+      "light": "not-set",
+      "light_note": "Not set",
+      "tag": "draft"
+    },
+    {
+      "id": "launch",
+      "name": "Launch",
+      "gate": "It ships.",
+      "status": "not started",
+      "passed": false,
+      "proof": null,
+      "target": "Later",
+      "light": "not-set",
+      "light_note": "Not set",
+      "tag": "draft"
+    }
   ],
-  "later": [
-   {
-    "name": "Online play",
-    "why": "Networked multiplayer multiplies the work. Prove the fight on one PC first (playbook section 2).",
-    "tag": "draft"
-   },
-   {
-    "name": "Campaign",
-    "why": "His words: the arena comes first.",
-    "tag": "his words"
-   },
-   {
-    "name": "Full item box",
-    "why": "His call 3 Dec 2026: later. Cut the content, keep the rules; the charge-up is the one MVP item.",
-    "tag": "his words"
-   }
+  "brief": {
+    "feeling": {
+      "text": "Chaos on the couch. Everyone yelling, nobody safe.",
+      "tag": "his words",
+      "note": "Picked option C, 3 Dec 2026 (option wording drafted by Claude, chosen by him)."
+    },
+    "design_goals": [],
+    "core_loop": [
+      {
+        "text": "Drop in: pick a fighter and a stage, land on the platforms.",
+        "tag": "draft"
+      },
+      {
+        "text": "Brawl: jump, hit, block, dodge across a stage that moves.",
+        "tag": "draft"
+      },
+      {
+        "text": "Knock out: knock them off the stage, or drain a health bar?",
+        "tag": "open"
+      },
+      {
+        "text": "Run it back: rematch in two seconds, one button.",
+        "tag": "draft"
+      }
+    ],
+    "one_mechanic": {
+      "text": "A frenzy meter. Hits fill it. Full means 8 seconds of frenzy: moves change and the psychic aura explodes.",
+      "tag": "his words",
+      "date": "2026-12-03",
+      "note": "Twist that makes it his own: round 2.",
+      "twist": {
+        "text": "Chaos fuels it: the meter fills faster the more fighters pile onto you. A bit of 'it spreads': going frenzy makes the stage go wild too.",
+        "tag": "his words",
+        "date": "2026-12-03",
+        "note": "Picked A, 'i like a bit of B too'."
+      }
+    },
+    "lines": [
+      {
+        "text": "Ten fighters. One arena. Friends online, or bots.",
+        "tag": "his words (superseded 10 Dec 2026: nine at launch, see brief.roster)"
+      },
+      {
+        "text": "Multiplayer, and single player with bots. PC.",
+        "tag": "his words"
+      },
+      {
+        "text": "Campaign: yes, but the arena comes first.",
+        "tag": "his words"
+      },
+      {
+        "text": "Painterly light, meets bold graphic art direction, meets graphic novel.",
+        "tag": "his words"
+      },
+      {
+        "text": "Combos, finishers, charge-ups, dynamic arenas. Controls must feel intuitive.",
+        "tag": "his words"
+      }
+    ],
+    "cut": [],
+    "open_questions": [
+      "Online after the first match feels good on one PC: fair?",
+      "Games that feel closest in play (internal only)",
+      "The nine launch fighters (all from scratch) and their names"
+    ],
+    "limits": [
+      {
+        "text": "\"dont need to set a time, this is just creative fun for now\"",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "He sets art direction and final picks; Claude builds.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Fighter art: free tools and AI make the parts, finished by hand, OR free 3D (Blender) with an ink look. Decided by the 2D/3D question.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Money: A$0 now; ask before the US$100 Steam fee.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      }
+    ],
+    "match_rules": [
+      {
+        "text": "2 to 4 on one stage, built as 1 v 1 first.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Win: both. Drain the bar, then knock them off for the kill.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "3 lives each, with a 3-minute cap.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Items: a full item box, later. The charge-up is the one item in the MVP.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      }
+    ],
+    "look_tech": {
+      "text": "Prefers 2D hand-drawn frames for the look, but wants to be sure it doesn't give up what a 3D space could do for the mechanics.",
+      "tag": "his words",
+      "date": "2026-12-03"
+    },
+    "controls": {
+      "text": "Controller and keyboard equal, including two players on one keyboard.",
+      "tag": "his words",
+      "date": "2026-12-03"
+    },
+    "first_fighters": {
+      "text": "Cyborg vs X-Ray (working names): ranged gunner vs close-in bone-breaker.",
+      "tag": "his words (retired 12 Dec 2026: all nine made from scratch)",
+      "date": "2026-12-03"
+    },
+    "roster": {
+      "launch_count": 9,
+      "text": "i want to start with 9 players actually for the game, and i want to make them all from scratch. i may add additional playable characters as updates after its been released. so the character list could grow quite big and creates a strong culture of awaiting the next character drops",
+      "tag": "his words",
+      "date": "2026-12-10",
+      "replaces": "Ten fighters (deck v1.4/v1.5); twelve in his first brief (Oct 2026)",
+      "post_launch": "New fighters arrive as character drops after release (his words above).",
+      "retired": "The seven earlier working-name ideas (incl. Cyborg vs X-Ray) are retired: his 10 Dec words 'make them all from scratch' (confirmed 12 Dec 2026)."
+    },
+    "art_route": {
+      "text": "for me i feel ike the gameplay is pixel art but compared to scape its a little more high res to get some of the painterly vibes like in hits and effects and in fighters in motion. some of the living arenas shoudl reveal how the fights actually look and feel in game, with special effects and what not. the neon commic action, psychic power, etc are part of the visual style and effects vibe the game will have in teh game as well as aesthetically for posters and shti like that. the red and black cut ins and menu screen stuff looks strong too for like UI/UX finisher graphics and home screens etc.",
+      "tag": "his words",
+      "date": "2026-12-12",
+      "replaces": "Paint over 3D (his words, 3 Dec 2026)",
+      "refs": "qa/pinterest-read-v1.0/ (groups: fighters in motion, hits and effects, living arenas, neon comic action, psychic power, red and black cut-ins, menus)",
+      "open": "Fighter size on screen (how hi-res): show three sizes side by side at the art step."
+    },
+    "story": [
+      {
+        "text": "The frenzy is both a power (a psychic surge inside the fighters) and a place (the arena is alive and feeds on the fight).",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "They fight for glory: an underground league the whole city watches.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "The arena is somewhere new every fight.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "Campaign: pick any fighter; each gets a short path.",
+        "tag": "his words",
+        "date": "2026-12-03"
+      }
+    ],
+    "names": {
+      "text": "\"i will carefully craft all the names and we might experiment with different fighter ideas before narrowing down. these fighters will be IP driven so the character design is a big part.\"",
+      "tag": "his words",
+      "date": "2026-12-03"
+    },
+    "platform": {
+      "text": "fatal frenzy since we're basically starting now, should link up straight away and we can quickly build the multiplayer aspect as soon as we can and it easily intergates into this platform directly from the game project chat.",
+      "tag": "his words",
+      "date": "2026-12-12",
+      "rules": [
+        "Save keys under ff. in localStorage",
+        "Lucid account = multiplayer identity (friends, lobbies, matchmaking on the platform)",
+        "Ship every playable build with forge/platform/ship.py fatal-frenzy <version> <build.html> \"notes\" (SYNC.md v1.5)"
+      ],
+      "call": {
+        "text": "oh yeh. build it for the Zeitgeist platform so its ready for online, but we will start with one-player local hosted with bots to build the game and then online can basically be switched on.",
+        "tag": "his words",
+        "date": "2026-12-12"
+      }
+    },
+    "xray": {
+      "his_words": "i dont want it to feel gory like MK, but i think the sort of x-ray skeleton moves ... could be related to the frenzies or the finishers or just the overall aesthetics...instead of blood and gore, its like broken bones and that sort of x-ray flash vibe u know.",
+      "his_pick": "The break and the finisher (card, 12 Dec 2026)",
+      "built": "toy v0.1: 2 f red, then an 8 f x-ray frame when a bar breaks; finisher poster shows the broken bones",
+      "note": "reference games stay out of deck and brand text"
+    },
+    "controls_keys": {
+      "his_words": [
+        "spadce is for jump. q, e, shift, and tab should be different keys for fighting and doing combos",
+        "i dont remember asking for F. i gave u specific keys. this needs to be intuitive for a keyboard dude ... it needs to feel native to keyboard gaming."
+      ],
+      "date": "2026-12-12",
+      "map_v0_1_2": "A/D move, Space jump, S drop, Q light (x3 chain), E heavy, Q Q E combo, Tab special, hold Shift block, double-tap A or D dash, Q+E frenzy",
+      "build_to": "button sequences that create combos, directional moves (his words above); basics first",
+      "map_v0_1_4": {
+        "tag": "his words 12 Dec 16:34 (Space, Shift, W) + draft (Q, E, Tab)",
+        "p1": "A/D move, W jump, S drop, Space attack, E heavy, Space Space E combo, Q special, hold Shift block, double-tap A or D dash, Tab frenzy",
+        "p2": "arrows, comma attack, full stop heavy, slash special, quote block, semicolon frenzy",
+        "pad": "A jump, X attack, Y heavy, B special, RB block, LB dash, LT frenzy"
+      },
+      "combo_grammar_draft": "BUILT in 0.1.5 (his OK 12 Dec 16:39): hold a direction as you press Space/E/Q = neutral/forward/up/down versions (12 per fighter, air versions too); strings Space x3 and Space Space E; up+E launcher then jump and Space to chase; any hit cancels into Q; Shift+Space grab and throws by held direction; Shift+direction roll, Shift+down dodge in place, Shift in the air air dodge; Tab frenzy alone.",
+      "map_v0_1_5": {
+        "tag": "his words 12 Dec 16:39 + his OK on the combo layout",
+        "solo": "two hands: arrows (or WASD) move/jump/drop; Space attack, E heavy, Q special, Shift block, Tab frenzy",
+        "shared_keyboard": "REMOVED 12 Dec 17:02 (his call)",
+        "pad": "stick (up jumps too), A jump, X attack, Y heavy, B special, RB block, LB dash, LT frenzy"
+      },
+      "one_keyboard_one_player": {
+        "tag": "his words 12 Dec 2026 17:02",
+        "call": "One keyboard = one player, both hands. A second player on the same computer brings a controller (controllers properly later). Online later on the Lucid platform.",
+        "built": "toy 0.1.6"
+      }
+    },
+    "momentum": {
+      "his_words": "the game should never feel like it puases, the whole point of the fighting is the building momentum, chaos ad frenzy. it should almost start off light and just naturallly build",
+      "date": "2026-12-12",
+      "built": "toy 0.1.2: no global freezes, corner finisher cut-in, heat-scaled effects"
+    },
+    "menus": {
+      "tag": "his words 12 Dec 2026",
+      "flow": "Title: BRAWL / CAMPAIGN (soon) / TUTORIAL as three slanted bands, settings gear top right (his call 12 Dec 17:47) > Brawl > fighter select > FIGHT. Tutorial = 13-step guided practice vs a dummy.",
+      "built": "toy 0.1.3"
+    },
+    "arena_1": {
+      "tag": "his words 12 Dec 2026",
+      "ask": "can u make the first arena look like a combo of these",
+      "refs": [
+        "his image: blue moonlit gothic window with vine tracery",
+        "pinterest pin 333477547434462398: mossy pixel ruins in rain"
+      ],
+      "built": "toy 0.1.3: a ruined moonlit chapel. Pixel window with vine tracery, pillars, cobwebs, bevelled mossy stone floor and ledges, hanging vines, rain, light shafts, dust",
+      "draft": "window shifts from blue to red as the fight heats up (Claude addition, open to his call)",
+      "name": "open: he names it"
+    },
+    "cast_group": {
+      "tag": "his words 12 Dec 2026",
+      "ask": "all 9 need to be specially designed so it makes sense as a group... like the party in Scape... fully rounded as a whole",
+      "how": "role framework first, then each fighter built with him one at a time",
+      "vfx": "visceral and chaotic; meteor rain could be one fighter special; frenzy moves at full psychic-anime energy",
+      "archetypes": {
+        "tag": "his words 12 Dec 2026 17:19 (APPROVED, word for word)",
+        "buckets": {
+          "HUNTERS": "get in your face",
+          "HOLDERS": "own the space",
+          "TWISTERS": "bend the fight"
+        },
+        "approved": [
+          "Rushdown: the one who never lets you breathe.",
+          "Grappler: the one who wants you close and then ruins your day.",
+          "Assassin: the one you never see coming. Hits and is gone, but breaks if you catch them."
+        ],
+        "resonate_not_shortlisted": [
+          "Punisher: the one who waits for your mistake. Parries and counters, so every whiffed swing costs you.",
+          "Pusher: the one who doesn't need to hurt you to beat you. Low damage, huge shoves, ring-outs.",
+          "Berserker: the one who gets scarier the more they bleed. The lower their bar, the harder they hit. Hurting them is a risk."
+        ],
+        "open_slots": "none: nine set (12 Dec 17:46)",
+        "rule": "replace what he passes over with new ideas, never recycle; never change his approved words",
+        "picked_12dec_1726": {
+          "tag": "his words \"these are cool\" 12 Dec 17:26",
+          "HOLDERS": [
+            "Anchor: the one who drags everything toward them."
+          ],
+          "TWISTERS": [
+            "Hexer: the one who curses you, with reversed controls and heavy limbs for a few seconds.",
+            "Echo: the one who's in two places at once. A shadow copy repeats their last move."
+          ]
+        },
+        "merge_draft": {
+          "tag": "draft, from his \"all 3 could lowkey be consolidated into one\" (Pusher + Edge Guard + Punisher)",
+          "HOLDERS": "Bouncer: the one who throws you out. Counters your mistakes, shoves you off, then waits at the edge so you never get back in."
+        },
+        "passed_over": [
+          "Zoner",
+          "Juggernaut",
+          "Trapper",
+          "Summoner",
+          "Aerial",
+          "Trickster",
+          "Controller",
+          "Wildcard",
+          "Vulture",
+          "Duelist",
+          "Showboat",
+          "Mimic",
+          "Two-Face",
+          "Puppeteer",
+          "Swapper",
+          "Thief",
+          "Conductor",
+          "Blackout",
+          "Reflector",
+          "Tide"
+        ],
+        "approved_12dec_1731": {
+          "tag": "his words 12 Dec 17:31",
+          "HOLDERS": [
+            "Anchor: the one who drags everything toward them.",
+            "Bouncer: the one who throws you out. Counters your mistakes, shoves you off, then waits at the edge so you never get back in.",
+            "Warden: the one who builds walls. Throws up barriers that reshape the stage."
+          ],
+          "TWISTERS": [
+            "Hexer: the one who curses you, with reversed controls and heavy limbs for a few seconds.",
+            "Echo: the one who's in two places at once. A shadow copy repeats their last move."
+          ]
+        },
+        "twister_3": {
+          "tag": "his OK 12 Dec 17:46 (\"the rocket rider is cool for the last twister\")",
+          "seed": "rocket rider ref",
+          "line_draft": "Gremlin: the one who turns the fight into a toy box."
+        }
+      },
+      "map_shakeup": {
+        "tag": "his words 12 Dec 2026 17:19",
+        "rule": "All 9 fighters have a move that affects the map or shakes it up for a moment (meteor rain is one example)."
+      },
+      "refs": {
+        "where": "/mnt/project-files/fatal-frenzy/refs-v1.0/cast-and-menus/ 12dec-0453-* and 0454 (private, not in forge)",
+        "his_words": "based on those, i want to build characters for each... these sorts of character designs exhibit the range of charatcers and their vibes",
+        "rule": "take the vibe and design lessons, never copy a character; never name the source in deck or brand text"
+      },
+      "seeds": {
+        "tag": "his OK 12 Dec 17:46 (\"assigned perfectly\"); Anchor + Warden are Claude drafts",
+        "Rushdown": "neon runner ref",
+        "Grappler": "street bruiser (rainy brawl ref)",
+        "Assassin": "masked crew poster ref",
+        "Bouncer": "door brawler under the BAR sign (rainy brawl ref)",
+        "Echo": "helmeted DJ ref; shake-up: drops the bass, floor pulses",
+        "Hexer": "undercity gunner ref, toxic smog",
+        "Gremlin": "rocket rider ref; shake-up: rocket ride across the arena",
+        "Anchor": "DRAFT: harbour diver, brass helmet, ship anchor on a chain; rust, brass, deep teal; shake-up: drops the anchor, the stage tilts toward them",
+        "Warden": "DRAFT: tall jailer, long coat, riot shield, ring of keys; bone white + hazard yellow; shake-up: lockdown, bars slam down and cut the arena into cells"
+      }
+    },
+    "sprites": {
+      "hunters_v1_0": {
+        "tag": "draft for his picks, 12 Dec 2026 18:40",
+        "ask": "his words: \"maybe 3 mock ups each... lets start with the hunters... just do the most basic facing right idle stance frame for each\"",
+        "style_rule": "his words 17:55: reference the board's sprite styles + each character's references + the overall Fatal Frenzy art direction",
+        "size": "80x88 canvas, fighters ~60 px tall (Scape hero 16x27), 4-5 tone ramps, coloured outline, cool moon rim, glossy floor reflection",
+        "options": {
+          "rushdown": [
+            "A LIVE WIRE",
+            "B LOW BOUNCE",
+            "C VOLT BOXER"
+          ],
+          "grappler": [
+            "A CHAIN GANG",
+            "B BIG DOOR",
+            "C DOCK HEAVY"
+          ],
+          "assassin": [
+            "A PORCELAIN",
+            "B GRIN",
+            "C CRACKED"
+          ]
+        },
+        "files": "forge/games/fatal-frenzy/art/sprites-v1.0/ (tools/ builds every image)",
+        "checker": "round 1 FAIL (too close to refs, options too alike), round 2 one caption, fixed",
+        "status": "waiting on his picks; Holders and Twisters batches follow the picked style",
+        "labels_note": "working labels for the mock-ups only, NOT names: he crafts all names himself (his 3 Dec rule)"
+      },
+      "hunters_v1_1": {
+        "tag": "draft for his picks, 12 Dec 2026 19:10",
+        "why": "his note 42: v1.0 blobby, wonky proportions and shading; north star = chunky retro knight-platformer pixel look (3 images, refs-v1.0/sprite-north-star/) + graphic novel, visceral, dynamic, psychic-anime vibe",
+        "style": "64x64 canvas, ~48 px fighters, ~3.4 heads tall, big hands and boots, dark outlines inside and out, flat cel shading (shadow, base, light, shine), frenzy = wobbly psychic aura in the power colour",
+        "files": "forge/games/fatal-frenzy/art/sprites-v1.1/",
+        "checker": "FAIL (Grappler A caption + line-up crop), fixed",
+        "status": "waiting on his picks",
+        "labels_note": "working labels for the mock-ups only, NOT names: he crafts all names himself (his 3 Dec rule)"
+      },
+      "hunters_v1_2": {
+        "tag": "draft for his picks, 12 Dec 2026 19:45",
+        "why": "his words 18:29: \"These are all the same … u didn't rebuild any of them. I need these all from scratch... I never mentioned any of them hit\"; 18:31: \"vary the sprite style so we can pick the right direction, as well as the visual look for each character\"",
+        "styles": {
+          "A": "chunky knight (bold black outlines, flat 4-tone)",
+          "B": "neon ink (spot blacks, halftone, neon rim, heavy line weight)",
+          "C": "painted hi-res (128 px canvas, soft shading, coloured edges)"
+        },
+        "options": {
+          "rushdown": [
+            "A SPRINGHEEL",
+            "B STATIC",
+            "C ROLLER"
+          ],
+          "grappler": [
+            "A TOWLINE",
+            "B SUMO PUNK",
+            "C SCRAPPER"
+          ],
+          "assassin": [
+            "A MOTH",
+            "B LANTERN",
+            "C NEEDLE"
+          ]
+        },
+        "v1_0_v1_1": "all 9 earlier designs rejected (none picked)",
+        "checker": "FAIL (crops, ink style too close to knight, 3 captions), fixed",
+        "status": "waiting on his picks: design + style",
+        "labels_note": "working labels for the mock-ups only, NOT names: he crafts all names himself (his 3 Dec rule)"
+      },
+      "hunters_v1_4": {
+        "status": "sent for his picks 12 Dec 2026; all 9 passed the separate checker (7 rounds)",
+        "method": "hand-placed pixel letter grids, one settled body per archetype, layered 1 px ink outline, light top-left, 4 tones + shine",
+        "sheet": "forge/games/fatal-frenzy/art/sprites-v1.4/hunters-sprites-v1.4.png",
+        "looks": {
+          "rushdown": {
+            "A": "armoured boxer, red plume, cyan visor",
+            "B": "cat-ear hood, pink tails, glowing eyes",
+            "C": "white spiky hair, headband, half mask"
+          },
+          "grappler": {
+            "A": "iron bucket helm, chain sash, red trunks",
+            "B": "hard hat, rust bandana, crane-hook hand",
+            "C": "bear-head hood, fur mantle, red eyes"
+          },
+          "assassin": {
+            "A": "pointed hood, red veil, reverse-grip blade",
+            "B": "wide straw hat, pink scarf",
+            "C": "steel helm, swept blade fin, slit eye"
+          }
+        },
+        "labels_note": "A/B/C are working labels for the mock-ups only, NOT names"
+      }
+    }
+  },
+  "scope": {
+    "mvp": [
+      {
+        "name": "Two fighters (grey-box stand-ins until he designs the nine)",
+        "why": "Ranged vs close-in: the clearest test that no two fight the same way.",
+        "tag": "his words, updated 12 Dec 2026 (working names retired)"
+      },
+      {
+        "name": "Frenzy meter fuelled by chaos",
+        "why": "The one rule. Must be in the first playable.",
+        "tag": "his words"
+      },
+      {
+        "name": "Charge-up (one item)",
+        "why": "Tests the charge-up pillar without a full item box.",
+        "tag": "draft"
+      },
+      {
+        "name": "2 to 4 on one PC, bots fill seats",
+        "why": "His feeling is couch chaos; built 1 v 1 first.",
+        "tag": "his words"
+      }
+    ],
+    "later": [
+      {
+        "name": "Online play",
+        "why": "Networked multiplayer multiplies the work. Prove the fight on one PC first (playbook section 2).",
+        "tag": "draft"
+      },
+      {
+        "name": "Campaign",
+        "why": "His words: the arena comes first.",
+        "tag": "his words"
+      },
+      {
+        "name": "Full item box",
+        "why": "His call 3 Dec 2026: later. Cut the content, keep the rules; the charge-up is the one MVP item.",
+        "tag": "his words"
+      }
+    ],
+    "cut": []
+  },
+  "budget": {
+    "money": {
+      "currency": "AUD",
+      "spent": 0,
+      "approved": [],
+      "rule": "Free tools only. Any spend needs his typed OK, with the amount and what it buys."
+    },
+    "usage": [
+      {
+        "date": "2026-11-29",
+        "model": "flagship",
+        "effort": "high",
+        "job": "Kick-off: read sources, sync shelf, interview round 1",
+        "delivered": "Step 0 readout, forge shelf, round 1 questions"
+      },
+      {
+        "date": "2026-12-03",
+        "model": "flagship",
+        "effort": "high",
+        "job": "Log round 1 answers (Q1, Q2)",
+        "delivered": "Brief updated; Q3 to Q5 re-asked"
+      },
+      {
+        "date": "2026-12-03",
+        "model": "flagship",
+        "effort": "high",
+        "job": "Log round 1 Q3 to Q5; round 2 questions",
+        "delivered": "Brief updated"
+      },
+      {
+        "date": "2026-12-03",
+        "model": "flagship",
+        "effort": "high",
+        "job": "Log round 2; round 3 (story, names)",
+        "delivered": "Brief and scope updated"
+      }
+    ]
+  },
+  "bugs": [],
+  "loops": {
+    "task": "Kick-off v1.0",
+    "step": "maker",
+    "round": 0,
+    "proof": []
+  },
+  "next_move": "Toy v0.1 built and shipped 12 Dec (claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW; Lucid platform build 0.1.0). Waiting on his play-test notes on feel. Then: toy gate (feel + 60 fps), then first playable.",
+  "path_doc": {
+    "version": "path v1.0",
+    "date": "2026-12-03",
+    "status": "draft, waiting on his yes and go",
+    "images": [
+      "/mnt/project-files/fatal-frenzy/path-v1.0/01-path-to-june.png",
+      "/mnt/project-files/fatal-frenzy/path-v1.0/02-next-three-sessions.png"
+    ]
+  },
+  "next_sessions": [
+    {
+      "n": 1,
+      "name": "The toy",
+      "job": "Build the grey-box toy in the browser: 1 v 1 first, then 2 bots join (4 on screen). Light, heavy, jump, dash; freeze, shake, flash. Controllers and keyboard.",
+      "model": "flagship, high effort",
+      "proof": "Playable link, 30-second clip, timing sheet, automatic test (loads, moves, hits, no errors)."
+    },
+    {
+      "n": 2,
+      "name": "The feel check",
+      "job": "He plays on his PC; tune feel numbers; run the four tests.",
+      "model": "mid-size, medium effort",
+      "proof": "Four tests pass/fail with his PC numbers. All pass: stay in browser. Any miss: try free Unity."
+    },
+    {
+      "n": 3,
+      "name": "The art test",
+      "job": "Pose one heavy attack in Blender on a stand-in body, about 8 frames, painted in the ink look. Time every step.",
+      "model": "mid-size, medium effort, he sets the look",
+      "proof": "Strip, playing in the toy, hours taken (sets the slice date)."
+    }
   ],
-  "cut": []
- },
- "budget": {
-  "money": {
-   "currency": "AUD",
-   "spent": 0,
-   "approved": [],
-   "rule": "Free tools only. Any spend needs his typed OK, with the amount and what it buys."
-  },
-  "usage": [
-   {
-    "date": "2026-11-29",
-    "model": "flagship",
-    "effort": "high",
-    "job": "Kick-off: read sources, sync shelf, interview round 1",
-    "delivered": "Step 0 readout, forge shelf, round 1 questions"
-   },
-   {
-    "date": "2026-12-03",
-    "model": "flagship",
-    "effort": "high",
-    "job": "Log round 1 answers (Q1, Q2)",
-    "delivered": "Brief updated; Q3 to Q5 re-asked"
-   },
-   {
-    "date": "2026-12-03",
-    "model": "flagship",
-    "effort": "high",
-    "job": "Log round 1 Q3 to Q5; round 2 questions",
-    "delivered": "Brief updated"
-   },
-   {
-    "date": "2026-12-03",
-    "model": "flagship",
-    "effort": "high",
-    "job": "Log round 2; round 3 (story, names)",
-    "delivered": "Brief and scope updated"
-   }
-  ]
- },
- "bugs": [],
- "loops": {
-  "task": "Kick-off v1.0",
-  "step": "maker",
-  "round": 0,
-  "proof": []
- },
- "next_move": "Toy v0.1 built and shipped 12 Dec (claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW; Lucid platform build 0.1.0). Waiting on his play-test notes on feel. Then: toy gate (feel + 60 fps), then first playable.",
- "path_doc": {
-  "version": "path v1.0",
-  "date": "2026-12-03",
-  "status": "draft, waiting on his yes and go",
-  "images": [
-   "/mnt/project-files/fatal-frenzy/path-v1.0/01-path-to-june.png",
-   "/mnt/project-files/fatal-frenzy/path-v1.0/02-next-three-sessions.png"
-  ]
- },
- "next_sessions": [
-  {
-   "n": 1,
-   "name": "The toy",
-   "job": "Build the grey-box toy in the browser: 1 v 1 first, then 2 bots join (4 on screen). Light, heavy, jump, dash; freeze, shake, flash. Controllers and keyboard.",
-   "model": "flagship, high effort",
-   "proof": "Playable link, 30-second clip, timing sheet, automatic test (loads, moves, hits, no errors)."
-  },
-  {
-   "n": 2,
-   "name": "The feel check",
-   "job": "He plays on his PC; tune feel numbers; run the four tests.",
-   "model": "mid-size, medium effort",
-   "proof": "Four tests pass/fail with his PC numbers. All pass: stay in browser. Any miss: try free Unity."
-  },
-  {
-   "n": 3,
-   "name": "The art test",
-   "job": "Pose one heavy attack in Blender on a stand-in body, about 8 frames, painted in the ink look. Time every step.",
-   "model": "mid-size, medium effort, he sets the look",
-   "proof": "Strip, playing in the toy, hours taken (sets the slice date)."
+  "toy": {
+    "version": "0.1.7",
+    "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
+    "tests": "toy/v0.1/tests/keys.js (28) + combos.js (26) + tut.js (8) + soak.js (45 bot matches)",
+    "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
+    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.7/index.html",
+    "checker": "0.1.6 one keyboard one player: PASS after 2 small fixes"
   }
- ],
- "toy": {
-  "version": "0.1.7",
-  "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
-  "tests": "toy/v0.1/tests/keys.js (28) + combos.js (26) + tut.js (8) + soak.js (45 bot matches)",
-  "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
-  "platform_build": "forge/platform/builds/fatal-frenzy/0.1.7/index.html",
-  "checker": "0.1.6 one keyboard one player: PASS after 2 small fixes"
- }
 }

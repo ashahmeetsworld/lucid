@@ -19,3 +19,4 @@ Newest on top. `date · project · version · what changed`
 - 2026-12-12 · Fatal Frenzy · Added "His words are the go" and "After a usage reset, read everything missed" (Part 1, Always), from his 12 Dec push-back.
 
 - 12 Dec 2026 · PLAYBOOK: "When no option was picked, a redo means new designs" (Fatal Frenzy sprite rounds).
+- 12 Dec 2026 · PLAYBOOK: "Pixel sprites: hand-place, settle one body, loop a checker" (Fatal Frenzy Hunters v1.4).

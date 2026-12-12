@@ -218,3 +218,10 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 ### When no option was picked, a redo means new designs · Always
 - A restyle of rejected designs is not a redo. If he picked none, every design is new, and the checker compares against the old round and fails any reuse.
 - For art direction rounds, vary the style across the mock-ups as well as the design, so one round settles both. (Fatal Frenzy, 12 Dec 2026.)
+
+### Pixel sprites: hand-place, settle one body, loop a checker · Always
+- **When:** any character sprite round.
+- **Do:** hand-place every pixel on letter grids (no shape-built bodies, no computed light). Settle one body and pose per build first, then vary heads and props so each look has its own silhouette. Keep the far limb darker and tucked behind for a 3/4 read. Run a separate checker against the north star AND the whole board; loop fixes until every look passes; send only passes.
+- **Watch for:** mirrored chest lines or dots that read as a face; flat one-tone cloth; dark bodies vanishing on dark arenas.
+- **Proof:** Fatal Frenzy Hunters v1.4, 9/9 passed after 7 rounds (12 Dec 2026), after v1.0 to v1.2 were rejected as blobby.
+
