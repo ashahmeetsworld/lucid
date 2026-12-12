@@ -208,6 +208,13 @@
           "size": 1039539,
           "sha256": "055313fe2dd40691f339bd678fb281f00fce15e2c8c3381f78675131191f75ff",
           "notes": "self-play tuning: combo decay + breakout, bots punish and escape, Rushdown/Assassin tuning"
+        },
+        {
+          "version": "0.2.11",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.11/index.html",
+          "size": 1138096,
+          "sha256": "661e7bc5fbd76f1acc7b86da9edb5d672c035336bf8b5ec47a2957198526304e",
+          "notes": "All nine fighters in (seven on basic kits)"
         }
       ]
     }
