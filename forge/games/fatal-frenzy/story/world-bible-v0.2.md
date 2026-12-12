@@ -1,4 +1,4 @@
-# Fatal Frenzy · world bible · v0.1
+# Fatal Frenzy · world bible · v0.2
 
 L—002 · started 12 Dec 2026 · lives at `forge/games/fatal-frenzy/story/` on branch `forge`. Built like Scape's story bible: the spine first, then outwards, one round of questions at a time.
 
@@ -14,11 +14,13 @@ Layer map: `layers-v0.1.png`.
 ## 2 · The world
 - HIS (12 Dec 2026): "I do imagine this weird intersection between cyberpunk, superhero, and borderlands/medieval…there's a actually I realise a heavy lean into like mob psycho, persona and maybe like transistor or shovel knight or something along those lines for it" (INTERNAL touchstones).
 - HIS (12 Dec 2026): "the vibe is like cyberpunk mad maxish sort of vibe I haven't quite hit on that yet"; Rushdown, Echo and rocket rider "exhibit the closest to the world vibe"; Hexer and Warden "lean quite medieval".
-- DRAFT R1 (12 Dec 2026, sent, waiting on him): a city that survived the end of something and rebuilt itself out of the wreckage; ordinary misfits woke with psychic power; the only outlet is an underground league the city tunes into.
-- DRAFT R2 the mix rule (matches the sprite thread): cyberpunk = the base (light, screens) · wasteland = the material (scrap, welded plates) · knight = the structure (ranks, crests, helm/shield shapes from welding masks, car doors, tarps; never robes or castle props) · superhero = the attitude (one silhouette, one neon, one power). Touchstones set the tone: ordinary people, power bursting out, double life, stylish violence, chunky clarity. Loud and funny on top, heart underneath, not grim.
-- DRAFT R3 the setting: a vertical city. Top: neon towers, trains, screens, money. Ground: markets, rain, crowds on phones. Under: the buried old city (drowned subways, flooded car parks, concrete cathedrals) where the league fights; moonlight through grates = the one big light source. Fighters: nobodies by day, the poster underground; celebrities and criminals at once; patched gear, swagger, one thing from day life carried into the fight. Each a street legend from a different corner (dockside, jail block, club door, scrapyard, rooftops; sprite thread draft).
-- DRAFT R4 the aesthetic: dark, wet, moonlit blue/violet; one neon rim per fighter; rust, rain, cracked screens in painterly pixel art; arena wakes as the frenzy builds (screens glitch red, rubble lifts, light bends), peak cuts to red/black graphic-novel frames; rain, trains, crowd through the walls.
-- OPEN round 1 candidates: did the world actually end? did the frenzy arrive with whatever broke? who are the fighters by day?
+- APPROVED (12 Dec 2026, his words "SPOT ON"): the aesthetic, built first, before any world details (his words: "I'm building the setting from aesthetic style vibes first before the world details themselves"; refs are aesthetic directions, "not world references").
+  - One line: **noir grit with neon swagger, cracked open by psychic paint.**
+  - Four tensions, held at once: 1 Grit × gloss (worn, scuffed, grainy surfaces against slick glow and neon sheen) · 2 Restraint × eruption (noir black and quiet, then paint and colour blow it open) · 3 Menace × swagger (dangerous, but having fun being dangerous) · 4 Edge × beauty (punk on the surface, something elegant and a little sad underneath).
+  - Art rules (draft, sent with it): value mostly black, hard light, strong silhouettes · one neon or jewel accent per fighter, saturation surges with the frenzy, red/black for peaks · sharp, angular, fashion-tall silhouettes with flowing cloth, chunky enough to read in pixels · grain and wear on solids, clean glow on powered things · motion: stillness, then a snap.
+  - Style inputs he added 12 Dec: Sin City, Tokyo Drift (aesthetic only). HIS: "I don't want it too medieval"; "truly unique and inspired like edgy but cool. Add some atmosphere". Medieval = a trace of weight and ornament at most.
+  - REJECTED reads (don't bring back): rain-soaked neon city / nobodies by day ("cliche"); knight as design driver; car meets and liveries ("not gonna be car related").
+- OPEN next: the setting, built out of the aesthetic.
 - OPEN: what the city is (Q2); the tone (Q4).
 
 ## 3 · The league
@@ -41,4 +43,5 @@ Layer map: `layers-v0.1.png`.
 - HIS: no gore. X-ray bone flash is his idea (open, not built).
 
 ## Change log
+- v0.2 · 12 Dec 2026 · aesthetic approved ("SPOT ON").
 - v0.1 · 12 Dec 2026 · seeded from project.json brief.story, project memory and his 12 Dec world message. Round 1 sent.

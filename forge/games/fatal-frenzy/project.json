@@ -544,6 +544,18 @@
         },
         "labels_note": "A/B/C are working labels for the mock-ups only, NOT names"
       }
+    },
+    "aesthetic": {
+      "text": "Noir grit with neon swagger, cracked open by psychic paint.",
+      "tensions": [
+        "Grit × gloss",
+        "Restraint × eruption",
+        "Menace × swagger",
+        "Edge × beauty"
+      ],
+      "tag": "his words (approved 'SPOT ON')",
+      "date": "2026-12-12",
+      "source": "forge/games/fatal-frenzy/story/world-bible-v0.2.md"
     }
   },
   "scope": {

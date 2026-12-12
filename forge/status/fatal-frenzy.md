@@ -345,3 +345,16 @@ For the A·M·W OS / Zeitgeist Hub:
 - Nothing to carry yet. World facts will follow once he settles round 1.
 
 Next: his round 1 answers, then share settled world calls with the costume thread.
+
+---
+
+## 2026-12-12 · Fatal Frenzy · aesthetic approved (world bible v0.2)
+
+His calls (his words, dated):
+- 12 Dec 2026, "SPOT ON": the aesthetic is **noir grit with neon swagger, cracked open by psychic paint**, held in four tensions: grit × gloss, restraint × eruption, menace × swagger, edge × beauty.
+- 12 Dec 2026: "I'm building the setting from aesthetic style vibes first before the world details themselves." His refs are aesthetic directions, not world content. "I don't want it too medieval."
+
+For the A·M·W OS / Zeitgeist Hub:
+- Fatal Frenzy's look line, approved 12 Dec 2026: "noir grit with neon swagger, cracked open by psychic paint." Use it wherever the house describes L—002's look.
+
+Next: the setting, built out of the aesthetic, with him.
