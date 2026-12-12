@@ -82,3 +82,9 @@ Board `big-picture-board-v1.3.png`: sections 8-11 merged into one **8 · Dungeon
 ## v1.8 (12 Dec 2026, his comments): n37 snowy night street with the drinks shop > city; n5 moonlit courtyard fountain > dungeons.
 
 ## v1.9 (12 Dec 2026, his comment on n17): neon tower in the clouds > dungeons (the other side, beside the star-figure).
+
+## Creatures: the throughline (his words, 12 Dec 2026)
+- HIS: "fusion of cosmic horror, funny creepy ... a spirited ghostly vibe", "none of them feel like truly physical ... an element of non-materiality".
+- HIS order: ghostly + ethereal first (dungeon 1 and the night dangers) > dark + shadow > dreamy + celestial. "naturally there's just gonna be some blend between the 3".
+- HIS: each dungeon is themed with entities that fit it. Non-materiality gives each enemy its OWN ability (not all go through walls); each one has a nature and behaviour you learn by fighting it.
+- DRAFT (open): the order as a descent inward (the past and the lost > fear > the vast). His call.
