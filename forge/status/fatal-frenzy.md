@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 23:20 Melbourne · nine v2.7 (Grappler back to v2.0, his flags fixed)
+- His note 23:03: v2.0 looked better; grey/white on the left side and feet felt off; hair read as a hat or beret.
+- Delivered: art/nine-v2.7/ (sheet + native/v27_GRAPPLER.png + tools var27.py, sheet27.py). Same v2.0 design; chain, soles and trousers dark; left side dark, neon on the right like the other eight; mohawk was clipped by the canvas top, now a swept fin with room above.
+- Checker: left side/feet 8 PASS; head 4 FAIL (read as a crown) → reworked to a fin, stray marks removed; not re-checked.
+
 ## 2026-12-12 23:10 Melbourne · nine v2.6 (Grappler fitted, line-up evened)
 - His notes 22:58: Grappler to fit the other eight; all fighters on one ground line, rocket rider centred.
 - Delivered: art/nine-v2.6/fatal-frenzy-nine-v2.6.png + native/v26_GRAPPLER.png + tools var26.py, sheet26.py. Grappler: same pose, mech arm and red hawk; near-black body, long coat over the shoulders, red only in hawk/rim/arm glow.
