@@ -141,3 +141,6 @@ Status: `open` (not acted on yet) · `asked` (waiting on his answer) · `done` (
 
 - 13 Dec 03:12 (his words): "can u go and get like 5 screenshots of some of the best visual moments u can get out of a fight with 3 bots on hard. get some good ones that really capture the distincitveness of the visual idetntiy." → 3 four-way hard fights, 13 moments captured, 5 picked: toy/v0.2/proof/screens-v0.2.11/.
 - 13 Dec 03:14 his CULT CLASSIC VISION (north star, part 1, cut off in pillar 1) → saved verbatim at vision/cult-classic-vision-v1.0.md.
+
+- 13 Dec 03:55 (his words): "i think u need to do another urnthrough but we actually have a proper discussion. check how we do it in the scape chat and what our brainstorms, discussions and then builds look like" → read Studio Book PLAYBOOK v0.4 (read-backs, discussion first, real discussion for big ideas, milestones he can play); story pass (6 four-way hard matches); discussion qa/discussion-0.2.11-v1.0.md with 6 questions.
+- 13 Dec 03:56 his full CULT CLASSIC VISION → vision/cult-classic-vision-v1.1.md (benchmark names replaced by letters; private copy with names in project files). Flag: pillar 5 sound (industrial, distorted bass) clashes with his 13 Dec sound calls (ethereal, not distorted): asked, not changed.
