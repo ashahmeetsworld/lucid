@@ -89,6 +89,13 @@
           "size": 90633,
           "sha256": "26f8906d65d0cd41a010f80d47e6cface343d2fd076c877dc2377f8dbe501ebe",
           "notes": "Tutorial on the home screen, settings gear"
+        },
+        {
+          "version": "0.1.8",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.8/index.html",
+          "size": 99178,
+          "sha256": "5a20e20ff969b494a2b494303eed70fe9ed1c89a502044f1c19b469c438c60a4",
+          "notes": "Comic impact layer from the pinned post: damage % that counts up through combos, starbursts, focus and speed lines, RGB split, invert flashes and impact frames, all building with the frenzy and never pausing play. New FLASHES setting."
         }
       ]
     }
