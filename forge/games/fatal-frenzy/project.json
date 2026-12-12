@@ -18,7 +18,7 @@
       "firm": false
     }
   },
-  "stage": "brief",
+  "stage": "toy",
   "path": [
     {
       "id": "brief",
@@ -299,6 +299,12 @@
         "tag": "his words",
         "date": "2026-12-12"
       }
+    },
+    "xray": {
+      "his_words": "i dont want it to feel gory like MK, but i think the sort of x-ray skeleton moves ... could be related to the frenzies or the finishers or just the overall aesthetics...instead of blood and gore, its like broken bones and that sort of x-ray flash vibe u know.",
+      "his_pick": "The break and the finisher (card, 12 Dec 2026)",
+      "built": "toy v0.1: 2 f red, then an 8 f x-ray frame when a bar breaks; finisher poster shows the broken bones",
+      "note": "reference games stay out of deck and brand text"
     }
   },
   "scope": {
@@ -388,7 +394,7 @@
     "round": 0,
     "proof": []
   },
-  "next_move": "Toy v0.1 plan sent 12 Dec (1 player vs 1-3 bots, six moves, his match rules, frenzy, feel, grey boxes, online-ready inputs, ff. saves, ship.py). Waiting on his yes.",
+  "next_move": "Toy v0.1 built and shipped 12 Dec (claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW; Lucid platform build 0.1.0). Waiting on his play-test notes on feel. Then: toy gate (feel + 60 fps), then first playable.",
   "path_doc": {
     "version": "path v1.0",
     "date": "2026-12-03",
@@ -420,5 +426,13 @@
       "model": "mid-size, medium effort, he sets the look",
       "proof": "Strip, playing in the toy, hours taken (sets the slice date)."
     }
-  ]
+  ],
+  "toy": {
+    "version": "0.1.0",
+    "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
+    "tests": "toy/v0.1/tests/keys.js (26 real-key tests) + soak.js (45 bot matches)",
+    "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
+    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.0/index.html",
+    "checker": "round 1 FAIL (double KO winner, break knockback), round 2 PASS"
+  }
 }

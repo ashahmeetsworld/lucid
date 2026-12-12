@@ -36,6 +36,10 @@ Status: `new` → `picked` → `posted` (with the post link).
 |---|---|---|---|---|---|
 | 2026-12-03 | Why We Chose | frenzy | The one rule: a frenzy meter that chaos fills, and going frenzy makes the arena go wild | live deck v1.5, page 29 | new |
 | 2026-12-03 | Why We Chose | art, paint-over | Art route picked: paint over 3D, to keep a hand-drawn look with full 3D moves | live deck v1.5, page 32 | new |
+| 2026-12-12 | Then vs Now | art, pixel | Art route changed: hi-res pixel art in play (replaces paint over 3D) | project.json brief.art_route, deck v1.7 p32 | new |
+| 2026-12-12 | First Look | toy, grey boxes | First playable fight: grey boxes, 4 fighters, frenzy, poster finisher | forge/games/fatal-frenzy/toy/v0.1/proof/fight-start.png | new |
+| 2026-12-12 | Why We Chose | x-ray, no gore | No blood: a broken bar shows an x-ray frame of the bones cracking; finishers show the broken bones | toy/v0.1/proof/xray-poster-menus.png, deck v1.8 p30 | new |
+| 2026-12-12 | It Broke | bug, knockback | The bar-breaking hit launched fighters off from anywhere; the checker caught it, now only a second hit on a broken fighter sends them flying | toy v0.1 checker round 1 | new |
 
 ## Saved references (inspiration, not our moments)
 

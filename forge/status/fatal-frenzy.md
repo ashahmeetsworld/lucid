@@ -4,6 +4,40 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 15:35 AEDT · Fatal Frenzy · toy v0.1 shipped · x-ray at the break (his pick)
+
+Done:
+- Toy v0.1 built (his "Yes, build it"): one HTML file, grey boxes. You vs 1-3 bots or 2 on one keyboard; pad works. Six moves, drain the bar then knock off, 3 lives, 3:00, sudden death, charge-ups, frenzy (floor flare + burn), finisher poster, rematch, ff.settings / ff.stats saves. Deterministic 60 Hz step with seeded bots: replays exactly from seed + inputs (online groundwork).
+- Proof: 26/26 real-key Playwright tests, 45 all-bot matches end clean, 60 fps with 4 fighters. Separate checker round 1 FAIL (double KO picked a winner by slot; the bar-breaking hit killed from anywhere), both fixed; round 2 PASS.
+- His pick 12 Dec: x-ray broken-bones flash lives at "The break and the finisher". Built: red 2 f, then an 8 f x-ray frame; finisher poster shows the cracked bones. No gore. Deck v1.8 (p30 feel table).
+- Shipped: ship.py fatal-frenzy 0.1.0 pushed the build + catalogue entry (status playable). SHIPPED, not LIVE: this session's network blocks lucid-platform.ashahpeters.workers.dev, so it goes live at the next 30-minute pull. Also published as claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW.
+- Running notes: 15 notes (13 x-ray, 14 "Your Claude" rule, 15 read-after-gap).
+
+His calls (his words, dated):
+- 12 Dec 2026: "instead of blood and gore, its like broken bones and that sort of x-ray flash vibe u know." Card pick: the break and the finisher.
+- 12 Dec 2026 (project chat): "Make sure this project always follows the latest “Your Claude” instructions" (coordinator set project instructions v1.1).
+
+Open asks for him:
+- Play the toy and give feel notes (hit weight, recovery, bot level).
+- Earlier: path v1.0 yes, deck page 2 five or six parts, the 6 Dec reel, p29 charge-up, fighter size on screen.
+
+What multiplayer needs from the Lucid platform, first (for the platform project):
+1. Expose the signed-in user to the game: window.lucidPlatform.user = {id, displayName}. The toy already reads it (falls back to P1).
+2. Rooms: create, join by code, invite a friend, leave. 2-4 seats per room.
+3. A relay (WebSocket) that forwards each player's input bitmask per frame to the room, in order. Small: 2 bytes a player a frame. WebRTC signalling later if latency needs it.
+4. Room start message carrying one shared seed and the seat order; the game does the rest (deterministic step, replay-checked).
+5. Later: matchmaking queue and rematch-in-room.
+
+For the A·M·W OS / Control Room:
+- Fatal Frenzy has its first playable toy (grey boxes) and is on the Lucid platform shelf as 0.1.0.
+- No gore, by his call: broken bones in x-ray instead (12 Dec).
+
+Studio Book: checked; nothing new this session (the checker loop and "his pick is the go" held).
+
+Next: his play-test notes, then the toy gate, then first playable (real art test: one fighter, one move, hi-res pixel).
+
+---
+
 ## 2026-12-12 12:40 AEDT · Fatal Frenzy · Pinterest board read v1.0 · reference shelf
 
 Done:
