@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 13 Dec 2026 | First Look | screenshots, identity | Five best moments from a 4-way hard fight (finisher cut-in, lights-out frenzy, x-ray finisher) | toy/v0.2/proof/screens-v0.2.11/ | new |
 | 13 Dec 2026 | First Look | roster, nine | All nine fighters on one stage for the first time (toy 0.2.11) | toy/v0.2/proof/z-nine-in-v0.2.11.png | new |
 | 2026-12-13 | It Broke | bots, combos, QA | The game played 36 matches against itself and found an infinite: a button-masher could trap people in 46-hit strings. Combo decay and a breakout fixed it. | qa/selfplay-v1.0.md | new |
 | 2026-12-13 | Why We Chose | x-ray, rig, skeleton | The x-ray uses the same bone rig each fighter was designed on, so the skeleton matches every pose joint to joint. Skeleton first paid off. | toy/v0.2/proof/x-rig-check.png | new |
