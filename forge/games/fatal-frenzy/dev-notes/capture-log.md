@@ -48,3 +48,4 @@ Links Ashah drops that could shape a post or the build. Internal only.
 | Date | What it shows | Link | Why he saved it | Status |
 |---|---|---|---|---|
 | 2026-12-06 | Talking-head reel: "10 GitHub repos" for building big-looking games with an AI coder (physics, terrain, particle effects, voxel worlds, enemy pathfinding). Comment-a-keyword-to-get-the-list hook. | https://www.instagram.com/reel/DgjWcLvh2iY/ | open (asked 6 Dec) | new |
+- 2026-12-12 · First Look · sprites, cast · first idle sprites for the three Hunters, 3 looks each · forge/games/fatal-frenzy/art/sprites-v1.0/hunters/hunters-lineup-v1.0.png · new

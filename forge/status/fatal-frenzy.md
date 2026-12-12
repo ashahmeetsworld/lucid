@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 12 Dec 2026 18:40 AEDT · Hunters idle sprites v1.0 (draft for his picks)
+- Toy artifact republished at 0.1.7 (version 1797058452-718c).
+- Sprite batch 1: 3 idle mock-ups each for Rushdown, Grappler and Assassin, facing right, on the first arena. Style from the board's fight-sprite pins (his note 41), look from each fighter's own reference. Sheets + line-up in forge/games/fatal-frenzy/art/sprites-v1.0/hunters/, code in tools/.
+- Separate checker: round 1 FAIL (two options too close to the references, options too alike, captions off), all fixed; round 2 one caption, fixed.
+- Next: his picks set the look for the Holders and Twisters batches.
+
 ## 2026-12-12 17:58 AEDT · Fatal Frenzy · toy 0.1.7 · tutorial on the home screen
 
 Done:
