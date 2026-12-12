@@ -13,3 +13,7 @@
 Each game's own team decides where and how its treatment fits.
 
 Fatal Frenzy also has his own written vision in his words: `forge/games/fatal-frenzy/vision/cult-classic-vision-v1.0.md` (that one is his text; this picture is not).
+
+## His cult classic notes v1.0 (13 Dec 2026)
+
+His written creative-direction notes on both games, verbatim: `cult-classic-notes-v1.0.md` (full), `cult-classic-notes-fatal-frenzy-v1.0.md`, `cult-classic-notes-scape-v1.0.md`. Unlike the picture, these are his own words. They are reference notes that shape decisions, not a build order.
