@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 23:05 Melbourne · costumes v2.4 (new world-born looks) + keepers locked
+- His pins 22:27: keepers = v2.0 Assassin, Grappler, Warden, Hexer, Echo (unchanged). v2.3 (fighters placed in the abyss scene) was a misread: he wanted new designs whose costume language belongs to the world.
+- Delivered: art/costumes-v2.4/fatal-frenzy-costumes-v2.4.png (+ native/, tools var24.py, sheet24.py). 3 looks each for Rushdown (Newsie, Spire, Searchlight), Anchor (Bell diver, Drowned noir, Pressure suit), Bouncer (Maitre d, Tower doorman, Velvet rope), rocket rider (Streamliner, Paper run, Lamplighter). Design language (draft): stepped deco tower shapes, noir tailoring, searchlights, absorbed glow showing through; original moonlit card.
+- Checker: 2 rounds, 9 of 12 passing; Searchlight, Drowned noir, Paper run fixed after and not re-checked.
+- Rim light (his worry): game will draw the rim live from the stage's key light, not baked into sprites.
+
 ## 2026-12-12 22:50 Melbourne · costumes v2.3 (the nine in the abyss city)
 - His words 22:02: Echo should have been a finalist; picks Drowned + Faceted diver (Anchor), Velvet rope (Bouncer), Shark surfer + Hood streak (rocket rider); "focus on how these fit into" the world.
 - Delivered: art/costumes-v2.3/fatal-frenzy-costumes-v2.3.png (+ native/, tools var23.py, sheet23.py). World fit (draft): light only from the cracks below (renderer key light from under), each fighter's one accent marks where the energy got in, girders and drops instead of floors. Rushdown new (ledge runner, legs cracked with lime), Grappler new (strongman carrying the snapped iron beam he broke out of). Backdrop glow is a neutral stand-in until he picks the energy colour in the world thread.
