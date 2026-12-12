@@ -135,7 +135,7 @@ function keeperTalk38(f) { const e = E38(), s = R24();
       : [['keeper24', ['Dark again tonight. Two nights. Never been two.', 'Knees. Don\'t get old. Or do. Better than the other thing.', 'Forty-one years. I kept count on the stairs, not the years.'][f.line++ % 3]]], () => { s.keeper24 = 1; saveGame('keeper'); });
   }
   if (done38() && after38() && !e.kAfter) { e.kAfter = 1; return say2([['keeper24', 'Lit her every night since. I go up on my hands and knees. Takes me all evening.']]); }
-  if (done38()) return say2([['keeper24', ['She\'ll go tonight. I\'ll sit at the bottom and listen to her turn.', 'Forty-two years. Some of it yours.', 'Mind the oil. It\'s not for anything but you.'][f.line++ % 3]]]);
+  if (done38()) return say2([['keeper24', [after38() ? 'She\'ll go tonight. Takes me all evening, but she goes.' : 'She\'ll go tonight. I\'ll sit at the bottom and listen to her turn.', 'Forty-two years. Some of it yours.', 'Mind the oil. It\'s not for anything but you.'][f.line++ % 3]]]);
   if (!e.met) return meet38();
   if (e.n === 1 && !e.dawn1) return say2([['keeper24', ['Hundred and twelve. Count them. It helps.', 'Listen to her going round. That ticking. Forty-one years of that.', 'Don\'t mind them out there. They don\'t come into the light. Never have.'][f.line++ % 3]]]);
   if (e.dawn1 && !e.day) return day38();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scape · Act 1 (demo v0.32)</title>
+<title>Scape · Act 1 (demo v0.32.1)</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>:root{color-scheme:dark;--bg:#06050a;--panel:#161a30cc;--ink:#e9e4f2;--dim:#9a94b4;--amber:#f2b45a}
 *{box-sizing:border-box;min-width:0}
@@ -10041,7 +10041,7 @@ function bells25Place() { hero.x = WALL25[0]; hero.y = WALL25[1]; hero.dir = 2; 
 function bells25Hold() { if (BH25.on) { bells25Place(); if (!convo && !cut) BH25.on = false; } }
 function bells25Step() { const s = K25(); if (s.bells25 || !inKW() || cut || convo || hour < 21 || hour > 23.5 || !party.some(p => p.id === 'ranger')) return; s.bells25 = 1;
   const C = (t, txt) => ({at: t, fn: () => { cardText = txt; }});
-  runCut([{at: 0, fn: () => { shakeT = .2; v17Audio && v17Audio('bell', hero.x, hero.y); say('The bells. All of them, all at once, right over your head.', 2.4); }},
+  runCut([{at: 0, fn: () => { shakeT = .2; v17Audio && v17Audio('bell', hero.x, hero.y); say((typeof BELLS25_TXT === 'string' && BELLS25_TXT) || 'The bells. All of them, all at once, right over your head.', 2.4); }},
     {at: 1.6, fn: () => { shakeT = .2; }}, {at: 2.4, fn: () => { document.body.classList.add('carding'); }}, {at: 2.4, dur: .8, during: k => { blackout = k; }},
     C(3.3, 'He\'s gone from beside you.'), C(5.6, 'You find him under the wall, hands flat over his ears.'), C(8.6, 'You stand next to him. You don\'t say anything.'),
     C(11.4, 'The bells go on for a long time. Then they stop.'),
@@ -12995,7 +12995,7 @@ function keeperTalk38(f) { const e = E38(), s = R24();
       : [['keeper24', ['Dark again tonight. Two nights. Never been two.', 'Knees. Don\'t get old. Or do. Better than the other thing.', 'Forty-one years. I kept count on the stairs, not the years.'][f.line++ % 3]]], () => { s.keeper24 = 1; saveGame('keeper'); });
   }
   if (done38() && after38() && !e.kAfter) { e.kAfter = 1; return say2([['keeper24', 'Lit her every night since. I go up on my hands and knees. Takes me all evening.']]); }
-  if (done38()) return say2([['keeper24', ['She\'ll go tonight. I\'ll sit at the bottom and listen to her turn.', 'Forty-two years. Some of it yours.', 'Mind the oil. It\'s not for anything but you.'][f.line++ % 3]]]);
+  if (done38()) return say2([['keeper24', [after38() ? 'She\'ll go tonight. Takes me all evening, but she goes.' : 'She\'ll go tonight. I\'ll sit at the bottom and listen to her turn.', 'Forty-two years. Some of it yours.', 'Mind the oil. It\'s not for anything but you.'][f.line++ % 3]]]);
   if (!e.met) return meet38();
   if (e.n === 1 && !e.dawn1) return say2([['keeper24', ['Hundred and twelve. Count them. It helps.', 'Listen to her going round. That ticking. Forty-one years of that.', 'Don\'t mind them out there. They don\'t come into the light. Never have.'][f.line++ % 3]]]);
   if (e.dawn1 && !e.day) return day38();
@@ -13875,6 +13875,7 @@ INTERACT.wild.push({x: KW40.sign[0], y: KW40.lw[1] - 4, r: 18, label: 'to look',
     cart40Step(dt); smoke40Step(dt);
     if (on40() && !E40().turned && !in40() && scene === 'wild' && hero.x > 4420 && hero.x < 4580 && hero.y > 1612 && hero.y < 1680 && !cut && !convo) south40();
     const k = JSON.stringify([E40(), chNight() > .4]); if (k !== q40) { q40 = k; questSync && questSync(); } }; }
+var BELLS25_TXT = '';
 // ---- r2 · the Ranger at the bells (k25's beat, cut by the stage above) plays once, on a later Kindlewick night: from the end of
 // ep 14 until ep 17's cellar is cleared, when he comes by the cart gate (the way out to the orchard, where k25 puts them under the wall),
 // never while the hive is out (ep 15). k25 keeps its own conditions (21:00-23:30, in town, the Ranger along).
@@ -13882,7 +13883,7 @@ INTERACT.wild.push({x: KW40.sign[0], y: KW40.lw[1] - 4, r: 18, label: 'to look',
     if (s.bellsR2 || typeof done41 !== 'function' || !done41() || (typeof E44 === 'function' && (E44().a || E44().done))) return;
     if (typeof on42 === 'function' && on42() && E42().ph >= 2) return;
     if (Math.hypot(hero.x - WALL25[0], hero.y - WALL25[1]) > 170) return;
-    const was = s.bells25; s.bells25 = 0; bs(); if (s.bells25) s.bellsR2 = 1; else s.bells25 = was || 1; }; }
+    const was = s.bells25; s.bells25 = 0; BELLS25_TXT = 'The gatehouse rings the lanterns out. Tonight, every bell on the wall.'; bs(); if (s.bells25) s.bellsR2 = 1; else s.bells25 = was || 1; }; }
 // ---- fix r1 -----------------------------------------------------------------------------------------------------------------------
 // the old plaza's folk leave the square once Kindlewick is the candle town (the crier stood inside a bench); the lane's day folk go home at night
 { const hideF = (id, cond) => { const f = FOLK.find(q => q.id === id && q.scene === 'wild'); if (!f) return; const w0 = f.when; f.when = () => !cond() && (!w0 || w0());
@@ -14372,14 +14373,14 @@ function nightIn42(first) { const e = E42(); e.ph = 2;
 function keep42Talk(f) { const e = E42();
   if (!in42()) return say2([['mend26', ['A row closer. Same as yesterday, only greyer.', 'I don\'t mind the grey. I mind it being quiet.', 'Birds don\'t sing in it. They just sit.'][f.line++ % 3]]]);
   if (C42.carry) return say2([['boy', 'She looks at the box in your arms for a long time.'], ['mend26', '(Quietly.) Walk like it\'s asleep on you.']]);
-  if (done42() || e.home) return say2([['mend26', 'It\'s still going. I put my hand on the stone this morning to make sure.']]);
-  if (e.ph >= 2) return say2([['mend26', 'Every night a few less of them get up and walk home.']]);
+  if (done42() || e.home) return say2([['mend26', ['It\'s still going. I put my hand on the stone this morning to make sure.', 'Fence stays where it is today. First time in a while.'][f.line++ % 2]]]);
   if (!e.met) return say2([['mend26', 'Forty hives, this side of the fells. Every candle in that town started out in one of these boxes.'], ['mend26', 'It came over from the far trees. Not dead. Grey. Like it\'s finished with being anything.'],
       ['mend26', 'Every morning it\'s a row closer. Every morning I move the fence back a row.'], ['boy', 'The hives on the grey side don\'t make a sound.'], ['mend26', 'You used to have to shout out here.'],
       ['mend26', 'The lanterns come out of town at night and sit in the grey rows. Don\'t know what they reckon they\'re doing.'], ['mend26', 'I sit with them. Somebody should.']], () => { e.met = 1; questSync(); saveGame('e42-met'); });
+  if (e.ph >= 2) return say2([['mend26', ['Every night a few less of them get up and walk home.', 'That one down the end. Still talking. Go on.'][f.line++ % 2]]]);
   return say2([['mend26', 'You get so you can hear one giving up. The middle goes quiet first.']]); }
 function sit42() { const e = E42();
-  card42q('You wait with her on the crates. Then it\'s dark.',
+  card42q('You wait with her on the crates. Behind the wall, the town starts lighting candles. Then it\'s dark.',
     () => { hour = 21.4; e.ph = 2; hero.x = CRATE42[0] + 2; hero.y = CRATE42[1] + 12; hero.dir = 3; C42.nts.length = 0; }, () => nightIn42(false)); }
 function home42() { const e = E42(); C42.carry = false; C42.bees.length = 0; e.home = 1; C42.p = 0; questSync(); saveGame('e42-home');
   say2([['boy', 'You slide it into the middle hole, where the stone\'s still warm from the day.'], ['boy', 'The hum goes low. Lower. And stays there.'], ['mend26', 'My nan built that. For the bad winters.'], ['mend26', 'Nobody\'s needed it in sixty years.'],
@@ -14390,13 +14391,13 @@ function dawn42() { const e = E42();
 // r2 · the after-image at dawn: no words, his hand on the warm stone; the Ranger copies him
 function still42() { const rg = party.find(q => q.id === 'ranger'), r0 = [SH42.x + 24, SH42.y + 22], r1 = [SH42.x + 14, SH42.y + 12], T = rg ? 8.6 : 4.3;
   const hold = k => { hero.x = SH42.x - 3; hero.y = SH42.y + 12; hero.dir = 1; hero.moving = false; if (!rg) return; const t = k * T, q = Math.max(0, Math.min(1, (t - 3.9) / .9)); rg.x = r0[0] + (r1[0] - r0[0]) * q; rg.y = r0[1] + (r1[1] - r0[1]) * q; rg.dir = 1; rg.moving = q > 0 && q < 1; };
-  runCut([{at: 0, dur: T, during: hold}, {at: .3, fn: () => say('Your hand flat on the stone. Warm. You stand there and don\'t move.', 3.6)},
-    ...(rg ? [{at: 4.9, fn: () => say('The Ranger puts his hand on it too. He doesn\'t move either.', 3.4)}] : []),
+  runCut([{at: 0, dur: T, during: hold}, {at: .3, fn: () => say('Your hand flat on the stone. Warm.', 3.6)},
+    ...(rg ? [{at: 4.9, fn: () => say('The Ranger puts his hand on it too.', 3.4)}] : []),
     {at: T + .05, fn: () => end42()}]); }
 function card42q(text, change, after) { runCut([{at: 0, fn: () => { talkClose(); sayEl && sayEl.classList.remove('on'); document.body.classList.add('carding'); }}, {at: 0, dur: .6, during: k => { cardDim = k; }},
-  {at: .7, fn: () => { cardText = text; }}, {at: 3.1, fn: () => { cardText = ''; change && change(); }},
-  {at: 3.2, dur: .8, during: k => { cardDim = 1 - k; if (k > .5) document.body.classList.remove('carding'); }},
-  {at: 4.1, fn: () => { cardDim = 0; document.body.classList.remove('carding'); saveGame('card42'); questSync(); after && after(); }}]); }
+  {at: .7, fn: () => { cardText = text; }}, {at: 4.3, fn: () => { cardText = ''; change && change(); }},
+  {at: 4.4, dur: .8, during: k => { cardDim = 1 - k; if (k > .5) document.body.classList.remove('carding'); }},
+  {at: 5.3, fn: () => { cardDim = 0; document.body.classList.remove('carding'); saveGame('card42'); questSync(); after && after(); }}]); }
 function end42() { const e = E42(), hx = hero.x, hy = hero.y - 14, ox = OLD26.x, oy = OLD26.y + 10;
   say2([['boy', 'Morning. The grey\'s come another row in the night.'], ['boy', 'It isn\'t even, though. It lies in streaks, like a broom\'s been through it.'], ['boy', 'Every streak runs the same way.']], () => {
     runCut([{at: 0, fn: () => { C42.pan = {x: hx, y: hy}; }}, {at: 0, dur: 4.5, during: k => { const q = k * k * (3 - 2 * k); C42.pan = {x: hx + (ox - hx) * q, y: hy + (oy - hy) * q}; }},
@@ -15298,10 +15299,13 @@ function crate45() { const e = E45(), w = hasWitch45();
 // r2 · a known face turns away: once he has his papers (or his tag), the render boss from the vats ("Good lad") turns his back on him
 const boss45 = FOLK.find(f => f.id === 'boss40');
 const turn45 = () => on45() && !!E45().chose && !E45().shut;
-function turn45Step() { const e = E45(); if (!boss45 || !turn45() || scene !== 'wild' || !(boss45.when && boss45.when())) return;
-  boss45.face = hero.x > boss45.x ? -1 : 1;
+function turn45Step() { const e = E45(); if (!boss45 || !turn45() || scene !== 'wild') return;
+  const here45 = !!(boss45.when && boss45.when()); if (here45) boss45.face = hero.x > boss45.x ? -1 : 1;
+  if (!here45 && !e.turned && !cut && !convo && Math.hypot(hero.x - YARD45.pm[0], hero.y - YARD45.pm[1]) > 40 && Math.hypot(hero.x - boss45.x, hero.y - boss45.y) < 200) { e.turned = 1;
+    say('In the dark of the vat yard, a voice you know starts up. "MIND YOUR—" And stops.', 4.6); return; }
+  if (!here45) return;
   if (!e.turned && !cut && !convo && Math.hypot(hero.x - YARD45.pm[0], hero.y - YARD45.pm[1]) > 40 && Math.hypot(hero.x - boss45.x, hero.y - boss45.y) < 320) { e.turned = 1;
-    say('Over at the vats, the loud man from the render crew looks up and sees you. He turns round to his copper, and stays turned.', 4.6); } }
+    say('"MIND YOUR EL—" The loud man at the vats sees who it is. He turns back to his copper, and stays turned.', 4.6); } }
 if (boss45) { const ie = INTERACT.wild.find(q => q.when === boss45.when); if (ie) { const a0 = ie.act; ie.act = function () { if (turn45()) { boss45.face = hero.x > boss45.x ? -1 : 1; return say2([['boy', 'He doesn\'t turn round. He stirs the copper like it needs all of him.']]); } return a0.apply(this, arguments); }; } }
 // the papermaker: re-staged in her yard from ep 18 on; her talk replaced while it runs
 { const pe = INTERACT.wild.find(e => typeof e.x === 'function' && e.label === 'to talk' && Math.abs(e.x() - paperF.x) < 1 && Math.abs(e.y() - paperF.y) < 1);

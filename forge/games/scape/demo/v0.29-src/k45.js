@@ -176,10 +176,13 @@ function crate45() { const e = E45(), w = hasWitch45();
 // r2 · a known face turns away: once he has his papers (or his tag), the render boss from the vats ("Good lad") turns his back on him
 const boss45 = FOLK.find(f => f.id === 'boss40');
 const turn45 = () => on45() && !!E45().chose && !E45().shut;
-function turn45Step() { const e = E45(); if (!boss45 || !turn45() || scene !== 'wild' || !(boss45.when && boss45.when())) return;
-  boss45.face = hero.x > boss45.x ? -1 : 1;
+function turn45Step() { const e = E45(); if (!boss45 || !turn45() || scene !== 'wild') return;
+  const here45 = !!(boss45.when && boss45.when()); if (here45) boss45.face = hero.x > boss45.x ? -1 : 1;
+  if (!here45 && !e.turned && !cut && !convo && Math.hypot(hero.x - YARD45.pm[0], hero.y - YARD45.pm[1]) > 40 && Math.hypot(hero.x - boss45.x, hero.y - boss45.y) < 200) { e.turned = 1;
+    say('In the dark of the vat yard, a voice you know starts up. "MIND YOUR—" And stops.', 4.6); return; }
+  if (!here45) return;
   if (!e.turned && !cut && !convo && Math.hypot(hero.x - YARD45.pm[0], hero.y - YARD45.pm[1]) > 40 && Math.hypot(hero.x - boss45.x, hero.y - boss45.y) < 320) { e.turned = 1;
-    say('Over at the vats, the loud man from the render crew looks up and sees you. He turns round to his copper, and stays turned.', 4.6); } }
+    say('"MIND YOUR EL—" The loud man at the vats sees who it is. He turns back to his copper, and stays turned.', 4.6); } }
 if (boss45) { const ie = INTERACT.wild.find(q => q.when === boss45.when); if (ie) { const a0 = ie.act; ie.act = function () { if (turn45()) { boss45.face = hero.x > boss45.x ? -1 : 1; return say2([['boy', 'He doesn\'t turn round. He stirs the copper like it needs all of him.']]); } return a0.apply(this, arguments); }; } }
 // the papermaker: re-staged in her yard from ep 18 on; her talk replaced while it runs
 { const pe = INTERACT.wild.find(e => typeof e.x === 'function' && e.label === 'to talk' && Math.abs(e.x() - paperF.x) < 1 && Math.abs(e.y() - paperF.y) < 1);
