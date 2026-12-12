@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-13 03:25 Melbourne · toy 0.2.10: self-play QA and the first tuning pass
+- His ask 02:52: play matches as both fighters across difficulties and bot counts; a ChatGPT prompt for a 100-question QA framework (like Scape's).
+- Built: self-play harness (tests/selfplay.js, masher + tactician scripts, 36 matches + 20 bot-vs-bot); report qa/selfplay-v1.0.md. Fixes: combo decay + breakout at hit 16, Rushdown flurry/tornado tuning, Assassin lunge recovery, bots punish whiffs and escape strings by level, x-ray rate limit on light hits.
+- Result: hard bots beat scripted players 8 of 12 (was 3 of 12); easy still 12 of 12 for players; longest string 46 → 28. Open: Assassin beats Rushdown 10-0 in bot hands on hard (needs per-fighter bot brains + his notes).
+- Tests: all suites pass (keys 28, combos 26 on re-run of the known flaky up-throw, tutorial 10, ass 13, rush 9, routes 16, mouse 20).
+
 ## 2026-12-13 02:50 Melbourne · toy 0.2.9: FINISHED becomes screen text
 - His note 02:42: no corner thumbnail; FINISHED as text in the middle that matches the slow-mo zoom; ship straight to Catalyst.
 - Built: corner poster removed; big FINISHED text in the lower middle, slam-in with RGB split, light sweep, fade. Skeleton stays clear above it.

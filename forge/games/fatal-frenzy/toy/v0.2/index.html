@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.9';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.10';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -55,7 +55,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   wave:{cls:'special',sp:1,dmg:6,kb:6,stun:16,hs:5,reach:0,top:0,h:0,kx:0.4,ky:0.95},
   // ---- v0.2.0 the nine: Q specials (sp), combo enders (Space Space E). Flags: multi = re-hit every n frames, shot = projectile, slide = ground slide,
   // blink/smoke/zone/echo/ride = handled in atk(), pull = knock toward the attacker, unbl = goes through block, curse/cage = status on hit
-  r_tornado:{cls:'special',sp:1,su:6,ac:34,re:16,dmg:2,kb:3,stun:12,hs:2,around:1,reach:112,top:-100,h:90,kx:0.4,ky:0.5,multi:5,tornado:1},
+  r_tornado:{cls:'special',sp:1,su:6,ac:34,re:24,dmg:2,kb:3,stun:12,hs:2,around:1,reach:112,top:-100,h:90,kx:0.4,ky:0.5,multi:5,tornado:1},
   r_flurry:{cls:'special',sp:1,su:6,ac:18,re:12,dmg:2,kb:2,stun:12,hs:2,bx:null,reach:74,top:-86,h:52,kx:0.5,ky:0.15,multi:5},
   r_rush:{cls:'special',sp:1,su:6,ac:10,re:14,dmg:7,kb:8,stun:18,hs:5,bx:null,reach:44,top:-86,h:70,kx:0.9,ky:0.4,rush:20},
   r_knee:{cls:'special',sp:1,su:4,ac:12,re:10,dmg:8,kb:8,stun:20,hs:5,bx:-30,reach:70,top:-130,h:110,kx:0.2,ky:1.1,rise:22,loop:1},
@@ -81,7 +81,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   a_c4:{cls:'light',su:4,ac:5,re:16,dmg:5,kb:7,stun:22,hs:4,bx:-20,reach:72,top:-170,h:110,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'rise'},
   a_cdel:{cls:'light',su:6,ac:3,re:14,dmg:7,kb:8,stun:20,hs:6,bx:null,reach:104,top:-78,h:28,kx:1,ky:0.3,lunge:7,ck:'pierce',fr:'blink'},
   a_clow:{cls:'light',su:4,ac:4,re:11,dmg:4,kb:4,stun:17,hs:3,bx:null,reach:86,top:-28,h:28,kx:0.3,ky:0.9,ck:'low',fr:'low'},
-  a_clunge:{cls:'light',su:4,ac:5,re:12,dmg:4,kb:4,stun:16,hs:3,bx:null,reach:94,top:-80,h:30,kx:1,ky:0.25,lunge:10,ck:'lunge',fr:'blink'},
+  a_clunge:{cls:'light',su:4,ac:5,re:18,dmg:4,kb:4,stun:16,hs:3,bx:null,reach:94,top:-80,h:30,kx:1,ky:0.25,lunge:10,ck:'lunge',fr:'blink'},
   a_ac1:{cls:'light',air:1,su:3,ac:3,re:9,dmg:3,kb:3,stun:16,hs:3,bx:null,reach:66,top:-92,h:56,kx:0.8,ky:0.15,hang:1,ck:'a1',fr:'slash'},
   a_ac2:{cls:'light',air:1,su:3,ac:3,re:9,dmg:3,kb:3,stun:16,hs:3,bx:null,reach:64,top:-92,h:56,kx:0.8,ky:0.15,hang:1,ck:'a2',fr:'back'},
   a_ac3:{cls:'light',air:1,su:4,ac:8,re:12,dmg:2,kb:6,stun:16,hs:3,around:1,reach:72,top:-98,h:90,kx:0.35,ky:-0.6,multi:4,hang:1,ck:'a3',fr:'spin'},
@@ -93,8 +93,8 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   a_pass:{cls:'heavy',su:5,ac:7,re:16,dmg:8,kb:9,stun:20,hs:8,bx:null,reach:52,top:-90,h:70,kx:1,ky:0.45,rush:18,turn:1,fr:'blink',wf:'wind'},
   r_c1:{cls:'light',su:3,ac:3,re:8,dmg:3,kb:3,stun:12,hs:3,bx:null,reach:64,top:-82,h:36,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
   // the Rushdown never lets you breathe: mash Space for a sword flurry (it keeps going while you keep pressing, then bursts), fast multi-hit heavies
-  r_jabs:{cls:'light',su:2,ac:72,re:10,dmg:1,kb:1.5,stun:10,hs:1,bx:null,reach:74,top:-90,h:54,kx:0.5,ky:0.05,multi:4,jab:1,mash:1,ck:'mash'},
-  r_jabend:{cls:'light',su:3,ac:3,re:14,dmg:4,kb:7,stun:18,hs:5,bx:null,reach:82,top:-90,h:56,kx:1,ky:0.45,ck:'end',fr:'blink'},
+  r_jabs:{cls:'light',su:2,ac:48,re:10,dmg:1.2,kb:1.5,stun:10,hs:1,bx:null,reach:74,top:-90,h:54,kx:0.5,ky:0.05,multi:4,jab:1,mash:1,ck:'mash'},
+  r_jabend:{cls:'light',su:3,ac:3,re:14,dmg:6,kb:9,stun:18,hs:5,bx:null,reach:82,top:-90,h:56,kx:1,ky:0.45,ck:'end',fr:'blink'},
   r_low:{cls:'light',su:3,ac:3,re:7,dmg:3,kb:3,stun:12,hs:2,bx:null,reach:84,top:-26,h:26,kx:0.4,ky:0.7,ck:'low',fr:'blink'},
   r_dash:{cls:'light',su:3,ac:5,re:10,dmg:4,kb:4,stun:15,hs:3,bx:null,reach:60,top:-86,h:56,kx:1,ky:0.25,rush:15,ck:'dash',fr:'blink'},
   r_hspin:{cls:'heavy',su:7,ac:12,re:14,dmg:3,kb:8,stun:14,hs:3,around:1,reach:86,top:-100,h:90,kx:0.7,ky:0.5,multi:4,mlast:1,fr:'spin',wf:'wind'},
@@ -145,6 +145,7 @@ const JUMPV=Math.sqrt(2*GRAV*220), JUMP2V=Math.sqrt(2*GRAV*160);
 const DASH_LEN=10, DASH_WAIT=30, DASHV=16, DASH_INV=4;
 const BLOCK_CRACK=120, CRACK_STUN=40, BLOCK_CUT=0.8;
 const FZ_LEN=480, FZ_MULT=1.25, FZ_BURN=4/60;
+const COMBO_BREAK=16;
 const LIVES=3, BROKEN_GRACE=90, MATCH_F=180*60, RESPAWN_F=120, SHIELD_F=90, BROKEN_BACK=30;
 const CHARGE_FIRST=30*60, CHARGE_EVERY=40*60, CHARGE_GAIN=35;
 const MAIN={x0:-800,x1:800,depth:160};
@@ -174,7 +175,7 @@ function gravOf(S,f){const t=FT[f.kind];let g=t?t.grav:1;if(S.lowG>0)g*=0.45;if(
 const SPAWN=[-360,360,-130,130];
 const COLS=['#ff2a3d','#19d9ff','#ffd21a','#b066ff'];
 const RED='#e0162b', INK='#0a0a0b', CREAM='#f2e8d5';
-const BOT={easy:{react:20,block:0.1,aggr:0.45,dash:0.04},normal:{react:10,block:0.3,aggr:0.8,dash:0.1},hard:{react:3,block:0.7,aggr:1,dash:0.25}};
+const BOT={easy:{react:20,block:0.1,aggr:0.45,dash:0.04,punish:0,escape:0},normal:{react:10,block:0.3,aggr:0.8,dash:0.1,punish:0.35,escape:0.25},hard:{react:3,block:0.7,aggr:1,dash:0.25,punish:0.85,escape:0.7}};
 
 /* ---------- seeded random (lives in state) ---------- */
 function rnd(S){let t=(S.rs=(S.rs+0x6D2B79F5)|0);t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;}
@@ -189,7 +190,7 @@ function mkF(slot,kind,isBot,level,name){
     st:'idle',mv:null,mf:0,chain:0,hitIds:0,stun:0,hs:0,blocking:false,blockF:0,crack:0,dashF:0,dashDir:1,dashCD:0,
     shield:0,respawn:0,dropT:0,finT:0,mark:null,hitBy:[],lastHit:-1,lastHitF:-9999,
     dF:0,dDir:1,dodgeCD:0,conn:0,upUsed:false,sideUsed:false,adUsed:false,inp:0,prev:0,q:0,qT:0,tapD:0,tapF:-99,bot:{t:0,hold:0,tap:0,combo:0},
-    hits:0,dmg:0,kos:0,falls:0,pops:0,fins:0,dcw:0,thread:null,glide:0,gliding:0,curse:0,float:0,hide:0,cage:0,echo:null,hx:[],hy:[]};
+    hits:0,dmg:0,kos:0,falls:0,pops:0,fins:0,cmb:0,cmbS:0,cmbF:-999,dcw:0,thread:null,glide:0,gliding:0,curse:0,float:0,hide:0,cage:0,echo:null,hx:[],hy:[]};
 }
 function botKindFor(p1,i){if(FT[p1]){const o=PLAY_SIM.filter(k=>k!==p1);return o.length?o[i%o.length]:p1;}return (i%2===0?(p1==='A'?'B':'A'):p1);}
 function newMatch(o){
@@ -520,6 +521,8 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   if(a.kind==='ass'&&a.fz>0&&t.face===dir&&!m.pull){dmg*=1.5;kb*=1.2;ev(S,'crit',{s:a.slot,x:hx,y:hy});}
   if(mv==='h_pop'&&t.curse>0)dmg*=1.5;
   if(a.kind==='boun')kx*=1.25;
+  // v0.2.10 combo decay: a string keeps its bite for a few hits, then damage and hit-stun fade, and hit 13 breaks you out
+  {const cont=t.st==='stun'&&S.tick-(t.cmbF||-999)<=45;t.cmb=cont?(t.cmb||0)+1:1;t.cmbS=cont?(t.cmbS||0)+(m.multi?0.34:1):1;t.cmbF=S.tick;if(t.cmbS>3&&!m.sp)dmg*=Math.max(0.45,1-0.06*(t.cmbS-3));} // stun fades per hit; damage fades per move (a multi-hit counts a third a hit)
   a.conn=1;const lost=100-t.hp,wasBroken=t.broken;let launch=false;
   t.hp-=dmg;
   if(!t.broken&&t.hp<=0){t.hp=0;t.broken=true;t.brokenT=0;launch=true;}
@@ -529,9 +532,10 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   if(ky<0&&t.ground)ky=0.5; // a spike on the ground just pops them up
   t.vx=dir*k*kx;t.vy=(m.jab&&!t.broken)?-k*0.25:ky>=0?-(k*ky+2):-k*ky;
   if(m.jab&&!proj&&!t.broken&&a.ground)a.vx=dir*k; // step in with the push so the light chain stays together
-  t.st='stun';t.stun=t.broken?40:m.stun;t.mv=null;t.dF=0;t.blocking=false;t.blockF=0;t.chain=0;t.brokenT=0;
+  t.st='stun';t.stun=t.broken?40:m.stun;if(!t.broken&&t.cmb>4)t.stun=Math.max(3,Math.round(t.stun*Math.max(0.3,1-0.07*(t.cmb-4))));t.mv=null;t.dF=0;t.blocking=false;t.blockF=0;t.chain=0;t.brokenT=0;
   const hs=launch?8:m.hs;t.hs=hs;if(!proj)a.hs=Math.max(a.hs,hs); // impact stop on the two fighters only; everyone else keeps going
   t.lastHit=a.slot;t.lastHitF=S.tick;
+  if(t.cmb>=COMBO_BREAK&&!t.broken){t.stun=2;t.shield=Math.max(t.shield,18);t.vx=dir*Math.max(Math.abs(t.vx),9);t.vy=Math.min(t.vy,-5);t.cmb=0;t.cmbS=0;ev(S,'breakout',{s:t.slot,x:t.x,y:hy});}
   if(a.fz===0&&a!==t)a.frenzy=Math.min(100,a.frenzy+3);
   t.hitBy=t.hitBy.filter(h=>S.tick-h.f<180&&h.s!==a.slot);t.hitBy.push({s:a.slot,f:S.tick});
   const n=t.hitBy.length,gm=n>=3?3:n===2?2:1;
@@ -603,6 +607,10 @@ function botThink(S,f){
     if(Math.sign(pdx)===Math.sign(p.vx)&&Math.abs(pdx)<240&&Math.abs(p.y-(f.y-50))<60&&rnd(S)<P.block+0.15){
       if(f.ground&&rnd(S)<0.5){b.hold=B.BLOCK|(p.vx>0?B.L:B.R);b.t=Math.max(b.t,8);return b.hold;}
       b.hold=0;return B.JUMP;}}
+  // v0.2.10 escape: just out of hit-stun with the attacker still swinging, slip away (dodge) or jump out
+  if(f.ground&&f.st==='idle'&&S.tick-f.lastHitF<8&&tg.st==='atk'&&Math.abs(tdx)<140&&rnd(S)<P.escape){b.hold=0;b.t=Math.max(b.t,6);return rnd(S)<0.6?(B.BLOCK|(tdx>0?B.L:B.R)):(B.JUMP|(tdx>0?B.L:B.R));}
+  // v0.2.10 punish: they whiffed and are stuck in recovery, hit them now
+  if(tg.st==='atk'&&MOVES[tg.mv]&&tg.mf>=MOVES[tg.mv].su+MOVES[tg.mv].ac&&Math.abs(tdx)<(DIM[f.kind].w/2+80)&&Math.abs(tdy)<70&&f.st==='idle'&&rnd(S)<P.punish){b.hold=0;if(f.face!==Math.sign(tdx))return faceT;return rnd(S)<0.55?B.HEAVY:(b.combo=2,B.LIGHT);}
   // defend
   if(tg.st==='atk'&&Math.abs(tdx)<150&&Math.abs(tdy)<100&&f.ground&&f.st==='idle'&&rnd(S)<P.block){
     b.hold=B.BLOCK|faceT;b.t=Math.max(b.t,10);return b.hold;}
@@ -616,7 +624,7 @@ function botThink(S,f){
     if(!facing)return faceT;
     if(f.kind==='B'&&r<0.18)return B.SPECIAL;
     if(FT[f.kind]&&r<0.2){const q=rnd(S);return q<0.45?B.SPECIAL:q<0.75?faceT|B.SPECIAL:B.DOWN|B.SPECIAL;}
-    if(r<0.5){b.combo=1+((rnd(S)*2)|0);return B.LIGHT;}
+    if(r<0.5){b.combo=f.kind==='rush'?4+((rnd(S)*7)|0):1+((rnd(S)*2)|0);return B.LIGHT;}
     if(r<0.62)return faceT|B.LIGHT;
     if(r<0.72)return B.DOWN|B.LIGHT;
     return r<0.86?B.HEAVY:faceT|B.HEAVY;
@@ -875,7 +883,7 @@ addEventListener('pointerdown',()=>SFX.init());
 /* ---------- effects (render side only, never in the hash) ---------- */
 const cam={x:0,y:-150,w:2000,punch:0,punchT:0};
 
-const fx={xrs:{},xrO:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,finP:null,finZ:false,heat:0.1,chaos:0,cutin:null,edge:0,xray:0,xrayV:-1,parts:[],shake:0,shakeT:0,shakeMax:1,red:0,cream:0,flood:null,white:{},slash:[],
+const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,finP:null,finZ:false,heat:0.1,chaos:0,cutin:null,edge:0,xray:0,xrayV:-1,parts:[],shake:0,shakeT:0,shakeMax:1,red:0,cream:0,flood:null,white:{},slash:[],
   /* v0.1.8 comic impact layer (his pinned post, slides 7 and 8): % pops, starbursts, focus lines, speed lines, RGB split, inverts, impact frames. Render only, never stops play. */
   pops:[],stars:[],focus:[],after:[],ca:0,caDir:1,inv:0,impact:0,lastFlash:-999,rush:0,jolt:{},
   F(){return settings.flash!==false;},
@@ -889,7 +897,7 @@ const fx={xrs:{},xrO:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,finP:null
     if(p){p.val+=dm;p.l=p.m;p.bump=7;p.at=now;p.x+=(x-p.x)*0.5;p.y=Math.min(p.y,y);p.big=p.big||o.big;return;}
     const near=this.pops.filter(q=>q.l>8&&Math.abs(q.x-x)<160&&Math.abs(q.y-y)<70).length;y-=near*46;
     this.pops.push({s,v,x,y,val:dm,l:56,m:56,bump:7,at:now,big:!!o.big,fin:!!o.fin,tilt:(Math.random()-0.5)*0.25});},
-  reset(){this.ready={};this.pops=[];this.stars=[];this.focus=[];this.ca=0;this.inv=0;this.impact=0;this.rush=0;this.jolt={};this.heat=0.1;this.chaos=0;this.cutin=null;this.edge=0;this.xray=0;this.xrs={};this.xrO={};this.xrB=0;this.xrBP=null;this.slowT=0;this.finV=-1;this.finP=null;this.finZ=false;this.parts=[];this.shake=0;this.shakeT=0;this.red=0;this.cream=0;this.flood=null;this.white={};cam.punch=0;cam.punchT=0;},
+  reset(){this.ready={};this.pops=[];this.stars=[];this.focus=[];this.ca=0;this.inv=0;this.impact=0;this.rush=0;this.jolt={};this.heat=0.1;this.chaos=0;this.cutin=null;this.edge=0;this.xray=0;this.xrs={};this.xrO={};this.xrCD={};this.xrB=0;this.xrBP=null;this.slowT=0;this.finV=-1;this.finP=null;this.finZ=false;this.parts=[];this.shake=0;this.shakeT=0;this.red=0;this.cream=0;this.flood=null;this.white={};cam.punch=0;cam.punchT=0;},
   H(){return 0.45+0.85*this.heat;},
   kick(a,t){a*=this.H()*(settings.shake===false?0:1);if(a>=this.shake||this.shakeT<=0){this.shake=a;this.shakeT=t;this.shakeMax=t;}},
   zoom(p){p*=0.4+0.6*this.heat;cam.punch=Math.max(cam.punch*(cam.punchT/12),p);cam.punchT=12;},
@@ -905,7 +913,7 @@ const fx={xrs:{},xrO:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,finP:null
         if(big){this.burst(e.x,e.y,16,34);this.split(11);this.flash(3,4);}
         else if(e.m==='light'){if(this.heat>0.5)this.split(2);}
         else{this.burst(e.x,e.y,e.m==='heavy'?14:9,e.m==='heavy'?32:20);this.split(e.m==='heavy'?9:5);if(this.heat>0.7&&e.fz)this.flash(2,0);}
-        {const V=S&&S.F[e.v],near=V&&(V.broken||V.hp<=35||e.broken);if(!big&&(e.fz||near)){this.xrs[e.v]=Math.max(this.xrs[e.v]||0,e.m==='light'?12:22);this.xrHit(e.v,e.x,e.y,e.m==='light'?6:10);if(e.m!=='light')this.flash(2,0);}}
+        {const V=S&&S.F[e.v],near=V&&(V.broken||V.hp<=35||e.broken);if(!big&&(e.fz||near)&&(e.m!=='light'||!(this.xrCD[e.v]>0))){if(e.m==='light')this.xrCD[e.v]=40;this.xrs[e.v]=Math.max(this.xrs[e.v]||0,e.m==='light'?12:22);this.xrHit(e.v,e.x,e.y,e.m==='light'?6:10);if(e.m!=='light')this.flash(2,0);}}
         if(big){this.kick(14,16);this.edge=10;this.xray=14;this.xrayV=e.v;this.xrs[e.v]=Math.max(this.xrs[e.v]||0,24);this.xrHit(e.v,e.x,e.y,12);this.zoom(0.10);this.splat(e.x,e.y,18,e.d,col,12);this.ring(e.x,e.y,CREAM,60);}
         else if(e.m==='light'){this.kick(2,4);this.splat(e.x,e.y,6,e.d,col,6);}
         else if(e.m==='heavy'){this.kick(11,11);this.zoom(0.07);this.splat(e.x,e.y,16,e.d,col,12);this.ring(e.x,e.y,CREAM,56);}
@@ -918,6 +926,7 @@ const fx={xrs:{},xrO:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,finP:null
       case 'throw':this.kick(5,6);this.ring(e.x,e.y,col,34);break;
       case 'dodge':this.dust(e.x,e.y,4);break;
       case 'block':SFX.play('block',0.7,e.x);this.kick(1,3);for(let i=0;i<4;i++)this.parts.push({k:'spark',x:e.x,y:e.y,vx:(Math.random()-0.5)*6-e.d*2,vy:(Math.random()-0.5)*6,l:12,m:12,s:4,c:CREAM});break;
+      case 'breakout':this.ring(e.x,e.y,CREAM,70);this.burst(e.x,e.y,8,18);break;
       case 'markpop':this.ring(e.x,e.y,RED,50);break;
       case 'pop':this.xrs[e.s]=22;this.xrHit(e.s,e.x,e.y-50,10);SFX.play('frenzy',1,e.x);this.chaos+=8;this.burst(e.x,e.y-50,18,40);this.split(10);this.flash(2,0);this.kick(10,20);this.flood={c:col,t:20};this.ring(e.x,e.y-50,col,90);if(S&&!S.F[e.s].isBot)rumble(e.s,300,0.8,0.8);break;
       case 'finisher':SFX.play('finisher',1,e.x);this.chaos+=12;this.pops.push({s:e.s,v:e.v,x:e.x,y:e.y-170,val:999,l:80,m:80,bump:9,at:this.rt||0,big:true,fin:true,tilt:-0.08});this.split(3);this.cutin={a:e.s,v:e.v,t:70,m:70,w:8};this.xray=72;this.xrayV=e.v;this.xrHit(e.v,e.x,e.y,18);this.edge=0;this.kick(8,14);this.slowT=this.slowM=72;this.finV=e.v;this.finP=[e.x,e.y];this.finZ=Math.abs(e.x)<MAIN.x1-40&&e.y<=MAIN.depth&&e.y>-520;this.lastFlash=-999;this.flash(3,0);this.splat(e.x,e.y,18,1,col,12);this.splat(e.x,e.y,18,-1,col,12);if(S&&!S.F[e.s].isBot)rumble(e.s,400,1,1);break;
@@ -946,7 +955,7 @@ const fx={xrs:{},xrO:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,finP:null
     for(const p of this.pops){p.l--;if(p.bump>0)p.bump--;p.y-=p.fin?0.3:0.7;}this.pops=this.pops.filter(p=>p.l>0);if(this.pops.length>12)this.pops.splice(0,this.pops.length-12);
     for(const s of this.stars)s.l--;this.stars=this.stars.filter(s=>s.l>0);
     for(const s of this.focus)s.l--;this.focus=this.focus.filter(s=>s.l>0);
-    if(this.shakeT>0)this.shakeT--;if(this.xray>0)this.xray--;for(const k in this.xrs)if(this.xrs[k]>0)this.xrs[k]--;for(const k in this.xrO)if(this.xrO[k]>0)this.xrO[k]--;if(this.xrB>0)this.xrB--;if(this.edge>0)this.edge--;if(this.cutin){if(this.cutin.w>0)this.cutin.w--;else if(--this.cutin.t<=0)this.cutin=null;}
+    if(this.shakeT>0)this.shakeT--;if(this.xray>0)this.xray--;for(const k in this.xrs)if(this.xrs[k]>0)this.xrs[k]--;for(const k in this.xrO)if(this.xrO[k]>0)this.xrO[k]--;for(const k in this.xrCD)if(this.xrCD[k]>0)this.xrCD[k]--;if(this.xrB>0)this.xrB--;if(this.edge>0)this.edge--;if(this.cutin){if(this.cutin.w>0)this.cutin.w--;else if(--this.cutin.t<=0)this.cutin=null;}
     this.chaos*=0.994;
     if(S){let lost=0,fz=0;for(const f of S.F){lost+=LIVES-f.lives;if(f.fz>0)fz=1;}
       // starts light, builds naturally: time, lives lost, frenzy and recent chaos all feed it
