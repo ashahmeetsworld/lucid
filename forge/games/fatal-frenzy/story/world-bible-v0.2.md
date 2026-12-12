@@ -20,7 +20,8 @@ Layer map: `layers-v0.1.png`.
   - Art rules (draft, sent with it): value mostly black, hard light, strong silhouettes · one neon or jewel accent per fighter, saturation surges with the frenzy, red/black for peaks · sharp, angular, fashion-tall silhouettes with flowing cloth, chunky enough to read in pixels · grain and wear on solids, clean glow on powered things · motion: stillness, then a snap.
   - Style inputs he added 12 Dec: Sin City, Tokyo Drift (aesthetic only). HIS: "I don't want it too medieval"; "truly unique and inspired like edgy but cool. Add some atmosphere". Medieval = a trace of weight and ornament at most.
   - REJECTED reads (don't bring back): rain-soaked neon city / nobodies by day ("cliche"); knight as design driver; car meets and liveries ("not gonna be car related").
-- OPEN next: the setting, built out of the aesthetic.
+- HIS (12 Dec 2026, Q1 pick A): the eruption happens in the real world: the noir world itself cracks open when fighters frenzy. HIS: "It's not paint per se tho it's like psychic energy type shit". So "psychic paint" in the approved line = psychic energy, drawn with a painterly hand (not literal paint).
+- OPEN next: where the psychic energy comes from (Q2).
 - OPEN: what the city is (Q2); the tone (Q4).
 
 ## 3 · The league
@@ -43,5 +44,6 @@ Layer map: `layers-v0.1.png`.
 - HIS: no gore. X-ray bone flash is his idea (open, not built).
 
 ## Change log
+- v0.2 · 12 Dec 2026 · Q1 = A (eruption in the real world; psychic energy, not literal paint).
 - v0.2 · 12 Dec 2026 · aesthetic approved ("SPOT ON").
 - v0.1 · 12 Dec 2026 · seeded from project.json brief.story, project memory and his 12 Dec world message. Round 1 sent.
