@@ -305,6 +305,20 @@
       "his_pick": "The break and the finisher (card, 12 Dec 2026)",
       "built": "toy v0.1: 2 f red, then an 8 f x-ray frame when a bar breaks; finisher poster shows the broken bones",
       "note": "reference games stay out of deck and brand text"
+    },
+    "controls_keys": {
+      "his_words": [
+        "spadce is for jump. q, e, shift, and tab should be different keys for fighting and doing combos",
+        "i dont remember asking for F. i gave u specific keys. this needs to be intuitive for a keyboard dude ... it needs to feel native to keyboard gaming."
+      ],
+      "date": "2026-12-12",
+      "map_v0_1_2": "A/D move, Space jump, S drop, Q light (x3 chain), E heavy, Q Q E combo, Tab special, hold Shift block, double-tap A or D dash, Q+E frenzy",
+      "build_to": "button sequences that create combos, directional moves (his words above); basics first"
+    },
+    "momentum": {
+      "his_words": "the game should never feel like it puases, the whole point of the fighting is the building momentum, chaos ad frenzy. it should almost start off light and just naturallly build",
+      "date": "2026-12-12",
+      "built": "toy 0.1.2: no global freezes, corner finisher cut-in, heat-scaled effects"
     }
   },
   "scope": {
@@ -428,7 +442,7 @@
     }
   ],
   "toy": {
-    "version": "0.1.0",
+    "version": "0.1.2",
     "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
     "tests": "toy/v0.1/tests/keys.js (26 real-key tests) + soak.js (45 bot matches)",
     "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",

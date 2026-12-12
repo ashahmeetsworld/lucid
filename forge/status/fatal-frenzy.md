@@ -4,6 +4,23 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 15:55 AEDT · Fatal Frenzy · toy 0.1.2 · his keys, no pauses
+
+Done:
+- His key map, only his keys (0.1.1 wrongly used F): Space jump, Q light, E heavy, Q Q E combo, Tab special, hold Shift block, double-tap A or D dash, Q+E frenzy. 28/28 real-key tests.
+- His rule, 12 Dec: "the game should never feel like it puases ... it should almost start off light and just naturallly build". No global freezes; finisher poster is a corner cut-in while play goes on; effects scale with a match heat level.
+- Shipped 0.1.2 to the Lucid platform (SHIPPED, live at the next pull) and the toy link. Deck v1.10.
+
+His calls: notes 16 to 19 in forge/games/fatal-frenzy/notes/notes.md (keys, momentum, keyboard-native combos to build toward, characters ASAP).
+
+Open asks for him: character round 1 (five questions in the restart thread).
+
+For the A·M·W OS / Control Room: nothing new for the house.
+
+Studio Book: added "Use only the keys he names" (Always).
+
+---
+
 ## 2026-12-12 15:35 AEDT · Fatal Frenzy · toy v0.1 shipped · x-ray at the break (his pick)
 
 Done:

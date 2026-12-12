@@ -41,41 +41,48 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  // 7 heavy
  await setup(base,'S.F[1].x=S.F[0].x+80;S.F[0].face=1');await tap('KeyE');await frames(50);t=await F(1);
  ok('heavy (E) = 12 damage',Math.abs(t.hp-88)<0.01,{botHp:t.hp});
+ // 7b combo Q Q E
+ await setup(base,'S.F[1].x=S.F[0].x+70;S.F[0].face=1;S.F[1].face=-1');
+ await tap('KeyQ',30);await frames(7);await tap('KeyQ',30);await frames(7);await tap('KeyE',30);await frames(50);t=await F(1);a=await F(0);
+ ok('combo Q Q E: light, light, heavy = 3 hits, 20 damage',a.hits===3&&Math.abs(t.hp-80)<0.01,{hits:a.hits,botHp:t.hp});
  // 8 special ranged
- await setup(base,'S.F[1].x=S.F[0].x+450;S.F[0].face=1');await tap('KeyF');await frames(70);t=await F(1);
- ok('special (F) shot crosses the stage = 10 damage',Math.abs(t.hp-90)<0.01,{botHp:t.hp});
+ await setup(base,'S.F[1].x=S.F[0].x+450;S.F[0].face=1');await tap('Tab');await frames(70);t=await F(1);
+ ok('special (Tab) shot crosses the stage = 10 damage',Math.abs(t.hp-90)<0.01,{botHp:t.hp});
  // 9 block (2 players: P1 holds J, P2 attacks with comma)
  await setup({players:2,bots:0,seed:3,p1:'A',p2:'B'},'S.F[1].x=S.F[0].x+70;S.F[0].face=1;S.F[1].face=-1');
- await p.keyboard.down('Tab');await frames(4);await tap('Comma');await frames(25);a=await F(0);await p.keyboard.up('Tab');
- ok('block (hold Tab) cuts a light hit by 80%',Math.abs(a.hp-99.2)<0.01,{p1Hp:a.hp});
+ await p.keyboard.down('ShiftLeft');await frames(4);await tap('Comma');await frames(25);a=await F(0);await p.keyboard.up('ShiftLeft');
+ ok('block (hold Shift) cuts a light hit by 80%',Math.abs(a.hp-99.2)<0.01,{p1Hp:a.hp});
  // 10 block crack after 2 s
- await setup({players:2,bots:0,seed:3},'');await p.keyboard.down('Tab');await frames(125);a=await F(0);await p.keyboard.up('Tab');
+ await setup({players:2,bots:0,seed:3},'');await p.keyboard.down('ShiftLeft');await frames(125);a=await F(0);await p.keyboard.up('ShiftLeft');
  ok('holding block 2 s cracks it (40 f stun)',a.st==='crack',{st:a.st});
- // 11 dash
- await setup(base,'S.F[1].x=700;S.F[0].face=1');await frames(3);a=await F(0);await tap('ShiftLeft',30);await frames(14);c=await F(0);
- await tap('ShiftLeft',30);await frames(14);let d2=await F(0);
- ok('dash (Left Shift) ~160 px, then waits',c.x-a.x>140&&c.x-a.x<220&&d2.x-c.x<60,{dash:Math.round(c.x-a.x),secondTooSoon:Math.round(d2.x-c.x)});
+ // 11 dash = double-tap D
+ await setup(base,'S.F[1].x=700;S.F[0].face=1');await frames(3);a=await F(0);
+ await ev(()=>{window.__d=0;const l=()=>{if(FF.state.F[0].st==='dash')window.__d++;requestAnimationFrame(l)};l();});
+ await tap('KeyD',30);await tap('KeyD',30);await frames(16);c=await F(0);let dashed=await ev(()=>window.__d);
+ ok('dash (double-tap D) ~160 px',dashed>=5&&c.x-a.x>150,{dashFrames:dashed,moved:Math.round(c.x-a.x)});
+ await setup(base,'S.F[1].x=700;S.F[0].face=1');await frames(3);await ev(()=>{window.__d=0});await tap('KeyD',30);await frames(30);await tap('KeyD',30);await frames(16);dashed=await ev(()=>window.__d);
+ ok('two slow taps of D = walk, not dash',dashed===0,{dashFrames:dashed});
  // 12 dash i-frames: P2 heavy timed onto P1 dashing through
  await setup({players:2,bots:0,seed:3,p1:'A',p2:'B'},'S.F[1].x=S.F[0].x+60;S.F[1].face=-1;S.F[0].face=1');
  a=await ev(()=>{const S=FF.state;const f=S.F[0];f.st='dash';f.dashF=0;f.dashDir=1;f.dashCD=40;S.F[1].st='atk';S.F[1].mv='light';S.F[1].mf=3;S.F[1].hitIds=0;FF.run(2);return{hp:f.hp,hitsP2:S.F[1].hits}});
  ok('dash: cannot be hit in its first 4 frames',a.hp===100&&a.hitsP2===0,a);
- // 13 frenzy pop with E+F
+ // 13 frenzy pop with Q+E
  await setup(base,'S.F[1].x=S.F[0].x+70;S.F[0].face=1;S.F[0].frenzy=100');
- await p.keyboard.down('KeyE');await p.keyboard.down('KeyF');await frames(3);await p.keyboard.up('KeyE');await p.keyboard.up('KeyF');await frames(14);a=await F(0);
- ok('frenzy pops with E+F when full',a.fz>400,{fz:a.fz});
+ await p.keyboard.down('KeyQ');await p.keyboard.down('KeyE');await frames(3);await p.keyboard.up('KeyQ');await p.keyboard.up('KeyE');await frames(14);a=await F(0);
+ ok('frenzy pops with Q+E when full',a.fz>400,{fz:a.fz});
  await tap('KeyQ');await frames(25);t=await ev(()=>FF.state.F[0].dmg);
  ok('frenzy hits 25% harder (light 4 -> 5)',Math.abs(t-5)<0.01,{dmgDealt:t});
  // 14 finisher
  await setup(base,'S.F[1].x=S.F[0].x+200;S.F[0].face=1;S.F[0].fz=400;S.F[0].frenzy=80;S.F[1].hp=0;S.F[1].broken=true;S.F[1].st="stun";S.F[1].stun=200');
- await tap('KeyF');await frames(40);let post=await ev(()=>!!FF.state.poster);
+ await tap('Tab');let post=false,tk0=await tick();for(let i=0;i<60&&!post;i++){post=await ev(()=>!!FF.fx.cutin);await p.waitForTimeout(8);}await p.waitForTimeout(150);let flowing=(await tick())-tk0>10;post=post&&flowing;
  await p.screenshot({path:'k-finisher.png'});
- await frames(130);t=await F(1);
- ok('finisher: frenzy special on a BROKEN fighter = poster frame, takes a life',post&&t.lives===2,{poster:post,botLives:t.lives});
+ await frames(60);t=await F(1);
+ ok('finisher: corner poster cut-in while the fight keeps running, takes a life',post&&t.lives===2,{cutinAndNoPause:post,botLives:t.lives});
  // 15 break the bar (x-ray frame), then a second hit on the broken fighter launches it off
  await setup(base,'S.F[0].x=300;S.F[1].x=370;S.F[0].face=1;S.F[1].hp=8');
  await tap('KeyE');let xr=false;for(let i=0;i<20&&!xr;i++){xr=await ev(()=>FF.fx&&FF.fx.xray>0);await p.waitForTimeout(8);}
  await p.screenshot({path:'k-xray.png'});await frames(40);t=await F(1);
- ok('bar break: x-ray bone-crack frame, broken but still on stage',xr&&t.broken&&t.lives===3,{xray:xr,broken:t.broken,x:Math.round(t.x)});
+ ok('bar break: x-ray bones on the broken fighter, no pause, still on stage',xr&&t.broken&&t.lives===3,{xray:xr,broken:t.broken,x:Math.round(t.x)});
  await ev(()=>{const S=FF.state;S.F[0].x=S.F[1].x-70;S.F[0].face=1;});await tap('KeyE');await frames(110);t=await F(1);
  ok('hit a broken fighter = x2.5 launch off the stage, lose a life',t.lives===2,{botLives:t.lives,respawn:t.respawn});
  for(let i=0;i<60;i++){t=await F(1);if(t.respawn===0)break;await frames(3);}
@@ -105,7 +112,7 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  ok('saves only under ff.',sv.keys.every(k=>k.startsWith('ff.'))&&!!sv.t,sv);
  // 21 determinism: real-key session replays to the same hash
  await setup({players:1,bots:3,level:'hard',seed:99},'');
- for(const k of ['KeyD','KeyQ','Space','KeyE','KeyA','KeyF','ShiftLeft','Tab','KeyQ','KeyW']){await tap(k,60);await frames(6);}
+ for(const k of ['KeyD','KeyQ','Space','KeyE','KeyA','Tab','ShiftLeft','KeyD','KeyD','KeyQ']){await tap(k,60);await frames(6);}
  await frames(200);const rc=await ev(()=>FF.replayCheck());
  ok('replay from seed + input log gives the same state',rc.same,rc);
  // 22 fps with 4 fighters

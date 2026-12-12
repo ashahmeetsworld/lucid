@@ -135,6 +135,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Proof:** "a bit of ur pins are like really abstract or like ur reading them like an english professor rather than a game designer ... you could consider a lot of these like scenes or moments or encounters that could be popped striaght into the game relevant to the part in the story" and "lets not get into a habit of like overrreading these tiny things" (12 Dec 2026, Scape).
 - **Proof:** "we alread have an established world, the board mostly adds to it in nuance and vibes ... its more for gap filling and creating visual references rather than like making a point to add anything new" (12 Dec 2026, Scape).
 
+### Use exactly what he specifies; fill gaps from his own list · Always
+- **When:** he names specific keys, buttons, words, colours or files.
+- **Do:** build with only those. If the job needs one more slot, fill it by reshaping his set (tap vs hold, double-tap, two keys together) before adding anything of your own. Read the exact map back in the same reply so he can correct it in one word.
+- **Proof:** he named Space, Q, E, Shift and Tab for the fight keys. The toy put special on F, and he said "i dont remember asking for F. i gave u specific keys" (12 Dec 2026, Fatal Frenzy). Fixed in toy 0.1.2: Tab special, hold Shift block, double-tap A or D to dash.
+
 ## Part 2 · How we build
 
 ### The quality checker loop · Always (all visual work)
