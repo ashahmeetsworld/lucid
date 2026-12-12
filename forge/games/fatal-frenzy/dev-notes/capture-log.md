@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 2026-12-12 | Then vs Now | world, abyss | The abyss in one hour: single-colour neon cracks (v0.2) to a psychedelic, brush-stroked glow under black deco skyscrapers (v0.3), after his refs | story/mood-v0.2, story/mood-v0.3 | new |
 | 2026-12-12 | Why We Chose | world, lore, name | The world clicked: a noir metropolis built upward over a psychic abyss leaking through cracks in the pavement; his words "this world idea makes the game name make sense too". The abyss sits under every stage, so a knock-off is a fall into the glow | story/world-bible-v0.2.md | new |
 | 2026-12-12 | Then vs Now | sprites, skeleton | Six sprite rounds in one day: blobby (v1.0) → chunky (v1.1) → three styles (v1.2) → hand-placed (v1.4, read as "goofy") → skeleton-first line-up of nine (v2.0). Great as a swipe-through carousel | art/sprites-v1.0 … v1.4, art/nine-v2.0/fatal-frenzy-nine-v2.0.png | new |
 | 2026-12-12 | Why We Chose | skeleton, x-ray | "build from the skeleton of each first" (his words): joints → bones → costume → paint. The same bones drive poses, hits and the x-ray bone flash | art/nine-v2.0/ (skeleton column on each card) | new |
