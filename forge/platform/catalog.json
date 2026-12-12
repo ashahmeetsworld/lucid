@@ -82,6 +82,13 @@
           "size": 51375,
           "sha256": "d8ba4589050e435ca6beacd1a16db8b9599412779c69833c8411db5088ab4e09",
           "notes": "Toy 0.1.2: his keys (Space jump, Q light, E heavy, Tab special, hold Shift block, double-tap dash, Q+E frenzy, Q Q E combo). Fight never pauses; effects build."
+        },
+        {
+          "version": "0.1.3",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.3/index.html",
+          "size": 75052,
+          "sha256": "af6bec31bb7d7133317979f6647838299c8901053f27575d0a8b496a9a3512cf",
+          "notes": "Title screen, Brawl fighter select, first arena: moonlit chapel ruins"
         }
       ]
     }
