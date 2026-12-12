@@ -51,6 +51,13 @@
           "size": 21486556,
           "sha256": "d9260d2d001aa7004f266c2ed85d54336f70dc249c2777db0f738c9087b7a0c1",
           "notes": "Act 1 demo v0.29: episodes 4-12 (Milestones 2-4)"
+        },
+        {
+          "version": "0.30",
+          "path": "forge/platform/builds/scape/0.30/index.html",
+          "size": 21669432,
+          "sha256": "f9952b2d35f5ae225a1da1ddf0d4dfa15bdcc0b6ff26b610e4138854349b1799",
+          "notes": "Act 1 demo v0.30: episodes 13-16 (Milestones 5-6, Kindlewick)"
         }
       ]
     },
@@ -131,6 +138,13 @@
           "size": 982068,
           "sha256": "1905e7b94a5b80e1fe7bbc0cc7dadb31e9d23020d8775a61cba7bd4c52aab78c",
           "notes": "VFX v2 from his pins: painted flame bursts, glowing beams, cream crescent shockwaves, sigil circles, smoke trails with a neon core, prism shards for frenzy and finishers. The Assassin's blade and slash restyled."
+        },
+        {
+          "version": "0.2.2",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.2/index.html",
+          "size": 985248,
+          "sha256": "a4ba134d318efab2e0e2af84df54f5a20cbc6f78dd07e8e1c073a2d9bbbc3773",
+          "notes": "Assassin: blade-thread zip, dash strike, pogo. Training mode: pick any fighter, no clock, no losses"
         }
       ]
     }
