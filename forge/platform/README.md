@@ -1,4 +1,4 @@
-# Plug a game into the Lucid platform · v0.1
+# Plug a game into the Lucid platform · v0.2
 
 For any Lucid game project. Three steps. No keys needed.
 
@@ -14,13 +14,16 @@ v0.1 supports browser games that save to `localStorage`.
 
 `forge/platform/catalog.json` has one entry per game (id, title, ticket, tagline, description, genre, status, save_adapter, art). Art files live in `forge/platform/art/`. Edit only your own entry.
 
-## 3. Ship a build
+## 3. Ship a build (one command)
 
-1. Copy the build to `forge/platform/builds/<game-id>/<version>/index.html` (one self-contained HTML file in v0.1). The forge is public, so only push builds that are fine to be public (the Scape demo already is).
-2. Get its size and sha256: `stat -c %s index.html` and `sha256sum index.html`.
-3. Add it to your entry's `builds` list: `{ "version": "0.27", "path": "forge/platform/builds/scape/0.27/index.html", "size": 21122064, "sha256": "…", "notes": "What changed, in a line." }`. Newest last.
-4. Set `"status": "playable"`.
-5. Push branch `forge`. Within 30 minutes the build is in every player's library (or call `curl -X POST https://lucid-platform.ashahpeters.workers.dev/v1/publish/pull` to take it in now).
-6. Check: open the launcher, the game shows **Update** or **Install**.
+From the root of a checkout of branch `forge`:
+
+```
+python3 forge/platform/ship.py <game-id> <version> <path/to/build.html> "What changed, in one line."
+```
+
+It copies the build to `forge/platform/builds/<game-id>/<version>/index.html`, adds size + sha256 + notes to your catalogue entry, sets `"status": "playable"`, pushes `forge`, and waits until the build is live in every library (a minute or two). It ends with `LIVE:` or `SHIP FAILED:` plus the reason. The forge is public, so only ship builds that are fine to be public.
+
+Ship **every** build you publish, the same turn you publish it. The platform is how he plays the games.
 
 Keep the last 2 builds in the folder; delete older ones from the folder (the platform keeps its copy).
