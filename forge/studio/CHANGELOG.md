@@ -3,6 +3,7 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-12 · Fatal Frenzy · PLAYBOOK v0.4 · Added "A big redo he floats waits for his go" (Part 1, Try), read from the Scape project chat.
 - 2026-12-12 · Fatal Frenzy · PLAYBOOK v0.4 · Added "A one-time ask rides along every milestone" (Part 1, Always), read from the Scape record (his 5 and 9 Dec words).
 - 12 Dec 2026 · Scape · PLAYBOOK: new Always entry "Read his reference pins as scenes, not symbols" (his words). Same day: added "start from the world we have" (board scans fill gaps and add vibe; rarely add new).
 

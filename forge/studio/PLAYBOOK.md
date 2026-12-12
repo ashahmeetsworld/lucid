@@ -91,6 +91,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** read every message he sent since the last reply, in every thread and the project chat, and act on all of them, not just the last one. Say which ones you picked up.
 - **Proof:** "whenever the usage resets... go and actually review everything you have missed. that should be the whole fkn point" (12 Dec 2026, Fatal Frenzy).
 
+### A big redo he floats waits for his go · Try
+- **When:** he floats a big rework in passing ("getting a whole rebuild soon", "hold off for now but yeh").
+- **Do:** log it as an idea, keep building on what's there, and start the rework only when he says go. His next playthrough often changes his mind.
+- **Proof:** "Outlands are getting a whole rebuild soon" then, after playing more, "It's actually quite good I'm happy with it... don't need to do a major renovation" (8 Dec 2026, Scape). Deck redo: "hold off for now but yeh" (6 Dec 2026, Scape). Read from the Scape chat by Fatal Frenzy, 12 Dec 2026.
+
 ### Locks stay locked · Always
 - **When:** he says keeper, locked, "wouldnt change a thing", "is the best".
 - **Do:** write the lock down in the game's files with his words. Never touch it again. A tweak changes only what he flagged.
