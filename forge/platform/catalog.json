@@ -103,6 +103,13 @@
           "size": 99514,
           "sha256": "de82e26b4a0caf892e5543bac446cc41af199060f1980eb66d11358f5db11b73",
           "notes": "Invert beat now flips brightness only and keeps the hue (blue stays blue), per his note."
+        },
+        {
+          "version": "0.1.10",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.10/index.html",
+          "size": 927786,
+          "sha256": "47db001b668453a5850671ec8aeeadc649545f8f7d0ed22543a5c564e5f2f58c",
+          "notes": "Fight sounds v1.0: warped, lo-fi drum-machine hits from CC0 recordings. Three takes swappable live with 1 2 3 (dust, glow, warp), M to mute. Invert beats drop the sound out."
         }
       ]
     }
