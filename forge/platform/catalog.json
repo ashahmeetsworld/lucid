@@ -63,13 +63,6 @@
       },
       "builds": [
         {
-          "version": "0.1.4",
-          "path": "forge/platform/builds/fatal-frenzy/0.1.4/index.html",
-          "size": 75040,
-          "sha256": "d492b2a5b3a80880b1920b7063ba6f09214bb735a7eddd184ebdc38344bd51c1",
-          "notes": "His keys: W jump, Space attack, Shift block, Tab frenzy"
-        },
-        {
           "version": "0.1.5",
           "path": "forge/platform/builds/fatal-frenzy/0.1.5/index.html",
           "size": 84491,
