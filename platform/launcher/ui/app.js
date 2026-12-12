@@ -139,7 +139,9 @@ function primaryAction(g, big) {
   if (g.running) return `<button class="${cls}" disabled>Playing now</button>`;
   const j = job(g);
   if (j && j.state === 'failed') return `<button class="${cls}" data-retry="${g.id}">Retry download</button>`;
-  if (j) return `<button class="${cls}" data-go="downloads">${j.state === 'verifying' ? 'Checking files' : Math.round(100 * j.received / (j.size || 1)) + '% · Downloading'}</button>`;
+  if (j) return `<button class="${cls}" data-go="downloads">${j.state === 'verifying' ? 'Checking files' : Math.round(100 * j.received / (j.size || 1)) + (WEB ? '% · Loading' : '% · Downloading')}</button>`;
+  // Browser: one tap. Play fetches the game (or its update) into this browser, then starts it.
+  if (WEB && (!g.installed || g.update)) return `<button class="${cls}" data-playnew="${g.id}">${I.play} Play${g.installed ? ' v' + esc(g.build.version) : ''} · ${mb(g.build.size)}</button>`;
   if (!g.installed) return `<button class="${cls}" data-install="${g.id}">${I.dl} ${WEB ? 'Download' : 'Install'} · ${mb(g.build.size)}</button>`;
   if (g.update) return `<button class="${cls}" data-install="${g.id}">Update to v${esc(g.build.version)}</button>`;
   return `<button class="${cls}" data-play="${g.id}">${I.play} Play</button>`;
@@ -155,7 +157,7 @@ function renderLibrary() {
   }
   const tiles = S.games.map(g => {
     const sv = syncView(g);
-    const st = g.status === 'in-development' ? 'In development' : job(g) ? 'Downloading' : g.installed ? (g.update ? 'Update ready' : (WEB ? 'Ready · v' : 'Installed · v') + g.installed.version) : (WEB ? 'Not downloaded' : 'Not installed');
+    const st = g.status === 'in-development' ? 'In development' : job(g) ? 'Downloading' : g.installed ? (g.update ? 'Update ready' : (WEB ? 'Ready · v' : 'Installed · v') + g.installed.version) : (WEB ? 'Play in browser' : 'Not installed');
     const art = g.artUrl && g.artUrl.cover ? `style="background-image:url('${g.artUrl.cover}')"` : '';
     return `<button class="tile ${g.status === 'in-development' ? 'dev' : ''}" data-open="${g.id}">
       <div class="tile-art" ${art}><span class="tile-ticket">${esc(g.ticket)}</span><span class="tile-name">${esc(g.title)}</span></div>
@@ -180,7 +182,7 @@ function renderGame() {
       <div>
         <p class="desc">${esc(g.description)}</p>
         <div class="facts">
-          <div class="fact"><div class="k">Installed</div><div class="v">${g.installed ? 'v' + esc(g.installed.version) : 'No'}</div></div>
+          <div class="fact"><div class="k">${WEB ? 'In this browser' : 'Installed'}</div><div class="v">${g.installed ? 'v' + esc(g.installed.version) : 'Not yet'}</div></div>
           <div class="fact"><div class="k">Latest</div><div class="v">${g.build ? 'v' + esc(g.build.version) : '—'}</div></div>
           <div class="fact"><div class="k">Size</div><div class="v">${g.build ? mb(g.build.size) : '—'}</div></div>
           <div class="fact"><div class="k">Released</div><div class="v">${g.build ? esc(ago(g.build.released_at)) : '—'}</div></div>
@@ -199,7 +201,7 @@ function renderGame() {
             ${s.backups && !WEB ? `<button class="btn btn-quiet" data-backups="${g.id}">Local backups (${s.backups})</button>` : ''}${s.backups && WEB ? `<span class="mono dim">${s.backups} backups kept in this browser</span>` : ''}
           </div></div></div></div>
         <div class="panel"><h3>Manage</h3>
-          <p>${g.installed ? (WEB ? 'Downloaded to this browser.' : `Installed in <span class="mono">${esc(g.installed.dir)}</span>`) : (WEB ? 'Not downloaded to this browser yet.' : 'Not installed on this computer.')}</p>
+          <p>${g.installed ? (WEB ? 'Kept in this browser, so it also plays offline.' : `Installed in <span class="mono">${esc(g.installed.dir)}</span>`) : (WEB ? 'Press Play to load it. It then stays in this browser, so it also plays offline.' : 'Not installed on this computer.')}</p>
           <div class="row" style="margin-top:var(--s4)">
             ${g.installed ? `<button class="btn btn-quiet btn-danger" data-uninstall="${g.id}">${WEB ? 'Remove download' : 'Uninstall'}</button>` : ''}
             ${g.update ? `<button class="btn btn-quiet" data-install="${g.id}">Update</button>` : ''}
@@ -277,6 +279,7 @@ function wire() {
   on('cancel', async id => { S.downloads = await call('cancel', id); render(); });
   on('uninstall', async id => { try { S.downloads = await call('uninstall', id); toast(WEB ? 'Removed. Your saves are kept.' : 'Uninstalled. Your saves are kept.'); await refresh(); } catch (e) { toast(e.message); } });
   on('play', id => play(id));
+  on('playnew', async id => { S.playAfter = id; S.downloads = await call('install', id).catch(e => (S.playAfter = null, toast(e.message), S.downloads)); render(); });
   on('sync', async id => { await call('syncNow', id); await refresh(); });
   on('backups', id => call('openBackups', id));
   app.querySelectorAll('[data-go]').forEach(b => { if (!b.closest('.rail')) b.onclick = () => go(b.dataset.go); });
@@ -307,6 +310,9 @@ async function refresh() {
   try { const r = await call('library'); S.games = r.games; S.online = r.online; } catch (e) { if (e.status === 401) return; toast(e.message); }
   S.downloads = await call('downloads');
   render();
+  const g = S.playAfter && S.games.find(x => x.id === S.playAfter);
+  if (g && g.installed && !g.update && !job(g)) { S.playAfter = null; play(g.id); }
+  else if (g && S.downloads.queue.some(j => j.game === g.id && ['failed', 'cancelled'].includes(j.state))) S.playAfter = null;
 }
 function render() {
   if (!S.user) return renderAuth();

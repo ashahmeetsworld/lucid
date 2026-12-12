@@ -41,17 +41,17 @@ async function apiHead() {
   const h = await fetch(`${API}/v1/saves/${GAME}/main`, { headers: { authorization: 'Bearer ' + tokenless.token } }).then(r => r.json());
   return h.head;
 }
-async function playAndClick(app, win, clicks, { expectStart, pick } = {}) {
+async function playAndClick(app, win, clicks, { expectStart, pick, first } = {}) {
   if (await win.$('.player')) throw new Error('player already open');
   await win.click('[data-go="library"]').catch(() => {});
   await win.click(`[data-open="${GAME}"]`);
-  await win.click(`[data-play="${GAME}"]`);
+  await win.click(first ? `[data-playnew="${GAME}"]` : `[data-play="${GAME}"]`);
   if (pick) {
     await win.waitForSelector('.choices', { timeout: 20000 });
     await shot(win, 'conflict-dialog');
     await win.click(`[data-pick="${pick}"]`);
   }
-  await win.waitForSelector('.player iframe', { timeout: 30000 });
+  await win.waitForSelector('.player iframe', { timeout: first ? 90000 : 30000 });
   const g = win.frameLocator('.player iframe');
   await g.locator('#n').waitFor();
   const start = Number(await g.locator('#n').textContent());
@@ -84,10 +84,9 @@ async function playAndClick(app, win, clicks, { expectStart, pick } = {}) {
   await shot(A.win, '04-library');
   check('library lists the games', (await A.win.$$('.tile')).length >= 2);
   await A.win.click(`[data-open="${GAME}"]`);
-  await A.win.click(`[data-install="${GAME}"]`);
-  await A.win.waitForSelector(`[data-play="${GAME}"]`, { timeout: 60000 });
-  check('download into the browser + verified', true);
-  let r = await playAndClick(A.app, A.win, 3, { expectStart: 0 });
+  await shot(A.win, '04b-one-tap-play');
+  let r = await playAndClick(A.app, A.win, 3, { expectStart: 0, first: true });
+  check('one tap Play: loads into the browser, checks it, starts the game', true);
   let head = await apiHead();
   check('A: progress uploaded when the game closed', head && head.version === 1, head ? `cloud save v${head.version}` : 'none');
   await A.win.click(`[data-open="${GAME}"]`).catch(() => {});
@@ -99,9 +98,7 @@ async function playAndClick(app, win, clicks, { expectStart, pick } = {}) {
   await B.win.waitForSelector('#f-email');
   await B.win.fill('#f-email', email); await B.win.fill('#f-pass', password); await B.win.click('#go');
   await B.win.waitForSelector('.tiles');
-  await B.win.click(`[data-open="${GAME}"]`); await B.win.click(`[data-install="${GAME}"]`);
-  await B.win.waitForSelector(`[data-play="${GAME}"]`, { timeout: 60000 });
-  r = await playAndClick(B.app, B.win, 2, { expectStart: 3 });
+  r = await playAndClick(B.app, B.win, 2, { expectStart: 3, first: true });
   head = await apiHead();
   check('B: picked up A\'s save and uploaded its own', head && head.version === 2 && r.end === 5, `cloud v${head && head.version}, progress ${r.end}`);
   await B.win.click('[data-go="downloads"]'); await shot(B.win, '06-downloads');
