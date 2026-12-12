@@ -427,3 +427,9 @@ Keep Press Enter gate; hide fullscreen button on the Lucid platform only; rooste
 
 ## 12 Dec 2026 4:50pm AEDT: v0.27.7 published (1797054579-26a6)
 Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods solid, no invisible walls. Real-key edge test + bot 141/143. Platform ship: blocked from this session (proxy 403).
+
+## 2026-12-12 · Act 1 v0.28 (Milestone 1 of the 8-milestone rebuild)
+- Published demo v0.28 (artifact c3a903f8, version 1797063914-502e). Build: forge/games/scape/demo/v0.28-src/FINAL.html.
+- M1 changes: day 3 chain (Grandma's morning, the dog leads west, wreck + magpie, empty farm shed bucket, home, porch afternoon, swim at dusk with the light held), dream slip first appears at the dam (Q toggle, forced, drains, then the big one), refills in the mound when badly hurt, invisible-wall sweep (23k phantom forest cells cleared, land-edge woods made solid).
+- QA: bot 145/147 (2 known new-game timing quirks), real-key day 3 run, checker r1/r2 (qa/). Story booklet v0.6 (72 pp) in story/beats/.
+- Lucid platform: ship pending from a thread on the Lucid env (this thread's proxy blocks the platform).

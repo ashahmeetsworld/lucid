@@ -1,0 +1,22 @@
+Real-key day 3 run (v0.28), run 3: morning to the dam fight with key presses only
+loaded the day 3 morning save in the yard (the only state set by hand)
+  at [201,156,184,145,2,"out"]
+  close [201,156]
+1 morning talk: [true,1,"He's waiting at the low gate."]
+2 out the low gate: ["wild",897,3722,"Out west, wherever he says."]
+3 the dog waits at the wreck: ["wait",0,873,3703]
+   still waiting 3 s later: ["wait",0]
+4 looked at the wreck: true ["|He and the magpie look at each other for a long time. Neither of them blinks first."]
+5 the shed: [2,1.8999000000000053]
+   joke caption: true
+6 home through the low gate: ["out",16,282]
+7 home talk, the porch, the swim: [true,"17.26","A swim at the dam before tea."]
+8 north gate: ["wild","17.41"]
+9 at the dam: light held at 17.42 ready true
+   waiting at [1389,3427,false,"17.97"]
+10 the fight starts at dusk: ["ambush","18.25"]
+11 the prompt: [0,"Spaceto dodge","A yelp. He goes down. ...He's up. Limping. Still in front of you."]
+12 Q: [0,false]
+13 after: [false,false,null,"0.00"] errors []
+
+Q prompt, forced slip and finale: covered by bot21 steps (bot-final.txt) and slip.js
