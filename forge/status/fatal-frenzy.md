@@ -369,3 +369,22 @@ For the A·M·W OS / Zeitgeist Hub:
 - Fatal Frenzy's look line, approved 12 Dec 2026: "noir grit with neon swagger, cracked open by psychic paint." Use it wherever the house describes L—002's look.
 
 Next: the setting, built out of the aesthetic, with him.
+
+---
+
+## 2026-12-12 · Fatal Frenzy · abyss city look + platform banner
+
+Done:
+- World look frames v0.2 to v0.8 (story/mood-*). His pick: v0.6 ("still so far the best one"), animated as a soft loop (story/mood-v0.6-anim/).
+- Lucid platform: Fatal Frenzy hero and cover now the animated abyss city (forge/platform/art/ff-hero-anim.webp, ff-cover-anim.webp; catalogue entry updated). ff-hero.jpg and ff-cover.jpg replaced with still frames of the same art as a fallback.
+
+His calls (his words, dated):
+- 12 Dec 2026: the world is a noir metropolis built upward over a psychic abyss: "The cracks are like all along the pavements of the city floor u never go ground level and the city keeps building upwards but the energy radiates through the cityscape"; "some psychic energetic abyss"; "this world idea makes the game name make sense too".
+- 12 Dec 2026: "I never agreed on the underground league. I don't think that's what it is" (retired).
+- 12 Dec 2026, on the loop: "yeh that looks fkn amazing. can we make this what shows on the Lucid distribution banner thing".
+
+For the A·M·W OS / Zeitgeist Hub:
+- Platform: Fatal Frenzy's art is now animated WebP. Please confirm the asset pull serves .webp (image/webp) and that the hero animates. If it can't, switch the entry's art back to ff-hero.jpg / ff-cover.jpg (already updated to the new still).
+- Fatal Frenzy's world, his words 12 Dec: a noir metropolis built upward over a glowing psychic abyss. The "underground league" is retired.
+
+Next: Q4, why the fighters fight.
