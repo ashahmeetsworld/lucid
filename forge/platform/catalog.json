@@ -131,6 +131,13 @@
           "size": 982068,
           "sha256": "1905e7b94a5b80e1fe7bbc0cc7dadb31e9d23020d8775a61cba7bd4c52aab78c",
           "notes": "VFX v2 from his pins: painted flame bursts, glowing beams, cream crescent shockwaves, sigil circles, smoke trails with a neon core, prism shards for frenzy and finishers. The Assassin's blade and slash restyled."
+        },
+        {
+          "version": "0.2.2",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.2/index.html",
+          "size": 985248,
+          "sha256": "a4ba134d318efab2e0e2af84df54f5a20cbc6f78dd07e8e1c073a2d9bbbc3773",
+          "notes": "Assassin: blade-thread zip, dash strike, pogo. Training mode: pick any fighter, no clock, no losses"
         }
       ]
     }
