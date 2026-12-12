@@ -51,6 +51,13 @@
           "size": 21486556,
           "sha256": "d9260d2d001aa7004f266c2ed85d54336f70dc249c2777db0f738c9087b7a0c1",
           "notes": "Act 1 demo v0.29: episodes 4-12 (Milestones 2-4)"
+        },
+        {
+          "version": "0.30",
+          "path": "forge/platform/builds/scape/0.30/index.html",
+          "size": 21669432,
+          "sha256": "f9952b2d35f5ae225a1da1ddf0d4dfa15bdcc0b6ff26b610e4138854349b1799",
+          "notes": "Act 1 demo v0.30: episodes 13-16 (Milestones 5-6, Kindlewick)"
         }
       ]
     },
