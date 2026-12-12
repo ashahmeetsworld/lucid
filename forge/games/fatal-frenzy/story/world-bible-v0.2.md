@@ -8,7 +8,7 @@ Layer map: `layers-v0.1.png`.
 
 ## 1 · The spine
 - HIS (3 Dec 2026): the frenzy is both a power (a psychic surge inside the fighters) and a place (the arena is alive and feeds on the fight).
-- HIS (3 Dec 2026): they fight for glory.
+- OPEN (was logged as his 3 Dec, from an option worded by Claude; reconfirm): they fight for glory. Being asked fresh in Q4.
 - OPEN: where the frenzy comes from (round 1, Q1).
 
 ## 2 · The world
@@ -29,7 +29,7 @@ Layer map: `layers-v0.1.png`.
 
 ## 3 · Why they fight
 - RETIRED (12 Dec 2026, his words: "I never agreed on the underground league. I don't think that's what it is"). The 3 Dec record came from an option worded by Claude. Don't bring it back.
-- HIS (3 Dec 2026): the arena is somewhere new every fight.
+- HIS (3 Dec 2026, same round; reconfirm with him if it matters): the arena is somewhere new every fight. "The city watches" is OPEN, not his.
 - OPEN: why the fighters fight (Q4, reframed).
 
 ## 4 · The arenas
