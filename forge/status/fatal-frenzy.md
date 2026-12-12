@@ -4,6 +4,25 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 16:30 AEDT · Fatal Frenzy · toy 0.1.3 · title, fighter select, first arena
+
+Done:
+- Title screen: BRAWL, CAMPAIGN, SETTINGS as three slanted bands in red, black and cream. Campaign shows "soon" (his call: Brawl first).
+- Brawl flow: fighter select as tall slanted slices (nine slots, two grey boxes for now), P2, bots and bot level along the bottom, FIGHT banner once everyone is picked, then straight into the arena.
+- First arena, from his two references: a ruined moonlit chapel. Pixel window with vine tracery, pillars, cobwebs, mossy bevelled stone, hanging vines, rain. The window turns red as the fight heats up (draft, his call).
+- Proof: 28/28 real-key tests, 45 bot matches clean, checker PASS. Screens in toy/v0.1/proof/. Lucid build 0.1.3, toy link updated.
+
+His calls (his words, dated): notes 20 to 25 in notes/notes.md (12 Dec).
+
+Open asks for him:
+- Build fighter 1 with him (role framework sent). Round 1 character questions still open.
+- Keep or drop the blue-to-red window.
+
+For the A·M·W OS / Control Room:
+- Fatal Frenzy now opens on a title screen with Brawl mode and fighter select (toy 0.1.3, 12 Dec). Nothing else in the house changes.
+
+---
+
 ## 2026-12-12 15:55 AEDT · Fatal Frenzy · toy 0.1.2 · his keys, no pauses
 
 Done:

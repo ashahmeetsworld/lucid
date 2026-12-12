@@ -3,7 +3,7 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
 (async()=>{
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
- await p.goto(process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(400);
+ await p.goto((process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'))+'');await p.waitForTimeout(400);
  const ev=(f,a)=>p.evaluate(f,a);
  const tick=()=>ev(()=>FF.state?FF.state.tick:0);
  async function frames(n){const t0=await tick();const w0=Date.now();while((await tick())<t0+n){if(Date.now()-w0>8000){console.log('frames timeout',await ev(()=>FF.screen));break;}await p.waitForTimeout(8);}}
@@ -12,13 +12,14 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  const F=i=>ev(i=>{const f=FF.state.F[i];return{x:f.x,y:f.y,hp:f.hp,st:f.st,lives:f.lives,fz:f.fz,frenzy:f.frenzy,hits:f.hits,ground:f.ground,plat:f.plat,broken:f.broken,respawn:f.respawn,shield:f.shield}},i);
  const rec=()=>ev(()=>{window.__r={minY:0,maxX:-1e9,minX:1e9};const loop=()=>{const f=FF.state.F[0];window.__r.minY=Math.min(window.__r.minY,f.y);window.__r.maxX=Math.max(window.__r.maxX,f.x);window.__r.minX=Math.min(window.__r.minX,f.x);requestAnimationFrame(loop)};loop();});
  const base={players:1,bots:1,level:'idle',seed:11,p1:'A'};
- // 1 menu by keys
- await ev(()=>{location.hash=''}); 
- await tap('KeyS');await tap('KeyS');await tap('KeyD'); // players -> p1 -> bots, bots+1
- let st=await ev(()=>({b:FF.settings.bots,scr:FF.screen}));console.log('menu',st);
- await tap('KeyS');await tap('KeyS');await tap('Enter');await frames(5);
- st=await ev(()=>({scr:FF.screen,n:FF.state.F.length}));
- ok('menu: arrows/WASD change bots and Enter starts a fight',st.scr==='play'&&st.n===3,st);
+ // 1 title > brawl > fighter select > fight, by keys
+ let st=await ev(()=>FF.screen);
+ await tap('Enter');st=await ev(()=>({scr:FF.screen}));console.log('after Enter',st);
+ await tap('Space');let pk=await ev(()=>FF.screen);
+ await tap('KeyS');await tap('KeyS');await tap('KeyD');st=await ev(()=>({b:FF.settings.bots,scr:FF.screen}));console.log('menu',st);
+ await tap('Enter');await frames(5);
+ st=await ev(()=>({scr:FF.screen,n:FF.state.F.length,k:FF.state.F[0].kind}));
+ ok('title > Brawl > pick fighter (Space) > bots +1 > FIGHT (Enter)',st.scr==='play'&&st.n===3,st);
  // 2 walk
  await setup(base,'S.F[1].x=600');await rec();let f0=await F(0);
  await p.keyboard.down('KeyD');await frames(30);await p.keyboard.up('KeyD');await frames(10);let f1=await F(0);

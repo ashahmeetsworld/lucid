@@ -319,6 +319,28 @@
       "his_words": "the game should never feel like it puases, the whole point of the fighting is the building momentum, chaos ad frenzy. it should almost start off light and just naturallly build",
       "date": "2026-12-12",
       "built": "toy 0.1.2: no global freezes, corner finisher cut-in, heat-scaled effects"
+    },
+    "menus": {
+      "tag": "his words 12 Dec 2026",
+      "flow": "Title (BRAWL / CAMPAIGN / SETTINGS as three slanted bands) > Brawl > fighter select, bots and bot level along the bottom > FIGHT when ready > straight into the arena. Map select and campaign later.",
+      "built": "toy 0.1.3"
+    },
+    "arena_1": {
+      "tag": "his words 12 Dec 2026",
+      "ask": "can u make the first arena look like a combo of these",
+      "refs": [
+        "his image: blue moonlit gothic window with vine tracery",
+        "pinterest pin 333477547434462398: mossy pixel ruins in rain"
+      ],
+      "built": "toy 0.1.3: a ruined moonlit chapel. Pixel window with vine tracery, pillars, cobwebs, bevelled mossy stone floor and ledges, hanging vines, rain, light shafts, dust",
+      "draft": "window shifts from blue to red as the fight heats up (Claude addition, open to his call)",
+      "name": "open: he names it"
+    },
+    "cast_group": {
+      "tag": "his words 12 Dec 2026",
+      "ask": "all 9 need to be specially designed so it makes sense as a group... like the party in Scape... fully rounded as a whole",
+      "how": "role framework first, then each fighter built with him one at a time",
+      "vfx": "visceral and chaotic; meteor rain could be one fighter special; frenzy moves at full psychic-anime energy"
     }
   },
   "scope": {
@@ -442,11 +464,11 @@
     }
   ],
   "toy": {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
-    "tests": "toy/v0.1/tests/keys.js (26 real-key tests) + soak.js (45 bot matches)",
+    "tests": "toy/v0.1/tests/keys.js (28 real-key tests) + soak.js (45 bot matches)",
     "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
-    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.0/index.html",
-    "checker": "round 1 FAIL (double KO winner, break knockback), round 2 PASS"
+    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.3/index.html",
+    "checker": "0.1.3 arena + menus: PASS (render only, replay safe)"
   }
 }
