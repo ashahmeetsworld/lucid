@@ -158,6 +158,7 @@ async function playAndClick(app, win, clicks, { expectStart, pick } = {}) {
   await B.win.fill('#f-email', 'second+' + email); await B.win.fill('#f-handle', 'second' + String(Date.now()).slice(-5)); await B.win.fill('#f-pass', password);
   await B.win.click('#go'); await B.win.waitForSelector('#cont'); await B.win.click('#cont'); await B.win.waitForSelector('.tiles');
   r = await playAndClick(B.app, B.win, 1, { expectStart: 0 });
+  await B.win.setViewportSize({ width: 390, height: 844 }); await B.win.click('[data-go="library"]'); await shot(B.win, '11-phone-library'); await B.win.setViewportSize({ width: 1440, height: 900 });
   head = await apiHead();
   check('second account on the same computer starts fresh; first account untouched', r.end === 1 && head && head.version === 5, `second ${r.end}, first cloud v${head && head.version}`);
   await B.app.close();
