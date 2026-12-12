@@ -320,7 +320,13 @@
         "p2": "arrows, comma attack, full stop heavy, slash special, quote block, semicolon frenzy",
         "pad": "A jump, X attack, Y heavy, B special, RB block, LB dash, LT frenzy"
       },
-      "combo_grammar_draft": "direction + button: each of Space, E, Q has neutral, forward, up, down versions; strings Space Space Space, Space Space E ender, up+E launcher into air Space juggle, cancel into Q special; Shift + Space grab; Shift + direction dodge. Waiting on his call."
+      "combo_grammar_draft": "BUILT in 0.1.5 (his OK 12 Dec 16:39): hold a direction as you press Space/E/Q = neutral/forward/up/down versions (12 per fighter, air versions too); strings Space x3 and Space Space E; up+E launcher then jump and Space to chase; any hit cancels into Q; Shift+Space grab and throws by held direction; Shift+direction roll, Shift+down dodge in place, Shift in the air air dodge; Tab frenzy alone.",
+      "map_v0_1_5": {
+        "tag": "his words 12 Dec 16:39 + his OK on the combo layout",
+        "solo": "two hands: arrows (or WASD) move/jump/drop; Space attack, E heavy, Q special, Shift block, Tab frenzy",
+        "shared_keyboard": "P1 WASD + Space/E/Q/Shift/Tab; P2 arrows + , . / ' ; right Shift",
+        "pad": "stick (up jumps too), A jump, X attack, Y heavy, B special, RB block, LB dash, LT frenzy"
+      }
     },
     "momentum": {
       "his_words": "the game should never feel like it puases, the whole point of the fighting is the building momentum, chaos ad frenzy. it should almost start off light and just naturallly build",
@@ -347,7 +353,26 @@
       "tag": "his words 12 Dec 2026",
       "ask": "all 9 need to be specially designed so it makes sense as a group... like the party in Scape... fully rounded as a whole",
       "how": "role framework first, then each fighter built with him one at a time",
-      "vfx": "visceral and chaotic; meteor rain could be one fighter special; frenzy moves at full psychic-anime energy"
+      "vfx": "visceral and chaotic; meteor rain could be one fighter special; frenzy moves at full psychic-anime energy",
+      "archetypes": {
+        "tag": "his words 12 Dec",
+        "keep": [
+          "Rushdown: the one who never lets you breathe",
+          "Grappler: the one who wants you close and then ruins your day"
+        ],
+        "teams": "Hunters / Holders / Twisters (his OK)",
+        "draft_v3": [
+          "Berserker",
+          "Duelist",
+          "Punisher",
+          "Pusher",
+          "Showboat",
+          "Mimic",
+          "Two-Face"
+        ],
+        "status": "asked which of the 7 stand out",
+        "rule": "replace what he passes over with new ideas, never recycle"
+      }
     }
   },
   "scope": {
@@ -471,11 +496,11 @@
     }
   ],
   "toy": {
-    "version": "0.1.4",
+    "version": "0.1.5",
     "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
-    "tests": "toy/v0.1/tests/keys.js (28 real-key tests) + soak.js (45 bot matches)",
+    "tests": "toy/v0.1/tests/keys.js (28) + combos.js (23 real-key combo tests) + soak.js (45 bot matches)",
     "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
-    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.4/index.html",
-    "checker": "0.1.3 arena + menus: PASS (render only, replay safe)"
+    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.5/index.html",
+    "checker": "0.1.5 combo system: round 1 FAIL (double up-special, blocked jump-cancel, endless dodges, cancel off a jump-less air, respawn flags) fixed and re-tested"
   }
 }

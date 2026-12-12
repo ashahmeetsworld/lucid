@@ -140,6 +140,10 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** build with only those. If the job needs one more slot, fill it by reshaping his set (tap vs hold, double-tap, two keys together) before adding anything of your own. Read the exact map back in the same reply so he can correct it in one word.
 - **Proof:** he named Space, Q, E, Shift and Tab for the fight keys. The toy put special on F, and he said "i dont remember asking for F. i gave u specific keys" (12 Dec 2026, Fatal Frenzy). Fixed in toy 0.1.2: Tab special, hold Shift block, double-tap A or D to dash.
 
+### When he picks keepers, replace the rest with new ideas · Always
+- **When:** he says which items in a list stand out (archetypes, names, directions, pins).
+- **Do:** keep his picks word for word and bring genuinely new ideas for every other slot. Never re-sort, rename or regroup the ones he passed over and hand them back. (Fatal Frenzy, 12 Dec 2026: "organising the same 9 into 3 buckets doesnt fix what im asking for".)
+
 ## Part 2 · How we build
 
 ### The quality checker loop · Always (all visual work)

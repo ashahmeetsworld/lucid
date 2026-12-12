@@ -4,6 +4,21 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 17:05 AEDT · Fatal Frenzy · toy 0.1.5 · the combo layout
+
+Done:
+- His OK: the combo layout. Hold a direction as you press Space, E or Q for 12 moves per fighter (plus air versions). Launch and chase (up + E, jump, Space). Any hit flows into Q. Shift + Space grabs and throws, Shift + direction dodges, Shift in the air dodges.
+- Two hands when solo: arrows or WASD move, Space/E/Q/Shift/Tab on the left. Shared keyboard unchanged (P1 left, P2 right). Pad: stick up jumps too.
+- Bots use launchers, spikes, grabs and up special to recover.
+- Proof: 28 + 23 real-key tests, 45 bot matches clean, replay matches. Checker round 1 FAIL (5 issues) then fixed and re-tested. Lucid 0.1.5, toy link, deck v1.12 keys card.
+- Cast: three teams kept (his OK); 7 new archetypes drafted around his two keepers.
+
+Open asks for him: which of the 7 new archetypes stand out.
+
+For the A·M·W OS / Control Room: Fatal Frenzy deck is now v1.12 (keys card only, 12 Dec).
+
+---
+
 ## 2026-12-12 16:45 AEDT · Fatal Frenzy · toy 0.1.4 · his new key layout
 
 Done:
