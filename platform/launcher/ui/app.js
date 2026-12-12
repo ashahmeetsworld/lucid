@@ -52,7 +52,14 @@ const I = {
 };
 
 // ---------- shell ----------
+let lastShell = { key: null, html: null };
 function shell(inner) {
+  // Background events (sync, downloads, library refresh) re-render often. Repainting the same screen made it twitch:
+  // skip identical renders, and only play the entry animation when the view actually changes.
+  const key = S.view + ':' + (S.view === 'game' ? S.game : '');
+  if (key === lastShell.key) { if (inner === lastShell.html && $('#main')) return false; inner = inner.replace(/ fade-in\b/g, ''); }
+  lastShell = { key, html: inner };
+  const scroll = $('#main') ? $('#main').scrollTop : 0;
   const active = S.downloads.queue.filter(j => ['queued', 'downloading', 'verifying'].includes(j.state)).length;
   app.innerHTML = `<div class="shell">
     <aside class="rail">
@@ -64,12 +71,14 @@ function shell(inner) {
     </aside>
     <main class="main" id="main">${inner}</main></div>`;
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  if (key === lastShell.key && scroll) $('#main').scrollTop = scroll;
+  return true;
 }
 function go(view, game) { S.view = view; if (game) S.game = game; render(); const m = $('#main'); if (m) m.scrollTop = 0; }
 
 // ---------- auth ----------
 function renderAuth(mode = S.authTab, msg = '') {
-  S.authTab = mode;
+  S.authTab = mode; lastShell = { key: null, html: null };
   const forms = {
     signin: `<h1>Welcome back</h1><p class="muted">One account. Every world. Any computer.</p>
       <label class="field"><span>Email</span><input id="f-email" type="email" autocomplete="username" autofocus></label>
@@ -149,6 +158,8 @@ function primaryAction(g, big) {
 function renderLibrary() {
   if (!S.games.length) { shell(`<div class="page"><h1 class="page-title">Library</h1><p class="empty">No games on this account yet.</p></div>`); return; }
   const recent = [...S.games].filter(g => g.status !== 'in-development').sort((a, b) => (b.last_played || 0) - (a.last_played || 0))[0] || S.games[0];
+  if (!S.featured || !S.games.some(g => g.id === S.featured)) S.featured = recent.id;
+  const featured = S.games.find(g => g.id === S.featured);
   const notes = [];
   if (!S.online) notes.push(`<div class="notice"><span class="dot warn"></span><span class="grow"><b>Offline.</b> Installed games still play. Saves upload when you're back online.</span></div>`);
   for (const g of S.games) {
@@ -163,11 +174,33 @@ function renderLibrary() {
       <div class="tile-art" ${art}><span class="tile-ticket">${esc(g.ticket)}</span><span class="tile-name">${esc(g.title)}</span></div>
       <div class="tile-foot"><span>${esc(st)}</span><span class="dot ${sv.dot}" title="${esc(sv.text)}"></span></div></button>`;
   }).join('');
-  shell(`${heroBlock(recent)}<div class="lib-wrap">${notes.length ? `<div class="notices">${notes.join('')}</div>` : ''}
+  const drawn = shell(`${heroBlock(featured)}<div class="lib-wrap">${notes.length ? `<div class="notices">${notes.join('')}</div>` : ''}
     <div class="section-head"><h2>Your library</h2><span class="mono dim">${S.games.length} ${S.games.length === 1 ? 'world' : 'worlds'}</span></div>
     <div class="tiles">${tiles}</div></div>`);
+  if (drawn === false) return;
+  wire();
+  app.querySelectorAll('.tile[data-open]').forEach(el => {
+    el.onmouseenter = el.onfocus = () => { S.hovering = true; feature(el.dataset.open); };
+    el.onmouseleave = el.onblur = () => { S.hovering = false; S.slideAt = Date.now(); };
+  });
+}
+// Banner follows the game you hover; with nothing hovered it slides through the library on its own.
+function feature(id) {
+  if (S.view !== 'library' || S.featured === id) return;
+  const g = S.games.find(x => x.id === id), h = $('.hero');
+  if (!g || !h) return;
+  S.featured = id; S.slideAt = Date.now();
+  h.insertAdjacentHTML('afterend', heroBlock(g).replace('class="hero"', 'class="hero swap"').replace(' fade-in', ''));
+  h.remove();
+  lastShell.html = null; // next background render redraws quietly (no animation) with this banner
   wire();
 }
+setInterval(() => {
+  if (S.view !== 'library' || S.hovering || document.hidden || $('#modal').innerHTML || S.games.length < 2) return;
+  if (Date.now() - (S.slideAt || 0) < 7000) return;
+  const i = S.games.findIndex(g => g.id === S.featured);
+  feature(S.games[(i + 1) % S.games.length].id);
+}, 1000);
 
 // ---------- game page ----------
 function renderGame() {

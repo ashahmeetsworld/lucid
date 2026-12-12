@@ -90,7 +90,7 @@
     if (['uploading', 'checking'].includes(s.status) && !busy[g]) s = { ...s, status: s.localSha && s.localSha !== s.syncedSha ? 'pending' : 'idle' };
     return { status: s.status, syncedVersion: s.syncedVersion, localAt: s.localAt, lastSyncAt: s.lastSyncAt, conflict: s.conflict, lastError: s.lastError, pending: !!(s.localSha && s.localSha !== s.syncedSha), hasLocal: !!s.localSha, backups: s.backups || 0 };
   }
-  function setState(g, patch) { const s = { ...getState(g), ...patch }; LS.set(stKey(g), s); emit('sync', { game: g, ...publicState(g, s) }); return s; }
+  function setState(g, patch) { const before = getState(g), s = { ...before, ...patch }; if (JSON.stringify(s) === JSON.stringify(before)) return s; LS.set(stKey(g), s); emit('sync', { game: g, ...publicState(g, s) }); return s; }
   const curKey = g => `cur/${uid()}/${g}`;
   async function backup(g, data, reason) {
     if (!data) return;
