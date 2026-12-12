@@ -145,6 +145,13 @@
           "size": 985248,
           "sha256": "a4ba134d318efab2e0e2af84df54f5a20cbc6f78dd07e8e1c073a2d9bbbc3773",
           "notes": "Assassin: blade-thread zip, dash strike, pogo. Training mode: pick any fighter, no clock, no losses"
+        },
+        {
+          "version": "0.2.3",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.3/index.html",
+          "size": 1003450,
+          "sha256": "7d7a329c213f118cc64e56a68a058bcd9cd1d94fac1f57253b81f864313aee70",
+          "notes": "Rushdown joins: tornado, drill rush, loop into glide, four jumps"
         }
       ]
     }
