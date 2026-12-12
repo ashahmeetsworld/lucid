@@ -26,6 +26,8 @@ Layer map: `layers-v0.1.png`.
 - HIS (12 Dec 2026, Q3 pick C): it was always down there. The metropolis was built on top to hold it down, and now it leaks through the cracks; noir: a secret under the city's feet that people in power want kept quiet (option wording by Claude, picked by him).
 - HIS (12 Dec 2026): "The cracks are like all along the pavements of the city floor u never go ground level and the city keeps building upwards but the energy radiates through the cityscape"
 - DRAFT read-back: the glowing street floor is the light source, lighting the city from below; the city stacks upward away from it; fights happen up in the structure (rooftops, bridges, scaffolds, ledges), which suits a platform fighter; deeper = stronger and more dangerous energy (to confirm).
+- HIS (12 Dec 2026): "I see it as like huge cracks with the radiation energy and it's just like some psychic energetic abyss"
+- DRAFT: in play, the abyss is what's under every stage; a knock-off = falling into the glow.
 - OPEN next: why the fighters fight (Q4).
 - OPEN: what the city is (Q2); the tone (Q4).
 
