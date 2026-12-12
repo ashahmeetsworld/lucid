@@ -488,6 +488,35 @@
     "files": "forge/games/fatal-frenzy/art/sprites-v1.1/",
     "checker": "FAIL (Grappler A caption + line-up crop), fixed",
     "status": "waiting on his picks"
+   },
+   "hunters_v1_2": {
+    "tag": "draft for his picks, 12 Dec 2026 19:45",
+    "why": "his words 18:29: \"These are all the same … u didn't rebuild any of them. I need these all from scratch... I never mentioned any of them hit\"; 18:31: \"vary the sprite style so we can pick the right direction, as well as the visual look for each character\"",
+    "styles": {
+     "A": "chunky knight (bold black outlines, flat 4-tone)",
+     "B": "neon ink (spot blacks, halftone, neon rim, heavy line weight)",
+     "C": "painted hi-res (128 px canvas, soft shading, coloured edges)"
+    },
+    "options": {
+     "rushdown": [
+      "A SPRINGHEEL",
+      "B STATIC",
+      "C ROLLER"
+     ],
+     "grappler": [
+      "A TOWLINE",
+      "B SUMO PUNK",
+      "C SCRAPPER"
+     ],
+     "assassin": [
+      "A MOTH",
+      "B LANTERN",
+      "C NEEDLE"
+     ]
+    },
+    "v1_0_v1_1": "all 9 earlier designs rejected (none picked)",
+    "checker": "FAIL (crops, ink style too close to knight, 3 captions), fixed",
+    "status": "waiting on his picks: design + style"
    }
   }
  },

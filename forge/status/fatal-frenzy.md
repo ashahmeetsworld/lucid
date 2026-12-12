@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 12 Dec 2026 19:45 AEDT · Hunters idle sprites v1.2 (nine new designs, three styles)
+- His calls 18:29 and 18:31: rebuild all from scratch (none of v1.0/v1.1 hit) and vary the sprite style across the mock-ups. Nine new designs; each fighter's A/B/C = style 1 chunky knight / 2 neon ink / 3 painted hi-res.
+- Checker: FAIL (top crops, ink too close to knight, 3 captions), all fixed. Files: forge/games/fatal-frenzy/art/sprites-v1.2/.
+
 ## 12 Dec 2026 19:10 AEDT · Hunters idle sprites v1.1 (redraw to his north star)
 - His note 42: v1.0 felt blobby, proportions and shading off; north star = chunky retro knight-platformer pixel style + graphic novel / psychic-anime vibe. Redrawn: chunkier builds, bold outlines, flat cel shading, frenzy aura view. Same 9 designs.
 - Checker: FAIL on one caption and a line-up crop, both fixed. Files: forge/games/fatal-frenzy/art/sprites-v1.1/.

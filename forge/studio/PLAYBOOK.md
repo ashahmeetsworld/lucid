@@ -214,3 +214,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **When:** designing a core system (combat, movement, a rule).
 - **Do:** offer 3 fresh takes, not the genre default. Build it playable fast; let him feel it.
 - **Proof:** "the fight mechanics are cool af"; "surprisngly challenging... but its fun af" (6 Dec 2026, Scape).
+
+### When no option was picked, a redo means new designs · Always
+- A restyle of rejected designs is not a redo. If he picked none, every design is new, and the checker compares against the old round and fails any reuse.
+- For art direction rounds, vary the style across the mock-ups as well as the design, so one round settles both. (Fatal Frenzy, 12 Dec 2026.)
