@@ -327,3 +327,21 @@ For the A·M·W OS / Control Room:
 - Name flag: five of the seven fighter working names belong to existing characters elsewhere. They stay internal until he picks originals.
 
 Next: his round 1 answers, then round 2. Deck v1.5 pages after the interview.
+
+---
+
+## 2026-12-12 · Fatal Frenzy · world bible v0.1 started
+
+Done:
+- Started `forge/games/fatal-frenzy/story/world-bible-v0.1.md` and a 7-layer map (`layers-v0.1.png`), following Scape's story-bible method (spine first, one round of questions at a time, every line tagged HIS / DRAFT / OPEN).
+
+His calls (his words, dated):
+- 12 Dec 2026: the world is "this weird intersection between cyberpunk, superhero, and borderlands/medieval", "cyberpunk mad maxish". Touchstones he named stay internal.
+
+Open asks for him:
+- World round 1: where the frenzy comes from, what the city is, who runs the league, the tone.
+
+For the A·M·W OS / Zeitgeist Hub:
+- Nothing to carry yet. World facts will follow once he settles round 1.
+
+Next: his round 1 answers, then share settled world calls with the costume thread.
