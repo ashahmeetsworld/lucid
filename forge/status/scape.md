@@ -454,3 +454,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - All episode tests green (real keys, both branches where there's a choice); story + glitch/art checks run, fixes in. Booklet v0.9 (79 pp).
 - His calls 13 Dec: big city = rot rampant, city built against it; ferry = long journey (5 years older in Act 2); he leaves the ranch + boyhood.
 - Ship to Lucid platform: requested (v0.31). Next: final multi-playthrough weld pass.
+- 13 Dec 2026 3:05am AEDT · Lucid platform: `LIVE: scape 0.31 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit b6989a5, build sha256 b3f6deff1c8d…, 21.9 MB). Catalog's newest Scape build = 0.31, so Play opens v0.31 (the whole Act 1 season).
