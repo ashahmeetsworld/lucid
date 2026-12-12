@@ -393,3 +393,14 @@ For the A·M·W OS:
 - New: water everywhere, a coast + port town section (season end), "the other side" section (spirits, ritual circles, Yes/No prompts), lived-in rooms, a big Act 1 spirit creature pool.
 - Open: which pin is his dungeon 2 (dark, fight by ear). Candidates n16, n9, n43, n54, n52, n87.
 - Handed to the Act 1 playtest thread (its review checks against the board).
+
+## 2026-12-12 10:45 AEDT · Scape Act 1 v0.27.1: story-beat jump menu (his ask 9 Dec)
+- Title menu "Jump to a story beat": 17 real saves from the story bot (day 1 to the papermaker). His own save is kept aside; "Back to my own save" restores it. Live 1797032668-cc43. Tests: jumpt.js 10/10, jumpall.js 17/17.
+
+## 2026-12-12 11:10 AEDT · Story beats booklet v0.5 (his ask, made before and again 9 Dec)
+- His words (9 Dec 2026): "i am curious as to why the story beats only get up to E03 in terms of having their own pages with screenshots ... i specifically asked to update the story beats at each milestone along with it."
+- Done: v0.5, 71 pages. Every built episode (1 to 16) has its own in-depth page with shots from demo v0.27: as played, what it plants. Eps 1 to 5 rewritten for the v0.27 changes. New threads (the plate, his dad's post, papers from your line, the bottle top, "tell it I am still here"). Season table and milestones updated (M1-M6 playable; M7-M8 co-designed with him first).
+- Files: PDF + contact sheet in the project files (scape/story/beats/story-beats-v0.5.pdf); text + source here in forge/games/scape/story/beats/ (story-beats-v0.5.md, src-v0.5/). Shots: scape/story/beats/shots-v0.5/.
+- Proof: word check clean (no hidden-frame words, no reference titles), layout check clean, separate reviewer pass (18 findings, all fixed: 2 wrong speakers, quotes made word for word, captions, crops).
+- From now on: the Act 1 thread updates the booklet at every milestone (README-v0.5.md has the steps).
+- Found while shooting (for the Act 1 thread): dusk at the dam and at 19:03 on day 1 still render almost like midday.

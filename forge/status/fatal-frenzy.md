@@ -4,6 +4,28 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 10:55 AEDT · Fatal Frenzy · restart v1.0 · in step with Studio Book v0.4
+
+Done:
+- Read SYNC.md v1.3, Studio Book PLAYBOOK v0.4, CAPTURE v0.2, Slideshow Rules v1.0, this status file, project.json, the lessons file, the capture log, project memory and every earlier thread and project chat message.
+- Started the running notes file `forge/games/fatal-frenzy/notes/notes.md` (5 notes so far), per the Studio Book.
+- Sent him: how we'll work, where the game stands, clashes found (named, not fixed), and one round of questions.
+
+His calls (his words, dated): none new on the game this session yet.
+
+Open asks for him:
+- This round: where to start (grey-box toy, cast, or look test; this answers the open toy card too), what's changed in his thinking, his references.
+- Still open: path v1.0 "yes, that's the game" · page 2 "Five parts" or "Six" · the 6 Dec reel (tools or format) · p29 charge-up question.
+
+For the A·M·W OS / Control Room:
+- Drift flag: SYNC.md roadmap reads "Jun 2027: Fatal Frenzy drops". His 3 Dec pick was "Soft target: June demo" ("this is just creative fun for now"). Please change it to "Jun 2027 · Fatal Frenzy demo (soft)".
+
+Studio Book: checked, nothing new.
+
+Next: his answers, a read-back, then an agreed plan before any build.
+
+---
+
 ## 2026-12-12 10:35 AEDT · Fatal Frenzy · game deck v1.6 · working names retired
 
 Done:
