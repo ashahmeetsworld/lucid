@@ -37,6 +37,13 @@
           "size": 21176248,
           "sha256": "70975e9b65631784264a907e29a0a2d90d50f4f06e36f4f94fbe9a4f8cb2984b",
           "notes": "Act 1 demo v0.27.6"
+        },
+        {
+          "version": "0.28",
+          "path": "forge/platform/builds/scape/0.28/index.html",
+          "size": 21208121,
+          "sha256": "cfbe26a70da35cef9ce5cb01cd055e218b6d0047e010b70e73bb7b87a48135bb",
+          "notes": "Act 1 demo v0.28: day 3 with the dog, the dream slip at the dam, invisible walls cleared"
         }
       ]
     },
