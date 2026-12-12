@@ -376,7 +376,7 @@
           "Pusher: the one who doesn't need to hurt you to beat you. Low damage, huge shoves, ring-outs.",
           "Berserker: the one who gets scarier the more they bleed. The lower their bar, the harder they hit. Hurting them is a risk."
         ],
-        "open_slots": "1 Holder, 1 Twister (if Bouncer is approved)",
+        "open_slots": "1 Twister",
         "rule": "replace what he passes over with new ideas, never recycle; never change his approved words",
         "picked_12dec_1726": {
           "tag": "his words \"these are cool\" 12 Dec 17:26",
@@ -407,12 +407,34 @@
           "Mimic",
           "Two-Face",
           "Puppeteer",
-          "Swapper"
-        ]
+          "Swapper",
+          "Thief",
+          "Conductor",
+          "Blackout",
+          "Reflector",
+          "Tide"
+        ],
+        "approved_12dec_1731": {
+          "tag": "his words 12 Dec 17:31",
+          "HOLDERS": [
+            "Anchor: the one who drags everything toward them.",
+            "Bouncer: the one who throws you out. Counters your mistakes, shoves you off, then waits at the edge so you never get back in.",
+            "Warden: the one who builds walls. Throws up barriers that reshape the stage."
+          ],
+          "TWISTERS": [
+            "Hexer: the one who curses you, with reversed controls and heavy limbs for a few seconds.",
+            "Echo: the one who's in two places at once. A shadow copy repeats their last move."
+          ]
+        }
       },
       "map_shakeup": {
         "tag": "his words 12 Dec 2026 17:19",
         "rule": "All 9 fighters have a move that affects the map or shakes it up for a moment (meteor rain is one example)."
+      },
+      "refs": {
+        "where": "/mnt/project-files/fatal-frenzy/refs-v1.0/cast-and-menus/ 12dec-0453-* and 0454 (private, not in forge)",
+        "his_words": "based on those, i want to build characters for each... these sorts of character designs exhibit the range of charatcers and their vibes",
+        "rule": "take the vibe and design lessons, never copy a character; never name the source in deck or brand text"
       }
     }
   },
