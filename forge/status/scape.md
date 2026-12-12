@@ -455,3 +455,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - His calls 13 Dec: big city = rot rampant, city built against it; ferry = long journey (5 years older in Act 2); he leaves the ranch + boyhood.
 - Ship to Lucid platform: requested (v0.31). Next: final multi-playthrough weld pass.
 - 13 Dec 2026 3:05am AEDT · Lucid platform: `LIVE: scape 0.31 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit b6989a5, build sha256 b3f6deff1c8d…, 21.9 MB). Catalog's newest Scape build = 0.31, so Play opens v0.31 (the whole Act 1 season).
+- 13 Dec 2026 8:25am AEDT · Lucid platform: `LIVE: scape 0.32 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit 8a7d539, build from v0.29-src/FINAL.html at c0a88e5, sha256 8375fc71358e…, 21.9 MB). Catalog's newest Scape build = 0.32, so Play opens v0.32 (final pass).
