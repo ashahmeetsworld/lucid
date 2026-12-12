@@ -479,7 +479,8 @@
     },
     "files": "forge/games/fatal-frenzy/art/sprites-v1.0/ (tools/ builds every image)",
     "checker": "round 1 FAIL (too close to refs, options too alike), round 2 one caption, fixed",
-    "status": "waiting on his picks; Holders and Twisters batches follow the picked style"
+    "status": "waiting on his picks; Holders and Twisters batches follow the picked style",
+    "labels_note": "working labels for the mock-ups only, NOT names: he crafts all names himself (his 3 Dec rule)"
    },
    "hunters_v1_1": {
     "tag": "draft for his picks, 12 Dec 2026 19:10",
@@ -487,7 +488,8 @@
     "style": "64x64 canvas, ~48 px fighters, ~3.4 heads tall, big hands and boots, dark outlines inside and out, flat cel shading (shadow, base, light, shine), frenzy = wobbly psychic aura in the power colour",
     "files": "forge/games/fatal-frenzy/art/sprites-v1.1/",
     "checker": "FAIL (Grappler A caption + line-up crop), fixed",
-    "status": "waiting on his picks"
+    "status": "waiting on his picks",
+    "labels_note": "working labels for the mock-ups only, NOT names: he crafts all names himself (his 3 Dec rule)"
    },
    "hunters_v1_2": {
     "tag": "draft for his picks, 12 Dec 2026 19:45",
@@ -516,7 +518,8 @@
     },
     "v1_0_v1_1": "all 9 earlier designs rejected (none picked)",
     "checker": "FAIL (crops, ink style too close to knight, 3 captions), fixed",
-    "status": "waiting on his picks: design + style"
+    "status": "waiting on his picks: design + style",
+    "labels_note": "working labels for the mock-ups only, NOT names: he crafts all names himself (his 3 Dec rule)"
    }
   }
  },
