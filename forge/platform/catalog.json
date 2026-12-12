@@ -71,8 +71,8 @@
         "slot": "main"
       },
       "art": {
-        "cover": "forge/platform/art/ff-cover-anim.webp",
-        "hero": "forge/platform/art/ff-hero-anim.webp",
+        "cover": "forge/platform/art/ff-cover-v06b.webp",
+        "hero": "forge/platform/art/ff-hero-v06c.webp",
         "accent": "#FF6BD6"
       },
       "builds": [
