@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-13 02:30 Melbourne · toy 0.2.6: the arena gets the Fatal Frenzy world skin
+- His note 01:46: 0.2.5 barely changed the arena; keep the idea (inside a building, huge stained glass window) but put the whole world skin on it, glow shining up from the bottom out the window, no skyline, noir-city stylisation.
+- Built: new arena module (render only): black deco hall, fluted pilasters with ziggurat capitals, brass trims, deco inlay floor; deco stained glass (sunburst arch, lozenges, jewel glass) lit from below by the drifting psychic glow; rain outside; bloom, shafts, floor reflection; dark side edges. Heat still turns it red.
+- Tests: all suites pass (keys 28, combos 26, tutorial 10, ass 13, rush 9, routes 16, mouse 20). Frame rate headless 55 to 59 (was 60): the live glow costs a little in software rendering; trimmed to pass. No separate reviewer.
+
 ## 2026-12-13 02:00 Melbourne · toy 0.2.5: mouse menus, heavy on Ctrl, noir metropolis arena
 - His asks 01:36 to 01:38: mouse hover + click on menus; heavy on Ctrl as well as E; arena with the noir metropolis vibe, psychic glow behind the stained glass, no cobwebs.
 - Built: every menu takes hover and click (shared action functions, so keys and mouse do the same thing). Heavy = Ctrl or E. Arena: glass window lit from behind by a drifting psychic glow in the abyss-city palette, deco towers through the glass, deco capitals, abyss glow under the floor, cobwebs removed.
