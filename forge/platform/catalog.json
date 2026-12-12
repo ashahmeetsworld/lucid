@@ -117,6 +117,13 @@
           "size": 927908,
           "sha256": "352f04b7c077a9ff504e8793150c720684f51fc53588c197b8ff602e46e411ba",
           "notes": "Sound v1.0 muted by default (missed his brief); new sounds coming the Scape way."
+        },
+        {
+          "version": "0.2.0",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.0/index.html",
+          "size": 971346,
+          "sha256": "6a5e198263b692c722131beb1abd37123c304773085b1f83b7f1438c1809f641",
+          "notes": "The Assassin joins: first of the nine, with her own moves, Ghost frenzy and Lights Out"
         }
       ]
     }
