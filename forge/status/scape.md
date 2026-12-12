@@ -404,3 +404,8 @@ For the A·M·W OS:
 - Proof: word check clean (no hidden-frame words, no reference titles), layout check clean, separate reviewer pass (18 findings, all fixed: 2 wrong speakers, quotes made word for word, captions, crops).
 - From now on: the Act 1 thread updates the booklet at every milestone (README-v0.5.md has the steps).
 - Found while shooting (for the Act 1 thread): dusk at the dam and at 19:03 on day 1 still render almost like midday.
+
+## 2026-12-12 · Scape Act 1 v0.27.2 (Act 1 thread)
+- Published v0.27.2 (artifact version 1797035541-a7df): crate thumps work at every tap speed and from every side; the dog and party follow the boy's footprints round water and hop over when cut off; water sound now comes from the new land's water (distance + pan); outland packs take 3 hits after the dam. His yes 12 Dec 10:58am AEDT.
+- Proof: bot 140/142 (2 known slow-start timing fails), real-key tests in games/scape/demo/v0.27-src/qa28/.
+- Sent him one discussion of all open talk items (petals -> lineage, pacing, Ranger intro, Kindlewick, Pinterest v1.1 picks, dungeon 2 pin). Waiting on his answers.
