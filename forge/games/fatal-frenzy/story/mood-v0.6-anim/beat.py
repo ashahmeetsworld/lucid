@@ -23,7 +23,9 @@ for f in range(N):
         r=np.roll(fr[:,:,0],-sp,axis=1); b=np.roll(fr[:,:,2],sp,axis=1)
         fr=np.stack([r,fr[:,:,1],b],-1)
     # one-beat invert
-    if f==beat: fr=255-fr
+    if f==beat:
+        lum=(fr[:,:,0]*0.3+fr[:,:,1]*0.59+fr[:,:,2]*0.11)
+        fr=np.clip(fr+(255-2*lum)[:,:,None],0,255)  # invert brightness, keep the blue hue
     # brief brightness kick right after the beat
     if 0<(f-beat)<4: fr=np.clip(fr*(1+0.25*e),0,255)
     frames.append(Image.fromarray(fr.astype(np.uint8)))
