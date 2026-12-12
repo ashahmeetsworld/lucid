@@ -448,3 +448,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Lampwright's gift = his pick (12 Dec): her winter order waiting on the shelf + one story of her young.
 - Ship to Lucid platform: requested (v0.30).
 - 12 Dec 2026 11:50pm AEDT · Lucid platform: `LIVE: scape 0.30 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit cd8a56e, 21.7 MB). Catalog's newest Scape build = 0.30, so Play opens v0.30.
+
+## 13 Dec 2026, 2:58am AEDT · Act 1 demo v0.31 (eps 17-21: Milestones 7 + 8, the whole Act 1 season)
+- Published (version 1797091112-8bb4). Src + FINAL.html: forge/games/scape/demo/v0.31-src/ (k44 dungeon 3 + witch joins, k45 papers, k46 tiny smugglers, k47 the port, k48 the crossing + End of Act 1).
+- All episode tests green (real keys, both branches where there's a choice); story + glitch/art checks run, fixes in. Booklet v0.9 (79 pp).
+- His calls 13 Dec: big city = rot rampant, city built against it; ferry = long journey (5 years older in Act 2); he leaves the ranch + boyhood.
+- Ship to Lucid platform: requested (v0.31). Next: final multi-playthrough weld pass.
