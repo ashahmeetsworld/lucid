@@ -5,6 +5,9 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
  await p.goto((process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'))+'');await p.waitForTimeout(400);
  const ev=(f,a)=>p.evaluate(f,a);
+ await p.evaluate(()=>{window.__pads=[{id:'test pad',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))}];navigator.getGamepads=()=>window.__pads;});
+ const padDown=i=>ev(i=>{window.__pads[0].buttons[i].pressed=true;},i),padUp=i=>ev(i=>{window.__pads[0].buttons[i].pressed=false;},i);
+ async function padTap(i){await padDown(i);await p.waitForTimeout(40);await padUp(i);await p.waitForTimeout(34);}
  const tick=()=>ev(()=>FF.state?FF.state.tick:0);
  async function frames(n){const t0=await tick();const w0=Date.now();while((await tick())<t0+n){if(Date.now()-w0>8000){console.log('frames timeout');break;}await p.waitForTimeout(8);}}
  async function setup(o,fn){await ev(([o,fn])=>{FF.start(o);FF.run(150);const S=FF.state;new Function('S',fn)(S);
@@ -55,9 +58,9 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  ok('↓ + Q (grey A) = ground wave, 6 damage',m.mvs[0]==='dspecA'&&Math.abs(t.hp-94)<0.01,{mvs:m.mvs,hp:t.hp});
  // grab beats block (2 players on one keyboard)
  const two={players:2,bots:0,seed:3,p1:'A',p2:'B'};
- await setup(two,near);await p.keyboard.down('Quote');await frames(4);await p.keyboard.down('ShiftLeft');await tap('Space');await frames(30);await p.keyboard.up('ShiftLeft');await p.keyboard.up('Quote');t=await F(1);m=await M();
+ await setup(two,near);await padDown(5);await frames(4);await p.keyboard.down('ShiftLeft');await tap('Space');await frames(30);await p.keyboard.up('ShiftLeft');await padUp(5);t=await F(1);m=await M();
  ok('Shift + Space = grab: goes through their block, 8 damage',m.mvs[0]==='grab'&&Math.abs(t.hp-92)<0.01,{mvs:m.mvs,hp:t.hp});
- await setup(two,near);await p.keyboard.down('KeyW');await p.keyboard.down('ShiftLeft');await tap('Space');await frames(30);await p.keyboard.up('ShiftLeft');await p.keyboard.up('KeyW');m=await M();
+ await setup(two,near);await p.keyboard.down('ArrowUp');await p.keyboard.down('ShiftLeft');await tap('Space');await frames(30);await p.keyboard.up('ShiftLeft');await p.keyboard.up('ArrowUp');m=await M();
  ok('hold up while grabbing = up throw',m.mvs[0]==='grab'&&m.minY1<-100,{peak:Math.round(m.minY1)});
  // dodges
  await setup(solo,'S.F[1].x=600');await p.keyboard.down('ShiftLeft');await frames(3);await tap('ArrowLeft');await frames(25);await p.keyboard.up('ShiftLeft');a=await F(0);m=await M();
@@ -67,11 +70,20 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  await setup(solo,'S.F[1].x=600');await tap('ArrowUp');await frames(12);await tap('ShiftLeft');await frames(5);m=await M();
  ok('Shift in the air = air dodge',m.dodge==='adodge',{st:m.dodge});
  // dodge really dodges: a heavy passes through a roll
- await setup(two,'S.F[1].x=S.F[0].x+60;S.F[0].face=1;S.F[1].face=-1');await tap('Period');await frames(4);await p.keyboard.down('ShiftLeft');await tap('KeyA');await frames(30);await p.keyboard.up('ShiftLeft');a=await F(0);
+ await setup(two,'S.F[1].x=S.F[0].x+60;S.F[0].face=1;S.F[1].face=-1');await padTap(3);await frames(4);await p.keyboard.down('ShiftLeft');await tap('ArrowLeft');await frames(30);await p.keyboard.up('ShiftLeft');a=await F(0);
  ok('a rolling fighter can\'t be hit',a.hp===100,{p1Hp:a.hp});
  // counter (grey B)
- await setup({players:2,bots:0,seed:3,p1:'B',p2:'A'},near);await p.keyboard.down('KeyS');await tap('KeyQ');await p.keyboard.up('KeyS');await frames(3);await tap('Comma');await frames(40);a=await F(0);t=await F(1);
+ await setup({players:2,bots:0,seed:3,p1:'B',p2:'A'},near);await p.keyboard.down('ArrowDown');await tap('KeyQ');await p.keyboard.up('ArrowDown');await frames(3);await padTap(2);await frames(40);a=await F(0);t=await F(1);
  ok('↓ + Q (grey B) = counter: they hit you, you hit back for 10',a.hp===100&&Math.abs(t.hp-90)<0.01,{p1Hp:a.hp,p2Hp:t.hp});
+ // one keyboard = one player; player 2 is a controller
+ await setup({players:2,bots:0,seed:3,p1:'A',p2:'B'},'S.F[1].x=S.F[0].x+400');let b0=await F(1);await p.keyboard.down('ArrowRight');await frames(20);await p.keyboard.up('ArrowRight');a=await F(0);let b1=await F(1);
+ ok('2 players: arrows move player 1 only',a.x>-300&&b1.x===b0.x,{p1x:a.x,p2before:b0.x,p2after:b1.x});
+ await padDown(15);await frames(20);await padUp(15);b1=await F(1);ok('player 2 moves with the controller',b1.x>b0.x+40,{p2x:b1.x});
+ await ev(()=>{FF.state.over=true;});await p.waitForTimeout(1200);await tap('Escape');await p.waitForTimeout(150);
+ let sl=await ev(()=>({scr:FF.screen,p2:FF.sel.p2on}));if(sl.p2)await padTap(1);await p.waitForTimeout(100);sl=await ev(()=>({scr:FF.screen,p2:FF.sel.p2on}));
+ await tap('Comma');await tap('Enter');await p.waitForTimeout(60);let sl2=await ev(()=>({scr:FF.screen,p2:FF.sel.p2on}));
+ await padTap(9);await p.waitForTimeout(80);let sl3=await ev(()=>({scr:FF.screen,p2:FF.sel.p2on}));
+ ok('fighter select: keys can\'t add a player 2, Start on a controller does',sl.scr==='select'&&!sl.p2&&!sl2.p2&&sl3.p2,{sl,sl2,sl3});
  // checker fixes: no jump-cancel off a blocked launcher; dodges need a breather; up special once per air trip
  const cf=await ev(()=>{const B=FF.B,o={};
    FF.start({players:2,bots:0,seed:3,p1:'A',p2:'B'});FF.run(150);let S=FF.state;S.F[1].x=S.F[0].x+70;S.F[0].face=1;S.F[1].face=-1;

@@ -5,6 +5,9 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
  await p.goto((process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'))+'');await p.waitForTimeout(400);
  const ev=(f,a)=>p.evaluate(f,a);
+ await p.evaluate(()=>{window.__pads=[{id:'test pad',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))}];navigator.getGamepads=()=>window.__pads;});
+ const padDown=i=>ev(i=>{window.__pads[0].buttons[i].pressed=true;},i),padUp=i=>ev(i=>{window.__pads[0].buttons[i].pressed=false;},i);
+ async function padTap(i){await padDown(i);await p.waitForTimeout(40);await padUp(i);await p.waitForTimeout(34);}
  const tick=()=>ev(()=>FF.state?FF.state.tick:0);
  async function frames(n){const t0=await tick();const w0=Date.now();while((await tick())<t0+n){if(Date.now()-w0>8000){console.log('frames timeout',await ev(()=>FF.screen));break;}await p.waitForTimeout(8);}}
  async function setup(o,fn){await ev(([o,fn])=>{FF.start(o);FF.run(150);const S=FF.state;new Function('S',fn)(S);},[o,fn||'']);}
@@ -51,7 +54,7 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  ok('special (Q) shot crosses the stage = 10 damage',Math.abs(t.hp-90)<0.01,{botHp:t.hp});
  // 9 block (2 players: P1 holds J, P2 attacks with comma)
  await setup({players:2,bots:0,seed:3,p1:'A',p2:'B'},'S.F[1].x=S.F[0].x+70;S.F[0].face=1;S.F[1].face=-1');
- await p.keyboard.down('ShiftLeft');await frames(4);await tap('Comma');await frames(25);a=await F(0);await p.keyboard.up('ShiftLeft');
+ await p.keyboard.down('ShiftLeft');await frames(4);await padTap(2);await frames(25);a=await F(0);await p.keyboard.up('ShiftLeft');
  ok('block (hold Shift) cuts a light hit by 80%',Math.abs(a.hp-99.2)<0.01,{p1Hp:a.hp});
  // 10 block crack after 2 s
  await setup({players:2,bots:0,seed:3},'');await p.keyboard.down('ShiftLeft');await frames(125);a=await F(0);await p.keyboard.up('ShiftLeft');

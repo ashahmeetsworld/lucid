@@ -21,7 +21,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    Saves: localStorage keys ff.settings and ff.stats only. No sound in v0.1 (real sound only, never code-made). */
 (()=>{
 'use strict';
-const VERSION='0.1.5';
+const VERSION='0.1.6';
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -428,10 +428,10 @@ function lucidUser(){try{const lp=window.lucidPlatform,u=lp&&(lp.user||(lp.getUs
 
 /* input */
 const keys=new Set();
-// P1 keys (his call 12 Dec 16:34): W jump, Space attack, E heavy, Q special, hold Shift block, Tab frenzy, double-tap A or D to dash.
-const K1={KeyA:B.L,KeyD:B.R,KeyW:B.JUMP,KeyS:B.DOWN,Space:B.LIGHT,KeyE:B.HEAVY,KeyQ:B.SPECIAL,ShiftLeft:B.BLOCK,Tab:B.FRENZY};
-const K2={ArrowLeft:B.L,ArrowRight:B.R,ArrowUp:B.JUMP,ArrowDown:B.DOWN,Comma:B.LIGHT,Period:B.HEAVY,Slash:B.SPECIAL,Quote:B.BLOCK,ShiftRight:B.DASH,Semicolon:B.FRENZY};
-const GAMEKEYS=new Set([...Object.keys(K1),...Object.keys(K2),'Space','Enter','Escape','Backspace','KeyP']);
+// One keyboard = one player, both hands (his call 12 Dec 17:02). Right hand: arrows move, jump, drop (WASD works too).
+// Left hand: Space attack, E heavy, Q special, hold Shift block, Tab frenzy. A second player joins with a controller.
+const K1={ArrowLeft:B.L,ArrowRight:B.R,ArrowUp:B.JUMP,ArrowDown:B.DOWN,KeyA:B.L,KeyD:B.R,KeyW:B.JUMP,KeyS:B.DOWN,Space:B.LIGHT,KeyE:B.HEAVY,KeyQ:B.SPECIAL,ShiftLeft:B.BLOCK,Tab:B.FRENZY};
+const GAMEKEYS=new Set([...Object.keys(K1),'Enter','Escape','Backspace','KeyP']);
 addEventListener('keydown',e=>{if(GAMEKEYS.has(e.code))e.preventDefault();keys.add(e.code);});
 addEventListener('keyup',e=>{keys.delete(e.code);});
 addEventListener('blur',()=>keys.clear());
@@ -443,9 +443,13 @@ function padBits(p){if(!p)return 0;let b=0;const ax=p.axes[0]||0,ay=p.axes[1]||0
   if(ax<-0.4||pb(p,14))b|=B.L;if(ax>0.4||pb(p,15))b|=B.R;if(ay>0.55||pb(p,13))b|=B.DOWN;if(ay<-0.6||pb(p,12))b|=B.JUMP;
   if(pb(p,0))b|=B.JUMP;if(pb(p,2))b|=B.LIGHT;if(pb(p,3))b|=B.HEAVY;if(pb(p,1))b|=B.SPECIAL;if(pb(p,6))b|=B.FRENZY;
   if(pb(p,5)||pb(p,7))b|=B.BLOCK;if(pb(p,4))b|=B.DASH;return b;}
+let p2Pad=-1; // the controller player 2 joined with (its gamepad index, so unplugging another pad doesn't swap them)
+function padIdxFor(slot,np){const P=pads();
+  if(slot===1){const k=p2Pad>=0?P.findIndex(q=>q.index===p2Pad):-1;if(k>=0)return k;return np===2&&P.length?P.length-1:-1;}
+  const skip=np===2?padIdxFor(1,np):-1;for(let i=0;i<P.length;i++)if(i!==skip)return i;return -1;}
 function humanInputs(n){const P=pads(),np=n||(S?S.opts.players:settings.players);
-  const a=keyBits(K1)|(np===1?keyBits(K2):0)|padBits(P[0]);
-  return np===2?[a,keyBits(K2)|padBits(P[1])]:[a];}
+  const a=keyBits(K1)|padBits(P[padIdxFor(0,np)]);
+  return np===2?[a,padBits(P[padIdxFor(1,np)])]:[a];}
 // menu input (edges)
 const U={up:1,down:2,left:4,right:8,ok:16,back:32,pause:64};
 let uPrev=0;
@@ -467,23 +471,27 @@ let showFps=Q.get('fps')==='1'||settings.fps;
 const ROSTER=[{k:'A',name:'GREY A',role:'RANGED'},{k:'B',name:'GREY B',role:'CLOSE'},null,null,null,null,null,null,null];
 const sel={cur:[0,1],pick:[null,null],p2on:false,row:0,cfg:0,prev:[0,0]};
 const M={up:1,down:2,left:4,right:8,ok:16,back:32};
-function selBits(i){let b=0;const k=c=>keys.has(c),P=pads()[i];
-  const arrows=()=>{if(k('ArrowUp'))b|=M.up;if(k('ArrowDown'))b|=M.down;if(k('ArrowLeft'))b|=M.left;if(k('ArrowRight'))b|=M.right;};
-  if(i===0){if(k('KeyW'))b|=M.up;if(k('KeyS'))b|=M.down;if(k('KeyA'))b|=M.left;if(k('KeyD'))b|=M.right;
-    if(k('Space')||k('Enter'))b|=M.ok;if(k('KeyE')||k('Escape')||k('Backspace'))b|=M.back;if(!sel.p2on)arrows();}
-  else{arrows();if(k('Comma'))b|=M.ok;if(k('Period'))b|=M.back;}
+function selBits(i){let b=0;const k=c=>keys.has(c),np=sel.p2on?2:1,P=pads()[padIdxFor(i,np)];
+  if(i===1&&!sel.p2on)return 0;
+  if(i===0){if(k('KeyW')||k('ArrowUp'))b|=M.up;if(k('KeyS')||k('ArrowDown'))b|=M.down;if(k('KeyA')||k('ArrowLeft'))b|=M.left;if(k('KeyD')||k('ArrowRight'))b|=M.right;
+    if(k('Space')||k('Enter'))b|=M.ok;if(k('KeyE')||k('Escape')||k('Backspace'))b|=M.back;}
   if(P){const ax=P.axes[0]||0,ay=P.axes[1]||0;if(ay<-0.6||pb(P,12))b|=M.up;if(ay>0.6||pb(P,13))b|=M.down;if(ax<-0.6||pb(P,14))b|=M.left;if(ax>0.6||pb(P,15))b|=M.right;if(pb(P,0))b|=M.ok;if(pb(P,1))b|=M.back;}
   return b;}
+let startPrev=[];
+function p2Join(i){const P=pads();p2Pad=P[i]?P[i].index:-1;sel.p2on=true;settings.players=2;fixCounts();sel.prev[1]=selBits(1);}
+function p2Leave(){sel.p2on=false;sel.pick[1]=null;p2Pad=-1;settings.players=1;fixCounts();}
 function selReady(){return !!sel.pick[0]&&(!sel.p2on||!!sel.pick[1])&&(1+(sel.p2on?1:0)+settings.bots)>=2;}
-function enterSelect(){screen='select';sel.row=0;sel.pick=[null,null];sel.cur=[settings.p1==='B'?1:0,settings.p2==='A'?0:1];sel.p2on=settings.players===2;sel.prev=[selBits(0),selBits(1)];}
+function enterSelect(){screen='select';sel.row=0;sel.pick=[null,null];sel.cur=[settings.p1==='B'?1:0,settings.p2==='A'?0:1];sel.p2on=settings.players===2&&pads().length>0;if(!sel.p2on){settings.players=1;fixCounts();}sel.prev=[selBits(0),selBits(1)];}
 function goFight(){settings.p1=sel.pick[0];settings.p2=sel.pick[1]||'B';settings.players=sel.p2on?2:1;fixCounts();save('ff.settings',settings);startMatch();}
 function tickSelect(){
+  // a second player joins by pressing Start on a controller
+  pads().forEach((P,i)=>{const st=pb(P,9);if(st&&!startPrev[i]&&!sel.p2on)p2Join(i);startPrev[i]=st;});
   for(const i of [0,1]){const b=selBits(i),e=b&~sel.prev[i];sel.prev[i]=b;if(!e)continue;
-    if(i===1&&!sel.p2on){if(e&M.ok){sel.p2on=true;settings.players=2;fixCounts();}continue;}
+    if(i===1&&!sel.p2on)continue;
     if(i===0&&sel.row===1){const items=3,ch_=(e&M.right)?1:(e&M.left)?-1:0;
       if(e&M.up){if(sel.cfg===0)sel.row=0;else sel.cfg--;}
       if(e&M.down)sel.cfg=Math.min(items-1,sel.cfg+1);
-      if(ch_){if(sel.cfg===0){sel.p2on=!sel.p2on;if(!sel.p2on)sel.pick[1]=null;settings.players=sel.p2on?2:1;fixCounts();}
+      if(ch_){if(sel.cfg===0){if(sel.p2on)p2Leave();else{const P=pads();if(P.length)p2Join(P.length-1);else toast={s:'PLUG IN A CONTROLLER FOR PLAYER 2',t:120};}}
         else if(sel.cfg===1){settings.bots+=ch_;fixCounts();}
         else{const L=['easy','normal','hard'];settings.level=L[(L.indexOf(settings.level)+ch_+3)%3];}
         save('ff.settings',settings);}
@@ -493,7 +501,7 @@ function tickSelect(){
     if(e&M.left)sel.cur[i]=(sel.cur[i]+8)%9;if(e&M.right)sel.cur[i]=(sel.cur[i]+1)%9;
     if(i===0&&(e&M.down)){sel.row=1;sel.cfg=0;}
     if(e&M.ok){if(!sel.pick[i]){const r=ROSTER[sel.cur[i]];if(r)sel.pick[i]=r.k;}else if(i===0&&selReady()){goFight();return;}}
-    if(e&M.back){if(sel.pick[i])sel.pick[i]=null;else if(i===0)screen='title';else{sel.p2on=false;settings.players=1;fixCounts();}}
+    if(e&M.back){if(sel.pick[i])sel.pick[i]=null;else if(i===0)screen='title';else p2Leave();}
   }
 }
 function startMatch(o){
@@ -981,10 +989,10 @@ function drawTitle(){
   // version + chips, bottom right
   const cy=ch-22;[RED,CREAM,'#b066ff'].forEach((c,k)=>{ctx.fillStyle=c;ctx.fillRect(cw-78+k*22,cy-12,18,12);});
   T('L—002 · TOY v'+VERSION,cw-90,cy,Math.min(13*u,cw/90),CREAM,'right',false);
-  T('W/S choose · Space or Enter pick',16,ch-14,Math.min(13*u,cw/90),'#aaa','left',false);
-  if(toast){ctx.globalAlpha=Math.min(1,toast.t/20);ctx.fillStyle=INK;const w=Math.min(640,cw*0.8);ctx.fillRect(cw/2-w/2,ch/2-28,w,46);ctx.strokeStyle=RED;ctx.lineWidth=3;ctx.strokeRect(cw/2-w/2,ch/2-28,w,46);T(toast.s,cw/2,ch/2+3,Math.min(18*u,cw/40),CREAM,'center');ctx.globalAlpha=1;}
+  T('↑ ↓ choose · Space or Enter pick',16,ch-14,Math.min(13*u,cw/90),'#aaa','left',false);
 }
 function botKinds(){const p1=sel.pick[0]||settings.p1;const a=[];for(let i=0;i<settings.bots;i++)a.push(i%2===0?(p1==='A'?'B':'A'):p1);return a;}
+function drawToast(){if(!toast)return;screenXf();const u=UIS();ctx.globalAlpha=Math.min(1,toast.t/20);ctx.fillStyle=INK;const w=Math.min(640,cw*0.8);ctx.fillRect(cw/2-w/2,ch/2-28,w,46);ctx.strokeStyle=RED;ctx.lineWidth=3;ctx.strokeRect(cw/2-w/2,ch/2-28,w,46);T(toast.s,cw/2,ch/2+3,Math.min(18*u,cw/40),CREAM,'center');ctx.globalAlpha=1;}
 function drawSelect(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);const u=UIS(),t=performance.now()/1000;
   ctx.fillStyle=RED;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(cw,0);ctx.lineTo(cw,ch*0.1);ctx.lineTo(0,ch*0.13);ctx.fill();
@@ -1016,7 +1024,7 @@ function drawSelect(){
   const pw=Math.min(250*u,(cw*0.62-gap*3)/4),ph=Math.min(ch*0.36,pw*1.15),py=ch-ph-ch*0.05,px0=cw*0.03;
   slots.slice(0,4).forEach((sl,i)=>{const x=px0+i*(pw+gap);ctx.fillStyle='#16161a';ctx.fillRect(x,py,pw,ph);ctx.fillStyle=sl.c;ctx.fillRect(x,py,pw,6);
     T(sl.t,x+12,py+30,Math.min(20*u,pw/9),sl.c,'left');
-    if(sl.k===undefined&&!sl.cpu){T(i===1?'PRESS , TO JOIN':'',x+pw/2,py+ph*0.55,Math.min(15*u,pw/12),(t*2|0)%2?CREAM:'#777','center');return;}
+    if(sl.k===undefined&&!sl.cpu){if(i===1){const fs=Math.min(15*u,pw/12),c=(t*2|0)%2?CREAM:'#777';T('CONTROLLER',x+pw/2,py+ph*0.5,fs,c,'center');T('PRESS START',x+pw/2,py+ph*0.5+fs*1.4,fs,c,'center');}return;}
     if(sl.k){drawMini(sl.k,sl.c,x+pw/2,py+ph*0.78,ph/170,false);T(sl.k==='A'?'GREY A':'GREY B',x+pw/2,py+ph*0.93,Math.min(16*u,pw/11),CREAM,'center');}
     else T('CHOOSING…',x+pw/2,py+ph*0.55,Math.min(16*u,pw/11),'#777','center');
     if(sl.cpu)T(settings.level.toUpperCase(),x+pw-12,py+30,Math.min(12*u,pw/14),'#888','right',false);});
@@ -1026,7 +1034,7 @@ function drawSelect(){
   items.forEach(([l,v],i)=>{const y=cy+rh*(i+0.95),on=sel.row===1&&sel.cfg===i,lock=i>2;
     if(on){ctx.fillStyle=RED;ctx.fillRect(cx,y-rh*0.7,cwd,rh*0.92);}
     T(l,cx+14,y,Math.min(17*u,rh*0.48),lock?'#555':(on?INK:CREAM),'left');T((on?'◂ ':'')+v+(on?' ▸':''),cx+cwd-14,y,Math.min(16*u,rh*0.45),lock?'#555':(on?INK:'#aaa'),'right',false);});
-  T(sel.row===1?'W/S choose · A/D change · W at the top goes back up':'A/D choose · Space pick · E undo · S for bots and options',cw*0.03,py-14,Math.min(13*u,cw/95),'#77777e','left',false);
+  T(sel.row===1?'↑ ↓ choose · ← → change · ↑ at the top goes back up':'← → choose · Space pick · E undo · ↓ for bots and options · player 2: Start on a controller',cw*0.03,py-14,Math.min(13*u,cw/95),'#77777e','left',false);
   if(selReady()){const a=0.88+0.12*Math.sin(t*6),y=top+hgt*0.66;ctx.save();ctx.translate(cw/2,y);ctx.rotate(-0.02);
     ctx.fillStyle='rgba(224,22,43,'+a+')';ctx.fillRect(-cw/2-20,-34*u,cw+40,60*u);
     T('FIGHT!',-cw*0.18,14*u,Math.min(52*u,cw/16),CREAM,'center');T('PRESS SPACE OR ENTER',cw*0.14,8*u,Math.min(20*u,cw/40),INK,'center');ctx.restore();}
@@ -1037,19 +1045,19 @@ function drawSettings(){
   const it=[['SCREEN SHAKE',settings.shake?'ON':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.12);
   it.forEach(([l,v],i)=>{const y=ch*0.32+i*rh,on=i===setI;if(on){ctx.fillStyle=RED;ctx.fillRect(cw*0.06-14,y-rh*0.66,Math.min(620*u,cw*0.7),rh*0.84);}
     T(l,cw*0.06,y,Math.min(30*u,rh*0.5),on?INK:CREAM,'left');if(v)T(v,cw*0.06+Math.min(560*u,cw*0.62),y,Math.min(22*u,rh*0.4),on?INK:'#aaa','right',false);});
-  T('W/S choose · A/D or Space change · Esc back',cw*0.06,ch-24,Math.min(13*u,cw/90),'#77777e','left',false);
+  T('↑ ↓ choose · ← → or Space change · Esc back',cw*0.06,ch-24,Math.min(13*u,cw/90),'#77777e','left',false);
 }
 function drawControls(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);ctx.fillStyle=RED;ctx.fillRect(0,0,cw,8);
   T('CONTROLS',cw*0.06,ch*0.13,Math.min(80,cw/12),CREAM,'left');
-  const rows=[['','SOLO (TWO HANDS)','P1 (SHARED KEYBOARD)','PAD'],['Move','← → (or A D)','A / D','Stick or d-pad'],['Jump (twice in air)','↑ (or W)','W','A'],['Drop through','↓ (or S)','S','Down'],
+  const rows=[['','KEYBOARD (BOTH HANDS)','OR WITH WASD','CONTROLLER'],['Move','← →','A D','Stick or d-pad'],['Jump (twice in air)','↑','W','A (or stick up)'],['Drop through','↓','S','Down'],
     ['Attack (x3 to chain)','Space','Space','X'],['Heavy','E','E','Y'],['Special (your fighter)','Q','Q','B'],['Block (hold)','Shift','Shift','RB'],['FRENZY when full','Tab','Tab','LT'],
-    ['Aim any of the three','hold ↑ ↓ ← → as you press','same with W A S D','stick'],['Launch and chase','↑+E, jump, Space','W+E, jump, Space','up+Y, A, X'],['Any hit into your special','then Q','then Q','then B'],
+    ['Aim any of the three','hold ↑ ↓ ← → as you press','hold W A S D','stick'],['Launch and chase','↑+E, jump, Space','W+E, jump, Space','up+Y, A, X'],['Any hit into your special','then Q','then Q','then B'],
     ['Grab / throw','Shift + Space, hold a way','Shift + Space','RB + X'],['Dodge','Shift + ← → ↓, Shift in the air','Shift + A D S','RB + stick'],['Dash','tap ← or → twice','tap A or D twice','LB'],['Pause','Esc','Esc','Start']];
   const cx=[cw*0.05,cw*0.29,cw*0.53,cw*0.77],rh=Math.min(40*UIS(),(ch*0.68)/rows.length);
   rows.forEach((r,i)=>r.forEach((c,j)=>T(c,cx[j],ch*0.22+i*rh,Math.min((i===0?14:18)*UIS(),rh*0.5,cw/72),i===0?RED:(j===0?'#aaa':CREAM),'left',i===0)));
   const fz=Math.min(14*UIS(),cw/72),fy=ch*0.22+rows.length*rh+8;
-  ['Drain their bar, then knock them off. 3 lives, 3 minutes. P2 on a shared keyboard: arrows, , . / \' ; and right Shift.','In frenzy, land your special on a BROKEN fighter for a finisher.','SPACE / ENTER / Esc to go back'].forEach((l,i)=>T(l,cw*0.06,fy+i*fz*1.6,fz,i===2?CREAM:'#8a8a90','left',false));
+  ['Drain their bar, then knock them off. 3 lives, 3 minutes. One keyboard is one player: a second player plugs in a controller and presses Start.','In frenzy, land your special on a BROKEN fighter for a finisher.','SPACE / ENTER / Esc to go back'].forEach((l,i)=>T(l,cw*0.06,fy+i*fz*1.6,fz,i===2?CREAM:'#8a8a90','left',false));
 }
 function drawPause(){screenXf();ctx.fillStyle='rgba(10,10,11,0.75)';ctx.fillRect(0,0,cw,ch);
   T('PAUSED',cw/2,ch*0.32,Math.min(90,cw/10),CREAM,'center');
@@ -1069,6 +1077,7 @@ let fpsN=0,fpsT=performance.now(),fps=60;
 function render(){
   fpsN++;const now=performance.now();if(now-fpsT>=1000){fps=Math.round(fpsN*1000/(now-fpsT));fpsN=0;fpsT=now;FF.fps=fps;}
   if(screen==='title')drawTitle();else if(screen==='select')drawSelect();else if(screen==='settings')drawSettings();else if(screen==='controls')drawControls();
+  if(screen==='title'||screen==='select')drawToast();
   else if(S){
     {camUpdate();
       shx=shy=0;if(fx.shakeT>0){const a=fx.shake*(fx.shakeT/fx.shakeMax);shx=(Math.random()-0.5)*2*a;shy=(Math.random()-0.5)*2*a;}
@@ -1088,7 +1097,7 @@ function frame(now){acc+=Math.min(250,now-last);last=now;let n=0;while(acc>=DT&&
 
 /* ---------- test and network hooks ---------- */
 const FF=window.FF={version:VERSION,B,MOVES,fps:60,fx,
-  get state(){return S;},get screen(){return screen;},get settings(){return settings;},
+  get state(){return S;},get sel(){return sel;},get screen(){return screen;},get settings(){return settings;},
   start(o){return startMatch(o);},
   /* run n frames at full speed. ins = array of input bitmasks per human slot (held the whole time) */
   run(n,ins){for(let i=0;i<n&&S&&!S.over;i++){simStep(ins||[0,0]);fx.update();}if(S&&S.over&&screen==='play'){endMatch();screen='results';}return S;},

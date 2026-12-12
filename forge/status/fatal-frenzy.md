@@ -4,6 +4,18 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 17:10 AEDT · Fatal Frenzy · toy 0.1.6 · one keyboard, one player
+
+Done:
+- His call: one keyboard is one player, both hands (arrows on the right, Space E Q Shift Tab on the left; WASD also works). The shared-keyboard player 2 is gone. A second player joins by pressing Start on a controller.
+- Proof: 28 + 26 real-key tests (player 2 driven through a controller), 45 bot matches clean, checker PASS. Lucid 0.1.6, toy link, deck v1.13.
+
+Open asks for him: which of the 7 new archetypes stand out.
+
+For the A·M·W OS / Control Room: Fatal Frenzy is now one player per keyboard; local multiplayer means controllers (deck v1.13, 12 Dec). Lucid platform note: online play becomes the main way two keyboard players meet.
+
+---
+
 ## 2026-12-12 17:05 AEDT · Fatal Frenzy · toy 0.1.5 · the combo layout
 
 Done:

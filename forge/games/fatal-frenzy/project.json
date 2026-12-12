@@ -324,8 +324,13 @@
       "map_v0_1_5": {
         "tag": "his words 12 Dec 16:39 + his OK on the combo layout",
         "solo": "two hands: arrows (or WASD) move/jump/drop; Space attack, E heavy, Q special, Shift block, Tab frenzy",
-        "shared_keyboard": "P1 WASD + Space/E/Q/Shift/Tab; P2 arrows + , . / ' ; right Shift",
+        "shared_keyboard": "REMOVED 12 Dec 17:02 (his call)",
         "pad": "stick (up jumps too), A jump, X attack, Y heavy, B special, RB block, LB dash, LT frenzy"
+      },
+      "one_keyboard_one_player": {
+        "tag": "his words 12 Dec 2026 17:02",
+        "call": "One keyboard = one player, both hands. A second player on the same computer brings a controller (controllers properly later). Online later on the Lucid platform.",
+        "built": "toy 0.1.6"
       }
     },
     "momentum": {
@@ -496,11 +501,11 @@
     }
   ],
   "toy": {
-    "version": "0.1.5",
+    "version": "0.1.6",
     "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
-    "tests": "toy/v0.1/tests/keys.js (28) + combos.js (23 real-key combo tests) + soak.js (45 bot matches)",
+    "tests": "toy/v0.1/tests/keys.js (28) + combos.js (26) + soak.js (45 bot matches)",
     "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
-    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.5/index.html",
-    "checker": "0.1.5 combo system: round 1 FAIL (double up-special, blocked jump-cancel, endless dodges, cancel off a jump-less air, respawn flags) fixed and re-tested"
+    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.6/index.html",
+    "checker": "0.1.6 one keyboard one player: PASS after 2 small fixes"
   }
 }
