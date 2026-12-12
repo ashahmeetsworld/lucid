@@ -66,3 +66,6 @@ Board is now `big-picture-board-v1.2.png` (12 sections). Sections that changed:
 - 12 Heroes + kit: n88, n65, n86, n27 (+ p42, p52, p15, p25, p33).
 - Moves: n36 havens > ranch; n77 stays ranch; n80 creatures > outlands; n46, n15 going down > outlands; n70 stays outlands; n58 outlands; n53 city > coast; n12 havens > city; n82 world > havens; n9 going down kept (dungeon hall); n71 outlands > going down; n13, n50, n78 > rooms inside; n47, n63 stay outlands.
 Sections listed above under "What the new pins mean" are superseded where they differ from this.
+
+## v1.3 (12 Dec 2026, his ask: "consolidate it all into dungeons, but have them ordered in a way that makes them consolidated")
+Board `big-picture-board-v1.3.png`: sections 8-11 merged into one **8 · Dungeons**, in the order you meet them: a · the way in (earthly to strange) > b · inside, shallow to deep > c · the other side > d · who you fight. Heroes + kit is now 9.
