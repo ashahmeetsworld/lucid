@@ -1,0 +1,94 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1536" height="864"></canvas>
+<script>
+let s=42;function R(){s=(s*16807)%2147483647;return (s-1)/2147483646}
+const rr=(a,b)=>a+R()*(b-a);
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1536,H=864;
+function sides(p,ox=0,oy=0){const m=p.length/2;x.beginPath();x.moveTo(p[0][0]+ox,p[0][1]+oy);for(let i=1;i<m;i++)x.lineTo(p[i][0]+ox,p[i][1]+oy);x.moveTo(p[m][0]+ox,p[m][1]+oy);for(let i=m+1;i<p.length;i++)x.lineTo(p[i][0]+ox,p[i][1]+oy);}
+function path(p){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(const q of p)x.lineTo(q[0],q[1]);x.closePath();}
+const HZ=H*0.60; // where the city meets the broken street
+// ---- sky: deep indigo, a little lighter toward the glow
+let g=x.createLinearGradient(0,0,0,HZ);g.addColorStop(0,'#120c4a');g.addColorStop(0.4,'#2b2a9e');g.addColorStop(0.75,'#3d6ee8');g.addColorStop(1,'#5fd8ff');
+x.fillStyle=g;x.fillRect(0,0,W,HZ+40);
+// stars, sparse
+for(let i=0;i<70;i++){x.fillStyle=`rgba(200,215,255,${rr(0.2,0.6)})`;x.fillRect(rr(0,W),rr(0,HZ*0.4),3,3);}
+x.save();x.globalCompositeOperation='lighter';x.filter='blur(70px)';
+for(const [cx,cy,rx,ry,col] of [[W*0.15,HZ*0.75,260,120,'rgba(255,60,190,0.35)'],[W*0.45,HZ*0.85,300,110,'rgba(255,220,80,0.22)'],[W*0.78,HZ*0.7,280,130,'rgba(255,70,200,0.30)'],[W*0.6,HZ*0.5,320,140,'rgba(60,230,255,0.25)'],[W*0.3,HZ*0.45,240,120,'rgba(140,80,255,0.35)']]){x.fillStyle=col;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,6.3);x.fill();}
+x.restore();
+// ---- searchlights
+function beam(bx,by,ang,w,a){x.save();x.translate(bx,by);x.rotate(ang);let bg=x.createLinearGradient(0,0,0,-H*1.3);bg.addColorStop(0,`rgba(170,200,255,${a})`);bg.addColorStop(1,'rgba(170,200,255,0)');
+  x.fillStyle=bg;x.beginPath();x.moveTo(-6,0);x.lineTo(6,0);x.lineTo(w,-H*1.3);x.lineTo(-w,-H*1.3);x.closePath();x.fill();x.restore();}
+x.save();x.globalCompositeOperation='lighter';
+beam(W*0.30,HZ*0.62,-0.42,70,0.22);beam(W*0.47,HZ*0.48,0.10,60,0.18);beam(W*0.70,HZ*0.58,0.38,80,0.22);beam(W*0.86,HZ*0.7,-0.18,50,0.14);beam(W*0.12,HZ*0.75,0.25,50,0.12);
+x.restore();
+// ---- deco towers in fogged layers
+function tower(tx,tw,top,base,fog,amber){
+  const col=`rgb(${6+fog*22|0},${5+fog*18|0},${18+fog*60|0})`;
+  const sp=[[0.58,top-tw*rr(0.9,1.6)],[0.38,top-tw*rr(0.45,0.7)],[0.18,top-tw*rr(0.12,0.25)],[0,top]];
+  for(const [ins,ty] of sp){x.fillStyle=col;x.fillRect(tx+tw*ins/2,ty,tw*(1-ins),base-ty);}
+  const st=sp[0][1];x.fillStyle=col;x.beginPath();x.moveTo(tx+tw/2-4,st);x.lineTo(tx+tw/2,st-tw*rr(0.6,1.4));x.lineTo(tx+tw/2+4,st);x.fill();
+  // vertical ribs (shadowed) and the fog glow climbing the base
+  for(let rx=tx+tw*0.1;rx<tx+tw*0.92;rx+=tw/6){x.fillStyle=`rgba(0,0,0,${0.25-fog*0.15})`;x.fillRect(rx,top,3,base-top);}
+  let fg=x.createLinearGradient(0,base,0,base-(base-top)*0.55);fg.addColorStop(0,`rgba(90,230,255,${0.45-fog*0.25})`);fg.addColorStop(1,'rgba(90,230,255,0)');x.fillStyle=fg;x.fillRect(tx,top,tw,base-top);
+  // rim from the glow on the edges
+  let rg=x.createLinearGradient(0,base,0,base-(base-top)*0.4);rg.addColorStop(0,`rgba(170,245,255,${0.8-fog*0.4})`);rg.addColorStop(1,'rgba(170,245,255,0)');x.fillStyle=rg;x.fillRect(tx,top,3,base-top);x.fillRect(tx+tw-3,top,3,base-top);
+  // amber windows in a grid, lit at random
+  if(amber>0){for(let wy=top+12;wy<base-20;wy+=12)for(let wx=tx+tw*0.12;wx<tx+tw*0.86;wx+=10){if(R()<amber){x.fillStyle=R()<0.3?'#ffe75a':(R()<0.5?'#ffb347':'#7fe8ff');x.globalAlpha=1-fog*0.5;x.fillRect(wx|0,wy|0,4,6);x.globalAlpha=1;}}}
+  // red warning light
+  if(R()<0.6){x.fillStyle='#ff3040';x.fillRect(tx+tw/2-2,st-tw*0.3,4,4);}
+  // a neon sign now and then
+  if(R()<0.18&&fog<0.6){x.fillStyle='#ff4f9a';x.fillRect(tx+tw*0.2,top+rr(20,80),tw*0.5,5);}
+}
+let GAP=[0.1,0.8];function layer(fog,n,wmin,wmax,tmin,tmax,base,amber){const xs=[];let tx=rr(-60,0);while(tx<W){const tw=rr(wmin,wmax);xs.push([tx,tw]);tx+=tw+rr(wmin*GAP[0],wmin*GAP[1]);}
+  for(const [tx,tw] of xs)tower(tx,tw,rr(tmin,tmax),base,fog,amber);
+  // fog wash over the layer, thicker low down
+  let fw=x.createLinearGradient(0,base-260,0,base);fw.addColorStop(0,'rgba(60,120,255,0)');fw.addColorStop(1,`rgba(80,200,255,${0.22*fog+0.06})`);x.fillStyle=fw;x.fillRect(0,base-260,W,260);}
+GAP=[0.0,0.4];layer(1.0,0,26,54,HZ*0.50,HZ*0.78,HZ+10,0.10);
+GAP=[0.3,1.2];layer(0.75,0,40,80,HZ*0.35,HZ*0.62,HZ+10,0.14);
+GAP=[0.8,2.0];layer(0.45,0,60,110,HZ*0.22,HZ*0.48,HZ+10,0.16);
+// skybridges with lit undersides
+for(const [y,a,b] of [[HZ*0.62,W*0.18,W*0.52],[HZ*0.50,W*0.58,W*0.9],[HZ*0.78,W*0.05,W*0.36]]){x.fillStyle='#0a1222';x.fillRect(a,y,b-a,9);x.fillStyle='rgba(150,240,255,0.9)';x.fillRect(a,y+9,b-a,3);x.fillStyle='rgba(255,230,120,0.8)';for(let k=a+8;k<b-8;k+=16)x.fillRect(k,y+3,5,3);}
+GAP=[1.6,3.2];layer(0.12,0,90,150,HZ*0.12,HZ*0.30,HZ+10,0.12);
+// heavy glow band where city meets the cracks
+x.save();x.globalCompositeOperation='lighter';let gb=x.createLinearGradient(0,HZ-120,0,HZ+30);gb.addColorStop(0,'rgba(80,210,255,0)');gb.addColorStop(1,'rgba(110,235,255,0.6)');x.fillStyle=gb;x.fillRect(0,HZ-120,W,150);x.restore();
+// psychedelic streaks in the glow and the upper sky (the sky-eye palette)
+x.save();x.globalCompositeOperation='lighter';x.filter='blur(3px)';
+for(let i=0;i<70;i++){const y=R()<0.7?rr(HZ-110,HZ-5):rr(0,HZ*0.18);const px=rr(-50,W);const L=rr(60,220);const cols=['rgba(255,60,190,','rgba(255,230,90,','rgba(120,240,255,','rgba(170,90,255,'];
+  x.strokeStyle=cols[Math.floor(R()*4)]+rr(0.25,0.55)+')';x.lineWidth=rr(3,9);x.beginPath();x.moveTo(px,y);x.bezierCurveTo(px+L*0.3,y-rr(-14,14),px+L*0.6,y+rr(-14,14),px+L,y+rr(-8,8));x.stroke();}
+x.restore();
+// ---- the broken street: black rock slabs split by wide glowing chasms
+x.fillStyle='#0b0c11';x.fillRect(0,HZ,W,H-HZ);
+// slab texture: faint lighter top faces
+for(let i=0;i<160;i++){const py=rr(HZ,H),t=(py-HZ)/(H-HZ),px=rr(-40,W),w=rr(30,220)*(0.3+t),h=rr(4,26)*(0.3+t);x.fillStyle=`rgba(${34+t*10|0},${38+t*12|0},${52+t*14|0},${rr(0.5,0.9)})`;x.beginPath();x.moveTo(px,py);x.lineTo(px+w,py+rr(-6,6));x.lineTo(px+w-rr(5,20),py+h);x.lineTo(px+rr(0,15),py+h);x.fill();}
+// chasm polygons (perspective: narrow far, wide near)
+function chasm(xf,xn,wf,wn,wig){const L=[],Rr=[];const N=22;for(let i=0;i<=N;i++){const t=i/N;const y=HZ+(H-HZ)*t;const cx=xf+(xn-xf)*t+Math.sin(t*7+wig)*30*t;const w=wf+(wn-wf)*t*t;
+  L.push([cx-w*rr(0.6,1.3),y]);Rr.push([cx+w*rr(0.6,1.3),y]);}return L.concat(Rr.reverse());}
+const CH=[chasm(W*0.50,W*0.36,14,330,1),chasm(W*0.28,W*0.0,6,170,2),chasm(W*0.76,W*1.0,6,170,3),chasm(W*0.62,W*0.70,3,60,4),chasm(W*0.15,W*-0.1,3,70,5)];
+// outer glow first
+x.save();x.globalCompositeOperation='lighter';x.filter='blur(36px)';for(const p of CH){path(p);x.fillStyle='rgba(80,220,255,0.75)';x.fill();}x.filter='blur(90px)';for(const p of CH){path(p);x.fillStyle='rgba(120,120,255,0.45)';x.fill();}x.restore();
+// chasm body: deep at the walls, hot core
+for(const p of CH){x.save();path(p);x.clip();
+  let cg=x.createLinearGradient(0,HZ,0,H);cg.addColorStop(0,'#e8ffff');cg.addColorStop(0.3,'#6ff0ff');cg.addColorStop(1,'#2f6dff');x.fillStyle=cg;x.fillRect(0,HZ,W,H-HZ);
+  // dark rock walls inside, jagged shelves
+  for(let i=0;i<26;i++){const px=rr(0,W),py=rr(HZ,H);x.fillStyle=`rgba(10,10,60,${rr(0.5,0.9)})`;x.beginPath();x.moveTo(px,py);x.lineTo(px+rr(-60,60),py+rr(10,60));x.lineTo(px+rr(-30,30),py+rr(30,90));x.fill();}
+  // white-hot core line
+  x.globalCompositeOperation='lighter';x.filter='blur(5px)';x.strokeStyle='rgba(255,255,255,0.9)';x.lineWidth=7;x.beginPath();const m=p.length/2;for(let i=0;i<m;i++){const a=p[i],b=p[p.length-1-i];x.lineTo((a[0]+b[0])/2,(a[1]+b[1])/2);}x.stroke();
+  x.restore();
+  // prismatic fringe on the lips: thin magenta / gold / violet
+  x.save();x.globalCompositeOperation='lighter';x.lineWidth=4;
+  for(const [col,o] of [['rgba(255,60,190,0.95)',-6],['rgba(255,235,80,0.85)',-2],['rgba(255,150,230,0.6)',2],['rgba(170,90,255,0.9)',6]]){x.strokeStyle=col;sides(p,o,-2);x.stroke();}
+  x.restore();
+  // lit rock lip
+  x.strokeStyle='rgba(180,250,255,0.95)';x.lineWidth=3;sides(p);x.stroke();
+}
+// rising energy wisps
+x.save();x.globalCompositeOperation='lighter';x.filter='blur(10px)';
+for(let i=0;i<14;i++){const p=CH[Math.floor(R()*3)];const q=p[Math.floor(R()*p.length)];let px=q[0],py=q[1];x.strokeStyle=`rgba(${R()<0.15?'255,80,200':'100,230,255'},${rr(0.2,0.45)})`;x.lineWidth=rr(5,12);x.beginPath();x.moveTo(px,py);for(let k=0;k<6;k++){px+=Math.sin(k*0.8+i)*18;py-=rr(20,50);x.lineTo(px,py);}x.stroke();}
+x.restore();
+// floating debris (psychic lift)
+for(let i=0;i<22;i++){const px=rr(W*0.05,W*0.95),py=rr(HZ*0.75,HZ+H*0.12),w=rr(8,30),h=rr(6,16);x.fillStyle='#08090d';x.beginPath();x.moveTo(px,py);x.lineTo(px+w,py+rr(-3,3));x.lineTo(px+w*0.8,py+h);x.lineTo(px+w*0.15,py+h);x.fill();x.fillStyle='rgba(160,245,255,0.95)';x.fillRect(px+w*0.15,py+h-2,w*0.65,3);}
+// rain, light
+x.strokeStyle='rgba(200,230,255,0.13)';x.lineWidth=2;for(let i=0;i<120;i++){const a=rr(0,W),b=rr(0,H),l=rr(18,34);x.beginPath();x.moveTo(a,b);x.lineTo(a-l*0.2,b+l);x.stroke();}
+// vignette
+let vg=x.createRadialGradient(W*0.5,H*0.6,H*0.35,W*0.5,H*0.6,H*1.1);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.6)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+document.title='done';
+</script></body></html>
