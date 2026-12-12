@@ -68,6 +68,13 @@
           "size": 50827,
           "sha256": "cd2fa7a6c6c72014e8dac5ec6035eb23cb6c490a7eb79569a84a58fead3adc25",
           "notes": "Toy 0.1.1: his key map. Space jump, Q light, E heavy, F special, Shift dash, Tab block, E+F frenzy."
+        },
+        {
+          "version": "0.1.2",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.2/index.html",
+          "size": 51375,
+          "sha256": "d8ba4589050e435ca6beacd1a16db8b9599412779c69833c8411db5088ab4e09",
+          "notes": "Toy 0.1.2: his keys (Space jump, Q light, E heavy, Tab special, hold Shift block, double-tap dash, Q+E frenzy, Q Q E combo). Fight never pauses; effects build."
         }
       ]
     }
