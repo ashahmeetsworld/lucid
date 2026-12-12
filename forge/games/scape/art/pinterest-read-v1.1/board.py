@@ -1,4 +1,4 @@
-# Scape big-picture board v1.4 (12 Dec 2026). Run from this folder.
+# Scape big-picture board v1.5 (12 Dec 2026). Run from this folder.
 from PIL import Image, ImageDraw, ImageFont
 F='/usr/share/fonts/truetype/dejavu/DejaVuSans'
 fH=ImageFont.truetype(F+'-Bold.ttf',30); fS=ImageFont.truetype(F+'.ttf',19); fN=ImageFont.truetype(F+'-Bold.ttf',15); fT=ImageFont.truetype(F+'-Bold.ttf',44); fT2=ImageFont.truetype(F+'.ttf',20); fN2=ImageFont.truetype(F+'-Bold.ttf',24)
@@ -20,8 +20,8 @@ def new(n):
     return im
 S=[
 ("1 · THE WHOLE WORLD","Patchwork land, one landmark per region. (No new pins here.)",[1,4,7,2,8,6],[]),
-("2 · THE RANCH + HOME COUNTRY","Gold and green. NEW: a cabin by the pond at night, ivy cottages by a creek, a round stone cottage, an autumn caravan by the water.",[10,14,59,5,47,54,30,12],[36,73,74,77,24]),
-("3 · THE OUTLANDS","NEW: waterfalls and pools, a stone bridge, a toad shrine in a red swamp, a shrine gate at a pond, rune stones and a glowing stone circle, wild graveyards, a statue fountain on a hill, a lonely bus stop in the woods.",[13,31,29,11,18,57,38,39],[1,3,4,33,47,63,70,46,15,58,80]),
+("2 · THE RANCH + HOME COUNTRY","Gold and green. NEW: a cabin by the pond at night, ivy cottages by a creek, a round stone cottage.",[10,14,59,5,47,54,30,12],[36,73,74,77]),
+("3 · THE OUTLANDS","NEW: waterfalls and pools, a stone bridge, an autumn caravan camp by the water, a toad shrine in a red swamp, a shrine gate at a pond, rune stones and a glowing stone circle, wild graveyards, a statue fountain on a hill, a lonely bus stop in the woods.",[13,31,29,11,18,57,38,39],[1,3,4,24,33,47,63,70,46,15,58,80]),
 ("4 · NEW · THE COAST + PORT TOWN","Canals and docks, a tall ship at a stone quay, a stilt house over shallow sea, a shop among palms and starfish.",[],[2,44,55,75,53]),
 ("5 · HAVENS · village scale","NEW: a dark village square under lamps, a grand manor, a red-brick hall, a moonlit courtyard fountain, a snowy night street, a cat on a shop sign, a floating workshop.",[9,21,45,46,43,41,22,19],[69,59,56,5,37,79,82]),
 ("6 · THE BIG CITY · scale jump","NEW: stacked cartoon market streets, a neon gate street, corner shops and a hotel glowing at night, a train crossing, a tower in the clouds, a carnival mouth, flying over rooftops.",[16,20,53,50,49,60],[10,11,12,6,42,38,81,17,8,83]),
@@ -44,7 +44,7 @@ for t,c,o,nw in S:
 H=200+sum(95+len(l)*(TH+PAD)+30 for _,_,l in rows)+60
 B=Image.new('RGB',(W,H),(17,16,22)); d=ImageDraw.Draw(B)
 d.text((M,40),"SCAPE · the whole Pinterest board, read as one world",font=fT,fill=(245,232,200))
-d.text((M,100),"pinterest-read v1.4 · 12 Dec 2026 · 150 pins (61 from v1.0 + 89 new) · grouped by where they live in the game",font=fT2,fill=(160,155,170))
+d.text((M,100),"pinterest-read v1.5 · 12 Dec 2026 · 150 pins (61 from v1.0 + 89 new) · grouped by where they live in the game",font=fT2,fill=(160,155,170))
 d.text((M,130),"p = in v1.0 (old number) · n = new since 7 Dec (gold frame)",font=fT2,fill=(232,170,70))
 y=200
 def wrap(t,n=150):
@@ -70,4 +70,4 @@ for t,c,lines in rows:
             d.rectangle((x,y,x+44,y+22),fill=(17,16,22)); d.text((x+4,y+2),lab,font=fN,fill=(232,170,70) if isnew else (170,165,180)); x+=im.width+PAD
         y+=TH+PAD
     y+=30
-B=B.crop((0,0,W,y+30)); B.save('big-picture-board-v1.4.png'); print(B.size)
+B=B.crop((0,0,W,y+30)); B.save('big-picture-board-v1.5.png'); print(B.size)
