@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 23:25 Melbourne · nine v2.8 (Grappler: same silhouette, flat-top, new lighting)
+- His notes 23:06: keep his silhouette, change only head and lighting; flat-top cut, not a mohawk.
+- Delivered: art/nine-v2.8/ (sheet + native/v28_GRAPPLER.png + tools var28.py, sheet28.py). Body silhouette identical to v2.0 (alpha mask compared, only hair rows differ). Lighting: dark left, red neon right; chain, soles, trousers dark. Hair: flat-top with a lit top plane, red rim on the front edge.
+- Checker: pixel mask comparison only this round; no separate reviewer.
+
 ## 2026-12-12 23:20 Melbourne · nine v2.7 (Grappler back to v2.0, his flags fixed)
 - His note 23:03: v2.0 looked better; grey/white on the left side and feet felt off; hair read as a hat or beret.
 - Delivered: art/nine-v2.7/ (sheet + native/v27_GRAPPLER.png + tools var27.py, sheet27.py). Same v2.0 design; chain, soles and trousers dark; left side dark, neon on the right like the other eight; mohawk was clipped by the canvas top, now a swept fin with room above.
