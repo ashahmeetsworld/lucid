@@ -340,7 +340,7 @@
     },
     "menus": {
       "tag": "his words 12 Dec 2026",
-      "flow": "Title (BRAWL / CAMPAIGN / SETTINGS as three slanted bands) > Brawl > fighter select, bots and bot level along the bottom > FIGHT when ready > straight into the arena. Map select and campaign later.",
+      "flow": "Title: BRAWL / CAMPAIGN (soon) / TUTORIAL as three slanted bands, settings gear top right (his call 12 Dec 17:47) > Brawl > fighter select > FIGHT. Tutorial = 13-step guided practice vs a dummy.",
       "built": "toy 0.1.3"
     },
     "arena_1": {
@@ -576,11 +576,11 @@
     }
   ],
   "toy": {
-    "version": "0.1.6",
+    "version": "0.1.7",
     "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
-    "tests": "toy/v0.1/tests/keys.js (28) + combos.js (26) + soak.js (45 bot matches)",
+    "tests": "toy/v0.1/tests/keys.js (28) + combos.js (26) + tut.js (8) + soak.js (45 bot matches)",
     "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
-    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.6/index.html",
+    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.7/index.html",
     "checker": "0.1.6 one keyboard one player: PASS after 2 small fixes"
   }
 }

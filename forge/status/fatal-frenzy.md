@@ -4,6 +4,17 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 17:58 AEDT · Fatal Frenzy · toy 0.1.7 · tutorial on the home screen
+
+Done:
+- His call: the third home band is now TUTORIAL. It runs a 13-step guided practice against a dummy, covering every move from running to frenzy. Settings moved to a small gear, top right.
+- Cast: the nine archetypes are set (his words in project.json brief.cast_group), with a fighter seed from his references for each.
+- Proof: 28 + 26 + 8 real-key tests, 45 bot matches clean. Lucid 0.1.7, toy link updated.
+
+Next: sprite batch 1 (Hunters: Rushdown, Grappler, Assassin), 3 idle mock-ups each.
+
+---
+
 ## 2026-12-12 17:10 AEDT · Fatal Frenzy · toy 0.1.6 · one keyboard, one player
 
 Done:
