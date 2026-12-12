@@ -24,12 +24,13 @@ Layer map: `layers-v0.1.png`.
 - HIS (12 Dec 2026, Q2 pick B): the energy comes from the world. "I like the idea of it being like sin city that's cracked open with this psychic energy that the fighters absorb or something" (reference name internal only).
 - HIS (12 Dec 2026): "Noir metropolis vibes" (the city's scale and feel: a metropolis).
 - HIS (12 Dec 2026, Q3 pick C): it was always down there. The metropolis was built on top to hold it down, and now it leaks through the cracks; noir: a secret under the city's feet that people in power want kept quiet (option wording by Claude, picked by him).
-- OPEN next: who runs the league (Q4).
+- OPEN next: why the fighters fight (Q4).
 - OPEN: what the city is (Q2); the tone (Q4).
 
-## 3 · The league
-- HIS (3 Dec 2026): an underground league the whole city watches; the arena is somewhere new every fight.
-- OPEN: who runs it and why the city watches (Q3).
+## 3 · Why they fight
+- RETIRED (12 Dec 2026, his words: "I never agreed on the underground league. I don't think that's what it is"). The 3 Dec record came from an option worded by Claude. Don't bring it back.
+- HIS (3 Dec 2026): the arena is somewhere new every fight.
+- OPEN: why the fighters fight (Q4, reframed).
 
 ## 4 · The arenas
 - HIS (12 Dec 2026, approved look): moonlit underground fight club drawn like a graphic novel; dark arenas, one big light source.
