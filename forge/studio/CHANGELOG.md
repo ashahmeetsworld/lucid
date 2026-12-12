@@ -3,7 +3,7 @@
 
 Newest on top. `date · project · version · what changed`
 
-- 12 Dec 2026 · Scape · PLAYBOOK: new Always entry "Read his reference pins as scenes, not symbols" (his words).
+- 12 Dec 2026 · Scape · PLAYBOOK: new Always entry "Read his reference pins as scenes, not symbols" (his words). Same day: added "start from the world we have" (board scans fill gaps and add vibe; rarely add new).
 
 - 2026-12-12 · Scape · PLAYBOOK v0.4 · Added Scape's 7 to 12 Dec lessons: stop and talk; real discussion for big ideas; no recaps of his references; co-create story/cast/world; every note he sends gets used (from every thread and the main chat, listed back with a count, plan carried through); his usage is the budget; never ship an untested fix; story-beat jump menu; glitch check in every QA; narrative checker; real sound, not code-made; world designed around everything (Try). Whole-board Pinterest read + video transcripts added to "Ask for references". Merged the duplicate "His pick is the go". New: `new-game/session-starter-prompt-v1.0.md` (paste-in to restart any game project, written for Fatal Frenzy).
 - 2026-12-07 · A·M·W OS · Slideshow Rules v1.0 added (`slideshow-rules.md`, mirror of the Notion page) + PLAYBOOK entry "Read the Slideshow Rules before any slides" (his ask, 7 Dec 2026).

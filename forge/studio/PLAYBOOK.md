@@ -121,7 +121,9 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 ### Read his reference pins as scenes, not symbols · Always
 - **When:** reading his Pinterest pins or any visual references for a game.
 - **Do:** read like a game designer. Each pin = a scene, moment or encounter you could drop straight into the game at a named point in the story (what the player sees, does, fights). Don't read tiny details as meaning, and don't treat a whole pin as the whole idea: he saved it because part of it resonates. Sort pins where they live in the game, by what they literally show.
+- **Start from the world we have:** the game's world is already established. A board scan mostly adds nuance, vibe and visual references and fills gaps; real additions are rare. Don't make a point of adding anything new.
 - **Proof:** "a bit of ur pins are like really abstract or like ur reading them like an english professor rather than a game designer ... you could consider a lot of these like scenes or moments or encounters that could be popped striaght into the game relevant to the part in the story" and "lets not get into a habit of like overrreading these tiny things" (12 Dec 2026, Scape).
+- **Proof:** "we alread have an established world, the board mostly adds to it in nuance and vibes ... its more for gap filling and creating visual references rather than like making a point to add anything new" (12 Dec 2026, Scape).
 
 ## Part 2 · How we build
 
