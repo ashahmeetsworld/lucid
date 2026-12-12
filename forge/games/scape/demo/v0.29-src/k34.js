@@ -158,7 +158,7 @@ function step34(dt) { au34Step();
   for (const c of R34.list) { if (c.gone) continue;
     if (c.st === 'loom') loom34(c, dt); else if (c.kind === 'shy') stepShy34(c, dt); else stepHunt34(c, dt); }
   if (hero.punch && !hero.hitDone) { const P = punchPose(); if (P.live) for (const c of R34.list) if (!c.gone && c.st !== 'flee' && c.st !== 'loom' && Math.hypot(P.fx - c.x, P.fy - (c.y - 10)) < (c.kind === 'big' ? 20 : 15)) { hit34(c); break; } }
-  if (story.slip30 && !E34().slipSaid && scene === 'hear2' && R34.big >= 3) { E34().slipSaid = 1; setTimeout(() => say('The thing from the dam. It\'s woken up.', 3.2), 900); } }
+  if (story.slip30 && !E34().slipSaid && scene === 'hear2' && R34.big >= 3) { E34().slipSaid = 1; setTimeout(() => say('Like at the dam. It\'s woken up.', 3.2), 900); } }
 // ---- her lamp ----------------------------------------------------------------------------------------------------------------------
 ITEMS.lamp34 = {name: 'Her lamp', key: true, d: 'Brass, off the kitchen hook. Cold. The wick trimmed short and square, the way she always did it.'};
 INTERACT.hear2.push({x: LAMP34[0], y: LAMP34[1] + 4, r: 20, label: 'to pick up', badge: [LAMP34[0], LAMP34[1] - 26], when: () => R34.big >= 7 && !story.h2done && !items.has('lamp34'),

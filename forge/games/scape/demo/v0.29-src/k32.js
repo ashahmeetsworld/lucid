@@ -81,7 +81,7 @@ function bell32() { const s = S17(), e = E32(); VH32.belling = true;
     {at: 3.5, dur: .9, during: k => { cardDim = 1 - k; }},
     {at: 4.5, fn: () => { cardDim = 0; VH32.belling = false; questSync(); saveGame('vh-bell');
       say2([['guard17', 'Out you come. Same time tomorrow if you like. It\'s always the same time.'], ['guard17b', 'Farms down the slope take strays, sometimes. Two of them. Don\'t get between them.']]); }}]); }
-function vhStep() { const s = S17(), e = E32(); if (!m2On() || s.vouched || !e.told || cut || convo || VH32.belling) return;
+function vhStep() { const s = S17(), e = E32(); if (!m2On() || s.vouched || e.paid || !e.told || cut || convo || VH32.belling) return;
   const inside = insideHaven32();
   if (inside && vhOpen() && !e.hands && hour >= 12.94) hands32();
   else if (inside && !vhOpen()) bell32(); }
@@ -283,6 +283,7 @@ function meet32() { const e = E32(), s = S17(); if (e.met32) return; e.met32 = 1
       if (!e.told) return q0();
       if (!e.hands) return vhOpen() ? (insideHaven32() ? 'Ask after her. The bell\'s at one.' : 'Visiting hour. In, before the bell.') : hour < 12 ? 'Visiting hour\'s at noon.' : 'Missed it. Noon tomorrow.';
       if (!e.met) return 'Somewhere to sleep, close enough to come back.';
+      if (e.paid) return !e.bus ? ((hour >= 17 && hour < 23.5) ? 'The bus stop on the old highway. The twenty-past.' : 'The old highway, at dusk. Her long way round.') : !e.arrows ? 'Stay put.' : 'The arrows all point one way.';
       if (e.sick && !e.eat) return mmUp() ? 'He\'s sick. The other one should know.' : 'He\'s sick. The other one talks in the mornings.';
       if (e.eat && !e.salt) return 'Soup, for over the fence. Don\'t say who from.';
       if (e.salt) return mmUp() ? 'It wants salt, he says.' : 'It wants salt, he says. Mornings, over the fence.';

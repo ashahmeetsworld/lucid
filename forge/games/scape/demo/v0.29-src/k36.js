@@ -426,6 +426,8 @@ function over36() { const e = E36(); if (e.saw) return; e.saw = 1;
     return r; }; }
 // ---- drawing -----------------------------------------------------------------------------------------------------------------------------
 const cont36Draw = nt24(function () { spr36('container', CONT36.x, CONT36.y); });
+// the pools: up till ep 10 ends, then going down over the evening; once dry they stay gone (e36.dry)
+const pool36Fal = () => { if (!done36()) return 1; const e = E36(); if (e.dry) return 0; return Math.max(0, Math.min(1, 1 - (hour - 18.7) / 1.3)); };
 const pool36Draw = nt24(function (x, y, al) { spr36('floodpool' + (Math.floor(anim / .4) % 2), x, y, al); });
 function rainWild36() { const k = R36.rk; if (k <= 0) return; const m = g.getTransform(), x0 = -m.e / (m.a || 1), y0 = -m.f / (m.d || 1);
   g.save(); g.translate(x0, y0); g.fillStyle = `rgba(40,52,70,${(.35 * k).toFixed(3)})`; g.fillRect(0, 0, W, H);
@@ -448,7 +450,7 @@ if (!window.__k36) {
   const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { vw(items_, a, b, t, n); if (scene !== 'wild') return;
     const near = (x, y, r) => Math.abs(x - hero.x) < r && Math.abs(y - hero.y) < r;
     if (near(CONT36.x, CONT36.y, 700)) items_.push({x: CONT36.x, y: CONT36.y, hw: 36, hh: 52, d: cont36Draw});
-    const fal = done36() ? Math.max(0, Math.min(1, 1 - (hour - 18.7) / 1.3)) : 1;   // after: the water going down, slowly
+    const fal = pool36Fal();
     if (fal > 0 && hour < 23 && near(FLOOD36[1][0], FLOOD36[1][1], 700)) for (const [x, y] of FLOOD36) items_.push({x, y: y - 40, hw: 45, hh: 20, d: () => pool36Draw(x, y, fal < 1 ? fal : null)});
     if (R36.rk > 0) items_.push({x: hero.x, y: hero.y + 5000, hw: 1, hh: 1, d: rainWild36}); };
   const i13 = items13; items13 = function (out, a, b, t) { i13(out, a, b, t); if (scene !== 'cont36') return;
@@ -459,6 +461,7 @@ if (!window.__k36) {
     R36.flash = Math.max(0, R36.flash - dt * 2.2); R36.cry = Math.max(0, R36.cry - dt);
     const wet = on36() && !e.done && scene === 'wild' && Math.hypot(hero.x - CONT36.x, hero.y - CONT36.y) < 1000;
     R36.rk += ((wet ? 1 : 0) - R36.rk) * Math.min(1, dt * 1.5); if (R36.rk < .01) R36.rk = 0;
+    if (e.done && !e.dry && (hour >= 20 || hour < 18.7)) e.dry = 1;
     if (!on36() || e.done) { if (e.done && !e.saw && scene === 'wild' && Math.hypot(hero.x - OVER36.x, hero.y - OVER36.y) < 170 && !cut && !convo) over36(); return; }
     // the day is held while the creek's up: it won't go dark on you out there either
     if (e.in && (scene === 'cont36' || wet) && hour > CAP36() && hour < 23) hour = CAP36();
@@ -469,7 +472,7 @@ if (!window.__k36) {
       if (scene === 'cont36' && e.in) say(e.song ? 'Thunder. The baby stirs. Two bars of the marching song, under his breath, and it settles.' : 'Thunder. The baby wakes and wails. She rocks him till he stops.', 3.4); } } };
   // the flood is a wall till the day's spent: the bridge and the low road both sides
   const wb = wlBlock; wlBlock = function (x, y) { if (scene === 'wild') {
-      if (!done36() && Math.abs(x - 3805) < 80 && Math.abs(y - 1930) < 60) for (const [fx, fy] of FLOOD36) if (((x - fx) / 40) ** 2 + ((y - fy) / 17) ** 2 < 1) return true;
+      if (Math.abs(x - 3805) < 80 && Math.abs(y - 1930) < 60 && pool36Fal() > .25) for (const [fx, fy] of FLOOD36) if (((x - fx) / 44) ** 2 + ((y - fy) / 19) ** 2 < 1) return true;
       if (Math.abs(x - CONT36.x) < 40 && Math.abs(y - CONT36.y) < 16 && inPoly(x, y, [[CONT36.x - 27, CONT36.y - 2], [CONT36.x + 23, CONT36.y - 2], [CONT36.x + 37, CONT36.y - 14], [CONT36.x - 13, CONT36.y - 14]])) return true; }
     return wb(x, y); };
   // the old road-east content (r24) waits until the water's down
