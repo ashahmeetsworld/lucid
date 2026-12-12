@@ -9,3 +9,4 @@
 - 336 more candidates in the lane of the passes (fs_search3.py), ear gates + autorev.py (riffs, clicks, re-rise, infrasonic, drones).
 - Mix chain tools/build6.py (pedalboard): sub <150 Hz mono and dry; above: light tanh warmth, +3 dB shelf at 1.8 kHz, slow chorus, optional phaser; sends: dotted-eighth tape delay + long dark reverb (HP 250, LP 5-6 kHz), fed a saturated copy of the sub so pure subs get a tail; wet bus pumps on a 112 bpm grid (smooth 8 ms duck, depth 0.35); glue comp (bypassed on risers); limiter -1.5. Inverts = reverse-reverb swell into the hit.
 - Reviewer round 1: 7/23 passed, 4 chain bugs fixed per its notes. 18 on the page, each with a Dry button.
+- v2.2 (13 Dec 02:19): his ask 'make sure the ones I picked last round are also in there, don't remove them ... anchor them'. All 20 v2.0 sounds back first as anchors (IDs 2·L1...), each with a mixed version; v2.0 picks read from localStorage ff.soundtest.v2 and badged.
