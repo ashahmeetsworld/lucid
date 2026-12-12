@@ -447,3 +447,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Story + glitch/art checks run, fixes in; all episode tests green (real keys). Booklet v0.8 (74 pp).
 - Lampwright's gift = his pick (12 Dec): her winter order waiting on the shelf + one story of her young.
 - Ship to Lucid platform: requested (v0.30).
+- 12 Dec 2026 11:50pm AEDT · Lucid platform: `LIVE: scape 0.30 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit cd8a56e, 21.7 MB). Catalog's newest Scape build = 0.30, so Play opens v0.30.
