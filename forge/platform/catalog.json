@@ -96,6 +96,13 @@
           "size": 99178,
           "sha256": "5a20e20ff969b494a2b494303eed70fe9ed1c89a502044f1c19b469c438c60a4",
           "notes": "Comic impact layer from the pinned post: damage % that counts up through combos, starbursts, focus and speed lines, RGB split, invert flashes and impact frames, all building with the frenzy and never pausing play. New FLASHES setting."
+        },
+        {
+          "version": "0.1.9",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.9/index.html",
+          "size": 99514,
+          "sha256": "de82e26b4a0caf892e5543bac446cc41af199060f1980eb66d11358f5db11b73",
+          "notes": "Invert beat now flips brightness only and keeps the hue (blue stays blue), per his note."
         }
       ]
     }
