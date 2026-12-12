@@ -24,6 +24,8 @@ Layer map: `layers-v0.1.png`.
 - HIS (12 Dec 2026, Q2 pick B): the energy comes from the world. "I like the idea of it being like sin city that's cracked open with this psychic energy that the fighters absorb or something" (reference name internal only).
 - HIS (12 Dec 2026): "Noir metropolis vibes" (the city's scale and feel: a metropolis).
 - HIS (12 Dec 2026, Q3 pick C): it was always down there. The metropolis was built on top to hold it down, and now it leaks through the cracks; noir: a secret under the city's feet that people in power want kept quiet (option wording by Claude, picked by him).
+- HIS (12 Dec 2026): "The cracks are like all along the pavements of the city floor u never go ground level and the city keeps building upwards but the energy radiates through the cityscape"
+- DRAFT read-back: the glowing street floor is the light source, lighting the city from below; the city stacks upward away from it; fights happen up in the structure (rooftops, bridges, scaffolds, ledges), which suits a platform fighter; deeper = stronger and more dangerous energy (to confirm).
 - OPEN next: why the fighters fight (Q4).
 - OPEN: what the city is (Q2); the tone (Q4).
 
