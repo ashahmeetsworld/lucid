@@ -4,6 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-13 00:05 Melbourne · toy 0.2.3: the Rushdown (second of the nine)
+- Build order (his, 23:33): Rushdown next, then Bouncer, Warden, Hexer. One at a time, feeling good not perfect.
+- Rushdown "Newsie" (approved v2.4 design), 12 frames posed from the design (art/rushdown-frames-v1.0). Kit (working labels, guide approach, private mapping): Q tornado (steerable multi-hit, tap jump to climb), side Q drill rush, up Q loop that flows into a glide, down Q slide, Space Space E launcher, four jumps, glide (hold jump falling with no jumps left), light attacks recover a third faster (safe pressure), frenzy Overclock speeds all recovery. Map-shake Rail run kept.
+- Own lime move VFX composed from the shared fx library (spin crescents + flame, loop crescents, drill beam, zig beams on light hits).
+- Tests: rush 9/9 (incl. soak + replay identical), ass 13/13, keys 28/28, combos 26/26, tutorial 10/10. No separate reviewer this round (proof screenshots checked).
+- Platform need: none new.
+
 ## 2026-12-12 23:50 Melbourne · toy 0.2.2: Assassin to her guide + training mode
 - Fighter style guides locked by him 23:33 (private mapping in project files). Build order (his): Assassin to her guide, then Rushdown, Bouncer, Warden, Hexer.
 - Assassin adds (on top, nothing redone): blade-thread zip (Q again while the blade flies or just after it hits: she zips along it and strikes), dash strike (Space mid-dash), pogo (down-air hit bounces her up, jumps back). Her own move VFX composed from the shared fx library (thread beam, crescents, flame).
