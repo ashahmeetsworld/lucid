@@ -1,4 +1,4 @@
-# Fatal Frenzy · dev notes capture log · v1.1
+# Fatal Frenzy · dev notes capture log · v1.2
 
 Moments worth sharing, caught while we build. Newest on top.
 Goal (his words, 3 Dec 2026): "maybe 1 dev notes per week or a couple per month", on Instagram and maybe Reddit.
@@ -34,6 +34,13 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 2026-12-12 | Then vs Now | sprites, skeleton | Six sprite rounds in one day: blobby (v1.0) → chunky (v1.1) → three styles (v1.2) → hand-placed (v1.4, read as "goofy") → skeleton-first line-up of nine (v2.0). Great as a swipe-through carousel | art/sprites-v1.0 … v1.4, art/nine-v2.0/fatal-frenzy-nine-v2.0.png | new |
+| 2026-12-12 | Why We Chose | skeleton, x-ray | "build from the skeleton of each first" (his words): joints → bones → costume → paint. The same bones drive poses, hits and the x-ray bone flash | art/nine-v2.0/ (skeleton column on each card) | new |
+| 2026-12-12 | Why We Chose | aesthetic | The look is locked: "noir grit with neon swagger, cracked open by psychic paint" | story/world-bible-v0.2.md | new |
+| 2026-12-12 | Then vs Now | costumes | Two keepers kept their designs but swapped medieval materials for modern ones (horns, light-bar visor, LED trim) | art/costumes-v2.2/fatal-frenzy-costumes-v2.2.png | new |
+| 2026-12-12 | First Look | world, mood | First mood frames of the abyss city: a cracked ground floor, the city building upward, three directions | story/mood-v0.2/v3-A/B/C-x4.png | new |
+| 2026-12-12 | Why We Chose | controls | Three buttons, twelve moves: hold a direction while you hit Space, E or Q. One keyboard is one player; friends join on controllers | toy 0.1.5 + 0.1.6, deck v1.12–v1.13 | new |
+| 2026-12-12 | First Look | sprites | First idle sprites for three fighters, three looks each | art/sprites-v1.0/hunters/hunters-lineup-v1.0.png | new |
 | 2026-12-03 | Why We Chose | frenzy | The one rule: a frenzy meter that chaos fills, and going frenzy makes the arena go wild | live deck v1.5, page 29 | new |
 | 2026-12-03 | Why We Chose | art, paint-over | Art route picked: paint over 3D, to keep a hand-drawn look with full 3D moves | live deck v1.5, page 32 | new |
 | 2026-12-12 | Then vs Now | art, pixel | Art route changed: hi-res pixel art in play (replaces paint over 3D) | project.json brief.art_route, deck v1.7 p32 | new |
@@ -48,4 +55,3 @@ Links Ashah drops that could shape a post or the build. Internal only.
 | Date | What it shows | Link | Why he saved it | Status |
 |---|---|---|---|---|
 | 2026-12-06 | Talking-head reel: "10 GitHub repos" for building big-looking games with an AI coder (physics, terrain, particle effects, voxel worlds, enemy pathfinding). Comment-a-keyword-to-get-the-list hook. | https://www.instagram.com/reel/DgjWcLvh2iY/ | open (asked 6 Dec) | new |
-- 2026-12-12 · First Look · sprites, cast · first idle sprites for the three Hunters, 3 looks each · forge/games/fatal-frenzy/art/sprites-v1.0/hunters/hunters-lineup-v1.0.png · new
