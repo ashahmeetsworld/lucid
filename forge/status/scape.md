@@ -414,3 +414,9 @@ For the A·M·W OS:
 ## 2026-12-12 12:20 AEDT · Story beats booklet v0.5.1: clickable
 - His ask (12 Dec 2026): "can u make sure the .pdf has clickable links on any of the content type pages. where possible"
 - Done: new Contents page (p3); the season page, episode tables, Act 1 at a glance, dungeon ladder, what's new and threads all jump to their pages; each page's top-left label jumps back to Contents; a link to the live build. Proof: 268 links in the PDF, all internal links resolve (56 destinations), word and layout checks clean.
+
+## 12 Dec 2026 · Scape Act 1 v0.27.4 (artifact 1797038973-d2d3)
+- Day 3 reworked (his card pick "Both"): quiet morning with no errand, 4 small daytime signs (nothing attacks), an afternoon card, then Grandma sends you for the sheep at dusk; at the dam the light goes in ~16 s and the fight starts on the bank. k28.js sections 8-9.
+- Ranger glitch (his 12 Dec note): night packs only spawn where they can walk to you (387/387 reachable in a 300-spot stress test); the Ranger's night lines only play when he's on screen; outland packs can't alert across water or cliffs.
+- His calls 12 Dec: petals dropped; roots = both the boy's and the haven's; big places shut for a visible reason until the plot opens them; Ranger intro rethink (arrow trail -> find him). Pinterest board + story booklet now live in the Act 1 thread (his one-thread rule).
+- Bot 141/143 (2 known start-timing fails). Tests in games/scape/demo/v0.27-src/qa29.

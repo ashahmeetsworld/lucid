@@ -138,3 +138,57 @@ const BRK28 = /^(bale|bucket15|mush_|fern15_|reeds_)/;
     const r = bh0(o);
     if (/^bale/.test(o.s)) { for (let i = 0; i < 14; i++) puff(o.x + (Math.random() - .5) * 14, o.y - 8, (Math.random() - .5) * 80, -10 - Math.random() * 40, 'rgba(232,200,110,A)', 0, 40, .9, 2); }
     return r; }; }
+
+// ---- 8. day 3 (his call 12 Dec, "Both"): a quiet wrong day at home, then Grandma sends you for the sheep at dusk ------------------
+// morning: no errand, just keep him company; small signs come (nothing attacks); then the afternoon goes long and she sends you down
+const D3_28 = {t: 0, k: 0, skipT: 0};
+const GRAN_D3AM = [['gran', 'No errands today. You\'ve done enough running about.'], ['gran', 'He\'s off his food. Wouldn\'t come in off the step last night.'],
+  ['gran', 'Keep him company today, love. He likes that.']];
+GRAN_D3.splice(0, GRAN_D3.length, ['gran', 'Love. The sheep haven\'t come up from the dam paddock.'], ['gran', 'They always come up by four. Always.'],
+  ['gran', 'Bring them in before dark? Take him with you. Roast\'s on at six.']);
+const D3SIGNS28 = ['He won\'t eat. The bowl\'s still full from last night.', 'No birds. Not one, all day.',
+  'He growls at nothing. Low. Down the hill, toward the dam.', 'The hens won\'t come out. All on one perch, all facing the same way.'];
+{ const gt0 = granTalk13; granTalk13 = function () { const S = story;
+    if (S.day === 3 && !S.dogGone && !S.d3talk) { aWas = true; aTap = false;
+      if (!S.d3am) return say2(GRAN_D3AM, () => { S.d3am = true; D3_28.t = 0; questSync(); saveGame('d3am'); });
+      if (hour < 16.5) return talkOpen(['Sit with him a while. He\'s not himself.', 'Funny sort of day. Too still.', 'Roast at six.'][gran.line++ % 3], 'gran');
+      return say2(GRAN_D3, () => beat('d3talk')); }
+    return gt0(); }; }
+function d3Step28(dt) { const S = story;
+  if (!(S.day === 3 && S.d3am && !S.d3talk && !S.dogGone) || cut || convo || TITLE || hour >= 16.5) return;
+  if (scene !== 'out' && scene !== 'wild') return;
+  D3_28.t += dt;
+  if (D3_28.k < D3SIGNS28.length) { if (D3_28.t > (D3_28.k ? 20 : 6)) { D3_28.t = 0; const k = D3_28.k++; say(D3SIGNS28[k], 3.6); if (k === 2) v17Audio('growl'); } return; }
+  if (D3_28.t > 8) d3Skip28(); }
+function d3Skip28() {   // the afternoon goes by (no waiting about): a card, then late light
+  D3_28.t = -999;
+  runCut([{at: 0, fn: () => { talkClose(); document.body.classList.add('carding'); }}, {at: 0, dur: 1.0, during: k => { cardDim = k; }},
+    {at: 1.2, fn: () => { cardText = 'The day goes slow and wrong. You keep him close. By late afternoon the light is long.'; }},
+    {at: 4.6, fn: () => { cardText = ''; hour = Math.max(hour, 16.8); }},
+    {at: 4.8, dur: 1.2, during: k => { cardDim = 1 - k; if (k > .5) document.body.classList.remove('carding'); }},
+    {at: 6.2, fn: () => { cardDim = 0; document.body.classList.remove('carding'); questSync(); saveGame('d3pm'); }}]); }
+{ const q0 = questText; questText = function () { const S = story;
+    if (S.day === 3 && !S.dogGone && !S.d3talk) { if (!S.d3am) return q0(); return hour >= 16.5 ? 'Grandma\'s on the porch, looking down the hill.' : 'Keep him company.'; }
+    return q0(); }; }
+// at the dam with the errand: the sheep are bunched at the far fence; the light goes while you're there (about 20 s), then the bank
+{ const ss1 = signStep; signStep = function (dt) { const S = story;
+    if (S.day === 3 && S.d3talk && !S.ambush && dogC.on && scene === 'wild' && !cut && !convo && !DAM27.ready && Math.hypot(hero.x - DAM.x, hero.y - DAM.y) < 420) {
+      DAM27.ready = true; DAM27.said = true; DAM27.rate = Math.max(.05, (18.3 - hour) / 20);
+      say('The sheep are bunched at the far fence, all facing the water. They won\'t come.', 3.6); }
+    if (DAM27.ready && DAM27.rate && hour < 18.3 && S.day === 3 && S.d3talk && !S.ambush && dogC.on && scene === 'wild' && !cut && !convo) hour += dt * (DAM27.rate - .28);   // k27 then adds .28/s: net = the 20 s pace
+    return ss1(dt); }; }
+
+// ---- 9. night things only where they can reach you; the Ranger only speaks / is heard when he's on screen (his 12 Dec glitch) ----------
+function walk28(x0, y0, x1, y1) { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(d / 5);
+  for (let i = 1; i < n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; if (Math.hypot(x - x0, y - y0) < 6 || Math.hypot(x - x1, y - y1) < 6) continue; if (wlBlock(x | 0, y | 0)) return false; }
+  return true; }
+function rng28OnScreen() { const R = party.find(q => q.id === 'ranger'); return !!R && Math.abs(R.x - hero.x) < 220 && Math.abs(R.y - hero.y) < 125; }
+{ const ns0 = nightStep; nightStep = function (dt) {
+    const P = NIGHT17.pack, spawnFrame = nightActive() && !cut && !convo && !P.some(m => m.st !== 'still') && NIGHT17.cd - dt <= 0 && !lightAt(hero.x, hero.y);
+    const s1 = NIGHT17.said, s2 = NIGHT17.said2, off = !rng28OnScreen(); if (off) { NIGHT17.said = true; NIGHT17.said2 = true; }
+    const la0 = lightAt; if (spawnFrame) lightAt = (x, y) => la0(x, y) || !walk28(hero.x, hero.y, x, y);
+    try { ns0(dt); } finally { lightAt = la0; if (off) { NIGHT17.said = s1; NIGHT17.said2 = s2; } } }; }
+{ const pa0 = pk22Alert; pk22Alert = function (p) {   // a pack across water or a cliff edge can't see you
+    if (!p.list.some(s => s.state !== 'calm' && walk28(hero.x, hero.y, s.x, s.y))) return; return pa0(p); }; }
+{ const ve0 = v17Every; v17Every = function (dt) { d3Step28(dt); return ve0(dt); }; }
+if (window.__k28) Object.assign(window.__k28, {D3_28, d3Skip28, walk28, rng28OnScreen});

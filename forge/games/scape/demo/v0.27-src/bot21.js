@@ -154,7 +154,10 @@ const OUT = process.argv[3] || '/tmp/v17/qa/bot/'; require('fs').mkdirSync(OUT, 
   await sleepNow('day 2'); s = await state(); check('sleep: day 3 begins', s.flags.day === 3, s);
   // ---- DAY 3 ------------------------------------------------------------------------------------------------------------------
   { const g1 = await S(() => [__scape.gran.x, __scape.gran.y]); await tp('out', g1[0], g1[1] + 14, 1); await wait(200); await enter(); await wait(300); await drain(); }
-  s = await state(); check('day 3: a swim at the dam', s.flags.d3talk, s.q);
+  s = await state(); check('day 3 morning: no errand, keep him company', !s.flags.d3talk && await S(() => __scape.story.d3am), s.q);
+  await S(() => __scape.setHour(16.9));
+  { const g1 = await S(() => [__scape.gran.x, __scape.gran.y]); await tp('out', g1[0], g1[1] + 14, 1); await wait(200); await enter(); await wait(300); await drain(); }
+  s = await state(); check('day 3 late afternoon: Grandma sends you for the sheep', s.flags.d3talk, s.q);
   await tp('out', d0[0] + 14, d0[1] + 4, 2); await wait(200); await enter(); await wait(400);
   await walkEdge('out', 448, 24, 'ArrowUp', 500);
   const DAM = await S(() => __scape.DAM);
@@ -162,7 +165,7 @@ const OUT = process.argv[3] || '/tmp/v17/qa/bot/'; require('fs').mkdirSync(OUT, 
   { const r = await act('wild', DAM.edge[0] - 20, DAM.edge[1] + 10, 'to sit on the bank', 1); await drain(); check('1.17 sit on the bank', r.ok && await S(() => __scape.SIGNS17.sat), r); }
   await wait(1500); check('no fight yet (needs time + signs)', (await S(() => __scape.scene)) === 'wild');
   await S(() => { __scape.SIGNS17.t = 999; }); await wait(400); await S(() => { __scape.SIGNS17.t = 999; }); await wait(3200);
-  check('1.17 the signs come (dog stares, growl)', (await S(() => __scape.S17().signs)) >= 2, await S(() => __scape.S17().signs));
+  check('1.17 at the dam: the sheep won\'t come, the light goes', await S(() => __k28.ev('DAM27.ready')), null);
   await S(() => { __scape.S17().damT = 181; });   // the 3-minute wait, accelerated for the bot
   await until(() => __scape.scene === 'ambush', 70000); await typed(); await shot('d3-02-ambush-start'); await drain();
   s = await state(); check('the fight at the dam', s.scene === 'ambush' && s.flags.ambush, s);
