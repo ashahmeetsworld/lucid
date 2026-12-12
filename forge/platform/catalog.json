@@ -75,6 +75,13 @@
           "size": 85425,
           "sha256": "1ed72d7c5a73caee130277e48f02d14f6c2027147249e7a034bf33d3c1424e8a",
           "notes": "One keyboard, one player (both hands); player 2 joins with a controller"
+        },
+        {
+          "version": "0.1.7",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.7/index.html",
+          "size": 90633,
+          "sha256": "26f8906d65d0cd41a010f80d47e6cface343d2fd076c877dc2377f8dbe501ebe",
+          "notes": "Tutorial on the home screen, settings gear"
         }
       ]
     }
