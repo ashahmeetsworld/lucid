@@ -480,6 +480,14 @@
     "files": "forge/games/fatal-frenzy/art/sprites-v1.0/ (tools/ builds every image)",
     "checker": "round 1 FAIL (too close to refs, options too alike), round 2 one caption, fixed",
     "status": "waiting on his picks; Holders and Twisters batches follow the picked style"
+   },
+   "hunters_v1_1": {
+    "tag": "draft for his picks, 12 Dec 2026 19:10",
+    "why": "his note 42: v1.0 blobby, wonky proportions and shading; north star = chunky retro knight-platformer pixel look (3 images, refs-v1.0/sprite-north-star/) + graphic novel, visceral, dynamic, psychic-anime vibe",
+    "style": "64x64 canvas, ~48 px fighters, ~3.4 heads tall, big hands and boots, dark outlines inside and out, flat cel shading (shadow, base, light, shine), frenzy = wobbly psychic aura in the power colour",
+    "files": "forge/games/fatal-frenzy/art/sprites-v1.1/",
+    "checker": "FAIL (Grappler A caption + line-up crop), fixed",
+    "status": "waiting on his picks"
    }
   }
  },

@@ -52,3 +52,8 @@ Status: `open` (not acted on yet) · `asked` (waiting on his answer) · `done` (
 ## 41 · 12 Dec 17:55 AEDT · sprites must follow the board (his words)
 "make sure of course that your designs reference the sprite styles in the pinterest board as well as they associated references for each characer, and again just the overall visual style and art direction of Fatal Frenzy...all in the pinterest board"
 - Applied to the Hunters sprite batch: board sprite pins (p02, p03, p07, p09, p10, p12, p18, p22, p01) set the pixel style; each fighter's own reference sets the look; board art direction (black base, red signal, neon pink/purple/lime/cyan power colours, cream) sets the palette.
+
+## 42 · 12 Dec 18:23 AEDT · sprite north star (his words)
+"good first start. they do feel a little blobby and the proportions are wonky tbh. as well as they shading. i can see this leaning slightly towards a shovel knight looking art style while preserving that Fatal Frenzy art style character vibe exhibited in the moon board. the attached images should be ur north star for this design: make sure it is designed to feel cohesive with that graphic novel, visceral dynamic, mob psycho vibe too"
+- 3 north-star images saved privately (refs-v1.0/sprite-north-star/). Reference game and show names stay internal: never in deck or brand text.
+- Applied (sprites v1.1): chunky heroic proportions (big head, hands, boots), bold dark outlines inside and out, flat cel shading (shadow, base, light, one shine), saturated limited palettes; dynamic stances and a psychic aura for the frenzy look.

@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 12 Dec 2026 19:10 AEDT · Hunters idle sprites v1.1 (redraw to his north star)
+- His note 42: v1.0 felt blobby, proportions and shading off; north star = chunky retro knight-platformer pixel style + graphic novel / psychic-anime vibe. Redrawn: chunkier builds, bold outlines, flat cel shading, frenzy aura view. Same 9 designs.
+- Checker: FAIL on one caption and a line-up crop, both fixed. Files: forge/games/fatal-frenzy/art/sprites-v1.1/.
+
 ## 12 Dec 2026 18:40 AEDT · Hunters idle sprites v1.0 (draft for his picks)
 - Toy artifact republished at 0.1.7 (version 1797058452-718c).
 - Sprite batch 1: 3 idle mock-ups each for Rushdown, Grappler and Assassin, facing right, on the first arena. Style from the board's fight-sprite pins (his note 41), look from each fighter's own reference. Sheets + line-up in forge/games/fatal-frenzy/art/sprites-v1.0/hunters/, code in tools/.
