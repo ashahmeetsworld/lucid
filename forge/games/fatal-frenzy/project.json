@@ -376,8 +376,39 @@
           "Pusher: the one who doesn't need to hurt you to beat you. Low damage, huge shoves, ring-outs.",
           "Berserker: the one who gets scarier the more they bleed. The lower their bar, the harder they hit. Hurting them is a risk."
         ],
-        "open_slots": "3 Holders, 3 Twisters (Hunters full with the three approved)",
-        "rule": "replace what he passes over with new ideas, never recycle; never change his approved words"
+        "open_slots": "1 Holder, 1 Twister (if Bouncer is approved)",
+        "rule": "replace what he passes over with new ideas, never recycle; never change his approved words",
+        "picked_12dec_1726": {
+          "tag": "his words \"these are cool\" 12 Dec 17:26",
+          "HOLDERS": [
+            "Anchor: the one who drags everything toward them."
+          ],
+          "TWISTERS": [
+            "Hexer: the one who curses you, with reversed controls and heavy limbs for a few seconds.",
+            "Echo: the one who's in two places at once. A shadow copy repeats their last move."
+          ]
+        },
+        "merge_draft": {
+          "tag": "draft, from his \"all 3 could lowkey be consolidated into one\" (Pusher + Edge Guard + Punisher)",
+          "HOLDERS": "Bouncer: the one who throws you out. Counters your mistakes, shoves you off, then waits at the edge so you never get back in."
+        },
+        "passed_over": [
+          "Zoner",
+          "Juggernaut",
+          "Trapper",
+          "Summoner",
+          "Aerial",
+          "Trickster",
+          "Controller",
+          "Wildcard",
+          "Vulture",
+          "Duelist",
+          "Showboat",
+          "Mimic",
+          "Two-Face",
+          "Puppeteer",
+          "Swapper"
+        ]
       },
       "map_shakeup": {
         "tag": "his words 12 Dec 2026 17:19",
