@@ -424,3 +424,6 @@ For the A·M·W OS:
 
 ## 12 Dec 2026 3:53pm AEDT: v0.27.6 published (artifact 1797051210-f57c)
 Keep Press Enter gate; hide fullscreen button on the Lucid platform only; rooster QTE keycap shows Shift; jump menu grouped milestone > episode > beat; day 3 invented signs stripped (dusk errand kept, wording placeholder); blocked night spawns retry at once. Bot 141/143 (2 known). Platform ship committed 0c3e18d but LIVE wait blocked by this session network (403 proxy).
+
+## 12 Dec 2026 4:50pm AEDT: v0.27.7 published (1797054579-26a6)
+Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods solid, no invisible walls. Real-key edge test + bot 141/143. Platform ship: blocked from this session (proxy 403).
