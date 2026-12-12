@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fatal Frenzy sound test v1.1</title>
+<title>Fatal Frenzy sound test v1.2</title>
 <meta name="claude:search" content="A sound test board for a platform fighting game. Each fight moment (light hit, heavy hit, special, launch, charge-up, invert beat, finisher) has seven real recorded candidates to play, compare by ear, set a level on a slider and pick. Picks can be auditioned together as a short fight sequence and copied as a list. Dark blue and violet night look with cyan glow and red accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ footer{padding:30px 16px;color:var(--dim);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="w">
-<h1>FATAL FRENZY <b>SOUND TEST</b> v1.1</h1>
+<h1>FATAL FRENZY <b>SOUND TEST</b> v1.2</h1>
 <p>49 real recordings, not drum machines. Each one is cut to its first hit, levelled so they sit at the same loudness, and ranked on your brief: wet, full low-mids, bright but not harsh, synthetic, kicks yes, no hats or snares. Pick one per moment by ear. Only your picks go in the game.</p>
 <div class="how"><span>Play to hear it</span><span>Slide to set its level</span><span>Pick one per moment</span><span>Play my picks to hear them in a fight</span><span>Copy picks and send them to me</span></div>
 </div></header>
@@ -64,7 +64,8 @@ const save=()=>{try{localStorage.setItem('ff.soundtest.v1',JSON.stringify(st))}c
 let ctx,mst,bufs={};
 const ac=()=>{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();mst=ctx.createGain();mst.gain.value=document.getElementById('mst').value/100;mst.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx};
 const all={};for(const m in D)for(const x of D[m]){x.m=m;all[x.id]=x}
-async function buf(id){if(bufs[id])return bufs[id];const r=await fetch(all[id].a);const b=await ac().decodeAudioData(await r.arrayBuffer());return bufs[id]=b}
+function ab(u){const s=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer}
+async function buf(id){if(bufs[id])return bufs[id];const b=await new Promise((ok,no)=>ac().decodeAudioData(ab(all[id].a),ok,no));return bufs[id]=b}
 async function play(id,when=0){const c=ac(),b=await buf(id),s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=(st.lv[id]??80)/80;s.connect(g).connect(mst);s.start(c.currentTime+when);
  const el=document.getElementById('c'+id);setTimeout(()=>{el.classList.add('play');setTimeout(()=>el.classList.remove('play'),b.duration*1000)},when*1000)}
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -75,7 +76,7 @@ document.getElementById('m').innerHTML=MO.map(([m,n,d])=>`<section><div class="w
 function sum(){const p=MO.filter(([m])=>st.pick[m]).map(([m,n])=>`${st.pick[m]} (${st.lv[st.pick[m]]??80})`);
  document.getElementById('sum').innerHTML=p.length?`${p.length}/7 picked: ${esc(p.join(', '))}`:'<em>No picks yet.</em>'}
 sum();
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;ac();
  if(t.dataset.p)play(t.dataset.p);
  if(t.dataset.k){const id=t.dataset.k,m=all[id].m,was=st.pick[m];
   if(was){const o=document.getElementById('c'+was);o.classList.remove('on');const ob=o.querySelector('.pk');ob.setAttribute('aria-pressed','false');ob.textContent='Pick'}
