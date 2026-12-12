@@ -63,13 +63,6 @@
       },
       "builds": [
         {
-          "version": "0.1.5",
-          "path": "forge/platform/builds/fatal-frenzy/0.1.5/index.html",
-          "size": 84491,
-          "sha256": "55217b02ee9fb2b9ce5d37d554ff36d663eefcf98d43e866918339d1e369e66e",
-          "notes": "Combo layout: 12 moves per fighter, launch and chase, grab, dodges"
-        },
-        {
           "version": "0.1.6",
           "path": "forge/platform/builds/fatal-frenzy/0.1.6/index.html",
           "size": 85425,
