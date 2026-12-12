@@ -58,19 +58,31 @@ def head(t, d=.15):
 P = {}
 DUR = {}
 
-# 1 · hook (picture, then the pixel title; LUCID rises in last, never in the first frame)
+# 1 · hook, motion matched to the posted Dev Log 1.0 + 2.0 hooks (9.5s): finished card (cover.py) -> montage of
+#     3 scenes, each pushed in from the left -> the hook picture -> shade -> SCAPE -> DEV LOG -> line -> LUCID last
+def push(inn, out):
+    st = ''
+    if inn is not None: st += f'transform:translateX(-1080px);animation:pin .5s cubic-bezier(.45,0,.2,1) {inn}s both'
+    if out is not None: st += (',' if inn is not None else 'animation:') + f'pout .5s cubic-bezier(.45,0,.2,1) {out}s forwards'
+    return st
+def layer(inner, inn, out):
+    return f'<div style="position:absolute;inset:0;overflow:hidden;{push(inn, out)}">{inner}</div>'
 P['01'] = page(
-    '<img class="full" src="img/scene-ranger-water.png">'
-    '<div style="position:absolute;inset:0;opacity:0;animation:fadeIn .8s 1.0s both"><div class="shade" style="background:linear-gradient(0deg,rgba(5,4,12,.97) 0%,rgba(5,4,12,.9) 34%,rgba(5,4,12,0) 60%)"></div></div>'
-    '<div style="position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center;opacity:0;animation:rise .7s 0.6s both"><img class="px" src="img/t-hero-row.png" style="width:656px;height:216px;filter:drop-shadow(0 0 30px rgba(5,4,12,.9)) drop-shadow(0 10px 18px rgba(0,0,0,.7))"></div>'
+    '<style>@keyframes pin{from{transform:translateX(-1080px)}to{transform:none}}@keyframes pout{from{transform:none}to{transform:translateX(1080px)}}</style>'
+    + layer('<img class="full" src="img/scene-ranger-water.png">'
+    '<div style="position:absolute;inset:0;opacity:0;animation:fadeIn .8s 4.63s both"><div class="shade" style="background:linear-gradient(0deg,rgba(5,4,12,.97) 0%,rgba(5,4,12,.9) 34%,rgba(5,4,12,0) 60%)"></div><div class="shade" style="background:linear-gradient(180deg,rgba(5,4,12,.45) 0%,rgba(5,4,12,0) 40%)"></div></div>'
+    '<div style="position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center"><img class="px" src="img/t-hero-row.png" style="width:656px;height:216px;filter:drop-shadow(0 0 30px rgba(5,4,12,.9)) drop-shadow(0 10px 18px rgba(0,0,0,.7))"></div>'
     '<div style="position:absolute;left:80px;right:80px;bottom:240px">'
-    '<div class="dlv" style="opacity:0;animation:fadeUp .5s 1.6s both">DEV LOG 3.0</div>'
-    '<div style="margin-top:22px;opacity:0;animation:slam .55s 1.2s both"><span class="pxw"><span class="o" style="text-shadow:'
+    '<div class="dlv" style="opacity:0;animation:fadeUp .5s 5.2s both">DEV LOG 3.0</div>'
+    '<div style="margin-top:22px;opacity:0;animation:slam .55s 4.63s both"><span class="pxw"><span class="o" style="text-shadow:'
     + ','.join(f'{x}px {y}px 0 #07120e' for x in (-10, -5, 0, 5, 10) for y in (-10, -5, 0, 5, 10, 16)) +
     '">SCAPE</span><span class="f">SCAPE</span></span></div>'
-    '<p class="sub" style="margin-top:40px;opacity:0;animation:fadeUp .7s 2.0s both">New faces. No names yet.</p></div>'
-    + WM(3.2))
-DUR['01'] = 5.0
+    '<p class="sub" style="margin-top:40px;opacity:0;animation:fadeUp .7s 5.5s both">New faces. No names yet.</p></div>', 3.63, None)
+    + layer('<img class="full" src="img/lantern-still.png" data-clip="s_lantern">', 1.83, 3.63)
+    + layer('<img class="full" src="img/scene-outlands-local.png">', 0.93, 1.83)
+    + layer('<img class="full" src="img/scene-grandma-yard.png" data-clip="s_gran">', None, 0.93)
+    + WM(6.0))
+DUR['01'] = 8.6
 
 # 2 · MAIN CAST
 P['02'] = page('<img class="full" src="img/scene-grandma-yard.png"><div class="shade"></div>'
@@ -118,10 +130,10 @@ for k, img in (('14', 'locals-1'), ('16', 'locals-2')):
     DUR[k] = 3.5
 
 # 17 · FOLLOW FOR MORE (lantern town at dusk, LUCID rises in last)
-P['17'] = page('<img class="full" src="img/lantern-still.png" data-clip="s_lantern" data-off="60" style="top:-160px"><div class="shade" style="background:linear-gradient(0deg,#0a0912 0%,#0a0912 13%,rgba(10,9,18,.8) 34%,rgba(5,4,12,0) 60%)"></div>'
-               '<div class="bleed" style="bottom:250px"><h2 style="font-size:112px;opacity:0;animation:fadeUp .8s .4s both">FOLLOW<br><span class="acc">FOR MORE</span></h2>'
-               '<p class="sub" style="margin-top:36px;opacity:0;animation:fadeUp .7s .9s both">And everyone in between. Next up: the outlands.</p></div>' + WM(1.6))
-DUR['17'] = 5.0
+P['17'] = page('<img class="full" src="img/lantern-still.png" data-clip="s_lantern" data-off="60" style="top:-160px"><div class="shade" style="background:linear-gradient(0deg,#0a0912 0%,#0a0912 13%,rgba(10,9,18,.8) 34%,rgba(5,4,12,0) 60%);opacity:0;animation:fadeIn .7s 1.15s both"></div>'
+               '<div class="bleed" style="bottom:250px"><h2 style="font-size:112px;opacity:0;animation:fadeUp .7s 1.15s both">FOLLOW<br><span class="acc">FOR MORE</span></h2>'
+               '<p class="sub" style="margin-top:36px;opacity:0;animation:fadeUp .6s 1.6s both">And everyone in between. Next up: the outlands.</p></div>' + WM(1.9))
+DUR['17'] = 6.0
 
 for k, html in P.items():
     open(f's{k}.html', 'w').write(html)
