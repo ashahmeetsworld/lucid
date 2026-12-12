@@ -294,7 +294,11 @@
         "Lucid account = multiplayer identity (friends, lobbies, matchmaking on the platform)",
         "Ship every playable build with forge/platform/ship.py fatal-frenzy <version> <build.html> \"notes\" (SYNC.md v1.5)"
       ],
-      "open": "Local first with online-ready foundations, or online from the first build (asked 12 Dec)."
+      "call": {
+        "text": "oh yeh. build it for the Zeitgeist platform so its ready for online, but we will start with one-player local hosted with bots to build the game and then online can basically be switched on.",
+        "tag": "his words",
+        "date": "2026-12-12"
+      }
     }
   },
   "scope": {
@@ -384,7 +388,7 @@
     "round": 0,
     "proof": []
   },
-  "next_move": "Waiting on his \"yes, that's the game\" (brief gate) and \"go\" (session 1). Then Step 5 guide tool directions.",
+  "next_move": "Toy v0.1 plan sent 12 Dec (1 player vs 1-3 bots, six moves, his match rules, frenzy, feel, grey boxes, online-ready inputs, ff. saves, ship.py). Waiting on his yes.",
   "path_doc": {
     "version": "path v1.0",
     "date": "2026-12-03",
