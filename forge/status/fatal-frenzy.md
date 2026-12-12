@@ -432,3 +432,20 @@ Next: his play-test notes on 0.1.9.
 
 For the A·M·W OS / Zeitgeist Hub:
 - Animated WebP art works on the platform (image/webp served, animates in the hero). Note the "new file name to refresh art" rule in forge/platform/README.md if you own it.
+
+---
+
+## 2026-12-12 · Fatal Frenzy · toy 0.1.10: fight sounds v1.0
+
+Done:
+- First sound in the toy. Eleven fight moments (light, heavy, special, block, launch, counter, frenzy-ready charge, frenzy, invert beat, finisher, KO) in three takes of one blend, swapped live with keys 1 2 3, M mutes. Default C warp. Built only from CC0 drum-machine recordings (MckAudio/MckSamplePacks: 808, 909, 707, 606, DR5, RX5). Files: forge/games/fatal-frenzy/sound/v1.0/. Lucid platform 0.1.10 live.
+
+His calls (his words, dated):
+- 12 Dec 2026: "the wrong sound could ruin it."
+- 12 Dec 2026, the sound brief: "the psychic eruption warp swell with some inverted beats and sound synthetic charge up and explosive sort of hits. with the noir dry undertones ... bright but not harsh or distorted ... the same sonic textures and tonalities as outsider house music a bit."
+- 12 Dec 2026, on 0.1.9's effects: "yeh this is fkn dope. adds wya more excitement to the ame already".
+
+For the A·M·W OS / Zeitgeist Hub:
+- Fatal Frenzy's sound direction (his words 12 Dec): psychic warp swells, inverted beats, synthetic charge-ups, explosive hits, noir dry undertones, outsider house textures; bright, never harsh.
+
+Next: he picks a take (1, 2 or 3) by ear, then we mix.
