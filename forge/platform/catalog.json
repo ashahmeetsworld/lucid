@@ -75,6 +75,13 @@
           "size": 84491,
           "sha256": "55217b02ee9fb2b9ce5d37d554ff36d663eefcf98d43e866918339d1e369e66e",
           "notes": "Combo layout: 12 moves per fighter, launch and chase, grab, dodges"
+        },
+        {
+          "version": "0.1.6",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.6/index.html",
+          "size": 85425,
+          "sha256": "1ed72d7c5a73caee130277e48f02d14f6c2027147249e7a034bf33d3c1424e8a",
+          "notes": "One keyboard, one player (both hands); player 2 joins with a controller"
         }
       ]
     }
