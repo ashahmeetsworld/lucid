@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Frenzy sound test v1.1</title>
+<meta name="claude:search" content="A sound test board for a platform fighting game. Each fight moment (light hit, heavy hit, special, launch, charge-up, invert beat, finisher) has seven real recorded candidates to play, compare by ear, set a level on a slider and pick. Picks can be auditioned together as a short fight sequence and copied as a list. Dark blue and violet night look with cyan glow and red accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a1c;--p:#16143a;--ink:#efe8d8;--dim:#a6a3c8;--cy:#3ef0ff;--red:#ff2d4b;--vi:#7b5cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+header{background:radial-gradient(120% 140% at 50% 120%,#3a1d8a 0,#1a1150 35%,#0b0a1c 70%);padding:40px 16px 30px;border-bottom:3px solid var(--red)}
+.w{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(36px,6vw,58px)/1.02 Anton,Impact,sans-serif;margin:0;letter-spacing:.5px}
+h1 b{color:var(--cy);font-weight:400;text-shadow:0 0 18px #3ef0ff88}
+header p{max-width:68ch;color:var(--dim);margin:12px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.how span{background:#ffffff10;border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px}
+section{padding:28px 16px 6px}
+h2{font:400 30px/1.05 Anton,Impact,sans-serif;margin:0 0 4px}
+h2 small{font:600 14px Archivo;color:var(--dim);margin-left:8px}
+.note{color:var(--dim);font-size:14px;margin:0 0 14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.c{background:linear-gradient(160deg,#1d1a4a,#120f2e);border:1px solid #ffffff1c;border-radius:12px;padding:12px;display:grid;gap:8px;position:relative}
+.c.on{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 0 22px #3ef0ff44}
+.c.play{box-shadow:0 0 0 2px var(--red)}
+.top{display:flex;align-items:center;gap:10px}
+.id{font:400 30px/1 Anton,Impact,sans-serif;color:var(--cy);min-width:2.2ch}
+.t{font-size:14px;line-height:1.25;color:var(--ink)}
+.t i{display:block;font-style:normal;color:var(--dim);font-size:13px}
+.row{display:flex;gap:8px;align-items:center}
+button{font:700 15px Archivo,sans-serif;border-radius:9px;border:1px solid #ffffff30;background:#ffffff12;color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.pl{background:var(--red);border-color:var(--red);color:#fff;min-width:64px}
+.pk[aria-pressed=true]{background:var(--cy);color:#07071a;border-color:var(--cy)}
+input[type=range]{flex:1;accent-color:var(--cy);height:44px}
+.lv{font-size:13px;color:var(--dim);width:3.5ch;text-align:right}
+a{color:var(--dim)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#07061400;backdrop-filter:blur(8px);background:#0b0a1ce8;border-top:2px solid var(--red);padding:10px 16px}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#sum{flex:1 1 260px;font:600 15px Archivo;color:var(--ink)}
+#sum em{color:var(--dim);font-style:normal}
+.mv{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+footer{padding:30px 16px;color:var(--dim);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w">
+<h1>FATAL FRENZY <b>SOUND TEST</b> v1.1</h1>
+<p>49 real recordings, not drum machines. Each one is cut to its first hit, levelled so they sit at the same loudness, and ranked on your brief: wet, full low-mids, bright but not harsh, synthetic, kicks yes, no hats or snares. Pick one per moment by ear. Only your picks go in the game.</p>
+<div class="how"><span>Play to hear it</span><span>Slide to set its level</span><span>Pick one per moment</span><span>Play my picks to hear them in a fight</span><span>Copy picks and send them to me</span></div>
+</div></header>
+<main id="m"></main>
+<footer class="w">All sounds are CC0 from Freesound (free to use, no credit needed). Source numbers link to each original. Cards marked reversed are played backwards to make an inverted swell.</footer>
+<div class="bar"><div class="w">
+<div id="sum"><em>No picks yet.</em></div>
+<label class="mv">Master<input id="mst" type="range" min="0" max="100" value="80" aria-label="Master volume"></label>
+<button id="fight" class="pl">Play my picks</button><button id="cp">Copy picks</button>
+</div></div>
+<script>
+{
+const D=__DATA__;
+const MO=[['light','Light hit','Space jabs. Short, tight, a kick-like body.'],['heavy','Heavy hit','E. Weighty, wet, a growl or boom.'],['special','Special','Q. Synthetic, the move with character.'],['launch','Launch','A big knock that sends someone flying.'],['charge','Charge-up','Frenzy building. A swelling rise.'],['invert','Invert beat','Plays with the screen invert. A swell or a reversed hit.'],['finisher','Finisher','The 999% cut-in. Biggest and wettest.']];
+let st={};try{st=JSON.parse(localStorage.getItem('ff.soundtest.v1')||'{}')}catch(e){}
+st.pick=st.pick||{};st.lv=st.lv||{};
+const save=()=>{try{localStorage.setItem('ff.soundtest.v1',JSON.stringify(st))}catch(e){}};
+let ctx,mst,bufs={};
+const ac=()=>{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();mst=ctx.createGain();mst.gain.value=document.getElementById('mst').value/100;mst.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx};
+const all={};for(const m in D)for(const x of D[m]){x.m=m;all[x.id]=x}
+async function buf(id){if(bufs[id])return bufs[id];const r=await fetch(all[id].a);const b=await ac().decodeAudioData(await r.arrayBuffer());return bufs[id]=b}
+async function play(id,when=0){const c=ac(),b=await buf(id),s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=(st.lv[id]??80)/80;s.connect(g).connect(mst);s.start(c.currentTime+when);
+ const el=document.getElementById('c'+id);setTimeout(()=>{el.classList.add('play');setTimeout(()=>el.classList.remove('play'),b.duration*1000)},when*1000)}
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+document.getElementById('m').innerHTML=MO.map(([m,n,d])=>`<section><div class="w"><h2>${n}<small>${D[m].length} options</small></h2><p class="note">${d}</p><div class="g">${D[m].map(x=>`
+<div class="c${st.pick[m]===x.id?' on':''}" id="c${x.id}"><div class="top"><span class="id">${x.id}</span><span class="t">${esc(x.t)}<i>${x.len}s${x.rev?' · reversed':''} · <a href="https://freesound.org/s/${x.src}/" target="_blank" rel="noopener">#${x.src}</a></i></span></div>
+<div class="row"><button class="pl" data-p="${x.id}" aria-label="Play ${x.id}">Play</button><input type="range" min="0" max="150" value="${st.lv[x.id]??80}" data-l="${x.id}" aria-label="Level ${x.id}"><span class="lv" id="v${x.id}">${st.lv[x.id]??80}</span></div>
+<button class="pk" data-k="${x.id}" aria-pressed="${st.pick[m]===x.id}">${st.pick[m]===x.id?'Picked':'Pick'}</button></div>`).join('')}</div></div></section>`).join('');
+function sum(){const p=MO.filter(([m])=>st.pick[m]).map(([m,n])=>`${st.pick[m]} (${st.lv[st.pick[m]]??80})`);
+ document.getElementById('sum').innerHTML=p.length?`${p.length}/7 picked: ${esc(p.join(', '))}`:'<em>No picks yet.</em>'}
+sum();
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.p)play(t.dataset.p);
+ if(t.dataset.k){const id=t.dataset.k,m=all[id].m,was=st.pick[m];
+  if(was){const o=document.getElementById('c'+was);o.classList.remove('on');const ob=o.querySelector('.pk');ob.setAttribute('aria-pressed','false');ob.textContent='Pick'}
+  if(was===id)delete st.pick[m];else{st.pick[m]=id;const c=document.getElementById('c'+id);c.classList.add('on');t.setAttribute('aria-pressed','true');t.textContent='Picked';play(id)}
+  save();sum()}
+});
+document.addEventListener('input',e=>{const id=e.target.dataset.l;if(id){st.lv[id]=+e.target.value;document.getElementById('v'+id).textContent=e.target.value;save();sum()}
+ if(e.target.id==='mst'&&mst)mst.gain.value=e.target.value/100});
+document.addEventListener('change',e=>{const id=e.target.dataset.l;if(id)play(id)});
+document.getElementById('fight').onclick=()=>{
+ const seq=[['light',0],['light',.22],['heavy',.5],['charge',1.4],['special',2.3],['light',3.0],['light',3.2],['launch',3.5],['invert',5.2],['finisher',6.6]];
+ const fb={};for(const [m] of MO)fb[m]=st.pick[m]||D[m][0].id;for(const [m,t] of seq)play(fb[m],t)};
+document.getElementById('cp').onclick=async e=>{const txt=MO.map(([m,n])=>`${n}: ${st.pick[m]?st.pick[m]+' level '+(st.lv[st.pick[m]]??80):'none'}`).join('\n');
+ try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy failed'}setTimeout(()=>e.target.textContent='Copy picks',1500)};
+}
+</script></body></html>

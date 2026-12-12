@@ -441,3 +441,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Dog's name = Mars (his temp pick, 12 Dec).
 - Ship to Lucid platform: requested (v0.29).
 - 12 Dec 2026 10:35pm AEDT · Lucid platform: `LIVE: scape 0.29 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit 4fde960, build sha256 d9260d2d001a…, 21.5 MB). Catalog's newest Scape build = 0.29, so Play opens v0.29.
+
+## 12 Dec 2026, 11:41pm AEDT · Act 1 demo v0.30 (eps 13-16: Milestones 5 + 6)
+- Published (version 1797079264-7ecb). Src + FINAL.html: forge/games/scape/demo/v0.30-src/ (k40 Kindlewick re-dress + ep 13, k41 ep 14, k42 ep 15, k43 ep 16, kfix29 art fixes).
+- Story + glitch/art checks run, fixes in; all episode tests green (real keys). Booklet v0.8 (74 pp).
+- Lampwright's gift = his pick (12 Dec): her winter order waiting on the shelf + one story of her young.
+- Ship to Lucid platform: requested (v0.30).
