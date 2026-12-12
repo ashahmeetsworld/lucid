@@ -65,6 +65,13 @@
           "size": 21864038,
           "sha256": "b3f6deff1c8d081c0f09f6e85da83227d4e85bc5ea74d9d8c0c41bde93b849f7",
           "notes": "Act 1 demo v0.31: episodes 17-21, the whole Act 1 season"
+        },
+        {
+          "version": "0.32",
+          "path": "forge/platform/builds/scape/0.32/index.html",
+          "size": 21876892,
+          "sha256": "8375fc71358e7cf60fc38c617f1c89ebe7e9306186ad544a6aff32de16dcee8e",
+          "notes": "Act 1 demo v0.32 (final pass: fixes + deepened eps 4, 15, 16, 18)"
         }
       ]
     },
