@@ -152,6 +152,13 @@
           "size": 1003450,
           "sha256": "7d7a329c213f118cc64e56a68a058bcd9cd1d94fac1f57253b81f864313aee70",
           "notes": "Rushdown joins: tornado, drill rush, loop into glide, four jumps"
+        },
+        {
+          "version": "0.2.4",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.4/index.html",
+          "size": 1025836,
+          "sha256": "d9316b79f06d94e143ee45ff79dd57ce8dacb1ee32d50eb917eae753eef00883",
+          "notes": "Combo routes, heavier heavies, distinct Rushdown, grey boxes gone"
         }
       ]
     }
