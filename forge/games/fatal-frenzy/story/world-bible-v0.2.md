@@ -22,6 +22,7 @@ Layer map: `layers-v0.1.png`.
   - REJECTED reads (don't bring back): rain-soaked neon city / nobodies by day ("cliche"); knight as design driver; car meets and liveries ("not gonna be car related").
 - HIS (12 Dec 2026, Q1 pick A): the eruption happens in the real world: the noir world itself cracks open when fighters frenzy. HIS: "It's not paint per se tho it's like psychic energy type shit". So "psychic paint" in the approved line = psychic energy, drawn with a painterly hand (not literal paint).
 - HIS (12 Dec 2026, Q2 pick B): the energy comes from the world. "I like the idea of it being like sin city that's cracked open with this psychic energy that the fighters absorb or something" (reference name internal only).
+- HIS (12 Dec 2026): "Noir metropolis vibes" (the city's scale and feel: a metropolis).
 - OPEN next: what cracked it open (Q3).
 - OPEN: what the city is (Q2); the tone (Q4).
 
