@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 23:50 Melbourne · toy 0.2.2: Assassin to her guide + training mode
+- Fighter style guides locked by him 23:33 (private mapping in project files). Build order (his): Assassin to her guide, then Rushdown, Bouncer, Warden, Hexer.
+- Assassin adds (on top, nothing redone): blade-thread zip (Q again while the blade flies or just after it hits: she zips along it and strikes), dash strike (Space mid-dash), pogo (down-air hit bounces her up, jumps back). Her own move VFX composed from the shared fx library (thread beam, crescents, flame).
+- Training: TUTORIAL opens fighter select; no clock, no lives lost, frenzy refills ~3 s, idle dummy.
+- Built on 0.2.1 (effects thread). Tests: keys 28/28, combos 26/26, tutorial 10/10, ass 13/13. No separate reviewer this round (screenshots checked).
+
 ## 2026-12-12 23:45 Melbourne · toy 0.2.0: the Assassin (first of the nine, one at a time)
 - His go 23:11 on nine v2.8 ("i like this set... start implementing them"); 23:16 his rule: one fighter at a time.
 - Built from 0.1.11 (effects thread agreed the split: it keeps sound + impact fx layer). Source toy/v0.2/index.html; frames art/assassin-frames-v1.0 (10 frames posed from the keeper rig).

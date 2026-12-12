@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.1';
+const VERSION='0.2.2';
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -70,6 +70,8 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   a_blade:{cls:'special',sp:1,su:8,ac:0,re:16,dmg:6,kb:5,stun:14,hs:4,reach:0,top:0,h:0,kx:0.8,ky:0.3,shot:{vx:16,w:36,h:12,life:70,y:-62}},
   a_vanish:{cls:'special',sp:1,su:4,ac:8,re:14,dmg:4,kb:5,stun:14,hs:3,bx:-30,reach:60,top:-120,h:100,kx:0.3,ky:1,rise:24},
   a_smoke:{cls:'special',sp:1,su:4,ac:0,re:10,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,smoke:100},
+  a_zipx:{cls:'special',sp:1,su:2,ac:6,re:12,dmg:8,kb:9,stun:22,hs:6,bx:null,reach:70,top:-92,h:64,kx:0.9,ky:0.55},
+  a_dashx:{cls:'light',su:3,ac:9,re:14,dmg:7,kb:8,stun:20,hs:5,bx:null,reach:46,top:-88,h:64,kx:0.9,ky:0.4,rush:15,dashx:1},
   a_fin:{cls:'heavy',su:7,ac:4,re:16,dmg:11,kb:11,stun:22,hs:7,bx:null,reach:90,top:-90,h:50,kx:1,ky:0.5,lunge:10},
   n_anchor:{cls:'special',sp:1,su:12,ac:0,re:20,dmg:9,kb:7,stun:22,hs:6,reach:0,top:0,h:0,kx:0.8,ky:0.4,pull:1,shot:{vx:11,w:40,h:30,life:62,y:-50}},
   n_reel:{cls:'special',sp:1,su:10,ac:5,re:20,dmg:6,kb:9,stun:22,hs:5,bx:null,reach:210,top:-80,h:40,kx:0.8,ky:0.35,pull:1},
@@ -157,7 +159,7 @@ function mkF(slot,kind,isBot,level,name){
     st:'idle',mv:null,mf:0,chain:0,hitIds:0,stun:0,hs:0,blocking:false,blockF:0,crack:0,dashF:0,dashDir:1,dashCD:0,
     shield:0,respawn:0,dropT:0,finT:0,mark:null,hitBy:[],lastHit:-1,lastHitF:-9999,
     dF:0,dDir:1,dodgeCD:0,conn:0,upUsed:false,sideUsed:false,adUsed:false,inp:0,prev:0,q:0,qT:0,tapD:0,tapF:-99,bot:{t:0,hold:0,tap:0,combo:0},
-    hits:0,dmg:0,kos:0,falls:0,pops:0,fins:0,dcw:0,curse:0,float:0,hide:0,cage:0,echo:null,hx:[],hy:[]};
+    hits:0,dmg:0,kos:0,falls:0,pops:0,fins:0,dcw:0,thread:null,curse:0,float:0,hide:0,cage:0,echo:null,hx:[],hy:[]};
 }
 function botKindFor(p1,i){return FT[p1]?p1:(i%2===0?(p1==='A'?'B':'A'):p1);}
 function newMatch(o){
@@ -181,7 +183,7 @@ function step(S,ins){
   if(S.over) return;
   if(S.ending>0){if(--S.ending===0) S.over=true; return;}
   S.elapsed++;
-  if(!S.sd&&--S.clock<=0){S.clock=0;bell(S);if(S.ending)return;}
+  if(!S.sd&&!S.opts.training&&--S.clock<=0){S.clock=0;bell(S);if(S.ending)return;}
   if(S.elapsed>=S.nextCharge){S.nextCharge+=CHARGE_EVERY;if(!S.charge){S.charge={x:0,y:-70};ev(S,'cspawn',{x:0,y:-70});}}
   for(const f of S.F) upd(S,f);
   world9(S);
@@ -207,7 +209,7 @@ function upd(S,f){
   if(f.dodgeCD>0) f.dodgeCD--;
   if(f.dropT>0) f.dropT--;
   if(f.mark&&--f.mark.t<=0) f.mark=null;
-  if(f.dcw>0)f.dcw--;if(f.curse>0)f.curse--;if(f.float>0)f.float--;if(f.hide>0)f.hide--;if(f.cage>0)f.cage--;
+  if(f.dcw>0)f.dcw--;if(f.thread&&--f.thread.l<=0)f.thread=null;if(f.curse>0)f.curse--;if(f.float>0)f.float--;if(f.hide>0)f.hide--;if(f.cage>0)f.cage--;
   if(f.kind==='rush'&&f.fz>0)f.dashCD=Math.min(f.dashCD,2);
   if(f.fz>0){f.fz--;f.frenzy=f.fz/FZ_LEN*100;if(f.fz===0){f.frenzy=0;ev(S,'fzend',{s:f.slot});}}
   const inp=f.inp, dir=((inp&B.R)?1:0)-((inp&B.L)?1:0);
@@ -228,7 +230,8 @@ function upd(S,f){
     case 'roll': f.dF++;f.vx=f.dDir*9;if(f.dF>=ROLL_F){f.st='idle';f.vx=0;f.dodgeCD=DODGE_CD;} break;
     case 'spot': f.dF++;f.vx=0;if(f.dF>=SPOT_F){f.st='idle';f.dodgeCD=DODGE_CD;} break;
     case 'adodge': f.dF++;if(f.dF<8){f.vx*=0.9;f.vy*=0.9;}if(f.dF>=ADODGE_F)f.st='idle'; break;
-    case 'dash': f.dashF++;f.vx=f.dashDir*DASHV;f.vy=0;if(f.dashF>=DASH_LEN){f.st='idle';f.vx=f.dashDir*WALK;} break;
+    case 'dash': if(f.kind==='ass'&&(f.q&B.LIGHT)){f.q&=~B.LIGHT;startAtk(S,f,'a_dashx');ev(S,'dashx',{s:f.slot,x:f.x,y:f.y,d:f.face});break;}
+      f.dashF++;f.vx=f.dashDir*DASHV;f.vy=0;if(f.dashF>=DASH_LEN){f.st='idle';f.vx=f.dashDir*WALK;} break;
   }
   physics(S,f,dir);
   if(f.broken&&!f.sdBroken&&f.st!=='stun'&&f.ground){if(++f.brokenT>=BROKEN_GRACE){f.broken=false;f.hp=BROKEN_BACK;ev(S,'recover',{s:f.slot,x:f.x,y:f.y});}}
@@ -266,6 +269,7 @@ function idle(S,f,dir){
     if(f.jumps<maxJ(f)){f.jumps=Math.max(2,f.jumps+1);f.vy=-JUMP2V;ev(S,'jump2',{s:f.slot,x:f.x,y:f.y});}}
   if(q&B.LIGHT){f.q&=~B.LIGHT;startAtk(S,f,pick(f,'L',dir));return;}
   if(q&B.HEAVY){f.q&=~B.HEAVY;startAtk(S,f,pick(f,'H',dir));return;}
+  if((q&B.SPECIAL)&&f.kind==='ass'&&zipTo(S,f))return;
   if(q&B.SPECIAL){f.q&=~B.SPECIAL;const mv=pick(f,'S',dir);if(mv){startAtk(S,f,mv);return;}}
   if((q&B.DOWN)&&f.ground&&f.plat>=0){f.q&=~B.DOWN;f.dropT=12;f.ground=false;f.y+=1;}
 }
@@ -278,6 +282,7 @@ function atk(S,f){
   if(m.slide&&f.mf>=m.su&&f.mf<m.su+m.ac&&f.ground)f.vx=f.face*m.slide;
   if(m.multi&&f.mf>m.su&&(f.mf-m.su)%m.multi===0)f.hitIds=0;
   if(f.mf===m.su)spec9(S,f,m);
+  if(f.kind==='ass'&&f.mv==='a_blade'&&f.mf>m.su+2&&(f.q&B.SPECIAL)&&zipTo(S,f))return;
   if(m.ride&&f.mf===m.su+m.ac){const sh=MOVES.k_rocket.shot;S.P.push({o:f.slot,x:f.x+f.face*40,y:f.y-40,vx:f.face*15,vy:0,life:70,w:sh.w,h:sh.h,mv:'k_rocket'});ev(S,'shot',{s:f.slot,x:f.x,y:f.y-40,d:f.face,mv:'k_rocket'});f.vx=-f.face*4;f.vy=-8;}
   // Rushdown: a landed hit opens a dash-cancel window
   if(f.kind==='rush'&&f.dcw>0&&f.mf>m.su&&(f.q&B.DASH)){f.q&=~B.DASH;f.st='dash';f.dashF=0;f.dashDir=dir||f.face;f.face=f.dashDir;f.dashCD=f.fz>0?0:DASH_LEN+DASH_WAIT;f.dcw=0;ev(S,'dash',{s:f.slot,x:f.x,y:f.y,d:f.dashDir});return;}
@@ -304,6 +309,11 @@ function atk(S,f){
   if(f.mf>=m.su+m.ac+m.re){f.st='idle';f.mv=null;f.chain=0;}
 }
 /* ---------- v0.2.0 the nine: special mechanics (all inside the step, seeded, no fx) ---------- */
+// the Assassin's thread: her thrown blade stays tied to her; Q again zips her to it (or to whoever it hit) for a free strike
+function zipTo(S,f){const p=S.P.find(q=>q.o===f.slot&&q.mv==='a_blade'&&q.life>0);let x,y,d;
+  if(p){x=p.x;y=p.y+62;d=Math.sign(p.vx)||f.face;p.life=0;}else if(f.thread&&f.thread.l>0){x=f.thread.x;y=f.thread.y+62;d=f.thread.d;}else return false;
+  const ox=f.x,oy=f.y;f.q&=~B.SPECIAL;f.thread=null;f.x=clamp(x-d*24,-BLAST_X+80,BLAST_X-80);f.y=Math.min(y,f.ground&&Math.abs(f.x)<MAIN.x1?0:y);f.vx=d*4;f.vy=0;f.face=d;
+  ev(S,'zip',{s:f.slot,x:ox,y:oy,x2:f.x,y2:f.y,d});startAtk(S,f,'a_zipx');return true;}
 function foeNear(S,f,r){let tg=null,b=r;for(const t of S.F){if(t===f||t.out||t.respawn)continue;const d=Math.abs(t.x-f.x)+Math.abs(t.y-f.y)*0.5;if(d<b){b=d;tg=t;}}return tg;}
 function spec9(S,f,m){
   if(m.shot){const sh=m.shot;S.P.push({o:f.slot,x:f.x+f.face*(DIM[f.kind].w/2+sh.w/2),y:f.y+sh.y,vx:f.face*sh.vx,vy:sh.vy||0,life:sh.life,w:sh.w,h:sh.h,mv:f.mv});
@@ -327,6 +337,7 @@ function ghostBox(g){const m=MOVES[g.mv];if(g.mf<m.su||g.mf>=m.su+m.ac)return nu
 function zoneHit(S,z,t,mv,dir){if(z.hm&(1<<t.slot))return;z.hm|=1<<t.slot;applyHit(S,S.F[z.o],t,mv,dir,t.x,true);}
 function world9(S){
   if(S.lowG>0)S.lowG--;if(S.dark>0)S.dark--;
+  if(S.opts.training)for(const f of S.F)if(!f.isBot&&f.fz===0&&f.frenzy<100)f.frenzy=Math.min(100,f.frenzy+0.5); // training: frenzy refills in ~3 s
   // history for the replay shake: one point every 10 frames, 12 kept
   if(S.tick%10===0)for(const f of S.F){if(f.out||f.respawn)continue;f.hx.push(f.x);f.hy.push(f.y);if(f.hx.length>12){f.hx.shift();f.hy.shift();}}
   for(const z of S.Z){z.life--;const o=S.F[z.o];
@@ -470,16 +481,19 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   if(m.curse)t.curse=Math.max(t.curse,m.curse);
   if(m.cage){t.cage=m.stun;t.vx=0;t.vy=Math.min(t.vy,0)*0.2;}
   if(a.kind==='rush'&&!proj)a.dcw=24;
+  if(mv==='a_blade')a.thread={x:t.x+dir*-10,y:t.y-62,d:dir,l:45};
+  if(a.kind==='ass'&&mv==='dair'&&!proj){a.vy=-15;a.jumps=1;a.upUsed=false;a.sideUsed=false;a.adUsed=false;ev(S,'pogo',{s:a.slot,x:a.x,y:a.y});}
   a.hits++;a.dmg+=dmg;
   ev(S,'hit',{s:a.slot,v:t.slot,m:m.cls,mv,x:hx,y:hy,d:dir,launch,broken:t.broken,fz:fr,dm:dmg,k:a.kind});
 }
 function ko(S,f){
   if(f.out||f.respawn>0)return;
+  if(S.opts.training)f.lives++; // training: nobody runs out
   f.lives--;f.falls++;
   if(f.lastHit>=0&&f.lastHit!==f.slot&&S.tick-f.lastHitF<300)S.F[f.lastHit].kos++;
   ev(S,'ko',{s:f.slot,x:clamp(f.x,-BLAST_X,BLAST_X),y:clamp(f.y,BLAST_UP,BLAST_DOWN)});
   if(f.fz>0){f.fz=0;f.frenzy=0;}
-  Object.assign(f,{finT:0,curse:0,float:0,hide:0,cage:0,echo:null,dcw:0,st:'idle',mv:null,vx:0,vy:0,broken:false,sdBroken:false,mark:null,blocking:false,blockF:0,hs:0,lastHit:-1,x:0,y:-3000,hitBy:[]});
+  Object.assign(f,{finT:0,thread:null,curse:0,float:0,hide:0,cage:0,echo:null,dcw:0,st:'idle',mv:null,vx:0,vy:0,broken:false,sdBroken:false,mark:null,blocking:false,blockF:0,hs:0,lastHit:-1,x:0,y:-3000,hitBy:[]});
   if(f.lives<=0){f.lives=0;f.out=true;}else f.respawn=RESPAWN_F;
 }
 function respawnAt(S,f){
@@ -646,9 +660,10 @@ function selBits(i){let b=0;const k=c=>keys.has(c),np=sel.p2on?2:1,P=pads()[padI
 let startPrev=[];
 function p2Join(i){const P=pads();p2Pad=P[i]?P[i].index:-1;sel.p2on=true;settings.players=2;fixCounts();sel.prev[1]=selBits(1);}
 function p2Leave(){sel.p2on=false;sel.pick[1]=null;p2Pad=-1;settings.players=1;fixCounts();}
-function selReady(){return !!sel.pick[0]&&(!sel.p2on||!!sel.pick[1])&&(1+(sel.p2on?1:0)+settings.bots)>=2;}
-function enterSelect(){screen='select';sel.row=0;sel.pick=[null,null];sel.cur=[Math.max(0,ROSTER.findIndex(r=>r&&r.k===settings.p1)),Math.max(0,ROSTER.findIndex(r=>r&&r.k===settings.p2))];sel.p2on=settings.players===2&&pads().length>0;if(!sel.p2on){settings.players=1;fixCounts();}sel.prev=[selBits(0),selBits(1)];}
-function goFight(){settings.p1=sel.pick[0];settings.p2=sel.pick[1]||'B';settings.players=sel.p2on?2:1;fixCounts();save('ff.settings',settings);startMatch();}
+function selReady(){if(sel.mode==='training')return !!sel.pick[0];return !!sel.pick[0]&&(!sel.p2on||!!sel.pick[1])&&(1+(sel.p2on?1:0)+settings.bots)>=2;}
+function enterSelect(mode){sel.mode=mode||'brawl';screen='select';sel.row=0;sel.pick=[null,null];sel.cur=[Math.max(0,ROSTER.findIndex(r=>r&&r.k===settings.p1)),Math.max(0,ROSTER.findIndex(r=>r&&r.k===settings.p2))];sel.p2on=settings.players===2&&pads().length>0;if(!sel.p2on){settings.players=1;fixCounts();}sel.prev=[selBits(0),selBits(1)];}
+function goFight(){if(sel.mode==='training'){settings.p1=sel.pick[0];save('ff.settings',settings);startTutorial();return;}
+  settings.p1=sel.pick[0];settings.p2=sel.pick[1]||'B';settings.players=sel.p2on?2:1;fixCounts();save('ff.settings',settings);startMatch();}
 function tickSelect(){
   // a second player joins by pressing Start on a controller
   pads().forEach((P,i)=>{const st=pb(P,9);if(st&&!startPrev[i]&&!sel.p2on)p2Join(i);startPrev[i]=st;});
@@ -707,7 +722,7 @@ const TUT=[
   {k:'FRENZY',d:'Your meter is full. Press Tab to go into frenzy',keys:['TAB'],enter:()=>{S.F[0].frenzy=100;},ev:e=>e.t==='pop'&&e.s===0}
 ];
 let tut=null;
-function startTutorial(){startMatch({players:1,bots:1,level:'idle',p1:settings.p1,tutorial:1});tut={i:0,walk:0,lx:S.F[0].x,ok:0,hitF:-999,launchF:-999};}
+function startTutorial(){startMatch({players:1,bots:1,level:'idle',p1:settings.p1,tutorial:1,training:1});tut={i:0,walk:0,lx:S.F[0].x,ok:0,hitF:-999,launchF:-999};}
 function tutEvents(E){if(!tut)return;const st=TUT[tut.i];
   for(const e of E){if(e.t==='hit'&&e.s===0){tut.hitF=S.tick;if(e.mv==='usmash')tut.launchF=S.tick;}
     if(st&&!tut.ok&&st.ev&&st.ev(e,tut))tutPass();}}
@@ -740,7 +755,7 @@ function tick(){
   if(screen==='title'){
     if(ue&U.up)menuI=menuI===0?3:menuI===3?3:menuI-1;if(ue&U.down)menuI=menuI===3?0:(menuI+1)%3;
     if(ue&U.right)menuI=3;if((ue&U.left)&&menuI===3)menuI=0;
-    if(ue&U.ok){if(menuI===0)enterSelect();else if(menuI===1)toast={s:'CAMPAIGN COMES AFTER BRAWL IS PERFECT',t:120};else if(menuI===2)startTutorial();else{screen='settings';setI=0;}}
+    if(ue&U.ok){if(menuI===0)enterSelect();else if(menuI===1)toast={s:'CAMPAIGN COMES AFTER BRAWL IS PERFECT',t:120};else if(menuI===2)enterSelect('training');else{screen='settings';setI=0;}}
   }else if(screen==='select'){tickSelect();
   }else if(screen==='settings'){const n=6;
     if(ue&U.up)setI=(setI+n-1)%n;if(ue&U.down)setI=(setI+1)%n;
@@ -963,6 +978,13 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'crit':fx.flame(e.x,e.y,84,0,'#ffffff',FT.ass.col,{n:16});fx.crescents(e.x,e.y,1,CREAM,2,{r:36});fx.crescents(e.x,e.y,-1,CREAM,2,{r:36});break;
   }}}
 {const ev1=fx.events.bind(fx);fx.events=function(E){ev1(E);v2events(E);};}
+/* v0.2.2 the Assassin's own move VFX (fighter-owned, built from the shared library) */
+function assFx(E){for(const e of E){const f=S&&e.s!=null?S.F[e.s]:null;if(!f||f.kind!=='ass')continue;const c=rimOf(f);
+  if(e.t==='zip'){fx.beam(e.x,e.y-58,e.x2,e.y2-58,CREAM,{w:4,tip:false,l:14});fx.crescents(e.x2-e.d*30,e.y2-56,e.d,c,3,{r:30});fx.flame(e.x2,e.y2-56,46,e.d,CREAM,c,{n:9,l:12});fx.kick(5,6);}
+  else if(e.t==='dashx'){fx.crescents(e.x,e.y-54,e.d,c,4,{r:28,l:12});fx.flame(e.x-e.d*20,e.y-40,40,-e.d,CREAM,c,{n:7,l:10});}
+  else if(e.t==='pogo'){fx.flame(e.x,e.y+6,44,0,CREAM,c,{n:10,l:12});fx.crescents(e.x-40,e.y+10,1,c,2,{r:22,l:10});}
+  else if(e.t==='shot'&&e.mv==='a_blade'){fx.flame(e.x,e.y,26,e.d,CREAM,c,{n:6,l:8});}}}
+{const ev2=fx.events.bind(fx);fx.events=function(E){ev2(E);assFx(E);};}
 {const up1=fx.update.bind(fx);fx.update=function(){up1();v2update();};}
 
 /* ---------- camera ---------- */
@@ -1176,6 +1198,9 @@ function drawWorld(sil){
     else if(p.k==='ink'){ctx.fillStyle=p.c;ctx.beginPath();ctx.ellipse(p.x,p.y,p.s*1.2,p.s*0.8,p.vx*0.1,0,7);ctx.fill();}
     else{ctx.fillStyle=p.c;ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);}}
   ctx.globalAlpha=1;
+  if(!sil)for(const f of S.F){if(f.kind!=='ass'||f.out||f.respawn)continue;let tx=null,ty=null;const p=S.P.find(q=>q.o===f.slot&&q.mv==='a_blade');
+    if(p){tx=p.x;ty=p.y;}else if(f.thread){tx=f.thread.x;ty=f.thread.y;}
+    if(tx!=null){ctx.save();ctx.strokeStyle=CREAM;ctx.globalAlpha=f.thread&&!p?0.35+0.3*(f.thread.l/45):0.75;ctx.lineWidth=2;ctx.setLineDash([10,6]);ctx.beginPath();ctx.moveTo(f.x+f.face*14,f.y-60);ctx.lineTo(tx,ty);ctx.stroke();ctx.restore();}}
   if(!sil&&S.dark>0){const a=Math.min(1,S.dark/18,(240-S.dark)/10)*0.9;ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='rgba(2,3,8,'+a+')';ctx.fillRect(0,0,cw,ch);ctx.restore();
     for(const f of S.F)if(!f.out&&!f.respawn&&sprOk(f.kind)&&!(f.hide>0&&f.isBot))drawSprite(f,false,'rim');}
   if(!sil){AR.rainFront(fx.rt||0);worldXf();}
@@ -1438,7 +1463,7 @@ function drawToast(){if(!toast)return;screenXf();const u=UIS();ctx.globalAlpha=M
 function drawSelect(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);const u=UIS(),t=performance.now()/1000;
   ctx.fillStyle=RED;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(cw,0);ctx.lineTo(cw,ch*0.1);ctx.lineTo(0,ch*0.13);ctx.fill();
-  T('CHOOSE YOUR FIGHTER',cw*0.04,ch*0.085,Math.min(40*u,cw/22),INK,'left');T('BRAWL',cw*0.96,ch*0.07,Math.min(20*u,cw/40),INK,'right');
+  T('CHOOSE YOUR FIGHTER',cw*0.04,ch*0.085,Math.min(40*u,cw/22),INK,'left');T(sel.mode==='training'?'TRAINING · NO CLOCK · NO LOSSES':'BRAWL',cw*0.96,ch*0.07,Math.min(20*u,cw/40),INK,'right');
   // roster: nine tall slanted slices, one per fighter, each in its own colour (his references, 12 Dec)
   const n=9,gap=8,sk=cw*0.05,top=ch*0.15,bot=ch*0.6,hgt=bot-top,FIELD={A:'#3a3a40',B:'#2e2e34',ass:'#0e4a56'};
   const wts=[];for(let i=0;i<n;i++){const hot=sel.cur[0]===i&&sel.row===0;selW[i]+=((hot?1.9:1)-selW[i])*0.2;wts.push(selW[i]);}

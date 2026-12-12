@@ -31,5 +31,12 @@ const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+' 
  // soak + replay: 4 Assassins, hard bots, 90 s
  r=await ev(()=>{FF.start({players:1,bots:3,level:'hard',seed:9,p1:'ass'});FF.run(90*60);return FF.replayCheck();});
  ok('soak: 4 Assassins (hard bots) 90 s, replay identical',r.same,r);
+
+ r=await run(0,setup+"t.x=420;P(B.SPECIAL|B.R,1);P(0,18);const x0=a.x;P(B.SPECIAL,1);P(0,2);return{x0,x1:a.x,mv:a.mv};");
+ ok('thread zip: blade out, Q again zips her along it and strikes',r.x1-r.x0>120&&r.mv==='a_zipx',r);
+ r=await run(0,setup+"P(B.R,1);P(0,1);P(B.R,1);P(0,2);P(B.LIGHT,1);P(0,2);return{mv:a.mv};");
+ ok('dash strike: double-tap → then Space mid-dash',r.mv==='a_dashx',r);
+ r=await run(0,setup+"t.x=a.x+10;a.y=-150;a.ground=false;a.vy=2;t.y=-20;t.ground=false;a.jumps=2;P(B.LIGHT|B.DOWN,1);let vy=0,j=9;for(let i=0;i<24;i++){P(0,1);if(a.vy<vy){vy=a.vy;j=a.jumps;}}return{vy,j};");
+ ok('pogo: a down-air that hits bounces her up and gives her jumps back',r.vy<-12&&r.j<=1,r);
  ok('no page errors',errs.length===0,errs.slice(0,3));
  console.log(res.filter(Boolean).length+'/'+res.length+' passed');await b.close();})();
