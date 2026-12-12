@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 2026-12-12 | Then vs Now | world, colour | Six mood passes in one night to find the city: soft neon cracks, brush-stroke mush ("unreadable"), flat flames ("tacky"), then one frame he called "pretty fkn sick", recoloured to his psychedelic sky palette | story/mood-v0.2 … v0.6 | new |
 | 2026-12-12 | Then vs Now | fighters, light, abyss | Same fighters, new light: moonlit from above (v2.2) to lit only from the glowing cracks below, standing on girders over the drop (v2.3) | art/costumes-v2.2, art/costumes-v2.3 | new |
 | 2026-12-12 | Then vs Now | world, abyss | The abyss in one hour: single-colour neon cracks (v0.2) to a psychedelic, brush-stroked glow under black deco skyscrapers (v0.3), after his refs | story/mood-v0.2, story/mood-v0.3 | new |
 | 2026-12-12 | Why We Chose | world, lore, name | The world clicked: a noir metropolis built upward over a psychic abyss leaking through cracks in the pavement; his words "this world idea makes the game name make sense too". The abyss sits under every stage, so a knock-off is a fall into the glow | story/world-bible-v0.2.md | new |

@@ -36,6 +36,7 @@ Layer map: `layers-v0.1.png`.
 - HIS (12 Dec 2026, 22:11): v0.3 frames "just unreadable". Wants "a cool style in pixe lart, that looks like the old Metropolis movie / Ayn Rand type of skyscrapers bottom up view, with that shadow gotham / sin city vibe, and the mob psycho style energetic abyss glowing from the streets up" (references internal only). v0.4 pixel frames built to it (story/mood-v0.4/).
 - HIS (12 Dec 2026, 22:13, ref e): "the streets are cracked open like this but way wider and everywhere" (black rock street split by deep glowing chasms).
 - HIS (12 Dec 2026, 22:13): v0.4 "just looks taxcky and the colours arent right. dont do 3 mock ups just do 1 really good one that looks like my screenshot of all the references in one". Lesson: for world mood, one strong frame built to his board's palette (indigo night, teal fog, amber windows, searchlights, cyan chasms with a prismatic edge), not 3 options. v0.5 = story/mood-v0.5/abyss-city-v0.5.png.
+- HIS (12 Dec 2026, 22:17) on v0.5: "this actuall ylooks pretty fkn sick. i just want the colours to be like the sky with eye that kind of psychedeic colour scheme where u have all the neon cyan light blue glows. otherwise this is pretty dope looking". Composition approved; v0.6 = same frame recoloured to the psychedelic sky palette (electric blue/violet sky, neon cyan and light-blue glows, magenta and gold accents). story/mood-v0.6/.
 - OPEN next: why the fighters fight (Q4).
 - OPEN: what the city is (Q2); the tone (Q4).
 
