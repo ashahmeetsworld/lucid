@@ -57,3 +57,12 @@ Still one vertical world (land in the middle, havens up, dungeons down). The new
 
 ## Question for him
 1. Which pin is your dungeon 2 (dark, fight by ear)? Candidates: n16, n9, n43, n54, n52, n87.
+
+## v1.2 re-sort (12 Dec 2026, his push-back: "you took my new pins and put a lot of them in the wrong places")
+His calls: categories stay; enemy sprites get their own section; the "entrances" he pinned are dungeon entrances; outlands / havens / home country / dungeon pins go where they live.
+Board is now `big-picture-board-v1.2.png` (12 sections). Sections that changed:
+- NEW 8 Dungeon entrances: n34, n49, n61, n64, n48, n60, n57, n87, n62, n18 (+ v1.0 p34).
+- NEW 11 Enemy sprites: n28, n30, n20, n21, n39, n22, n32, n35, n40, n14, n84, n85 (+ v1.0 p3, p40).
+- 12 Heroes + kit: n88, n65, n86, n27 (+ p42, p52, p15, p25, p33).
+- Moves: n36 havens > ranch; n77 stays ranch; n80 creatures > outlands; n46, n15 going down > outlands; n70 stays outlands; n58 outlands; n53 city > coast; n12 havens > city; n82 world > havens; n9 going down kept (dungeon hall); n71 outlands > going down; n13, n50, n78 > rooms inside; n47, n63 stay outlands.
+Sections listed above under "What the new pins mean" are superseded where they differ from this.
