@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 2026-12-12 | Then vs Now | fighters, cast | First full line-up of all nine after a night of picks: five keepers from v2.0, three picks from later rounds, and a rocket rider made by merging two of his favourites (shark rocket + lying flat) | art/nine-v2.5/fatal-frenzy-nine-v2.5.png | new |
 | 2026-12-12 | First Look | world, motion | The abyss city breathes: his idea to keep v0.6 blue and let pink, gold and green drift through the glow as a loop. Perfect reel or post loop | story/mood-v0.6-anim/abyss-v0.6-anim.mp4 | new |
 | 2026-12-12 | Then vs Now | world, colour | Six mood passes in one night to find the city: soft neon cracks, brush-stroke mush ("unreadable"), flat flames ("tacky"), then one frame he called "pretty fkn sick", recoloured to his psychedelic sky palette | story/mood-v0.2 … v0.6 | new |
 | 2026-12-12 | Then vs Now | fighters, light, abyss | Same fighters, new light: moonlit from above (v2.2) to lit only from the glowing cracks below, standing on girders over the drop (v2.3) | art/costumes-v2.2, art/costumes-v2.3 | new |

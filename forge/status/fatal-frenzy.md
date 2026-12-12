@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 23:15 Melbourne · nine v2.5 (the cast as it stands)
+- His words 22:47: likes Newsie (Rushdown) and Drowned noir (Anchor); "an earlier bouncer version i liked" (read as Velvet rope, v2.2, his 22:02 pick; open for his correction); rocket rider = shark rocket (v2.2 A) + lying flat (v2.2 B) combined.
+- Delivered: art/nine-v2.5/fatal-frenzy-nine-v2.5.png (all nine on the moonlit card, Hunters/Holders/Twisters) + native/v25_ROCKET_RIDER_shark-flat.png + tools var25.py, sheet25.py.
+- Checker: rocket rider failed round 1 (6/10: dark lump, no trail, off tones); fixed (near-black jacket, orange scarf trail, orange goggles), not re-checked.
+- Next: his OK on the nine, then tailor all nine (rig, idle, rim drawn live from stage light).
+
 ## 2026-12-12 23:05 Melbourne · costumes v2.4 (new world-born looks) + keepers locked
 - His pins 22:27: keepers = v2.0 Assassin, Grappler, Warden, Hexer, Echo (unchanged). v2.3 (fighters placed in the abyss scene) was a misread: he wanted new designs whose costume language belongs to the world.
 - Delivered: art/costumes-v2.4/fatal-frenzy-costumes-v2.4.png (+ native/, tools var24.py, sheet24.py). 3 looks each for Rushdown (Newsie, Spire, Searchlight), Anchor (Bell diver, Drowned noir, Pressure suit), Bouncer (Maitre d, Tower doorman, Velvet rope), rocket rider (Streamliner, Paper run, Lamplighter). Design language (draft): stepped deco tower shapes, noir tailoring, searchlights, absorbed glow showing through; original moonlit card.
