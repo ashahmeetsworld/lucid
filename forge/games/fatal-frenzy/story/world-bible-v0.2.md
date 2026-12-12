@@ -28,6 +28,8 @@ Layer map: `layers-v0.1.png`.
 - DRAFT read-back: the glowing street floor is the light source, lighting the city from below; the city stacks upward away from it; fights happen up in the structure (rooftops, bridges, scaffolds, ledges), which suits a platform fighter; deeper = stronger and more dangerous energy (to confirm).
 - HIS (12 Dec 2026): "I see it as like huge cracks with the radiation energy and it's just like some psychic energetic abyss"
 - DRAFT: in play, the abyss is what's under every stage; a knock-off = falling into the glow.
+- HIS (12 Dec 2026, 22:06): "i imagine more of a combo of these..." with two refs (qa/world-refs/): a: grand vertical deco-style metropolis in teal fog, searchlights, bridges, amber windows; b: a prismatic, iridescent rupture in black with dark shards blowing outward and a lone figure walking into the light.
+- DRAFT read: the city = restraint (elegant noir metropolis drowned in cold fog, lit from the depths); the abyss = eruption (full-spectrum prismatic energy). Idea: the abyss holds the whole spectrum; each fighter absorbs one band = their emblem colour; at frenzy peak the full rainbow breaks through.
 - OPEN next: why the fighters fight (Q4).
 - OPEN: what the city is (Q2); the tone (Q4).
 
