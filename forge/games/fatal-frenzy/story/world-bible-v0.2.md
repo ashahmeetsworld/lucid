@@ -40,6 +40,7 @@ Layer map: `layers-v0.1.png`.
 - HIS (12 Dec 2026, 22:19) on v0.6: "fuckyeh dope. id love to see a bit more of the pink yellow and green brought into it slightly more. but this is really good, ill see how this looks and then ill decide". v0.7 = pink, gold and green ribbons in the chasms and glow (story/mood-v0.7/). Not locked yet: he decides.
 - HIS (12 Dec 2026, 22:20) on v0.7: "the added colours look a little glitchy in some parts. can u almost start at version 1 and then move towards version 3 from there rather than from v2 to v3, and just pull in more of a balance between the colours in the sky scheme." v0.8 = v0.5 base (teal fog, amber windows) with the sky-scheme colours (pink, gold, green, violet) as soft pools, no thin lines (story/mood-v0.8/). Lesson: add colour as soft glow, never thin streaks; they read as glitches in pixel art.
 - HIS (12 Dec 2026, 22:23): "abyss-city-v0.6 is still so far the best one, with 0.7 shortly second ... do a gif or mp4 thats basically 0.6, but the glowing abyss parts subtle change hue to these other green pink and yellowy hues while keeping that predomianntly blue purple glow". Built: story/mood-v0.6-anim/ (6 s loop: slow waves of pink, gold and green drift through the abyss light; city untouched).
+- HIS (12 Dec 2026, 22:24): "make the blending soft not glitchy looking". Soft loop = abyss-v0.6-anim-soft.mp4/.gif (smooth tint waves, no palette snapping). Lesson: never re-quantise colour shifts to a palette; blend smoothly.
 - OPEN next: why the fighters fight (Q4).
 - OPEN: what the city is (Q2); the tone (Q4).
 
