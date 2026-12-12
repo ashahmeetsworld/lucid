@@ -71,12 +71,19 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  await p.screenshot({path:'k-finisher.png'});
  await frames(130);t=await F(1);
  ok('finisher: frenzy special on a BROKEN fighter = poster frame, takes a life',post&&t.lives===2,{poster:post,botLives:t.lives});
- // 15 broken launch and knock-off, respawn
- await setup(base,'S.F[0].x=500;S.F[1].x=570;S.F[0].face=1;S.F[1].hp=8');
- await tap('KeyG');await frames(8);await p.screenshot({path:'k-launch.png'});await frames(100);t=await F(1);
- ok('break the bar then launch off the stage = lose a life',t.lives===2,{botLives:t.lives,respawn:t.respawn});
- await frames(130);t=await F(1);
+ // 15 break the bar (x-ray frame), then a second hit on the broken fighter launches it off
+ await setup(base,'S.F[0].x=300;S.F[1].x=370;S.F[0].face=1;S.F[1].hp=8');
+ await tap('KeyG');let xr=false;for(let i=0;i<20&&!xr;i++){xr=await ev(()=>FF.fx&&FF.fx.xray>0);await p.waitForTimeout(8);}
+ await p.screenshot({path:'k-xray.png'});await frames(40);t=await F(1);
+ ok('bar break: x-ray bone-crack frame, broken but still on stage',xr&&t.broken&&t.lives===3,{xray:xr,broken:t.broken,x:Math.round(t.x)});
+ await ev(()=>{const S=FF.state;S.F[0].x=S.F[1].x-70;S.F[0].face=1;});await tap('KeyG');await frames(110);t=await F(1);
+ ok('hit a broken fighter = x2.5 launch off the stage, lose a life',t.lives===2,{botLives:t.lives,respawn:t.respawn});
+ for(let i=0;i<60;i++){t=await F(1);if(t.respawn===0)break;await frames(3);}
  ok('back in 2 s with full bar and a shield',t.respawn===0&&t.hp===100&&t.shield>0,{hp:t.hp,shield:t.shield});
+ // 15b double KO on the same frame = draw
+ await setup(base,'S.F[0].lives=1;S.F[1].lives=1;S.F[0].x=-1200;S.F[1].x=1200;S.F[0].y=-50;S.F[1].y=-50');await frames(5);
+ let dk=await ev(()=>({w:FF.state.winner,e:FF.state.ending>0||FF.state.over}));
+ ok('double KO on one frame = no one stands (not slot order)',dk.e&&dk.w===-1,dk);
  // 16 pause
  await setup(base,'');await tap('Escape');await frames(1).catch(()=>{});let sc=await ev(()=>FF.screen);let tk=await tick();await p.waitForTimeout(200);let tk2=await tick();
  await tap('Escape');await p.waitForTimeout(100);let sc2=await ev(()=>FF.screen);
