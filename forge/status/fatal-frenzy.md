@@ -4,6 +4,29 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 12:40 AEDT · Fatal Frenzy · Pinterest board read v1.0 · reference shelf
+
+Done:
+- Read his whole Fatal Frenzy board (53 pins, LUCID > _project - FATAL FRENZY) in Chrome, clips watched. Shelf: `forge/games/fatal-frenzy/qa/pinterest-read-v1.0/` (pins/p01-p53, big-picture-board-v1.0.png, read-v1.0.md, board.py). Separate checker: round 1 failed (10 fixes), round 2 pass. Commit a4640bb.
+- Running notes: 7 notes.
+- Tried to read the Scape project chat in his browser (his ask): Chrome hangs on the project page, the desktop browser pane is signed out. Read Scape's forge record instead for now.
+
+His calls (his words, dated):
+- 12 Dec 2026: "i think the first step is reading the pinterst board... we should do one for Fatal Frenzy and set that up so we have organised references to pull from."
+
+Open asks for him:
+- Card: pixel or painted fighters in play (about 15 new pins are pixel art; the 3 Dec route was paint over 3D).
+- Sign in to claude.ai in the desktop browser pane so the Scape chat can be read.
+
+For the A·M·W OS / Control Room:
+- Nothing new for the house. The board read is internal.
+
+Studio Book: added "A one-time ask rides along every milestone" (Always), from the Scape record.
+
+Next: his card pick and the Scape chat read, then agree the plan for the first build.
+
+---
+
 ## 2026-12-12 10:55 AEDT · Fatal Frenzy · restart v1.0 · in step with Studio Book v0.4
 
 Done:

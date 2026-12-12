@@ -81,6 +81,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** make the change everywhere it lives (game data, deck, status) straight away, then tell him it's done with proof. Never ask "can I update this?" about something he already said. Only ask about a real gap his words leave open.
 - **Proof:** "dont fkn ask me shit like that... just fkn do it bro like im sick of having to approve shit AFTER I ALREADY ASKED FOR IT CLEARLY" (12 Dec 2026, Fatal Frenzy).
 
+### A one-time ask rides along every milestone · Always
+- **When:** he asks for something that goes with the work (update the deck, the story booklet, the dev log material, the board read).
+- **Do:** treat it as standing. Every later milestone updates it too, without being asked again. When a decision lands, carry it into every file that shows it (deck, story, data, status) the same turn.
+- **Proof:** "i specifically asked to update the story beats at each milestone along with it" (9 Dec 2026, Scape). "this should all be captured in the project deck too you know." (5 Dec 2026, Scape). Read from the Scape record by Fatal Frenzy, 12 Dec 2026.
+
 ### After a usage reset, read everything missed · Always
 - **When:** a session picks up after a usage limit or a long gap.
 - **Do:** read every message he sent since the last reply, in every thread and the project chat, and act on all of them, not just the last one. Say which ones you picked up.
