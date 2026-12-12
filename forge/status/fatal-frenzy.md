@@ -4,6 +4,14 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-13 02:40 Melbourne · toy 0.2.8: the x-ray is the fighter's own skeleton
+- His notes 02:27 to 02:32: skeleton must follow each fighter's bones joint to joint; runes gone for good; finisher zoom weird when they fly off; make the x-ray a noticeable, bone-crushing, pure-energy beat as an aesthetic choice.
+- Built: per-frame rig joints for Assassin (18 frames) and Rushdown (12) baked in; x-ray drawn from them; rune/sigil code deleted; finisher camera locks on the finish point and only zooms for on-stage finishes; every x-ray hit = lights-out radiograph beat + shock ring + bone flare and chips.
+- Tests: all suites pass (keys 28, combos 26, tutorial 10, ass 13, rush 9, routes 16, mouse 20). No sound changes in this build.
+
+### For the A·M·W OS
+- 13 Dec 2026, his words: "catalyst is indeed the name for the lucid distributon platform/. working title at least". The Lucid platform's working title is Lucid: Catalyst.
+
 ## 2026-12-13 02:25 Melbourne · toy 0.2.7: the x-ray takes centre stage
 - His notes 02:12 to 02:17: runes off for now; lean into the x-ray skeleton on hits and especially the finisher, no pause (slow and zoom); x-ray on frenzies and on hits when someone is close to dying; x-ray and invert belong together as shared effects, not per fighter. He now tunes Assassin and Rushdown as a pair.
 - Built: runes flag off; new radiograph skeleton; x-ray on frenzy hits, frenzy pop, launches and near-death hits; finisher slow-mo (render only, sim untouched, replays identical), camera push-in, darkened room, invert beat; FINISHED poster later and shorter.

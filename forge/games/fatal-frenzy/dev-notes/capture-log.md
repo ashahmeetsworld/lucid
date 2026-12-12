@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 2026-12-13 | Why We Chose | x-ray, rig, skeleton | The x-ray uses the same bone rig each fighter was designed on, so the skeleton matches every pose joint to joint. Skeleton first paid off. | toy/v0.2/proof/x-rig-check.png | new |
 | 2026-12-13 | First Look | x-ray, finisher, slow-mo | Finisher becomes an x-ray moment: game slows, camera pushes in, the skeleton lights up with cracks. No pause. | toy/v0.2/proof/u-finisher-xray.png | new |
 | 2026-12-13 | Then vs Now | arena, world, noir | Mossy moonlit chapel to black deco hall: the stained glass now burns with the psychic glow rising from the abyss below | toy/v0.2/proof/r-arena-noir.png, t-window.png (before: b-slash.png) | new |
 | 2026-12-13 | Then vs Now | arena, world, glow | The moonlit chapel window becomes stained glass lit from behind by the psychic glow, with the metropolis towers seen through it | toy/v0.2/proof/p-arena-glow.png (before: proof/b-slash.png) | new |
