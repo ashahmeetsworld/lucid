@@ -21,7 +21,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    Saves: localStorage keys ff.settings and ff.stats only. No sound in v0.1 (real sound only, never code-made). */
 (()=>{
 'use strict';
-const VERSION='0.1.0';
+const VERSION='0.1.1';
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256};
@@ -335,7 +335,8 @@ function lucidUser(){try{const lp=window.lucidPlatform,u=lp&&(lp.user||(lp.getUs
 
 /* input */
 const keys=new Set();
-const K1={KeyA:B.L,KeyD:B.R,KeyW:B.JUMP,KeyS:B.DOWN,KeyF:B.LIGHT,KeyG:B.HEAVY,KeyH:B.SPECIAL,KeyJ:B.BLOCK,ShiftLeft:B.DASH};
+// P1 keys (his call 12 Dec): Space jump; Q light, E heavy, F special, Shift dash, Tab block. W also jumps.
+const K1={KeyA:B.L,KeyD:B.R,Space:B.JUMP,KeyW:B.JUMP,KeyS:B.DOWN,KeyQ:B.LIGHT,KeyE:B.HEAVY,KeyF:B.SPECIAL,Tab:B.BLOCK,ShiftLeft:B.DASH};
 const K2={ArrowLeft:B.L,ArrowRight:B.R,ArrowUp:B.JUMP,ArrowDown:B.DOWN,Comma:B.LIGHT,Period:B.HEAVY,Slash:B.SPECIAL,Quote:B.BLOCK,ShiftRight:B.DASH};
 const GAMEKEYS=new Set([...Object.keys(K1),...Object.keys(K2),'Space','Enter','Escape','Backspace','KeyP']);
 addEventListener('keydown',e=>{if(GAMEKEYS.has(e.code))e.preventDefault();keys.add(e.code);});
@@ -604,7 +605,7 @@ function drawHUD(){
   // timer
   const s=Math.ceil(S.clock/60),txt=S.sd?'SUDDEN DEATH':Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   const big=S.sd?34:52;T(txt,cw/2+3,62+3,big,RED,'center');T(txt,cw/2,62,big,(!S.sd&&s<=10)?RED:CREAM,'center');
-  T('TOY v0.1 · GREY BOXES',16,24,12,'#55555c','left',false);
+  T('TOY v0.1.1 · GREY BOXES',16,24,12,'#55555c','left',false);
   if(S.tick<150&&!S.ending){const a=Math.min(1,(150-S.tick)/30);ctx.globalAlpha=a;T('FIGHT',cw/2,ch*0.42,Math.min(140,cw/8),CREAM,'center');ctx.globalAlpha=1;}
   if(S.ending){ctx.fillStyle='rgba(10,10,11,0.5)';ctx.fillRect(0,ch*0.33,cw,ch*0.2);T(S.winner>=0?S.F[S.winner].name+' WINS':'NO ONE STANDS',cw/2,ch*0.47,Math.min(110,cw/10),CREAM,'center');}
 }
@@ -665,7 +666,7 @@ function drawMenu(){
   ctx.fillStyle=CREAM;ctx.beginPath();ctx.arc(cw*0.8,ch*0.34,Math.min(cw,ch)*0.2,0,7);ctx.fill();
   const fs=Math.min(cw/9,120*UIS());
   ctx.save();ctx.translate(cw*0.06,ch*0.2);ctx.rotate(-0.05);T('FATAL',6,6,fs,RED,'left');T('FATAL',0,0,fs,CREAM,'left');T('FRENZY',6,fs*0.95+6,fs,INK,'left');T('FRENZY',0,fs*0.95,fs,RED,'left');ctx.restore();
-  T('L—002 · TOY v0.1 · GREY BOXES',cw*0.06,ch*0.2+fs*1.45,14*UIS(),'#8a8a90','left',false);
+  T('L—002 · TOY v0.1.1 · GREY BOXES',cw*0.06,ch*0.2+fs*1.45,14*UIS(),'#8a8a90','left',false);
   const it=menuItems(),lab={players:'PLAYERS',p1:'P1 FIGHTER',p2:'P2 FIGHTER',bots:'BOTS',level:'BOT LEVEL',start:'FIGHT',controls:'CONTROLS'};
   const val={players:settings.players===1?'1 · YOU vs BOTS':'2 · SAME PC',p1:settings.p1==='A'?'GREY A · RANGED':'GREY B · CLOSE',
     p2:settings.p2==='A'?'GREY A · RANGED':'GREY B · CLOSE',bots:String(settings.bots),level:settings.level.toUpperCase(),start:'',controls:''};
@@ -680,9 +681,9 @@ function drawMenu(){
 function drawControls(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);ctx.fillStyle=RED;ctx.fillRect(0,0,cw,8);
   T('CONTROLS',cw*0.06,ch*0.13,Math.min(80,cw/12),CREAM,'left');
-  const rows=[['','P1 KEYS','P2 KEYS','PAD'],['Move','A / D','← / →','Stick or d-pad'],['Jump (twice in air)','W','↑','A'],['Drop through','S','↓','Down'],
-    ['Light (tap x3 to chain)','F',',','X'],['Heavy','G','.','Y'],['Special','H','/','B'],['Block (hold)','J',"'",'RB'],['Dash','Left Shift','Right Shift','LB'],
-    ['FRENZY when full','G + H','. + /','Y + B'],['Pause','Esc','Esc','Start']];
+  const rows=[['','P1 KEYS','P2 KEYS','PAD'],['Move','A / D','← / →','Stick or d-pad'],['Jump (twice in air)','Space (or W)','↑','A'],['Drop through','S','↓','Down'],
+    ['Light (tap x3 to chain)','Q',',','X'],['Heavy','E','.','Y'],['Special','F','/','B'],['Block (hold)','Tab',"'",'RB'],['Dash','Left Shift','Right Shift','LB'],
+    ['FRENZY when full','E + F','. + /','Y + B'],['Pause','Esc','Esc','Start']];
   const cx=[cw*0.06,cw*0.38,cw*0.56,cw*0.74],rh=Math.min(40*UIS(),(ch*0.66)/rows.length);
   rows.forEach((r,i)=>r.forEach((c,j)=>T(c,cx[j],ch*0.22+i*rh,Math.min((i===0?14:18)*UIS(),rh*0.5),i===0?RED:(j===0?'#aaa':CREAM),'left',i===0)));
   const fz=Math.min(14*UIS(),cw/72),fy=ch*0.22+rows.length*rh+8;
