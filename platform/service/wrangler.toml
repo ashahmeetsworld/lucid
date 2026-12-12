@@ -15,7 +15,7 @@ binding = "FILES"
 id = "3d2d0295bfde4b69a5f6fe7ce639fa76"
 
 [vars]
-SERVICE_VERSION = "0.1.3"
+SERVICE_VERSION = "0.1.4"
 FORGE_RAW = "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge"
 # Secret (set with `wrangler secret put PUBLISH_KEY_SHA256`): sha256 hex of the publisher key game projects use.
 

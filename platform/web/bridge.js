@@ -246,7 +246,8 @@
     let lastToggle = 0;
     const isFull = () => document.fullscreenElement === wrap;
     const goFull = async () => { if (!isFull()) await wrap.requestFullscreen().catch(() => {}); if (isFull() && navigator.keyboard && navigator.keyboard.lock) await navigator.keyboard.lock(['Escape']).catch(() => {}); };
-    const leaveFull = async () => { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); if (document.fullscreenElement) await document.exitFullscreen().catch(() => {}); };
+    // all = leave full screen completely (F); otherwise only step out of the game's full screen (closing the game keeps the platform full screen if it was)
+    const leaveFull = async (all = true) => { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); for (let i = 0; i < 3 && document.fullscreenElement && (all || document.fullscreenElement === wrap); i++) await document.exitFullscreen().catch(() => {}); };
     const toggleFull = () => { const n = Date.now(); if (n - lastToggle < 250) return; lastToggle = n; return isFull() ? leaveFull() : goFull(); }; // one press = one toggle, even if the game also handles F
     const onFsChange = () => {
       if (!isFull() && navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
@@ -258,10 +259,10 @@
       try {
         const w = frame.contentWindow, d = frame.contentDocument;
         if (!w || w.__lucidHooked) return; w.__lucidHooked = true;
-        w.lucidPlatform = { version: '0.2', saveNow: () => tick(), fullscreen: { toggle: toggleFull, enter: goFull, exit: leaveFull } };
+        w.lucidPlatform = { version: '0.2', saveNow: () => tick(), fullscreen: { toggle: toggleFull, enter: goFull, exit: () => leaveFull(true) } };
         // a game's own full screen calls go through the platform, so Escape capture works for it too
         w.Element.prototype.requestFullscreen = function () { lastToggle = 0; return Promise.resolve(goFull()); };
-        d.exitFullscreen = () => { lastToggle = 0; return Promise.resolve(leaveFull()); };
+        d.exitFullscreen = () => { lastToggle = 0; return Promise.resolve(leaveFull(true)); };
         Object.defineProperty(d, 'fullscreenElement', { configurable: true, get: () => (isFull() ? d.documentElement : null) });
         w.addEventListener('keydown', e => {
           if (e.code !== 'KeyF' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -292,7 +293,7 @@
       clearInterval(iv);
       await tick(true);
       clearInterval(early); document.removeEventListener('fullscreenchange', onFsChange);
-      await leaveFull();
+      await leaveFull(false);
       wrap.remove(); URL.revokeObjectURL(url); current = null;
       try { await call('POST', `/v1/library/${id}/played`, { seconds: Math.round((Date.now() - started) / 1000) }); } catch {}
       emit('running', { game: id, running: false }); emit('library-changed', {});

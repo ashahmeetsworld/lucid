@@ -338,3 +338,24 @@ window.lucid.on('signed-out', () => { S.user = null; renderAuth('signin', 'You w
   if (S.boot.signedIn) { S.user = S.boot.user; try { const r = await call('me'); S.user = r.user; } catch (e) { if (e.status === 401) S.user = null; } }
   if (S.user) await enter(); else renderAuth('signin');
 })();
+
+// F = full screen on the platform's own screens too (his rule, 12 Dec 2026). Never while typing; inside a game the player handles F.
+document.addEventListener('keydown', e => {
+  if (e.code !== 'KeyF' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  const el = document.activeElement;
+  if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+  if (document.querySelector('.player')) return;
+  e.preventDefault();
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+});
+
+// Full screen button, top right, like the one in-game (his ask, 12 Dec 2026). Browser only; hidden where full screen isn't allowed (e.g. iPhone).
+if (WEB && document.fullscreenEnabled) {
+  const fsb = document.createElement('button');
+  fsb.className = 'fs-btn'; fsb.type = 'button';
+  const label = () => { const on = !!document.fullscreenElement; fsb.innerHTML = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="${on ? 'M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4' : 'M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4'}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>${on ? 'Exit full screen' : 'Full screen'}</span>`; fsb.title = (on ? 'Exit full screen' : 'Full screen') + ' (F)'; };
+  fsb.onclick = () => { fsb.blur(); document.fullscreenElement ? document.exitFullscreen().catch(() => {}) : document.documentElement.requestFullscreen().catch(() => {}); };
+  document.addEventListener('fullscreenchange', label); label();
+  document.body.append(fsb);
+}

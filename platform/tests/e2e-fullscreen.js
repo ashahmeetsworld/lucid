@@ -9,8 +9,21 @@ const res = []; const check = (n, ok, d = '') => { res.push({ n, ok, d }); conso
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.addInitScript(() => { if (navigator.keyboard) { const o = navigator.keyboard.lock.bind(navigator.keyboard); window.__locks = []; navigator.keyboard.lock = k => o(k).then(() => { window.__locks.push('ok:' + k); }, e => { window.__locks.push('err:' + e.name); throw e; }); } });
   const w = await ctx.newPage(); await w.goto(API + '/');
-  await w.click('[data-tab="create"]'); await w.fill('#f-email', email); await w.fill('#f-handle', 'fs' + String(Date.now()).slice(-5)); await w.fill('#f-pass', password);
+  await w.click('[data-tab="create"]');
+  await w.click('#f-email'); await w.keyboard.type('f'); await sleep(400);
+  check('typing f in a text field does not go full screen', !(await w.evaluate(() => !!document.fullscreenElement)));
+  await w.fill('#f-email', email); await w.fill('#f-handle', 'fs' + String(Date.now()).slice(-5)); await w.fill('#f-pass', password);
   await w.click('#go'); await w.waitForSelector('#code', { timeout: 60000 }); await w.click('#cont'); await w.waitForSelector('.tiles');
+  await w.mouse.click(5, 890); await w.keyboard.press('KeyF'); await sleep(600);
+  check('F puts the platform screen (library) in full screen', await w.evaluate(() => document.fullscreenElement === document.documentElement));
+  await w.keyboard.press('KeyF'); await sleep(600);
+  check('F again leaves full screen on the platform screen', !(await w.evaluate(() => !!document.fullscreenElement)));
+  await w.screenshot({ path: '/tmp/fstest/library-button.png' });
+  await w.click('.fs-btn'); await sleep(600);
+  check('top-right button puts the platform in full screen', await w.evaluate(() => document.fullscreenElement === document.documentElement), await w.textContent('.fs-btn'));
+  await w.screenshot({ path: '/tmp/fstest/library-full.png' });
+  await w.click('.fs-btn'); await sleep(600);
+  check('the button again leaves full screen', !(await w.evaluate(() => !!document.fullscreenElement)));
   await w.click(`[data-open="${GAME}"]`);
   await w.click(`[data-playnew="${GAME}"], [data-play="${GAME}"]`);
   await w.waitForSelector('.player iframe', { timeout: 240000 }); await sleep(GAME === 'scape' ? 8000 : 1500);
@@ -19,10 +32,20 @@ const res = []; const check = (n, ok, d = '') => { res.push({ n, ok, d }); conso
   check('Escape is captured while full screen (Keyboard Lock granted)', (await w.evaluate(() => (window.__locks || []).join(','))).includes('ok:Escape'), await w.evaluate(() => (window.__locks || []).join(',')));
   const frame = w.frames().find(f => f !== w.mainFrame());
   await frame.evaluate(() => { window.__esc = 0; addEventListener('keydown', e => { if (e.code === 'Escape') window.__esc++; }); });
-  await w.mouse.click(720, 450); await w.keyboard.press('Escape'); await sleep(500);
-  check('Escape reaches the game (menu / back)', (await frame.evaluate(() => window.__esc)) === 1);
+  await w.mouse.click(720, 450);
+  if (GAME === 'scape') {
+    await w.keyboard.press('Enter'); await sleep(6000); for (let i = 0; i < 4; i++) { await w.keyboard.press('Enter'); await sleep(3000); }
+    await w.screenshot({ path: '/tmp/fstest/scape-before-escape.png' });
+    const before = await frame.evaluate(() => document.body.innerText.length);
+    await w.keyboard.press('Escape'); await sleep(1200);
+    await w.screenshot({ path: '/tmp/fstest/scape-escape.png' });
+    const txt = await frame.evaluate(() => document.body.innerText);
+    check('Escape opens the Scape pause menu', /resume|paused|pause|settings|controls/i.test(txt) && txt.length !== before, txt.replace(/\s+/g, ' ').slice(0, 120));
+  } else {
+    await w.keyboard.press('Escape'); await sleep(500);
+    check('Escape reaches the game (menu / back)', (await frame.evaluate(() => window.__esc)) === 1);
+  }
   check('still full screen after Escape', await full());
-  if (GAME === 'scape') { await w.screenshot({ path: '/tmp/fstest/scape-escape.png' }); }
   await w.keyboard.press('KeyF'); await sleep(800);
   check('F leaves full screen (one press = one toggle)', !(await full()));
   await w.keyboard.press('KeyF'); await sleep(800);
@@ -30,6 +53,9 @@ const res = []; const check = (n, ok, d = '') => { res.push({ n, ok, d }); conso
   check('Escape capture is back on after F', (await w.evaluate(() => window.__locks.filter(x => x === 'ok:Escape').length)) >= 2);
   await w.mouse.move(700, 20); await w.mouse.move(720, 30); await w.click('#player-close'); await w.waitForSelector('.player', { state: 'detached' }); await sleep(800);
   check('closing the game leaves full screen', !(await w.evaluate(() => !!document.fullscreenElement)));
+  await w.keyboard.press('KeyF'); await sleep(600);
+  check('F works on the game page after closing the game', await w.evaluate(() => document.fullscreenElement === document.documentElement));
+  await w.keyboard.press('KeyF'); await sleep(600);
   const f = res.filter(r => !r.ok).length; console.log(`RESULT: ${f ? 'FAIL' : 'PASS'} (${res.length - f}/${res.length}) · ${GAME} · ${b.version()}`);
   require('fs').writeFileSync(`/tmp/fstest/results-${GAME}.json`, JSON.stringify({ at: new Date().toISOString(), api: API, browser: 'Chromium ' + b.version(), results: res }, null, 2));
   await b.close();

@@ -210,3 +210,9 @@ html[data-platform="web"] .drag { display: none; }
   .dl { grid-template-columns: 48px 1fr; } .dl > .row { grid-column: 1 / -1; }
   #toasts { left: var(--s4); right: var(--s4); bottom: 80px; }
 }
+
+/* full screen button, top right (matches the in-game one) */
+.fs-btn { position: fixed; top: var(--s3); right: var(--s3); z-index: 80; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: var(--r-s); border: 1px solid var(--line-strong); background: rgba(5,6,10,.72); color: var(--ink); font: 500 12px/1 var(--f-mono); letter-spacing: .04em; cursor: pointer; backdrop-filter: blur(6px); transition: border-color .15s, background .15s; }
+.fs-btn:hover { border-color: rgba(206,214,255,.4); background: rgba(16,18,28,.85); }
+.fs-btn:focus-visible { outline: 2px solid var(--cyan, #7CF7FF); outline-offset: 2px; }
+@media (max-width: 820px) { .fs-btn span { display: none; } .fs-btn { padding: 8px; } }
