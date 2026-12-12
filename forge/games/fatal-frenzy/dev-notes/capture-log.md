@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 2026-12-13 | Then vs Now | arena, world, glow | The moonlit chapel window becomes stained glass lit from behind by the psychic glow, with the metropolis towers seen through it | toy/v0.2/proof/p-arena-glow.png (before: proof/b-slash.png) | new |
 | 2026-12-13 | Then vs Now | combat, assassin, rushdown | Spamming Space used to repeat one hit; now each fighter has routes that change with direction and timing, and heavies wind up and land heavy | toy/v0.2/proof/j-heavy-hit.png, l-combo-whirl.png, m-rush-flurry.png | new |
 | 2026-12-13 | First Look | fighters, rushdown, vfx | The Rushdown joins: a steerable lime tornado, a loop that turns into a glide, four jumps | toy/v0.2/proof/h-tornado.png, i-glide.png | new |
 | 2026-12-12 | First Look | assassin, vfx, gameplay | First real fighter in the game: the Assassin blinks behind you, and her frenzy turns the lights out so only the neon rims show | toy/v0.2/proof/c-frenzy-lights-out.png | new |

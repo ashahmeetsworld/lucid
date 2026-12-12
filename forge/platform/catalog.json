@@ -159,6 +159,13 @@
           "size": 1025836,
           "sha256": "d9316b79f06d94e143ee45ff79dd57ce8dacb1ee32d50eb917eae753eef00883",
           "notes": "Combo routes, heavier heavies, distinct Rushdown, grey boxes gone"
+        },
+        {
+          "version": "0.2.5",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.5/index.html",
+          "size": 1031227,
+          "sha256": "2e53363b36c79c416467c7ebe23d1a7a2c07ac9d80b4780cd1ac181beb8ced03",
+          "notes": "Mouse menus, heavy on Ctrl or E, noir metropolis arena glow"
         }
       ]
     }

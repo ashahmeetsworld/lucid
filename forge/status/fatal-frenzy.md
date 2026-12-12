@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-13 02:00 Melbourne · toy 0.2.5: mouse menus, heavy on Ctrl, noir metropolis arena
+- His asks 01:36 to 01:38: mouse hover + click on menus; heavy on Ctrl as well as E; arena with the noir metropolis vibe, psychic glow behind the stained glass, no cobwebs.
+- Built: every menu takes hover and click (shared action functions, so keys and mouse do the same thing). Heavy = Ctrl or E. Arena: glass window lit from behind by a drifting psychic glow in the abyss-city palette, deco towers through the glass, deco capitals, abyss glow under the floor, cobwebs removed.
+- Tests: mouse 20/20 (new, incl. real Ctrl key), routes 16/16, ass 13/13, rush 9/9, keys 28/28, combos 26/26, tutorial 10/10. No separate reviewer.
+- Browser limit worth carrying: a web page can't block Ctrl+W / Ctrl+Tab, so heavy on Ctrl plus W-jump or Tab-frenzy can close or switch the tab. A desktop build would remove this.
+
 ## 2026-12-13 01:30 Melbourne · toy 0.2.4: combo routes, heavier heavies, two distinct fighters
 - His notes 23:50 to 23:55: Space spam must become combos whose sequence changes the animation; heavy looked like light; drop the grey boxes; both fighters felt the same. Also: the Rushdown was built before he asked (lesson logged: next fighter only on his word).
 - Assassin: Space strings change by direction and timing (cut, backhand, whirl, rising needle; down = sweep, toward = lunge, a pause = late pierce; enders: sweep into stake, lunge into pass-through, else finish), air string of three. Heavies: her own slow cleave, drive, rising and split moves, each with its own wind-up. 8 new frames (art/assassin-frames-v1.1).
