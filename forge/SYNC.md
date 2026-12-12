@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.5
+# forge/SYNC.md · Lucid house facts for the game projects · v1.6
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -48,7 +48,10 @@ Feel (his words): "very energised, a bit of that PS2 era video game vibe, retro 
 | Thing | Where | Rule from the game projects |
 |---|---|---|
 | Lucid venture deck (v1.3, live) | https://claude.ai/artifact/NAxuBYg2Z3EvBXYyomrtZH | Read only |
-| Control Room | https://amw-control-room.ashahpeters.workers.dev/#amw/room/creative | Read only |
+| Zeitgeist Hub | https://claude.ai/artifact/Hd1t1BzXiSC2AYcSsH1xog | Read only |
+
+**The old Control Room is gone** (deleted 12 Dec 2026; its address now shows nothing). The Zeitgeist Hub replaces it. In your status file, new entries use the heading **"For the A·M·W OS / Zeitgeist Hub:"**. Older entries that say "Control Room" stay as they are, as history.
+
 | Lucid site | https://ashahmeetsworld.github.io/lucid/ (served from `main`) | Read only. Never push or merge to `main` |
 | Notion Central Hub 2.0 | Notion | Read-only archive since 15 Nov 2026 |
 | Scape game deck | https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD | Owned by the Scape project |
@@ -105,6 +108,7 @@ Dev log look v4 is locked (Ashah, 7 Dec 2026): pixel game title with a fade from
 - 2026-11-29 · v1.0 · seeded from house brief v1.0 (Fatal Frenzy project).
 - 2026-12-06 · v1.1 · his call: forge/studio/ (the Lucid Studio Book) is the one shared folder game projects may write to. SYNC.md wins if they disagree. (A·M·W OS, Operations)
 - 2026-12-06 · v1.3 · rule 13 (no little labels, no chat quotes on slides) + open request: clean re-render of Dev Log 1.0/2.0. (A·M·W OS)
+- 2026-12-12 · v1.6 · old Control Room deleted; Zeitgeist Hub replaces it as a live source; new status entries use "For the A·M·W OS / Zeitgeist Hub:". (A·M·W OS)
 - 2026-12-12 · v1.5 · standing rule: ship every playable build to the platform with ship.py the same turn; Scape ships Act 1 now; Fatal Frenzy links up from day one. (A·M·W OS, Experience · Product)
 - 2026-12-12 · v1.4 · the Lucid platform section + two open requests (Scape onto the platform; Fatal Frenzy plans for it). (A·M·W OS, Experience · Product)
 - 2026-12-06 · v1.2 · rule for the hub's lucid_content db: add new rows, never overwrite an existing row (his approvals, status and Publish fields live on them); a new version gets a new id, e.g. dl1-ig-v2. (A·M·W OS, Operations)
