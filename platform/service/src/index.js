@@ -10,7 +10,7 @@ const SESSION_DAYS = 90;
 // Passwords: the launcher stretches the password first (PBKDF2-SHA256, 310k rounds, salted with the email),
 // so the Worker stays inside the free plan's CPU budget. The server then salts + hashes that key again.
 const KEY_RE = /^[0-9a-f]{64}$/;
-const SAVE_MAX = 1.5 * 1024 * 1024;      // one save snapshot (D1 row limit is 2 MB)
+const SAVE_MAX = 1024 * 1024;            // one save snapshot, in bytes (D1 row limit is 2 MB; keeps CPU low)
 const SAVE_KEEP = 20;                    // versions kept per save slot
 const LOCK_AFTER = 10, LOCK_MS = 15 * 60 * 1000;
 
@@ -155,7 +155,8 @@ async function changePassword(req, env, s) {
 async function updateMe(req, env, s) {
   const b = await body(req);
   const name = b.display_name != null ? String(b.display_name).trim().slice(0, 40) : s.display_name;
-  const settings = b.settings && typeof b.settings === 'object' ? JSON.stringify(b.settings).slice(0, 8000) : s.settings;
+  let settings = s.settings;
+  if (b.settings && typeof b.settings === 'object') { settings = JSON.stringify(b.settings); if (settings.length > 8000) return fail(413, 'too_big', 'Settings are too big.'); }
   await env.DB.prepare('UPDATE users SET display_name=?, settings=? WHERE id=?').bind(name || s.handle, settings, s.user_id).run();
   return json({ user: profile({ ...s, display_name: name || s.handle, settings }) });
 }
@@ -255,6 +256,7 @@ async function startBuild(req, env, gameId, version) {
   if (!/^[0-9A-Za-z._-]{1,32}$/.test(version)) return fail(400, 'bad_version', 'Version: letters, numbers, dots.');
   if (!(await env.DB.prepare('SELECT 1 FROM games WHERE id=?').bind(gameId).first())) return fail(404, 'no_game', 'Register the game first.');
   const size = Number(b.size); const sha = String(b.sha256 || '').toLowerCase();
+  if (b.entry && !/^[\w.-]{1,64}$/.test(b.entry)) return fail(400, 'bad_entry', 'Entry file name only, no folders.');
   if (!(size > 0) || !/^[0-9a-f]{64}$/.test(sha)) return fail(400, 'bad_build', 'Send size and sha256.');
   const chunks = Math.ceil(size / CHUNK);
   await env.DB.prepare(`INSERT INTO builds (game_id,version,channel,entry,size,sha256,chunks,notes,ready,created_at) VALUES (?,?,?,?,?,?,?,?,0,?)
@@ -322,8 +324,11 @@ async function pullCatalog(env) {
 async function ingestBuild(env, base, gameId, b) {
   const version = String(b.version);
   if (!/^[0-9A-Za-z._-]{1,32}$/.test(version) || !/^[0-9a-f]{64}$/.test(b.sha256 || '') || !(b.size > 0)) return 'skipped (needs version, sha256, size)';
+  if (b.entry && !/^[\w.-]{1,64}$/.test(b.entry)) return 'skipped (entry must be a file name)';
+  const failKey = `pullfail/${gameId}/${version}/${b.sha256}`;
+  if (await env.FILES.get(failKey)) return 'skipped (failed before; change the build to retry)';
   const r = await fetch(`${base}/${String(b.path).replace(/^\//, '')}`);
-  if (!r.ok) return 'fetch failed ' + r.status;
+  if (!r.ok) { await env.FILES.put(failKey, 'fetch ' + r.status, { expirationTtl: 86400 }); return 'fetch failed ' + r.status; }
   const chunks = Math.ceil(b.size / CHUNK);
   await env.DB.prepare(`INSERT INTO builds (game_id,version,channel,entry,size,sha256,chunks,notes,ready,created_at) VALUES (?,?,?,?,?,?,?,?,0,?)
     ON CONFLICT(game_id,version) DO UPDATE SET size=excluded.size, sha256=excluded.sha256, chunks=excluded.chunks, notes=excluded.notes, ready=0`)
@@ -343,7 +348,7 @@ async function ingestBuild(env, base, gameId, b) {
     if (done) break;
   }
   if (fill) await env.FILES.put(`build/${gameId}/${version}/${n++}`, buf.slice(0, fill));
-  if (total !== b.size || n !== chunks) return `size mismatch (${total})`;
+  if (total !== b.size || n !== chunks) { await env.FILES.put(failKey, 'size ' + total); return `size mismatch (${total})`; }
   await env.DB.prepare('UPDATE builds SET ready=1, created_at=? WHERE game_id=? AND version=?').bind(now(), gameId, version).run();
   return 'live';
 }
@@ -373,8 +378,9 @@ async function putSave(req, env, s, gameId, slot) {
   const b = await body(req);
   const data = typeof b.data === 'string' ? b.data : '';
   if (!data) return fail(400, 'no_data', 'Empty save.');
-  if (data.length > SAVE_MAX) return fail(413, 'too_big', 'Save is over 1.5 MB.');
-  const sha = await sha256(data);
+  const bytes = enc.encode(data);
+  if (bytes.byteLength > SAVE_MAX) return fail(413, 'too_big', 'Save is over 1 MB.');
+  const sha = await sha256(bytes);
   if (b.sha256 && b.sha256 !== sha) return fail(400, 'hash_mismatch', 'Save arrived damaged. Try again.');
   const head = await headOf(env, s, gameId, slot);
   const headV = head ? head.version : 0;
@@ -385,12 +391,14 @@ async function putSave(req, env, s, gameId, slot) {
   const v = headV + 1; const t = now();
   try {
     await env.DB.prepare('INSERT INTO saves (user_id,game_id,slot,version,sha256,size,data,device_id,device_name,game_version,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-      .bind(s.user_id, gameId, slot, v, sha, data.length, data, s.device_id, dev ? dev.name : 'Computer', String(b.game_version || '').slice(0, 32), t).run();
-  } catch (e) { // another computer wrote version v at the same moment
+      .bind(s.user_id, gameId, slot, v, sha, bytes.byteLength, data, s.device_id, dev ? dev.name : 'Computer', String(b.game_version || '').slice(0, 32), t).run();
+  } catch (e) {
+    if (!/UNIQUE|PRIMARY/i.test(String(e && e.message))) throw e;
+    // another computer wrote version v at the same moment
     return fail(409, 'conflict', 'The cloud has a different save from another computer.', { head: await headOf(env, s, gameId, slot) });
   }
   await env.DB.prepare('DELETE FROM saves WHERE user_id=? AND game_id=? AND slot=? AND version<=?').bind(s.user_id, gameId, slot, v - SAVE_KEEP).run();
-  return json({ ok: true, version: v, head: { version: v, sha256: sha, size: data.length, device_id: s.device_id, device_name: dev ? dev.name : 'Computer', created_at: t } }, 201);
+  return json({ ok: true, version: v, head: { version: v, sha256: sha, size: bytes.byteLength, device_id: s.device_id, device_name: dev ? dev.name : 'Computer', created_at: t } }, 201);
 }
 
 // ---------- router ----------
@@ -408,7 +416,12 @@ export default {
       let r;
       if (m === 'GET' && (r = p.match(/^\/v1\/assets\/(.+)$/))) return asset(env, r[1]);
 
-      if (m === 'POST' && p === '/v1/publish/pull') return json(await pullCatalog(env)); // open: only reads the public forge shelf
+      if (m === 'POST' && p === '/v1/publish/pull') { // open: only reads the public forge shelf; at most once a minute
+        const last = Number(await env.FILES.get('pull:last')) || 0;
+        if (now() - last < 60e3) return fail(429, 'too_soon', 'Pulled less than a minute ago.');
+        await env.FILES.put('pull:last', String(now()), { expirationTtl: 3600 });
+        return json(await pullCatalog(env));
+      }
       if (p.startsWith('/v1/publish/')) {
         if (!(await publisher(req, env))) return fail(401, 'not_publisher', 'Publisher key needed.');
         if (m === 'PUT' && (r = p.match(/^\/v1\/publish\/games\/([a-z0-9-]+)$/))) return upsertGame(req, env, r[1]);

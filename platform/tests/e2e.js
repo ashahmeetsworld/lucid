@@ -134,7 +134,7 @@ async function playAndClick(app, win, clicks, { expectStart, pick } = {}) {
   r = await playAndClick(A.app, A.win, 0, { pick: 'local', expectStart: 10 });
   head = await apiHead();
   check('conflict: player picked this computer, it became the new cloud save (old one kept in history)', head && head.version === 5, `cloud v${head && head.version}`);
-  const backups = fs.readdirSync('/tmp/lucid-computers/A/saves/' + GAME + '/backups');
+  const backups = (() => { const b = '/tmp/lucid-computers/A/saves'; const u = fs.readdirSync(b).find(x => fs.existsSync(path.join(b, x, GAME, 'backups'))); return fs.readdirSync(path.join(b, u, GAME, 'backups')); })();
   check('local backups kept', backups.length >= 3, backups.length + ' files');
   await A.app.close();
 
@@ -142,7 +142,15 @@ async function playAndClick(app, win, clicks, { expectStart, pick } = {}) {
   B = await open('B');
   await B.win.waitForSelector('.tiles');
   r = await playAndClick(B.app, B.win, 0, { expectStart: 10 });
-  await B.win.click(`[data-open="${GAME}"]`); await shot(B.win, '10-game-page');
+  await B.win.click('[data-go="library"]'); await B.win.click(`[data-open="${GAME}"]`); await shot(B.win, '10-game-page');
+  // ---- a second person on computer B: their own account must never see or take the first person's save ----
+  await B.win.click('.me-dot'); await B.win.waitForSelector('#signout'); await B.win.click('#signout');
+  await B.win.waitForSelector('[data-tab="create"]'); await B.win.click('[data-tab="create"]');
+  await B.win.fill('#f-email', 'second+' + email); await B.win.fill('#f-handle', 'second' + String(Date.now()).slice(-5)); await B.win.fill('#f-pass', password);
+  await B.win.click('#go'); await B.win.waitForSelector('#cont'); await B.win.click('#cont'); await B.win.waitForSelector('.tiles');
+  r = await playAndClick(B.app, B.win, 1, { expectStart: 0 });
+  head = await apiHead();
+  check('second account on the same computer starts fresh; first account untouched', r.end === 1 && head && head.version === 5, `second ${r.end}, first cloud v${head && head.version}`);
   await B.app.close();
 
   const bad = results.filter(x => !x.ok);

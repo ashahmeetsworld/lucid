@@ -30,7 +30,8 @@ if (boot.inject) {
     for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (own(k)) drop.push(k); }
     drop.forEach(k => localStorage.removeItem(k));
     for (const [k, v] of Object.entries(d.items || {})) if (own(k)) localStorage.setItem(k, v);
-  } catch (e) { ipcRenderer.send('game:log', 'inject failed: ' + e.message); }
+    ipcRenderer.sendSync('game:injected', { ok: snapshot() === boot.inject });
+  } catch (e) { ipcRenderer.sendSync('game:injected', { ok: false, error: e.message }); }
 }
 
 if (boot.probe) {

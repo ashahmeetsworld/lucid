@@ -12,7 +12,10 @@ function writeFileAtomic(abs, data) {
   fs.mkdirSync(path.dirname(abs), { recursive: true });
   const tmp = abs + '.tmp-' + process.pid + '-' + Date.now();
   fs.writeFileSync(tmp, data);
-  fs.renameSync(tmp, abs);
+  for (let i = 0; ; i++) { // Windows: antivirus/indexer can hold the file for a moment
+    try { fs.renameSync(tmp, abs); return; }
+    catch (e) { if (i >= 8 || !['EPERM', 'EBUSY', 'EACCES'].includes(e.code)) { try { fs.rmSync(tmp, { force: true }); } catch {} throw e; } const t = Date.now() + 40 * (i + 1); while (Date.now() < t) {} }
+  }
 }
 function writeJSON(rel, obj) { writeFileAtomic(p(rel), JSON.stringify(obj, null, 2)); }
 module.exports = { init, p, readJSON, writeJSON, writeFileAtomic, root: () => ROOT };

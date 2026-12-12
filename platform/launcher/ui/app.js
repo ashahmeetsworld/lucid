@@ -3,6 +3,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
+const WEB = !!window.LUCID_WEB;
 const S = { boot: null, user: null, view: 'library', game: null, games: [], online: true, downloads: { queue: [], installed: {} }, authTab: 'signin' };
 
 async function call(name, ...args) {
@@ -139,7 +140,7 @@ function primaryAction(g, big) {
   const j = job(g);
   if (j && j.state === 'failed') return `<button class="${cls}" data-retry="${g.id}">Retry download</button>`;
   if (j) return `<button class="${cls}" data-go="downloads">${j.state === 'verifying' ? 'Checking files' : Math.round(100 * j.received / (j.size || 1)) + '% · Downloading'}</button>`;
-  if (!g.installed) return `<button class="${cls}" data-install="${g.id}">${I.dl} Install · ${mb(g.build.size)}</button>`;
+  if (!g.installed) return `<button class="${cls}" data-install="${g.id}">${I.dl} ${WEB ? 'Download' : 'Install'} · ${mb(g.build.size)}</button>`;
   if (g.update) return `<button class="${cls}" data-install="${g.id}">Update to v${esc(g.build.version)}</button>`;
   return `<button class="${cls}" data-play="${g.id}">${I.play} Play</button>`;
 }
@@ -154,7 +155,7 @@ function renderLibrary() {
   }
   const tiles = S.games.map(g => {
     const sv = syncView(g);
-    const st = g.status === 'in-development' ? 'In development' : job(g) ? 'Downloading' : g.installed ? (g.update ? 'Update ready' : 'Installed · v' + g.installed.version) : 'Not installed';
+    const st = g.status === 'in-development' ? 'In development' : job(g) ? 'Downloading' : g.installed ? (g.update ? 'Update ready' : (WEB ? 'Ready · v' : 'Installed · v') + g.installed.version) : (WEB ? 'Not downloaded' : 'Not installed');
     const art = g.artUrl && g.artUrl.cover ? `style="background-image:url('${g.artUrl.cover}')"` : '';
     return `<button class="tile ${g.status === 'in-development' ? 'dev' : ''}" data-open="${g.id}">
       <div class="tile-art" ${art}><span class="tile-ticket">${esc(g.ticket)}</span><span class="tile-name">${esc(g.title)}</span></div>
@@ -195,15 +196,15 @@ function renderGame() {
           ${s.hasLocal ? `<p class="mono dim">This computer · ${esc(ago(s.localAt))}${s.pending ? ' · not uploaded yet' : ''}</p>` : ''}
           <div class="row" style="margin-top:var(--s4)">
             ${s.pending && s.status !== 'conflict' ? `<button class="btn btn-quiet" data-sync="${g.id}">Upload now</button>` : ''}
-            ${s.backups ? `<button class="btn btn-quiet" data-backups="${g.id}">Local backups (${s.backups})</button>` : ''}
+            ${s.backups && !WEB ? `<button class="btn btn-quiet" data-backups="${g.id}">Local backups (${s.backups})</button>` : ''}${s.backups && WEB ? `<span class="mono dim">${s.backups} backups kept in this browser</span>` : ''}
           </div></div></div></div>
         <div class="panel"><h3>Manage</h3>
-          <p>${g.installed ? `Installed in <span class="mono">${esc(g.installed.dir)}</span>` : 'Not installed on this computer.'}</p>
+          <p>${g.installed ? (WEB ? 'Downloaded to this browser.' : `Installed in <span class="mono">${esc(g.installed.dir)}</span>`) : (WEB ? 'Not downloaded to this browser yet.' : 'Not installed on this computer.')}</p>
           <div class="row" style="margin-top:var(--s4)">
-            ${g.installed ? `<button class="btn btn-quiet btn-danger" data-uninstall="${g.id}">Uninstall</button>` : ''}
+            ${g.installed ? `<button class="btn btn-quiet btn-danger" data-uninstall="${g.id}">${WEB ? 'Remove download' : 'Uninstall'}</button>` : ''}
             ${g.update ? `<button class="btn btn-quiet" data-install="${g.id}">Update</button>` : ''}
           </div>
-          <p class="dim" style="margin-top:var(--s3)">Uninstalling keeps your saves, here and in the cloud.</p></div>
+          <p class="dim" style="margin-top:var(--s3)">${WEB ? 'Removing the download keeps your saves, here and in the cloud.' : 'Uninstalling keeps your saves, here and in the cloud.'}</p></div>
       </div></div></div>`);
   wire();
 }
@@ -211,7 +212,7 @@ function renderGame() {
 // ---------- downloads ----------
 function renderDownloads() {
   const art = id => { const g = S.games.find(x => x.id === id); return g && g.artUrl && g.artUrl.cover ? `style="background-image:url('${g.artUrl.cover}')"` : ''; };
-  const words = { queued: 'Waiting', downloading: 'Downloading', verifying: 'Checking files', done: 'Installed', failed: 'Failed', cancelled: 'Cancelled' };
+  const words = { queued: 'Waiting', downloading: 'Downloading', verifying: 'Checking files', done: WEB ? 'Ready to play' : 'Installed', failed: 'Failed', cancelled: 'Cancelled' };
   const q = S.downloads.queue.map(j => `<div class="dl"><div class="dl-art" ${art(j.game)}></div><div>
       <div class="dl-name">${esc(j.title)} <span class="mono dim">v${esc(j.version)} · ${j.kind === 'update' ? 'Update' : 'Install'}</span></div>
       <div class="bar"><i style="width:${Math.round(100 * (j.received || 0) / (j.size || 1))}%"></i></div>
@@ -219,12 +220,12 @@ function renderDownloads() {
       <div class="row">${['queued', 'downloading'].includes(j.state) ? `<button class="btn btn-quiet" data-cancel="${j.game}">Cancel</button>` : ''}${j.state === 'failed' ? `<button class="btn btn-quiet" data-retry="${j.game}">Retry</button>` : ''}</div></div>`).join('');
   const inst = Object.entries(S.downloads.installed).map(([id, it]) => { const g = S.games.find(x => x.id === id);
     return `<div class="dl"><div class="dl-art" ${art(id)}></div><div><div class="dl-name">${esc(g ? g.title : id)}</div>
-      <div class="mono dim">v${esc(it.version)} · ${mb(it.size)} · ${esc(it.dir)}</div>${g && g.update ? `<div class="mono" style="color:var(--cyan)">v${esc(g.build.version)} available</div>` : ''}</div>
-      <div class="row">${g && g.update ? `<button class="btn btn-quiet" data-install="${id}">Update</button>` : ''}<button class="btn btn-quiet btn-danger" data-uninstall="${id}">Uninstall</button></div></div>`; }).join('');
-  shell(`<div class="page fade-in"><h1 class="page-title">Downloads</h1><p class="page-sub">Installs and updates on this computer.</p>
+      <div class="mono dim">v${esc(it.version)} · ${mb(it.size)}${WEB ? '' : ' · ' + esc(it.dir)}</div>${g && g.update ? `<div class="mono" style="color:var(--cyan)">v${esc(g.build.version)} available</div>` : ''}</div>
+      <div class="row">${g && g.update ? `<button class="btn btn-quiet" data-install="${id}">Update</button>` : ''}<button class="btn btn-quiet btn-danger" data-uninstall="${id}">${WEB ? 'Remove' : 'Uninstall'}</button></div></div>`; }).join('');
+  shell(`<div class="page fade-in"><h1 class="page-title">Downloads</h1><p class="page-sub">${WEB ? 'Games and updates downloaded to this browser.' : 'Installs and updates on this computer.'}</p>
     <div class="section-head"><h2>Queue</h2>${S.downloads.queue.some(j => ['done', 'cancelled'].includes(j.state)) ? '<button class="btn btn-quiet" id="clear">Clear finished</button>' : ''}</div>
     ${q || '<p class="empty">Nothing downloading.</p>'}
-    <div class="section"><div class="section-head"><h2>Installed</h2></div>${inst || '<p class="empty">No games installed on this computer yet.</p>'}</div></div>`);
+    <div class="section"><div class="section-head"><h2>${WEB ? 'In this browser' : 'Installed'}</h2></div>${inst || `<p class="empty">${WEB ? 'No games downloaded to this browser yet.' : 'No games installed on this computer yet.'}</p>`}</div></div>`);
   const c = $('#clear'); if (c) c.onclick = async () => { S.downloads = await call('clearDownloads'); render(); };
   wire();
 }
@@ -244,10 +245,10 @@ async function renderAccount() {
         <button class="btn btn-quiet" id="save-name">Save name</button></div>
       <div class="panel"><h3>Computers</h3>${devs || '<p>None yet.</p>'}</div>
       <div class="panel"><h3>Cloud saves</h3>
-        <div class="list-row"><span>Sync saves on this computer</span><button class="switch ${set.cloudSaves !== false ? 'on' : ''}" id="sw-cloud" aria-label="Cloud saves"></button></div>
+        <div class="list-row"><span>Sync saves ${WEB ? 'in this browser' : 'on this computer'}</span><button class="switch ${set.cloudSaves !== false ? 'on' : ''}" id="sw-cloud" aria-label="Cloud saves"></button></div>
         ${saves}</div>
       <div class="panel"><h3>Storage</h3><div class="row" style="gap:var(--s6);margin-bottom:var(--s4)"><div><div class="big-num">${mb(st.installed).replace(' MB', '')}</div><div class="mono dim">MB of games installed</div></div></div>
-        <div class="list-row"><span class="mono dim">${esc(st.installDir)}</span><button class="btn btn-quiet" id="pick-dir">Change folder</button></div>
+        ${WEB ? `<div class="list-row"><span class="mono dim">Games are kept in this browser${st.quota ? ' · ' + mb(st.quota - st.usage) + ' free' : ''}</span></div>` : `<div class="list-row"><span class="mono dim">${esc(st.installDir)}</span><button class="btn btn-quiet" id="pick-dir">Change folder</button></div>`}
         <div class="list-row"><span>Install updates automatically</span><button class="switch ${set.autoUpdate !== false ? 'on' : ''}" id="sw-auto" aria-label="Auto update"></button></div></div>
       <div class="panel"><h3>Security</h3>
         <label class="field"><span>Current password</span><input id="f-cur" type="password"></label>
@@ -255,13 +256,13 @@ async function renderAccount() {
         <div class="err" id="pw-err"></div>
         <div class="row"><button class="btn btn-quiet" id="save-pw">Change password</button></div>
         <p class="dim" style="margin-top:var(--s3)">Changing it signs out your other computers. Forgot it? Use your recovery code on the sign-in screen.</p></div>
-      <div class="panel"><h3>Sign out</h3><p>Your games stay installed and your saves stay in the cloud.</p><div class="row" style="margin-top:var(--s4)"><button class="btn btn-line" id="signout">Sign out</button></div>
+      <div class="panel"><h3>Sign out</h3><p>Your games stay ${WEB ? 'downloaded' : 'installed'} and your saves stay in the cloud.</p><div class="row" style="margin-top:var(--s4)"><button class="btn btn-line" id="signout">Sign out</button></div>
         <p class="mono dim" style="margin-top:var(--s4)">Lucid v${esc(S.boot.version)} · ${esc(S.boot.device.name)}</p></div>
     </div></div>`);
   $('#save-name').onclick = async () => { try { const r = await call('updateMe', { display_name: $('#f-name').value }); S.user = r.user; toast('Name saved.'); renderAccount(); } catch (e) { toast(e.message); } };
   $('#save-pw').onclick = async () => { try { await call('changePassword', { current_password: $('#f-cur').value, new_password: $('#f-new').value }); toast('Password changed.'); renderAccount(); } catch (e) { $('#pw-err').textContent = e.message; } };
   $('#signout').onclick = async () => { await call('logout'); S.user = null; S.games = []; renderAuth('signin'); };
-  $('#pick-dir').onclick = async () => { S.boot.settings = await call('chooseInstallDir'); renderAccount(); };
+  if ($('#pick-dir')) $('#pick-dir').onclick = async () => { S.boot.settings = await call('chooseInstallDir'); renderAccount(); };
   $('#sw-cloud').onclick = async () => { S.boot.settings = await call('setSettings', { cloudSaves: set.cloudSaves === false }); renderAccount(); };
   $('#sw-auto').onclick = async () => { S.boot.settings = await call('setSettings', { autoUpdate: set.autoUpdate === false }); renderAccount(); };
   app.querySelectorAll('[data-signout]').forEach(b => b.onclick = async () => { await call('signOutDevice', b.dataset.signout); toast('Signed out that computer.'); renderAccount(); });
@@ -274,7 +275,7 @@ function wire() {
   on('install', async id => { S.downloads = await call('install', id).catch(e => (toast(e.message), S.downloads)); render(); });
   on('retry', async id => { S.downloads = await call('retry', id); render(); });
   on('cancel', async id => { S.downloads = await call('cancel', id); render(); });
-  on('uninstall', async id => { try { S.downloads = await call('uninstall', id); toast('Uninstalled. Your saves are kept.'); await refresh(); } catch (e) { toast(e.message); } });
+  on('uninstall', async id => { try { S.downloads = await call('uninstall', id); toast(WEB ? 'Removed. Your saves are kept.' : 'Uninstalled. Your saves are kept.'); await refresh(); } catch (e) { toast(e.message); } });
   on('play', id => play(id));
   on('sync', async id => { await call('syncNow', id); await refresh(); });
   on('backups', id => call('openBackups', id));
@@ -322,6 +323,7 @@ window.lucid.on('installed', () => refresh());
 window.lucid.on('running', d => { const g = S.games.find(x => x.id === d.game); if (g) g.running = d.running; soon(); });
 window.lucid.on('sync', d => { const g = S.games.find(x => x.id === d.game); if (g) g.sync = d; soon(); });
 window.lucid.on('library-changed', () => refresh());
+window.lucid.on('notice', d => toast(d.text));
 window.lucid.on('signed-out', () => { S.user = null; renderAuth('signin', 'You were signed out. Please sign in again.'); });
 
 (async () => {

@@ -42,13 +42,14 @@ function loadToken() {
   try { if (fs.existsSync(store.p('session.bin'))) return safeStorage.decryptString(fs.readFileSync(store.p('session.bin'))); } catch {}
   try { return fs.readFileSync(store.p('session.txt'), 'utf8').trim() || null; } catch { return null; }
 }
+const uid = () => String((store.readJSON('user.json', null) || {}).id || 'signed-out').replace(/[^a-zA-Z0-9-]/g, '');
 const settings = () => store.readJSON('settings.json', { installDir: path.join(app.getPath('userData'), 'games'), autoUpdate: true, cloudSaves: true });
 const setSettings = patch => { const s = { ...settings(), ...patch }; store.writeJSON('settings.json', s); return s; };
 
 // ---------- serving installed games ----------
 const handled = new Set();
 function gameSession(gameId) {
-  const part = 'persist:game-' + gameId;
+  const part = `persist:game-${uid()}-${gameId}`; // each account has its own game storage on this computer
   const ses = session.fromPartition(part);
   if (!handled.has(part)) {
     handled.add(part);
@@ -90,9 +91,9 @@ function probe(game) {
   return new Promise(resolve => {
     const w = gameWindow(game, { hidden: true });
     const wcId = w.webContents.id;
-    const done = data => { clearTimeout(t); ipcMain.removeListener('game:probe', on); if (!w.isDestroyed()) w.destroy(); resolve(data); };
-    const on = (e, data) => { if (e.sender.id === wcId) done(data); };
-    const t = setTimeout(() => done(null), 8000);
+    const done = res => { clearTimeout(t); ipcMain.removeListener('game:probe', on); if (!w.isDestroyed()) w.destroy(); resolve(res); };
+    const on = (e, data) => { if (e.sender.id === wcId) done({ data }); };
+    const t = setTimeout(() => done({ timedOut: true }), 12000);
     ipcMain.on('game:probe', on);
     w.loadURL(`lucid-game://${game.id}/__probe`);
   });
@@ -106,17 +107,28 @@ ipcMain.on('game:boot', e => {
   c.inject = null; // only on the first page load
 });
 function onSnapshot(e, data, final) {
-  const c = byContents.get(e.sender.id); if (!c || c.mode !== 'play') return;
+  const c = byContents.get(e.sender.id); if (!c || c.mode !== 'play' || c.injectFailed) return;
   const g = games.get(c.game); const r = running.get(c.game);
-  saves.recordLocal(c.game, data, { reason: final ? 'exit' : 'play', forceBackup: final });
+  try { saves.recordLocal(c.game, data, { reason: final ? 'exit' : 'play', forceBackup: final }); } catch (err) { console.error('save record failed', err); return; }
   if (!settings().cloudSaves) return;
   clearTimeout(pushTimers[c.game]);
   pushTimers[c.game] = setTimeout(() => saves.push(c.game, slotOf(g), { gameVersion: r ? r.version : '' }), final ? 0 : 20000);
 }
 ipcMain.on('game:snapshot', (e, d) => onSnapshot(e, d, false));
 ipcMain.on('game:snapshot-final', (e, d) => { onSnapshot(e, d, true); e.returnValue = true; });
+ipcMain.on('game:injected', (e, r) => {
+  e.returnValue = true;
+  const c = byContents.get(e.sender.id); if (!c || (r && r.ok)) return;
+  c.injectFailed = true; badInject.add(e.sender.id);
+  const run = running.get(c.game);
+  if (run && run.undo) saves.injectFailed(c.game, run.undo);
+  emit('notice', { text: 'Could not load your cloud save into the game. Nothing was uploaded. Press Play to try again.' });
+  const w = BrowserWindow.fromWebContents(e.sender); if (w) setImmediate(() => w.destroy());
+});
 ipcMain.on('game:log', (_e, m) => { if (process.env.LUCID_DEBUG) fs.appendFileSync('/tmp/lucid-debug.log', 'game: ' + m + '\n'); });
 
+const pendingExit = new Set();
+const badInject = new Set();
 const slotOf = g => (g && g.save_adapter && g.save_adapter.slot) || 'main';
 
 async function play(gameId, choice) {
@@ -131,24 +143,28 @@ async function play(gameId, choice) {
     if (choice) prep = await saves.resolve(gameId, slot, choice, inst.version);
     else {
       const found = await probe(g);
-      prep = await saves.prepare(gameId, slot, found);
+      if (found.timedOut) throw new Error('Could not read the save on this computer. Nothing was changed. Try again.');
+      prep = await saves.prepare(gameId, slot, found.data);
       if (prep.ask) return { ask: prep.ask };
     }
   } else prep = { inject: null };
   const w = gameWindow(g, { inject: prep.inject });
-  running.set(gameId, { win: w, started: Date.now(), slot, version: inst.version });
+  const wc = w.webContents.id;
+  running.set(gameId, { win: w, started: Date.now(), slot, version: inst.version, undo: prep.undo || null });
   emit('running', { game: gameId, running: true });
   w.on('close', () => { try { w.webContents.send('game:collect'); } catch {} });
-  w.on('closed', async () => {
+  w.on('closed', () => { pendingExit.add(gameId); onGameClosed().finally(() => pendingExit.delete(gameId)); });
+  const onGameClosed = async () => {
     const r = running.get(gameId); running.delete(gameId);
     emit('running', { game: gameId, running: false });
     const secs = r ? Math.round((Date.now() - r.started) / 1000) : 0;
     try { await api.played(gameId, secs); } catch {}
     // Read the game's storage once more after it closed (covers crashes and windows killed without warning).
-    try { const last = await probe(g); if (last) saves.recordLocal(gameId, last, { reason: 'exit', forceBackup: true }); } catch {}
+    if (badInject.has(wc)) { badInject.delete(wc); emit('library-changed', {}); return; } // nothing from that window counts
+    try { const last = await probe(g); if (last.data) saves.recordLocal(gameId, last.data, { reason: 'exit', forceBackup: true }); } catch {}
     if (settings().cloudSaves) { clearTimeout(pushTimers[gameId]); await saves.push(gameId, slot, { gameVersion: inst.version }); }
     emit('library-changed', {});
-  });
+  };
   w.loadURL(`lucid-game://${gameId}/`);
   return { status: prep.status || 'running' };
 }
@@ -158,7 +174,7 @@ setInterval(async () => {
   if (!token || !settings().cloudSaves) return;
   for (const [id, g] of games) {
     const st = saves.state(id);
-    if (st.pending && !st.conflict && !running.has(id) && st.status !== 'uploading') await saves.push(id, slotOf(g));
+    if (st.pending && !st.conflict && !running.has(id)) await saves.push(id, slotOf(g));
   }
 }, 60000);
 
@@ -169,7 +185,7 @@ async function art(key) {
   if (!fs.existsSync(file)) {
     try { const r = await api.asset(key); store.writeFileAtomic(file, Buffer.from(await r.arrayBuffer())); } catch { return null; }
   }
-  return pathToFileURL(file).toString();
+  return pathToFileURL(file).toString().replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29');
 }
 
 async function library() {
@@ -181,7 +197,7 @@ async function library() {
     const i = inst[g.id] || null;
     out.push({ ...g, installed: i, update: !!(i && g.build && i.version !== g.build.version), running: running.has(g.id), sync: saves.state(g.id),
       artUrl: { cover: await art(g.art.cover), hero: await art(g.art.hero) } });
-    if (settings().autoUpdate && i && g.build && i.version !== g.build.version) installer.enqueue(g, 'update');
+    if (settings().autoUpdate && i && g.build && i.version !== g.build.version && !running.has(g.id)) installer.enqueue(g, 'update');
   }
   store.writeJSON('library-cache.json', out);
   return out;
@@ -245,7 +261,7 @@ app.whenReady().then(() => {
   store.init(app.getPath('userData'));
   token = loadToken();
   api = API.create({ base: () => process.env.LUCID_API || '', getToken: () => token, onSignedOut: () => { saveToken(null); emit('signed-out', {}); } });
-  saves = Saves.create({ api, emit, device });
+  saves = Saves.create({ api, emit, device, uid });
   installer = Installer.create({ api, emit, installRoot: () => settings().installDir });
   win = new BrowserWindow({
     width: 1360, height: 860, minWidth: 1040, minHeight: 680, backgroundColor: '#05060A', title: 'Lucid', show: false,
@@ -260,3 +276,12 @@ app.whenReady().then(() => {
 });
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.on('window-all-closed', () => app.quit());
+// Don't quit while a closed game is still saving/uploading (max 20 s).
+let quitting = false;
+app.on('before-quit', e => {
+  if (quitting || !pendingExit.size) return;
+  e.preventDefault(); quitting = true;
+  const stop = Date.now() + 20000;
+  const wait = () => (!pendingExit.size || Date.now() > stop) ? app.quit() : setTimeout(wait, 200);
+  wait();
+});

@@ -18,14 +18,16 @@ const store = require('./store');
 const BACKUPS_KEEP = 30;
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 
-function create({ api, emit, device }) {
-  const dir = g => store.p('saves', g);
-  const statePath = g => path.join('saves', g, 'state.json');
+function create({ api, emit, device, uid }) {
+  // Everything is kept per account, so two people on one computer never mix saves.
+  const dir = g => store.p('saves', uid(), g);
+  const statePath = g => path.join('saves', uid(), g, 'state.json');
   const getState = g => store.readJSON(statePath(g), { syncedVersion: 0, syncedSha: null, localSha: null, localAt: 0, conflict: null, lastSyncAt: 0, lastError: null, status: 'idle' });
   const setState = (g, patch) => { const s = { ...getState(g), ...patch }; store.writeJSON(statePath(g), s); emit('sync', { game: g, ...publicState(g, s) }); return s; };
   const readLocal = g => { try { return fs.readFileSync(path.join(dir(g), 'current.json'), 'utf8'); } catch { return null; } };
 
   function publicState(g, s = getState(g)) {
+    if (['uploading', 'checking'].includes(s.status) && !busy[g]) s = { ...s, status: s.localSha && s.localSha !== s.syncedSha ? 'pending' : 'idle' }; // left over from a crash
     let backups = 0; try { backups = fs.readdirSync(path.join(dir(g), 'backups')).length; } catch {}
     return { status: s.status, syncedVersion: s.syncedVersion, localAt: s.localAt, lastSyncAt: s.lastSyncAt, conflict: s.conflict, lastError: s.lastError,
       pending: !!(s.localSha && s.localSha !== s.syncedSha), hasLocal: !!s.localSha, backups, backupDir: path.join(dir(g), 'backups') };
@@ -43,6 +45,7 @@ function create({ api, emit, device }) {
 
   // The game (or the probe) reported what is in its storage right now.
   let lastBackupAt = {};
+  const busy = {};
   function recordLocal(g, data, { reason = 'play', forceBackup = false } = {}) {
     if (!data) return getState(g);
     const h = sha(data);
@@ -55,7 +58,6 @@ function create({ api, emit, device }) {
   }
 
   // Upload local if it moved. Safe to call any time; refuses to overwrite a cloud that moved.
-  const busy = {};
   async function push(g, slot, { gameVersion = '', force = false } = {}) {
     if (busy[g]) return busy[g];
     busy[g] = (async () => {
@@ -98,12 +100,13 @@ function create({ api, emit, device }) {
     const localMoved = !!s.localSha && s.localSha !== s.syncedSha;
     const cloudMoved = head.version !== s.syncedVersion;
     if (!localMoved) { // take the cloud save
+      const before = getState(g);
       const d = await api.saveData(g, slot, head.version);
       if (sha(d.data) !== d.sha256) { setState(g, { status: 'error', lastError: 'Cloud save arrived damaged. Try again.' }); return { inject: null, status: 'error' }; }
       backup(g, readLocal(g), 'before-cloud');
       store.writeFileAtomic(path.join(dir(g), 'current.json'), d.data);
       setState(g, { localSha: d.sha256, localAt: Date.now(), syncedVersion: d.version, syncedSha: d.sha256, status: 'synced', conflict: null, lastSyncAt: Date.now(), lastError: null });
-      return { inject: d.data, status: 'synced', from: head };
+      return { inject: d.data, status: 'synced', from: head, undo: before };
     }
     if (!cloudMoved) { await push(g, slot); return { inject: null, status: getState(g).status }; }
     setState(g, { status: 'conflict', conflict: head });
@@ -112,14 +115,17 @@ function create({ api, emit, device }) {
 
   // The player chose which save wins. The other one is kept as a backup (and the cloud keeps its history).
   async function resolve(g, slot, choice, gameVersion) {
-    const s = getState(g);
+    if (!['local', 'cloud'].includes(choice)) throw new Error('Pick a save.');
     let head; try { head = (await api.saveHead(g, slot)).head; } catch (e) { if (e.offline) return { inject: null, status: 'offline' }; throw e; }
+    if (!head) { setState(g, { conflict: null, syncedVersion: 0, syncedSha: null }); await push(g, slot, { gameVersion }); return { inject: null, status: getState(g).status }; }
     if (choice === 'cloud') {
+      const before = getState(g);
       const d = await api.saveData(g, slot, head.version);
+      if (sha(d.data) !== d.sha256) throw new Error('Cloud save arrived damaged. Try again.');
       backup(g, readLocal(g), 'kept-aside-local');
       store.writeFileAtomic(path.join(dir(g), 'current.json'), d.data);
       setState(g, { localSha: d.sha256, localAt: Date.now(), syncedVersion: d.version, syncedSha: d.sha256, status: 'synced', conflict: null, lastSyncAt: Date.now(), lastError: null });
-      return { inject: d.data, status: 'synced' };
+      return { inject: d.data, status: 'synced', undo: before };
     }
     // keep this computer's save: the cloud's copy stays in its history as an older version
     try { const d = await api.saveData(g, slot, head.version); backup(g, d.data, 'kept-aside-cloud'); } catch {}
@@ -128,6 +134,10 @@ function create({ api, emit, device }) {
     return { inject: null, status: getState(g).status };
   }
 
-  return { prepare, recordLocal, push, resolve, state: g => publicState(g), readLocal };
+  // The game window could not take the cloud save: put the record back as it was, so nothing old is uploaded as new.
+  function injectFailed(g, undo) {
+    setState(g, { ...undo, status: 'error', lastError: 'The cloud save could not be loaded into the game. Nothing was uploaded. Press Play to try again.' });
+  }
+  return { prepare, recordLocal, push, resolve, injectFailed, state: g => publicState(g), readLocal };
 }
 module.exports = { create, sha };

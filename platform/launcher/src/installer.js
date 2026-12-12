@@ -17,6 +17,7 @@ function create({ api, emit, installRoot }) {
 
   function enqueue(game, kind) {
     if (!game.build) throw new Error('No build to download yet.');
+    if (!/^[\w.-]{1,64}$/.test(game.build.entry || 'index.html')) throw new Error('This build has a bad file name.');
     const have = installed()[game.id];
     if (have && have.version === game.build.version) return list();
     if (queue.find(j => j.game === game.id && ['queued', 'downloading', 'verifying'].includes(j.state))) return list();

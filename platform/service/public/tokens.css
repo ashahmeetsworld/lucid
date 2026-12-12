@@ -1,0 +1,53 @@
+/* Lucid platform design tokens · v0.1
+   Read from his "Lucid / Product design" board (22 pins, 11 Dec 2026):
+   near-black stages, one light source (blue -> violet -> pink, blended, never flat),
+   luminous hairline outlines instead of filled boxes, pill buttons, big mono numerals,
+   generous dark space, glass only where something floats.
+   Palette roots: Lucid Beam v1.1 (cyan #7CF7FF, violet #8F7BFF, pink #FF6BD6, gold #FFD36B). */
+@font-face { font-family: 'Unbounded'; src: url(fonts/unbounded-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Unbounded'; src: url(fonts/unbounded-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Unbounded'; src: url(fonts/unbounded-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+@font-face { font-family: 'Space Mono'; src: url(fonts/space-mono-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Space Mono'; src: url(fonts/space-mono-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-400-normal.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+
+:root {
+  /* stage */
+  --stage: #05060A;
+  --surface-1: #0A0C14;
+  --surface-2: #10131F;
+  --surface-3: #171B2B;
+  --line: rgba(206, 214, 255, 0.08);
+  --line-strong: rgba(206, 214, 255, 0.16);
+  /* text */
+  --ink: #F2F4FF;
+  --ink-2: #A9AFC8;
+  --ink-3: #6D7391;
+  /* the one light */
+  --cyan: #7CF7FF;
+  --blue: #4D7CFF;
+  --violet: #8F7BFF;
+  --pink: #FF6BD6;
+  --gold: #FFD36B;
+  --light: linear-gradient(100deg, var(--cyan) 0%, var(--blue) 35%, var(--violet) 65%, var(--pink) 100%);
+  --glow: 0 0 24px rgba(124, 140, 255, 0.35);
+  /* states */
+  --ok: #7CF7C4;
+  --warn: var(--gold);
+  --bad: #FF6B8A;
+  /* type */
+  --f-display: 'Unbounded', system-ui, sans-serif;
+  --f-mono: 'Space Mono', ui-monospace, monospace;
+  --f-body: 'Inter', system-ui, sans-serif;
+  --t-xs: 11px; --t-s: 13px; --t-m: 15px; --t-l: 20px; --t-xl: 32px; --t-xxl: 56px;
+  /* space (4-step) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  /* shape */
+  --r-s: 8px; --r-m: 14px; --r-l: 22px; --r-pill: 999px;
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --fast: 140ms; --mid: 280ms; --slow: 560ms;
+  --rail: 84px; --top: 44px;
+}
