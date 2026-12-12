@@ -417,3 +417,13 @@ For the A·M·W OS / Zeitgeist Hub:
 - The pinned Instagram post (slides 7 and 8) is the reference for Fatal Frenzy's hit feel. Fatal Frenzy toy 0.1.9 is the latest build on the Lucid platform.
 
 Next: his play-test notes on 0.1.9.
+
+---
+
+## 2026-12-12 · Fatal Frenzy · platform art live (beat loops)
+
+- Live on the Lucid platform (checked through the library API, 22:57 AEDT): game-page banner = abyss city with the fighter, soft colour drift + beat (shake, RGB split, blue-keeping invert) (forge/platform/art/ff-hero-v06c.webp); library cover = the empty city, same loop (ff-cover-v06b.webp).
+- Platform lesson for every project: the pull only re-fetches art when the catalogue path changes. To update art, give the file a new name. Pull on demand: curl -X POST <platform>/v1/publish/pull.
+
+For the A·M·W OS / Zeitgeist Hub:
+- Animated WebP art works on the platform (image/webp served, animates in the hero). Note the "new file name to refresh art" rule in forge/platform/README.md if you own it.
