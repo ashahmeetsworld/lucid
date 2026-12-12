@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1280" height="720"></canvas>
+<script>
+const P=new URLSearchParams(location.search);const V=P.get('v')||'A';
+let s=({A:7,B:19,C:31})[V];function R(){s=(s*16807)%2147483647;return (s-1)/2147483646}
+function rr(a,b){return a+R()*(b-a)}
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1280,H=720;
+const CFG={A:{g:[190,110,255],t:[40,30,70],hz:470,cam:'low'},
+           B:{g:[80,235,255],t:[20,45,60],hz:560,cam:'high'},
+           C:{g:[215,255,120],t:[40,50,25],hz:380,cam:'lip'}}[V];
+const G=CFG.g,T=CFG.t;const rgba=(a,k=1)=>`rgba(${G[0]*k|0},${G[1]*k|0},${G[2]*k|0},${a})`;
+// sky
+let sk=x.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#050407');sk.addColorStop(CFG.hz/H*0.8,`rgb(${T[0]*0.5},${T[1]*0.5},${T[2]*0.5})`);sk.addColorStop(CFG.hz/H,rgba(1,0.55));sk.addColorStop(1,'#020203');
+x.fillStyle=sk;x.fillRect(0,0,W,H);
+const hz=CFG.hz, vp=W*0.5;
+// ground plane
+x.fillStyle='#07060a';x.fillRect(0,hz,W,H-hz);
+// rifts in perspective: start near vanishing point, widen toward viewer
+function rift(x0,spread,wid,seg){
+  const L=[],Rt=[];let px=vp+x0*0.08,py=hz+2;
+  for(let i=0;i<=seg;i++){const t=i/seg;const yy=hz+2+(H-hz)*t*t*1.02;const cx=vp+x0*t*1.0+spread*Math.sin(t*5+x0)*t+rr(-8,8)*t;
+    const w=1+wid*t*t;L.push([cx-w*rr(0.6,1.3),yy]);Rt.push([cx+w*rr(0.6,1.3),yy]);}
+  return L.concat(Rt.reverse());
+}
+const rifts=[];const n={A:4,B:9,C:3}[V];
+for(let i=0;i<n;i++){const x0=(V=='A'&&i==0)?0:rr(-W*1.1,W*1.1);rifts.push(rift(x0,rr(-60,60),V=='A'&&i==0?260:rr(30,140)*(V=='C'?2.2:1),26));}
+function path(p){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(const q of p)x.lineTo(q[0],q[1]);x.closePath();}
+// glow under everything first
+x.save();x.globalCompositeOperation='lighter';x.filter='blur(40px)';
+for(const r of rifts){path(r);x.fillStyle=rgba(0.55);x.fill();}
+x.filter='blur(90px)';for(const r of rifts){path(r);x.fillStyle=rgba(0.35);x.fill();}
+x.restore();
+for(const r of rifts){path(r);let gg=x.createLinearGradient(0,hz,0,H);gg.addColorStop(0,'#fff');gg.addColorStop(0.35,rgba(1,1));gg.addColorStop(1,rgba(1,0.6));x.fillStyle=gg;x.fill();
+  // inner white core
+  x.save();x.clip();x.globalCompositeOperation='lighter';x.filter='blur(6px)';x.strokeStyle='rgba(255,255,255,0.8)';x.lineWidth=4;x.beginPath();
+  const m=r.length/2;for(let i=0;i<m;i++){const a=r[i],b=r[r.length-1-i];x.lineTo((a[0]+b[0])/2,(a[1]+b[1])/2);}x.stroke();x.restore();}
+// broken pavement slabs: hairline cracks + lit lips
+x.save();x.globalCompositeOperation='lighter';x.strokeStyle=rgba(0.6);x.lineWidth=1.5;
+for(let i=0;i<120;i++){let px=rr(0,W),py=rr(hz,H);x.beginPath();x.moveTo(px,py);for(let k=0;k<8;k++){px+=rr(-14,14);py+=rr(-4,6);x.lineTo(px,py);}x.stroke();}
+x.restore();
+// light columns rising from the rifts (volumetric)
+x.save();x.globalCompositeOperation='lighter';
+for(let i=0;i<14;i++){const cx=rr(0,W),w=rr(30,140);let lg=x.createLinearGradient(0,hz+40,0,0);lg.addColorStop(0,rgba(0.22));lg.addColorStop(1,rgba(0));x.fillStyle=lg;x.filter='blur(30px)';x.fillRect(cx-w/2,0,w,hz+40);}
+x.restore();
+// towers: stand on pylons, widen upward, lit from below
+function tower(tx,tw,base,top,fog){
+  // pylons
+  x.fillStyle=`rgb(${8+fog*30},${7+fog*30},${11+fog*40})`;
+  const np=Math.max(2,tw/40|0);for(let i=0;i<np;i++){const px=tx+tw*(i+0.5)/np;x.fillRect(px-3,base,6,(hz-base)+ (fog<0.2?40:6));}
+  // block
+  let g=x.createLinearGradient(0,base,0,top);g.addColorStop(0,rgba(0.55*(1-fog*0.4),0.9));g.addColorStop(0.18,`rgba(${14+fog*35},${12+fog*35},${18+fog*45},1)`);g.addColorStop(1,`rgba(${6+fog*25},${5+fog*25},${8+fog*30},1)`);
+  x.fillStyle=g;x.fillRect(tx,top,tw,base-top);
+  // underside blaze
+  x.fillStyle=rgba(0.95-fog*0.4);x.fillRect(tx,base-3,tw,4);
+  // stepped setbacks / ledges catching uplight
+  for(let ly=base-rr(20,40);ly>top+20;ly-=rr(26,60)){x.fillStyle=rgba(0.35*(ly-top)/(base-top)*(1-fog*0.5));x.fillRect(tx-4,ly,tw+8,3);}
+  // windows: mostly dark, a few warm
+  for(let k=0;k<tw*(base-top)/900;k++){const wx=rr(tx+4,tx+tw-8),wy=rr(top+8,base-14);x.fillStyle=R()<0.75?`rgba(255,210,150,${0.25-fog*0.15})`:rgba(0.6);x.fillRect(wx,wy,4,6);}
+  // edge rim on the side
+  let rg=x.createLinearGradient(0,base,0,top);rg.addColorStop(0,rgba(0.7));rg.addColorStop(0.4,rgba(0));x.fillStyle=rg;x.fillRect(tx,top,3,base-top);
+}
+const layers=V=='B'?[[0.7,40,90,hz-120,hz-60],[0.45,60,130,hz-170,hz-90],[0.2,90,190,hz-260,hz-150]]:
+             V=='A'?[[0.7,50,110,hz-160,hz-90],[0.4,90,170,hz-200,hz-120],[0.08,140,260,hz-150,hz-60]]:
+                    [[0.6,80,160,hz-120,hz-60],[0.1,180,320,hz-60,hz-10]];
+for(const [fog,wmin,wmax,bmin,bmax] of layers){let tx=rr(-80,0);while(tx<W){const tw=rr(wmin,wmax);
+  if(V=='A'&&fog<0.2&&tx+tw>W*0.30&&tx<W*0.70){tx+=tw*0.6;continue;}
+  const base=rr(bmin,bmax);tower(tx,tw,base,rr(-200,base-260),fog);
+  if(R()<0.5){const by=rr(base-140,base-20);x.fillStyle='#0a090d';x.fillRect(tx+tw,by,rr(40,110),6);x.fillStyle=rgba(0.6*(1-fog*0.5));x.fillRect(tx+tw,by+6,rr(40,110),2);}
+  tx+=tw+rr(10,60)*(1+fog);}}
+// fog over far stuff
+x.save();x.globalCompositeOperation='lighter';let fg=x.createLinearGradient(0,hz-200,0,hz+20);fg.addColorStop(0,rgba(0));fg.addColorStop(1,rgba(0.18));x.fillStyle=fg;x.fillRect(0,hz-200,W,220);x.restore();
+// foreground & fighter
+function fighter(fx,fy,sc,emb){
+  const F=[[0,-46],[3,-49],[6,-46],[6,-40],[10,-37],[13,-28],[11,-20],[9,-26],[9,-14],[16,-4],[20,0],[12,-2],[7,-10],[5,-2],[6,0],[1,0],[2,-12],[-2,-6],[-8,-1],[-4,-10],[-2,-24],[-6,-20],[-5,-30],[-3,-38],[-1,-41]];
+  const pts=F.map(([a,b])=>[fx+a*sc,fy+b*sc]);
+  x.save();x.filter='blur(3px)';path(pts);x.fillStyle=rgba(0.9);x.fill();x.filter='none';path(pts);x.fillStyle='#fff';x.fill();x.translate(-3,-6);path(pts);x.fillStyle='#030204';x.fill();x.restore();
+  x.fillStyle=emb;x.fillRect(fx+1.5*sc,fy-45*sc,4*sc,1.4*sc); // visor
+  x.fillRect(fx+5*sc,fy-31*sc,1.4*sc,8*sc); // stripe
+}
+if(V=='A'){ // girder bridge across the great rift
+  const by=hz-70;x.fillStyle='#050407';x.fillRect(W*0.22,by,W*0.56,14);x.fillStyle=rgba(1);x.fillRect(W*0.22,by+14,W*0.56,3);
+  for(let bx=W*0.22;bx<W*0.78;bx+=26){x.fillStyle='#050407';x.fillRect(bx,by-26,3,26);}x.fillRect(W*0.22,by-26,W*0.56,3);
+  fighter(W*0.55,by,2.2,'rgb(60,255,210)');
+}else if(V=='B'){ // rooftop edge high above
+  const ry=hz-200;x.fillStyle='#040306';x.fillRect(0,ry,W*0.36,H-ry);x.fillStyle=rgba(0.9);x.fillRect(0,ry,W*0.36,3);x.fillStyle=rgba(1);x.fillRect(W*0.36-3,ry,3,H-ry);
+  x.fillStyle='#040306';x.fillRect(W*0.24,ry-70,50,70);x.fillRect(W*0.31,ry-110,4,110);
+  fighter(W*0.16,ry,3.2,'rgb(255,60,140)');
+}else{ // broken slab tipping into the light
+  x.save();x.translate(W*0.62,H*0.70);x.rotate(-0.12);x.fillStyle='#040305';x.fillRect(-260,0,420,40);x.fillStyle=rgba(1);x.fillRect(-260,40,420,7);x.fillStyle='#fff';x.fillRect(-260,40,420,2);
+  for(let k=0;k<8;k++){x.fillStyle='#040305';x.fillRect(-200+k*45,40,3,rr(12,30));}
+  fighter(40,0,3.4,'rgb(255,110,40)');x.restore();
+  // erupting wisps
+  x.save();x.globalCompositeOperation='lighter';x.filter='blur(14px)';for(let i=0;i<26;i++){const px=rr(W*0.1,W*0.6),py=rr(H*0.7,H);let fg2=x.createLinearGradient(0,py,0,py-rr(150,320));fg2.addColorStop(0,rgba(0.5));fg2.addColorStop(1,rgba(0));x.fillStyle=fg2;x.beginPath();x.ellipse(px,py-120,rr(10,30),160,rr(-0.2,0.2),0,6.3);x.fill();}x.restore();
+}
+// motes
+x.save();x.globalCompositeOperation='lighter';for(let i=0;i<220;i++){x.fillStyle=rgba(rr(0.2,0.8));const sz=rr(1.5,4);x.fillRect(rr(0,W),rr(0,H),sz,sz);}x.restore();
+// noir rain: thin, sparse
+x.strokeStyle='rgba(230,230,240,0.18)';x.lineWidth=1.5;for(let i=0;i<160;i++){const a=rr(0,W),b=rr(0,H),l=rr(14,30);x.beginPath();x.moveTo(a,b);x.lineTo(a-l*0.25,b+l);x.stroke();}
+// vignette
+let vg=x.createRadialGradient(W/2,H*0.55,H*0.3,W/2,H*0.55,H);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.7)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+document.title='done';
+</script></body></html>
