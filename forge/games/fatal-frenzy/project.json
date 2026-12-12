@@ -360,23 +360,28 @@
       "how": "role framework first, then each fighter built with him one at a time",
       "vfx": "visceral and chaotic; meteor rain could be one fighter special; frenzy moves at full psychic-anime energy",
       "archetypes": {
-        "tag": "his words 12 Dec",
-        "keep": [
-          "Rushdown: the one who never lets you breathe",
-          "Grappler: the one who wants you close and then ruins your day"
+        "tag": "his words 12 Dec 2026 17:19 (APPROVED, word for word)",
+        "buckets": {
+          "HUNTERS": "get in your face",
+          "HOLDERS": "own the space",
+          "TWISTERS": "bend the fight"
+        },
+        "approved": [
+          "Rushdown: the one who never lets you breathe.",
+          "Grappler: the one who wants you close and then ruins your day.",
+          "Assassin: the one you never see coming. Hits and is gone, but breaks if you catch them."
         ],
-        "teams": "Hunters / Holders / Twisters (his OK)",
-        "draft_v3": [
-          "Berserker",
-          "Duelist",
-          "Punisher",
-          "Pusher",
-          "Showboat",
-          "Mimic",
-          "Two-Face"
+        "resonate_not_shortlisted": [
+          "Punisher: the one who waits for your mistake. Parries and counters, so every whiffed swing costs you.",
+          "Pusher: the one who doesn't need to hurt you to beat you. Low damage, huge shoves, ring-outs.",
+          "Berserker: the one who gets scarier the more they bleed. The lower their bar, the harder they hit. Hurting them is a risk."
         ],
-        "status": "asked which of the 7 stand out",
-        "rule": "replace what he passes over with new ideas, never recycle"
+        "open_slots": "3 Holders, 3 Twisters (Hunters full with the three approved)",
+        "rule": "replace what he passes over with new ideas, never recycle; never change his approved words"
+      },
+      "map_shakeup": {
+        "tag": "his words 12 Dec 2026 17:19",
+        "rule": "All 9 fighters have a move that affects the map or shakes it up for a moment (meteor rain is one example)."
       }
     }
   },
