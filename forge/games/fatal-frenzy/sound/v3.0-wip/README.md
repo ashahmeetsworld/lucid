@@ -1,0 +1,4 @@
+# Fatal Frenzy sound v3.0 (PAUSED 13 Dec 02:53 AEDT, his call "pause the sound design for now")
+His verdict on picks in game (0.2.8-snd1): "these sound suck ... dont sync with how it feels on screen ... abrasive rather than ambient". Wants the Scape approach (ambient fx, not music): "energetic but asmr vibes", psychedelic, mixed, rated against his refs. 02:53: "i dont want any dryness to these sounds really at all. bright and wet." Even the deep-thump light hit wasn't right.
+WIP: 558 soft/crisp CC0 candidates (fs_search5.py), rated (rate5.py, roles5.py), composites (build8.py: padded foley + tuned F# minor shimmer grain + spacey wobbling room). Ear flagged grains reading Ding/Clang/Cowbell; several whooshes read speech/vehicle/animal. NOT shown to him.
+Restart notes: make everything bright and wet (no dry layers); sync whoosh to 'atk', contact to 'hit'; Scape rules (quiet one-shots, max 3 at once, rotate takes); picks page should save to the artifact db.
