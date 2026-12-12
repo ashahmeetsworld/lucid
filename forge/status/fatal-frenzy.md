@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 22:50 Melbourne · costumes v2.3 (the nine in the abyss city)
+- His words 22:02: Echo should have been a finalist; picks Drowned + Faceted diver (Anchor), Velvet rope (Bouncer), Shark surfer + Hood streak (rocket rider); "focus on how these fit into" the world.
+- Delivered: art/costumes-v2.3/fatal-frenzy-costumes-v2.3.png (+ native/, tools var23.py, sheet23.py). World fit (draft): light only from the cracks below (renderer key light from under), each fighter's one accent marks where the energy got in, girders and drops instead of floors. Rushdown new (ledge runner, legs cracked with lime), Grappler new (strongman carrying the snapped iron beam he broke out of). Backdrop glow is a neutral stand-in until he picks the energy colour in the world thread.
+- Checker: 3 rounds (7 → 9 of 11, then the two new ones fixed; Rushdown passed, Grappler redrawn after its last fail and not re-checked).
+
 ## 2026-12-12 22:40 Melbourne · costumes v2.2 (keepers corrected)
 - His words 22:08: "Why is hexer and warden not working when I said they were the ones I liked???" Keepers corrected: Warden, Hexer, Echo, Assassin. My 20:53 read (Bouncer as a keeper, Hexer + Warden "not working") was wrong.
 - Delivered: art/costumes-v2.2/fatal-frenzy-costumes-v2.2.png (+ native/, tools var22.py, sheet22.py). Hexer + Warden: same designs, medieval material swapped (Hexer lacquer coat split into tails, black horns, carbon rod with a violet line; Warden light-bar visor, LED trim, lit tags). Echo + Assassin unchanged. 3 new looks each (grit / gloss / swagger or beauty, own pose each) for Rushdown, Grappler, Anchor, Bouncer, rocket rider, under the approved aesthetic "noir grit with neon swagger, cracked open by psychic paint".
