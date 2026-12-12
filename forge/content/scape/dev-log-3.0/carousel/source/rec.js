@@ -19,7 +19,7 @@ const keys = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(
         for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; }
         const ps = [];
         document.querySelectorAll('[data-clip]').forEach(el => {
-          const f = Math.floor(t * 30) + (+el.dataset.off || 0) + 1;
+          const f = Math.min(Math.floor(t * 30) + (+el.dataset.off || 0) + 1, +el.dataset.max || 1e9);
           const s = `clips/${el.dataset.clip}/f${String(f).padStart(4, '0')}.jpg`;
           if (el.getAttribute('src') !== s) { el.src = s; ps.push(el.decode().catch(() => {})); }
         });

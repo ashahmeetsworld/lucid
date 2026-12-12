@@ -51,6 +51,15 @@ def fit(name, top, bottom, d=.5, maxw=920):
                f'style="width:{w*S}px;height:{h*S}px;opacity:0;animation:rise .6s {d}s both"></div>')
 
 
+def walk(name, top, bottom, d=.5, maxw=920, fps=8):
+    """in-game walk cycle (walk.py strip: 4 frames of the 2x2 turnaround), whole-number scale, centred"""
+    W4, h = Image.open(f'img/w-{name}.png').size; w = W4 // 4
+    S = int(min(maxw / w, (bottom - top) / h))
+    return S, (f'<div class="grid" style="top:{top}px;height:{bottom-top}px"><div style="opacity:0;animation:rise .6s {d}s both">'
+               f'<div style="width:{w*S}px;height:{h*S}px;background:url(img/w-{name}.png) 0 0/{W4*S}px {h*S}px no-repeat;image-rendering:pixelated;'
+               f'animation:wk{name} {4/fps}s steps(4) 0s 40"></div></div><style>@keyframes wk{name}{{from{{background-position:0 0}}to{{background-position:-{W4*S}px 0}}}}</style></div>')
+
+
 def head(t, d=.15):
     return f'<div class="head" style="opacity:0;animation:fadeUp .7s {d}s both"><h2>{t}</h2></div>'
 
@@ -71,26 +80,25 @@ P['01'] = page(
     '<style>@keyframes pin{from{transform:translateX(-1080px)}to{transform:none}}@keyframes pout{from{transform:none}to{transform:translateX(1080px)}}</style>'
     + layer('<img class="full" src="img/scene-ranger-water.png">'
     '<div style="position:absolute;inset:0;opacity:0;animation:fadeIn .8s 4.63s both"><div class="shade" style="background:linear-gradient(0deg,rgba(5,4,12,.97) 0%,rgba(5,4,12,.9) 34%,rgba(5,4,12,0) 60%)"></div><div class="shade" style="background:linear-gradient(180deg,rgba(5,4,12,.45) 0%,rgba(5,4,12,0) 40%)"></div></div>'
-    '<div style="position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center"><img class="px" src="img/t-hero-row.png" style="width:656px;height:216px;filter:drop-shadow(0 0 30px rgba(5,4,12,.9)) drop-shadow(0 10px 18px rgba(0,0,0,.7))"></div>'
     '<div style="position:absolute;left:80px;right:80px;bottom:240px">'
     '<div class="dlv" style="opacity:0;animation:fadeUp .5s 5.2s both">DEV LOG 3.0</div>'
     '<div style="margin-top:22px;opacity:0;animation:slam .55s 4.63s both"><span class="pxw"><span class="o" style="text-shadow:'
     + ','.join(f'{x}px {y}px 0 #07120e' for x in (-10, -5, 0, 5, 10) for y in (-10, -5, 0, 5, 10, 16)) +
     '">SCAPE</span><span class="f">SCAPE</span></span></div>'
     '<p class="sub" style="margin-top:40px;opacity:0;animation:fadeUp .7s 5.5s both">New faces. No names yet.</p></div>', 3.63, None)
-    + layer('<img class="full" src="img/lantern-still.png" data-clip="s_lantern">', 1.83, 3.63)
-    + layer('<img class="full" src="img/scene-outlands-local.png">', 0.93, 1.83)
-    + layer('<img class="full" src="img/scene-grandma-yard.png" data-clip="s_gran">', None, 0.93)
+    + layer('<img class="full" src="clips/l_walk/f0061.jpg" data-clip="l_walk" data-off="60" data-max="198">', 1.83, 3.63)
+    + layer('<img class="full" src="clips/l_dog/f0031.jpg" data-clip="l_dog" data-off="30">', 0.93, 1.83)
+    + layer('<img class="full" src="clips/l_gran/f0001.jpg" data-clip="l_gran">', None, 0.93)
     + WM(6.0))
 DUR['01'] = 8.6
 
 # 2 · MAIN CAST
-P['02'] = page('<img class="full" src="img/scene-grandma-yard.png"><div class="shade"></div>'
+P['02'] = page('<img class="full" src="img/scene-grandma-yard.png" data-clip="l_gran" data-off="30"><div class="shade"></div>'
                '<div class="bleed" style="opacity:0;animation:fadeUp .8s .4s both"><h2>MAIN<br><span class="acc">CAST</span></h2></div>')
 DUR['02'] = 4.0
 
 # 3 · Short and dusty. (first draft small above, turnaround big)
-S, g = fit('hero', 590, 1285, d=.9)
+S, g = walk('hero', 590, 1285, d=.9)
 P['03'] = page(head('Short and<br><span class="acc">dusty.</span>')
                + '<div style="position:absolute;left:0;right:0;top:330px;display:flex;justify-content:center;opacity:0;animation:rise .6s .5s both">'
                '<img class="px" src="img/t-draft.png" style="width:140px;height:217px"></div>' + g)
@@ -104,7 +112,8 @@ TURN = [('04', 'A wide<br><span class="acc">straw hat.</span>', 'grandma-turnaro
         ('11', 'A puffer jacket<br><span class="acc">and a car door.</span>', 'crew-4-turnaround'),
         ('12', 'A pink umbrella<br><span class="acc">and a black cat.</span>', 'crew-5-turnaround')]
 for k, t, img in TURN:
-    S, g = fit(img.replace('-turnaround', ''), 360, 1270)
+    n = img.replace('-turnaround', '')
+    S, g = walk(n, 360, 1270, fps=5 if n == 'grandma' else 8) if n in ('grandma', 'ranger') else fit(n, 360, 1270)
     P[k] = page(head(t) + g)
     DUR[k] = 4.0
 
@@ -130,7 +139,7 @@ for k, img in (('14', 'locals-1'), ('16', 'locals-2')):
     DUR[k] = 3.5
 
 # 17 · FOLLOW FOR MORE (lantern town at dusk, LUCID rises in last)
-P['17'] = page('<img class="full" src="img/lantern-still.png" data-clip="s_lantern" data-off="60" style="top:-160px"><div class="shade" style="background:linear-gradient(0deg,#0a0912 0%,#0a0912 13%,rgba(10,9,18,.8) 34%,rgba(5,4,12,0) 60%);opacity:0;animation:fadeIn .7s 1.15s both"></div>'
+P['17'] = page('<img class="full" src="clips/w_hero8/f0001.jpg" data-clip="w_hero8" data-max="175"><div class="shade" style="background:linear-gradient(0deg,#0a0912 0%,#0a0912 13%,rgba(10,9,18,.8) 34%,rgba(5,4,12,0) 60%);opacity:0;animation:fadeIn .7s 1.15s both"></div>'
                '<div class="bleed" style="bottom:250px"><h2 style="font-size:112px;opacity:0;animation:fadeUp .7s 1.15s both">FOLLOW<br><span class="acc">FOR MORE</span></h2>'
                '<p class="sub" style="margin-top:36px;opacity:0;animation:fadeUp .6s 1.6s both">And everyone in between. Next up: the outlands.</p></div>' + WM(1.9))
 DUR['17'] = 6.0
