@@ -110,6 +110,13 @@
           "size": 927786,
           "sha256": "47db001b668453a5850671ec8aeeadc649545f8f7d0ed22543a5c564e5f2f58c",
           "notes": "Fight sounds v1.0: warped, lo-fi drum-machine hits from CC0 recordings. Three takes swappable live with 1 2 3 (dust, glow, warp), M to mute. Invert beats drop the sound out."
+        },
+        {
+          "version": "0.1.11",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.11/index.html",
+          "size": 927908,
+          "sha256": "352f04b7c077a9ff504e8793150c720684f51fc53588c197b8ff602e46e411ba",
+          "notes": "Sound v1.0 muted by default (missed his brief); new sounds coming the Scape way."
         }
       ]
     }
