@@ -33,6 +33,8 @@ Layer map: `layers-v0.1.png`.
 - HIS (12 Dec 2026, 22:08, ref c): "this is how the abyss should relatively look. maybe nto the yee but the colours and the psychedelic energy vibe, with the glowing lower to the shadowy skyscrapers of the metropolis". So: swirling brush-stroked psychedelic glow (cyan, magenta, yellow, violet) below; black skyscraper silhouettes above. Not the eye.
 - Board grew to 63 pins (ref d, screenshot 22:09): newest add graphic-novel deco cities with searchlights, an anime night city, a neon comic brawl. Full board re-read still to do.
 - Mood frames v0.3 (story/mood-v0.3/) built to refs a to c.
+- HIS (12 Dec 2026, 22:11): v0.3 frames "just unreadable". Wants "a cool style in pixe lart, that looks like the old Metropolis movie / Ayn Rand type of skyscrapers bottom up view, with that shadow gotham / sin city vibe, and the mob psycho style energetic abyss glowing from the streets up" (references internal only). v0.4 pixel frames built to it (story/mood-v0.4/).
+- HIS (12 Dec 2026, 22:13, ref e): "the streets are cracked open like this but way wider and everywhere" (black rock street split by deep glowing chasms).
 - OPEN next: why the fighters fight (Q4).
 - OPEN: what the city is (Q2); the tone (Q4).
 
