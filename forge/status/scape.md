@@ -440,3 +440,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Built side by side by helpers, welded, all episode tests green with real keys; story, glitch/art checks run, fixes in. Booklet v0.7 (73 pp) in story/beats.
 - Dog's name = Mars (his temp pick, 12 Dec).
 - Ship to Lucid platform: requested (v0.29).
+- 12 Dec 2026 10:35pm AEDT · Lucid platform: `LIVE: scape 0.29 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit 4fde960, build sha256 d9260d2d001a…, 21.5 MB). Catalog's newest Scape build = 0.29, so Play opens v0.29.
