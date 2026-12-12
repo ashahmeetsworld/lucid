@@ -57,3 +57,9 @@ Status: `open` (not acted on yet) · `asked` (waiting on his answer) · `done` (
 "good first start. they do feel a little blobby and the proportions are wonky tbh. as well as they shading. i can see this leaning slightly towards a shovel knight looking art style while preserving that Fatal Frenzy art style character vibe exhibited in the moon board. the attached images should be ur north star for this design: make sure it is designed to feel cohesive with that graphic novel, visceral dynamic, mob psycho vibe too"
 - 3 north-star images saved privately (refs-v1.0/sprite-north-star/). Reference game and show names stay internal: never in deck or brand text.
 - Applied (sprites v1.1): chunky heroic proportions (big head, hands, boots), bold dark outlines inside and out, flat cel shading (shadow, base, light, one shine), saturated limited palettes; dynamic stances and a psychic aura for the frenzy look.
+
+## 43 · 12 Dec 18:29 to 18:38 AEDT · sprite rounds rejected (his words)
+- 18:29 "These are all the same … u didn't rebuild any of them. I need these all from scratch. If none got improved not pass. Remember that I never mentioned any of them hit"
+- 18:31 "Ensure that with mock up u vary the sprite style so we can pick the right direction, as well as the visual look for eachcharacter"
+- 18:38 "The proportions again r weird. Why r u struggling so much with these designs but u nailed the same pixel art sprites for Scape. None of these r hitting quite right. The proportions again look blobby and weird and the shading isn't right. idk what u need to achieve a stronger result"
+- Cause (named to him): Scape's hero was hand-placed pixel by pixel on a letter grid; v1.0 to v1.2 were built from rounded shapes with computed light. Fix: hand-placed grids, body build first (v1.3 body test), then one fighter fully finished, then the rest.
