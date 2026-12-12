@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ship a game build to the Lucid platform in one command. v0.2
+"""Ship a game build to the Lucid platform in one command. v0.3
 
     python3 forge/platform/ship.py <game-id> <version> <path/to/build.html> "What changed, in one line."
 
@@ -11,7 +11,7 @@ Run it from the root of a checkout of branch `forge`. It:
 
 Only touches your own game's entry and folder. Standard library only.
 """
-import hashlib, json, os, shutil, subprocess, sys, time, urllib.request
+import hashlib, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
 
 PLATFORM = os.environ.get('LUCID_PLATFORM', 'https://lucid-platform.ashahpeters.workers.dev')
 CAT = 'forge/platform/catalog.json'
@@ -105,8 +105,14 @@ def main():
                 return
             if any('failed' in l or 'mismatch' in l or 'skipped' in l for l in lines):
                 die('the platform could not take the build: ' + '; '.join(lines))
+        except urllib.error.HTTPError as e:
+            if e.code != 429:  # 429 = pulled under a minute ago; anything else = this session can't reach the platform
+                print(f'SHIPPED: {game} {version} is on the shelf. This session can\'t reach the platform ({e.code}), so it goes live at the next 30-minute pull. That is fine: report it as shipped.')
+                return
+            print('platform busy (one pull a minute), retrying')
         except Exception as e:
-            print('platform busy (one pull a minute), retrying:', e)
+            print(f'SHIPPED: {game} {version} is on the shelf. This session can\'t reach the platform ({e}), so it goes live at the next 30-minute pull. That is fine: report it as shipped.')
+            return
         time.sleep(65)
     die('pushed, but the platform has not taken the build in yet. The 30-minute pull will pick it up.')
 

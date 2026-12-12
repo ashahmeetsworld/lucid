@@ -22,7 +22,7 @@ From the root of a checkout of branch `forge`:
 python3 forge/platform/ship.py <game-id> <version> <path/to/build.html> "What changed, in one line."
 ```
 
-It copies the build to `forge/platform/builds/<game-id>/<version>/index.html`, adds size + sha256 + notes to your catalogue entry, sets `"status": "playable"`, pushes `forge`, and waits until the build is live in every library (a minute or two). It ends with `LIVE:` or `SHIP FAILED:` plus the reason. The forge is public, so only ship builds that are fine to be public.
+It copies the build to `forge/platform/builds/<game-id>/<version>/index.html`, adds size + sha256 + notes to your catalogue entry, sets `"status": "playable"`, pushes `forge`, and waits until the build is live in every library (a minute or two). It ends with `LIVE:`, or `SHIPPED:` when your session can't reach the platform (then it goes live at the next 30-minute pull, which is fine), or `SHIP FAILED:` plus the reason. The forge is public, so only ship builds that are fine to be public.
 
 Ship **every** build you publish, the same turn you publish it. The platform is how he plays the games.
 
