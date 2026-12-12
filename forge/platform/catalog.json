@@ -173,6 +173,13 @@
           "size": 1028700,
           "sha256": "ed8f759d41dbd4baf33f6f6a7e1727a28d90a408d9abf89a9431a7b88f0a7331",
           "notes": "Arena rebuilt: noir deco hall, psychic glow through the stained glass"
+        },
+        {
+          "version": "0.2.7",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.7/index.html",
+          "size": 1032904,
+          "sha256": "d4336fa703b8c5ad08465b5f1ad593b813788b91645d0177a656731194ddcbf7",
+          "notes": "x-ray front and centre: runes off, x-ray on frenzies and near-death hits, slow-mo zoom finisher"
         }
       ]
     }
