@@ -76,3 +76,5 @@ Board `big-picture-board-v1.3.png`: sections 8-11 merged into one **8 · Dungeon
 ## v1.5 (12 Dec 2026, his comment on n24): autumn caravan by the water > outlands.
 
 ## v1.6 (12 Dec 2026, his comment on n70): rune stones + witch circle > dungeons (beside the cathedral circle and hooded casters).
+
+## v1.7 (12 Dec 2026, his comment on n47): shrine gate at the pond > dungeons.
