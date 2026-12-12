@@ -237,10 +237,43 @@
     const url = URL.createObjectURL(blob);
     const wrap = document.createElement('div');
     wrap.className = 'player';
-    wrap.innerHTML = `<iframe allow="fullscreen; autoplay; gamepad" title="${g.title.replace(/"/g, '')}"></iframe><div class="player-bar"><span class="mono">${g.title.replace(/</g, '')}</span><span class="grow"></span><span class="mono dim" id="player-sync">Cloud save on</span><button class="btn btn-quiet" id="player-full">Full screen</button><button class="btn btn-quiet" id="player-close">Close game</button></div>`;
+    wrap.innerHTML = `<iframe allow="fullscreen; autoplay; gamepad" title="${g.title.replace(/"/g, '')}"></iframe><div class="player-bar"><span class="mono">${g.title.replace(/</g, '')}</span><span class="grow"></span><span class="mono dim" id="player-sync">Cloud save on</span><button class="btn btn-quiet" id="player-full">Full screen (F)</button><button class="btn btn-quiet" id="player-close">Close game</button></div>`;
     document.body.append(wrap);
     const frame = wrap.querySelector('iframe'); frame.src = url;
-    frame.addEventListener('load', () => { try { frame.contentWindow.lucidPlatform = { version: '0.1', saveNow: () => tick() }; frame.contentWindow.focus(); } catch {} });
+    // Full screen belongs to the platform (his rule, 12 Dec 2026): F toggles it in every game, and while it is on,
+    // Escape goes to the game (its menu / back) instead of leaving full screen. Escape capture uses the Keyboard Lock
+    // API (Chrome, Edge, Opera); Firefox and Safari always let Escape leave full screen, browsers don't allow otherwise.
+    let lastToggle = 0;
+    const isFull = () => document.fullscreenElement === wrap;
+    const goFull = async () => { if (!isFull()) await wrap.requestFullscreen().catch(() => {}); if (isFull() && navigator.keyboard && navigator.keyboard.lock) await navigator.keyboard.lock(['Escape']).catch(() => {}); };
+    const leaveFull = async () => { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); if (document.fullscreenElement) await document.exitFullscreen().catch(() => {}); };
+    const toggleFull = () => { const n = Date.now(); if (n - lastToggle < 250) return; lastToggle = n; return isFull() ? leaveFull() : goFull(); }; // one press = one toggle, even if the game also handles F
+    const onFsChange = () => {
+      if (!isFull() && navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
+      const b = wrap.querySelector('#player-full'); if (b) b.textContent = isFull() ? 'Exit full screen (F)' : 'Full screen (F)';
+      try { frame.contentDocument.dispatchEvent(new Event('fullscreenchange')); } catch {}
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    const hookFrame = () => {
+      try {
+        const w = frame.contentWindow, d = frame.contentDocument;
+        if (!w || w.__lucidHooked) return; w.__lucidHooked = true;
+        w.lucidPlatform = { version: '0.2', saveNow: () => tick(), fullscreen: { toggle: toggleFull, enter: goFull, exit: leaveFull } };
+        // a game's own full screen calls go through the platform, so Escape capture works for it too
+        w.Element.prototype.requestFullscreen = function () { lastToggle = 0; return Promise.resolve(goFull()); };
+        d.exitFullscreen = () => { lastToggle = 0; return Promise.resolve(leaveFull()); };
+        Object.defineProperty(d, 'fullscreenElement', { configurable: true, get: () => (isFull() ? d.documentElement : null) });
+        w.addEventListener('keydown', e => {
+          if (e.code !== 'KeyF' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+          const el = d.activeElement; if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+          toggleFull();
+        }, true);
+        w.focus();
+      } catch {}
+    };
+    frame.addEventListener('load', hookFrame);
+    const early = setInterval(() => { try { if (frame.contentDocument && frame.contentDocument.URL.startsWith('blob:') && frame.contentDocument.readyState !== 'uninitialized') hookFrame(); if (frame.contentWindow && frame.contentWindow.__lucidHooked) clearInterval(early); } catch {} }, 20);
+    setTimeout(() => clearInterval(early), 60000);
     let hideT; wrap.addEventListener('mousemove', () => { wrap.classList.add('show-bar'); clearTimeout(hideT); hideT = setTimeout(() => wrap.classList.remove('show-bar'), 2200); });
     const started = Date.now();
     current = { id, wrap, url, started };
@@ -254,16 +287,17 @@
       if (final) await go(); else pushT = setTimeout(go, 20000);
     };
     const iv = setInterval(() => tick(false), 15000);
-    wrap.querySelector('#player-full').onclick = () => wrap.requestFullscreen && wrap.requestFullscreen();
+    wrap.querySelector('#player-full').onclick = () => { toggleFull(); try { frame.contentWindow.focus(); } catch {} };
     wrap.querySelector('#player-close').onclick = async () => {
       clearInterval(iv);
       await tick(true);
-      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+      clearInterval(early); document.removeEventListener('fullscreenchange', onFsChange);
+      await leaveFull();
       wrap.remove(); URL.revokeObjectURL(url); current = null;
       try { await call('POST', `/v1/library/${id}/played`, { seconds: Math.round((Date.now() - started) / 1000) }); } catch {}
       emit('running', { game: id, running: false }); emit('library-changed', {});
     };
-    wrap.requestFullscreen && wrap.requestFullscreen().catch(() => {});
+    goFull();
     return { status };
   }
   // Closing the tab mid-game: progress is still in this browser's storage; the next visit picks it up and uploads it.
