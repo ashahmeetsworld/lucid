@@ -137,16 +137,14 @@ const BRK28 = /^(bale|bucket15|mush_|fern15_|reeds_)/;
 // ---- 8. day 3 (his call 12 Dec, "Both"): a quiet wrong day at home, then Grandma sends you for the sheep at dusk ------------------
 // morning: no errand, just keep him company; small signs come (nothing attacks); then the afternoon goes long and she sends you down
 const D3_28 = {t: 0, k: 0, skipT: 0};
-const GRAN_D3AM = [['gran', 'No errands today. You\'ve done enough running about.'], ['gran', 'He\'s off his food. Wouldn\'t come in off the step last night.'],
-  ['gran', 'Keep him company today, love. He likes that.']];
+const GRAN_D3AM = [['gran', 'No errands today. You\'ve done enough running about.']];   // his original day 3 line (12 Dec: my invented extras removed)
 GRAN_D3.splice(0, GRAN_D3.length, ['gran', 'Love. The sheep haven\'t come up from the dam paddock.'], ['gran', 'They always come up by four. Always.'],
   ['gran', 'Bring them in before dark? Take him with you. Roast\'s on at six.']);
-const D3SIGNS28 = ['He won\'t eat. The bowl\'s still full from last night.', 'No birds. Not one, all day.',
-  'He growls at nothing. Low. Down the hill, toward the dam.', 'The hens won\'t come out. All on one perch, all facing the same way.'];
+const D3SIGNS28 = [];   // 12 Dec: the invented daytime signs are out; day 3 waits for him to shape it
 { const gt0 = granTalk13; granTalk13 = function () { const S = story;
     if (S.day === 3 && !S.dogGone && !S.d3talk) { aWas = true; aTap = false;
       if (!S.d3am) return say2(GRAN_D3AM, () => { S.d3am = true; D3_28.t = 0; questSync(); saveGame('d3am'); });
-      if (hour < 16.5) return talkOpen(['Sit with him a while. He\'s not himself.', 'Funny sort of day. Too still.', 'Roast at six.'][gran.line++ % 3], 'gran');
+      if (hour < 16.5) return talkOpen(['Roast at six.'][0], 'gran');
       return say2(GRAN_D3, () => beat('d3talk')); }
     return gt0(); }; }
 function d3Step28(dt) { const S = story;
@@ -154,22 +152,22 @@ function d3Step28(dt) { const S = story;
   if (scene !== 'out' && scene !== 'wild') return;
   D3_28.t += dt;
   if (D3_28.k < D3SIGNS28.length) { if (D3_28.t > (D3_28.k ? 20 : 6)) { D3_28.t = 0; const k = D3_28.k++; say(D3SIGNS28[k], 3.6); if (k === 2) v17Audio('growl'); } return; }
-  if (D3_28.t > 8) d3Skip28(); }
+  if (D3_28.t > 25) d3Skip28(); }
 function d3Skip28() {   // the afternoon goes by (no waiting about): a card, then late light
   D3_28.t = -999;
   runCut([{at: 0, fn: () => { talkClose(); document.body.classList.add('carding'); }}, {at: 0, dur: 1.0, during: k => { cardDim = k; }},
-    {at: 1.2, fn: () => { cardText = 'The day goes slow and wrong. You keep him close. By late afternoon the light is long.'; }},
+    {at: 1.2, fn: () => { cardText = 'The day passes.'; }},
     {at: 4.6, fn: () => { cardText = ''; hour = Math.max(hour, 16.8); }},
     {at: 4.8, dur: 1.2, during: k => { cardDim = 1 - k; if (k > .5) document.body.classList.remove('carding'); }},
     {at: 6.2, fn: () => { cardDim = 0; document.body.classList.remove('carding'); questSync(); saveGame('d3pm'); }}]); }
 { const q0 = questText; questText = function () { const S = story;
-    if (S.day === 3 && !S.dogGone && !S.d3talk) { if (!S.d3am) return q0(); return hour >= 16.5 ? 'Grandma\'s on the porch, looking down the hill.' : 'Keep him company.'; }
+    if (S.day === 3 && !S.dogGone && !S.d3talk) { if (!S.d3am) return q0(); return hour >= 16.5 ? 'Grandma\'s on the porch.' : 'No errands today.'; }
     return q0(); }; }
 // at the dam with the errand: the sheep are bunched at the far fence; the light goes while you're there (about 20 s), then the bank
 { const ss1 = signStep; signStep = function (dt) { const S = story;
     if (S.day === 3 && S.d3talk && !S.ambush && dogC.on && scene === 'wild' && !cut && !convo && !DAM27.ready && Math.hypot(hero.x - DAM.x, hero.y - DAM.y) < 420) {
       DAM27.ready = true; DAM27.said = true; DAM27.rate = Math.max(.05, (18.3 - hour) / 20);
-      say('The sheep are bunched at the far fence, all facing the water. They won\'t come.', 3.6); }
+    }
     if (DAM27.ready && DAM27.rate && hour < 18.3 && S.day === 3 && S.d3talk && !S.ambush && dogC.on && scene === 'wild' && !cut && !convo) hour += dt * (DAM27.rate - .28);   // k27 then adds .28/s: net = the 20 s pace
     return ss1(dt); }; }
 
@@ -182,8 +180,39 @@ function rng28OnScreen() { const R = party.find(q => q.id === 'ranger'); return 
     const P = NIGHT17.pack, spawnFrame = nightActive() && !cut && !convo && !P.some(m => m.st !== 'still') && NIGHT17.cd - dt <= 0 && !lightAt(hero.x, hero.y);
     const s1 = NIGHT17.said, s2 = NIGHT17.said2, off = !rng28OnScreen(); if (off) { NIGHT17.said = true; NIGHT17.said2 = true; }
     const la0 = lightAt; if (spawnFrame) lightAt = (x, y) => la0(x, y) || !walk28(hero.x, hero.y, x, y);
-    try { ns0(dt); } finally { lightAt = la0; if (off) { NIGHT17.said = s1; NIGHT17.said2 = s2; } } }; }
+    try { ns0(dt);   // a spawn that landed nowhere reachable tries other directions at once (not a 40-70 s wait)
+      if (spawnFrame) for (let k = 0; k < 8 && !NIGHT17.pack.some(m => m.st !== 'still'); k++) { NIGHT17.cd = 0; ns0(0); }
+    } finally { lightAt = la0; if (off) { NIGHT17.said = s1; NIGHT17.said2 = s2; } } }; }
 { const pa0 = pk22Alert; pk22Alert = function (p) {   // a pack across water or a cliff edge can't see you
     if (!p.list.some(s => s.state !== 'calm' && walk28(hero.x, hero.y, s.x, s.y))) return; return pa0(p); }; }
 { const ve0 = v17Every; v17Every = function (dt) { d3Step28(dt); return ve0(dt); }; }
 if (window.__k28) Object.assign(window.__k28, {D3_28, d3Skip28, walk28, rng28OnScreen});
+
+// ---- 10. the rooster's moment owns the keycap: nothing else (the crate's Space) may draw over the Shift prompt (his 12 Dec catch)
+{ const kp0 = kcPlace; kcPlace = function () { if (typeof QTE27 !== 'undefined' && QTE27.on) kcWant = {key: 'Shift', x: hero.x, y: hero.y - 34}; return kp0(); }; }
+
+// ---- 11. the jump menu follows the booklet (his ask 12 Dec): milestone > episode > beat, headers aren't selectable ---------------
+const JG28 = [
+  [1, 'The ranch step', [[1, 'Three days at the ranch', [0, 1, 2]], [2, 'The spirit wood', [3]], [3, 'When things get crazy', [4, 5, 6]]]],
+  [2, 'Haven 1', [[4, 'No papers', [7, 8]], [5, 'The fire under the wall', [9]]]],
+  [3, 'The road and Pond Country', [[7, 'The swallowed mall', [10]], [8, 'The humming mound', [11]], [9, 'The scratched name', [12]]]],
+  [4, 'The road east', [[10, 'The open gate', [13]]]],
+  [5, 'Kindlewick', [[13, 'Lanterns', [14]]]],
+  [6, 'Beyond Kindlewick', [[15, 'The grey orchard', [15]], [16, 'The old one on the fells', [16]]]]];
+{ const st = document.createElement('style'); st.textContent = '#jump27 .mh28{margin:14px 0 2px;font:600 13px/1.2 "Pixelify Sans",sans-serif;color:#ffd36b;letter-spacing:.04em;text-transform:uppercase}' +
+    '#jump27 .eh28{margin:6px 0 1px 10px;font:600 14px/1.2 "Pixelify Sans",sans-serif;color:#cdbfa8}#jump27 button.b28{margin-left:20px;width:calc(100% - 20px);font-size:14px}';
+  document.head.appendChild(st); }
+jump27Open = function () {
+  let el = jump27.el; if (!el) { el = jump27.el = document.createElement('div'); el.id = 'jump27'; document.body.appendChild(el); }
+  const mine = (() => { try { return !!localStorage.getItem(MINE27) && !!localStorage.getItem(ACT27); } catch (e) { return false; } })();
+  el.innerHTML = '<div class="box"><h3>Jump to a story beat</h3><p>For testing. Your own save is kept aside and comes back with "Back to my own save".</p></div>';
+  const box = el.firstChild, btns = [];
+  const head = (cls, txt) => { const d = document.createElement('div'); d.className = cls; d.textContent = txt; box.appendChild(d); };
+  const add = (m, txt, cls) => { const b = document.createElement('button'); b.dataset.m = m; b.textContent = txt; if (cls) b.className = cls; box.appendChild(b); btns.push(b);
+    b.addEventListener('click', () => { menuI = btns.indexOf(b); menuGo(m); }); b.addEventListener('mouseenter', () => { menuI = btns.indexOf(b); menuSync(); }); };
+  if (mine) add('jmine', 'Back to my own save', 'mine');
+  for (const [mn, mt, eps] of JG28) { head('mh28', 'Milestone ' + mn + ' · ' + mt);
+    for (const [en, et, js] of eps) { head('eh28', 'Episode ' + en + ' · ' + et); for (const k of js) if (JUMP27[k]) add('j' + k, JUMP27[k][1], 'b28'); } }
+  add('jback', 'Back');
+  jump27.saved = MENU.splice(0, MENU.length, ...btns); jump27.i0 = menuI; menuI = 0; el.classList.add('on'); menuSync();
+};

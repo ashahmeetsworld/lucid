@@ -421,3 +421,6 @@ For the A·M·W OS:
 - His calls 12 Dec: petals dropped; roots = both the boy's and the haven's; big places shut for a visible reason until the plot opens them; Ranger intro rethink (arrow trail -> find him). Pinterest board + story booklet now live in the Act 1 thread (his one-thread rule).
 - Bot 141/143 (2 known start-timing fails). Tests in games/scape/demo/v0.27-src/qa29.
 - Lucid platform ship (12 Dec, his ask via A·M·W OS): ship.py scape 0.27.4 committed + pushed the build and catalog entry (bc2eb22), but NOT LIVE yet: this cloud session's network policy blocks lucid-platform.ashahpeters.workers.dev (HTTP 403 at the proxy), so the take-in call failed. Needs the host allowed, or a session that can reach it, to re-run the ship and get the LIVE line.
+
+## 12 Dec 2026 3:53pm AEDT: v0.27.6 published (artifact 1797051210-f57c)
+Keep Press Enter gate; hide fullscreen button on the Lucid platform only; rooster QTE keycap shows Shift; jump menu grouped milestone > episode > beat; day 3 invented signs stripped (dusk errand kept, wording placeholder); blocked night spawns retry at once. Bot 141/143 (2 known). Platform ship committed 0c3e18d but LIVE wait blocked by this session network (403 proxy).
