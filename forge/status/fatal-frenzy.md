@@ -4,6 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 23:45 Melbourne · toy 0.2.0: the Assassin (first of the nine, one at a time)
+- His go 23:11 on nine v2.8 ("i like this set... start implementing them"); 23:16 his rule: one fighter at a time.
+- Built from 0.1.11 (effects thread agreed the split: it keeps sound + impact fx layer). Source toy/v0.2/index.html; frames art/assassin-frames-v1.0 (10 frames posed from the keeper rig).
+- Assassin kit (draft): Q blink strike behind the nearest foe, side Q thrown blade, up Q vanish, down Q smoke (unseen 1.6 s), Space Space E finish, takes 1.25x knockback. Frenzy Ghost (hits from behind x1.5, mirror slashes) + map-shake Lights Out (arena dark, rims only). Live cyan crescents scale with heat. Mirror copies get their own rim colour.
+- Sim also holds draft kits for the other eight (not selectable). Tests: keys 28/28, combos 26/26, tutorial 8/8, ass.js 10/10 (incl. 90 s 4-Assassin soak, replay identical). Checker 6.5 → fixes applied (mirror rims, Lights Out keeps mask/scarf/name, fatter crescents, blink afterimages), not re-scored.
+- Platform need: none new.
+
 ## 2026-12-12 23:25 Melbourne · nine v2.8 (Grappler: same silhouette, flat-top, new lighting)
 - His notes 23:06: keep his silhouette, change only head and lighting; flat-top cut, not a mohawk.
 - Delivered: art/nine-v2.8/ (sheet + native/v28_GRAPPLER.png + tools var28.py, sheet28.py). Body silhouette identical to v2.0 (alpha mask compared, only hair rows differ). Lighting: dark left, red neon right; chain, soles, trousers dark. Hair: flat-top with a lit top plane, red rim on the front edge.
