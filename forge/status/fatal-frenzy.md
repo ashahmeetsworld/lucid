@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 22:40 Melbourne · costumes v2.2 (keepers corrected)
+- His words 22:08: "Why is hexer and warden not working when I said they were the ones I liked???" Keepers corrected: Warden, Hexer, Echo, Assassin. My 20:53 read (Bouncer as a keeper, Hexer + Warden "not working") was wrong.
+- Delivered: art/costumes-v2.2/fatal-frenzy-costumes-v2.2.png (+ native/, tools var22.py, sheet22.py). Hexer + Warden: same designs, medieval material swapped (Hexer lacquer coat split into tails, black horns, carbon rod with a violet line; Warden light-bar visor, LED trim, lit tags). Echo + Assassin unchanged. 3 new looks each (grit / gloss / swagger or beauty, own pose each) for Rushdown, Grappler, Anchor, Bouncer, rocket rider, under the approved aesthetic "noir grit with neon swagger, cracked open by psychic paint".
+- Checker: 3 rounds, 8 of 17 each round (the set moved between reviewers). Keepers passed every round. Cards marked on the sheet: passed, or fixed after the check and not re-checked.
+- Next: his picks per fighter → tailor the nine → animation frames on the rig.
+
 ## 2026-12-12 21:10 Melbourne · the nine v2.0 (one mock-up each)
 - His words 19:42 "build from the skeleton of each first" → rig v1.0 (forge art/nine-v2.0/tools/rig.py, skel.py): joints → bones → costume → paint; same joints will drive poses, hits, frenzy and the x-ray bone flash.
 - His words 19:55: silhouette "way better", costumes should come from the board's characters. 20:02: one mock-up per each of the nine so he can say what works.
