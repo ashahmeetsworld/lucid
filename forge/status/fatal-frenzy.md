@@ -4,6 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 21:10 Melbourne · the nine v2.0 (one mock-up each)
+- His words 19:42 "build from the skeleton of each first" → rig v1.0 (forge art/nine-v2.0/tools/rig.py, skel.py): joints → bones → costume → paint; same joints will drive poses, hits, frenzy and the x-ray bone flash.
+- His words 19:55: silhouette "way better", costumes should come from the board's characters. 20:02: one mock-up per each of the nine so he can say what works.
+- Delivered: art/nine-v2.0/fatal-frenzy-nine-v2.0.png (+ native/). Each card: his approved role line, painted sprite, silhouette, skeleton, board pins used. Rim colours: Rushdown lime, Grappler red, Assassin cyan, Anchor teal, Bouncer gold, Warden blue, Hexer violet, Echo magenta, rocket rider orange (drafts).
+- Checker: 7 rounds (2/9 → 5 → 7 → 6 → 7 → 7 → 6 of 9, scores drift between fresh reviewers). Assassin strongest every round. Weakest by the checker's last read: Grappler (head/chest read), Echo (hood reads like a hat). Sent as his first-look line-up, flagged as such.
+- Next: his per-fighter notes → tailor all nine to the ones that land → animation frames on the rig.
+
 ## 12 Dec 2026 19:35 AEDT · sprite prompt v1.0 (his ask after v1.4 read "goofy")
 - His note 45: v1.4 too goofy/boxy; wants modern, stylised, painterly pixel, tall flowing silhouettes, real stance, more style variation; asked for a self-run prompt with all parameters. Two new aligned references.
 - Written: forge/games/fatal-frenzy/art/sprite-prompt-v1.0.md. v1.4 retired as a direction. Next: run it on the Hunters; v1.1 folds in the extra references he sends.
