@@ -69,3 +69,6 @@ Sections listed above under "What the new pins mean" are superseded where they d
 
 ## v1.3 (12 Dec 2026, his ask: "consolidate it all into dungeons, but have them ordered in a way that makes them consolidated")
 Board `big-picture-board-v1.3.png`: sections 8-11 merged into one **8 · Dungeons**, in the order you meet them: a · the way in (earthly to strange) > b · inside, shallow to deep > c · the other side > d · who you fight. Heroes + kit is now 9.
+
+## v1.4 (12 Dec 2026, his call: "they all need to be one section. i dont want subsections. just put relevant images next to one another")
+`big-picture-board-v1.4.png`: 8 · Dungeons is one flat section, related pins side by side (fire temples + throne halls > forest ruins + doors + hooded circles > crypts + ghosts > water ways in + glowing caves > odd creatures + creature sheets > dream doors > deepest pattern). No subsections.
