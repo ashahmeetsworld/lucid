@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/project v0.1",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "game": {
     "id": "fatal-frenzy",
     "ticket": "L—002",
@@ -9,7 +9,7 @@
     "platform": "PC (engine open: browser or Unity)",
     "deck": {
       "url": "https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp",
-      "version": "v1.6"
+      "version": "v1.7"
     },
     "target": {
       "label": "Soft target: June demo (Steam Next Fest 14–21 Jun 2027)",
@@ -251,9 +251,12 @@
       "retired": "The seven earlier working-name ideas (incl. Cyborg vs X-Ray) are retired: his 10 Dec words 'make them all from scratch' (confirmed 12 Dec 2026)."
     },
     "art_route": {
-      "text": "Paint over 3D: pose moves in free 3D, render frames, paint each frame in the ink style.",
+      "text": "for me i feel ike the gameplay is pixel art but compared to scape its a little more high res to get some of the painterly vibes like in hits and effects and in fighters in motion. some of the living arenas shoudl reveal how the fights actually look and feel in game, with special effects and what not. the neon commic action, psychic power, etc are part of the visual style and effects vibe the game will have in teh game as well as aesthetically for posters and shti like that. the red and black cut ins and menu screen stuff looks strong too for like UI/UX finisher graphics and home screens etc.",
       "tag": "his words",
-      "date": "2026-12-03"
+      "date": "2026-12-12",
+      "replaces": "Paint over 3D (his words, 3 Dec 2026)",
+      "refs": "qa/pinterest-read-v1.0/ (groups: fighters in motion, hits and effects, living arenas, neon comic action, psychic power, red and black cut-ins, menus)",
+      "open": "Fighter size on screen (how hi-res): show three sizes side by side at the art step."
     },
     "story": [
       {
@@ -281,6 +284,17 @@
       "text": "\"i will carefully craft all the names and we might experiment with different fighter ideas before narrowing down. these fighters will be IP driven so the character design is a big part.\"",
       "tag": "his words",
       "date": "2026-12-03"
+    },
+    "platform": {
+      "text": "fatal frenzy since we're basically starting now, should link up straight away and we can quickly build the multiplayer aspect as soon as we can and it easily intergates into this platform directly from the game project chat.",
+      "tag": "his words",
+      "date": "2026-12-12",
+      "rules": [
+        "Save keys under ff. in localStorage",
+        "Lucid account = multiplayer identity (friends, lobbies, matchmaking on the platform)",
+        "Ship every playable build with forge/platform/ship.py fatal-frenzy <version> <build.html> \"notes\" (SYNC.md v1.5)"
+      ],
+      "open": "Local first with online-ready foundations, or online from the first build (asked 12 Dec)."
     }
   },
   "scope": {
