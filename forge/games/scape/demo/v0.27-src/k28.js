@@ -80,3 +80,61 @@ const pk28After = () => !!(story.dogGone || story.day >= 4);
     if (pk28After() && p.list) for (const s of p.list) if (s.start < 3 && s.steps === s.start) s.steps = s.start = 3;
     return r; }; }
 window.__k28 = {ev: s => eval(s)};
+
+// ---- 5. the way to the stones (his note 8 Dec: "a little too easy to find"): the overgrown track gives out in the trees.
+// Near the junction it's a faint, broken track; the last stretch into the stones is gone under the forest floor. The dog
+// knows: near the stones, before the rune is broken, he stops, looks that way and gives a low woof.
+const STONES28 = [2664, 2690];
+const KEEP28 = new WeakMap();
+function keep28(s) { let k = KEEP28.get(s); if (k !== undefined) return k;
+  k = true; if (s.k === 'overgrown' && Math.hypot(s.bx - STONES28[0], s.by - STONES28[1]) < 480) { const d = Math.hypot(s.ax - STONES28[0], s.ay - STONES28[1]);
+    if (d < 330) k = false; else { s.hw = 2.5; k = ((s.ax / 7) | 0) % 5 < 2; } }   // broken into patches, then nothing
+  KEEP28.set(s, k); return k; }
+{ const sn0 = segsNear; segsNear = function (...a) { return sn0(...a).filter(keep28); }; }
+{ let t28 = 4; const sa1 = storyAfter; storyAfter = function (wdt) { const r = sa1(wdt);
+    try { if (scene === 'wild' && dogC.on && !dogC.dead && !story.dungeon1Done && !cut && !convo && (dogC.st === 'heel' || dogC.st === 'rest' || dogC.st === 'sit')) {
+        const d = Math.hypot(hero.x - 2664, hero.y - 2472);
+        if (d < 420 && d > 120) { t28 -= Math.min(.1, wdt || .016); if (t28 <= 0) { t28 = 6 + Math.random() * 3; dogC.bark = .6; dogC.face = 2664 > dogC.x ? 1 : -1; dogC.lookF = dogC.face; dogC.t = 0; } }
+        else t28 = Math.min(t28, 2.5); } } catch (e) {}
+    return r; }; }
+// the stones' own picture had a dirt spur out of the south gate, down through the trees: grass it over below the gate
+function stones28Paint() {
+  const C = img.circle; if (!C || !C.bg || !C.bg.day || C.paint28) return; C.paint28 = true;
+  const w = C.bg.day.width, h = C.bg.day.height, x0 = 248, x1 = 312, y0 = 302;
+  const tan = (d, i) => d[i] - d[i + 1] > 8 && d[i] - d[i + 2] > 30;
+  const mk = src => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g2 = c.getContext('2d'); g2.drawImage(src, 0, 0); return [c, g2]; };
+  const [dc, dg] = mk(C.bg.day), D = dg.getImageData(0, 0, w, h).data, mask = new Uint8Array(w * h);
+  for (let y = y0; y < h; y++) for (let x = x0; x < x1; x++) if (tan(D, (y * w + x) * 4)) mask[y * w + x] = 1;
+  { const m2 = mask.slice(); for (let y = y0; y < h; y++) for (let x = x0; x < x1; x++) if (mask[y * w + x]) for (let e = -3; e <= 3; e++) m2[y * w + x + e] = 1; mask.set(m2); }   // and its shaded edges
+  const fix = src => { if (!src) return src; const [c, g2] = mk(src), I = g2.getImageData(0, 0, w, h), d = I.data;
+    for (let y = y0; y < h; y++) for (let x = x0; x < x1; x++) { if (!mask[y * w + x]) continue;
+      let sx = -1; for (let r = 1; r < 24 && sx < 0; r++) { const s = ((x + y) & 1) ? 1 : -1; if (!mask[y * w + x + s * r]) sx = x + s * r; else if (!mask[y * w + x - s * r]) sx = x - s * r; }
+      if (sx < 0) continue; const j = (y * w + x) * 4, k = (y * w + sx) * 4; d[j] = d[k]; d[j + 1] = d[k + 1]; d[j + 2] = d[k + 2]; }
+    g2.putImageData(I, 0, 0); return c; };
+  for (const m of Object.keys(C.bg)) C.bg[m] = fix(C.bg[m]);
+  if (C.bgOpen) for (const m of Object.keys(C.bgOpen)) C.bgOpen[m] = fix(C.bgOpen[m]); }
+{ const sa2 = storyAfter; storyAfter = function (wdt) { try { stones28Paint(); } catch (e) { console.error(e); } return sa2(wdt); }; }
+
+// ---- 6. more of the world gives to a punch (his note 8 Dec: "more stuff needs to be punchable and breakable").
+// Mushrooms, ferns and reeds go like tall grass; hay bales and buckets break like crates; and the old-world stops (wrecks,
+// camps, the bus, the mall, the overpass, sheds, the lighthouse) get a few pots, crates, barrels and sacks to rummage.
+// They're added at the end of the place list, so saved breaks keep pointing at the same things.
+WL_PLACES.push(
+  ['crate_or', 286, 3938], ['pots', 349, 4014], ['barrel', 320, 4011],          // the school bus and its tins
+  ['sack', 893, 3672], ['crate_or', 870, 3586], ['pots', 838, 3398],            // the wrecks by the road home
+  ['barrelfl', 1104, 3010], ['crate_or', 1026, 3003],                            // the car at the top of the haven stair
+  ['pots', 800, 3482], ['bucket', 772, 3472],                                    // the lean-to
+  ['crate_or', 1032, 3962], ['barrel', 266, 3512],                               // the tyre stack, the chain gate
+  ['crate_or', 866, 1574], ['barrelfl', 836, 1664], ['pots', 914, 1680], ['sack', 786, 1694],   // the swallowed mall's car park
+  ['pots', 4730, 2118], ['barrel', 4708, 2133],                                  // the lighthouse
+  ['crate_or', 4154, 2670], ['barrelfl', 4104, 2675],                            // under the overpass
+  ['sack', 1481, 2192], ['pots', 1431, 2197],                                    // the shed by the haven road
+  ['crate_or', 376, 1234], ['pots', 326, 1239],                                  // the cabin in the woods
+  ['bale', 1248, 3356], ['bale', 1929, 3054], ['bucket', 4296, 1506]);           // farm bits
+const BRK28 = /^(bale|bucket15|mush_|fern15_|reeds_)/;
+{ const bo0 = brkOk; brkOk = function (o) { if (bo0(o)) return true; return BRK28.test(o.s) && !(typeof PK22_BOX !== 'undefined' && /^(bale|bucket15)/.test(o.s) && PK22_BOX.slice(0, 2).some(([x0, y0, x1, y1]) => o.x > x0 && o.x < x1 && o.y > y0 && o.y < y1)); }; }
+{ const bh0 = brkHit; brkHit = function (o) {
+    if (/^(mush_|fern15_|reeds_)/.test(o.s)) { o.tag = 'grass'; const r = bh0(o); if (/^mush_/.test(o.s) && Math.random() < .5) puff(o.x, o.y - 4, 0, -14, 'rgba(230,220,200,A)', 0, 0, .8, 2); return r; }   // a squashed mushroom lets out a little puff of spores
+    const r = bh0(o);
+    if (/^bale/.test(o.s)) { for (let i = 0; i < 14; i++) puff(o.x + (Math.random() - .5) * 14, o.y - 8, (Math.random() - .5) * 80, -10 - Math.random() * 40, 'rgba(232,200,110,A)', 0, 40, .9, 2); }
+    return r; }; }
