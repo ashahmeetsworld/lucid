@@ -25,10 +25,10 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  await p.keyboard.down('KeyD');await frames(30);await p.keyboard.up('KeyD');await frames(10);let f1=await F(0);
  ok('walk right (D) ~7 px a frame',f1.x-f0.x>150&&f1.x-f0.x<330,{moved:Math.round(f1.x-f0.x)});
  // 3 jump
- await setup(base,'S.F[1].x=600');await rec();await tap('Space');await frames(50);let r=await ev(()=>window.__r);
- ok('jump (Space) peaks near 220 px',r.minY<-200&&r.minY>-240,{peak:Math.round(r.minY)});
+ await setup(base,'S.F[1].x=600');await rec();await tap('KeyW');await frames(50);let r=await ev(()=>window.__r);
+ ok('jump (W) peaks near 220 px',r.minY<-200&&r.minY>-240,{peak:Math.round(r.minY)});
  // 4 double jump
- await setup(base,'S.F[1].x=600');await rec();await tap('Space');await frames(14);await tap('Space');await frames(60);r=await ev(()=>window.__r);
+ await setup(base,'S.F[1].x=600');await rec();await tap('KeyW');await frames(14);await tap('KeyW');await frames(60);r=await ev(()=>window.__r);
  ok('double jump goes higher (second 160)',r.minY<-300,{peak:Math.round(r.minY)});
  // 5 drop through
  await setup(base,'S.F[1].x=600;const f=S.F[0];f.x=-390;f.y=-190;f.ground=true;f.plat=0;');await frames(5);
@@ -36,19 +36,19 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  ok('drop through a floating platform (S)',a.plat===0&&c.y===0&&c.plat===-1,{before:a.plat,afterY:c.y});
  // 6 light chain x3
  await setup(base,'S.F[1].x=S.F[0].x+70;S.F[0].face=1;S.F[1].face=-1');
- for(let i=0;i<3;i++){await tap('KeyQ',30);await frames(7);} await frames(30);
+ for(let i=0;i<3;i++){await tap('Space',30);await frames(7);} await frames(30);
  let t=await F(1);a=await F(0);
- ok('light x3 chain (Q Q Q) = 3 hits, 12 damage',a.hits===3&&Math.abs(t.hp-88)<0.01,{hits:a.hits,botHp:t.hp});
+ ok('light x3 chain (Space x3) = 3 hits, 12 damage',a.hits===3&&Math.abs(t.hp-88)<0.01,{hits:a.hits,botHp:t.hp});
  // 7 heavy
  await setup(base,'S.F[1].x=S.F[0].x+80;S.F[0].face=1');await tap('KeyE');await frames(50);t=await F(1);
  ok('heavy (E) = 12 damage',Math.abs(t.hp-88)<0.01,{botHp:t.hp});
  // 7b combo Q Q E
  await setup(base,'S.F[1].x=S.F[0].x+70;S.F[0].face=1;S.F[1].face=-1');
- await tap('KeyQ',30);await frames(7);await tap('KeyQ',30);await frames(7);await tap('KeyE',30);await frames(50);t=await F(1);a=await F(0);
- ok('combo Q Q E: light, light, heavy = 3 hits, 20 damage',a.hits===3&&Math.abs(t.hp-80)<0.01,{hits:a.hits,botHp:t.hp});
+ await tap('Space',30);await frames(7);await tap('Space',30);await frames(7);await tap('KeyE',30);await frames(50);t=await F(1);a=await F(0);
+ ok('combo Space Space E: light, light, heavy = 3 hits, 20 damage',a.hits===3&&Math.abs(t.hp-80)<0.01,{hits:a.hits,botHp:t.hp});
  // 8 special ranged
- await setup(base,'S.F[1].x=S.F[0].x+450;S.F[0].face=1');await tap('Tab');await frames(70);t=await F(1);
- ok('special (Tab) shot crosses the stage = 10 damage',Math.abs(t.hp-90)<0.01,{botHp:t.hp});
+ await setup(base,'S.F[1].x=S.F[0].x+450;S.F[0].face=1');await tap('KeyQ');await frames(70);t=await F(1);
+ ok('special (Q) shot crosses the stage = 10 damage',Math.abs(t.hp-90)<0.01,{botHp:t.hp});
  // 9 block (2 players: P1 holds J, P2 attacks with comma)
  await setup({players:2,bots:0,seed:3,p1:'A',p2:'B'},'S.F[1].x=S.F[0].x+70;S.F[0].face=1;S.F[1].face=-1');
  await p.keyboard.down('ShiftLeft');await frames(4);await tap('Comma');await frames(25);a=await F(0);await p.keyboard.up('ShiftLeft');
@@ -69,13 +69,13 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  ok('dash: cannot be hit in its first 4 frames',a.hp===100&&a.hitsP2===0,a);
  // 13 frenzy pop with Q+E
  await setup(base,'S.F[1].x=S.F[0].x+70;S.F[0].face=1;S.F[0].frenzy=100');
- await p.keyboard.down('KeyQ');await p.keyboard.down('KeyE');await frames(3);await p.keyboard.up('KeyQ');await p.keyboard.up('KeyE');await frames(14);a=await F(0);
- ok('frenzy pops with Q+E when full',a.fz>400,{fz:a.fz});
- await tap('KeyQ');await frames(25);t=await ev(()=>FF.state.F[0].dmg);
+ await tap('Tab');await frames(14);a=await F(0);
+ ok('frenzy pops with Tab when full',a.fz>400,{fz:a.fz});
+ await tap('Space');await frames(25);t=await ev(()=>FF.state.F[0].dmg);
  ok('frenzy hits 25% harder (light 4 -> 5)',Math.abs(t-5)<0.01,{dmgDealt:t});
  // 14 finisher
  await setup(base,'S.F[1].x=S.F[0].x+200;S.F[0].face=1;S.F[0].fz=400;S.F[0].frenzy=80;S.F[1].hp=0;S.F[1].broken=true;S.F[1].st="stun";S.F[1].stun=200');
- await tap('Tab');let post=false,tk0=await tick();for(let i=0;i<60&&!post;i++){post=await ev(()=>!!FF.fx.cutin);await p.waitForTimeout(8);}await p.waitForTimeout(150);let flowing=(await tick())-tk0>10;post=post&&flowing;
+ await tap('KeyQ');let post=false,tk0=await tick();for(let i=0;i<60&&!post;i++){post=await ev(()=>!!FF.fx.cutin);await p.waitForTimeout(8);}await p.waitForTimeout(150);let flowing=(await tick())-tk0>10;post=post&&flowing;
  await p.screenshot({path:'k-finisher.png'});
  await frames(60);t=await F(1);
  ok('finisher: corner poster cut-in while the fight keeps running, takes a life',post&&t.lives===2,{cutinAndNoPause:post,botLives:t.lives});
@@ -99,8 +99,8 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  // 17 timer end -> results -> rematch
  await setup({players:1,bots:1,level:'idle',seed:5},'S.clock=30;S.F[1].lives=2');await frames(140);
  sc=await ev(()=>({scr:FF.screen,w:FF.state.winner}));await p.screenshot({path:'k-results.png'});
- await p.waitForTimeout(900);await tap('KeyF');await frames(3);sc2=await ev(()=>({scr:FF.screen,clock:FF.state.clock}));
- ok('3:00 bell: most lives wins, results, F = rematch',sc.scr==='results'&&sc.w===0&&sc2.scr==='play'&&sc2.clock>10000,{sc,sc2});
+ await p.waitForTimeout(900);await tap('Enter');await frames(3);sc2=await ev(()=>({scr:FF.screen,clock:FF.state.clock}));
+ ok('3:00 bell: most lives wins, results, Enter = rematch',sc.scr==='results'&&sc.w===0&&sc2.scr==='play'&&sc2.clock>10000,{sc,sc2});
  // 18 tie -> sudden death
  await setup({players:1,bots:1,level:'idle',seed:5},'S.clock=5');await frames(20);sc=await ev(()=>({sd:FF.state.sd,hp:FF.state.F.map(f=>f.hp)}));
  ok('tie at the bell = sudden death, all broken',sc.sd&&sc.hp.every(h=>h===0),sc);

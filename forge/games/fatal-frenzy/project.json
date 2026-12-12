@@ -313,7 +313,14 @@
       ],
       "date": "2026-12-12",
       "map_v0_1_2": "A/D move, Space jump, S drop, Q light (x3 chain), E heavy, Q Q E combo, Tab special, hold Shift block, double-tap A or D dash, Q+E frenzy",
-      "build_to": "button sequences that create combos, directional moves (his words above); basics first"
+      "build_to": "button sequences that create combos, directional moves (his words above); basics first",
+      "map_v0_1_4": {
+        "tag": "his words 12 Dec 16:34 (Space, Shift, W) + draft (Q, E, Tab)",
+        "p1": "A/D move, W jump, S drop, Space attack, E heavy, Space Space E combo, Q special, hold Shift block, double-tap A or D dash, Tab frenzy",
+        "p2": "arrows, comma attack, full stop heavy, slash special, quote block, semicolon frenzy",
+        "pad": "A jump, X attack, Y heavy, B special, RB block, LB dash, LT frenzy"
+      },
+      "combo_grammar_draft": "direction + button: each of Space, E, Q has neutral, forward, up, down versions; strings Space Space Space, Space Space E ender, up+E launcher into air Space juggle, cancel into Q special; Shift + Space grab; Shift + direction dodge. Waiting on his call."
     },
     "momentum": {
       "his_words": "the game should never feel like it puases, the whole point of the fighting is the building momentum, chaos ad frenzy. it should almost start off light and just naturallly build",
@@ -464,11 +471,11 @@
     }
   ],
   "toy": {
-    "version": "0.1.3",
+    "version": "0.1.4",
     "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
     "tests": "toy/v0.1/tests/keys.js (28 real-key tests) + soak.js (45 bot matches)",
     "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
-    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.3/index.html",
+    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.4/index.html",
     "checker": "0.1.3 arena + menus: PASS (render only, replay safe)"
   }
 }

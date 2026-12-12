@@ -4,6 +4,18 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-12 16:45 AEDT · Fatal Frenzy · toy 0.1.4 · his new key layout
+
+Done:
+- His call: W jumps, Space is the main attack, Shift blocks. Draft for the rest: E heavy, Q special, Tab frenzy (its own key now, not two keys at once). First combo is Space Space E.
+- Proof: 28/28 real-key tests, 45 bot matches clean (bots still use frenzy). Lucid build 0.1.4, toy link updated. Deck v1.11 (keys card).
+
+Open asks for him: the combo layout (direction + button moves), and fighter 1.
+
+For the A·M·W OS / Control Room: Fatal Frenzy deck is now v1.11 (12 Dec): keys card only.
+
+---
+
 ## 2026-12-12 16:30 AEDT · Fatal Frenzy · toy 0.1.3 · title, fighter select, first arena
 
 Done:

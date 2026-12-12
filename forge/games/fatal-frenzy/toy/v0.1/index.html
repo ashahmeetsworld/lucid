@@ -21,10 +21,10 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    Saves: localStorage keys ff.settings and ff.stats only. No sound in v0.1 (real sound only, never code-made). */
 (()=>{
 'use strict';
-const VERSION='0.1.3';
+const VERSION='0.1.4';
 
 /* ---------- rules (deck v1.7) ---------- */
-const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256};
+const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
 const MOVES={ // su startup, ac active, re recovery (frames)
   light:{su:4,ac:3,re:8,dmg:4,kb:4,stun:10,hs:3,reach:62,top:-82,h:34},
   heavy:{su:12,ac:4,re:20,dmg:12,kb:10,stun:20,hs:6,reach:84,top:-88,h:50},
@@ -108,10 +108,10 @@ function upd(S,f){
   if(f.mark&&--f.mark.t<=0) f.mark=null;
   if(f.fz>0){f.fz--;f.frenzy=f.fz/FZ_LEN*100;if(f.fz===0){f.frenzy=0;ev(S,'fzend',{s:f.slot});}}
   const inp=f.inp, dir=((inp&B.R)?1:0)-((inp&B.L)?1:0);
-  // frenzy: light + heavy held together (Q+E), when the meter is full
-  if(f.fz===0&&f.frenzy>=100&&(inp&B.LIGHT)&&(inp&B.HEAVY)&&(f.q&(B.LIGHT|B.HEAVY))&&
+  // frenzy: its own key (Tab), when the meter is full
+  if(f.fz===0&&f.frenzy>=100&&(f.q&B.FRENZY)&&
      (f.st==='idle'||f.st==='jsq'||(f.st==='atk'&&f.mf<=5&&f.mv!=='special'))){
-    f.fz=FZ_LEN;f.frenzy=100;f.st='idle';f.mv=null;f.q&=~(B.LIGHT|B.HEAVY);f.blocking=false;f.blockF=0;
+    f.fz=FZ_LEN;f.frenzy=100;f.st='idle';f.mv=null;f.q&=~(B.LIGHT|B.HEAVY|B.FRENZY);f.blocking=false;f.blockF=0;
     f.pops++;ev(S,'pop',{s:f.slot,x:f.x,y:f.y});
   }
   switch(f.st){
@@ -146,7 +146,7 @@ function idle(S,f,dir){
 function atk(S,f){
   const m=MOVES[f.mv]; f.mf++;
   if(f.mv==='light'&&(f.q&B.LIGHT)&&f.chain<3&&f.mf>=m.su+m.ac){f.q&=~B.LIGHT;const c=f.chain+1;startAtk(S,f,'light');f.chain=c;return;}
-  if(f.mv==='light'&&(f.q&B.HEAVY)&&f.mf>=m.su+m.ac&&!(f.inp&B.LIGHT)){f.q&=~B.HEAVY;startAtk(S,f,'heavy');return;} // Q Q E: lights cancel into heavy
+  if(f.mv==='light'&&(f.q&B.HEAVY)&&f.mf>=m.su+m.ac&&!(f.inp&B.LIGHT)){f.q&=~B.HEAVY;startAtk(S,f,'heavy');return;} // Space Space E: attacks cancel into heavy
   if(f.mv==='special'&&f.kind==='A'&&f.mf===m.su){
     const d=DIM.A;S.P.push({o:f.slot,x:f.x+f.face*(d.w/2+14),y:f.y-62,vx:f.face*14,life:110,w:30,h:18});
     ev(S,'shot',{s:f.slot,x:f.x+f.face*30,y:f.y-62,d:f.face});}
@@ -270,7 +270,7 @@ function botThink(S,f){
   for(const t of S.F){if(t===f||t.out||t.respawn)continue;
     const d=(Math.abs(t.x-f.x)+Math.abs(t.y-f.y)*0.7)*(t.isBot?1:0.85);if(d<best){best=d;tg=t;}}
   if(!tg){b.hold=0;return 0;}
-  if(f.frenzy>=100&&f.fz===0&&best<420){b.hold=0;return B.LIGHT|B.HEAVY;}
+  if(f.frenzy>=100&&f.fz===0&&best<420){b.hold=0;return B.FRENZY;}
   let gx=tg.x,gy=tg.y;
   if(S.charge&&f.fz===0&&f.frenzy<100){const dc=Math.abs(S.charge.x-f.x)+Math.abs(S.charge.y-f.y);if(dc<best*0.9){gx=S.charge.x;gy=S.charge.y+20;}}
   const dx=gx-f.x,dy=gy-f.y,adx=Math.abs(dx),tdx=tg.x-f.x,tdy=tg.y-f.y;
@@ -336,9 +336,9 @@ function lucidUser(){try{const lp=window.lucidPlatform,u=lp&&(lp.user||(lp.getUs
 
 /* input */
 const keys=new Set();
-// P1 keys, only his keys (12 Dec): Space jump; Q light, E heavy, Tab special, hold Shift block, double-tap A or D to dash. Q+E frenzy.
-const K1={KeyA:B.L,KeyD:B.R,Space:B.JUMP,KeyW:B.JUMP,KeyS:B.DOWN,KeyQ:B.LIGHT,KeyE:B.HEAVY,Tab:B.SPECIAL,ShiftLeft:B.BLOCK};
-const K2={ArrowLeft:B.L,ArrowRight:B.R,ArrowUp:B.JUMP,ArrowDown:B.DOWN,Comma:B.LIGHT,Period:B.HEAVY,Slash:B.SPECIAL,Quote:B.BLOCK,ShiftRight:B.DASH};
+// P1 keys (his call 12 Dec 16:34): W jump, Space attack, E heavy, Q special, hold Shift block, Tab frenzy, double-tap A or D to dash.
+const K1={KeyA:B.L,KeyD:B.R,KeyW:B.JUMP,KeyS:B.DOWN,Space:B.LIGHT,KeyE:B.HEAVY,KeyQ:B.SPECIAL,ShiftLeft:B.BLOCK,Tab:B.FRENZY};
+const K2={ArrowLeft:B.L,ArrowRight:B.R,ArrowUp:B.JUMP,ArrowDown:B.DOWN,Comma:B.LIGHT,Period:B.HEAVY,Slash:B.SPECIAL,Quote:B.BLOCK,ShiftRight:B.DASH,Semicolon:B.FRENZY};
 const GAMEKEYS=new Set([...Object.keys(K1),...Object.keys(K2),'Space','Enter','Escape','Backspace','KeyP']);
 addEventListener('keydown',e=>{if(GAMEKEYS.has(e.code))e.preventDefault();keys.add(e.code);});
 addEventListener('keyup',e=>{keys.delete(e.code);});
@@ -349,7 +349,7 @@ function pads(){try{return navigator.getGamepads?Array.from(navigator.getGamepad
 const pb=(p,i)=>!!(p&&p.buttons[i]&&p.buttons[i].pressed);
 function padBits(p){if(!p)return 0;let b=0;const ax=p.axes[0]||0,ay=p.axes[1]||0;
   if(ax<-0.4||pb(p,14))b|=B.L;if(ax>0.4||pb(p,15))b|=B.R;if(ay>0.55||pb(p,13))b|=B.DOWN;
-  if(pb(p,0))b|=B.JUMP;if(pb(p,2))b|=B.LIGHT;if(pb(p,3))b|=B.HEAVY;if(pb(p,1))b|=B.SPECIAL;
+  if(pb(p,0))b|=B.JUMP;if(pb(p,2))b|=B.LIGHT;if(pb(p,3))b|=B.HEAVY;if(pb(p,1))b|=B.SPECIAL;if(pb(p,6))b|=B.FRENZY;
   if(pb(p,5)||pb(p,7))b|=B.BLOCK;if(pb(p,4)||pb(p,6))b|=B.DASH;return b;}
 function humanInputs(n){const P=pads(),np=n||(S?S.opts.players:settings.players);
   const a=keyBits(K1)|(np===1?keyBits(K2):0)|padBits(P[0]);
@@ -360,7 +360,7 @@ let uPrev=0;
 function uiBits(){let b=0;const k=c=>keys.has(c);
   if(k('KeyW')||k('ArrowUp'))b|=U.up;if(k('KeyS')||k('ArrowDown'))b|=U.down;
   if(k('KeyA')||k('ArrowLeft'))b|=U.left;if(k('KeyD')||k('ArrowRight'))b|=U.right;
-  if(k('Enter')||k('Space')||k('KeyF'))b|=U.ok;if(k('Escape')||k('Backspace'))b|=U.back;if(k('Escape')||k('KeyP'))b|=U.pause;
+  if(k('Enter')||k('Space'))b|=U.ok;if(k('Escape')||k('Backspace'))b|=U.back;if(k('Escape')||k('KeyP'))b|=U.pause;
   for(const p of pads()){const ax=p.axes[0]||0,ay=p.axes[1]||0;
     if(ay<-0.6||pb(p,12))b|=U.up;if(ay>0.6||pb(p,13))b|=U.down;if(ax<-0.6||pb(p,14))b|=U.left;if(ax>0.6||pb(p,15))b|=U.right;
     if(pb(p,0))b|=U.ok;if(pb(p,1))b|=U.back;if(pb(p,9))b|=U.pause;}
@@ -378,7 +378,7 @@ const M={up:1,down:2,left:4,right:8,ok:16,back:32};
 function selBits(i){let b=0;const k=c=>keys.has(c),P=pads()[i];
   const arrows=()=>{if(k('ArrowUp'))b|=M.up;if(k('ArrowDown'))b|=M.down;if(k('ArrowLeft'))b|=M.left;if(k('ArrowRight'))b|=M.right;};
   if(i===0){if(k('KeyW'))b|=M.up;if(k('KeyS'))b|=M.down;if(k('KeyA'))b|=M.left;if(k('KeyD'))b|=M.right;
-    if(k('Space')||k('KeyQ')||k('Enter'))b|=M.ok;if(k('KeyE')||k('Escape')||k('Backspace'))b|=M.back;if(!sel.p2on)arrows();}
+    if(k('Space')||k('Enter'))b|=M.ok;if(k('KeyE')||k('Escape')||k('Backspace'))b|=M.back;if(!sel.p2on)arrows();}
   else{arrows();if(k('Comma'))b|=M.ok;if(k('Period'))b|=M.back;}
   if(P){const ax=P.axes[0]||0,ay=P.axes[1]||0;if(ay<-0.6||pb(P,12))b|=M.up;if(ay>0.6||pb(P,13))b|=M.down;if(ax<-0.6||pb(P,14))b|=M.left;if(ax>0.6||pb(P,15))b|=M.right;if(pb(P,0))b|=M.ok;if(pb(P,1))b|=M.back;}
   return b;}
@@ -942,9 +942,9 @@ function drawSettings(){
 function drawControls(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);ctx.fillStyle=RED;ctx.fillRect(0,0,cw,8);
   T('CONTROLS',cw*0.06,ch*0.13,Math.min(80,cw/12),CREAM,'left');
-  const rows=[['','P1 KEYS','P2 KEYS','PAD'],['Move','A / D','← / →','Stick or d-pad'],['Jump (twice in air)','Space','↑','A'],['Drop through','S','↓','Down'],
-    ['Light (tap x3 to chain)','Q',',','X'],['Heavy','E','.','Y'],['Combo: light, light, heavy','Q Q E',', , .','X X Y'],['Special','Tab','/','B'],['Block (hold)','Shift',"'",'RB'],['Dash','Tap A or D twice','Tap ← or → twice','LB'],
-    ['FRENZY when full','Q + E',', + .','X + Y'],['Pause','Esc','Esc','Start']];
+  const rows=[['','P1 KEYS','P2 KEYS','PAD'],['Move','A / D','← / →','Stick or d-pad'],['Jump (twice in air)','W','↑','A'],['Drop through','S','↓','Down'],
+    ['Attack (tap x3 to chain)','Space',',','X'],['Heavy','E','.','Y'],['Combo: attack, attack, heavy','Space Space E',', , .','X X Y'],['Special','Q','/','B'],['Block (hold)','Shift',"'",'RB'],['Dash','Tap A or D twice','Tap ← or → twice','LB'],
+    ['FRENZY when full','Tab',';','LT'],['Pause','Esc','Esc','Start']];
   const cx=[cw*0.06,cw*0.38,cw*0.56,cw*0.74],rh=Math.min(40*UIS(),(ch*0.66)/rows.length);
   rows.forEach((r,i)=>r.forEach((c,j)=>T(c,cx[j],ch*0.22+i*rh,Math.min((i===0?14:18)*UIS(),rh*0.5),i===0?RED:(j===0?'#aaa':CREAM),'left',i===0)));
   const fz=Math.min(14*UIS(),cw/72),fy=ch*0.22+rows.length*rh+8;
