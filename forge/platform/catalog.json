@@ -58,6 +58,13 @@
           "size": 21669432,
           "sha256": "f9952b2d35f5ae225a1da1ddf0d4dfa15bdcc0b6ff26b610e4138854349b1799",
           "notes": "Act 1 demo v0.30: episodes 13-16 (Milestones 5-6, Kindlewick)"
+        },
+        {
+          "version": "0.31",
+          "path": "forge/platform/builds/scape/0.31/index.html",
+          "size": 21864038,
+          "sha256": "b3f6deff1c8d081c0f09f6e85da83227d4e85bc5ea74d9d8c0c41bde93b849f7",
+          "notes": "Act 1 demo v0.31: episodes 17-21, the whole Act 1 season"
         }
       ]
     },
