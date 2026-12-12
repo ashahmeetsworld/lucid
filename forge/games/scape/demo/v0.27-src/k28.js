@@ -73,12 +73,7 @@ function water28() {
       if (bits21(x, y) & 1) { bd = d; bx = dx; } } }
   WATER28.d = bd; WATER28.pan = bd < 1e9 ? Math.max(-.8, Math.min(.8, bx / 120)) : 0; return [WATER28.d, WATER28.pan]; }
 
-// ---- 4. after the dam, outland packs take 3 hits each, like the first wave in the dungeon (his note 8 Dec)
-const pk28After = () => !!(story.dogGone || story.day >= 4);
-{ const ps0 = pk22Spirit; pk22Spirit = function (...a) { const s = ps0(...a); if (pk28After() && s.start < 3) s.steps = s.start = 3; return s; }; }
-{ const pw0 = pk22Wake; pk22Wake = function (p) { const r = pw0(p);
-    if (pk28After() && p.list) for (const s of p.list) if (s.start < 3 && s.steps === s.start) s.steps = s.start = 3;
-    return r; }; }
+// ---- 4. (removed 12 Dec, his call: night packs stay exactly as before the 3-bar change)
 window.__k28 = {ev: s => eval(s)};
 
 // ---- 5. the way to the stones (his note 8 Dec: "a little too easy to find"): the overgrown track gives out in the trees.
