@@ -7,12 +7,12 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "lucid-platform"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "e4ac3bf8-2ce3-490b-a647-7238949fbbc5"
 migrations_dir = "migrations"
 
 [[kv_namespaces]]
 binding = "FILES"
-id = "REPLACE_WITH_KV_ID"
+id = "3d2d0295bfde4b69a5f6fe7ce639fa76"
 
 [vars]
 SERVICE_VERSION = "0.1.0"
