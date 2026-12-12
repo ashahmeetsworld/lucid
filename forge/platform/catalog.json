@@ -166,6 +166,13 @@
           "size": 1031227,
           "sha256": "2e53363b36c79c416467c7ebe23d1a7a2c07ac9d80b4780cd1ac181beb8ced03",
           "notes": "Mouse menus, heavy on Ctrl or E, noir metropolis arena glow"
+        },
+        {
+          "version": "0.2.6",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.6/index.html",
+          "size": 1028700,
+          "sha256": "ed8f759d41dbd4baf33f6f6a7e1727a28d90a408d9abf89a9431a7b88f0a7331",
+          "notes": "Arena rebuilt: noir deco hall, psychic glow through the stained glass"
         }
       ]
     }
