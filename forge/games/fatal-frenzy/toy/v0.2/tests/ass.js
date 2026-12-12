@@ -18,7 +18,7 @@ const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+' 
  r=await run(0,setup+"const mv=[];P(B.LIGHT,1);for(let i=0;i<14;i++){P(0,1);if(a.mv&&!mv.includes(a.mv))mv.push(a.mv);}P(B.LIGHT,1);for(let i=0;i<14;i++){P(0,1);if(a.mv&&!mv.includes(a.mv))mv.push(a.mv);}P(B.HEAVY,1);for(let i=0;i<30;i++){P(0,1);if(a.mv&&!mv.includes(a.mv))mv.push(a.mv);}return{mv};");
  ok('Space Space E ends on her own finish (a_fin)',r.mv.includes('a_fin'),r);
  r=await run(0,setup+"t.face=1;a.frenzy=100;P(B.FRENZY,1);P(0,3);const fz=a.fz,dark=S.dark;t.x=a.x+70;t.face=1;t.hp=100;const d0=a.dmg;P(B.LIGHT,1);P(0,20);return{fz,dark,dmg:a.dmg-d0};");
- ok('Tab = Ghost frenzy + Lights Out; a hit from behind crits (x1.5)',r.fz>400&&r.dark>200&&Math.abs(r.dmg-4*1.25*1.5)<0.01,{fz:r.fz,dark:r.dark,dmg:r.dmg});
+ ok('Tab = Ghost frenzy + Lights Out; a hit from behind crits (x1.5)',r.fz>400&&r.dark>200&&Math.abs(r.dmg-3*1.25*1.5)<0.01,{fz:r.fz,dark:r.dark,dmg:r.dmg});
  r=await run(0,"FF.start({players:2,bots:0,seed:4,p1:'ass',p2:'A'});FF.run(150);const S=FF.state,a=S.F[0],t=S.F[1];a.x=0;t.x=90;a.face=1;t.face=-1;FF.run(1,[0,B.HEAVY]);FF.run(40,[0,0]);const ka=Math.abs(a.vx)+Math.abs(a.vy);"+
    "FF.start({players:2,bots:0,seed:4,p1:'A',p2:'A'});FF.run(150);const S2=FF.state,a2=S2.F[0],t2=S2.F[1];a2.x=0;t2.x=90;a2.face=1;t2.face=-1;FF.run(1,[0,B.HEAVY]);FF.run(1,[0,0]);return{};");
  r=await run(0,"FF.start({players:2,bots:0,seed:4,p1:'ass',p2:'A'});FF.run(150);let S=FF.state;S.F[0].x=0;S.F[1].x=-90;S.F[1].face=1;S.F[0].face=-1;FF.run(1,[0,B.HEAVY]);let v1=0;for(let i=0;i<30;i++){FF.run(1,[0,0]);v1=Math.max(v1,Math.abs(S.F[0].vx));}"+

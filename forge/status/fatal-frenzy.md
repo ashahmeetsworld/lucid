@@ -4,6 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 2026-12-13 01:30 Melbourne · toy 0.2.4: combo routes, heavier heavies, two distinct fighters
+- His notes 23:50 to 23:55: Space spam must become combos whose sequence changes the animation; heavy looked like light; drop the grey boxes; both fighters felt the same. Also: the Rushdown was built before he asked (lesson logged: next fighter only on his word).
+- Assassin: Space strings change by direction and timing (cut, backhand, whirl, rising needle; down = sweep, toward = lunge, a pause = late pierce; enders: sweep into stake, lunge into pass-through, else finish), air string of three. Heavies: her own slow cleave, drive, rising and split moves, each with its own wind-up. 8 new frames (art/assassin-frames-v1.1).
+- Rushdown (made distinct): mash Space for a sword flurry that lasts while you press, then bursts; fast multi-hit heavies (small hits hold, last hit sends).
+- Every fighter: heavy wind-up glow and shiver, bigger squash, bigger heavy impacts. Select: two fighters, seven empty slots.
+- Tests: routes 16/16 (new), ass 13/13, rush 9/9, keys 28/28, tutorial 10/10, combos 26/26 (one real-key test, up throw, is timing-flaky: failed 1 of 3 runs). No separate reviewer this round.
+
 ## 2026-12-13 00:05 Melbourne · toy 0.2.3: the Rushdown (second of the nine)
 - Build order (his, 23:33): Rushdown next, then Bouncer, Warden, Hexer. One at a time, feeling good not perfect.
 - Rushdown "Newsie" (approved v2.4 design), 12 frames posed from the design (art/rushdown-frames-v1.0). Kit (working labels, guide approach, private mapping): Q tornado (steerable multi-hit, tap jump to climb), side Q drill rush, up Q loop that flows into a glide, down Q slide, Space Space E launcher, four jumps, glide (hold jump falling with no jumps left), light attacks recover a third faster (safe pressure), frenzy Overclock speeds all recovery. Map-shake Rail run kept.
