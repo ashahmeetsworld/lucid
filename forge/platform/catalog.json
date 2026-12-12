@@ -9,7 +9,7 @@
       "tagline": "A gentle, strange world of havens, outlands and dreams.",
       "description": "Top-down pixel hack and slash. Wander the havens, scavenge the outlands, and run the dungeons that open beneath them. Act 1 demo.",
       "genre": "Action RPG · Solo",
-      "status": "in-development",
+      "status": "playable",
       "access": "free",
       "runtime": "web",
       "sort": 1,
@@ -23,7 +23,15 @@
         "hero": "forge/platform/art/scape-hero.jpg",
         "accent": "#7CF7FF"
       },
-      "builds": []
+      "builds": [
+        {
+          "version": "0.27.4",
+          "path": "forge/platform/builds/scape/0.27.4/index.html",
+          "size": 21173198,
+          "sha256": "4eaa919e538a4a4a923fa8f1606f5dd8e584a9cea08250ca289eb28e63e30689",
+          "notes": "Act 1 demo v0.27.4"
+        }
+      ]
     },
     {
       "id": "fatal-frenzy",
