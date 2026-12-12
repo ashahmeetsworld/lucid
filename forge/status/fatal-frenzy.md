@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 12 Dec 2026 19:35 AEDT · sprite prompt v1.0 (his ask after v1.4 read "goofy")
+- His note 45: v1.4 too goofy/boxy; wants modern, stylised, painterly pixel, tall flowing silhouettes, real stance, more style variation; asked for a self-run prompt with all parameters. Two new aligned references.
+- Written: forge/games/fatal-frenzy/art/sprite-prompt-v1.0.md. v1.4 retired as a direction. Next: run it on the Hunters; v1.1 folds in the extra references he sends.
+
 ## 12 Dec 2026 · Hunters idle sprites v1.4 (hand-placed, all nine passed QA)
 - His orders (note 44): take time, QA every round against the key board tiles and the whole board, give many variations, send only passes.
 - Rebuilt by hand, pixel by pixel: one settled body per archetype, 3 looks each with their own silhouette. 9 looks total.
