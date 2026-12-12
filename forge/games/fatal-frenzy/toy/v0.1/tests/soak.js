@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto('file://"+require("path").resolve(__dirname,"../index.html")+"');await p.waitForTimeout(300);
+await p.goto(process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(300);
 const r=await p.evaluate(()=>{const out=[];for(const level of ['easy','normal','hard'])for(let seed=1;seed<=15;seed++){
  FF.start({players:1,bots:3,level,seed});const S=FF.state;S.F[0].isBot=true;S.F[0].level=level; // all four are bots for the soak
  let n=0,bad=false;while(!S.over&&n<14000){FF.run(100);n+=100;for(const f of S.F)if(!isFinite(f.x)||!isFinite(f.hp))bad=true;}

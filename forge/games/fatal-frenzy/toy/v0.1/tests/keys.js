@@ -3,7 +3,7 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
 (async()=>{
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
- await p.goto('file://"+require("path").resolve(__dirname,"../index.html")+"');await p.waitForTimeout(400);
+ await p.goto(process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(400);
  const ev=(f,a)=>p.evaluate(f,a);
  const tick=()=>ev(()=>FF.state?FF.state.tick:0);
  async function frames(n){const t0=await tick();const w0=Date.now();while((await tick())<t0+n){if(Date.now()-w0>8000){console.log('frames timeout',await ev(()=>FF.screen));break;}await p.waitForTimeout(8);}}
