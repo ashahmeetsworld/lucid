@@ -21,7 +21,8 @@ Layer map: `layers-v0.1.png`.
   - Style inputs he added 12 Dec: Sin City, Tokyo Drift (aesthetic only). HIS: "I don't want it too medieval"; "truly unique and inspired like edgy but cool. Add some atmosphere". Medieval = a trace of weight and ornament at most.
   - REJECTED reads (don't bring back): rain-soaked neon city / nobodies by day ("cliche"); knight as design driver; car meets and liveries ("not gonna be car related").
 - HIS (12 Dec 2026, Q1 pick A): the eruption happens in the real world: the noir world itself cracks open when fighters frenzy. HIS: "It's not paint per se tho it's like psychic energy type shit". So "psychic paint" in the approved line = psychic energy, drawn with a painterly hand (not literal paint).
-- OPEN next: where the psychic energy comes from (Q2).
+- HIS (12 Dec 2026, Q2 pick B): the energy comes from the world. "I like the idea of it being like sin city that's cracked open with this psychic energy that the fighters absorb or something" (reference name internal only).
+- OPEN next: what cracked it open (Q3).
 - OPEN: what the city is (Q2); the tone (Q4).
 
 ## 3 · The league
