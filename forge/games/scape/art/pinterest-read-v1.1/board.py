@@ -1,4 +1,4 @@
-# Scape big-picture board v1.7 (12 Dec 2026). Run from this folder.
+# Scape big-picture board v1.8 (12 Dec 2026). Run from this folder.
 from PIL import Image, ImageDraw, ImageFont
 F='/usr/share/fonts/truetype/dejavu/DejaVuSans'
 fH=ImageFont.truetype(F+'-Bold.ttf',30); fS=ImageFont.truetype(F+'.ttf',19); fN=ImageFont.truetype(F+'-Bold.ttf',15); fT=ImageFont.truetype(F+'-Bold.ttf',44); fT2=ImageFont.truetype(F+'.ttf',20); fN2=ImageFont.truetype(F+'-Bold.ttf',24)
@@ -23,10 +23,10 @@ S=[
 ("2 · THE RANCH + HOME COUNTRY","Gold and green. NEW: a cabin by the pond at night, ivy cottages by a creek, a round stone cottage.",[10,14,59,5,47,54,30,12],[36,73,74,77]),
 ("3 · THE OUTLANDS","NEW: waterfalls and pools, a stone bridge, an autumn caravan camp by the water, a toad shrine in a red swamp, a glowing stone circle, wild graveyards, a statue fountain on a hill, a lonely bus stop in the woods.",[13,31,29,11,18,57,38,39],[1,3,4,24,33,63,46,15,58,80]),
 ("4 · NEW · THE COAST + PORT TOWN","Canals and docks, a tall ship at a stone quay, a stilt house over shallow sea, a shop among palms and starfish.",[],[2,44,55,75,53]),
-("5 · HAVENS · village scale","NEW: a dark village square under lamps, a grand manor, a red-brick hall, a moonlit courtyard fountain, a snowy night street, a cat on a shop sign, a floating workshop.",[9,21,45,46,43,41,22,19],[69,59,56,5,37,79,82]),
-("6 · THE BIG CITY · scale jump","NEW: stacked cartoon market streets, a neon gate street, corner shops and a hotel glowing at night, a train crossing, a tower in the clouds, a carnival mouth, flying over rooftops.",[16,20,53,50,49,60],[10,11,12,6,42,38,81,17,8,83]),
+("5 · HAVENS · village scale","NEW: a dark village square under lamps, a grand manor, a red-brick hall, a cat on a shop sign, a floating workshop.",[9,21,45,46,43,41,22,19],[69,59,56,79,82]),
+("6 · THE BIG CITY · scale jump","NEW: stacked cartoon market streets, a neon gate street, corner shops and a hotel glowing at night, a train crossing, a tower in the clouds, a carnival mouth, flying over rooftops.",[16,20,53,50,49,60],[10,11,12,6,37,42,38,81,17,8,83]),
 ("7 · ROOMS INSIDE","NEW: a corner shop, a neon bar, a packed tavern, a bathhouse, cutaway homes and towers, a cosy cabin, a lab and an aquarium room glowing in the dark.",[23,24,26],[7,13,50,78,25,26,76,67,68,72]),
-("8 · DUNGEONS","Everything below the land in one section, with related pins side by side: fire temples and throne halls, forest ruins and their doors, crypts and ghosts, water ways in and glowing caves, odd creatures, then the dream doors and the deepest pattern.",[],['p36','p44','p48',9,0,54,14,61,64,34,'p34',49,57,47,70,32,22,51,16,28,30,29,23,48,60,87,71,'p32',52,43,40,'p35',31,'p3','p40',84,85,39,35,20,21,45,62,18,'p17',66,19,41,'p55','p56','p58','p37','p51','p27','p28']),
+("8 · DUNGEONS","Everything below the land in one section, with related pins side by side: fire temples and throne halls, forest ruins and their doors, crypts and ghosts, water ways in and glowing caves, odd creatures, then the dream doors and the deepest pattern.",[],['p36','p44','p48',9,5,0,54,14,61,64,34,'p34',49,57,47,70,32,22,51,16,28,30,29,23,48,60,87,71,'p32',52,43,40,'p35',31,'p3','p40',84,85,39,35,20,21,45,62,18,'p17',66,19,41,'p55','p56','p58','p37','p51','p27','p28']),
 ("9 · HEROES + WHAT YOU CARRY","Chunky heroes and a mixed cast, a hero walk/run sheet, ores, gems, menus, tokens, a forest tile kit, a music player.",[42,52,15,25,33],[88,65,86,27]),
 ]
 allnew=sorted(n for s in S for n in s[3] if isinstance(n,int)); assert allnew==list(range(89)), set(range(89))-set(allnew)
@@ -44,7 +44,7 @@ for t,c,o,nw in S:
 H=200+sum(95+len(l)*(TH+PAD)+30 for _,_,l in rows)+60
 B=Image.new('RGB',(W,H),(17,16,22)); d=ImageDraw.Draw(B)
 d.text((M,40),"SCAPE · the whole Pinterest board, read as one world",font=fT,fill=(245,232,200))
-d.text((M,100),"pinterest-read v1.7 · 12 Dec 2026 · 150 pins (61 from v1.0 + 89 new) · grouped by where they live in the game",font=fT2,fill=(160,155,170))
+d.text((M,100),"pinterest-read v1.8 · 12 Dec 2026 · 150 pins (61 from v1.0 + 89 new) · grouped by where they live in the game",font=fT2,fill=(160,155,170))
 d.text((M,130),"p = in v1.0 (old number) · n = new since 7 Dec (gold frame)",font=fT2,fill=(232,170,70))
 y=200
 def wrap(t,n=150):
@@ -70,4 +70,4 @@ for t,c,lines in rows:
             d.rectangle((x,y,x+44,y+22),fill=(17,16,22)); d.text((x+4,y+2),lab,font=fN,fill=(232,170,70) if isnew else (170,165,180)); x+=im.width+PAD
         y+=TH+PAD
     y+=30
-B=B.crop((0,0,W,y+30)); B.save('big-picture-board-v1.7.png'); print(B.size)
+B=B.crop((0,0,W,y+30)); B.save('big-picture-board-v1.8.png'); print(B.size)
