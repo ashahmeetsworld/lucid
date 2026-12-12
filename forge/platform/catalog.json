@@ -1,0 +1,52 @@
+{
+  "schema": "lucid-platform/catalog v0.1",
+  "note": "Each game project edits only its own entry. How: forge/platform/README.md",
+  "games": [
+    {
+      "id": "scape",
+      "title": "Scape",
+      "ticket": "L—001",
+      "tagline": "A gentle, strange world of havens, outlands and dreams.",
+      "description": "Top-down pixel hack and slash. Wander the havens, scavenge the outlands, and run the dungeons that open beneath them. Act 1 demo.",
+      "genre": "Action RPG · Solo",
+      "status": "in-development",
+      "access": "free",
+      "runtime": "web",
+      "sort": 1,
+      "save_adapter": {
+        "type": "web-storage",
+        "prefix": "scape.",
+        "slot": "main"
+      },
+      "art": {
+        "cover": "forge/platform/art/scape-cover.jpg",
+        "hero": "forge/platform/art/scape-hero.jpg",
+        "accent": "#7CF7FF"
+      },
+      "builds": []
+    },
+    {
+      "id": "fatal-frenzy",
+      "title": "Fatal Frenzy",
+      "ticket": "L—002",
+      "tagline": "A brutal platform arena fighter.",
+      "description": "High-adrenaline platform brawler. Online and local multiplayer, with bots for solo play. In development.",
+      "genre": "Arena fighter · Multiplayer",
+      "status": "in-development",
+      "access": "free",
+      "runtime": "web",
+      "sort": 2,
+      "save_adapter": {
+        "type": "web-storage",
+        "prefix": "ff.",
+        "slot": "main"
+      },
+      "art": {
+        "cover": "forge/platform/art/ff-cover.jpg",
+        "hero": "forge/platform/art/ff-hero.jpg",
+        "accent": "#FF6BD6"
+      },
+      "builds": []
+    }
+  ]
+}
