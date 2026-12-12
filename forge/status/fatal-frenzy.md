@@ -400,3 +400,20 @@ For the A·M·W OS / Zeitgeist Hub:
 - Fatal Frenzy's world, his words 12 Dec: a noir metropolis built upward over a glowing psychic abyss. The "underground league" is retired.
 
 Next: Q4, why the fighters fight.
+
+---
+
+## 2026-12-12 · Fatal Frenzy · toy 0.1.8 + 0.1.9: comic impact layer
+
+Done:
+- Toy 0.1.8 (Lucid platform, live): the pinned post's slide 7 and 8 look in gameplay. Damage % pops that count up through a combo (999% on a finisher), red/black starbursts, focus lines from big hits, speed lines that build with the heat and frenzy, knockback streaks, RGB split, invert beats, halftone silhouette impact frames, a health % on each HUD card that jolts when hit. Render only: the fight never pauses and replays stay exact. New setting: FLASHES + COLOUR SPLIT (on by default, off for anyone sensitive to flashes).
+- Toy 0.1.9 (live): the invert beat flips brightness only and keeps the hue.
+
+His calls (his words, dated):
+- 12 Dec 2026: "we are moving a little bit away from the styliisation that we rpesented in our pinned post on instagram ... its losing some of the dynamic, impact, vibe to it."
+- 12 Dec 2026, on the invert: "it goes from blue to the opposite orange with the invert beat but keep it blue".
+
+For the A·M·W OS / Zeitgeist Hub:
+- The pinned Instagram post (slides 7 and 8) is the reference for Fatal Frenzy's hit feel. Fatal Frenzy toy 0.1.9 is the latest build on the Lucid platform.
+
+Next: his play-test notes on 0.1.9.
