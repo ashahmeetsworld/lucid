@@ -8,7 +8,7 @@
 import sys, os, json
 SRC = os.path.dirname(os.path.abspath(__file__))
 js = open('/tmp/hero/r19.js').read()
-V17_FILES = [f for f in ('paint17.js', 'world17.js', 'witch17_png.js', 'rooms17.js', 'story17.js', 'haven17.js', 'night17.js', 'stubs17.js', 'fix18.js', 'night18.js', 'g19.js', 'w21.js', 'a21.js', 'o22.js', 'm23.js', 'e23.js', 'd23.js', 'g23.js', 'r24.js', 'k25.js','k26.js','k27.js','k28.js','k29.js','k30.js','k31.js','k32.js','k33.js','k34.js','k35.js','k36.js','k37.js','k38.js', 's19.js') if os.path.exists(os.path.join(SRC, f))]
+V17_FILES = [f for f in ('paint17.js', 'world17.js', 'witch17_png.js', 'rooms17.js', 'story17.js', 'haven17.js', 'night17.js', 'stubs17.js', 'fix18.js', 'night18.js', 'g19.js', 'w21.js', 'a21.js', 'o22.js', 'm23.js', 'e23.js', 'd23.js', 'g23.js', 'r24.js', 'k25.js','k26.js','k27.js','k28.js','k29.js','k30.js','k31.js','k32.js','k33.js','k34.js','k35.js','k36.js','k37.js','k38.js','kfix29.js','k40.js','k41.js','k42.js','k43.js','k44.js','k45.js','k46.js','k47.js','k48.js','kw2sq.js','kw2nt.js', 's19.js') if os.path.exists(os.path.join(SRC, f))]
 def _rd(f):
     t = open(os.path.join(SRC, f)).read()
     if f == 'world.js':   # v0.17: the Climb's data goes in before the geometry helpers, so v16's road smoothing sees it

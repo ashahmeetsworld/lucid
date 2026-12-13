@@ -23,14 +23,14 @@ const inKW = () => scene === 'wild' && inCity(hero.x, hero.y);
 // ---- lantern strings: over the fair rows and the streets ----------------------------------------------------------------------
 const STR25 = [];   // [x0, y, x1, sag, seed]
 for (const y of [204, 278, 346, 416, 487]) for (let x = 4330; x < 5130; x += 100) STR25.push([x, y, x + 100, 8, x + y]);   // r1: between the stall rows, not along them
-for (let y = 820; y < 1410; y += 90) STR25.push([4436, y, 4490, 4, y]);           // across the main street, south of the square
-for (let x = 4700; x < 5230; x += 90) STR25.push([x, 694, x + 90, 7, x]);           // along the east street
+for (const y of [880, 990, 1120, 1240, 1360]) STR25.push([4434, y, 4490, 4, y]);   // r2: across the main street, from each lamp post to an iron pole opposite
+for (const [x0, x1] of [[4760, 4880], [4880, 5000], [5000, 5120]]) STR25.push([x0, 720, x1, 7, x0]);   // r2: Chandlers' Lane, post to post along the south kerb (clear of the house fronts and roofs)
 for (let x = 4250; x < 4560; x += 80) STR25.push([x, 1500, x + 80, 6, x * 3]);   // over the gate plaza
 const ND25 = {}; function nDim25(h, n) { const k = h + (n * 10 | 0); if (ND25[k]) return ND25[k]; const v = parseInt(h.slice(1), 16), c = [(v >> 16) & 255, (v >> 8) & 255, v & 255], M = [1 - .55 * n, 1 - .5 * n, 1 - .3 * n]; return ND25[k] = `rgb(${c.map((q, i) => Math.round(q * M[i])).join(',')})`; }
-const pole25ok = (x, y) => !KW25.places.some(([k, px, py]) => Math.abs(px - x) < 30 && y - py > -6 && y - py < 16);
+const pole25ok = (x, y) => !KW25.places.some(([k, px, py]) => Math.abs(px - x) < 30 && y - py > -6 && y - py < 16) && !(typeof KWNT !== 'undefined' && KWNT.posts.some(p => Math.abs(p[0] - x) < 6 && Math.abs(p[1] - y) < 8));   // r2: no pole where a lamp post stands
 const LCOL25 = ['#e8503a', '#f2b84b', '#e8783a', '#d8c060', '#c85a8a'];
 function str25Draw(s) { const [x0, y, x1, sag, sd] = s, n = chNight(), fair = !!K25().fair25, top = y - 30, dk = h => n18Warm(h, 0) && (n > .2 ? nDim25(h, n) : h);
-  if (s.p0 === undefined) { s.p0 = pole25ok(x0, y); s.p1 = pole25ok(x1, y); }
+  if (s.p0 === undefined || s.pk === false) { s.p0 = pole25ok(x0, y); s.p1 = pole25ok(x1, y); s.pk = typeof KWNT !== 'undefined' && KWNT.ok; }
   for (const [px, ok] of [[x0, s.p0], [x1, s.p1]]) if (ok) { g.fillStyle = 'rgba(20,14,40,.25)'; g.fillRect(px - 1, y, 5, 2); g.fillStyle = dk('#4e4840'); g.fillRect(px - 1, y - 2, 4, 3); g.fillStyle = dk('#8e8474'); g.fillRect(px - 1, y - 2, 4, 1);   // a stone foot
     g.fillStyle = dk('#2e2e38'); g.fillRect(px, top, 2, 30); g.fillStyle = dk('#6a6a78'); g.fillRect(px, top, 1, 29); g.fillStyle = dk('#2e2e38'); g.fillRect(px - 1, top - 2, 4, 2); g.fillStyle = dk('#d8a040'); g.fillRect(px, top - 4, 2, 2); }   // an iron pole, a brass finial
   const N = Math.max(3, Math.round((x1 - x0) / 13)), P = i => { const t = i / N; return [Math.round(x0 + 1 + (x1 - x0) * t), Math.round(top + 2 + Math.sin(t * Math.PI) * sag)]; };
