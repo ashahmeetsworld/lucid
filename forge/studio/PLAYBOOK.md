@@ -225,3 +225,8 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Watch for:** mirrored chest lines or dots that read as a face; flat one-tone cloth; dark bodies vanishing on dark arenas.
 - **Proof:** Fatal Frenzy Hunters v1.4, 9/9 passed after 7 rounds (12 Dec 2026), after v1.0 to v1.2 were rejected as blobby.
 
+
+### Build every place from his references, every time · Always
+- **When:** any build step that makes or changes how something looks (a place, a room, a creature, a prop), including big story builds done at speed.
+- **Do:** open the pins that match that place first and build side by side with them. Then check the result against the same pins before it ships. Score quality against the FULL game's vision, strictly: a 9 means "90% of the way to the finished game", so never be generous.
+- **Proof:** Scape, 13 Dec 2026. Eps 4-21 were built for the story without the Pinterest references, although he had asked for them and been told they would be used. Only the first haven (built from the refs) reached the bar, and it shows even against its own walls. His words: "its like the obvious key thing u would do to build stuff. so thats a bit of a dumb miss". On scores: "if you rate it a 9...that means ur saying its 90% there".
