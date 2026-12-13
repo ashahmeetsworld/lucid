@@ -121,6 +121,13 @@
           "size": 22299682,
           "sha256": "b6adb754a18e64417e18ec5511ccbfdce1bad52e4afa367dca845faa83ee37f8",
           "notes": "Act 1 demo v0.35.2: jump menu by episode (1-8)"
+        },
+        {
+          "version": "0.35.3",
+          "path": "forge/platform/builds/scape/0.35.3/index.html",
+          "size": 22328537,
+          "sha256": "96af08750d5bb66abeff6630ec6a3d1e985caceab82a7be681d1d3b4135c5a3a",
+          "notes": "Act 1 demo v0.35.3: jump menu by episode 1-21"
         }
       ]
     },
