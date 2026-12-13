@@ -86,6 +86,13 @@
           "size": 22044408,
           "sha256": "d30882ce8cbe761564df8be9ef4dfd01e72905001a48727be08936ecf4b34788",
           "notes": "Act 1 demo v0.33 (art pass round 1 from his pins: port, Kindlewick, dungeons + enemies, outlands)"
+        },
+        {
+          "version": "0.34",
+          "path": "forge/platform/builds/scape/0.34/index.html",
+          "size": 22115489,
+          "sha256": "8f6a5db4ef6bfd1b85e984dd013cef22420c6e0c5d4ee0f749535bb22946c1c9",
+          "notes": "Act 1 demo v0.34 (Kindlewick v2 from his refs + safe spawn on Continue)"
         }
       ]
     },
