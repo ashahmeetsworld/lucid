@@ -1,10 +1,10 @@
-# Lucid Studio Book · QUALITY GATES · v1.2 (13 Dec 2026)
+# Lucid Studio Book · QUALITY GATES · v1.3 (13 Dec 2026)
 
 Every build, fix, art round or ship in every Lucid game runs through three gates: **Start · Middle · End**. Scape wrote it; Fatal Frenzy and every new game use it as is, swapping in their own refs, vision and locks.
 
 His words (13 Dec 2026, Scape): "things should start right just as much as they end right." "Design urself a way to stop fucking up and being more efficient with my usage to get the actual desired result I expect and ask for." The goal is the game's vision (Scape: `forge/games/scape/vision/cult-classic-vision-v1.0.md` + `Cult Classic Guide v1.0.pdf`; bar: "the player should leave feeling like they've lived a little life").
 
-It's built on the nine ways we miss (section 0), not on single bugs, so it also catches kinds of miss we haven't hit yet. And it learns: every new miss changes a check the same day (section 7).
+It's built on the nine ways we miss (section 0), not on single bugs, so it also catches kinds of miss we haven't hit yet. It learns: every new miss changes a check the same day (section 7). And it looks ahead: the risks in the next jobs are pre-empted before they start (section 8).
 
 Most failures are decided before the first line is built. So the Start gate is the heaviest, the Middle is short and cheap, and the End only confirms.
 
@@ -157,7 +157,25 @@ Gates written once go stale. So every miss makes them stronger, the same day, wi
 3. **Find the hole:** which gate should have caught it, and why didn't it? (Not asked, asked but skipped, or checked but too kindly.)
 4. **Close the hole:** change that check or add one, in this file. Add the miss to the table at the bottom. Bump the version, add a CHANGELOG line, log it in the game's status file.
 5. **Move it earlier:** a class that gets a second miss moves one gate earlier (end check becomes a middle check; middle becomes a start question).
-6. **Every reset** (usage reset or a new main thread): read the misses table first, then the job.
+6. **Every reset** (usage reset or a new main thread): read the misses log and the risks ahead first, then the job.
+
+## 8 · RISKS AHEAD · pre-empt, don't wait
+
+Don't wait for a miss. At the start of every work session, and every new milestone, update this list for the jobs coming next. A **first time** is the riskiest kind of job (first cutscene, first new act, first new system, first change to the platform or saves), so a first-time job gets a full pre-mortem and a reviewer on its card.
+
+### Scape · Saturday 19 Dec 2026 onwards (pre-mortem written 13 Dec)
+| Job coming | Likely miss (class) | Pre-empted by |
+|---|---|---|
+| Read his notes doc + everything sent while paused | A note in the project chat or a side thread missed; an older note overriding a later one (7) | Ledger first, every place read, the later note wins, count read back to him before building |
+| Dam and day 3 complaints | "Fixing" what was really stale jump saves; he said v0.35.2 "everything is feeling right again" (9, 5) | Re-check with him and on v0.35.2 from New Game before touching anything. Dam stays locked |
+| Jump menu eps 9-21 | Entries land in the wrong state, party or items; old saves break (3, 4) | Play every entry to its beat; save round trip; saves from v0.33 to v0.35.2 load |
+| Weld art round 4 + kfolk.js + kd3-draft.js | One module drops another (the save slots, the folk fix, the day 3 fix); helpers' files clash (5, 3) | Weld checklist in the round 4 README; run tslot, then the day 3 chain, then the phantom-prompt search after the weld |
+| Art rounds continuing (Kindlewick 6.5, port 6.5, outlands 6, dungeons 5) | Same failure again, polished not fixed; scores inflate; neighbouring walls left behind (2, 1, 3) | Pins per place pasted; after 2 rounds with no lift, change the approach; neighbours on the ripple list |
+| Booklet as a real walkthrough | Steps written from the code, not from play; it drifts out of date at the next ship (4, 3) | Write it while playing from New Game; it's on the ripple map for every story or map change |
+| Spirit embrace cutscene (Act 2, first cutscene) | Designed without him; dialogue shown to him; timing off; it doesn't "feel real af" (9, 6) | His calls on the card; no lines in chat; frame-timed playback at real speed; reviewer on the feeling |
+| Act 2 start (first new act) | Art standard drifts from Act 1's best; Act 1 saves don't carry over; new keys clash (1, 3, 4) | The first haven as the bar; save carry-over on the ripple map; key map check |
+| Pinterest board rework (pins sorted by place) | Pins misplaced by reading symbols, not scenes; new pins at the top missed (1) | Read as scenes (Playbook); re-read the whole board, newest first |
+| Speed as Act 1 fills up | Lag on his PC in busy havens (4) | Frame-rate target on cards that add load; measured in the busiest spot on the live build |
 
 ## Misses log · what got through, and the line that now stops it
 
