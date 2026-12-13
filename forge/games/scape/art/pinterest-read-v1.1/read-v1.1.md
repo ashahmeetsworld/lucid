@@ -88,3 +88,10 @@ Board `big-picture-board-v1.3.png`: sections 8-11 merged into one **8 · Dungeon
 - HIS order: ghostly + ethereal first (dungeon 1 and the night dangers) > dark + shadow > dreamy + celestial. "naturally there's just gonna be some blend between the 3".
 - HIS: each dungeon is themed with entities that fit it. Non-materiality gives each enemy its OWN ability (not all go through walls); each one has a nature and behaviour you learn by fighting it.
 - DRAFT (open): the order as a descent inward (the past and the lost > fear > the vast). His call.
+
+## Update · 13 Dec 2026 · 4 new pins (board now 154)
+Read from the public board. New pins sit at the top; numbering carries on from n88. Sections not re-sorted (he will allocate pins to havens and dungeons himself).
+- **n89** · a market lane at dusk: mossy timber stalls with lanterns, crates of goods, brick walls, cobbles. Haven market corner (Kindlewick / port).
+- **n90** · a crowded night market square: striped awnings, glowing stalls, lots of townsfolk, a brazier, trees with lights. A haven at night, full of life.
+- **n91** · a rainy town crossroads: brick shops, puddles, lamp posts, townsfolk in coats and hats, barrels and a cart. Town street density and weather.
+- **n92** · a golden-domed shrine at the end of a stone path in an overgrown, glowing ruin, light shafts from above. Dungeon heart or a sacred place.
