@@ -469,3 +469,13 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 
 ## 13 Dec 2026, ~6:20pm AEDT · v0.35.1 LIVE (no invisible people)
 - His catch: "Invisible people" ("Enter to talk" by the empty farm, no one there). Cause: the farmer is retired (farm empty) but his later quest's second talk spot was never tied to his visibility. Fix: kfolk.js (welded after kslot.js): every "to talk" spot standing on a person follows that person. Sweep over all 17 jump beats: the farmer was the only phantom. Real-key test tfolk.js + screenshot (scape/qa/v0.35.1/). Signpost layering checked: correct (boy behind it when north of the post, in front when south).
+
+## 13 Dec 2026, 6:30pm AEDT · Act 1 thread · PAUSED until Sat 3am (his call)
+- LIVE: v0.35, plus v0.35.1 from the side thread (kfolk).
+- Art round 4 is built but unwelded. Checkpoint: demo/v0.29-src/round4-unwelded/.
+- Reviewer scores on v0.35: Kindlewick 6.5, port 6.5, outlands 6, dungeons 5.
+- His notes for Saturday's ledger:
+  - The dam fight feels different and didn't hit like the first time (it was LOCKED: diff it against v0.32.1).
+  - The day 3 quests are confusing and he can't finish day 3 (findings: notes/day3-clarity-findings.md; fix kd3-draft.js).
+  - Glitches remain that QA should have caught.
+  - The booklet must work as a step-by-step walkthrough.
