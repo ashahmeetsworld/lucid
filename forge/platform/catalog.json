@@ -114,6 +114,13 @@
           "size": 22287860,
           "sha256": "4c8f89acf77abb15fe7c99cfeaa9d5e8465b28f689afa00b72318bd57255b693",
           "notes": "Act 1 demo v0.35.1: no invisible people"
+        },
+        {
+          "version": "0.35.2",
+          "path": "forge/platform/builds/scape/0.35.2/index.html",
+          "size": 22299682,
+          "sha256": "b6adb754a18e64417e18ec5511ccbfdce1bad52e4afa367dca845faa83ee37f8",
+          "notes": "Act 1 demo v0.35.2: jump menu by episode (1-8)"
         }
       ]
     },
