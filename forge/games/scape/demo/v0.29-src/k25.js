@@ -31,11 +31,16 @@ const pole25ok = (x, y) => !KW25.places.some(([k, px, py]) => Math.abs(px - x) <
 const LCOL25 = ['#e8503a', '#f2b84b', '#e8783a', '#d8c060', '#c85a8a'];
 function str25Draw(s) { const [x0, y, x1, sag, sd] = s, n = chNight(), fair = !!K25().fair25, top = y - 30, dk = h => n18Warm(h, 0) && (n > .2 ? nDim25(h, n) : h);
   if (s.p0 === undefined) { s.p0 = pole25ok(x0, y); s.p1 = pole25ok(x1, y); }
-  for (const [px, ok] of [[x0, s.p0], [x1, s.p1]]) if (ok) { g.fillStyle = dk('#3a2a1e'); g.fillRect(px, top, 2, 31); g.fillStyle = dk('#7a5a3a'); g.fillRect(px, top, 1, 30); }
+  for (const [px, ok] of [[x0, s.p0], [x1, s.p1]]) if (ok) { g.fillStyle = 'rgba(20,14,40,.25)'; g.fillRect(px - 1, y, 5, 2); g.fillStyle = dk('#4e4840'); g.fillRect(px - 1, y - 2, 4, 3); g.fillStyle = dk('#8e8474'); g.fillRect(px - 1, y - 2, 4, 1);   // a stone foot
+    g.fillStyle = dk('#2e2e38'); g.fillRect(px, top, 2, 30); g.fillStyle = dk('#6a6a78'); g.fillRect(px, top, 1, 29); g.fillStyle = dk('#2e2e38'); g.fillRect(px - 1, top - 2, 4, 2); g.fillStyle = dk('#d8a040'); g.fillRect(px, top - 4, 2, 2); }   // an iron pole, a brass finial
   const N = Math.max(3, Math.round((x1 - x0) / 13)), P = i => { const t = i / N; return [Math.round(x0 + 1 + (x1 - x0) * t), Math.round(top + 2 + Math.sin(t * Math.PI) * sag)]; };
-  g.fillStyle = dk('#4a3a2a'); for (let i = 0; i < N * 4; i++) { const t = i / (N * 4); g.fillRect(Math.round(x0 + 1 + (x1 - x0) * t), Math.round(top + 2 + Math.sin(t * Math.PI) * sag), 1, 1); }
+  g.fillStyle = dk('#2a2026'); for (let i = 0; i < N * 4; i++) { const t = i / (N * 4); g.fillRect(Math.round(x0 + 1 + (x1 - x0) * t), Math.round(top + 2 + Math.sin(t * Math.PI) * sag), 1, 1); }
   for (let i = 1; i < N; i++) { const [lx, ly] = P(i), gone = !fair && n > .5 && (sd + i) % 4 === 0; if (gone) { g.fillStyle = '#4a3a2a'; g.fillRect(lx, ly, 1, 2); continue; }   // an empty hook
-    const c = LCOL25[(sd + i) % LCOL25.length]; g.fillStyle = '#2a1a14'; g.fillRect(lx - 2, ly + 1, 5, 6); g.fillStyle = c; g.fillRect(lx - 1, ly + 2, 3, 4); g.fillStyle = '#fff0c0'; g.fillRect(lx, ly + 3, 1, 2);
+    const c = LCOL25[(sd + i) % LCOL25.length], lit = n > .25, cc = lit ? c : dk(c), Y = ly + 1;   // a round paper lantern: a cap, a ribbed belly lit from inside, a tassel
+    g.fillStyle = dk('#2a2026'); g.fillRect(lx, Y, 1, 1); g.fillRect(lx - 1, Y + 1, 3, 1);
+    g.fillStyle = cc; g.fillRect(lx - 1, Y + 2, 3, 1); g.fillRect(lx - 2, Y + 3, 5, 3); g.fillRect(lx - 1, Y + 6, 3, 1);
+    g.fillStyle = lit ? '#fff0c0' : dk('#f4e6c8'); g.fillRect(lx - 1, Y + 3, 1, 2); if (lit) { g.fillStyle = '#ffe6a0'; g.fillRect(lx, Y + 3, 1, 2); }
+    g.fillStyle = 'rgba(40,16,20,.35)'; g.fillRect(lx - 2, Y + 4, 5, 1); g.fillStyle = dk('#2a2026'); g.fillRect(lx - 1, Y + 7, 3, 1); g.fillStyle = cc; g.fillRect(lx, Y + 8, 1, 2);
     if (n > .25) { g.save(); g.globalCompositeOperation = 'lighter'; glow(lx, ly + 4, 9, 'rgba(255,190,110,A)', .35 * n); g.restore(); } } }
 // ---- EP 13: the walking lanterns + the lamplighter ----------------------------------------------------------------------------
 const LW25 = {list: [], carry: 0, said: 0};

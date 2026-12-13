@@ -39,17 +39,23 @@ const WITCH44 = {x: 160, y: 116};
 Object.assign(ROLES, {chand44: 'Chandler', watch44: 'Watch'});
 
 // ---- the rooms (painted once, by hand) ------------------------------------------------------------------------------------------------
+// v0.33: the cellars' stone, his dungeon pins' teal-grey (p44, p48), in place of the plain grey-brown
+const ST44 = ['#121c22', '#1e3036', '#2c4646', '#3e6060', '#5a807a'];
 function arch44(R, x0, x1, warm) { const {P} = R; const w = x1 - x0;
-  P(x0 - 4, 10, w + 8, 56, RW.stone[2]); P(x0 - 4, 10, w + 8, 1, RW.stone[4]);
-  for (let i = 0; i < 5; i++) P(x0 - 4 + i * ((w + 8) / 5 | 0), 10, 1, 4, RW.stone[1]);
+  P(x0 - 4, 10, w + 8, 56, ST44[2]); P(x0 - 4, 10, w + 8, 1, ST44[4]);
+  for (let i = 0; i < 5; i++) P(x0 - 4 + i * ((w + 8) / 5 | 0), 10, 1, 4, ST44[1]);
   P(x0, 16, w, 50, '#07060b'); P(x0 + 2, 14, w - 4, 2, '#07060b');
-  P(x0 - 4, 16, 4, 50, RW.stone[3]); P(x0 - 4, 16, 1, 50, RW.stone[4]); P(x1, 16, 4, 50, RW.stone[1]);
+  P(x0 - 4, 16, 4, 50, ST44[3]); P(x0 - 4, 16, 1, 50, ST44[4]); P(x1, 16, 4, 50, ST44[1]);
   if (warm) { P(x0 + 6, 52, w - 12, 12, '#120c0c'); P(x0 + 10, 40, 4, 1, '#1e1410'); }                    // a step down, nothing more: it's the light that does it
   else { P(x0 + 4, 56, w - 8, 8, '#0a0a10'); P(x0 + 4, 56, w - 8, 1, '#24222e'); } }
-function cellar44(nm, paint, opt) { r17Make(nm, R => { const {P} = R; r17Walls(R, 16, 304, 64, RW.stone, 'stone'); r17Floor(R, 16, 304, 65, 170, RW.stone, 'flags');
-  for (let i = 0; i < 40; i++) { const x = 20 + ((i * 73) % 280), y = 70 + ((i * 41) % 96); P(x, y, 2, 1, i % 3 ? '#3a3240' : '#5a5060'); }    // grit
-  for (let x = 20; x < 300; x += 9) P(x, 60 + ((x * 7) % 4), 1, 4, '#3a3a2e');                                                                         // damp line along the foot of the wall
-  paint(R); r17Exit(R, 146, 174, 170, RW.stone); }, Object.assign({entry: [160, 158], exit: {x0: 146, x1: 174, y0: 168, y1: 180}, lights: []}, opt || {})); }
+function cellar44(nm, paint, opt) { r17Make(nm, R => { const {P} = R; r17Walls(R, 16, 304, 64, ST44, 'stone'); r17Floor(R, 16, 304, 65, 170, ST44, 'flags');
+  for (let i = 0; i < 40; i++) { const x = 20 + ((i * 73) % 280), y = 70 + ((i * 41) % 96); P(x, y, 2, 1, i % 3 ? '#243a3c' : '#3e5c5a'); }    // grit
+  for (let x = 20; x < 300; x += 9) P(x, 60 + ((x * 7) % 4), 1, 4, '#1e3a34');                                                                         // damp line along the foot of the wall
+  // v0.33 (p44, p48, n87): old teal dungeon stone, moss in the joints, a drain arch low in the wall either end with a thread of water
+  for (let i = 0; i < 26; i++) { const mx = 20 + ((i * 53) % 280), my = 18 + ((i * 29) % 44); P(mx, my, 2 + (i % 3), 1, i % 2 ? '#3a6a4a' : '#2a5040'); if (i % 3 === 0) P(mx + 1, my + 1, 1, 2, '#2a5040'); }
+  for (const dx of [22, 286]) { P(dx, 38, 12, 22, ST44[0]); P(dx + 1, 40, 10, 18, '#06080c'); P(dx, 37, 12, 2, ST44[4]); P(dx - 1, 39, 1, 21, ST44[3]); P(dx + 12, 39, 1, 21, ST44[1]);
+    for (let k = 0; k < 4; k++) P(dx + 2 + k * 3, 40, 1, 18, '#3a4a50'); P(dx + 1, 49, 10, 1, '#3a4a50'); P(dx + 5, 58, 2, 8, '#5a9ab0'); P(dx + 5, 58, 1, 8, '#a8e0f0'); P(dx + 2, 66, 8, 2, '#2a4a5a'); P(dx + 3, 66, 6, 1, '#6aa8c0'); }
+  paint(R); r17Exit(R, 146, 174, 170, ST44); }, Object.assign({entry: [160, 158], exit: {x0: 146, x1: 174, y0: 168, y1: 180}, lights: []}, opt || {})); }
 // u44a: the wax cellar under the chandlers. Blocks of wax stacked on pallets, candle boxes, a hoist hook. Stair up behind (the exit).
 cellar44('u44a', R => { const {P} = R; arch44(R, 52, 84, 1); arch44(R, 236, 268, 0);
   for (const [x, y] of [[112, 30], [168, 30]]) { P(x, y, 40, 30, '#3a3028'); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { P(x + 1 + c * 10, y + 1 + r * 7, 9, 6, '#d8c890'); P(x + 1 + c * 10, y + 1 + r * 7, 9, 1, '#f0e4b0'); P(x + 1 + c * 10, y + 6 + r * 7, 9, 1, '#a89860'); } }
@@ -65,10 +71,10 @@ cellar44('u44b', R => { const {P} = R; arch44(R, 52, 84, 0); arch44(R, 236, 268,
 // u44c: the smugglers' stair: a cut stone passage; in the middle of the back wall a tunnel mouth with a rusted gate, going off east
 cellar44('u44c', R => { const {P} = R; arch44(R, 52, 84, 1);
   // the stair down (the cold way): steps going down into the right-hand wall
-  P(232, 14, 40, 52, '#06050a'); for (let i = 0; i < 6; i++) { P(234 + i * 2, 30 + i * 6, 36 - i * 4, 5, RW.stone[2 - (i % 2)]); P(234 + i * 2, 30 + i * 6, 36 - i * 4, 1, RW.stone[3]); } P(228, 12, 48, 3, RW.stone[3]);
+  P(232, 14, 40, 52, '#06050a'); for (let i = 0; i < 6; i++) { P(234 + i * 2, 30 + i * 6, 36 - i * 4, 5, ST44[2 - (i % 2)]); P(234 + i * 2, 30 + i * 6, 36 - i * 4, 1, ST44[3]); } P(228, 12, 48, 3, ST44[3]);
   // the smugglers' tunnel: low, round-topped, a gate of rusted bars, old rope, a painted arrow pointing on into it
   for (let y = 22; y < 64; y++) { const hw = y < 32 ? Math.round(Math.sqrt(Math.max(0, 100 - (32 - y) ** 2)) * 2.2) : 22; P(160 - hw, y, hw * 2, 1, '#050408'); }
-  P(136, 20, 48, 2, RW.stone[4]); for (let x = 140; x < 182; x += 6) { P(x, 24, 2, 40, '#6a3a24'); P(x, 24, 1, 40, '#9a5a34'); } P(138, 34, 46, 2, '#6a3a24'); P(138, 52, 46, 2, '#6a3a24');
+  P(136, 20, 48, 2, ST44[4]); for (let x = 140; x < 182; x += 6) { P(x, 24, 2, 40, '#6a3a24'); P(x, 24, 1, 40, '#9a5a34'); } P(138, 34, 46, 2, '#6a3a24'); P(138, 52, 46, 2, '#6a3a24');
   P(188, 34, 14, 3, '#c8c0a0'); P(200, 32, 3, 7, '#c8c0a0');                                                                                              // the arrow, whitewash, pointing east
   for (let i = 0; i < 9; i++) P(110 + i * 3, 40 + Math.round(Math.sin(i) * 2), 3, 2, '#8a7a56');                                                         // rope
   r17Box(R, 104, 70, 22, 12, 8, RW.wood, {free: false}); P(108, 64, 14, 3, '#2a2a2a');                                                                    // a crate with a stencil
@@ -80,7 +86,7 @@ cellar44('u44d', R => { const {P, q} = R;
   for (let y = 90; y < 122; y++) for (let x = 124; x < 197; x++) { const e = ((x - 160) / 36) ** 2 + ((y - 106) / 15) ** 2; if (e > 1) continue; q.fillStyle = e > .8 ? '#1a1620' : '#040306'; q.fillRect(x, y, 1, 1); }
   for (let y = 120; y < 138; y++) for (let x = 196; x < 244; x++) { const e = ((x - 220) / 24) ** 2 + ((y - 129) / 8) ** 2; if (e > 1) continue; q.fillStyle = e > .75 ? '#2a2a32' : (x + y) % 7 === 0 ? '#5a5a66' : '#3e3e48'; q.fillRect(x, y, 1, 1); }
   for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; P(220 + Math.cos(a) * 17, 129 + Math.sin(a) * 5, 2, 1, '#8a8a96'); }                         // the little stones, cut in the iron
-  for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283; P(160 + Math.cos(a) * 46, 106 + Math.sin(a) * 20, 3, 2, RW.stone[3]); } });
+  for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283; P(160 + Math.cos(a) * 46, 106 + Math.sin(a) * 20, 3, 2, ST44[3]); } });
 // u44k: her kitchen. Exactly. (and its bare twin, crossfaded in when it's over)
 r17Make('u44k', R => { const {P} = R; r17Walls(R, 16, 304, 64, RW.plaster, 'plaster');
   P(16, 52, 288, 12, '#c8b48a'); P(16, 52, 288, 1, '#e8d8b0');                                                                                            // the dado
@@ -294,22 +300,20 @@ function enter44(from) { F44.pt = 0; F44.list = []; F44.patches = []; F44.enc = 
 // ---- drawing ---------------------------------------------------------------------------------------------------------------------------------
 function ghostA44(c) { return (c.flash > 0 ? 1 : .78) * (.85 + .15 * Math.sin(anim * 5 + c.ph)); }
 function drawFoe44(c, faint) { if (!c || !c.k) return; const x = Math.round(c.x), y = Math.round(c.y), a0 = g.globalAlpha, al = ghostA44(c) * (faint || 1); g.globalAlpha = a0 * al;
-  if (c.k === 'moth') { const f = Math.sin(anim * 30 + c.ph) > 0, yy = y - 12 + Math.round(Math.sin(anim * 6 + c.ph) * 2);
-    g.fillStyle = '#e8e4f4'; if (f) { g.fillRect(x - 4, yy - 2, 3, 3); g.fillRect(x + 2, yy - 2, 3, 3); } else { g.fillRect(x - 5, yy, 4, 2); g.fillRect(x + 2, yy, 4, 2); }
-    g.fillStyle = '#9a96b0'; g.fillRect(x - 1, yy - 1, 2, 4); if (!faint) glow(x, yy, 9, 'rgba(230,226,255,A)', .2); }
-  else if (c.k === 'steam') { const w = c.st === 'wind' ? 1 + .3 * Math.sin(anim * 30) : 1;
-    for (let i = 0; i < 4; i++) { const r = (6 - i) * w, yy = y - 4 - i * 6, xx = x + Math.round(Math.sin(anim * 4 + i + c.ph) * 2);
-      g.fillStyle = i % 2 ? 'rgba(236,240,248,.8)' : 'rgba(210,218,232,.8)'; g.beginPath(); g.ellipse(xx, yy, r, r * .7, 0, 0, 7); g.fill(); }
-    g.strokeStyle = 'rgba(236,240,248,.7)'; g.beginPath(); g.arc(x + 4, y - 30, 4, Math.PI, Math.PI * 2.4); g.stroke();
-    g.fillStyle = '#4a4a6a'; g.fillRect(x - 3, y - 17, 1, 2); g.fillRect(x + 2, y - 17, 1, 2); }
+  // v0.33 (dungeons-v1): moth = n21's white winged one with the eye; steam = n28's screaming one, in kettle steam; coat = n28's drape with one eye
+  const fl44 = c.flash > 0 ? .8 : 0, fp = hero.x < c.x;
+  if (c.k === 'moth') { const f = Math.sin(anim * 30 + c.ph) > 0 ? 0 : 1, yy = y - 8 + Math.round(Math.sin(anim * 6 + c.ph) * 2);
+    if (!faint) glow(x, yy - 5, 10, 'rgba(230,226,255,A)', .18); spxDraw22('moth', f, x, yy, fl44, false); }
+  else if (c.k === 'steam') { const f = c.st === 'wind' ? 2 : Math.floor(anim * 4 + c.ph) % 2, sh = c.st === 'wind' ? Math.round(Math.sin(anim * 40)) : 0;
+    spxDraw22('steam', f, x + sh, y - 2 + Math.round(Math.sin(anim * 3 + c.ph) * 1.5), fl44, fp);
+    if (c.st === 'wind') { g.fillStyle = 'rgba(236,240,248,.8)'; for (let i = 0; i < 3; i++) { const k = (anim * 3 + i / 3) % 1; g.fillRect(Math.round(x - 1 + Math.sin(i * 2 + anim * 9) * 3), Math.round(y - 22 - k * 10), 2, 2); } } }
   else if (c.k === 'coat') { const open = c.st === 'hold' ? 1 : c.st === 'close' ? 0 : c.st === 'spent' ? .2 : 0, sag = c.st === 'spent' ? 3 : 0, bob = Math.round(Math.sin(anim * 2 + c.ph) * 2);
     const yy = y - 30 + bob + sag; g.fillStyle = '#7a7486'; g.fillRect(x - 1, yy - 6, 2, 4); g.fillRect(x - 5, yy - 3, 10, 1);   // the hanger
-    g.fillStyle = 'rgba(200,170,190,.85)'; g.fillRect(x - 7, yy - 2, 14, 24); g.fillStyle = 'rgba(170,140,166,.85)'; g.fillRect(x - 1, yy, 2, 22); g.fillStyle = 'rgba(232,210,222,.9)'; g.fillRect(x - 7, yy - 2, 14, 2);
-    g.fillStyle = '#efe6d8'; for (let i = 0; i < 4; i++) g.fillRect(x + 1, yy + 3 + i * 5, 1, 1);
-    g.fillStyle = 'rgba(200,170,190,.85)'; const ax = Math.round(8 + 10 * open); g.fillRect(x - ax - 3, yy + Math.round(4 - 6 * open), 4, 16 - Math.round(8 * open)); g.fillRect(x + ax - 1, yy + Math.round(4 - 6 * open), 4, 16 - Math.round(8 * open));
-    g.fillStyle = 'rgba(150,120,150,.6)'; for (let i = 0; i < 7; i++) g.fillRect(x - 7 + i * 2, yy + 22, 1, 2 + (i % 2)); }
+    const ax = Math.round(9 + 10 * open), ay = yy + Math.round(4 - 6 * open), ah = 15 - Math.round(7 * open);
+    for (const sd of [-1, 1]) { const sx = sd < 0 ? x - ax - 3 : x + ax - 1; g.fillStyle = '#2c1448'; g.fillRect(sx - 1, ay - 1, 6, ah + 2); g.fillStyle = '#a676e0'; g.fillRect(sx, ay, 4, ah); g.fillStyle = '#6a40b0'; g.fillRect(sx + (sd < 0 ? 0 : 3), ay, 1, ah); g.fillStyle = '#1a0e1e'; g.fillRect(sx + 1, ay + ah - 2, 2, 2); }
+    spxDraw22('coat', Math.floor(anim * 3 + c.ph) % 2, x, yy + 22, c.st === 'spent' ? .15 : fl44, false); }
   else if (c.k === 'hearth') { const o = c.st === 'open', hot = c.st === 'glow' || c.st === 'burst', s = Math.sin(anim * 3) * 1.5, X = x - 40, Y = y - 64 + Math.round(s);
-    const R = (rx, ry, w, h, col) => { g.fillStyle = col; g.fillRect(X + rx, Y + ry, w, h); }, OL = '#2a1e30', L = '#c8c0d0', M = '#9a90aa', D = '#5a5068', HI = '#e4dcec';
+    const R = (rx, ry, w, h, col) => { g.fillStyle = col; g.fillRect(X + rx, Y + ry, w, h); }, OL = '#1c1416', L = '#b8b2a8', M = '#8a847a', D = '#544c48', HI = '#e2ded6';   // v0.33: n28's grey candle-ghost tones
     g.fillStyle = 'rgba(16,10,30,.30)'; g.beginPath(); g.ellipse(x, y + 1, 42, 7, 0, 0, 7); g.fill();                                  // ground shadow
     // the flue: a round pipe going up out of the hob, three tones, outlined
     R(29, -42, 16, 32, OL); R(30, -41, 14, 30, M); R(30, -41, 3, 30, L); R(40, -41, 4, 30, D); R(28, -44, 18, 4, OL); R(29, -43, 16, 2, HI);
@@ -331,7 +335,15 @@ function drawFoe44(c, faint) { if (!c || !c.k) return; const x = Math.round(c.x)
     if (o) { R(44, 25, 28, 4, D); R(44, 25, 28, 1, L); R(44, 29, 28, 24, '#0a0814'); R(45, 30, 26, 1, '#e07a40'); R(44, 30, 1, 23, '#a04a30'); R(71, 30, 1, 23, '#a04a30'); glow(X + 58, Y + 44, 18, 'rgba(255,140,60,A)', .25); }
     else { R(44, 25, 28, 28, '#3a3048'); R(44, 25, 28, 1, '#d08a5a'); R(44, 25, 1, 28, '#d08a5a'); R(46, 27, 24, 24, '#2e2640'); R(48, 29, 20, 1, D); R(50, 31, 16, 2, L); R(50, 33, 16, 1, OL); }
     // feet
-    for (const fx of [6, 66]) { R(fx, 64, 8, 5, OL); R(fx + 1, 64, 6, 3, D); } }
+    // v0.33 (n28, the grey one with the lit dome): no feet, a torn grey sheet hangs off it to the floor; ragged arms out; a flame on the flue
+    for (let i = 0; i < 20; i++) { const hx = 2 + i * 4, len = 6 + ((i * 7) % 5) + Math.round(Math.sin(anim * 3 + i) * 1.5); R(hx - 1, 62, 5, len + 1, OL); R(hx, 62, 3, len, i % 3 ? M : D); if (i % 4 === 1) R(hx + 1, 64, 1, len - 3, '#2a1e1e'); }
+    for (let i = 0; i < 9; i++) R(6 + ((i * 29) % 66), 10 + ((i * 17) % 44), 2 + (i % 2), 3 + (i % 3), '#3a2a28');
+    for (const sd of [-1, 1]) { const wv = Math.round(Math.sin(anim * 2.4 + sd) * 2), bx = sd < 0 ? -14 : 80;
+      R(bx, 8 + wv, 14, 6, OL); R(bx + 1, 9 + wv, 12, 4, M); R(bx + 1, 9 + wv, 12, 1, L);
+      for (let f = 0; f < 4; f++) R(sd < 0 ? bx - 2 + f * 3 : bx + 4 + f * 3, 13 + wv, 2, 5 + (f % 2) * 2, f % 2 ? D : M); }
+    const ff = Math.floor(anim * 8) % 3; R(33, -52 - ff, 8, 8 + ff, '#e8742c'); R(35, -56 - ff, 4, 6, '#ffb050'); R(36, -50, 2, 4, '#fff0b0'); R(37, -60 - ff, 2, 3, '#ff5a3a');
+    glow(X + 37, Y - 50, 16, 'rgba(255,150,70,A)', .3);
+    if (o) { R(45, 30, 26, 3, '#e8e0d0'); for (let i = 0; i < 6; i++) R(46 + i * 4, 33, 2, 3, '#e8e0d0'); R(45, 49, 26, 3, '#e8e0d0'); for (let i = 0; i < 6; i++) R(48 + i * 4, 46, 2, 3, '#e8e0d0'); } }
   if (c.pin > 0) { g.strokeStyle = 'rgba(140,200,255,.8)'; g.beginPath(); g.ellipse(x, y - 2, 10, 4, 0, 0, 7); g.stroke(); }
   g.globalAlpha = a0; }
 function drawFx44() {

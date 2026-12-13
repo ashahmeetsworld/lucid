@@ -217,6 +217,9 @@ function kwPaint(mk) {
     for (const [x, w, h, R] of [[6, 5, 6, CR], [12, 4, 4, WX], [18, 5, 7, RD], [31, 4, 5, CR], [36, 6, 4, WX]]) S.rect(x, 30 - h, w, h, (i, j) => j === 0 ? R[0] : i === 0 ? R[0] : i === w - 1 ? R[2] : R[1]);
     S.rect(25, 24, 3, 6, (i) => i ? CR[1] : CR[0]); S.px(26, 23, '#3a2418'); flame(S, 26, 21);
     S.rect(42, 26, 4, 4, (i, j) => j === 0 ? '#c8d8dc' : '#8aa4b0');                              // a jug of oil
+    for (const bx of [5, 40]) { S.px(bx + 1, 15, '#3a2418'); for (let k = 0; k < 4; k++) S.rect(bx + k, 16, 1, 6 - (k % 2), (i, j) => j === 5 - (k % 2) ? CR[2] : k === 0 ? CR[0] : (k === 2 ? RD[1] : CR[1])); }   // bundles hung from the awning
+    for (let x = 0; x < 50; x += 4) { S.px(x + 1, 15, '#000001'); S.px(x + 2, 15, (x >> 2) % 2 ? '#8a3418' : '#b8a47a'); }
+    S.rect(1, 42, 4, 3, (i, j) => j === 0 ? '#d4865a' : '#94502e'); S.px(2, 41, '#6ea456'); S.px(3, 40, '#e8506a'); S.px(1, 40, '#4a7e44');
   }, {o: '#3e2418', b: [[[-23, -2], [23, -2], [23, -14], [-23, -14]]], s: ['blob', 0, 0, 24, 2]});
 
   // ================= BURNED =========================================================================================
@@ -600,4 +603,397 @@ function curtain40Draw(x, y) { const n = chNight(); if (n < .45) return; const k
   g.save(); glow(x - 17, y - 20, 16, 'rgba(230,60,70,A)', .32 * k * fl); glow(x + 3, y - 2, 12, 'rgba(220,50,60,A)', .18 * k * fl); g.restore(); }
 { const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { vw(items_, a, b, t, n); if (scene !== 'wild' || !story.s17 || !kw40() || chNight() < .45) return;
     for (const [x, y] of KW40.low) if (Math.abs(x - hero.x) < 460 && Math.abs(y - hero.y) < 370) items_.push({x, y: y + .5, hw: 26, hh: 52, d: () => curtain40Draw(x, y)}); }; }
+// =====================================================================================================================================
+// KINDLEWICK v1 LOOK (k40.js). Redrawn from the haven pins (board section 5 + rooms inside): p9 (stone-and-timber shopfronts, slate
+// roofs, striped awnings, fan cobbles, potted topiary, picture signs), n69 (the dark village: one lit window, lamp pools), n56 (red
+// brick, arched windows, ivy), n79 (a hanging picture sign in ivy), p22 (the night square: dark ground, warm stalls, lantern strings),
+// p19 (cobbled forecourt, lamp posts, flower beds), p45/p46 (dense lanes, a lane between yards). Same footprints, doors and anchors as
+// the old city sprites (collision unchanged), so every story spot and path stays where it was.
+//   Ground: one painted canvas (day + night copy) laid under everything in the walls, drawn before the shadow pass.
+//   Buildings, walls, towers, gates: the old atlas sprites are re-skinned in the town (wlSpr), painted once per key and style.
+//   Night: windows go dark except one in a few; lit glass, lamp posts, hooks and the stage throw warm pools on the ground.
+// =====================================================================================================================================
+const KWV = {x0: 3860, y0: 60, x1: 5260, y1: 1620};
+const kwvIn = (x, y) => x >= KWV.x0 - 40 && x <= KWV.x1 + 40 && y >= KWV.y0 - 40 && y <= KWV.y1 + 90;
+const kwvH = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const kwvRgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const kwvHex = c => '#' + c.map(v => Math.max(0, Math.min(255, v | 0)).toString(16).padStart(2, '0')).join('');
+const kwvDk = (h, k) => kwvHex(kwvRgb(h).map(v => v * k));
+// glass: dark by day; the same pixels light warm at night (only in the windows that are lit)
+const KWG = ['#2e3850', '#46587a', '#7e94b6'], KWG_LIT = {'#2e3850': '#d88a38', '#46587a': '#ffc468', '#7e94b6': '#fff0b8'};
+const ARTV = {};
+function kwvMk(name, w, h, ax, ay, fn, oc) {
+  const buf = new Array(w * h).fill(null);
+  const S = {w, h, px(x, y, c) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < w && y < h) buf[y * w + x] = c || null; },
+    get(x, y) { return x >= 0 && y >= 0 && x < w && y < h ? buf[y * w + x] : null; },
+    rect(x, y, ww, hh, c) { for (let j = 0; j < hh; j++) for (let i = 0; i < ww; i++) S.px(x + i, y + j, typeof c === 'function' ? c(i, j) : c); },
+    line(x0, y0, x1, y1, c) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) S.px(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, c); },
+    ell(ex, ey, rx, ry, c) { for (let y = Math.floor(ey - ry); y <= ey + ry; y++) for (let x = Math.floor(ex - rx); x <= ex + rx; x++) if (((x + .5 - ex) / rx) ** 2 + ((y + .5 - ey) / ry) ** 2 <= 1) S.px(x, y, typeof c === 'function' ? c(x, y) : c); }};
+  try { fn(S); } catch (e) { console.warn('kwv paint', name, e); }
+  if (oc) { const add = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!buf[y * w + x] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const q = S.get(x + dx, y + dy); return q && q !== '#000001'; })) add.push(y * w + x); for (const i of add) buf[i] = oc; }
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c1 = cv.getContext('2d');
+  const gv = document.createElement('canvas'); gv.width = w; gv.height = h; const c2 = gv.getContext('2d'); let ng = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = buf[y * w + x]; if (!c || c === '#000001') continue; c1.fillStyle = c; c1.fillRect(x, y, 1, 1);
+    const L = KWG_LIT[c] || (KW_GLOW.includes(c) ? c : null); if (L) { c2.fillStyle = L; c2.fillRect(x, y, 1, 1); ng++; } }
+  return ARTV[name] = {cv, gv: ng ? gv : null, ax, ay, w, h}; }
+// ---- palettes (light > dark) -------------------------------------------------------------------------------------------------------
+const KWP = {
+  honey: ['#f2dca6', '#e0c286', '#c8a468', '#a6824e', '#7c5c38'],          // honey sandstone (the wax town's own stone)
+  stone: ['#c8beac', '#aca290', '#8e8474', '#6e665a', '#4e4840'],          // p9's warm grey rubble
+  plaster: ['#f6ecd2', '#e8dab8', '#cebc96', '#a8966e', '#7c6c4e'],        // limewash between the timbers
+  brick: ['#d27058', '#b4543e', '#92402f', '#6c2e24', '#4a2018'],          // n56's red brick
+  plank: ['#a8784e', '#8c603e', '#6e4a30', '#523624', '#3a2618'],
+  rose: ['#e8b4a8', '#d4968a', '#b8786e', '#945a54', '#6e3e3c'],           // the Low Lanes' rose plaster
+  slate: ['#9cb0c4', '#7a90a8', '#5c7088', '#44546a', '#2e3a4c'],          // p9 blue slate
+  tile: ['#f09a66', '#d6784a', '#b45c38', '#8e4430', '#642e22'],           // terracotta
+  plum: ['#8a7898', '#6c5a7c', '#524462', '#3c3248', '#282034'],           // n69 / p22 dusk slate
+  moss: ['#8aa070', '#6c845a', '#566a48', '#405038', '#2c3828'],           // old mossed tile
+  timber: ['#7a5236', '#5e3c28', '#462c1e'], iron: ['#6a6a78', '#4a4a56', '#2e2e38'], brass: ['#f4d070', '#d8a040', '#a87428'],
+  leaf: ['#9cc870', '#6ea456', '#4a7e44', '#2e5a36', '#1e3e2a'], flower: ['#e8506a', '#f4c040', '#f4f0e0', '#e87aa8', '#b06ad8', '#f08040']};
+// ---- painters -----------------------------------------------------------------------------------------------------------------------
+function kwvWall(S, x, y, w, h, kind, P, seed) {
+  const R = (a, b) => kwvH(a + seed * 7, b, seed);
+  if (kind === 'honey' || kind === 'stone') { const ch = kind === 'honey' ? 5 : 4;
+    S.rect(x, y, w, h, (i, j) => { const row = Math.floor(j / ch), r = j % ch, off = (row * 5) % 11, bw = kind === 'honey' ? 11 : 7 + (row % 3), k = Math.floor((i + off) / bw), ii = (i + off) % bw;
+      if (r === ch - 1 || ii === bw - 1) return P[3]; const v = R(k, row); const base = v < .18 ? P[0] : v < .62 ? P[1] : v < .9 ? P[2] : P[3];
+      if (r === 0 && ii < bw - 2) return v < .5 ? P[0] : P[1]; if (ii === 0) return P[1]; return base; }); }
+  else if (kind === 'brick') S.rect(x, y, w, h, (i, j) => { const row = j >> 2, r = j & 3, off = (row % 2) * 4, ii = (i + off) % 8; if (r === 3 || ii === 7) return P[3]; const v = R((i + off) >> 3, row); if (r === 0) return v < .3 ? P[0] : P[1]; return v < .15 ? P[0] : v < .7 ? P[1] : P[2]; });
+  else if (kind === 'plank') S.rect(x, y, w, h, (i, j) => i % 5 === 4 ? P[4] : i % 5 === 0 ? P[1] : (R(i / 5 | 0, j >> 3) < .2 ? P[3] : P[2]));
+  else S.rect(x, y, w, h, (i, j) => { const v = R(i >> 1, j >> 1); return v < .06 ? P[2] : v < .5 ? P[1] : P[0]; }); }
+// a pane: frame, glass (lights at night), mullion and transom, a sill; options: arch top, shutters, a flower box, goods behind
+function kwvPane(S, x, y, w, h, o = {}) {
+  const F = o.frame || '#4a3226'; S.rect(x - 1, y - 1, w + 2, h + 2, F);
+  if (o.arch) { for (let i = 0; i < w + 2; i++) { const d = Math.abs(i - (w + 1) / 2) / ((w + 2) / 2); const up = Math.round(Math.sqrt(Math.max(0, 1 - d * d)) * (w >> 1)); for (let k = 1; k <= up; k++) S.px(x - 1 + i, y - 1 - k, k === up ? F : (i === 0 || i === w + 1) ? F : k > up - 2 && i > 1 && i < w ? KWG[0] : KWG[1]); } }
+  S.rect(x, y, w, h, (i, j) => j === 0 ? KWG[0] : (i + j) % 7 === 0 && j < h - 1 ? KWG[2] : j < 2 ? KWG[0] : KWG[1]);
+  S.px(x + 1, y + 1, KWG[2]); S.px(x + 2, y + 1, KWG[2]); S.px(x + 1, y + 2, KWG[2]);
+  if (w > 5) S.rect(x + (w >> 1), y, 1, h, F); if (h > 7) S.rect(x, y + (h >> 1) - 1, w, 1, F);
+  if (o.goods) for (let i = 1; i < w - 1; i += 2) { const c = o.goods[(i + x) % o.goods.length]; S.rect(x + i, y + h - 4 - (i % 3 === 0 ? 1 : 0), 1, 3 + (i % 3 === 0 ? 1 : 0), c); S.px(x + i, y + h - 1, '#5a3e2c'); }
+  S.rect(x - 2, y + h + 1, w + 4, 1, o.sill || '#d8ccb0'); S.rect(x - 2, y + h + 2, w + 4, 1, '#6e665a');
+  if (o.sh) { for (const sx of [x - 5, x + w + 2]) S.rect(sx, y - 1, 3, h + 2, (i, j) => j === 0 ? kwvDk(o.sh, 1.25) : j % 3 === 2 ? kwvDk(o.sh, .7) : i === 0 ? kwvDk(o.sh, 1.1) : o.sh); }
+  if (o.box) { S.rect(x - 1, y + h + 2, w + 2, 2, (i, j) => j ? '#5a3a26' : '#8a5a3a'); for (let i = 0; i < w + 2; i++) { S.px(x - 1 + i, y + h + 1, i % 2 ? KWP.leaf[2] : KWP.leaf[1]); if ((i * 7 + x) % 3 === 0) S.px(x - 1 + i, y + h, KWP.flower[(i + x + y) % 5]); if (i % 4 === 1) S.px(x - 1 + i, y + h + 4, KWP.leaf[2]); } } }
+function kwvDoor(S, x, y, w, h, col, o = {}) {
+  const D = [kwvDk(col, 1.25), col, kwvDk(col, .75), kwvDk(col, .5)];
+  S.rect(x - 2, y - 2, w + 4, h + 2, o.surround || '#d8ccb0'); S.rect(x - 1, y - 1, w + 2, h + 1, '#2a1c16');
+  S.rect(x, y, w, h, (i, j) => j === 0 ? D[3] : i === 0 ? D[0] : i % 3 === 0 ? D[2] : (j === (h >> 1) ? D[2] : D[1]));
+  if (o.fan) { for (let i = 1; i < w - 1; i++) S.px(x + i, y + 1, i % 2 ? KWG[2] : KWG[1]); S.rect(x + 1, y + 2, w - 2, 1, D[3]); }
+  S.px(x + w - 2, y + (h >> 1) + 1, KWP.brass[0]); S.px(x + w - 2, y + (h >> 1) + 2, KWP.brass[2]);
+  S.rect(x - 3, y + h, w + 6, 2, (i, j) => j ? '#6a6458' : '#c4b89c'); }
+// a hanging picture sign on an iron arm (no words): candle, bee, loaf, mask, spool, cup, shield, horseshoe, star-lamp, key, honey pot
+function kwvSign(S, x, y, pic, flip) {
+  const d = flip ? -1 : 1; S.rect(Math.min(x, x + d * 12), y, 13, 1, KWP.iron[2]); S.px(x + d * 12, y - 1, KWP.iron[1]); S.px(x + d * 2, y + 1, KWP.iron[2]); S.px(x + d * 3, y + 2, KWP.iron[2]);
+  const bx = x + d * 7 - 6; S.px(bx + 2, y + 1, KWP.iron[1]); S.px(bx + 10, y + 1, KWP.iron[1]);
+  S.rect(bx, y + 2, 13, 11, (i, j) => (i === 0 || j === 0 || i === 12 || j === 10) ? '#4a2e1e' : j === 1 ? '#c8a878' : '#e8d4a8');
+  const P = (xx, yy, c) => S.px(bx + xx, y + 2 + yy, c);
+  const F = (xs, c) => xs.forEach(([a, b]) => P(a, b, c));
+  if (pic === 'candle') { F([[6, 2], [6, 3]], '#ffb040'); P(6, 1, '#ffd870'); for (let j = 4; j < 9; j++) { P(5, j, '#fbf2d8'); P(6, j, '#fbf2d8'); P(7, j, '#d0b884'); } F([[4, 9], [5, 9], [6, 9], [7, 9], [8, 9]], '#a87428'); }
+  else if (pic === 'bee') { F([[4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6]], '#3a2a1e'); F([[4, 5], [5, 5], [6, 5], [7, 5], [8, 5], [5, 7], [6, 7], [7, 7], [5, 3], [6, 3], [7, 3]], '#f4c040'); F([[5, 2], [7, 2], [4, 2], [8, 2], [3, 3], [9, 3]], '#cfe6f4'); P(9, 5, '#3a2a1e'); }
+  else if (pic === 'loaf') { for (let i = 3; i < 10; i++) for (let j = 4; j < 8; j++) if (!((i === 3 || i === 9) && j === 4)) P(i, j, j === 4 ? '#e8b060' : '#c07a38'); F([[5, 5], [7, 5]], '#f4d090'); }
+  else if (pic === 'mask') { for (let i = 3; i < 10; i++) for (let j = 2; j < 8; j++) if (!((i === 3 || i === 9) && (j === 2 || j === 7))) P(i, j, '#fbf2d8'); F([[5, 4], [7, 4]], '#2a1a20'); F([[5, 6], [6, 7], [7, 6]], '#c03a30'); F([[3, 8], [9, 8], [2, 9]], '#c03a30'); }
+  else if (pic === 'spool') { for (let i = 4; i < 9; i++) { P(i, 2, '#8a5a3a'); P(i, 8, '#8a5a3a'); } for (let j = 3; j < 8; j++) for (let i = 5; i < 8; i++) P(i, j, j % 2 ? '#c03a30' : '#e85a48'); P(9, 5, '#c0c0c8'); P(10, 4, '#c0c0c8'); }
+  else if (pic === 'cup') { for (let j = 3; j < 8; j++) for (let i = 4; i < 9; i++) P(i, j, i === 4 ? '#f4d070' : '#d8a040'); F([[9, 4], [10, 5], [9, 6]], '#a87428'); F([[5, 2], [7, 1]], '#ece6dc'); F([[4, 8], [5, 8], [6, 8], [7, 8], [8, 8]], '#a87428'); }
+  else if (pic === 'shield') { for (let j = 2; j < 9; j++) for (let i = 3 + (j > 6 ? j - 6 : 0); i < 10 - (j > 6 ? j - 6 : 0); i++) P(i, j, i < 6 ? '#3a5a8a' : '#c03a30'); F([[6, 3], [6, 4], [6, 5], [6, 6]], '#f4d070'); }
+  else if (pic === 'shoe') { F([[4, 3], [4, 4], [4, 5], [4, 6], [5, 7], [6, 8], [7, 7], [8, 6], [8, 5], [8, 4], [8, 3]], '#7a7a8a'); F([[5, 3], [7, 3]], '#4a4a56'); }
+  else if (pic === 'pot') { for (let j = 3; j < 9; j++) for (let i = 4 - (j > 4 && j < 8 ? 1 : 0); i < 9 + (j > 4 && j < 8 ? 1 : 0); i++) P(i, j, j === 3 ? '#a87428' : i < 6 ? '#f4c040' : '#e0a030'); F([[6, 1], [6, 2]], '#7a5a3a'); F([[9, 7], [9, 8]], '#f4c040'); }
+  else if (pic === 'key') { F([[3, 4], [4, 3], [5, 4], [4, 5], [3, 3], [5, 5]], '#d8a040'); for (let i = 5; i < 10; i++) P(i, 5, '#d8a040'); F([[8, 6], [9, 6], [9, 7]], '#d8a040'); }
+  else { F([[6, 2], [5, 3], [7, 3]], '#a87428'); for (let j = 4; j < 8; j++) for (let i = 4; i < 9; i++) P(i, j, '#d8eef0'); P(6, 5, '#f4d070'); P(6, 6, '#f4d070'); P(5, 6, '#f4d070'); P(7, 6, '#f4d070'); P(6, 7, '#f4d070'); F([[4, 8], [5, 8], [6, 8], [7, 8], [8, 8]], '#a87428'); } }
+function kwvIvy(S, x, yb, ht, seed, spread = 7) {
+  for (let k = 0; k < ht; k++) { const y = yb - k, xx = x + Math.round(Math.sin(k * .35 + seed) * 2); S.px(xx, y, KWP.leaf[3]);
+    if (k % 2 === 0) for (let m = -spread; m <= spread; m++) { const v = kwvH(x + m, y, seed); if (v < .55 - Math.abs(m) / (spread * 2.2)) { const c = v < .12 ? KWP.leaf[0] : v < .3 ? KWP.leaf[1] : v < .45 ? KWP.leaf[2] : KWP.leaf[3]; S.px(xx + m, y, c); if (v < .2) S.px(xx + m, y - 1, KWP.leaf[1]); } } } }
+function kwvTopiary(S, x, yb) { S.rect(x - 3, yb - 4, 7, 4, (i, j) => j === 0 ? '#d4865a' : i < 2 ? '#b8683e' : '#94502e'); S.ell(x + .5, yb - 9, 4.5, 5, (px, py) => (px + py) % 3 === 0 ? KWP.leaf[3] : py < yb - 11 ? KWP.leaf[1] : px < x ? KWP.leaf[1] : KWP.leaf[2]); S.px(x - 1, yb - 12, KWP.leaf[0]); }
+function kwvAwning(S, x, y, w, A, B) {
+  for (let j = 0; j < 6; j++) for (let i = -j * 0; i < w; i++) { const c = Math.floor(i / 4) % 2 ? A : B; S.px(x + i, y + j, j === 0 ? kwvDk(c, 1.15) : j > 3 ? kwvDk(c, .82) : c); }
+  for (let i = 0; i < w; i += 4) { S.px(x + i + 1, y + 6, Math.floor(i / 4) % 2 ? kwvDk(A, .8) : kwvDk(B, .8)); S.px(x + i + 2, y + 6, Math.floor(i / 4) % 2 ? kwvDk(A, .8) : kwvDk(B, .8)); }
+  for (let i = 0; i < w; i++) S.px(x + i, y + 7, '#000001'); }
+// roofs seen from the front-top: courses parallel to the eave, staggered seams, a lit ridge, scalloped slates or round tiles
+function kwvRoofPx(P, kind, i, j, n, seed) {   // i: along the eave, j: rows up from the eave, n: rows total
+  if (j >= n - 2) return j === n - 1 ? P[0] : P[1];
+  if (j === 0) return P[4];
+  const cs = kind === 'tile' ? 3 : 4, row = Math.floor((j - 1) / cs), r = (j - 1) % cs, off = (row % 2) * (kind === 'tile' ? 3 : 4), bw = kind === 'tile' ? 6 : 8, ii = (i + off) % bw, v = kwvH(Math.floor((i + off) / bw), row, seed);
+  const lift = j / n;
+  if (r === 0) return (kind === 'slate' && (ii === 0 || ii === bw - 1)) ? P[4] : P[3];
+  if (ii === 0) return P[3];
+  if (kind === 'moss' && v < .22 && r > 0) return v < .1 ? '#7a9a58' : '#5e7e46';
+  if (r === cs - 1) return lift > .5 ? P[0] : P[1];
+  return v < .12 ? P[1] : v > .88 ? P[3] : lift > .6 ? P[1] : P[2]; }
+// one building, in the old sprite's own geometry: front face, a side receding up-right by D, a gabled roof whose ridge runs along the front
+function kwvHouse(S, o) {
+  const {ax, ay, L, R, D} = o, x0 = ax - L, x1 = ax + R, base = ay, seed = o.seed;
+  const top = 3 + (o.chim ? 7 : 0), avail = base - top - Math.round(D / 2), Rr = Math.max(14, Math.round(avail * (o.rk || .46))), Hw = avail - Rr, ye = base - Hw, yr = ye - Math.round(D / 2) - Rr;
+  const W = o.wall, WP = KWP[W] || KWP.honey, WS = WP.map(c => kwvDk(c, .74)), RP = KWP[o.roof] || KWP.slate, rk = o.roof === 'tile' ? 'tile' : o.roof === 'moss' ? 'moss' : 'slate';
+  // the side wall (in its own shade), then the gable over it
+  for (let i = 0; i <= D; i++) for (let y = ye - i; y <= base - i; y++) { const j = y - (ye - i); const c = j < 1 ? WS[0] : (kwvH(i >> 1, j >> 1, seed) < .07 ? WS[3] : (W === 'brick' && j % 4 === 3) ? WS[3] : (W === 'honey' && j % 5 === 4) ? WS[3] : WS[2]); S.px(x1 + i, y, c); }
+  for (let i = 0; i <= D; i++) for (let y = ye - i - 6; y <= base - i; y++) if (y > base - i - 3) S.px(x1 + i, y, WS[4]);
+  const gx = x1 + D / 2, GP = [[x1, ye], [x1 + D, ye - D], [gx, yr]]; for (let y = yr; y <= ye; y++) for (let x = x1; x <= x1 + D; x++) if (inPoly(x + .5, y + .5, GP)) S.px(x, y, W === 'plaster' && Math.abs(x - gx) < 1 ? KWP.timber[1] : (W === 'honey' && (y % 5 === 4)) ? WS[2] : WS[1]);
+  for (let t = 0; t <= 1; t += 1 / 60) { const xx = gx + (D / 2 + 2) * t, yy = yr + (ye - D - yr) * t; S.px(xx, yy, RP[4]); S.px(xx + 1, yy, RP[3]); S.px(xx, yy + 1, RP[3]); }
+  if (o.gableWin) kwvPane(S, Math.round(gx) - 2, Math.round((yr + ye - D / 2) / 2) + 2, 4, 5, {frame: '#3a2a22'});
+  // the front wall: material, a plinth, two storeys if tall
+  const fy = ye + 1; kwvWall(S, x0, fy, x1 - x0, base - fy + 1, W, WP, seed);
+  if (o.lower) kwvWall(S, x0, fy + Math.round(Hw * .5), x1 - x0, base - fy - Math.round(Hw * .5) + 1, o.lower, KWP[o.lower], seed + 3);
+  if (W === 'plaster') { const T = KWP.timber; S.rect(x0, fy, x1 - x0, 2, T[1]); S.rect(x0, fy, 2, base - fy, T[0]); S.rect(x1 - 2, fy, 2, base - fy, T[2]);
+    const mid = o.lower ? fy + Math.round(Hw * .5) - 2 : fy + Math.round(Hw * .5); S.rect(x0, mid, x1 - x0, 2, T[1]);
+    for (let bx = x0 + 14; bx < x1 - 6; bx += 16) { S.rect(bx, fy, 2, mid - fy, T[1]); if (!o.lower) S.rect(bx, mid, 2, base - mid, T[1]); }
+    if (!o.noBrace) for (let bx = x0 + 2; bx < x1 - 14; bx += 32) S.line(bx + 1, mid - 1, bx + 12, fy + 2, T[1]); }
+  S.rect(x0, base - 2, x1 - x0, 3, (i, j) => j === 0 ? '#9a9080' : (i % 7 === 6 ? '#4e4840' : '#6e665a'));
+  S.rect(x0, fy, x1 - x0, 1, '#000001');
+  // the roof: overhangs the front and the right verge
+  const n = ye + 2 - yr; for (let y = yr; y <= ye + 1; y++) { const j = ye + 1 - y, t = (ye + 1 - y) / (n - 1), xs = Math.round(x0 - 2 + t * D / 2), xe = Math.round(x1 + 1 + t * D / 2);
+    for (let x = xs; x <= xe; x++) S.px(x, y, x === xs ? RP[3] : x === xe ? RP[4] : kwvRoofPx(RP, rk, x - xs, j, n, seed)); }
+  if (o.dormer) { const dx = Math.round(ax - L + (x1 - x0) * o.dormer), dy = ye - Math.round(n * .55); S.rect(dx - 6, dy - 2, 13, 12, (i, j) => j < 2 ? RP[0] : i === 0 ? RP[3] : WP[1]); S.rect(dx - 7, dy - 4, 15, 3, (i, j) => j === 0 ? RP[0] : RP[2]); kwvPane(S, dx - 3, dy + 1, 7, 6, {frame: '#3a2a22'}); }
+  if (o.chim) { const cx = Math.round(x0 + (x1 - x0) * o.chim + D / 2 * .7), cy = yr + 2; S.rect(cx, cy - 9, 7, 12, (i, j) => j === 0 ? '#c8beac' : i < 2 ? '#b4543e' : i > 4 ? '#6c2e24' : '#92402f'); S.rect(cx - 1, cy - 10, 9, 2, (i, j) => j ? '#4e4840' : '#8e8474'); S.rect(cx + 1, cy - 11, 2, 1, '#2a2026'); S.rect(cx + 4, cy - 11, 2, 1, '#2a2026'); }
+  o.dec && o.dec(S, {x0, x1, fy, ye, yr, base, Hw, D, mid: fy + Math.round(Hw * .5)}); }
+// the town's houses: style by where they stand, a few picks by position for variety; doors stay at the old door (the front's centre)
+const KWV_SIGN = {'4480,580': 'mask', '4330,580': 'cup', '4634,580': 'loaf', '4806,660': 'candle', '5060,660': 'spool', '5176,660': 'bee', '4916,1000': 'pot', '5040,1000': 'key', '4320,1100': 'loaf', '4330,1460': 'shield', '4600,1460': 'shoe', '4879,1427': 'shoe', '4740,1220': 'pot', '4590,1220': 'cup', '5060,1220': 'candle'};
+function kwvStyle(s, x, y) {
+  const v = kwvH(x, y, 41), k = x + ',' + y;
+  if (s === 'c_stable') return {wall: 'plank', roof: v < .5 ? 'tile' : 'moss', stable: 1};
+  if (y >= 1400) return {wall: 'stone', lower: null, roof: 'slate', door: '#5a3a2a', sh: '#3a5a4a'};
+  if (y <= 600 && x > 4250 && x < 4710) return s === 'c_pub' ? {wall: 'plaster', lower: 'stone', roof: 'tile', door: '#8a2a24', aw: ['#c03a30', '#f2e6c8'], pub: 1, ivy: 1, chim: .2}
+    : {wall: 'plaster', lower: 'stone', roof: 'slate', door: x < 4400 ? '#3a6a5a' : '#8a4a2a', aw: x < 4400 ? ['#e8dcc0', '#3a6a5a'] : ['#f2e6c8', '#d47a48'], shop: 1, ivy: x < 4400, chim: .8};
+  if (y > 640 && y < 680 && x > 4700) return {wall: 'honey', roof: v < .55 ? 'tile' : 'moss', door: ['#6a3a22', '#3a5a6a', '#7a2a24', '#4a5a2a'][(x >> 4) % 4], aw: k === '4944,660' ? null : ['#f4d070', '#a8401e'], shop: 1, candles: 1, chim: .7, ivy: x === 5176};
+  if (y > 980 && y < 1010 && x > 4700) return {wall: 'brick', roof: s === 'c_undercroft' ? 'plum' : 'slate', door: '#3a3a44', soot: 1, chim: .3, arch: 1, ivy: x === 5164};
+  if (x < 4250 && y < 560) return {wall: v < .5 ? 'plaster' : 'stone', roof: ['tile', 'plum', 'moss'][Math.floor(v * 3)], door: ['#3a6a5a', '#7a2a24', '#5a3a6a'][(x >> 3) % 3], sh: ['#3a5a4a', '#5a3a3a', '#3a4a6a'][(y >> 3) % 3], ivy: v > .4, box: 1, chim: .25};
+  return {wall: ['plaster', 'stone', 'honey', 'plaster'][Math.floor(v * 4)], roof: ['tile', 'slate', 'moss', 'plum'][Math.floor(kwvH(x, y, 43) * 4)], door: ['#3a6a5a', '#7a2a24', '#5a3a6a', '#6a4a2a'][(x >> 3) % 4], sh: ['#3a5a4a', '#6a3a3a', '#3a4a6a'][(y >> 3) % 3], ivy: v > .55, box: 1, chim: .3, gableWin: 1}; }
+function kwvBuild(o) {
+  const key = o.s + '@' + o.x + ',' + o.y; if (ARTV[key]) return ARTV[key];
+  const I = o.I, [, , w, h] = I.r, [ax, ay] = I.a, b = I.b && I.b[0]; if (!b) return null;
+  const L = -b[0][0], R = b[1][0], D = b[2][1] < 0 ? -b[2][1] : 24, st = kwvStyle(o.s, o.x, o.y), seed = (o.x * 7 + o.y * 3) % 97, pic = KWV_SIGN[o.x + ',' + o.y];
+  return kwvMk(key, w, h, ax, ay, S => kwvHouse(S, {ax, ay, L, R, D, wall: st.wall, lower: st.lower, roof: st.roof, chim: st.chim, seed, gableWin: st.gableWin, dormer: (h > 100 && !st.pub) ? .3 : null, rk: st.stable ? .5 : .46,
+    dec(S, G) { const {x0, x1, fy, base, Hw, mid} = G, two = Hw >= 34, dw = st.pub ? 14 : 10, dh = Math.min(17, Hw - 6), dx = ax - (dw >> 1);
+      if (st.stable) { for (const bx of [x0 + 6, x0 + 6 + ((x1 - x0 - 12) / 3 | 0), x0 + 6 + (2 * (x1 - x0 - 12) / 3 | 0)]) { S.rect(bx, base - 18, ((x1 - x0 - 12) / 3 | 0) - 4, 17, (i, j) => j < 2 ? '#2a1c16' : j < 8 ? '#3a2a22' : (i % 3 === 0 ? '#6e4a30' : '#8c603e')); S.rect(bx, base - 12, ((x1 - x0 - 12) / 3 | 0) - 4, 1, '#3a2618'); }
+        for (let i = 0; i < 8; i++) S.px(x0 + 8 + i * 3, base - 14 + (i % 2), '#e8c870'); if (pic) kwvSign(S, x1 - 6, fy + 3, pic, true); return; }
+      // upper floor windows
+      const nw = Math.max(2, Math.round((x1 - x0) / 26)), ww = st.shop ? 9 : 8, wh = 8;
+      if (two) for (let k = 0; k < nw; k++) { const wx = Math.round(x0 + (x1 - x0) * (k + .5) / nw) - (ww >> 1); if (Math.abs(wx + ww / 2 - ax) < 6 && nw % 2) continue;
+        kwvPane(S, wx, fy + 5, ww, wh, {arch: st.arch || (st.wall === 'stone' && k % 2 === 0), sh: st.sh, box: st.box || st.shop, frame: st.soot ? '#2e2e38' : '#4a3226'}); }
+      // ground floor: door at the old door, shop windows either side (goods behind the glass), awning, or plain windows
+      const gy = two ? Math.max(mid + 3, base - dh - 1) : base - dh - 1;
+      if (st.shop) { const gw = Math.max(10, ((ax - x0) - dw / 2 - 8) | 0), goods = st.candles ? ['#fbf2d8', '#e85a48', '#f4d878', '#fbf2d8', '#c03a30'] : st.pub ? ['#e8c070', '#a85a34', '#d8eef0'] : ['#e8b060', '#e85a6a', '#f4f0e0', '#c07a38', '#e87aa8'];
+        for (const sx of [x0 + 4, ax + (dw >> 1) + 4]) { const wq = Math.min(gw, (sx < ax ? ax - dw / 2 - 4 : x1 - 4) - sx); if (wq < 6) continue; kwvPane(S, sx, base - 13, wq, 9, {goods, sill: '#c8a878'}); }
+        if (st.aw) kwvAwning(S, x0 + 1, base - 21, x1 - x0 - 2, st.aw[0], st.aw[1]); }
+      else { const nw2 = Math.max(2, Math.round((x1 - x0) / 30)); for (let k = 0; k < nw2; k++) { const wx = Math.round(x0 + (x1 - x0) * (k + .5) / nw2) - 4; if (Math.abs(wx + 4 - ax) < dw / 2 + 6) continue; kwvPane(S, wx, base - 14, 8, 8, {arch: st.arch, sh: st.sh, box: st.box && !st.soot, frame: st.soot ? '#2e2e38' : '#4a3226'}); } }
+      kwvDoor(S, dx, base - dh - 1, dw, dh, st.door || '#5a3a2a', {fan: st.arch || st.pub, surround: st.wall === 'brick' ? '#d8ccb0' : st.wall === 'honey' ? '#f2dca6' : '#c8beac'});
+      // a wall lamp by the door (it lights only with the house)
+      const lx = dx + dw + 3; S.rect(lx, base - dh - 4, 1, 2, KWP.iron[2]); S.rect(lx - 1, base - dh - 2, 3, 4, (i, j) => j === 0 ? KWP.iron[1] : i === 1 ? KWG[1] : KWG[0]);
+      if (pic) kwvSign(S, st.shop ? x0 + 4 : x1 - 3, fy + (two ? 2 : 1), pic, !st.shop);
+      if (st.soot) for (let k = 0; k < 18; k++) { const sx = x0 + 4 + ((k * 37 + seed) % (x1 - x0 - 8)), sy = fy + (k % 5); S.px(sx, sy, '#3a2a28'); S.px(sx, sy + 1, '#5a3a32'); }
+      if (st.ivy) kwvIvy(S, (seed % 2 ? x0 + 3 : x1 - 4), base - 2, Math.min(Hw + 4, 46), seed, 5);
+      if (st.shop || st.pub) { kwvTopiary(S, dx - 5, base + 1); if (st.pub) kwvTopiary(S, dx + dw + 6, base + 1); }
+      else if (st.box) { S.rect(dx - 6, base - 4, 4, 4, (i, j) => j === 0 ? '#d4865a' : '#94502e'); S.px(dx - 5, base - 6, KWP.leaf[1]); S.px(dx - 4, base - 7, KWP.flower[seed % 5]); S.px(dx - 3, base - 5, KWP.leaf[2]); }
+      if (st.pub) { for (const px_ of [x0 + 3, x1 - 4]) { S.rect(px_, fy + 2, 1, 3, KWP.iron[2]); S.rect(px_ - 1, fy + 5, 3, 5, (i, j) => j === 0 ? KWP.iron[1] : '#e07a28'); S.px(px_, fy + 7, '#ffd870'); } }
+    }}), '#2a1e1a'); }
+// ---- the walls, towers and gates: honey ashlar under a crenellated walk, moss at the foot, ivy here and there, iron lanterns --------
+function kwvWallH(v) { const key = 'wh' + v; if (ARTV[key]) return ARTV[key];
+  return kwvMk(key, 32, 37, 16, 36, S => { const P = KWP.honey;
+    kwvWall(S, 0, 9, 32, 25, 'honey', P, 11 + v);
+    for (let x = 0; x < 32; x++) { const m = (x % 10) < 6; S.px(x, 8, '#8a6a46'); S.px(x, 7, P[0]); S.px(x, 6, P[1]);
+      if (m) { S.px(x, 0, P[0]); S.px(x, 1, x % 10 === 0 ? P[1] : P[0]); for (let y = 2; y < 6; y++) S.px(x, y, x % 10 === 5 ? P[3] : x % 10 === 0 ? P[1] : P[2]); }
+      else { for (let y = 3; y < 6; y++) S.px(x, y, y === 3 ? '#6e5a44' : '#8e7458'); } }
+    S.rect(0, 33, 32, 4, (i, j) => j === 0 ? '#8e8474' : (i * 3 + j) % 7 === 0 ? KWP.leaf[2] : '#5a5248');
+    for (let i = 0; i < 32; i++) if (kwvH(i, v, 3) < .4) S.px(i, 32, kwvH(i, v, 4) < .5 ? KWP.leaf[2] : KWP.leaf[1]);
+    if (v % 7 === 3) { S.rect(15, 14, 2, 1, KWP.iron[2]); S.rect(16, 13, 1, 3, KWP.iron[2]); S.rect(14, 16, 5, 1, KWP.iron[1]); S.rect(14, 17, 5, 6, (i, j) => i === 0 || i === 4 ? KWP.iron[2] : j < 2 ? '#ffd870' : '#ffb040'); S.px(16, 19, '#fff4c0'); S.rect(15, 23, 3, 1, KWP.iron[2]); }
+    else if (v % 7 === 5) { S.rect(15, 14, 2, 10, '#3a2a22'); S.rect(14, 13, 4, 1, P[0]); }
+    if (v % 5 === 1) kwvIvy(S, 6 + (v % 3) * 8, 33, 22 + (v % 4) * 3, v, 4);
+    if (v % 9 === 4) for (let y = 12; y < 30; y++) S.px(24, y, y % 3 ? '#9a7a54' : '#8a6a48'); }); }
+function kwvWallV(v) { const key = 'wv' + v; if (ARTV[key]) return ARTV[key];
+  return kwvMk(key, 36, 16, 10, 15, S => { const P = KWP.honey;
+    for (let y = 0; y < 16; y++) { const m = ((y + v * 16) % 20) < 12;
+      for (let x = 0; x < 36; x++) { let c = null;
+        if (x < 2) c = '#6e5a44'; else if (x < 8) c = m ? (x === 2 ? P[0] : x === 7 ? P[3] : P[1]) : (x < 5 ? '#8e7458' : '#6e5a44');
+        else if (x < 21) c = ((y + (x > 14 ? 3 : 0)) % 6 === 0 || x === 14) ? '#a08060' : (kwvH(x, y + v * 16, 5) < .1 ? P[2] : '#c4a878');
+        else if (x < 25) c = x === 21 ? '#8a6a46' : P[0];
+        else if (x < 33) { const j = (y + v * 16) % 5; c = j === 4 ? P[3] : x === 25 ? P[1] : P[2]; }
+        S.px(x, y, c); } }
+    if (v % 6 === 2) for (let y = 2; y < 14; y++) for (let x = 25; x < 33; x++) if (kwvH(x, y, v) < .45) S.px(x, y, KWP.leaf[1 + ((x + y) % 3)]); }); }
+function kwvTower() { if (ARTV.tower) return ARTV.tower;
+  return kwvMk('tower', 49, 77, 20, 76, S => { const P = KWP.honey, Q = P.map(c => kwvDk(c, .72)), RP = KWP.slate;
+    for (let i = 0; i <= 8; i++) for (let y = 26 - i; y <= 76 - i; y++) S.px(41 + i, y, (y + i) % 5 === 0 ? Q[3] : Q[2]);
+    kwvWall(S, 1, 26, 40, 50, 'honey', P, 77);
+    for (let x = 1; x < 41; x++) { const m = (x % 8) < 5; for (let y = 18; y < 26; y++) { if (!m && y < 22) continue; S.px(x, y, y === 18 && m ? P[0] : y === 25 ? '#7c5c38' : x % 8 === 0 ? P[1] : P[2]); } }
+    for (let y = 0; y <= 18; y++) { const t = y / 18, xs = Math.round(21 - t * 23), xe = Math.round(21 + t * 28); for (let x = Math.max(0, xs); x <= Math.min(48, xe); x++) S.px(x, y, x === xs ? RP[3] : kwvRoofPx(RP, 'slate', x - xs, 18 - y + 1, 20, 5)); }
+    S.rect(20, 0, 2, 3, KWP.brass[1]); S.px(20, 0, KWP.brass[0]);
+    for (const [sx, sy] of [[12, 36], [28, 36], [20, 52]]) { S.rect(sx - 1, sy - 1, 4, 10, '#4a3226'); S.rect(sx, sy, 2, 8, (i, j) => j < 3 ? KWG[0] : KWG[1]); S.px(sx, sy - 2, P[0]); S.px(sx + 1, sy - 2, P[0]); }
+    S.rect(32, 28, 7, 14, (i, j) => j === 13 ? null : (i + (j >> 1)) % 2 ? '#a8401e' : '#c03a30'); S.rect(34, 32, 3, 5, '#f4d070'); S.px(35, 31, '#ffd870'); S.rect(31, 27, 9, 1, KWP.iron[2]);
+    S.rect(1, 72, 40, 4, (i, j) => j === 0 ? '#8e8474' : '#5a5248'); kwvIvy(S, 6, 72, 30, 3, 5); }, '#2a1e1a'); }
+function kwvGate(kind) { if (ARTV[kind]) return ARTV[kind];
+  const big = kind === 'gatearch', w = big ? 72 : 40, h = big ? 54 : 40, ow = big ? 42 : 18, oh = big ? 36 : 26, ox = (w - ow) >> 1;
+  return kwvMk(kind, w, h, w >> 1, h - 1, S => { const P = KWP.honey;
+    kwvWall(S, 0, 8, w, h - 8, 'honey', P, big ? 91 : 93);
+    for (let x = 0; x < w; x++) { const m = (x % 9) < 5; if (m) for (let y = 0; y < 8; y++) S.px(x, y, y === 0 ? P[0] : x % 9 === 0 ? P[1] : P[2]); else for (let y = 4; y < 8; y++) S.px(x, y, '#8e7458'); }
+    S.rect(0, 7, w, 2, (i, j) => j ? '#8a6a46' : P[0]);
+    const cx = w / 2, top = h - oh; for (let y = top - (ow >> 1) + 2; y < h; y++) for (let x = ox; x < ox + ow; x++) { const dy = y - top, inside = dy >= 0 || Math.hypot(x + .5 - cx, (dy) * 1.1) < ow / 2; if (inside) S.px(x, y, null); }
+    for (let a = 0; a <= 1; a += 1 / 40) { const t = Math.PI * a, r = ow / 2 + 2, x = cx - Math.cos(t) * r, y = top - Math.sin(t) * r / 1.1 + 1; S.px(x, y, Math.floor(a * 9) % 2 ? P[0] : P[1]); S.px(x, y - 1, P[3]); S.px(x + (x < cx ? -1 : 1), y, P[2]); }
+    S.rect(Math.round(cx) - 3, top - Math.round(ow / 2.2) - 4, 6, 6, (i, j) => j === 0 ? P[0] : i === 0 ? P[1] : P[2]); S.px(Math.round(cx) - 1, top - Math.round(ow / 2.2) - 2, '#ffb040'); S.px(Math.round(cx), top - Math.round(ow / 2.2) - 3, '#ffd870'); S.rect(Math.round(cx) - 1, top - Math.round(ow / 2.2) - 1, 2, 2, '#fbf2d8');
+    for (const s of [-1, 1]) { const dx0 = s < 0 ? ox : ox + ow - (big ? 6 : 4); S.rect(dx0, top + 2, big ? 6 : 4, oh - 3, (i, j) => j === 0 ? '#3a2618' : i % 2 ? '#6e4a30' : '#8c603e'); S.rect(dx0, top + 8, big ? 6 : 4, 1, KWP.iron[2]); S.rect(dx0, h - 8, big ? 6 : 4, 1, KWP.iron[2]); }
+    S.rect(0, h - 4, ox, 4, (i, j) => j === 0 ? '#8e8474' : '#5a5248'); S.rect(ox + ow, h - 4, w - ox - ow, 4, (i, j) => j === 0 ? '#8e8474' : '#5a5248');
+    if (big) { for (const lx of [8, w - 9]) { S.rect(lx, 16, 2, 2, KWP.iron[2]); S.rect(lx - 2, 18, 6, 1, KWP.iron[1]); S.rect(lx - 2, 19, 6, 7, (i, j) => i === 0 || i === 5 ? KWP.iron[2] : j < 2 ? '#ffd870' : '#ffb040'); S.px(lx, 21, '#fff4c0'); S.px(lx + 1, 21, '#fff4c0'); S.rect(lx - 1, 26, 4, 1, KWP.iron[2]); }
+      kwvIvy(S, 4, h - 4, 30, 9, 4); kwvIvy(S, w - 4, h - 4, 24, 4, 4); } }, '#2a1e1a'); }
+function kwvWallEnd() { if (ARTV.wvend) return ARTV.wvend; return kwvMk('wvend', 20, 37, 10, 36, S => { kwvWall(S, 0, 8, 20, 26, 'honey', KWP.honey, 61); S.rect(0, 0, 20, 8, (i, j) => j === 0 ? KWP.honey[0] : (i % 10) < 6 ? KWP.honey[2] : '#8e7458'); S.rect(0, 33, 20, 4, (i, j) => j === 0 ? '#8e8474' : '#5a5248'); }); }
+// draw: the world's grade is laid on by the same per-channel night dim the props use (nTint40), then lit glass on top when lit
+function kwvLit(o) { if (!/^c_/.test(o.s)) return 'wall'; const k = o.x + ',' + o.y;
+  if (k === '4480,580') return true; if (k === '4944,660') return hour < 20.5 && hour > 5; if (k === '5164,1000' || k === '4320,1100' || k === '4330,1460') return true;
+  return kwvH(o.x, o.y, 17) < .3; }
+function kwvPut(A_, x, y, lit, alpha) { const n = chNight(); const X = Math.round(x - A_.ax), Y = Math.round(y - A_.ay); g.globalAlpha = alpha;
+  g.drawImage(n < .05 ? A_.cv : nTint40(A_, Math.min(1, n * 1.05)), X, Y);
+  if (A_.gv && n > .25 && lit) { g.globalAlpha = alpha * Math.min(1, (n - .25) * 2.2); g.drawImage(A_.gv, X, Y); }
+  g.globalAlpha = 1; }
+{ const ws = wlSpr; wlSpr = function (o, a, b, t, alpha = 1) {
+    if (scene === 'wild' && o && o.s && kwvIn(o.x, o.y)) {
+      let A_ = null;
+      if (/^c_/.test(o.s) && o.I && o.I.b && o.I.b.length && o.I.r[2] > 60) A_ = kwvBuild(o);
+      else if (o.s === 'wallh') A_ = kwvWallH((Math.abs(o.x * 7 + o.y * 3) >> 5) % 63);
+      else if (o.s === 'wallv') A_ = kwvWallV((o.y >> 4) % 12);
+      else if (o.s === 'wallvend') A_ = kwvWallEnd();
+      else if (o.s === 'tower') A_ = kwvTower();
+      else if (o.s === 'gatearch' || o.s === 'postern') A_ = kwvGate(o.s);
+      if (A_) { kwvPut(A_, o.x, o.y, kwvLit(o), alpha); return; } }
+    return ws.apply(this, arguments); }; }
+// ---- the ground -----------------------------------------------------------------------------------------------------------------------
+// districts, by how the town works: Candle Square in fan cobbles (p9) with a dark slab border; the streets in warm setts with kerbs;
+// every house stands on a flagged apron with a worn path to its street; the Wax Yard packed earth and straw; Render Row sooty brick;
+// the Low Lanes dark slabs; the Hanging Field a mown green with trodden rows; the rest small kitchen gardens, beds and dirt yards.
+const KWZ = {square: [4256, 576, 4704, 804], gate: [4256, 1416, 4684, 1612], yard: [4996, 716, 5244, 968], render: [4952, 1052, 5244, 1190],
+  low: [4112, 590, 4258, 836], field: [4280, 110, 5200, 548], pond: [], crop: []};
+let KWV_BLD = null, KWV_PAVE = null, KWV_PREP = false;
+function kwvPrep() { if (KWV_PREP) return; KWV_PREP = true;
+  KWV_PAVE = (typeof CITY_PAVE !== 'undefined' ? CITY_PAVE : []).filter(p => p.x0 >= 3800 && p.x1 <= 5300 && p.y0 < 1700);
+  KWV_BLD = []; for (const o of WL_OBJ) if (/^c_/.test(o.s) && o.I.b && o.I.b.length && o.I.r[2] > 60 && kwvIn(o.x, o.y)) { const b = o.I.b[0]; KWV_BLD.push({x: o.x, y: o.y, L: -b[0][0], R: b[1][0], D: -b[2][1]}); }
+  const cr = WL_OBJ.filter(o => o.tag === 'crop' && kwvIn(o.x, o.y)); KWZ.crop = [];
+  for (const o of cr) { let r = KWZ.crop.find(q => o.x > q[0] - 20 && o.x < q[2] + 20 && o.y > q[1] - 20 && o.y < q[3] + 20); if (!r) KWZ.crop.push(r = [o.x, o.y, o.x, o.y]); r[0] = Math.min(r[0], o.x); r[1] = Math.min(r[1], o.y); r[2] = Math.max(r[2], o.x); r[3] = Math.max(r[3], o.y); }
+  KWZ.crop = KWZ.crop.map(r => [r[0] - 8, r[1] - 10, r[2] + 8, r[3] + 4]); }
+const kwvR = (r, x, y) => x >= r[0] && x < r[2] && y >= r[1] && y < r[3];
+// material at a point: 0 leave the land, 1 setts, 2 fan cobbles, 3 flagstones, 4 kerb, 5 apron flags, 6 dirt path, 7 packed earth, 8 soot brick,
+// 9 dark slab, 10 mown green, 11 trodden path, 12 garden green, 13 flower bed, 14 veg bed, 15 square border slabs
+function kwvMat(x, y) {
+  if (x < 3878 || x > 5244 || y < 80 || y > 1600) return 0;
+  for (const r of KWZ.crop) if (kwvR(r, x, y)) return 0;
+  if (kwvR(KWZ.square, x, y)) { const e = Math.min(x - KWZ.square[0], KWZ.square[2] - 1 - x, y - KWZ.square[1], KWZ.square[3] - 1 - y); return e < 6 ? (e < 2 ? 4 : 15) : 2; }
+  if (kwvR(KWZ.gate, x, y)) { const e = Math.min(x - KWZ.gate[0], KWZ.gate[2] - 1 - x, y - KWZ.gate[1]); return e < 2 ? 4 : 3; }
+  for (const p of KWV_PAVE) { if (x >= p.x0 - 3 && x < p.x1 + 3 && y >= p.y0 - 3 && y < p.y1 + 3) { const e = Math.min(x - p.x0 + 3, p.x1 + 2 - x, y - p.y0 + 3, p.y1 + 2 - y); return e < 3 ? 4 : p.k === 'flag' ? 3 : 1; } }
+  if (kwvR(KWZ.yard, x, y)) return 7;
+  if (kwvR(KWZ.render, x, y)) return 8;
+  if (kwvR(KWZ.low, x, y)) return (x > 4170 && x < 4196) || (Math.abs(y - 700) < 9) ? 9 : 5;
+  for (const B of KWV_BLD) { const x0 = B.x - B.L - 6, x1 = B.x + B.R + B.D + 4, y0 = B.y - B.D - 6, y1 = B.y + 9; if (x >= x0 && x < x1 && y >= y0 && y < y1 && x - (B.x + B.R) < (y - y0) + 10) return 5;
+    if (Math.abs(x - B.x) < 7 && y >= B.y && y < B.y + 40) return 6; }
+  if (kwvR(KWZ.field, x, y)) { for (const ry of [200, 250, 380, 460]) if (Math.abs(y - ry + 6) < 7) return 11; return 10; }
+  for (const B of KWV_BLD) { const gx0 = B.x - B.L + B.D * .5, gx1 = B.x + B.R + B.D * .5, gy1 = B.y - B.D - 34, gy0 = gy1 - 40; if (x >= gx0 && x < gx1 && y >= gy0 && y < gy1) { const e = Math.min(x - gx0, gx1 - 1 - x, y - gy0, gy1 - 1 - y); return e < 2 ? 16 : ((B.x >> 3) % 3 === 0 ? 13 : 14); } }
+  const s = Math.sin(x * .021 + Math.sin(y * .017) * 1.7) + Math.sin(y * .026 - x * .011) + .6 * Math.sin((x + y) * .05) + .3 * Math.sin(x * .13) * Math.sin(y * .11);
+  return s > 1.15 ? 12 : s > .55 ? 17 : 7; }
+const KWV_DECOR = /^(grass_|bloom|rock15|boulder15|mush_|log_|stump_|cairn|reeds)/;
+{ const wa = wlAdd; wlAdd = function (k, x, y, o) { if (KWV_DECOR.test(k) && x > 3878 && x < 5244 && y > 80 && y < 1600) { if (!KWV_PAVE) { try { KWV_PAVE = (typeof CITY_PAVE !== 'undefined' ? CITY_PAVE : []).filter(p => p.x0 >= 3800 && p.x1 <= 5300 && p.y0 < 1700); KWV_BLD = KWV_BLD || []; } catch (e) {} }
+      const m = kwvMat(x, y); if (/^reeds/.test(k)) { if (m === 1 || m === 3 || m === 5) return null; return wa(k, x, y, o); } if (m && m !== 10 && m !== 12 && !(m === 13 && /^bloom/.test(k))) return null; if (m === 12 && /^(rock15|boulder15|log_|stump_)/.test(k) && x > 4240 && x < 5200) return null; }
+    return wa(k, x, y, o); }; }
+
+// ---- infill (density, p45/n69): terraces along the street fronts and yards between, each one checked against every story spot,
+// path, prop and street before it's built; real WL objects (so they sort, cast shadows, x-ray and block like the old houses)
+const KWV_CAND = [[4232, 1096, 28, 28], [4088, 1356, 26, 26], [4520, 1216, 26, 26], [4864, 1216, 32, 32], [4966, 1216, 30, 30],
+  [4380, 900, 30, 30], [4380, 1000, 28, 28], [4536, 900, 30, 30], [4620, 900, 26, 26], [4560, 1080, 30, 30], [4650, 980, 24, 24],
+  [3944, 196, 30, 26], [3944, 320, 30, 26], [3944, 444, 30, 26], [3950, 600, 32, 30], [4044, 640, 30, 28], [3950, 720, 32, 30], [4044, 760, 30, 28],
+  [3960, 1240, 30, 30], [4080, 1250, 28, 28], [3960, 1480, 32, 30], [4080, 1480, 32, 28], [4190, 1500, 30, 26], [5186, 1320, 30, 22], [5186, 1460, 30, 22],
+  [4800, 900, 30, 28], [4900, 900, 30, 28], [4310, 820, 0, 0]];
+const KWV_INF = []; let KWV_INFD = false;
+function kwvInfill() { if (KWV_INFD || typeof WL_READY === 'undefined' || !WL_READY) return; KWV_INFD = true;
+  const pts = []; for (const f of FOLK) if (f.scene === 'wild' && kwvIn(f.x, f.y)) pts.push([f.x, f.y]);
+  for (const e of INTERACT.wild) { const x = typeof e.x === 'function' ? e.x() : e.x, y = typeof e.y === 'function' ? e.y() : e.y; if (kwvIn(x, y)) pts.push([x, y]); }
+  for (const s of KW40.stalls) pts.push(s); for (const s of [KW40.dip, KW40.wick, KW40.beam, KW40.yardCart, ...KW40.skeps, ...KW40.render.vats, KW40.render.casks, ...KW40.low, ...KW40.fronts.map(q => [q[1], q[2]]), ...KW40.hooks]) pts.push(s);
+  if (typeof K41 !== 'undefined') for (const s of [K41.wagon, ...K41.benches, ...K41.hooks, ...K41.candles]) pts.push(s);
+  const bl = WL_OBJ.filter(o => /^c_/.test(o.s) && o.I.b && o.I.b.length && kwvIn(o.x, o.y)).map(o => { const b = o.I.b[0]; return [o.x - (-b[0][0]) - 6, o.y - o.I.a[1], o.x + b[1][0] - b[2][1] + 6, o.y + 8]; });
+  const pave = (typeof CITY_PAVE !== 'undefined' ? CITY_PAVE : []).filter(p => p.x0 >= 3800 && p.x1 <= 5300 && p.y0 < 1700);
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  for (const [x, y, L, R] of KWV_CAND) { if (!L) continue; const D = 22, H = 86, foot = [x - L, y - D, x + R + D, y], art = [x - L - 3, y - H, x + R + D + 3, y + 2], near = [x - L - 14, y - H - 6, x + R + D + 14, y + 20];
+    if (foot[0] < 3892 || foot[2] > 5228 || foot[1] < 96 || y > 1586) continue;
+    if (pts.some(([px, py]) => px > near[0] && px < near[2] && py > near[1] && py < near[3])) continue;
+    if (pave.some(p => hit(foot, [p.x0, p.y0, p.x1, p.y1]))) continue;
+    if ([KWZ.square, KWZ.gate, KWZ.yard, KWZ.render, KWZ.low, KWZ.field, ...KWZ.crop].some(r => r && hit(art, r))) continue;
+    if (bl.some(r => hit(art, r))) continue;
+    let bad = false; for (let yy = foot[1] - 4; yy <= y + 12 && !bad; yy += 4) for (let xx = foot[0] - 4; xx <= foot[2] + 4 && !bad; xx += 4) if (WL_CG[(yy >> 2) * CGW + (xx >> 2)]) bad = true; if (bad) continue;
+    const w = L + R + D + 8, h = H + 6, key = 'c_kw' + KWV_INF.length, I = {r: [0, 0, w, h], a: [L + 3, h - 4], b: [[[-L, 0], [R, 0], [R + D, -D], [-L + D, -D]]], s: null, g: false};
+    WL_IDX[key] = I; const o = {s: key, x, y, f: false, I, tag: 'house'}; WL_OBJ.push(o); const bk = (x >> 8) + ',' + (y >> 8); let bb = WL_BUCK.get(bk); if (!bb) WL_BUCK.set(bk, bb = []); bb.push(o);
+    cgPoly(I.b[0], x, y, false); bl.push([x - L - 6, y - h, x + R + D + 6, y + 8]); KWV_INF.push([x, y, L, R]); }
+  KWV_PREP = false; KWV_GCV = null; }
+(function () { const iv = setInterval(() => { if (typeof WL_READY === 'undefined' || !WL_READY) return; clearInterval(iv); try { kwvInfill(); } catch (e) { console.warn('kwv infill', e); } }, 120); })();
+let KWV_GCV = null;
+function kwvGroundBuild() { kwvInfill(); kwvPrep();
+  const x0 = KWV.x0, y0 = KWV.y0, w = KWV.x1 - KWV.x0, h = KWV.y1 - KWV.y0, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'), im = c.createImageData(w, h), D = im.data;
+  const C = a => a.map(kwvRgb);
+  const SETT = C(['#b4a284', '#a8967a', '#bcaa8a', '#9e8c70']), SG = kwvRgb('#6e604c'), SHI = kwvRgb('#d0c0a0'), SLO = kwvRgb('#8a7a62');
+  const FAN = C(['#e4cc98', '#d8bc88', '#ecd8a8', '#cfb27c']), FG = kwvRgb('#8a7452'), FHI = kwvRgb('#f6e6bc');
+  const FLAG = C(['#b8ae98', '#aca28c', '#c2b8a0']), FLG = kwvRgb('#7a7060'), KERB = C(['#e0d4b8', '#9a8e78', '#5e5648']);
+  const APR = C(['#c4b494', '#b8a888', '#ccbc9c']), DIRT = C(['#a88a5e', '#9a7c52', '#b4966a']), EARTH = C(['#8e7048', '#84663e', '#9a7a50', '#76583a']);
+  const SOOT = C(['#6e4a3e', '#624034', '#7a5244', '#4e342c']), DSL = C(['#857868', '#786b5c', '#908272']), DG = kwvRgb('#4e4236');
+  const MOWN = C(['#7a9c50', '#6e9048', '#86a65a']), GARD = C(['#6e9446', '#62883e', '#7aa050', '#567a38']), HEDGE = C(['#2e5a36', '#3e7a44', '#5a9a52', '#1e3e2a']), TROD = C(['#a8945e', '#9c8854', '#b4a06a']);
+  const STRAW = C(['#e8cc6a', '#d4b450']), WAX = C(['#f4d878', '#e0b448']), BORD = C(['#8a7a62', '#7e6e58', '#968670']);
+  const put = (i, col) => { D[i * 4] = col[0]; D[i * 4 + 1] = col[1]; D[i * 4 + 2] = col[2]; D[i * 4 + 3] = 255; };
+  const skip = new Uint8Array(((w >> 2) + 1) * ((h >> 2) + 1)), SW = (w >> 2) + 1;
+  for (let j = 0; j <= h >> 2; j++) for (let i = 0; i <= w >> 2; i++) { const x = x0 + i * 4 + 2, y = y0 + j * 4 + 2; if ((bits21(x, y) & 1) || c21Wet(x, y) || c21At(x, y)) skip[j * SW + i] = 1; }
+  const shade = []; for (const B of KWV_BLD) shade.push([B.x + B.R, B.y, B.D]);
+  for (let py = 0; py < h; py++) for (let pxx = 0; pxx < w; pxx++) { const x = x0 + pxx, y = y0 + py, i = py * w + pxx;
+    if (skip[(py >> 2) * SW + (pxx >> 2)]) continue; const m = kwvMat(x, y); if (!m) continue; let col;
+    if (m === 1) { const r = y >> 2, jj = y & 3, off = (r % 2) * 3, k = (x + off) >> 2, ii = (x + off) & 3; col = (jj === 3 || ii === 3) ? SG : (jj === 0 && ii < 2) ? SHI : (jj === 2 && ii > 0) ? SLO : SETT[(k * 5 + r * 3 + (k >> 3)) % 4]; }
+    else if (m === 2) { const TW = 16, TH = 8, row = Math.floor((y - 576) / TH), cy_ = (y - 576) % TH, sx = (x - 4256) + (row % 2) * (TW >> 1), col_ = Math.floor(sx / TW), cx_ = sx % TW - (TW >> 1) + .5, d = Math.hypot(cx_, (TH - cy_ - .5) * 1.15);
+      if (d < 8.6) { col = Math.abs(d - 8) < .75 ? FG : (d > 6.1 && d < 7.1) ? FHI : FAN[(col_ * 3 + row * 5) % 4]; } else { const pc = Math.floor(((x - 4256) + ((row + 1) % 2) * (TW >> 1)) / TW); col = FAN[(pc * 3 + (row - 1) * 5 + 40) % 4]; } }
+    else if (m === 3 || m === 5) { const P = m === 3 ? FLAG : APR, r = Math.floor(y / 7), off = (r * 5) % 13, k = Math.floor((x + off) / 13), ii = (x + off) % 13, jj = y % 7; col = (jj === 6 || ii === 12) ? FLG : jj === 0 ? kwvRgb('#d8ceb4') : P[(k * 7 + r * 3) % 3]; if (m === 5 && kwvH(x >> 2, y >> 2, 8) < .03) col = GARD[1]; }
+    else if (m === 4) { const kk = (x + y) % 9 === 0 ? 2 : 0; col = KERB[kk || (y % 2 ? 1 : 0)]; }
+    else if (m === 15) { const k = Math.floor(x / 9) + Math.floor(y / 9); col = (x % 9 === 8 || y % 9 === 8) ? FLG : BORD[k % 3]; }
+    else if (m === 6 || m === 11) { const P = m === 6 ? DIRT : TROD, v = kwvH(x >> 1, y >> 1, 4); col = P[v < .3 ? 1 : v < .85 ? 0 : 2]; if (m === 6 && v > .97) col = SG; }
+    else if (m === 7) { const v = kwvH(x >> 1, y >> 1, 5); col = EARTH[v < .25 ? 1 : v < .8 ? 0 : v < .95 ? 2 : 3];
+      if (!kwvR(KWZ.yard, x, y) && kwvH(x >> 1, y >> 1, 14) < .05) col = GARD[(x >> 1) & 1];
+      if (kwvR(KWZ.yard, x, y)) { if (kwvH(x, y, 6) < .015) col = STRAW[(x + y) & 1]; if (kwvH(x >> 2, y >> 2, 7) < .025 && ((x + y) & 1)) col = WAX[(x >> 1) & 1]; if ((Math.abs(y - 744) < 2 || Math.abs(y - 756) < 2) && x > 5000) col = EARTH[3]; } }
+    else if (m === 8) { const r = y >> 2, off = (r % 2) * 4, ii = (x + off) % 8; col = ((y & 3) === 3 || ii === 7) ? SOOT[3] : SOOT[kwvH((x + off) >> 3, r, 9) < .3 ? 2 : (r + (x >> 3)) % 2]; }
+    else if (m === 9) { const r = Math.floor(y / 8), off = (r % 2) * 6, ii = (x + off) % 12; col = (y % 8 === 7 || ii === 11) ? DG : DSL[((x + off) / 12 | 0) % 3]; }
+    else if (m === 10 || m === 12) { const P = m === 10 ? MOWN : GARD, v = kwvH(x, y, 10), s = Math.sin(x * .09 + Math.sin(y * .05) * 2) + Math.sin(y * .07 - x * .03); col = P[v < .08 ? 3 % P.length : s > .9 ? 2 : s < -1 ? 1 : 0]; if (v > .992) col = kwvRgb(KWP.flower[(x + y) % 5]); }
+    else if (m === 13) { const v = kwvH(x >> 1, y >> 1, 11); col = v < .45 ? kwvRgb(v < .2 ? '#3e6a3a' : '#4e7e44') : v < .62 ? kwvRgb(KWP.flower[(((x >> 1) + (y >> 1)) * 7) % 6]) : v < .7 ? kwvRgb(KWP.flower[2]) : kwvRgb('#5a8a4a'); if (y % 9 === 0) col = kwvRgb('#7a5a3a'); }
+    else if (m === 14) { const ly = y % 46; col = ly % 7 === 3 ? kwvRgb('#5a4028') : (kwvH(x >> 1, y, 12) < .5 ? kwvRgb('#4e8a3e') : kwvRgb('#6aa44e')); if (ly % 7 === 0 || ly % 7 === 4) col = kwvRgb('#7a5a38'); }
+    else if (m === 16) { const v = kwvH(x >> 1, y >> 1, 13); col = HEDGE[v < .3 ? 2 : v < .8 ? 1 : 0]; if (v > .96) col = kwvRgb(KWP.flower[(x + y) % 3]); }
+    else if (m === 17) { const v = kwvH(x >> 1, y >> 1, 15); col = v < .55 ? GARD[v < .2 ? 3 : (x >> 1) & 1] : EARTH[v < .8 ? 0 : 2]; }
+    else continue;
+    // shade: the side of every house throws a short shadow east, onto whatever it stands on
+    for (const [sx, sy, sd] of shade) if (x >= sx && x < sx + sd + 12 && y <= sy && y > sy - sd - 2 && x - sx > -(y - sy) - 1 && x - sx < -(y - sy) + 12) { col = col.map(v => v * .72); break; }
+    const wn = .035 * (Math.sin(x * .045 + Math.sin(y * .03) * 2) + Math.sin(y * .06 - x * .02)); put(i, col.map(v => Math.max(0, Math.min(255, v * (1 + wn) | 0)))); }
+  c.putImageData(im, 0, 0); KWV_GCV = cv;
+  const cv2 = document.createElement('canvas'); cv2.width = w; cv2.height = h; const c3 = cv2.getContext('2d'), im2 = c3.createImageData(w, h), E = im2.data;
+  for (let i = 0; i < w * h; i++) { const a = D[i * 4 + 3]; if (!a) continue; E[i * 4] = D[i * 4] * .34 | 0; E[i * 4 + 1] = D[i * 4 + 1] * .37 | 0; E[i * 4 + 2] = Math.min(255, D[i * 4 + 2] * .52 + 26 | 0); E[i * 4 + 3] = a; }
+  c3.putImageData(im2, 0, 0); KWV_GCV.night = cv2; }
+const kwvOn = () => scene === 'wild' && story.s17 && hero.x > 3700 && hero.x < 5420 && hero.y > -60 && hero.y < 1800;
+function kwvGround(cx, cy) { if (!KWV_GCV) kwvGroundBuild(); const n = chNight(), sx = Math.max(0, Math.floor(cx - KWV.x0)), sy = Math.max(0, Math.floor(cy - KWV.y0)), sw = Math.min(KWV_GCV.width - sx, W + 2), sh = Math.min(KWV_GCV.height - sy, H + 2);
+  if (sw <= 0 || sh <= 0) return; g.save(); g.setTransform(1, 0, 0, 1, -cx, -cy);
+  if (n < .98) g.drawImage(KWV_GCV, sx, sy, sw, sh, KWV.x0 + sx, KWV.y0 + sy, sw, sh);
+  if (n > .02) { g.globalAlpha = Math.min(1, n); g.drawImage(KWV_GCV.night, sx, sy, sw, sh, KWV.x0 + sx, KWV.y0 + sy, sw, sh); g.globalAlpha = 1; }
+  g.restore(); }
+const KWV_PX = new WeakMap();
+const kwvSkinned = o => kwvIn(o.x, o.y) && (/^(wallh|wallv|wallvend|tower|gatearch|postern)$/.test(o.s) || (/^c_/.test(o.s) && o.I.b && o.I.b.length && o.I.r[2] > 60));
+{ const wv = wlVisible; wlVisible = function (cx, cy) { const on = kwvOn(); if (on) try { kwvGround(cx, cy); } catch (e) { console.warn('kwv ground', e); } const vis = wv(cx, cy); if (!on) return vis;
+    for (let i = 0; i < vis.length; i++) { const o = vis[i]; if (!o.I.g || !kwvSkinned(o)) continue; let q = KWV_PX.get(o); if (!q) { q = Object.create(o); q.I = Object.assign({}, o.I, {g: false}); KWV_PX.set(o, q); } vis[i] = q; }
+    return vis; }; }
+// ---- night: the lamp-pool rule. Lit glass, lamp posts, wall lanterns, the gate lamps and the hooks each lay a warm pool on the ground;
+// everything between stays dark.
+function kwvPools(n) { if (n < .3 || !kwvOn()) return; const k = Math.min(1, (n - .3) * 2), L = [];
+  for (const o of WL_OBJ) { if (!kwvIn(o.x, o.y) || Math.abs(o.x - hero.x) > 300 || Math.abs(o.y - hero.y) > 200) continue;
+    if (/^c_/.test(o.s) && o.I.b && o.I.b.length && o.I.r[2] > 60) { if (kwvLit(o) === true) L.push([o.x + 8, o.y + 8, 34, .55]); }
+    else if (o.s === 'lamppost') L.push([o.x, o.y + 2, 34, .5]);
+    else if (o.s === 'wallh' && ((Math.abs(o.x * 7 + o.y * 3) >> 5) % 63) % 7 === 3) L.push([o.x, o.y + 6, 24, .4]);
+    else if (o.s === 'gatearch') { L.push([o.x - 28, o.y + 8, 30, .5]); L.push([o.x + 27, o.y + 8, 30, .5]); } }
+  if (typeof KW40 !== 'undefined') for (let i = 0; i < KW40.hooks.length; i += 2) { const [x, y] = KW40.hooks[i]; if (Math.abs(x - hero.x) < 300 && Math.abs(y - hero.y) < 200) L.push([x + 12, y + 4, 26, .35]); }
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [x, y, r, a] of L) { g.save(); g.translate(x, y); g.scale(1, .55); const gr = g.createRadialGradient(0, 0, 0, 0, 0, r); gr.addColorStop(0, `rgba(255,170,80,${(a * k * .55).toFixed(3)})`); gr.addColorStop(.5, `rgba(230,120,50,${(a * k * .22).toFixed(3)})`); gr.addColorStop(1, 'rgba(200,90,40,0)'); g.fillStyle = gr; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); }
+  g.restore(); }
+{ const vp = v15Pools; v15Pools = function (n, cx, cy) { vp(n, cx, cy); try { kwvPools(n); } catch (e) {} }; }
+{ const nl = n18Lights; n18Lights = function () { const L = nl(); if (!story.s17 || chNight() < .45 || !kwvOn()) return L;
+    for (const o of WL_OBJ) if (/^c_/.test(o.s) && kwvIn(o.x, o.y) && o.I.b && o.I.b.length && o.I.r[2] > 60 && kwvLit(o) === true && Math.abs(o.x - hero.x) < 400 && Math.abs(o.y - hero.y) < 300) L.push([o.x, o.y - 20, 50, .7]);
+    return L; }; }
+// ---- the Low Lanes' night rooms, redrawn in the house rules (n69's one lit doorway; rose plaster, plum slate, a curtained arch)
+for (const lit of [true, false]) { const nm = lit ? 'kwRoomLit' : 'kwRoomShut';
+  const A_ = kwvMk(nm + 'V', 56, 64, 28, 60, S => kwvHouse(S, {ax: 28, ay: 60, L: 24, R: 14, D: 10, wall: 'rose', roof: 'plum', seed: lit ? 5 : 9, chim: .75, rk: .42,
+    dec(S, G) { const {base} = G, ax = 28;
+      for (let j = 0; j < 18; j++) for (let i = -6; i <= 6; i++) { const r = Math.hypot(i, Math.max(0, 6 - j) * 1.1); if (j < 6 && r > 6.4) continue; S.px(ax + i, base - 18 + j, Math.abs(i) === 6 || (j < 6 && r > 5.4) ? '#f2dcc8' : null); }
+      for (let j = 1; j < 18; j++) for (let i = -5; i <= 5; i++) { const r = Math.hypot(i, Math.max(0, 6 - j) * 1.1); if (j < 6 && r > 5.2) continue;
+        S.px(ax + i, base - 18 + j, lit ? (Math.abs(i) > 2 ? (i % 2 ? '#c03a30' : '#a8323a') : j < 8 ? '#ffd870' : '#ffb040') : (i % 3 === 0 ? '#4e3424' : '#6e4a2e')); }
+      if (!lit) S.px(ax + 3, base - 9, KWP.brass[0]);
+      S.rect(ax - 8, base, 17, 2, (i, j) => j ? '#6a6458' : '#c4b89c');
+      for (let i = 0; i < 18; i++) S.px(ax - 9 + i, base - 22 + Math.round(Math.sin(i / 17 * Math.PI) * 2), i % 2 ? '#c03a30' : '#e85a48');
+      S.ell(ax - 17, base - 20, 3.5, 3.5, (x, y) => (x === ax - 17 || y === base - 20) ? '#4a3226' : (x < ax - 17 && y < base - 20) ? KWG[2] : KWG[1]);
+      for (let a = 0; a < 6.3; a += .3) S.px(ax - 17 + Math.round(Math.cos(a) * 4.3), base - 20 + Math.round(Math.sin(a) * 4.3), '#4a3226');
+      if (lit) { S.rect(ax - 18, base - 22, 2, 3, '#fbf2d8'); S.px(ax - 17, base - 23, '#ffd870'); }
+      S.rect(ax + 9, base - 21, 1, 2, KWP.iron[2]); S.rect(ax + 8, base - 19, 3, 4, (i, j) => j === 0 ? KWP.iron[1] : lit ? '#ffb040' : KWG[0]);
+      kwvTopiary(S, ax + 15, base + 1); S.rect(ax - 21, base - 4, 4, 4, (i, j) => j === 0 ? '#d4865a' : '#94502e'); S.px(ax - 20, base - 6, KWP.flower[0]); S.px(ax - 19, base - 5, KWP.leaf[1]); }}), '#3a1e22');
+  if (A_) ART40[nm] = Object.assign({}, A_, {sh: ['blob', 1, 0, 26, 3]}); }
 window.__k40 = {KW40, E40, ev: s => eval(s)};

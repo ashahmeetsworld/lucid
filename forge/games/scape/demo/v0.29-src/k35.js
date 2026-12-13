@@ -105,12 +105,12 @@ function btnRoomTalk35(f) { const e = E35();
   if (!items.has('lamp34')) return say2([['btn35r', 'Sit, love.']]);
   say2([['btn35r', 'What\'s that you\'ve been hugging all night?'], ['boy', 'Hers. Off the kitchen hook. It was down in the dark, by the water.'],
     ['boy', 'She turns it over in her strong cold hands, the way she turned yours.'],
-    ['btn35r', 'There. On the foot. See that? A little flame in a ring, stamped in.'],
+    ['btn35r', 'There. On the foot. See that? A little lamp with a star in its glass, stamped in.'],
     ['btn35r', 'That\'s a Kindlewick mark. Far east, up past the fells. They make light over there. Lamps, wicks, candles. Nothing else.'],
     ['btn35r', 'Nobody round here buys Kindlewick. It\'s a long way to go for a lamp.'], ['boy', 'She never said.'],
     ['boy', 'She gives it back. She keeps hold of it a second longer than she needs to.'],
     ['btn35r', 'There\'ll never be papers for you here, love.']],
-    () => { e.lamp = 1; ITEMS.lamp34.d = 'Brass, off the kitchen hook. Cold, the wick trimmed short. On the foot, a little flame in a ring: a Kindlewick mark.'; saveGame('ep9-lamp'); end35(); }); }
+    () => { e.lamp = 1; ITEMS.lamp34.d = 'Brass, off the kitchen hook. Cold, the wick trimmed short. On the foot, a little lamp with a star in its glass: a Kindlewick mark.'; saveGame('ep9-lamp'); end35(); }); }
 function end35() { const e = E35(), s = S17();
   card32('You sleep on sacks between the arms of the tree. Some time in the night somebody puts a blanket over you. In the morning they walk you out the long way, under the wall, into the scrub on the far side.',
     () => { e.done = 1; s.mended = 1; s.rangerHurt = 0; s.root = true; s.chairQ = true; s.left = true; PK22.limp = false; RNG17.st = 'off';
@@ -145,6 +145,10 @@ if (!window.__k35) {
   { const se = sceneEnteredB; sceneEnteredB = function (from) { se(from); if (scene === 'root17' && on35() && E35().down && !E35().in) setTimeout(() => intro35(), 700); }; }
   // the Ranger comes down with you (the haven rooms normally send him off to camp)
   { const ve = v17Every; v17Every = function (dt) { if (scene === 'root17' && on35()) { const s = S17(), l = s.left; s.left = true; try { return ve(dt); } finally { s.left = l; } } return ve(dt); }; }
+  // v0.33 (dungeons-v1, n45 + n31): under the tree the air has the old side in it: pale green sprigs and crosses lifting off the roots, slow
+  { const ro = roomOver17; roomOver17 = function (cx, cy) { ro(cx, cy); if (scene !== 'root17' || !(on35() || E35().down)) return;
+      for (let i = 0; i < 16; i++) { const t_ = (anim * .06 + i / 16) % 1, x = 30 + ((i * 83) % 260) + Math.round(Math.sin(anim * .8 + i) * 3), y = 150 - t_ * 120, a = Math.sin(t_ * Math.PI) * .55;
+        g.fillStyle = `rgba(170,230,170,${a.toFixed(2)})`; if (i % 3) { g.fillRect(x, y - 1, 1, 3); g.fillRect(x - 1, y, 3, 1); } else { g.fillRect(x, y, 1, 3); g.fillRect(x - 1, y - 1, 1, 1); g.fillRect(x + 1, y - 2, 1, 1); } } }; }
   { const sa = story13After; story13After = function (dt) { sa(dt); try { step35(dt); } catch (err) { console.error(err); } }; }
   window.__k35 = {E35, ev: s => eval(s)};
 }

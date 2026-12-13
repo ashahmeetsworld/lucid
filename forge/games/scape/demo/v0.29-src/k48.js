@@ -31,18 +31,18 @@ r17Make('ferry48', R => { const {q, P} = R; P(0, 0, 320, 180, SEA48[1]);
   for (let y = 0; y < 180; y += 3) for (let x = (y * 7) % 13; x < 320; x += 13) P(x, y, 5, 1, (x + y) % 3 ? SEA48[0] : SEA48[2]);
   // the hull: a black hull, white band, the deck planks inside it
   const hull = [[28, 54], [236, 54], [312, 98], [236, 142], [28, 142]], deck = [[34, 60], [234, 60], [302, 98], [234, 136], [34, 136]];
-  q.fillStyle = '#1a1c22'; q.beginPath(); hull.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.fill();
-  q.fillStyle = '#e8e8e4'; q.beginPath(); [[30, 56], [236, 56], [309, 98], [236, 140], [30, 140]].forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.fill();
-  q.fillStyle = '#8a6a48'; q.beginPath(); deck.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.fill();
+  q.fillStyle = '#3a2418'; q.beginPath(); hull.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.fill();
+  q.fillStyle = '#c8a060'; q.beginPath(); [[30, 56], [236, 56], [309, 98], [236, 140], [30, 140]].forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.fill();
+  q.fillStyle = '#9a6a44'; q.beginPath(); deck.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.fill();
   q.save(); q.beginPath(); deck.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.clip();
   for (let y = 61; y < 136; y += 4) { const k = (y / 4) | 0; P(34, y, 270, 1, '#6a4e34'); P(34 + (k % 5) * 41, y - 3, 1, 3, '#5a4030'); } q.restore();
   // rails (top and bottom), the stern rail
-  P(34, 58, 202, 2, '#c8c8c4'); P(34, 136, 202, 2, '#9a9a96'); P(30, 58, 3, 82, '#c8c8c4'); for (let y = 62; y < 136; y += 8) P(31, y, 1, 4, '#5a5a5a');
+  P(34, 58, 202, 2, '#e8c070'); P(34, 136, 202, 2, '#b88a3a'); P(30, 58, 3, 82, '#e8c070'); for (let y = 62; y < 136; y += 8) P(31, y, 1, 4, '#5a3e2c'); for (let x = 40; x < 232; x += 12) { P(x, 57, 2, 2, '#5a3e2c'); P(x, 136, 2, 2, '#5a3e2c'); }
   // wheelhouse aft: red roof lip, white walls, two windows forward
   { const OL = '#22202a'; P(45, 31, 61, 53, OL);                                                                       // outline
-    P(46, 32, 58, 32, '#c8ccd4'); P(46, 32, 58, 1, '#e8ecf0'); for (let y = 36; y < 62; y += 4) P(48, y, 54, 1, '#b4b8c2'); P(100, 33, 4, 31, '#a0a6b2');   // roof, seen from above
-    P(46, 62, 58, 3, '#c84a3a'); P(46, 62, 58, 1, '#e86a5a');                                                            // red trim at the roof edge
-    P(46, 65, 58, 18, '#d8dce2'); P(46, 65, 58, 1, '#a8aeb8'); P(46, 65, 2, 18, '#eef0f4'); P(98, 65, 6, 18, '#9aa0ac'); P(46, 82, 58, 1, '#5a5e6a');   // the front wall, lit left, shadow right
+    P(46, 32, 58, 32, '#7a5034'); P(46, 32, 58, 1, '#b88a5a'); for (let y = 36; y < 62; y += 4) P(48, y, 54, 1, '#5a3a26'); P(100, 33, 4, 31, '#4a3020');   // roof, seen from above
+    P(46, 62, 58, 3, '#b88a3a'); P(46, 62, 58, 1, '#e8c070');                                                            // red trim at the roof edge
+    P(46, 65, 58, 18, '#8a6040'); for (let x = 46; x < 104; x += 5) P(x, 65, 1, 18, '#6a4832'); P(46, 65, 58, 1, '#5a3a26'); P(46, 65, 2, 18, '#b88a5a'); P(98, 65, 6, 18, '#5a3e2c'); P(46, 82, 58, 1, '#5a5e6a');   // the front wall, lit left, shadow right
     P(58, 69, 11, 14, '#3a2a22'); P(59, 70, 9, 12, '#4e3a2e'); P(66, 76, 1, 1, '#c8a060');                               // the door
     for (const wx of [74, 86]) { P(wx, 69, 8, 6, '#3a3a44'); P(wx + 1, 70, 6, 4, '#ffd884'); P(wx + 1, 70, 6, 1, '#fff0b8'); }
     P(104, 44, 2, 10, '#ffd884'); P(104, 58, 2, 4, '#ffd884'); }
@@ -56,15 +56,23 @@ r17Make('ferry48', R => { const {q, P} = R; P(0, 0, 320, 180, SEA48[1]);
   P(84, 84, 6, 6, '#5a6470'); P(84, 84, 6, 1, '#9aa4ae');
   // the bow post with its hook
   P(288, 90, 4, 12, '#3a2a22'); P(289, 90, 2, 1, '#8a6040'); P(291, 86, 1, 5, '#6a6474');
+  // the hull's near side under the lee rail (already in the night): planked, a gold band, gunports, the dark waterline, a broken reflection
+  for (let x = 30; x < 300; x++) { const top = x > 236 ? Math.round(140 - (x - 236) * .6) : 140, bot = x > 236 ? Math.round(156 - (x - 236) * .9) : 156;
+    for (let y = top; y < bot; y++) { const d = y - top; P(x, y, 1, 1, d === 0 ? '#a8884e' : d === 4 ? '#7a6234' : y >= bot - 2 ? '#06040a' : (d === 7 && x % 16 < 4) ? '#0a0608' : y % 3 === 0 ? '#22160e' : '#33221a'); }
+    if (x < 236 && (x * 7) % 11 < 6) P(x, 158 + (x % 3), 1, 1, '#1a1a28'); }
+  // deck dressing: barrels lashed by the bow rail, a lantern on the wheelhouse corner
+  for (const [x, y] of [[246, 116], [254, 120]]) { P(x, y, 8, 9, '#3a2418'); P(x + 1, y + 1, 6, 7, '#6a4a2a'); P(x + 1, y + 3, 6, 1, '#2a2a30'); P(x + 1, y + 1, 6, 1, '#8a6a40'); }
+  P(106, 74, 1, 6, '#24242c'); P(105, 80, 3, 4, '#24242c'); P(106, 81, 1, 2, '#ffd884');
+  for (const [mx, my] of [[112, 60], [200, 60]]) { q.save(); q.globalAlpha = .28; P(mx + 2, my + 1, 30, 2, '#1a1012'); P(mx + 14, my - 14, 2, 30, '#1a1012'); for (let i = 0; i < 18; i++) { P(mx - 18 + i, my - 30 + i * 2, 1, 1, '#1a1012'); P(mx + 4 + i, my + 4 + i * 2, 1, 1, '#1a1012'); } q.restore(); }
   // it's night out here: the whole boat takes the dark (the sea is already night), then the lit windows go back in
   q.save(); q.beginPath(); hull.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); q.closePath(); q.rect(44, 30, 63, 55); q.clip();
   q.globalCompositeOperation = 'multiply'; q.fillStyle = 'rgb(104,116,168)'; q.fillRect(0, 0, 320, 180); q.restore();
   for (const wx of [74, 86]) { P(wx + 1, 70, 6, 4, '#ffd884'); P(wx + 1, 70, 6, 1, '#fff0b8'); } P(104, 44, 2, 10, '#ffd884'); P(104, 58, 2, 4, '#ffd884'); },
-  {entry: F48.entry, exit: {x0: -60, x1: -50, y0: -60, y1: -50}, lights: [[100, 58, 30, .5]],
+  {entry: F48.entry, exit: {x0: -60, x1: -50, y0: -60, y1: -50}, lights: [[100, 58, 30, .5], [106, 82, 46, .55], [290, 98, 30, .3]],
    block: [[[0, 0], [320, 0], [320, 66], [0, 66]], [[0, 134], [320, 134], [320, 180], [0, 180]], [[0, 0], [40, 0], [40, 180], [0, 180]],
      [[232, 60], [320, 60], [320, 92], [290, 92]], [[232, 136], [290, 104], [320, 104], [320, 136]], [[284, 92], [320, 92], [320, 104], [284, 104]],
      [[44, 30], [106, 30], [106, 84], [44, 84]], [[148, 88], [182, 88], [182, 106], [148, 106]], [[128, 62], [150, 62], [150, 78], [128, 78]], [[212, 62], [234, 62], [234, 78], [212, 78]],
-     [[220, 118], [242, 118], [242, 132], [220, 132]], [[98, 124], [148, 124], [148, 136], [98, 136]], [[244, 70], [262, 70], [262, 82], [244, 82]]]});
+     [[220, 118], [242, 118], [242, 132], [220, 132]], [[98, 124], [148, 124], [148, 136], [98, 136]], [[244, 70], [262, 70], [262, 82], [244, 82]], [[244, 114], [264, 114], [264, 130], [244, 130]]]});
 ROOMS17.push('ferry48'); INTERACT.ferry48 = INTERACT.ferry48 || [];
 SCENES.ferry48 = {w: 320, h: 180, room: true, doors: []};
 // ---- the hold: under the deck, ribs and crates, no window; the light comes through the gaps in the planks overhead -----------------

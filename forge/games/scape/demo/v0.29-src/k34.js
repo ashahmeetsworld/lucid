@@ -173,13 +173,35 @@ function exit34() { runCut([{at: 0, fn: () => talkClose()}, {at: 0, dur: 1, duri
   {at: 2.5, fn: () => { cardDim = 0; say2([['boy', 'Outside, he sits down on the grass without meaning to.'], ['ranger', 'Needs stitching. Not by me.'], ['boy', 'The haven\'s got a healer.'], ['ranger', 'For people with papers.']],
     () => { const p = party.find(q => q.id === 'ranger'); if (p) p.hurt34 = 0; questSync(); saveGame('ep8-out'); }); }}]); }
 // ---- drawing: the hums in the world, then the black, then what you can still make out through it --------------------------------
-function body34(c, al) { const f = Math.floor(anim * 4 + (c.spin > 0 ? 0 : 1.5)) % 3, im = spr34(f ? 'humwisp' + f : 'humwisp', c.kind === 'shy' ? null : COL34[c.kind]); if (!im || al <= .01) return;
-  const s = c.kind === 'big' ? 2 : 1, bob = Math.round(Math.sin(anim * 3 + c.spin) * 2), x = Math.round(c.x - 16 * s), y = Math.round(c.y - 20 * s - 4 + bob);
-  const a0 = g.globalAlpha; g.globalAlpha = a0 * al * (c.kind === 'shy' && c.st === 'flee' ? Math.max(0, c.fade) : 1); g.drawImage(im, x, y, 32 * s, 24 * s);
-  if (c.flash > 0 || c.st === 'spent') { g.globalCompositeOperation = 'lighter'; g.globalAlpha = a0 * al * (c.flash > 0 ? .9 : .35); g.drawImage(im, x, y, 32 * s, 24 * s); g.globalCompositeOperation = 'source-over'; }
+// v0.33 (dungeons-v1): the hums drawn from his pins. hunting = n39 (a black shape all hands, two ringed eyes; spent, the n28 grin);
+// scared = n28's teal hood (n22's hoods); the big one = n20 (too many arms, its faces floating loose round it). Same spots, same sizes to hit.
+function big34(c, x, y, al) { const K = '#07050a', E = '#2a2232', t = anim * 2 + c.spin, sp = c.st === 'spent', R = (a, b, w, h, col) => { g.fillStyle = col || K; g.fillRect(Math.round(x + a), Math.round(y + b), w, h); };
+  g.fillStyle = 'rgba(8,4,14,.35)'; g.beginPath(); g.ellipse(x, y + 1, 16, 4, 0, 0, 7); g.fill();
+  R(-8, -20, 5, 20); R(3, -20, 5, 20); R(-10, -2, 7, 2); R(3, -2, 8, 2); R(-7, -12, 1, 6, E);                                         // legs, splayed
+  R(-7, -44, 14, 26); R(-5, -46, 10, 2); R(-6, -44, 1, 24, E);                                                                       // the trunk
+  R(-6, -56, 12, 11); R(-5, -57, 10, 1); R(-7, -53, 1, 6); R(6, -53, 1, 5); R(-2, -59, 1, 2); R(2, -60, 1, 3);                        // its own head, ragged
+  const ey = sp ? '#ff6080' : '#fff4f0'; R(-4, -52, 3, 1, ey); R(2, -52, 3, 1, ey); if (!sp) { R(-3, -51, 1, 1, ey); R(3, -51, 1, 1, ey); }
+  for (let i = 0; i < 6; i++) { const side = i % 2 ? 1 : -1, row = i >> 1, ay = -42 + row * 9, wav = Math.round(Math.sin(t + i * 1.3) * 2), L = 15 + (row === 1 ? 5 : 0), rise = row === 0 ? -10 : row === 2 ? 8 : -1;   // n20: thick arms, big open hands
+    for (let k = 0; k < L; k++) { const ky = ay + Math.round((k / L) * rise + (k > L * .6 ? wav * (k - L * .6) / (L * .4) : 0)); R(side * (6 + k) - (side < 0 ? 1 : 0), ky - 1, 1, 3); }
+    const hx = side * (6 + L), hy = ay + rise + wav;
+    R(hx - 2, hy - 3, 5, 5); for (let f = 0; f < 4; f++) R(hx - 3 + f * 2, hy - 7 + (f === 0 || f === 3 ? 2 : 0), 1, 4); R(hx + side * 3, hy - 1, 2, 1); }
+  for (let m = 0; m < 3; m++) { const mx = x + [-20, 0, 19][m] + Math.round(Math.sin(t * .7 + m * 2) * 2), my = y + [-66, -74, -64][m] + Math.round(Math.cos(t * .6 + m) * 2);
+    g.fillStyle = K; g.fillRect(mx - 6, my - 7, 12, 13); g.fillRect(mx - 5, my - 8, 10, 1); g.fillRect(mx - 5, my + 6, 10, 1); g.fillRect(mx - 7, my - 5, 1, 8); g.fillRect(mx + 6, my - 5, 1, 8);
+    g.fillStyle = ey; g.fillRect(mx - 3, my - 1, 2, 1); g.fillRect(mx + 2, my - 1, 2, 1); g.fillRect(mx - 2, my, 1, 1); g.fillRect(mx + 2, my, 1, 1); } }
+function body34(c, al) { if (al <= .01) return; const s = c.kind === 'big' ? 2 : 1, bob = Math.round(Math.sin(anim * 3 + c.spin) * 2);
+  const a0 = g.globalAlpha; g.globalAlpha = a0 * al * (c.kind === 'shy' && c.st === 'flee' ? Math.max(0, c.fade) : 1);
+  const fl = c.flash > 0 ? .9 : c.st === 'spent' ? .12 : 0, flip = hero.x < c.x;
+  if (c.kind === 'big') { big34(c, Math.round(c.x), Math.round(c.y), al); if (fl) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = a0 * al * fl * .5; big34(c, Math.round(c.x), Math.round(c.y), al); g.globalCompositeOperation = 'source-over'; } }
+  else if (c.kind === 'hunt') { g.fillStyle = 'rgba(8,4,14,.3)'; g.beginPath(); g.ellipse(c.x, c.y + 1, 7, 2, 0, 0, 7); g.fill();
+    spxDraw22('hunt', c.st === 'spent' ? 2 : Math.floor(anim * 5 + c.spin) % 2, c.x, c.y - 3 + bob, fl, flip); }
+  else { spxDraw22('shy', Math.floor(anim * 3 + c.spin) % 3, c.x, c.y + bob, fl, flip); }
   g.globalAlpha = a0; }
-function eyes34(c) { const s = c.kind === 'big' ? 2 : 1, x = Math.round(c.x), y = Math.round(c.y - 4 - 8 * s), k = .6 + .4 * Math.sin(anim * 14), col = c.kind === 'shy' ? '170,240,230' : COL34[c.kind];
-  glow(x, y, 10 * s, `rgba(${col},A)`, .25 * k); g.fillStyle = `rgba(255,250,235,${(.85 * k).toFixed(2)})`; g.fillRect(x - 3 * s, y, s + 1, 1); g.fillRect(x + 2 * s, y, s + 1, 1); }
+// what you see of them in the dark: only the eyes (the hunter's two rings, the hood's two lights, the big one's faces)
+function eyes34(c) { const k = .6 + .4 * Math.sin(anim * 14), col = c.kind === 'shy' ? '170,240,230' : COL34[c.kind], bob = Math.round(Math.sin(anim * 3 + c.spin) * 2);
+  if (c.kind === 'big') { glow(c.x, c.y - 52, 22, `rgba(${col},A)`, .25 * k); const a0 = g.globalAlpha; g.globalAlpha = a0 * (.75 + .25 * k); big34(c, Math.round(c.x), Math.round(c.y), 1); g.globalAlpha = a0; return; }
+  const nm = c.kind === 'hunt' ? 'hunt' : 'shy', f = c.kind === 'hunt' ? (c.st === 'spent' ? 2 : 0) : 0, im = spxPart22(nm, f, nm === 'hunt' ? 'RAPW' : 'cW'); if (!im) return;
+  const by = nm === 'hunt' ? c.y - 3 + bob : c.y + bob; glow(c.x, by - im.height * .6, 12, `rgba(${col},A)`, .25 * k);
+  const a0 = g.globalAlpha; g.globalAlpha = a0 * (.7 + .3 * k); g.drawImage(im, Math.round(c.x - im.width / 2), Math.round(by - im.height)); g.globalAlpha = a0; }
 function drawRing34(r) { const k = r.t / r.max, rad = r.r0 + (r.r1 - r.r0) * k, tight = r.r1 < r.r0;
   const a = r.a * (tight ? (.35 + .65 * k) * (k > .85 ? (1 - k) / .15 : 1) : (1 - k)); if (a <= .01) return;
   g.strokeStyle = `rgba(${COL34[r.kind]},${a.toFixed(3)})`; g.lineWidth = r.w ? 2 : 1; g.beginPath();
@@ -197,7 +219,13 @@ function dark34(cx, cy) { const S = story;
   dk34.globalCompositeOperation = 'source-over'; dk34.clearRect(0, 0, W, H); dk34.fillStyle = sk > .05 ? `rgba(10,6,22,${(.965 - .3 * sk).toFixed(3)})` : 'rgba(3,2,7,.965)'; dk34.fillRect(0, 0, W, H);
   dk34.globalCompositeOperation = 'destination-out'; const gr = dk34.createRadialGradient(hx, hy, 0, hx, hy, R * 1.35);
   gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.55, 'rgba(0,0,0,.92)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); dk34.fillStyle = gr; dk34.fillRect(hx - R * 1.4, hy - R * 1.4, R * 2.8, R * 2.8);
+  // v0.33: small pools of light (n16): stubs of candle by the walls, each its own little ring of floor, nothing between
+  const bgc = scene === 'hear2' ? H2.bg : img.hear && img.hear.bg, CN = (bgc && bgc.__c23) || [];
+  for (const [qx, qy] of CN) { const sx = qx - cx, sy = qy - cy; if (sx < -40 || sy < -40 || sx > W + 40 || sy > H + 40) continue; const fl = .85 + .15 * Math.sin(anim * 9 + qx) * Math.sin(anim * 5.3 + qy), rr = 24 * fl;
+    const gq = dk34.createRadialGradient(sx, sy, 0, sx, sy, rr); gq.addColorStop(0, 'rgba(0,0,0,.9)'); gq.addColorStop(.6, 'rgba(0,0,0,.6)'); gq.addColorStop(1, 'rgba(0,0,0,0)'); dk34.fillStyle = gq; dk34.fillRect(sx - rr, sy - rr, rr * 2, rr * 2); }
   g.drawImage(DK34, 0, 0);
+  for (const [qx, qy] of CN) { const sx = qx - cx, sy = qy - cy; if (sx < -40 || sy < -40 || sx > W + 40 || sy > H + 40) continue; g.save(); g.globalCompositeOperation = 'lighter'; glow(sx, sy - 2, 22, 'rgba(255,190,110,A)', .16 + .04 * Math.sin(anim * 9 + qx)); g.restore();
+    for (let j = 0; j < 3; j++) { const fx = Math.round(sx - 3 + j * 3), hh = 3 + ((j * 5 + qx - 3) % 3), fy = Math.round(sy - 3 - hh - 1) - (Math.sin(anim * 11 + j + qx) > .6 ? 1 : 0); g.fillStyle = '#ffd27a'; g.fillRect(fx, fy, 1, 2); g.fillStyle = '#fff6d8'; g.fillRect(fx, fy + 1, 1, 1); } }
   g.setTransform(1, 0, 0, 1, -cx, -cy);
   // landmarks you can still make out: the glow-mushrooms, faint; the drip and the bell (their rings are sounds too)
   const mush = scene === 'hear2' ? H2.mush : HEAR.mush;
@@ -212,7 +240,7 @@ function lamp34Draw() { const L = IMG34.lampcold; if (!L.im.complete) return; g.
 if (!window.__k34) {
   // the hums and the lamp stand in the sorted list, so the boy and the Ranger pass in front of and behind them
   { const i13 = items13; items13 = function (out, a, b, t) { i13(out, a, b, t); if (!on34()) return;
-      for (const c of R34.list) if (!c.gone) out.push({x: c.x, y: c.y, hw: 12, hh: 24, d: () => body34(c, 1)});
+      for (const c of R34.list) if (!c.gone) out.push({x: c.x, y: c.y, hw: c.kind === "big" ? 40 : 12, hh: c.kind === "big" ? 84 : 30, d: () => body34(c, 1)});
       if (scene === 'hear2' && R34.big >= 7 && !items.has('lamp34')) out.push({x: LAMP34[0], y: LAMP34[1], hw: 7, hh: 20, d: lamp34Draw}); }; }
   // the Ranger, hurt: down on one knee (legs cut off at the ground, a little lower), a hand at his side
   { const dm = drawMember; drawMember = function (p, a, b, t) { if (!p.hurt34) return dm(p, a, b, t); const fl = p.flinch; p.flinch = 0;
