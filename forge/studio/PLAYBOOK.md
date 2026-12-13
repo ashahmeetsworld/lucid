@@ -230,3 +230,8 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **When:** any build step that makes or changes how something looks (a place, a room, a creature, a prop), including big story builds done at speed.
 - **Do:** open the pins that match that place first and build side by side with them. Then check the result against the same pins before it ships. Score quality against the FULL game's vision, strictly: a 9 means "90% of the way to the finished game", so never be generous.
 - **Proof:** Scape, 13 Dec 2026. Eps 4-21 were built for the story without the Pinterest references, although he had asked for them and been told they would be used. Only the first haven (built from the refs) reached the bar, and it shows even against its own walls. His words: "its like the obvious key thing u would do to build stuff. so thats a bit of a dumb miss". On scores: "if you rate it a 9...that means ur saying its 90% there".
+
+### The art and the game carry each other · Always
+- **When:** every game, every build step.
+- **Do:** treat the art as half the game, never decoration added after the story or mechanics. Characters need iconic, memorable looks; places need atmosphere and a vibe. Each game's own visual identity is a pillar to protect and check, just like its gameplay and story (Fatal Frenzy: its unique style and explosive on-screen chaos; Scape: world, atmosphere and characters brought to life by the art).
+- **Proof:** his words, 13 Dec 2026 (Scape): "the games we make including this one thrive off the relationship between the art and the game ... the art style truly does play a huge part in bringing that to life. Characters that look iconic and memorable, locations with great atmosphere and vibe".
