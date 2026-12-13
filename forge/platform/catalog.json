@@ -20,7 +20,7 @@
       },
       "art": {
         "cover": "forge/platform/art/scape-cover-menu-loop.webp",
-        "hero": "forge/platform/art/scape-hero.jpg",
+        "hero": "forge/platform/art/scape-hero-kw-night.webp",
         "accent": "#7CF7FF"
       },
       "builds": [
