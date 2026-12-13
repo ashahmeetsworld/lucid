@@ -79,6 +79,13 @@
           "size": 21877585,
           "sha256": "f2476c84a18a5e174963e74d9e1e3f9f262177527af62667d3980b8a9505c056",
           "notes": "Act 1 demo v0.32.1 (final pass round 3: ep 18, bells beat, ep 15 polish)"
+        },
+        {
+          "version": "0.33",
+          "path": "forge/platform/builds/scape/0.33/index.html",
+          "size": 22044408,
+          "sha256": "d30882ce8cbe761564df8be9ef4dfd01e72905001a48727be08936ecf4b34788",
+          "notes": "Act 1 demo v0.33 (art pass round 1 from his pins: port, Kindlewick, dungeons + enemies, outlands)"
         }
       ]
     },
