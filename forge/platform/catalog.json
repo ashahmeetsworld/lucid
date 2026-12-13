@@ -107,6 +107,13 @@
           "size": 22286489,
           "sha256": "ccab91e04a78d441cab6f2827cb2350fccc8e78c880cf24036b1fbb8cad62948",
           "notes": "Act 1 demo v0.35: Kindlewick round 3, port round 3, dungeons + enemies round 2, outlands round 2, all from his pins; v0.34.1 save slots kept."
+        },
+        {
+          "version": "0.35.1",
+          "path": "forge/platform/builds/scape/0.35.1/index.html",
+          "size": 22287860,
+          "sha256": "4c8f89acf77abb15fe7c99cfeaa9d5e8465b28f689afa00b72318bd57255b693",
+          "notes": "Act 1 demo v0.35.1: no invisible people"
         }
       ]
     },
