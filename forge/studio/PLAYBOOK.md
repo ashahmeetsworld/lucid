@@ -148,7 +148,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 
 ### Quality Gates on every job · Always
 - **When:** before, during and after every build, fix, art round or ship, in every game.
-- **Do:** follow `forge/studio/QUALITY-GATES.md`. Start: fill the job card (his notes and every old note on that stretch, matching pin files, locks incl. shared code, ripple list, done-lines, question sets, budget) and get it checked before building. Middle: 20-minute steps, played like him from the title screen, clarity + glitch + locks checks, max 3 rounds. End: a blind reviewer scores the whole experience, ripple list ticked, played on the live build. Quick fixes use its fix lane.
+- **Do:** follow `forge/studio/QUALITY-GATES.md`, built on the nine ways we miss so it also catches new kinds of miss, and it learns from every miss the same day. Start: fill the job card (his notes and every old note on that stretch, matching pin files, locks incl. shared code, ripple list, done-lines, question sets, budget) and get it checked before building. Middle: 20-minute steps, played like him from the title screen, clarity + glitch + locks checks, max 3 rounds. End: a blind reviewer scores the whole experience, ripple list ticked, played on the live build. Quick fixes use its fix lane.
 - **Proof:** "things should start right just as much as they end right" (13 Dec 2026, Scape), after 80% of his weekly usage went in one day on failures he caught himself.
 
 ### The quality checker loop · Always (all visual work)

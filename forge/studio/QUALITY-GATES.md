@@ -1,10 +1,30 @@
-# Lucid Studio Book · QUALITY GATES · v1.0 (13 Dec 2026)
+# Lucid Studio Book · QUALITY GATES · v1.2 (13 Dec 2026)
 
 Every build, fix, art round or ship in every Lucid game runs through three gates: **Start · Middle · End**. Scape wrote it; Fatal Frenzy and every new game use it as is, swapping in their own refs, vision and locks.
 
 His words (13 Dec 2026, Scape): "things should start right just as much as they end right." "Design urself a way to stop fucking up and being more efficient with my usage to get the actual desired result I expect and ask for." The goal is the game's vision (Scape: `forge/games/scape/vision/cult-classic-vision-v1.0.md` + `Cult Classic Guide v1.0.pdf`; bar: "the player should leave feeling like they've lived a little life").
 
+It's built on the nine ways we miss (section 0), not on single bugs, so it also catches kinds of miss we haven't hit yet. And it learns: every new miss changes a check the same day (section 7).
+
 Most failures are decided before the first line is built. So the Start gate is the heaviest, the Middle is short and cheap, and the End only confirms.
+
+---
+
+## 0 · THE NINE WAYS WE MISS · the gates are built on these, not on single bugs
+
+Every miss so far (13 Dec and the whole ledger since 29 Nov) is one of these nine. Each class has a question asked at the start and a check that runs on every job. If a new problem doesn't fit cleanly, don't force it: it's a new class (section 7).
+
+| # | How we miss | Ask at the start | Check that stops it |
+|---|---|---|---|
+| 1 | **Built from memory, not his sources** (art without pins, an invented key, invented story detail) | Where does each choice come from: his words, his pins, the vision? | Card line 2 · pin filenames pasted · "his words / draft / open" marks |
+| 2 | **Checked the wrong thing, or kindly** (story-only scores, the maker checking itself) | Who checks it, against what, from the player's side? | Card check · blind end reviewer · caps · every question set that applies |
+| 3 | **Didn't follow the ripple** (old jump menu, retired neighbour still talking, old saves, walls next to new art) | What else shows, uses or depends on this? | Ripple map · card line 4 · ripple proof at the end |
+| 4 | **Tested by shortcut, not as a player** (flags, dev knowledge, local not live, one fast machine) | How will HE first meet this, on his PC, from his save? | Play it like him · clarity check · played on live · speed and sound checked on the live build |
+| 5 | **Broke what worked** (locked dam fight, a "fixed" note back again) | What's locked or already fixed that this could touch, even through shared code? | Card lines 1 and 3 · before-numbers · locks check · old notes re-played |
+| 6 | **Works but feels wrong** (day 3 drags and confuses, a fight without punch, a dense page) | What should he FEEL, and how will we know? | Done-lines say the feeling · question sets · "would a first-time player smile, get lost, or get bored here?" |
+| 7 | **Lost his words or our work** (notes missed in the project chat, a later note ignored, a restart redone silently) | Have I read every place he wrote? Is the work checkpointed? | Card line 1 (all notes, all places) · 20-minute checkpoints · tell him at once if work is lost |
+| 8 | **Spent his time and usage badly** (he waited behind long steps, extra pages, loops, asking twice) | What's the smallest round that gets him playing? | Card line 7 · usage rules · stop rules · his pick is the go |
+| 9 | **Decided his call for him** (a story detail invented, a cut made quietly, a design call he should have made) | Does this change the vision, story, a character, a mechanic's feel, the tone, the scope or anything public? | Card line 1 "His calls" · one sharp question with 2-3 options and a pick, before building that part; build the rest meanwhile. Internal calls he's handed over (layouts, water, roads) stay ours |
 
 ---
 
@@ -15,8 +35,10 @@ Write the job card at the top of the brief (thread or helper). If a line can't b
 ```
 JOB CARD · <game> <version> · <one-line job>
 1. His ask:      his exact words + date + where. Plus every LATER note on the same topic (the later note wins).
-   Open notes:   every note he has EVER made on this stretch, fixed or not, quoted in his words
-                 (ledger + notes files + threads + project chat). Each one is re-played and passes before the ship.
+   Open notes:   every note he has made on this stretch that he hasn't confirmed fixed by playing it,
+                 quoted in his words (ledger + misses log + notes files + threads + project chat).
+                 Each one is re-played and passes before the ship.
+   His calls:    anything in this job that is his to decide (class 9). Ask before building that part.
 2. Sources:      the pin files that match THIS place/scene (Scape: /mnt/project-files/scape/art/refs-all/,
                  big-picture board in forge/games/scape/art/; can't find the folder is not "no pins") ·
                  his notes/ledger rows · vision lines that apply · the approved bars.
@@ -32,8 +54,11 @@ JOB CARD · <game> <version> · <one-line job>
                  Plus the 2-3 vision questions that matter most here (section 3).
 6. Checks:       EVERY question set that applies (section 3; a story episode that adds a place and a quest
                  = story + art + quest + menus) and how it will be played (path from the title screen).
-7. Budget:       smallest round that reaches "done" · max rounds (3) · model + effort ·
-                 helpers: how many and why (only if they save wall time) · what ships first for him to play.
+7. Budget:      smallest round that reaches "done" · max rounds (3) · model + effort ·
+                 helpers: how many and why (only if they save wall time) · what ships first for him to play ·
+                 speed target if the job adds load (big scenes, effects, many sprites).
+8. Pre-mortem:   for only the classes in section 0 that could plausibly hit THIS job, one line each: how it
+                 would happen here and which check stops it. No check for it = add one to this card now.
 ```
 
 ### Ripple map (Scape; each game keeps its own)
@@ -42,6 +67,8 @@ A change to art ripples to: the neighbouring places (walls, edges, roads must ma
 A retired or moved character ripples to: every talk spot, quest hook and prompt of theirs removed (search the code for them).
 Jump menu = the current beat list, count matched, each entry played to the right beat.
 Scape's locks (his words in memory and the ledger): eps 1-3 · the dam fight and the night danger after it · the house interior · the first haven · the keycap prompt · the round-one ground. Add each new lock here the day he makes it.
+A change to save data, key bindings or shared engine code ripples to: saves from the last 3 shipped versions still load · no key does two jobs · every module that uses it.
+Working alongside other threads: pull forge before starting and before every checkpoint. One owner per module (named in the status file); never overwrite a module you don't own, hand the change to its owner.
 Rule: if you changed it, you own everything it touches. Don't wait to be asked.
 
 **Card check (two minutes, before building):** a fresh reviewer, or the lead for a helper's card, reads the card against his notes and the ripple map and names anything missing. A maker never passes its own card.
@@ -52,16 +79,16 @@ Rule: if you changed it, you own everything it touches. Don't wait to be asked.
 
 **Step size:** one place, one episode, one quest chain or one fix per step. About 20 minutes of work, then a checkpoint commit to forge. Long builds and bot runs run in the background so he gets answers within minutes. Read his thread (`read_thread`) between every step; if he's talking, stop and talk.
 
-**Fix lane (a quick fix, a menu, a save bug):** card lines 1, 3, 4 and 5 only, no card reviewer. Pass = his note re-played on his path, locks unchanged, ripple list ticked, done-lines met, played on live. No 9/10 vision score.
+**Fix lane (a quick fix, a menu, a save bug):** card lines 1, 3, 4, 5 and a pre-mortem on misses 3, 4 and 5 only, no card reviewer. Pass = his note re-played on his path, locks unchanged, ripple list ticked, done-lines met, played on live. No 9/10 vision score.
 
 **Which checks run:** a step that only changes code or data runs 1, 2 and 7. Steps 3-6 run whenever the step touches what the player sees or plays, a quest, or a lock.
 
 **Every step, in this order (cheap checks before expensive ones):**
-1. **Diff check:** did anything outside the job card change? Anything locked? If yes, revert it.
+1. **Diff check:** did anything outside the job card change? Anything locked? Did anyone else change these files since I started (pull first)? If yes, revert or merge it properly.
 2. **Side by side:** render the step next to its matching pins and the approved bar (art), or next to the done-line (everything else).
-3. **Play it like him:** title screen > New Game, or Continue on a real save slot, or the jump-menu save he'd use. Real key presses. No teleports, no flag-setting, no dev shortcuts. Walk it as a first-time player.
+3. **Play it like him:** on the built file the platform will ship. Mid-build, the jump-menu save for that beat is fine; New Game from the title screen and his real save are required at the End. Real key presses. No teleports, no flag-setting, no dev shortcuts. Walk it as a first-time player.
 4. **Clarity check** at every quest step: is there a line telling me what to do next? Is the target visible on screen, not under a canopy or behind a wall? Can I reach it? Is the RIGHT prompt the one that shows, with no other prompt on top? Is there anyone or anything invisible I can talk to? If any answer is no, it fails.
-5. **Glitch check:** sprite order (walking on top of trees, behind things they should be in front of), overlaps, followers jittering or stuck, things inside walls, seams where the art standard changes, text cut off.
+5. **Glitch, speed and sound check:** frame rate in the busiest spot meets the target on the card (Scape: smooth 60 on his PC; measure, don't guess) · no sound clips, stacks or drowns speech; new sounds match the mix (measure with the ear) · cutscenes and timed beats played at real speed · sprite order (walking on top of trees, behind things they should be in front of), overlaps, followers jittering or stuck, things inside walls, seams where the art standard changes, text cut off.
 6. **Locks check:** play the BEFORE capture and the new build side by side for every lock on card line 3 (nearby or sharing code); compare the numbers too. Any difference = revert, unless he asked for it.
 7. **Quick score** with every question set on card line 6 (section 3). Write it down with one line on what's missing.
 
@@ -79,8 +106,9 @@ Don't run all ~100 questions every time. Pick by job type. Always add the 2-3 vi
 | Job type | Questions | Source |
 |---|---|---|
 | **Art** (place, prop, creature, character) | The 6-line scorecard (detail, craft, cohesion, depth, charm, commercial feel) against the matching pins and the first haven / house interior bars · the glitch check · vision 2, 7, 10 | `forge/games/scape/qa/art-qa-pipeline-v0.1.md` |
-| **Story / episode** | The episode filter (feeling + lesson + image, a standalone fable within the arc) · the narrative checker's relevant dimensions (not all ten) · the world memory test · vision 3, 5, 8 | `forge/games/scape/qa/narrative-qa-v0.1.md` |
+| **Story / episode** | The episode filter (feeling + lesson + image, a standalone fable within the arc) · reveal order: nothing named or hinted before its beat, no dialogue shown to him · the narrative checker's relevant dimensions (not all ten) · the world memory test · vision 3, 5, 8 | `forge/games/scape/qa/narrative-qa-v0.1.md` |
 | **Quest / gameplay / fight** | The clarity check (Middle step 4) on every step · does it feel good to play, not just work? · the fight's punch compared with the version he approved · vision 6, 9 | this file |
+| **Public text** (deck, store page, dev log, title text) | The brand rules in forge/SYNC.md: no person names, never name his reference games or films, Australian spelling, house style · slideshow rules for slides | `forge/SYNC.md`, `slideshow-rules.md` |
 | **Menus, saves, UI** | Round trip: save, reload, update the build, Continue · every jump entry lands at the right beat with the right party and items · old saves still load | this file |
 | **Fix** | Reproduce it from **his original note's words**, on HIS path (his save, his steps) · fixed on that path · the steps around it still work · nothing locked changed. "Fixed" means passed against his words, not against the bug as we understood it | Playbook: never ship an untested fix |
 
@@ -120,7 +148,22 @@ Before you say "done", ask: what will he hit next? A menu that's now out of date
 
 ---
 
-## What went wrong on 13 Dec 2026 (Scape), and the line that stops it
+## 7 · WHEN SOMETHING STILL GETS THROUGH · the gates learn
+
+Gates written once go stale. So every miss makes them stronger, the same day, without asking him.
+
+1. **Same turn he finds it** (or we find it late): say so plainly, fix it through the fix lane.
+2. **Name its class** (section 0). If it fits none, it's a new class: add it to section 0 with its start question and its check.
+3. **Find the hole:** which gate should have caught it, and why didn't it? (Not asked, asked but skipped, or checked but too kindly.)
+4. **Close the hole:** change that check or add one, in this file. Add the miss to the table at the bottom. Bump the version, add a CHANGELOG line, log it in the game's status file.
+5. **Move it earlier:** a class that gets a second miss moves one gate earlier (end check becomes a middle check; middle becomes a start question).
+6. **Every reset** (usage reset or a new main thread): read the misses table first, then the job.
+
+## Misses log · what got through, and the line that now stops it
+
+Started 13 Dec 2026 (Scape). Add a row for every new miss (section 7).
+
+### 13 Dec 2026 (Scape)
 
 | What went wrong | The line that stops it |
 |---|---|
