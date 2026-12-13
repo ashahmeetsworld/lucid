@@ -466,3 +466,6 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Tested with real keys (tslot.js): jump day 3 into slot 3 > walk > pause-save > reload > Continue lands on the same spot/day/coins/flags; slot switching, overwrite confirm, Back paths, migration. All pass, no page errors.
 - Shipped: platform scape 0.34.1 LIVE.
 - 13 Dec 2026 6:00pm AEDT · Lucid platform: `LIVE: scape 0.35 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit 095e192, build from v0.29-src/FINAL.html at a6df0ff, sha256 ccab91e04a78…, 22.3 MB). Newest Scape build in the catalog = 0.35, so Play opens v0.35.
+
+## 13 Dec 2026, ~6:20pm AEDT · v0.35.1 LIVE (no invisible people)
+- His catch: "Invisible people" ("Enter to talk" by the empty farm, no one there). Cause: the farmer is retired (farm empty) but his later quest's second talk spot was never tied to his visibility. Fix: kfolk.js (welded after kslot.js): every "to talk" spot standing on a person follows that person. Sweep over all 17 jump beats: the farmer was the only phantom. Real-key test tfolk.js + screenshot (scape/qa/v0.35.1/). Signpost layering checked: correct (boy behind it when north of the post, in front when south).
