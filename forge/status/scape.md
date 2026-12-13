@@ -479,3 +479,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
   - The day 3 quests are confusing and he can't finish day 3 (findings: notes/day3-clarity-findings.md; fix kd3-draft.js).
   - Glitches remain that QA should have caught.
   - The booklet must work as a step-by-step walkthrough.
+
+## 13 Dec 2026, 7:05pm AEDT · Quality Gates v1.0 (process, no game change)
+- His ask (13 Dec 6:40pm): "start gate and end gate everything properly ... concrete goal (the cult classic vision) ... highly resource and usage efficient". Plus "Quality check the quality check loop like make sure it's good af".
+- Made: forge/studio/QUALITY-GATES.md v1.0 (job card, card check, middle checks, question sets by job type, end gate, fix lane, usage rules, Scape's locks list). Linked as an Always entry in PLAYBOOK.md, README, CHANGELOG.
+- Checked by two separate reviewers against the 13 Dec failures (art without pins, story-only scores, stale jump menu, phantom talk prompt, day 3, dam fight, fixes stuck behind builds); every fix they named is in.
+- For the A·M·W OS: every Lucid game (Fatal Frenzy too) now runs the Quality Gates in forge/studio/QUALITY-GATES.md. His words, 13 Dec 2026: "things should start right just as much as they end right."

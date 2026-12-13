@@ -4,6 +4,7 @@ How Lucid makes games, learned from the games themselves. Every Lucid game proje
 
 | File | What it holds |
 |---|---|
+| `QUALITY-GATES.md` | Start, middle and end gates for every job: the job card, checks while building, the honest end score, usage rules. |
 | `PLAYBOOK.md` | Part 1: how Ashah works. Part 2: how we build. Each entry is a recipe any project can copy. |
 | `CAPTURE.md` | How a project spots a lesson and writes it in. Read it before you write. |
 | `new-game/START-HERE.md` | What a brand-new game project pastes and does on day one. |
@@ -14,7 +15,7 @@ How Lucid makes games, learned from the games themselves. Every Lucid game proje
 
 ## Every session, every game
 
-1. **Start:** `git pull origin forge`. Read `forge/SYNC.md`, then `PLAYBOOK.md` and `CAPTURE.md`. Follow every **Always** entry without being asked. Use **Try** entries when they fit. His words in this session beat anything in the Book.
+1. **Start:** `git pull origin forge`. Read `forge/SYNC.md`, then `PLAYBOOK.md`, `CAPTURE.md` and `QUALITY-GATES.md`. Follow every **Always** entry without being asked. Use **Try** entries when they fit. His words in this session beat anything in the Book.
 2. **Checkpoint:** each time he reacts to how we work (praise, a lock, a rejection, a blend, a repeated or process ask), run `CAPTURE.md` then. Sessions have no clear end, so don't save it all for later.
 3. **Status:** in your `forge/status/<game>.md` entry, add a line `Studio Book: <what you added>` or `Studio Book: checked, nothing new`.
 

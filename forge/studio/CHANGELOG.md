@@ -22,3 +22,4 @@ Newest on top. `date · project · version · what changed`
 - 12 Dec 2026 · PLAYBOOK: "Pixel sprites: hand-place, settle one body, loop a checker" (Fatal Frenzy Hunters v1.4).
 - 2026-12-13 · A·M·W OS · Added `vision-guides/`: his Cult Classic Vision Guide picture v1.0 (Scape + Fatal Frenzy), saved as his reference, not canon. Title treatment ask is in SYNC.md v1.8.
 - 2026-12-13 · A·M·W OS · Added his cult classic notes v1.0 (verbatim; full + one per game) to `vision-guides/`. Reference notes, not tasks. SYNC.md v1.9.
+- 2026-12-13 · Scape · QUALITY-GATES.md v1.0: start gate (job card + card check), middle checks, end gate, usage rules, fix lane. PLAYBOOK: new Always entry "Quality Gates on every job". Two separate reviewer rounds (6.5 then 7.5 of 10, all fixes applied).
