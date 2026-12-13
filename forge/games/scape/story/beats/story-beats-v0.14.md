@@ -6,19 +6,12 @@ Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call ·
 
 ## What's new in v0.14
 
-- **The vivid details, back in.** v0.14: every character, haven and dungeon slide now carries the details from the night's talk. The richer ones get a second slide: the big city's lesson, the refuge's fountain, the gorge's culture and its terrace, the fortress's judge, and Memory's mirage.
+- **Extra notes on the slides.** v0.14: the v0.13 slides stay exactly as they were. Each character, haven and dungeon slide adds a small box of extra details from the night's talk in its empty space.
 - **The first haven, redesigned.** v0.13: four slides after episode 3 hold the next pass on the first haven: a town that never grows, the hill the tree holds, who was here first, and steady but stuck. The Ranger's page now says it plainly: a rescue for both of them.
 - **A storybook now.** v0.13: the book reads in story order. The world first (spine, rot, the map, every dive), then Act 1 episode by episode, then Act 2 and Act 3 as one slide per haven and dungeon. Every slide leads with pictures, mostly your notes-doc refs.
 - **Character pages.** Each crew member gets a page cut in where they join: the Ranger after episode 7, the witch after 17, the hustler in the big city, the Mender at the refuge, the Breaker at dungeon 7, the Trickster in Memory.
 - **Working pages at the back.** The earlier plan, combat, regions, threads, questions and checks move to an appendix.
 - **The whole game: one night of design.** v0.13: a new section, The whole game, holds the 14 Dec session: how the crew, dungeons and havens connect, the emotional spine, the rot, the episode test, dungeons 2, 3, 4, 5, 7 and 8 with each member's kit and their special-move moment, havens 3, 4 and 5 (his refs where they're in), and what's still open. Older Act 2 and 3 pages are the earlier plan; where they differ, the new section wins.
-- **Contents first.** The clickable contents page now comes straight after the cover.
-- **The final pass: demo v0.32.** v0.10: four whole-season checks ran on demo v0.31, two rounds of fixes followed, and the season now plays in demo v0.32. A new Final pass page near the end lists the checks, the fixes and the scores.
-- **Settled: what he leaves behind.** His call: the ranch, and his boyhood. The ferry crossing is a long journey, which is why he's five years older in Act 2. It was wrongly listed as an open question in v0.9.
-- **Visiting Hour, rebuilt (ep 4).** The hour walks where you can see it: a handbell woman goes once round the fountain, noon to one. The hall doors open for the hour, and there's a wall of family names to search.
-- **The orchard and the Old One (15, 16).** The keeper has one thing to say at each stage. The wait on the crates is one short card. At dawn, a hand on the warm stone, and the Ranger's beside it. The Old One's pictures now rise in the pond above its head.
-- **Bad Papers: a face he knows (ep 18).** The loud boss from the vats sees him and turns his back. At the south gate the captain reads the name, or the number, out loud.
-- **The road remembers (6 to 14).** Once a later episode is done, the bus stop, the arrow tree, the container door, the overpass fire and the lighthouse each show what happened after. The Ranger at the bells plays once, on a Kindlewick night.
 
 ## The whole game
 

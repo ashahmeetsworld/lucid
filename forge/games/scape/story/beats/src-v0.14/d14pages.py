@@ -1,8 +1,26 @@
 # ---- v0.11: the whole game, image-led slides (his rule 14 Dec: no walls of text; images carry it)
 from design14 import HIDDEN_FRAME14
 CREWIMG = {k: f"pt_{k}.png" for k in ["ranger", "witch", "hustler", "mender", "breaker", "trickster"]}
+NOTES = {
+ "The humming dark": ["Each target sends out a ring of sound; the rings must read at a glance.", "Light only comes back once the dark ambush is cleared.", "Open: midway through, or the climax."],
+ "The Undercroft": ["Visible fumes hurt you and seal off whole rooms.", "Foul trails mark enemies; fresher air marks the way. He reads the air like he once read enemies.", "She walks alone through the stench, opens the way, and comes back spotless.", "Open: why she went down there."],
+ "The market below": ["Windows that close: only a Rush chain gets you through in time.", "Deals: at each landing a spirit offers more if the next room gets harder.", "Standing still hurts: hang back and the rot creeps in.", "Streaks pay. Cash out or push on between floors."],
+ "The lovers' wall": ["Some doors only open when both sides press the same spot at once.", "The rot numbs: untouched things go grey and cold, and your hand leaves warmth.", "A wholesome moment in its own right, careful not to steal the spirit dog's return."],
+ "The crumbling fortress": ["Rage here means justice.", "A grand guarded gate: gargoyles and piles of what it crushed.", "Copies combo like a perfect party: read the mix, switch flaws on the fly. No prompts.", "Weight is an extra element, never the whole dungeon. Needs a test scene."],
+ "Memory": ["Psychedelic southwestern surrealism.", "No hard walls: edges loop until you're going the right way.", "Tests every old lesson together; solvable even if you forget.", "Fakes have tells you can see. Open: the ranch on the horizon."],
+ "The big city": ["The ferry lands at its port; first he just gets by.", "Each link in the chain is its own slice of city life, two or three links long.", "Gag: every owner has an owner above, all the way up.", "Scientists explain the rot and point to the refuge. The light-lined train stops at a dark patch."],
+ "The refuge": ["It fell once; ruins and red trees hold a quiet melancholy.", "Immaculate, curated, gentle rules for your own good. It feels justified, but there's something to justify.", "The hilltop fountain feeds the whole haven's water; its statue is the king and queen together.", "Open: what made it fall."],
+ "The echoing gorge": ["Echo chambers below; rumours twist by evening and his own words come back changed.", "Noticeboards ten deep, personas in the fringes, rabbit holes in the archive.", "White stone above; bone and hazy gold in the cloth-hung parts.", "They arrive in the belly of the bowl through an old underpass. His crew don't care it's his fault."],
+ "The witch": ["She can't stand foul air.", "Her forcefield is about her at first; whether it grows to cover the crew is open."],
+ "The hustler": ["In a city where nobody owns anything, he owns it. The one who won't look away."],
+ "The Mender": ["She holds an important role at the refuge, and something about the boy makes her trust him.", "The dog's return is her moment too: she opened the door.", "Bond drains, and snaps when her stored life runs dry. Heal now, or save it to shield."],
+ "The Ranger": ["Lost his family; the family town shuts the boy out. Two outcasts find each other."],
+}
 def _im(k): return f'img/{k}' if '.' in k else f'img/{k}.jpg'
 def _beats(xs): return "".join(f'<div class="zb">{E(x)}</div>' for x in xs)
+def _notes(title):
+    n = NOTES.get(title)
+    return f'<div class="znotes"><div class="znh">MORE FROM THE NIGHT</div><ul>' + ''.join(f'<li>{E(x)}</li>' for x in n) + '</ul></div>' if n else ''
 def hero(sec, kicker, title, lede, beats, pics, crew=None, q=None, st=None, cap=None):
     main = pics[0]; small = pics[1:]
     side = "".join(f'<img src="{_im(k)}"/>' for k in small)
@@ -10,7 +28,7 @@ def hero(sec, kicker, title, lede, beats, pics, crew=None, q=None, st=None, cap=
     stc = f'<span class="zst">{E(st)}</span>' if st else ''
     capc = f'<div class="zcap">{E(cap)}</div>' if cap else ''
     page(f'''<div class="zimg"><img src="{_im(main)}"/>{f'<div class="zsmall">{side}</div>' if small else ''}{capc}</div>
-<div class="ztxt"><div class="zk">{E(kicker)} {stc}</div><h2 class="zt">{E(title)}</h2><p class="zl">{E(lede)}</p>{_beats(beats)}{cw}</div>''', sec, cls="z")
+<div class="ztxt"><div class="zk">{E(kicker)} {stc}</div><h2 class="zt">{E(title)}</h2><p class="zl">{E(lede)}</p>{_beats(beats)}{_notes(title)}{cw}</div>''', sec, cls="z")
 
 # 1 opener
 page(f'''<img class="cov-bg" src="img/d14_n69.jpg" style="image-rendering:pixelated"/><div class="cov-shade"></div><div class="zopen"><div class="zk">THE WHOLE GAME · ONE NIGHT OF DESIGN · 14 DEC</div>
@@ -49,56 +67,38 @@ page(f'''<h2 class="pt">EVERY DIVE</h2><div class="zcrew">{crew}</div><div class
 
 # dungeons
 hero("Whole game · dungeon 2", "DUNGEON 2", "The humming dark", "Fight by ear. The veteran hears everything, and down here that's the advantage.",
-     ["A truly pitch-black room. Hit the targets hidden in it and each one sends out a ring of sound that shows the way.", "The ripples have to read at a glance.", "Then an ambush in the dark. The light only comes back once it's cleared."],
-     ["sn003_003", "sn003_004", "sn003_007"], "ranger", ("Target mode", "Aims itself at what you can only hear."), "LOCKED")
-hero("Whole game · dungeon 3", "DUNGEON 3", "The Undercroft", "The air is the map. The rot hangs in visible fumes that hurt you and seal off whole rooms.",
-     ["Foul trails mark where enemies have been; fresher air marks the way through. The boy reads the air the way he once read enemies.", "Deep in the filth, one scent doesn't belong: sharp and clean. Follow it to a spotless room she sealed against the rot.", "The entrance is a golden shrine, ornate and rotten from the very first step."],
-     ["sn003_008", "sn004_009", "sn004_011"], "witch", ("Forcefield", "She walks alone through the stench, opens the way, and comes back without a speck on her."), "LOCKED · RESHAPES EP 17")
-hero("Whole game · dungeon 4", "DUNGEON 4", "The market below", "Hesitation costs. The first dungeon taught you to wait; this one punishes whoever waits to be sure.",
-     ["Windows that close: doors, bridges and shortcuts stay open a few seconds, and only a Rush chain gets you there.", "Deals on the way: at each landing a spirit offers a bigger prize if the next room gets harder.", "Standing still hurts: hang back and the rot creeps in.", "Streaks pay, and between floors you choose: cash out, or push on."],
-     ["sn005_014", "sn005_015", "sn005_013"], "hustler", ("Rush", "Built never to hesitate. His moment is still to find."), "LOCKED")
+     ["A pitch-black room. Hit targets and they ripple sound that shows the way.", "Then an ambush you can't see."],
+     ["sn003_003", "sn003_004", "sn003_007"], "ranger", ("Target mode", "Hits what you can only hear."), "LOCKED")
+hero("Whole game · dungeon 3", "DUNGEON 3", "The Undercroft", "The air is the map. Follow the clean scent through the stench, and it leads to her.",
+     ["A golden shrine, ornate and rotten from the first step.", "Her magic shoves: repulsion, barriers, blue witchfire.", "A stuck-up witch who has to accept help."],
+     ["sn003_008", "sn004_009", "sn004_011"], "witch", ("Forcefield", "Carries her across a stench-covered stretch."), "LOCKED · RESHAPES EP 17")
+hero("Whole game · dungeon 4", "DUNGEON 4", "The market below", "Hesitation costs. The first dungeon taught you to wait; this one punishes it.",
+     ["The neon city's dark underbelly: a spirit market.", "Closing windows, spirit deals, streaks that pay. Cash out or push on.", "One new rule per floor."],
+     ["sn005_014", "sn005_015", "sn005_013"], "hustler", ("Rush", "Built to never hesitate. His moment is still to find."), "LOCKED")
 hero("Whole game · dungeon 5", "DUNGEON 5", "The lovers' wall", "The rot tore two spirit lovers apart, and the dungeon splits your crew the same way.",
-     ["Press a wall and your handprint glows on the other side. Knock, and it ripples through: a way to talk.", "Some doors only open when both sides press the same spot at once.", "Their old handprints are your map, worn thickest where the wall is thinnest.", "The rot numbs: what nobody touches goes grey and cold. Your hand leaves warmth behind."],
-     ["d14_n43", "s5_e15_mender"], "mender", ("Bond", "One group runs a gauntlet while she holds them from the other side."), "LOCKED",
+     ["Press a wall and your handprint glows on the other side. Knock to talk.", "Their old handprints are the map, worn thickest where the wall is thinnest.", "They were the king and queen who founded the refuge."],
+     ["d14_n43", "s5_e15_mender"], "mender", ("Bond", "Holds the others from across the wall."), "LOCKED",
      cap="Stand-in pictures: no refs for this one yet")
 page(f'''<div class="zimg"><img src="img/d14_n63.jpg"/></div><div class="ztxt"><div class="zk">DUNGEON 5 · THE MENDER</div><h2 class="zt">Pain becomes healing</h2>
-<p class="zl">Her own kind of healer, built on contact.</p><div class="zkit"><div><b>Tap</b>A plain hit that stores life in its own bar.</div><div><b>Hold</b>Pour that life into a friend.</div><div><b>Q · Bond</b>Hits meant for the crew land on her stored life, never her health, and refill it. It drains, and snaps when the store runs dry. Heal now, or save it to shield.</div></div>
-<div class="zb">At the last wall, both prints meet. The crew presses from both sides, the wall gives, and her hands let the lovers hold each other. They were the king and queen who founded the refuge, and it softens when you bring that back.</div></div>''', "Whole game · dungeon 5", cls="z")
-hero("Whole game · dungeon 7", "DUNGEON 7", "The crumbling fortress", "Rage here means justice. Wounded pride built this place, and it defends itself with perfect stone copies of your own crew.",
-     ["Outside, a grand guarded gate: gargoyles, and piles of everything it crushed.", "Inside, a once-magnificent statue garden, overgrown and crumbling.", "The copies roam in mixed groups and combo like a perfect party. Each is beaten by a member's weakness, not a strength.", "Read the mix and switch flaws on the fly. No prompts, no windows."],
-     ["sn006_018", "sn006_017", "sn006_019"], "breaker", ("Beast mode", "He stays solid ground where the others stagger and fall."), "VIBE LOCKED · PLAY CLOSE")
-hero("Whole game · dungeon 7", "DUNGEON 7 · THE JUDGE", "She can't see. She only weighs.", "At the end of the fortress, a blind judge with scales.",
-     ["Weight runs through the whole place: an extra element on top of the fights, never the whole dungeon.", "Nothing is conveniently placed for the strong one.", "Parked: \"we're sort of close\". It needs a test scene to play first."],
-     ["sn006_019", "sn006_018"], None, None, "PLAY CLOSE")
-hero("Whole game · dungeon 8", "DUNGEON 8", "Memory", "Psychedelic southwestern surrealism. A desert that's really a closed room.",
-     ["In through a dry riverbed between cliffs. The air warbles with heat as you pass, then the colours turn.", "No hard walls: the edges loop back on themselves. You know you're going the right way when it stops looping.", "It tests every old lesson together. You can solve it even if you forget, but it rewards everything you've learned."],
-     ["sn007_021", "sn007_024", "sn007_023"], "trickster", ("Decoys", "They draw the false memories out."), "LOCKED")
-hero("Whole game · dungeon 8", "DUNGEON 8 · THE MIRAGE", "No going back", "Parts of the world the rot wiped out return as fleeting memories, and false ones.",
-     ["The fakes give themselves away with tells you can see. You never need to recall details from hours ago.", "His old life appears, Grandma in it. He has to admit it's a mirage to move on.", "That letting go is what makes the ending earned.", "Open: the ranch on the horizon as your guide."],
-     ["sn007_024", "sn007_020", "sn007_022"], None, None, "LOCKED")
+<p class="zl">A healer who works by contact.</p><div class="zkit"><div><b>Tap</b>A plain hit that stores life.</div><div><b>Hold</b>Pour that life into a friend.</div><div><b>Q · Bond</b>Hits meant for the crew land on her stored life, and refill it.</div></div>
+<div class="zb">At the last wall, both sides press. It gives, and she lets the lovers hold each other. The refuge softens when you return.</div></div>''', "Whole game · dungeon 5", cls="z")
+hero("Whole game · dungeon 7", "DUNGEON 7", "The crumbling fortress", "It defends itself with perfect stone copies of your own crew.",
+     ["Beat them with a member's weakness, not a strength.", "Once a magnificent garden. Now it's crumbling.", "At the end, a blind judge with scales."],
+     ["sn006_018", "sn006_017", "sn006_019"], "breaker", ("Beast mode", "He stays standing where the others fall."), "VIBE LOCKED · PLAY CLOSE")
+hero("Whole game · dungeon 8", "DUNGEON 8", "Memory", "A desert that's really a closed room. The edges loop until you're going the right way.",
+     ["Enter through a dry riverbed. The air warbles, then the colours turn.", "False memories have tells you can see.", "Grandma appears as a mirage. He lets her go."],
+     ["sn007_021", "sn007_024", "sn007_023"], "trickster", ("Decoys", "They draw the fakes out."), "LOCKED")
 
 # havens
-hero("Whole game · haven 3", "HAVEN 3", "The big city", "It never sleeps. Heavy neon, restless streets: light is how it holds the rot back.",
-     ["The ferry lands at its port. First comes getting by, and surviving.", "The hustler is a guy who knows a guy who knows a guy. Each link is its own slice of city life, two or three links long, and at the end of the chain is a scientist.", "Running gag: every owner has an owner above them, all the way up."],
-     ["sn008_025", "sn008_029", "sn008_028"], None, None, "LOCKED")
-hero("Whole game · haven 3", "HAVEN 3 · WHAT IT TEACHES", "Nobody's problem", "An interconnected web with no top. Nobody's in charge, so the rot is nobody's problem.",
-     ["Everyone holds a piece and nobody puts them together, until the chain circles back to the hustler, who owns it, grinning.", "Real power is owning what's yours, and that quietly mirrors the boy's guilt.", "The scientists explain the rot, and point to the refuge: the first place they know they must reach.", "A long train on a railway lined with lights. It stops where it hits a dark patch, and they go on foot."],
-     ["sn008_032", "sn008_033", "sn008_026"], None, None, "LOCKED")
-hero("Whole game · haven 4", "HAVEN 4", "The refuge", "The warmest haven, and the most cared for. It fell once, and its ruins and red trees hold a beautiful, quiet melancholy.",
-     ["Love that tips into control: never again. Immaculate care that is also a rule.", "Curated grief, and gentle rules for your own good.", "Not wrong, but not quite right either. It feels justified, but there's something to justify. Never evil."],
-     ["sn009_035", "sn009_034", "sn009_037"], None, None, "LOCKED")
-hero("Whole game · haven 4", "HAVEN 4 · THE FOUNTAIN", "You have to be let in", "On the hilltop, the fountain the whole haven's water flows from. That's why it's guarded.",
-     ["Its statue is the king and queen together. They founded it on love, the fall tore them apart, and it rebuilt itself without them.", "She has an important role here, and she trusts him. She takes him somewhere private: access given, not taken.", "Up the stair through the red trees, the dog comes back.", "Open: what made it fall."],
-     ["sn009_036", "sn009_035", "sn009_038"], "mender", ("Let in", "You can't break your way in. You have to be let in."), "LOCKED")
-hero("Whole game · haven 5", "HAVEN 5", "The echoing gorge", "The world's court and its information hub. Only truths echo; lies don't.",
-     ["The city climbs one side of a deep gorge facing a sheer far cliff.", "Dense, cloth-hung lanes below swallow sound. At the top, a white stone terrace gives a true echo.", "Low down, wide rows and short steps. The higher you go, the narrower the rows and the taller the stairs. Up, and a bit sideways.", "Clean white stone above; bone and hazy gold in the cloth-hung parts."],
-     ["sn009_040", "sn009_039", "sn009_041"], None, None, "LOCKED · NEEDS A TEST SCENE")
-hero("Whole game · haven 5", "HAVEN 5 · HOW IT FEELS", "Noise, then signal", "The culture works like the internet.",
-     ["Echo chambers below, where gossip bounces among the same people. Rumours twist by evening, and his own words come back changed.", "Noticeboards ten deep. Personas in the fringes. Rabbit holes in the archive.", "Underneath, the dark corners where the real stuff hides. In the middle rows, what anyone can edit. At the top, the place where you test your sources.", "They arrive in the belly of the bowl, up through an old underpass that's dangerous now."],
-     ["sn009_042", "sn009_039"], None, None, "LOCKED")
-hero("Whole game · haven 5", "HAVEN 5 · THE TERRACE", "Say it, and listen", "He searches every hall and nothing rings true.",
-     ["Frustrated, he says the real thing aloud on the terrace, the thing he wasn't sure of. It's the first thing that echoes.", "The echo points him inward, to the dungeon he goes into alone.", "His crew don't care that it's his fault. The hustler respects him for owning it; the Mender understands. The silence that ran in his family ends here."],
-     ["sn009_040", "sn009_041"], None, None, "LOCKED")
+hero("Whole game · haven 3", "HAVEN 3", "The big city", "It never sleeps. Light is how it holds the rot back.",
+     ["A guy who knows a guy who knows a guy, and it ends at a scientist.", "Nobody's in charge, so the rot is nobody's problem.", "The chain circles back to the hustler, who owns it."],
+     ["sn008_025", "sn008_029", "sn008_032"], None, None, "LOCKED")
+hero("Whole game · haven 4", "HAVEN 4", "The refuge", "The warmest place, so cared for it tips into control. Not wrong, but not quite right.",
+     ["It fell once and rebuilt itself without its founders.", "She doesn't sneak you to the fountain: she lets you in.", "Up through the red trees is where the dog comes back."],
+     ["sn009_035", "sn009_036", "sn009_034"], "mender", ("Access given", "You can't break in; you have to be let in."), "LOCKED")
+hero("Whole game · haven 5", "HAVEN 5", "The echoing gorge", "Only truths echo. Climb to the white terrace, say what you're not sure of, and listen.",
+     ["Dense gossip below, clean stone at the top.", "The higher you climb, the taller the stairs and the narrower the rows.", "He says the real thing aloud, and it comes back."],
+     ["sn009_040", "sn009_039", "sn009_042"], None, None, "LOCKED · NEEDS A TEST SCENE")
 
 # episode test
 page(f'''<h2 class="pt">EVERY EPISODE NEEDS ONE</h2><div class="z3">
@@ -115,17 +115,17 @@ page(f'''<img class="cov-bg" src="img/crossroads_night.jpg"/><div class="cov-sha
 def charpage(key, role, joins, lede, lines, pic):
     page(f'''<div class="zchar"><img class="pxl" src="img/{CREWIMG[key]}"/><div class="zrole">{E(role.upper())}</div></div>
 <div class="zimg zimg2"><img src="{_im(pic)}"/></div>
-<div class="ztxt ztxt2"><div class="zk">A NEW FACE · {E(joins.upper())}</div><h2 class="zt">{E(role)}</h2><p class="zl">{E(lede)}</p>{_beats(lines)}</div>''', f"Character · {role}", cls="z zc2")
+<div class="ztxt ztxt2"><div class="zk">A NEW FACE · {E(joins.upper())}</div><h2 class="zt">{E(role)}</h2><p class="zl">{E(lede)}</p>{_beats(lines)}{_notes(role)}</div>''', f"Character · {role}", cls="z zc2")
 charpage("ranger", "The Ranger", "joins in episode 7", "A young veteran, about twenty. He hears everything and flinches at loud noise.",
-         ["A rescue for both of them, not a recruit. The town shuts the boy out, and the only one who takes him in is another outcast.", "Ranged, and steady from a distance. Worse alone, though he'd never say so.", "His proving ground is the very next dungeon, the humming dark, where catching every sound is the gift. Target mode finds what he can't see."], "pt_scene_ranger")
+         ["A rescue for both of them, not a recruit. The town shuts the boy out, and the only one who takes him in is another outcast.", "Ranged, and steady from a distance. Worse alone, though he'd never say so.", "His proving ground is the very next dungeon: the humming dark, where catching every sound is the gift."], "pt_scene_ranger")
 charpage("witch", "The witch", "joins in episode 17", "A stuck-up young witch. You find her by following a clean scent to a spotless room she sealed against the rot.",
-         ["She got deep on her own, then got stuck. Her wards keep the rot out, but they can't fight.", "She can't stand foul air. Her magic shoves everything away: barriers, repulsion, blue witchfire.", "Her forcefield is about her at first. Whether it grows to cover the crew is open.", "She has to accept help from outlanders she looks down on."], "pt_scene_witch")
+         ["She got deep on her own and got stuck. Her wards keep the rot out but can't fight.", "Her magic shoves things away: barriers, repulsion, blue witchfire.", "She has to accept help from outlanders she looks down on."], "pt_scene_witch")
 charpage("hustler", "The hustler", "joins in the big city", "He sells you something useless with total belief. Wrong about nearly everything, and he never slows down.",
-         ["He's a guy who knows a guy who knows a guy, and that's how the boy gets in.", "In a city where nobody owns anything, he owns it. When the chain comes back to him, he takes the job on with a grin. The one who won't look away.", "His proving ground: the market below, where whoever hesitates loses."], "sn008_030")
-charpage("mender", "The Mender", "met at the refuge", "An empath shaped by her own pain. She came to the refuge for shelter, stayed, and now tends the grieving.",
-         ["She holds an important role there, and something about the boy makes her trust him.", "She lets him in to the fountain where the dog comes back. That moment is hers too, because she opened the door.", "She heals by contact: every hit stores life, and pain becomes healing.", "Her proving ground: the lovers' wall."], "sn009_036")
+         ["He's a guy who knows a guy who knows a guy, and that's how the boy gets in.", "When the chain comes back to him, he takes the job on with a grin. The one who won't look away.", "His proving ground: the market below, where whoever hesitates loses."], "sn008_030")
+charpage("mender", "The Mender", "met at the refuge", "An empath shaped by her own pain. She came to the refuge for shelter and stayed to tend the grieving.",
+         ["She trusts the boy and lets him in to the fountain, where the dog comes back. She's there before she ever joins.", "She heals by contact: she stores life with every hit, and pain becomes healing.", "Her proving ground: the lovers' wall, where the crew is split and she holds them together."], "sn009_036")
 charpage("breaker", "The Breaker", "joins in Act 3", "A big, loud powerlifter with the softest centre in the room. He holds the door.",
-         ["He carries a car door for a shield.", "Heavy and slow, and the one everyone shelters behind.", "In the crumbling fortress, where rage means justice, he stays solid ground while everyone else staggers."], "sn006_017")
+         ["He carries a car door for a shield.", "In the crumbling fortress he stays solid ground while everyone else staggers.", "Heavy, slow, and the one everyone shelters behind."], "sn006_017")
 charpage("trickster", "The Trickster", "met in Memory", "A girl met in the memory desert. A summoner of decoys, swaps and set-ups. Her personality is still open.",
          ["Her decoys draw out the dungeon's false memories.", "A plot twist, played as a sleight of hand.", "The last of the crew before the bottom."], "sn007_022")
 
