@@ -23,3 +23,6 @@
     [8, 'The port', [E(20, 'The Port'), E(21, 'Across Anyway')]]);
   for (const m of JG28) m[2] = m[2].filter(e => e[2].length);
   for (let i = JG28.length - 1; i >= 0; i--) if (!JG28[i][2].length) JG28.splice(i, 1); }
+// the episode's name comes up as you land, so where you're up to is obvious (only on the jump itself; the first save clears it)
+{ const lg35 = loadGame; loadGame = function () { let d = null; try { d = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) {} const r = lg35.apply(this, arguments);
+    if (r && d && d.ep35) setTimeout(() => say(d.ep35 + '. ' + questText(), 5), 2400); return r; }; }

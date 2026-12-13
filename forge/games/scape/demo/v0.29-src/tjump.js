@@ -9,7 +9,7 @@ const {chromium} = require('playwright');
  await menuTo('jback'); await p.keyboard.press('Enter'); await w(300);
  const bad = [];
  for (let k = 0; k < n; k++) {
-  const real = k === n - 1 || k === 6;   // real keys through the menu for these; the rest via the same menu calls
+  const real = k === n - 1 || k === 6 || k === 11;   // real keys through the menu for these; the rest via the same menu calls
   if (real) { await menuTo('jump'); await p.keyboard.press('Enter'); await w(300); await menuTo('j' + k); await p.keyboard.press('Enter'); await w(300); await menuTo('s49_1'); await p.keyboard.press('Enter'); await w(250); if (await E('TITLE')) { await p.keyboard.press('Enter'); } }
   else { await E(`menuGo('jump'); menuGo('j${k}'); 1`); await w(200); await E(`menuGo('s49_1'); if (TITLE && SLOT.saved) menuGo('s49_1'); 1`); }
   await w(5200); for (let i = 0; i < 6 && await E('!!(convo || cut)'); i++) { await p.keyboard.press('Enter'); await w(400); }
