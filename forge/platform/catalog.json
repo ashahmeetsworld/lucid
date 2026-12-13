@@ -19,7 +19,7 @@
         "slot": "main"
       },
       "art": {
-        "cover": "forge/platform/art/scape-cover.jpg",
+        "cover": "forge/platform/art/scape-cover-menu.jpg",
         "hero": "forge/platform/art/scape-hero.jpg",
         "accent": "#7CF7FF"
       },
