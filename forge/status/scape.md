@@ -487,3 +487,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - For the A·M·W OS: every Lucid game (Fatal Frenzy too) now runs the Quality Gates in forge/studio/QUALITY-GATES.md. His words, 13 Dec 2026: "things should start right just as much as they end right."
 - 13 Dec 2026 7:25pm AEDT · Quality Gates v1.2 (his ask: proof against future misses too): nine miss classes, pre-mortem, learning loop + misses log, speed/sound/spoiler/public-text/thread-ownership checks. Future-miss test by a separate reviewer; its holes closed.
 - 13 Dec 2026 7:15pm AEDT · Quality Gates v1.3: Risks ahead section, Saturday's jobs pre-mortemed (notes read, dam/day 3 re-check vs stale saves, jump eps 9-21, round 4 weld, art rounds, booklet, spirit embrace, Act 2, board rework, speed).
+
+## 13 Dec 2026, ~7:30pm AEDT · v0.35.2 + v0.35.3 LIVE (jump menu follows the season)
+- His ask: the "Jump to a story beat" list was the old v0.27 one. Now kjump.js (after kfolk.js): grouped by milestone > episode, eps 1-3 keep the day beats, eps 4-21 are real saves taken by the season bot (season.js) playing the live build, each moved to where its episode begins, with an "Episode N · name" caption on landing.
+- Left out for now: eps 10, 18, 19, 20. On v0.35 the bot couldn't finish eps 9, 17, 18 and 19 (ep 9's bench/wait never moves the day on; ep 17 never gets under the grille; eps 18-19 follow from that), so the starts after them aren't trustworthy. Ep 12 also didn't finish (no lighthouse interior), so saves 13+ get its outcome (measure38, lh24). These may be real breaks from the art pass: check on Saturday.
+- Tested through the menu (tjump.js): all 20 entries load on open ground; Continue resumes.
