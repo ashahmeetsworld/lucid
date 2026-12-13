@@ -93,6 +93,13 @@
           "size": 22115489,
           "sha256": "8f6a5db4ef6bfd1b85e984dd013cef22420c6e0c5d4ee0f749535bb22946c1c9",
           "notes": "Act 1 demo v0.34 (Kindlewick v2 from his refs + safe spawn on Continue)"
+        },
+        {
+          "version": "0.34.1",
+          "path": "forge/platform/builds/scape/0.34.1/index.html",
+          "size": 22123945,
+          "sha256": "3aeb778dc20c0aee99da9cadad3ae8312f75da36e91eb1ee303e79d6f1351e54",
+          "notes": "Act 1 demo v0.34.1: 4 save slots; jump to a story beat is a real save"
         }
       ]
     },
