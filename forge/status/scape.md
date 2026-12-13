@@ -459,3 +459,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - 13 Dec 2026 9:20am AEDT · Lucid platform: `LIVE: scape 0.32.1 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit e685db0, build from v0.29-src/FINAL.html at f70067d, sha256 f2476c84a18a…, 21.9 MB). Catalog's newest Scape build = 0.32.1, so Play opens v0.32.1.
 - 13 Dec 2026 4:30pm AEDT · Lucid platform: `LIVE: scape 0.33 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit 2d83a86, build from v0.29-src/FINAL.html at 2cb0e69, sha256 d30882ce8cbe…, 22.0 MB). Newest Scape build in the catalog = 0.33, so Play opens v0.33.
 - 13 Dec 2026 5:00pm AEDT · Lucid platform: `LIVE: scape 0.34 is in every library at https://lucid-platform.ashahpeters.workers.dev` (ship commit 21bb3e5, build from v0.29-src/FINAL.html at fcd954b, sha256 8f6a5db4ef6b…, 22.1 MB). Newest Scape build in the catalog = 0.34, so Play opens v0.34.
+
+## 13 Dec 2026, 5:30pm AEDT · v0.34.1 LIVE (save slots + jump = real save)
+- His ask (13 Dec 5:06pm): "jump to a story beat" must count as his real save like New game, and one account holds up to 4 save files.
+- Built: kslot.js (forge/games/scape/demo/v0.29-src/), welded into FINAL.html right after the safeSpawn34 menuGo wrapper; `SAVE_KEY` is now `let`. Slot 1 = old key scape.save.v013 (existing saves untouched), slots 2-4 = scape.save.v013.s2..s4, last-played slot in scape.slot.cur. Old "kept aside" jump save (scape.save.mine27) moves into the first empty slot. Title menu buttons unchanged; slot picker overlay on Continue (2+ saves), New game and after picking a beat.
+- Tested with real keys (tslot.js): jump day 3 into slot 3 > walk > pause-save > reload > Continue lands on the same spot/day/coins/flags; slot switching, overwrite confirm, Back paths, migration. All pass, no page errors.
+- Shipped: platform scape 0.34.1 LIVE.
