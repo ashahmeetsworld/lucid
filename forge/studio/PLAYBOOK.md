@@ -149,6 +149,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** look first for a small, subtle in-world detail that tells the story without words or cutscenes, using systems the game already has (how a follower walks, which path they take, idle behaviour, a reaction inside an existing scene). Keep it subtle so it never feels weird. Use it SELECTIVELY: only where the payoff is disproportionate (tiny change, lots said), never forced onto everything; it must read as obvious once noticed. Then ask whether a cutscene is still needed at all. Every idea must pass the game lens: can you see it working in play?
 - **Proof:** 16 Dec 2026, Scape crew arcs. A "picnic, she sits on the grass" beat got "idk if i can see them working in game". The witch keeping her distance in the party line and sticking to stone paths, loosening over the game, got "remarkably subtle ... the exact thinking i want ... brilliant", and he asked: "look for ways subtle details can carry memorable storytelling in these clever ways." Same night, his limit: an idle hand drifting to the dead dog's spot was "barely registerable", and a detail for every character felt forced: "only when the results are disproportional ... intentional and selected."
 
+### Co-design the skeleton first; Claude fills only connective tissue · Always
+- **When:** before building any episode, haven, dungeon or scene.
+- **Do:** design its bones with him first (meaning, characters, key moments, the one rule). Claude builds the connective tissue between what he has shaped, never whole sections from blank gaps. Combat dynamics are proven in the game's separate combat test mode before they go into story scenes.
+- **Proof:** 16 Dec 2026, Scape (his words): "where things went great in the gameplay is where i helped build it, what didnt work is where i just left gaps for u to figure out ... now even when there are gaps, there is so much skeleton and meat already existing, the connective tissues are easy for u."
+
 ## Part 2 · How we build
 
 ### Quality Gates on every job · Always
