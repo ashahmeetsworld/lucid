@@ -144,6 +144,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **When:** he says which items in a list stand out (archetypes, names, directions, pins).
 - **Do:** keep his picks word for word and bring genuinely new ideas for every other slot. Never re-sort, rename or regroup the ones he passed over and hand them back. (Fatal Frenzy, 12 Dec 2026: "organising the same 9 into 3 buckets doesnt fix what im asking for".)
 
+### Small details carry the story · Always
+- **When:** designing characters, arcs, places or moments in any game.
+- **Do:** look first for a small, subtle in-world detail that tells the story without words or cutscenes, using systems the game already has (how a follower walks, which path they take, idle behaviour, a reaction inside an existing scene). Keep it subtle so it never feels weird. Then ask whether a cutscene is still needed at all. Every idea must pass the game lens: can you see it working in play?
+- **Proof:** 16 Dec 2026, Scape crew arcs. A "picnic, she sits on the grass" beat got "idk if i can see them working in game". The witch keeping her distance in the party line and sticking to stone paths, loosening over the game, got "remarkably subtle ... the exact thinking i want ... brilliant", and he asked: "look for ways smaller details can carry memorable storytelling in these clever ways."
+
 ## Part 2 · How we build
 
 ### Quality Gates on every job · Always
