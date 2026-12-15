@@ -154,7 +154,7 @@ charpage("mender", "The Mender", "met at the refuge", "An empath shaped by her o
 charpage("breaker", "The Breaker", "joins in Act 3", "A big, loud powerlifter with the softest centre in the room.",
          ["A car door for a shield.", "He stays standing while everyone else staggers."], "sn006_017")
 charpage("trickster", "The Trickster", "met in Memory", "A girl met in the memory desert. Cheeky, playful, a little devilish, and impossible to read.",
-         ["A summoner of decoys. They draw out the false memories.", "The last of the crew before the bottom."], "sn007_022")
+         ["A summoner of decoys. They draw out the false memories.", "The last of the crew before the bottom."], "sn007_022c")
 
 # ---- v0.13: haven 1 next pass (his locks 14 Dec 5:36-6:09am)
 hero("Act 1 · haven 1, next pass", "HAVEN 1 · NEXT PASS", "The town that never grows", "A town built on family. You belong by birth, or not at all.",
