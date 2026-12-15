@@ -154,6 +154,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** design its bones with him first (meaning, characters, key moments, the one rule). Claude builds the connective tissue between what he has shaped, never whole sections from blank gaps. Combat dynamics are proven in the game's separate combat test mode before they go into story scenes.
 - **Proof:** 16 Dec 2026, Scape (his words): "where things went great in the gameplay is where i helped build it, what didnt work is where i just left gaps for u to figure out ... now even when there are gaps, there is so much skeleton and meat already existing, the connective tissues are easy for u."
 
+### When he asks to celebrate, just celebrate · Always
+- **When:** he asks to pause and appreciate the work ("sit back and marvel", "look how far we've come").
+- **Do:** meet the moment fully: name what's genuinely great, specifically. No caveats, no "honest part", no next steps. Save the critique for when he's working.
+- **Proof:** 16 Dec 2026, Scape. He asked to marvel at the story; the reply added an "honest part" about the build. His words: "i just said look back for a moment and marvel...that means appreciate wasnt the time for that."
+
 ## Part 2 · How we build
 
 ### Quality Gates on every job · Always
