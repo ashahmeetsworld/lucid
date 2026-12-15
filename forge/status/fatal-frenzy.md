@@ -12,3 +12,7 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+
+## 2026-12-16 09:15 AEDT · impact/sound thread · sound v3.0 round
+- Sound design resumed on his schedule (Wed 9 AM). Sound test v3.0 published (claude.ai/artifact/HRBUHvJYg6my2JzF3jv8wM): 23 new ambient, wet, F# minor sounds across 8 moments incl. a new Swing on attack start; his 7 last-round picks first, untouched. Ear gate + separate reviewer, 6 cut. Picks now save to the artifact database automatically (no copy-paste). Source: forge/games/fatal-frenzy/sound/v3.0/.
+- Waiting on his picks by ear. Nothing shipped to Catalyst (his rule: sound builds wait for his test).

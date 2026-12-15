@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Frenzy sound test v3.0</title>
+<meta name="claude:search" content="A sound test board for a platform fighting game. Each fight moment (swing, light hit, heavy hit, special, launch, charge-up, invert beat, finisher) has a few ambient, wet, psychedelic sound candidates to play, compare by ear, set a level and pick. Picks save automatically and can be heard together as a short fight sequence. Dark blue and violet night look with cyan glow and red accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a1c;--p:#16143a;--ink:#efe8d8;--dim:#a6a3c8;--cy:#3ef0ff;--red:#ff2d4b;--vi:#7b5cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:130px}
+header{background:radial-gradient(120% 140% at 50% 120%,#3a1d8a 0,#1a1150 35%,#0b0a1c 70%);padding:40px 16px 30px;border-bottom:3px solid var(--red)}
+.w{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(36px,6vw,58px)/1.02 Anton,Impact,sans-serif;margin:0;letter-spacing:.5px}
+h1 b{color:var(--cy);font-weight:400;text-shadow:0 0 18px #3ef0ff88}
+header p{max-width:70ch;color:var(--dim);margin:12px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.how span{background:#ffffff10;border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px}
+section{padding:28px 16px 6px}
+h2{font:400 30px/1.05 Anton,Impact,sans-serif;margin:0 0 4px}
+h2 small{font:600 14px Archivo;color:var(--dim);margin-left:8px}
+.note{color:var(--dim);font-size:14px;margin:0 0 14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.c{background:linear-gradient(160deg,#1d1a4a,#120f2e);border:1px solid #ffffff1c;border-radius:12px;padding:12px;display:grid;gap:8px;position:relative}
+.c.anc{background:linear-gradient(160deg,#2a1430,#140c22);border-style:dashed}
+.c.on{border-color:var(--cy);border-style:solid;box-shadow:0 0 0 1px var(--cy),0 0 22px #3ef0ff44}
+.c.play{box-shadow:0 0 0 2px var(--red)}
+.top{display:flex;align-items:center;gap:10px}
+.id{font:400 26px/1 Anton,Impact,sans-serif;color:var(--cy);min-width:2.6ch;white-space:nowrap}
+.anc .id{color:var(--red)}
+.t{font-size:14px;line-height:1.25;color:var(--ink)}
+.t i{display:block;font-style:normal;color:var(--dim);font-size:13px}
+.row{display:flex;gap:8px;align-items:center}
+button{font:700 15px Archivo,sans-serif;border-radius:9px;border:1px solid #ffffff30;background:#ffffff12;color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.pl{background:var(--red);border-color:var(--red);color:#fff;min-width:64px}
+.pk[aria-pressed=true]{background:var(--cy);color:#07071a;border-color:var(--cy)}
+input[type=range]{flex:1;accent-color:var(--cy);height:44px}
+.lv{font-size:13px;color:var(--dim);width:3.5ch;text-align:right}
+a{color:var(--dim)}
+.bar{position:fixed;left:0;right:0;bottom:0;backdrop-filter:blur(8px);background:#0b0a1ce8;border-top:2px solid var(--red);padding:10px 16px}
+.bar .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#sum{flex:1 1 260px;font:600 15px Archivo;color:var(--ink)}
+#sum em{color:var(--dim);font-style:normal}
+#sv{font-size:13px;color:var(--dim);flex-basis:100%}
+#sv.ok{color:var(--cy)}
+.mv{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+footer{padding:30px 16px;color:var(--dim);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w">
+<h1>FATAL FRENZY <b>SOUND TEST</b> v3.0</h1>
+<p>A fresh round built for ambient fx instead of music: soft, ASMR-close contact sounds sitting inside a spacey, wobbling room, with F# minor blooms in place of strikes. Everything is wet and nothing is dry. There's a new <b>Swing</b> moment that plays as each attack starts, so the hit that follows lands in time with what you see. Your seven picks from last round sit first in each moment (red, dashed), untouched, so you can compare. Every new sound passed an ear check against your refs and a separate reviewer. Use headphones.</p>
+<div class="how"><span>Play to hear it</span><span>Slide to set its level</span><span>Pick one per moment</span><span>Play my picks: hear them in a fight</span><span>Your picks save to Claude automatically</span></div>
+</div></header>
+<main id="m"></main>
+<footer class="w">All new sounds are built from CC0 recordings on Freesound (free to use, no credit needed). Source numbers link to each original.</footer>
+<div class="bar"><div class="w">
+<div id="sum"><em>No picks yet.</em></div>
+<label class="mv">Master<input id="mst" type="range" min="0" max="100" value="80" aria-label="Master volume"></label>
+<button id="fight" class="pl">Play my picks</button>
+<div id="sv" role="status">Picks save on this device. Connecting so they reach Claude too…</div>
+</div></div>
+<script>
+{
+const D=/*DATA*/;
+const MO=[['swing','Swing','Plays the moment an attack starts. Air, close and soft.'],['light','Light hit','Space jabs. Quick contact with a small bloom.'],['heavy','Heavy hit','E. A deeper contact with a bloom that warps down.'],['special','Special','Q. The move with character: breath and blooms.'],['launch','Launch','The hit that sends someone flying.'],['charge','Charge-up','Frenzy building. A swell that pulses faster.'],['invert','Invert beat','Plays with the screen invert. One swift whoosh.'],['finisher','Finisher','The finishing hit. A wide bloom, never harsh.']];
+const KEY='ff.soundtest.v3';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+st.pick=st.pick||{};st.lv=st.lv||{};
+let db=null,tm=null;const sv=document.getElementById('sv');
+const say=(t,ok)=>{sv.textContent=t;sv.className=ok?'ok':''};
+async function push(){if(!db)return;try{await db.doc('picks/v3').set({pick:st.pick,lv:st.lv,at:new Date().toISOString()});say('Saved to Claude. No need to send anything.',1)}catch(e){say('Saved on this device only. Claude could not reach the save, so tell me your picks in the thread.')}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}clearTimeout(tm);tm=setTimeout(push,600)};
+let ctx,mst,bufs={};
+const ac=()=>{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();mst=ctx.createGain();mst.gain.value=document.getElementById('mst').value/100;mst.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx};
+const all={};for(const m in D)for(const x of D[m]){x.m=m;all[x.id]=x}
+function ab(u){const s=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer}
+async function buf(id){if(bufs[id])return bufs[id];const b=await new Promise((ok,no)=>ac().decodeAudioData(ab(all[id].a),ok,no));return bufs[id]=b}
+async function play(id,when=0,gain=1){const c=ac(),b=await buf(id),s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=gain*(st.lv[id]??80)/80;s.connect(g).connect(mst);s.start(c.currentTime+when);
+ const el=document.getElementById('c'+id);setTimeout(()=>{el.classList.add('play');setTimeout(()=>el.classList.remove('play'),Math.min(b.duration,1.2)*1000)},when*1000)}
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+document.getElementById('m').innerHTML=MO.map(([m,n,d])=>`<section><div class="w"><h2>${esc(n)}<small>${D[m].length} option${D[m].length>1?'s':''}</small></h2><p class="note">${esc(d)}</p><div class="g">${D[m].map(x=>`
+<div class="c${x.anchor?' anc':''}${st.pick[m]===x.id?' on':''}" id="c${esc(x.id)}"><div class="top"><span class="id">${esc(x.id)}</span><span class="t">${esc(x.t)}<i>${x.len}s${x.src?` · <a href="https://freesound.org/s/${esc(x.src)}/" target="_blank" rel="noopener">#${esc(x.src)}</a>`:x.anchor?'':' · layered from several sources'}</i></span></div>
+<div class="row"><button class="pl" data-p="${esc(x.id)}" aria-label="Play ${esc(x.id)}">Play</button><input type="range" min="0" max="150" value="${st.lv[x.id]??80}" data-l="${esc(x.id)}" aria-label="Level ${esc(x.id)}"><span class="lv" id="v${esc(x.id)}">${st.lv[x.id]??80}</span></div>
+<button class="pk" data-k="${esc(x.id)}" aria-pressed="${st.pick[m]===x.id}">${st.pick[m]===x.id?'Picked':'Pick'}</button></div>`).join('')}</div></div></section>`).join('');
+function sum(){const p=MO.filter(([m])=>st.pick[m]).map(([m])=>`${st.pick[m]} (${st.lv[st.pick[m]]??80})`);
+ document.getElementById('sum').innerHTML=p.length?`${p.length}/8 picked: ${esc(p.join(', '))}`:'<em>No picks yet.</em>'}
+sum();
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;ac();
+ if(t.dataset.p)play(t.dataset.p);
+ if(t.dataset.k){const id=t.dataset.k,m=all[id].m,was=st.pick[m];
+  if(was){const o=document.getElementById('c'+was);o.classList.remove('on');const ob=o.querySelector('.pk');ob.setAttribute('aria-pressed','false');ob.textContent='Pick'}
+  if(was===id)delete st.pick[m];else{st.pick[m]=id;document.getElementById('c'+id).classList.add('on');t.setAttribute('aria-pressed','true');t.textContent='Picked';play(id)}
+  save();sum()}
+});
+document.addEventListener('input',e=>{const id=e.target.dataset.l;if(id){st.lv[id]=+e.target.value;document.getElementById('v'+id).textContent=e.target.value;save();sum()}
+ if(e.target.id==='mst'&&mst)mst.gain.value=e.target.value/100});
+document.addEventListener('change',e=>{const id=e.target.dataset.l;if(id)play(id)});
+document.getElementById('fight').onclick=()=>{
+ // swing at attack start, contact ~0.12 s later, the way the toy times them
+ const seq=[['swing',0],['light',.12],['swing',.32],['light',.44],['swing',.7],['heavy',.84],['charge',1.6],['swing',2.6],['special',2.72],['swing',3.4],['light',3.52],['swing',3.7],['launch',3.84],['invert',5.3],['swing',6.4],['finisher',6.54]];
+ const fb={};for(const [m] of MO)fb[m]=st.pick[m]||D[m].find(x=>!x.anchor).id;for(const [m,t] of seq)play(fb[m],t,m==='swing'?0.7:1)};
+(async()=>{for(let i=0;i<50&&!window.claude;i++)await new Promise(r=>setTimeout(r,100));try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){say('Picks save on this device. Tell me in the thread if the save to Claude doesn\'t show up here.');return}
+ try{const s=await db.doc('picks/v3').get();if(s.exists){const d=s.data();if(!Object.keys(st.pick).length&&d.pick){st.pick={...d.pick};st.lv={...(d.lv||{})};
+   for(const m in st.pick){const c=document.getElementById('c'+st.pick[m]);if(c){c.classList.add('on');const b=c.querySelector('.pk');b.setAttribute('aria-pressed','true');b.textContent='Picked'}}
+   for(const id in st.lv){const r=document.querySelector(`[data-l="${CSS.escape(id)}"]`);if(r){r.value=st.lv[id];document.getElementById('v'+id).textContent=st.lv[id]}}sum()}}
+  say(Object.keys(st.pick).length?'Saved to Claude. No need to send anything.':'Your picks will save to Claude as you go.',1);if(Object.keys(st.pick).length)push()}catch(e){say('Picks save on this device. Claude will check for them here.')}})();
+}
+</script></body></html>
