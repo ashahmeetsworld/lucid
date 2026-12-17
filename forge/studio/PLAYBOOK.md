@@ -1,4 +1,4 @@
-# Lucid Studio Book · PLAYBOOK · v0.4 (12 Dec 2026)
+# Lucid Studio Book · PLAYBOOK · v0.5 (17 Dec 2026)
 
 Quotes are his words exactly as typed. Seeded by the Scape project from its record (29 Nov to 6 Dec 2026), plus the Fatal Frenzy status file. v0.4 adds Scape's lessons from 7 to 12 Dec 2026 (the Act 1 build). Every entry: When · Do · Proof. **Always** = do it without being asked. **Try** = use when it fits; add a proof line if it works.
 
@@ -225,10 +225,10 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Proof:** slides "use both A and C" (6 Dec 2026, Scape). "ill lyk when dev log 1.0 ends" (6 Dec 2026, Scape). The Scape project holds the slide generator; ask it for a copy.
 - **Note:** the Hub artifact is near its 512-file cap: overwrite pages in place.
 
-### Catch dev log moments as they happen · Try
-- **When:** something share-worthy happens mid-build.
-- **Do:** one line in the game's capture log, in four bins: Then vs Now · It Broke · Why We Chose · First Look.
-- **Proof:** Fatal Frenzy capture log, his pick "A · Four post types" (3 Dec 2026). Goal: "maybe 1 dev notes per week or a couple per month" (3 Dec 2026).
+### Catch dev log moments as they happen · Always
+- **When:** the end of every build session, and the moment something share-worthy happens mid-build.
+- **Do:** close each session with a capture note: anything worth a dev log (a before-and-after clip, a call made and why, a bug story, a character taking shape). One line each in the game's capture log, in four bins: Then vs Now · It Broke · Why We Chose · First Look. Logs: Scape `forge/content/scape/dev-notes-capture-v0.2.md`, Fatal Frenzy `forge/games/fatal-frenzy/dev-notes/capture-log.md`. Then say it to him, unasked: does this go in the dev log in progress, or is it the start of a new one? He still decides when a log ends. Aim for at least 4 dev logs a month across Lucid, built one month ahead (the February batch is made while he builds in January). Lucid Instagram aims for 2 posts a week for now.
+- **Proof:** Fatal Frenzy capture log, his pick "A · Four post types" (3 Dec 2026). Goal: "maybe 1 dev notes per week or a couple per month" (3 Dec 2026). Made Always on his ask, 17 Dec 2026 (A·M·W OS): "its not currently doing a great job at all to proactively take the initiative to document and idnetify opportuntieis to add stuff to a current dev log in progress or for a new one to start" and "we are sufficiently batching 4 per month...while i develop in January it should be working on the February batch".
 
 ### Unique mechanics over the standard version · Try
 - **When:** designing a core system (combat, movement, a rule).
