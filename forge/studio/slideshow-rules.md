@@ -1,6 +1,6 @@
-# Slideshow Rules · v1.0
+# Slideshow Rules · v1.1
 
-7 Dec 2026 · v1.0 · Owner: Operations (Knowledge desk) · Status: LIVE
+17 Dec 2026 · v1.1 (v1.0 7 Dec 2026) · Owner: Operations (Knowledge desk) · Status: LIVE
 
 The one source of truth for how Ashah's slideshows look, feel and present information. It covers every deck, playbook, resource, workbook, venture deck, game deck, dev log and slide-style carousel, in this project and in every project outside it (Scape, Fatal Frenzy and any new one).
 
@@ -94,6 +94,11 @@ Use the types this deck's job needs. Don't force all of them in.
 ## 6. How much text goes on a page
 
 - **One idea per page.** "each page is simple, one idea, communicated effectively through words and visuals... each element has to be meaningful." (20 Nov 2026).
+- **One idea per page is elegance at work.** "i think a good translation for trhe slideshow rule of "one idea per slide" and the rules about how to communicate it, really ties back to elegance as essence + meaning and subtext." (17 Dec 2026).
+  - Name the page's essence first: the one thing a reader must take away. Cut every part that doesn't serve it. The rules in this section are all ways of making that cut.
+  - What's left carries the meaning on the surface and the subtext underneath: the page says one thing plainly and still holds more on a second look.
+  - A visual that does no job beside a list of parts explains an idea without letting anyone feel it (Brand Equity page, 17 Dec 2026).
+  - The method behind it: the six ideals, hard-rules card v1.2 rule 14 (/mnt/project-files/standards/hard-rules-card-v1.0.md).
 - **No captions or subtitles under visuals.** "get rid of that... bc its not essential" (21 Nov 2026). If something is lost, make the picture carry it. Never explain one idea three times.
 - **Simple means the fewest essential parts,** not stripping out meaning (21 Nov 2026).
 - **Headline + picture is often enough.** He cut every sub line on The Codes (20 Nov 2026). A dev log slide is "Headline, one sub line, the picture. Nothing else." (SYNC rule 13, 6 Dec 2026).
@@ -216,4 +221,5 @@ Other quick pointers:
 - Game projects that hear a new rule write it into forge/studio/slideshow-rules.md and log it in forge/studio/CHANGELOG.md. A·M·W OS carries it into Notion and this .md.
 
 ## Change log
+- v1.1 · 17 Dec 2026 · Section 6: added "One idea per page is elegance at work" (essence, then meaning and subtext), his note on the venture deck pages: "ties back to elegance as essence + meaning and subtext". Everything else unchanged.
 - v1.0 · 7 Dec 2026 · First version, his ask: harvested from the Outreach Playbook, the Field Guide, The Codes, the venture decks (A·M·W, Relative Minds, Sol Mafia, Lucid), the truths deck, the December posters, the Lucid first posts, the Scape dev logs, project memory and thread history.
