@@ -5,9 +5,9 @@
 The one source of truth for how Ashah's slideshows look, feel and present information. It covers every deck, playbook, resource, workbook, venture deck, game deck, dev log and slide-style carousel, in this project and in every project outside it (Scape, Fatal Frenzy and any new one).
 
 Copies (always the same version):
-- Notion: Central Hub > Operations > Slideshow Rules (the copy he reads): https://app.notion.com/p/42fcc99792cd8153a476cf9b3891aa4a
 - Crew copy: /mnt/project-files/standards/slideshow-rules-v1.0.md
 - Outside projects: ashahmeetsworld/lucid, branch forge, forge/studio/slideshow-rules.md
+- The old Notion page (https://app.notion.com/p/42fcc99792cd8153a476cf9b3891aa4a) is a read-only archive at v1.0. Nothing new is written there.
 
 How to read it:
 - Text in quote marks is his words exactly as typed, typos kept, with the date.
@@ -216,10 +216,10 @@ Other quick pointers:
 
 ## 16. Keeping this page current
 
-- When he refines a slideshow rule anywhere (this project, Scape, Fatal Frenzy, any project), the thread that hears it updates this page the same day: Notion page, this .md and the Lucid Studio Book copy, all three together.
+- When he refines a slideshow rule anywhere (this project, Scape, Fatal Frenzy, any project), the thread that hears it updates this page the same day: this .md and the Lucid Studio Book copy, both together.
 - Bump the version (v1.1, v1.2...), add a change log line with his words and the date, and never remove one of his rules. Merge duplicates instead.
-- Game projects that hear a new rule write it into forge/studio/slideshow-rules.md and log it in forge/studio/CHANGELOG.md. A·M·W OS carries it into Notion and this .md.
+- Game projects that hear a new rule write it into forge/studio/slideshow-rules.md and log it in forge/studio/CHANGELOG.md. A·M·W OS carries it into this .md.
 
 ## Change log
-- v1.1 · 17 Dec 2026 · Section 6: added "One idea per page is elegance at work" (essence, then meaning and subtext), his note on the venture deck pages: "ties back to elegance as essence + meaning and subtext". Everything else unchanged.
+- v1.1 · 17 Dec 2026 · Section 6: added "One idea per page is elegance at work" (essence, then meaning and subtext), his note on the venture deck pages: "ties back to elegance as essence + meaning and subtext". Same day: copies list and section 16 now name the two live file copies only; Notion is a read-only archive (project rule, 13 Dec 2026). Everything else unchanged.
 - v1.0 · 7 Dec 2026 · First version, his ask: harvested from the Outreach Playbook, the Field Guide, The Codes, the venture decks (A·M·W, Relative Minds, Sol Mafia, Lucid), the truths deck, the December posters, the Lucid first posts, the Scape dev logs, project memory and thread history.

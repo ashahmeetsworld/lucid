@@ -11,7 +11,7 @@ How Lucid makes games, learned from the games themselves. Every Lucid game proje
 | `new-game/session-starter-prompt-v1.0.md` | The prompt he pastes to restart an existing game project and bring it in step with the Book. |
 | `CHANGELOG.md` | One line per change: date · project · what changed. |
 | `vision-guides/` | His **Cult Classic Vision Guide** picture for Scape + Fatal Frenzy (v1.0, 13 Dec 2026). His reference for each game's essence, not canon: your game's own decisions win. |
-| `slideshow-rules.md` | **Slideshow Rules v1.1**, his source of truth for every slideshow, deck, dev log and story walkthrough. Read it before building any slides. Mirror of the Notion page https://app.notion.com/p/42fcc99792cd8153a476cf9b3891aa4a |
+| `slideshow-rules.md` | **Slideshow Rules v1.1**, his source of truth for every slideshow, deck, dev log and story walkthrough. Read it before building any slides. Same file as /mnt/project-files/standards/slideshow-rules-v1.0.md in the A·M·W OS (the old Notion page is a read-only archive) |
 
 ## Every session, every game
 

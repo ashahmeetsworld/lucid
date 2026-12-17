@@ -215,7 +215,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 
 ### Read the Slideshow Rules before any slides · Always
 - **When:** before building any slideshow, deck page, dev log or story walkthrough.
-- **Do:** read `forge/studio/slideshow-rules.md` (v1.1) and build to it, in the game's own visual style (its section 14). When he refines a slideshow rule, update that file the same session, bump its version and add a line to `CHANGELOG.md`; the A·M·W OS carries it into Notion.
+- **Do:** read `forge/studio/slideshow-rules.md` (v1.1) and build to it, in the game's own visual style (its section 14). When he refines a slideshow rule, update that file the same session, bump its version and add a line to `CHANGELOG.md`; the A·M·W OS carries it into its own copy.
 - **Proof:** his ask, 7 Dec 2026: "Make sure the Slideshow Rules are relevant to any project we make outside of this chat as well, and becomes a source of truth for them to reference."
 
 ### Dev logs as slides · Always
