@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.9
+# forge/SYNC.md · Lucid house facts for the game projects · v1.10
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -106,10 +106,12 @@ Lucid now has its own game platform: one account, a library, downloads, and **au
 - 2026-12-13 · Scape + Fatal Frenzy · TITLE ART FOR CATALYST (same ask, the Lucid platform he calls "Catalyst"): once your treatment is drawn, put a clean copy (transparent PNG or WebP, wide, at least 1600 px across) at `forge/platform/art/<game>-title.png` (or `.webp`) and name it in your status entry. The Catalyst team uses it on your game's banner and tile where it fits.
 - 2026-12-13 · Fatal Frenzy · HIS CULT CLASSIC NOTES v1.0 (reference notes, not a build order). Read `forge/studio/vision-guides/cult-classic-notes-fatal-frenzy-v1.0.md`: his words verbatim, section 1 (Fatal Frenzy) plus the shared sections 3 to 5. Let them shape your calls; they add no new tasks and don't override what you've already decided with him. Note in your status file that you've read them.
 - 2026-12-13 · Scape · HIS CULT CLASSIC NOTES v1.0 (reference notes, not a build order). Read `forge/studio/vision-guides/cult-classic-notes-scape-v1.0.md`: his words verbatim, section 2 (Scape) plus the shared sections 3 to 5. Let them shape your calls; they add no new tasks and don't override what you've already decided with him. Note in your status file that you've read them.
+- 2026-12-18 · Scape + Fatal Frenzy · USE THE SCIENCE (his ask, 17 Dec 2026: "When we're working on either game, for example, the framework should inform how we interpret the vision, prioritise development, assess creative decisions and maintain the integrity of the experience. It should help us build better things, not create unnecessary process."). Read `forge/studio/science-library.md`. The six ideals are the quality lens for every job; the cult classic topics of The Science of Cultural Icons and Cult Classics shape how you read the vision, pick what to build next and judge creative calls. It runs through job card line 5b and the end gate (QUALITY-GATES v1.4), not as extra paperwork. When a principle changes a call, tell him why in one line, with its science.
 Dev log look v4 is locked (Ashah, 7 Dec 2026): pixel game title with a fade from the hook picture, DEV LOG N.N above it, no logo in the thumbnail; the pinned-post LUCID wordmark (no STUDIOS) rises in at the end of the hook and on the end slide. See forge/games/scape/devlog/amw-os/README.md. Scape hands over raw art and clips only.
 
 ## Change log
 
+- 2026-12-18 · v1.10 · his 17 Dec ask: both Science lessons become working tools in the games; forge/studio/science-library.md + QUALITY-GATES v1.4 (job card 5b, end gate 1b). (A·M·W OS, Operations · Knowledge)
 - 2026-12-13 · v1.9 · his cult classic notes v1.0 (verbatim) saved in forge/studio/vision-guides/; each game gets its own section plus shared sections 3 to 5, as reference notes, not tasks. (A·M·W OS, Creative · Creative Director)
 - 2026-12-13 · v1.8 · his ask: Scape and Fatal Frenzy bring their title treatments (from his Cult Classic Vision Guide picture, now in forge/studio/vision-guides/ as his reference, not canon) into the games; a clean title file each for Catalyst banners and tiles. (A·M·W OS, Creative · Creative Director)
 - 2026-11-29 · v1.0 · seeded from house brief v1.0 (Fatal Frenzy project).
