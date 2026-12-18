@@ -1,4 +1,4 @@
-# Lucid Studio Book · QUALITY GATES · v1.3 (13 Dec 2026)
+# Lucid Studio Book · QUALITY GATES · v1.4 (18 Dec 2026)
 
 Every build, fix, art round or ship in every Lucid game runs through three gates: **Start · Middle · End**. Scape wrote it; Fatal Frenzy and every new game use it as is, swapping in their own refs, vision and locks.
 
@@ -52,6 +52,10 @@ JOB CARD · <game> <version> · <one-line job>
 5. Done means:   2-4 things he would see or do when he plays it. Concrete and checkable,
                  e.g. "a first-time player finds the bucket in under a minute with no guide".
                  Plus the 2-3 vision questions that matter most here (section 3).
+5b. Science:    the essence of this job in one line · one line per ideal (how allure, immersion, state,
+                 meaning, imaginative and soulful, elegance through essence apply HERE) · the cult classic
+                 topics it leans on. All from `forge/studio/science-library.md`. Stuck later = its symptom
+                 table, then the topic's page; fix the cause the science names.
 6. Checks:       EVERY question set that applies (section 3; a story episode that adds a place and a quest
                  = story + art + quest + menus) and how it will be played (path from the title screen).
 7. Budget:      smallest round that reaches "done" · max rounds (3) · model + effort ·
@@ -121,6 +125,7 @@ Vision questions (Cult Classic Vision section 10): 1 identity · 2 alive and bel
 ## 4 · END GATE · confirm, then show him
 
 1. **Separate reviewer.** A fresh agent that didn't make it. It gets the job card, the matching pins, the vision, the BEFORE clips and the build. It scores the **whole experience** for every job type the card names, never story-only or art-only when both changed. It plays every quest from the title screen **without reading the code or the walkthrough**: getting lost once fails it. It also checks the card against his notes for anything missed.
+1b. **Six ideals, with the science.** The reviewer also scores each of the six ideals 1-10, every score with a one-line reason naming its science (`forge/studio/science-library.md`), and checks the cult classic topics on the card. Under 8 = the fix names the topic it comes from. When a principle changes a call, the message to him says why in one line, with its science (his 17 Dec 2026 ask: he wants to learn it by seeing it used).
 2. **Honest scale.** 9 = 90% of the way to the finished game in the vision, not "good for a demo". Anchors: the first haven and the house interior are the bar for art; for play, a first-time player who never gets lost. The reviewer lists the top 3 gaps between the build and a 10. **A failed clarity, lock or ripple check caps the score at 6.** Under 9 = more work, not a ship (build jobs; the fix lane passes on its own checks). If he asked to play what exists, ship it labelled with its honest score and what's missing.
 3. **Ripple list ticked,** each line with proof (menu screenshot against the current beat list, save round trip, walkthrough page updated, ledger row, tracker, status line).
 4. **Played on the live URL after the ship,** version string checked, from New Game AND from his real save. Every open note from the card re-played there. A fail on live = roll back to the last version that passed, then tell him.
