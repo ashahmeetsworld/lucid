@@ -1,78 +1,96 @@
-# The Science Library · v1.0 DRAFT (18 Dec 2026) · owner: Operations (Knowledge)
+# The Science Library · v1.0 (18 Dec 2026) · owner: Operations (Knowledge)
 
-**Status: DRAFT.** Topic names and the science lines below come from the v1 lessons. They are swapped for the rebuilt lessons' wording the day those are published (thread "CREATIVE (Content Producer) - Rebuild both Science lessons like the Field Guide"). Until then, the lessons themselves win over this file.
+Built on the v2.0 lessons (18 Dec 2026): Six Ideals artifact version 1797607964-3569 (source /mnt/project-files/rm-six-ideals-guide-v1.0/v2.0/source/six_content.py); Cultural Icons and Cult Classics version 1797608013-dfc3 (source /mnt/project-files/rm-cultural-icons-course-v1.0/v2.0/source/cc_content.py). Topic names and science lines are lifted from them word for word. If this file and a lesson disagree, the lesson wins.
 
-His ask (17 Dec 2026): make the two Science lessons part of how we think and work, not a document we remember. The six ideals are the universal quality lens. Cultural Icons and Cult Classics informs how we create (cult classic) and how we build A·M·W and its ventures (cultural icons). Use the single pages as a library of tools: find the principle, go back to its science, apply it, and say why.
+His ask (17 Dec 2026): make the two Science lessons part of how we think and work, not a document we remember. The six ideals are the universal quality lens. Cultural Icons and Cult Classics informs how we create (cult classic) and how we build A·M·W and its ventures (cultural icons). Use each topic's pages as a library of tools: find the principle, go back to its science, apply it, and say why.
 
 ## The two lessons (the science lives there, never copied here)
-- **The Science of the Six Ideals** · https://claude.ai/artifact/QwrhSbipKQ7jYEpZ3gpQfx · 6 chapters x 3 topics.
+- **The Science of the Six Ideals** · https://claude.ai/artifact/QwrhSbipKQ7jYEpZ3gpQfx · 6 chapters x 4 topics (24).
 - **The Science of Cultural Icons and Cult Classics** · https://claude.ai/artifact/So1My6DhDKSZxT39A5spKn · 3 modules x 7 topics (Understand, Deconstruct, Create).
-Every topic is a lesson that unfolds in layers. The layer that does the diagnosing is **the science** (what drives the outcome). The layer that does the building is **make it** (the moves). Open the topic's page; don't work from the one-liner here.
+Can't open the artifacts (the game projects)? Read the word-for-word text twins in the Lucid Studio Book: `forge/studio/science/six-ideals-v2.0.md` and `forge/studio/science/cultural-icons-and-cult-classics-v2.0.md` (regenerated from the content sources whenever a lesson changes).
+
+Every topic is a lesson in five steps: **Picture it** (the analogy), **Unpack it**, **How it works**, **Why it works** (the science: what drives the outcome) and **Remember it** (the moves and the questions to ask). Diagnose with Why it works; build with Remember it. Open the topic's pages; don't work from the one-liner here.
 
 ## How every meaningful piece uses it (not a six-box tick at the end)
-1. **Start.** Name the essence in one line (Six Ideals VI, Find the Essence). Then one line per ideal: what it means for *this* piece and which topic you'll lean on. Venture identity, positioning, story or taste: add the cultural icon topics that fit. Creative builds, games, sprints, worlds, products: add the cult classic topics that fit.
-2. **Build.** Work the "make it" moves of the topics you picked, as you go.
-3. **Stuck or "it's not working".** Find the symptom in the table below, open the topic, read its science, and fix the cause the science names, not the surface.
-4. **End.** Score all six ideals (8+ to pass). Every score names its science in one line, e.g. "Allure 6: it shows everything at once; the wanting signal peaks on uncertainty (I.2), so hold one thing back." A score with no science reason doesn't count.
+1. **Start.** Name the essence in one line (Six Ideals 21 Find the Essence). Then one line per ideal: what it means for *this* piece and which topic you'll lean on. Venture identity, positioning, story or taste: add the cultural icon topics that fit. Creative builds, games, sprints, worlds, products: add the cult classic topics that fit.
+2. **Build.** Work the Remember it moves and questions of the topics you picked, as you go.
+3. **Stuck or "it's not working".** Find the symptom in the table below, open the topic, read its Why it works, and fix the cause the science names, not the surface.
+4. **End.** Score all six ideals out of 10 (8+ to pass). Every score names its science in one line, e.g. "Allure 6: it shows everything at once; the wanting signal peaks when we don't quite know (02 Uncertainty feeds desire), so hold one thing back." A score with no science reason doesn't count.
 5. **Teach as you go.** When a principle changes a call, tell Ashah in one or two lines: the principle, the science behind it, why it fits here. Only where it changes the decision. Never a lecture, never a framework named for its own sake. The aim is that he learns to see it himself.
 
-Proportion: a one-line fix needs none of this. A published, client-facing or venture-defining piece gets all five steps. Internal work gets steps 1 and 4.
+Proportion: a one-line fix or a pure admin task needs none of this. Anything he, a client or the public will see, and anything that defines a venture, gets all five steps. Internal OS work (files, notes, routine runs) gets steps 1 and 4.
 
 ## Stuck? Start from the symptom
+Key: a bare number (01-24) is a Six Ideals topic; "Icons N" is a Cultural Icons and Cult Classics topic (1-21). Six Ideals 08 and Icons 15 share the same science (the peak-end rule), so each points to the other on purpose.
+
 | What's happening | Open first | Then |
 |---|---|---|
-| Nobody stops; no pull | Six Ideals I.1 Why We're Drawn | I.2 The Mechanics of Magnetism |
-| Looks like everyone else | I.3 Style as a Signature | Icons 11 Aesthetics, Art Direction and Visual Language · Icons 18 Creative Disruption and the Avant-Garde |
-| They look, but don't stay | II.5 Building a World to Step Into | II.4 The Senses Come First · II.6 Flow and Lost Time |
-| Feels flat; no mood | III.7 Feeling Is a State | III.8 Rhythm, Repetition and Trance |
-| Nobody shares it | III.9 Why Feelings Catch | Icons 14 Memetics, Virality and Cultural Transmission |
-| One visit and done | IV.11 Layers That Reward Return | Icons 19 Rituals, Environments and Cultural Experiences |
-| Over-explained; nothing to wonder about | IV.10 Meaning Is Made | Icons 4 Mythology, Mystery and Cultural Lore |
-| No mark people remember | IV.12 Symbols and Motifs | Icons 1 The Anatomy of an Icon |
-| Feels generic or soulless | V.14 Soul: a Person in the Work | V.13 Where Ideas Come From |
-| Competent but no wow | V.15 Wonder and the Impossible | Icons 16 Cultural Campaigns and Spectacle |
-| Too busy; too many parts | VI.16 Find the Essence | VI.17 Subtraction as Craft |
-| One ideal turned up so loud it's noise | VI.18 Essence Governs the Rest | |
+| Nobody stops; no pull | Six Ideals 01 Why We’re Drawn | 02 The Mechanics of Magnetism |
+| Looks like everyone else | 03 Style as a Signature | Icons 11 Aesthetics, Art Direction and Visual Language · Icons 18 Creative Disruption and the Avant-Garde |
+| They look, but don't stay | 06 Building a World to Step Into | 05 The Senses Come First · 07 Flow and Lost Time |
+| Feels flat; no mood | 09 Feeling Is a State | 10 Rhythm, Repetition and Trance |
+| Nobody shares it | 11 Why Feelings Catch | Icons 14 Memetics, Virality and Cultural Transmission |
+| One visit and done | 14 Layers That Reward Return | Icons 19 Rituals, Environments and Cultural Experiences |
+| Over-explained; nothing to wonder about | 13 Meaning Is Made | Icons 4 Mythology, Mystery and Cultural Lore |
+| No mark people remember | 15 Symbols and Motifs | Icons 1 The Anatomy of an Icon |
+| Feels generic or soulless | 18 Soul: a Person in the Work | 17 Where Ideas Come From |
+| Competent but no wow | 19 Wonder and the Impossible | Icons 16 Cultural Campaigns and Spectacle |
+| Too busy; too many parts | 21 Find the Essence | 22 Subtraction as Craft |
+| One ideal turned up so loud it's noise | 24 Essence Governs the Rest | |
 | Fans but no community | Icons 2 The Psychology of Cult Following | Icons 3 Subcultures, Tribes and Counterculture · Icons 13 Movement Building |
-| People don't want it badly enough | Icons 5 The Psychology of Desire and Status | I.1 Why We're Drawn |
-| The world feels thin | Icons 8 Cultural Architecture and Worldbuilding | Icons 17 Immersive Worlds and Transmedia · II.5 |
-| The founder or persona feels flat | Icons 9 Persona, Mythmaking and Identity Design | V.14 |
+| People don't want it badly enough | Icons 5 The Psychology of Desire and Status | 01 Why We’re Drawn |
+| The world feels thin | Icons 8 Cultural Architecture and Worldbuilding | Icons 17 Immersive Worlds and Transmedia · 06 |
+| The founder or persona feels flat | Icons 9 Persona, Mythmaking and Identity Design | 18 |
 | The story has no side to stand on | Icons 10 The Art of Cultural Storytelling | |
-| Our taste isn't read as taste | Icons 12 Cultural Capital, Taste and Influence | I.3 |
-| The product is hard to love | Icons 15 Designing Iconic Products and Experiences | II.6 |
+| Our taste isn't read as taste | Icons 12 Cultural Capital, Taste and Influence | 03 |
+| The product is hard to love | Icons 15 Designing Iconic Products and Experiences | 08 Pacing, Peaks and Endings · 07 |
 | A launch lands quiet, or slow uptake | Icons 7 The Cult Classic Paradox | Icons 16 |
-| Growing, but losing its core | Icons 20 Cultural Longevity and Legacy Engineering | VI.18 |
+| Growing, but losing its core | Icons 20 Cultural Longevity and Legacy Engineering | 24 |
 | The parts don't feed each other | Icons 21 The Cultural Architect | Icons 8 |
-| Memory and longing missing | Icons 6 Nostalgia, Memory and Emotional Resonance | |
+| Nothing ties it to a moment in their life | Icons 6 Nostalgia, Memory and Emotional Resonance | |
+| Trying too hard; nervous energy | 04 Presence and Ease | 03 |
+| Long and even; nothing memorable at the end | 08 Pacing, Peaks and Endings | Icons 15 |
+| Nothing sticks in the head | 12 Hooks That Replay | 10 |
+| The story feels unfamiliar in the wrong way | 16 Myth and Archetype | Icons 10 |
+| It's correct but joyless | 20 Play and Imagination | 19 |
+| The parts are clear but the shape doesn't say what it is | 23 Form Follows Essence | 21 |
 
 ## The Six Ideals: reach for each topic when…
-| Topic | The science (layer 4) | Reach for it when |
+Chapters: I Allure (01-04) · II Immersion (05-08) · III State (09-12) · IV Meaning (13-16) · V Imaginative and soulful (17-20) · VI Elegance through essence (21-24).
+
+| Topic | Why it works (the science) | Reach for it when |
 |---|---|---|
-| I.1 Why We're Drawn | Wanting is not liking | Planning the first second of anything: a hook, a cover, a hero, a first scene |
-| I.2 The Mechanics of Magnetism | Uncertainty feeds desire | Deciding what to show and what to hold back |
-| I.3 Style as a Signature | The halo effect | Setting a look, a voice or a signature choice |
-| II.4 The Senses Come First | When senses agree | Sound, light, texture, motion, any sensory design |
-| II.5 Building a World to Step Into | Two kinds of presence | Thresholds, world rules, any place people enter (site, game, event, room) |
-| II.6 Flow and Lost Time | The flow channel | Pacing, difficulty, onboarding, anything people move through |
-| III.7 Feeling Is a State | Two dials of every mood | Choosing the one feeling a piece should leave |
-| III.8 Rhythm, Repetition and Trance | The speech-to-song illusion | Loops, cadence, series, repeated formats |
-| III.9 Why Feelings Catch | High energy spreads | Anything meant to be shared or felt in a crowd |
-| IV.10 Meaning Is Made | The generation effect | Deciding how much to explain |
-| IV.11 Layers That Reward Return | The aesthetic aha | Lore, easter eggs, depth for return visits |
-| IV.12 Symbols and Motifs | Spreading activation | Choosing a mark, motif or recurring sign |
-| V.13 Where Ideas Come From | Remote associations | Ideation, references, a blank page |
-| V.14 Soul: a Person in the Work | The handmade effect | When it feels manufactured |
-| V.15 Wonder and the Impossible | The anatomy of awe | Peak moments, reveals, launches |
-| VI.16 Find the Essence | Hick's law | The start of every piece; any choice between options |
-| VI.17 Subtraction as Craft | We forget to subtract | Every edit and review |
-| VI.18 Essence Governs the Rest | Maximum effect, minimum means | The final check: does every ideal serve the core? |
+| 01 Why We’re Drawn | Wanting is not liking | Planning the first second of anything: a hook, a cover, a hero, a first scene |
+| 02 The Mechanics of Magnetism | Uncertainty feeds desire | Deciding what to show and what to hold back |
+| 03 Style as a Signature | Familiar and distinct | Setting a look, a voice or a signature choice |
+| 04 Presence and Ease | Ease is a signal | Tone, confidence, how a founder, brand or character carries itself |
+| 05 The Senses Come First | Senses add up | Sound, light, texture, motion, any sensory design |
+| 06 Building a World to Step Into | Doorways reset the mind | Thresholds, world rules, any place people enter (site, game, event, room) |
+| 07 Flow and Lost Time | The flow channel | Difficulty, onboarding, anything people move through |
+| 08 Pacing, Peaks and Endings | The peak-end rule | Sequencing: where the high point sits and how it ends |
+| 09 Feeling Is a State | Two dials of every mood | Choosing the one feeling a piece should leave |
+| 10 Rhythm, Repetition and Trance | Entrainment | Loops, cadence, series, repeated formats |
+| 11 Why Feelings Catch | Emotional contagion | Anything meant to be felt in a crowd or passed on |
+| 12 Hooks That Replay | Sticky, not strange | A line, a sound, a move people should carry home |
+| 13 Meaning Is Made | Signs work in layers | Deciding how much to explain; what a sign carries |
+| 14 Layers That Reward Return | The pleasure of finding it | Lore, hidden details, depth for return visits |
+| 15 Symbols and Motifs | Spreading activation | Choosing a mark, motif or recurring sign |
+| 16 Myth and Archetype | Schemas | Story shape, characters, roles people already know how to read |
+| 17 Where Ideas Come From | Remote associations | Ideation, references, a blank page |
+| 18 Soul: a Person in the Work | Effort and care are felt | When it feels manufactured |
+| 19 Wonder and the Impossible | The anatomy of awe | Peak moments, reveals, launches |
+| 20 Play and Imagination | Play widens the mind | Stuck thinking; setting playful limits for a sprint |
+| 21 Find the Essence | Attention is a narrow door | The start of every piece; any choice between options |
+| 22 Subtraction as Craft | We forget to subtract | Every edit and review |
+| 23 Form Follows Essence | Clarity feels like beauty | Turning the essence into a shape, layout or structure |
+| 24 Essence Governs the Rest | The whole comes first | The final check: does every ideal serve the core, and what doesn't fit? |
 
 ## Cultural Icons and Cult Classics: which topics serve which work
 **Cult classic lens** (creative development and execution: his creative sprints, Scape, Fatal Frenzy, products, experiences, creative direction, worlds, story, aesthetics):
-- Interpreting a vision and its integrity: 8 Worldbuilding · 4 Mythology and Lore · 20 Longevity (what is the core that must never change?)
-- Prioritising what to build next: 15 Iconic Products (the peak and the end) · 19 Rituals · 2 Cult Following (what will people *do* with it?)
-- Judging a creative decision: 7 The Cult Classic Paradox (is it strange in the right way?) · 18 Avant-Garde (new, yet recognisable?) · 11 Aesthetics
-- Is it moving toward cult status? 2, 3, 13, 14, 17
+- Interpreting a vision and its integrity: 8 Worldbuilding (every touchpoint obeys the world) · 20 Longevity (what is the core that must never change?) · 4 Mythology and Lore (what to leave unexplained)
+- Prioritising what to build next: 15 Iconic Products (the peak and the end) · 19 Rituals and 13 Movements (what will people do together?) · 2 Cult Following (what do people become around it?)
+- Judging a creative decision: 7 The Cult Classic Paradox (who will get it first?) · 18 Avant-Garde (as new as possible, still recognisable?) · 11 Aesthetics
+- Is it moving toward cult status? 2, 3, 7, 13, 14, 17
 
 **Cultural icon lens** (building A·M·W, Relative Minds, Sol Mafia, Lucid Studios: identity, differentiation, positioning, storytelling, taste, expression, cultural relevance):
 - Identity and the mark: 1 The Anatomy of an Icon · 9 Persona and Mythmaking · 11 Aesthetics
@@ -80,7 +98,7 @@ Proportion: a one-line fix needs none of this. A published, client-facing or ven
 - Storytelling: 10 Cultural Storytelling · 4 Mythology · 6 Nostalgia
 - Cultural contribution and lasting: 13 Movements · 16 Spectacle · 20 Longevity · 21 The Cultural Architect
 
-| # | Topic | The science (layer 4) |
+| # | Topic | Why it works (the science) |
 |---|---|---|
 | 1 | The Anatomy of an Icon | From sign to myth |
 | 2 | The Psychology of Cult Following | Social identity |

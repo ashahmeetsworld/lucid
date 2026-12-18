@@ -11,7 +11,7 @@ How Lucid makes games, learned from the games themselves. Every Lucid game proje
 | `new-game/session-starter-prompt-v1.0.md` | The prompt he pastes to restart an existing game project and bring it in step with the Book. |
 | `CHANGELOG.md` | One line per change: date · project · what changed. |
 | `vision-guides/` | His **Cult Classic Vision Guide** picture for Scape + Fatal Frenzy (v1.0, 13 Dec 2026). His reference for each game's essence, not canon: your game's own decisions win. |
-| `science-library.md` | **The Science Library**: when to reach for which page of his two Science lessons (The Six Ideals; Cultural Icons and Cult Classics), with a symptom table for when something isn't working. Used on every job card (line 5b) and in the end gate. Same file as /mnt/project-files/standards/science-library-v1.0.md in the A·M·W OS. |
+| `science-library.md` | **The Science Library**: when to reach for which page of his two Science lessons (The Six Ideals; Cultural Icons and Cult Classics), with a symptom table for when something isn’t working, plus word-for-word text twins of both lessons in `science/`. Used on every job card (line 5b) and in the end gate. Same file as /mnt/project-files/standards/science-library-v1.0.md in the A·M·W OS. |
 | `slideshow-rules.md` | **Slideshow Rules v1.1**, his source of truth for every slideshow, deck, dev log and story walkthrough. Read it before building any slides. Same file as /mnt/project-files/standards/slideshow-rules-v1.0.md in the A·M·W OS (the old Notion page is a read-only archive) |
 
 ## Every session, every game
