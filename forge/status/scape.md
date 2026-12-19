@@ -511,3 +511,6 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Design talks for everything first, through about Wed 23 Dec, to save his usage for his other work.
 - From Thursday 24 Dec: chunk builds ONE AT A TIME. He reviews each chunk and gives notes before the next one starts. Never run several milestones at once or set-and-forget. Whatever chunks get done before Friday is fine; we reassess on Wednesday.
 - For the A·M·W OS: the Christmas alpha (goal, not must) now builds from Thursday 24 Dec in reviewed chunks. Scape draws less usage through Wednesday.
+
+## 19 Dec 2026, ~9:40pm AEDT · Dev logs tease the subtext (his call)
+- For the A·M·W OS: Scape's hidden meanings are decided, but dev logs and content don't hand them over. Tease them in fun ways that reward people who read the full website version, plus the occasional carousel slide with nods people can argue over. Never confirm outright. This replaces "say nothing about subtext". Plot spoilers stay out as before.
