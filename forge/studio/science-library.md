@@ -86,13 +86,14 @@ Chapters: I Allure (01-04) · II Immersion (05-08) · III State (09-12) · IV Me
 | 24 Essence Governs the Rest | The whole comes first | The final check: does every ideal serve the core, and what doesn't fit? |
 
 ## Cultural Icons and Cult Classics: which topics serve which work
-**Cult classic lens** (creative development and execution: his creative sprints, Scape, Fatal Frenzy, products, experiences, creative direction, worlds, story, aesthetics):
+**Cult classic lens** (creative development and execution in every project, whichever seat runs it: A·M·W client Sprints, client work, products, experiences, content, Scape and Fatal Frenzy, creative direction, worlds, story, aesthetics):
+- A·M·W client Sprints (his "creative sprints", 19 Dec 2026): use it to shape the Sprint's scope, make its creative calls and judge each month's progress toward the client's vision.
 - Interpreting a vision and its integrity: 8 Worldbuilding (every touchpoint obeys the world) · 20 Longevity (what is the core that must never change?) · 4 Mythology and Lore (what to leave unexplained)
 - Prioritising what to build next: 15 Iconic Products (the peak and the end) · 19 Rituals and 13 Movements (what will people do together?) · 2 Cult Following (what do people become around it?)
 - Judging a creative decision: 7 The Cult Classic Paradox (who will get it first?) · 18 Avant-Garde (as new as possible, still recognisable?) · 11 Aesthetics
 - Is it moving toward cult status? 2, 3, 7, 13, 14, 17
 
-**Cultural icon lens** (building A·M·W, Relative Minds, Sol Mafia, Lucid Studios: identity, differentiation, positioning, storytelling, taste, expression, cultural relevance):
+**Cultural icon lens** (building A·M·W, Relative Minds, Sol Mafia, Lucid Studios: identity, differentiation, positioning, storytelling, taste, expression, cultural relevance). It lives in each venture's deck: the venture decks ARE the Venture Master Guides (his 19 Dec 2026). Any venture deck work runs this lens:
 - Identity and the mark: 1 The Anatomy of an Icon · 9 Persona and Mythmaking · 11 Aesthetics
 - Differentiation and positioning: 3 Subcultures (what we stand against) · 5 Desire and Status · 12 Cultural Capital and Taste
 - Storytelling: 10 Cultural Storytelling · 4 Mythology · 6 Nostalgia
