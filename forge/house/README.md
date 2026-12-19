@@ -16,7 +16,7 @@ These files talk in A·M·W OS terms. Where one names an A·M·W OS path (`/mnt/
 | `content-approval-standard.md` | The 8+ first-time bar for copy and design | v1.0 | 24 Nov 2026 | standards/content-approval-standard-v1.0.md |
 | `design-gates.md` | Start gate and end gate for every mock-up and visual build | v1.0 | 18 Dec 2026 | standards/design-v1.0/design-gates-v1.0.md |
 | `product-design-catalogue.md` | Why his product design works: read before the design start gate on any screen, app or UX | v1.0 | 17 Dec 2026 | standards/design-v1.0/product-design-catalogue-v1.0.md |
-| `slideshow-rules.md` | His source of truth for every slideshow, deck, dev log and slide-style carousel | v1.2 | 19 Dec 2026 | standards/slideshow-rules-v1.0.md |
+| `slideshow-rules.md` | His source of truth for every slideshow, deck, dev log and slide-style carousel | v1.3 | 20 Dec 2026 | standards/slideshow-rules-v1.0.md |
 | `science-library.md` | The six ideals and the cult classic and cultural icon lenses as working tools: when to reach for which topic, symptom table | v1.1 | 19 Dec 2026 | standards/science-library-v1.0.md |
 | `science/six-ideals-v2.0.md` | **The Science of the Six Ideals**, the full lesson, word for word (the six ideals, 24 topics) | v2.0 | 18 Dec 2026 | lesson artifact version 1797607964-3569 |
 | `science/cultural-icons-and-cult-classics-v2.0.md` | **The Science of Cultural Icons and Cult Classics**, the full lesson, word for word (21 topics) | v2.0 | 18 Dec 2026 | lesson artifact version 1797608013-dfc3 |

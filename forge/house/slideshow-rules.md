@@ -1,6 +1,6 @@
-# Slideshow Rules · v1.2
+# Slideshow Rules · v1.3
 
-19 Dec 2026 · v1.2 (v1.1 17 Dec 2026, v1.0 7 Dec 2026) · Owner: Operations (Knowledge desk) · Status: LIVE
+20 Dec 2026 · v1.3 (v1.2 19 Dec 2026, v1.1 17 Dec 2026, v1.0 7 Dec 2026) · Owner: Operations (Knowledge desk) · Status: LIVE
 
 The one source of truth for how Ashah's slideshows look, feel and present information. It covers every deck, playbook, resource, workbook, venture deck, game deck, dev log and slide-style carousel, in this project and in every project outside it (Scape, Fatal Frenzy and any new one).
 
@@ -135,6 +135,7 @@ Use the types this deck's job needs. Don't force all of them in.
 - **Playbook floor:** a roman numeral, the chapter name and an aurora in the chapter colour.
 - **His reference for big chapter openers:** the Zeitgeist venture deck chapter pages. A big glowing gradient orb off one edge, huge block caps, and an italic serif line under them (29 Nov 2026).
 - **Each venture's own version:** Relative Minds uses the day-into-night divider (23 Nov 2026). Dev logs use section title pages, then notes and his picks side by side (Studio Book, 6 Dec 2026).
+- **Subsection openers inside a chapter:** the heading is centred and a step larger than an ordinary page title, with a quieter echo of the chapter glow, so it reads as a sub-title page rather than another ordinary page. The page still carries real substance (a map of the subsection), never the heading alone (20 Dec 2026).
 - Still no labels on them (section 6).
 
 ## 10. Versions and rounds pages
@@ -221,6 +222,7 @@ Other quick pointers:
 - Game projects that hear a new rule write it into forge/house/slideshow-rules.md and log it in forge/studio/CHANGELOG.md. A·M·W OS carries it into this .md.
 
 ## Change log
+- v1.3 · 20 Dec 2026 · Section 9: subsection opener pages, his note on the A·M·W Strategy chapter: "heading is centered and slightly larger... maybe a similar glow to the title page but more subtle. so it feels like the sub page rather than another ordinary page."
 - v1.2 · 19 Dec 2026 · The Lucid copy moved from forge/studio/ to forge/house/ (his ask, 19 Dec 2026: one window into the house method for the game projects). Paths only; no rule changed.
 - v1.1 · 17 Dec 2026 · Section 6: added "One idea per page is elegance at work" (essence, then meaning and subtext), his note on the venture deck pages: "ties back to elegance as essence + meaning and subtext". Same day: copies list and section 16 now name the two live file copies only; Notion is a read-only archive (project rule, 13 Dec 2026). Everything else unchanged.
 - v1.0 · 7 Dec 2026 · First version, his ask: harvested from the Outreach Playbook, the Field Guide, The Codes, the venture decks (A·M·W, Relative Minds, Sol Mafia, Lucid), the truths deck, the December posters, the Lucid first posts, the Scape dev logs, project memory and thread history.
