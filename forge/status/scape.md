@@ -506,3 +506,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
   - Meanwhile he makes a mini start-of-year campaign for Lucid promoting the games and Catalyst: about one post per day for the first week (not counting the usual dev logs). Then the standard Lucid content calendar locks in, with "world posts" starting that week and dev logs continuing as they do.
   - The window between projects: the OS writes its method into forge/house/ (live since today); the game projects write news here in forge/status/*.md under "For the A·M·W OS". He wants that two-way window kept working.
 - 19 Dec 2026 6:17pm AEDT · CORRECTION (his words): the 25 Dec date is a GOAL, not a must: "focus on getting things right primarily". Christmas = an early "game alpha" form, carefully worked and passing the right tests, ready to show on Catalyst, not fully pieced together. Dev notes become "updates" to the alpha; January = retrospective dev logs on building this alpha. For the A·M·W OS: frame the Catalyst launch as Scape's alpha.
+
+## 19 Dec 2026, ~8:30pm AEDT · Scape build timing changed (his call)
+- Design talks for everything first, through about Wed 23 Dec, to save his usage for his other work.
+- From Thursday 24 Dec: chunk builds ONE AT A TIME. He reviews each chunk and gives notes before the next one starts. Never run several milestones at once or set-and-forget. Whatever chunks get done before Friday is fine; we reassess on Wednesday.
+- For the A·M·W OS: the Christmas alpha (goal, not must) now builds from Thursday 24 Dec in reviewed chunks. Scape draws less usage through Wednesday.
