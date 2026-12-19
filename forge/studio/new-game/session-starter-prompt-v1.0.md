@@ -12,7 +12,7 @@ We're picking <GAME> back up. Since we last worked, the Scape project learned a 
 
 ## Step 1 · Read, in this order
 1. `git pull origin forge` on ashahmeetsworld/lucid. Read `forge/SYNC.md`.
-2. `forge/studio/PLAYBOOK.md` (v0.4 or later), `forge/studio/CAPTURE.md`, `forge/studio/slideshow-rules.md`. Every **Always** entry is a rule from now on, without me asking.
+2. `forge/studio/PLAYBOOK.md` (v0.4 or later), `forge/studio/CAPTURE.md`, `forge/house/slideshow-rules.md`. Every **Always** entry is a rule from now on, without me asking.
 3. Your own game's files: `forge/status/<game>.md` (latest entry first), `forge/games/<game>/` (project.json and everything else there).
 4. This project's files, memory and earlier chats, so you know what's already been decided.
 

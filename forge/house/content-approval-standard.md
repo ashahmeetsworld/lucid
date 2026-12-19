@@ -1,0 +1,47 @@
+# A·M·W content approval standard · v1.0 (24 Nov 2026)
+
+Learned from the December LinkedIn posters: 24 posters, 8 rounds, and his 1-10 copy scoring. This is what gets Ashah's approval the first time. Every creative seat reads it before making any poster, slide, carousel or cover.
+
+## 1. Copy: the 4-step stack (aim for 8+ first time)
+A poster reads in four beats, and each one moves the thought forward:
+1. **Headline:** a hook that makes a claim or creates tension. Never a label ("The 6-week launch roadmap" scored 5; "The launch starts five weeks early" lifted it).
+2. **Picture:** shows the claim at a glance (it counts, compares or shows the whole thing).
+3. **Line 1:** gives what the picture *can't* show: a hidden truth, the reason why, or a real famous brand doing it.
+4. **Line 2 (italic closer):** turns it into a move or a twist.
+
+Fail patterns (each scored 5-7):
+- Line 1 restates the headline, or reads the picture back.
+- The closer echoes line 1 ("one cause" then "the why stays the same").
+- The same word appears twice in the stack ("pulse", "eight in-between").
+- Only one line of copy, so there's no stack.
+- An anecdote where he wanted the general lesson unfolding in layers (02).
+- Wrong message hidden in a neat phrase ("your reason can't grow").
+
+The 9s and why they work:
+- 07: "Big brands own one word." Volvo, Google, Disney and Red Bull each own one word. "In 1959 Volvo gave away the seatbelt. It owns safety." / *Pick yours. Then say it everywhere.* The story explains why, then hands over the move.
+- 13: "Your logo is the tip." An iceberg. "People notice the logo. They remember what's underneath." / *Build below the water first.* Each line goes one layer deeper.
+
+Write like the Copywriter (hook stacks: 3 hooks back to back that build) and the Storyteller (each piece is a small narrative). Make it conversational and value-dense, with no filler.
+
+## 2. What resonates with him (taste)
+- One simple picture plus one real fact, or a whole system at a glance. The picture alone should tell the story.
+- Real famous brands in their OWN words (Nike "Just do it", Volvo, Apple, Patagonia, Supreme, Liquid Death, Spotify Wrapped). Never made-up examples.
+- Night world: deep darks, soft glows, one accent colour, one brightest point.
+- Few words, legible on a small phone. No text under 22px. No eyebrow labels.
+- Assumptive voice, no opt-out lines. Australian spelling.
+- Never about A·M·W itself on LinkedIn. A wall-print standard: a lesson worth saving.
+
+## 3. Layout (grids and rulers, always)
+- 1080x1350 with 84px margins. Top = headline (92-259). Bottom = body at 1062 and closer at 1112, or the closer alone at 1104/1156. A·M·W centred in the footer.
+- The picture sits optically centred with EQUAL gaps above and below, measured in pixels (dec/m.py, m.js and ma.py set DY per poster).
+- Ship a ruler-overlay image as proof every round.
+
+## 4. Review rounds (how approvals are won)
+- Before each round, read every viewer note AND every approval/hold. A later approval beats an earlier note, and a later note beats an earlier approval.
+- A note has two parts: praise = keep exactly; flag = change only that.
+- Never change copy on approved or held pieces unless he asks.
+- New version tab only for pieces that actually changed. Within one round, tweaks stay in that round's tab.
+- Clear each note once it's actioned. Check for new notes before and after each round.
+- Un-held pieces get visible, substantial improvement, not nudges. Show before/after and the full-set overview.
+- Buttons by stage: Approve for finished pieces (LinkedIn, CTAs), Hold for pieces still in progress (Instagram).
+- When he asks for a verdict, rate honestly against these rules and propose the fix for each. He then says "update them all".

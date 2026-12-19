@@ -1,4 +1,4 @@
-# The Science Library · v1.0 (18 Dec 2026) · owner: Operations (Knowledge)
+# The Science Library · v1.1 (19 Dec 2026; v1.0 18 Dec 2026) · owner: Operations (Knowledge)
 
 Built on the v2.0 lessons (18 Dec 2026): Six Ideals artifact version 1797607964-3569 (source /mnt/project-files/rm-six-ideals-guide-v1.0/v2.0/source/six_content.py); Cultural Icons and Cult Classics version 1797608013-dfc3 (source /mnt/project-files/rm-cultural-icons-course-v1.0/v2.0/source/cc_content.py). Topic names and science lines are lifted from them word for word. If this file and a lesson disagree, the lesson wins.
 
@@ -7,7 +7,7 @@ His ask (17 Dec 2026): make the two Science lessons part of how we think and wor
 ## The two lessons (the science lives there, never copied here)
 - **The Science of the Six Ideals** · https://claude.ai/artifact/QwrhSbipKQ7jYEpZ3gpQfx · 6 chapters x 4 topics (24).
 - **The Science of Cultural Icons and Cult Classics** · https://claude.ai/artifact/So1My6DhDKSZxT39A5spKn · 3 modules x 7 topics (Understand, Deconstruct, Create).
-Can't open the artifacts (the game projects)? Read the word-for-word text twins in the Lucid Studio Book: `forge/studio/science/six-ideals-v2.0.md` and `forge/studio/science/cultural-icons-and-cult-classics-v2.0.md` (regenerated from the content sources whenever a lesson changes).
+Can't open the artifacts (the game projects)? Read the word-for-word text twins in the house method window (lucid repo, branch forge): `forge/house/science/six-ideals-v2.0.md` and `forge/house/science/cultural-icons-and-cult-classics-v2.0.md` (regenerated from the content sources whenever a lesson changes).
 
 Every topic is a lesson in five steps: **Picture it** (the analogy), **Unpack it**, **How it works**, **Why it works** (the science: what drives the outcome) and **Remember it** (the moves and the questions to ask). Diagnose with Why it works; build with Remember it. Open the topic's pages; don't work from the one-liner here.
 
@@ -126,6 +126,6 @@ Chapters: I Allure (01-04) · II Immersion (05-08) · III State (09-12) · IV Me
 ## Where it's wired (one home, everything else points here)
 - truths.md · "How we judge and make" section · truths slideshow
 - Hard rules card rule 14 · worker start map step · crew map Quality gate · design gates
-- Lucid Studio Book: forge/studio/science-library.md (mirror of this file, for the game projects, which can't read these files) + QUALITY-GATES.md start and end gates + SYNC.md line
+- Lucid forge: forge/house/science-library.md (mirror of this file, for the game projects, which can't read these files; moved from forge/studio/ on 19 Dec 2026, v1.1, paths only) + Studio Book QUALITY-GATES.md start and end gates + SYNC.md line
 - Skills (each on his tap): amw-codes, amw-creative-director, amw-mentor
 - Keeping it current: when a lesson gets a new version, Operations (Knowledge) updates this file and its forge mirror the same day. Nothing else copies the lessons.

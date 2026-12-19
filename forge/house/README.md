@@ -1,0 +1,30 @@
+# forge/house/ · the house method window · v1.0 (19 Dec 2026)
+
+The A·M·W OS's method documents, full current text, for the game projects (Scape, Fatal Frenzy and any new one). His ask, 19 Dec 2026: a permanent window into the house method, so the game projects never need hand-backs.
+
+**Owner: the A·M·W OS (Operations · Knowledge).** The originals live in the A·M·W OS (paths below). Whenever one changes there, the same session updates its copy here and bumps the version in this table. Game projects read these files and do not edit them. The one exception is `slideshow-rules.md`: its own section 16 lets a game project that hears a new slide rule from him write it in (and log it in `forge/studio/CHANGELOG.md`).
+
+These files talk in A·M·W OS terms. Where one names an A·M·W OS path (`/mnt/project-files/...`), a seat, the Hub or a lint script you can't reach, take the principle and apply it through your own Studio Book (`forge/studio/QUALITY-GATES.md` and `PLAYBOOK.md`). If a file here and `forge/SYNC.md` disagree, SYNC.md wins.
+
+## Files
+
+| File | What it governs | Version | Date | A·M·W OS original |
+|---|---|---|---|---|
+| `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v1.6 | 19 Dec 2026 | standards/hard-rules-card-v1.0.md |
+| `worker-start-map.md` | How every job is briefed and started: the eight steps, which files, which crew, which checks | v1.18 | 19 Dec 2026 | standards/worker-start-map-v1.0.md |
+| `crew-deployment-map.md` | The crew pass and Quality gate: who reviews each kind of output, and how nothing reaches him until it passes | v1.0 | 18 Dec 2026 | standards/crew-deployment-map-v1.0.md |
+| `content-approval-standard.md` | The 8+ first-time bar for copy and design | v1.0 | 24 Nov 2026 | standards/content-approval-standard-v1.0.md |
+| `design-gates.md` | Start gate and end gate for every mock-up and visual build | v1.0 | 18 Dec 2026 | standards/design-v1.0/design-gates-v1.0.md |
+| `product-design-catalogue.md` | Why his product design works: read before the design start gate on any screen, app or UX | v1.0 | 17 Dec 2026 | standards/design-v1.0/product-design-catalogue-v1.0.md |
+| `slideshow-rules.md` | His source of truth for every slideshow, deck, dev log and slide-style carousel | v1.2 | 19 Dec 2026 | standards/slideshow-rules-v1.0.md |
+| `science-library.md` | The six ideals and the cult classic and cultural icon lenses as working tools: when to reach for which topic, symptom table | v1.1 | 19 Dec 2026 | standards/science-library-v1.0.md |
+| `science/six-ideals-v2.0.md` | **The Science of the Six Ideals**, the full lesson, word for word (the six ideals, 24 topics) | v2.0 | 18 Dec 2026 | lesson artifact version 1797607964-3569 |
+| `science/cultural-icons-and-cult-classics-v2.0.md` | **The Science of Cultural Icons and Cult Classics**, the full lesson, word for word (21 topics) | v2.0 | 18 Dec 2026 | lesson artifact version 1797608013-dfc3 |
+| `the-knot.md` | **The Knot**: the concept and how to apply it (one clean job, loop it through, find the tangle, pull) | v1.0 | 19 Dec 2026 | standards/the-knot-v1.0.md (from the Relative Minds Toolkit v1.3 + IP trio posts copy v1.2) |
+
+The two `science/` files are generated, never edited by hand: `python3 /mnt/project-files/science-integration-v1.0/export-text-twins.py <content.py> forge/house/science/<name>.md "<title>" "artifact version <id>" "<url>"`.
+
+`science-library.md`, `science/` and `slideshow-rules.md` used to live in `forge/studio/`. They moved here on 19 Dec 2026 so there is one copy, not two.
+
+## Change log
+- v1.0 · 19 Dec 2026 · First version, his ask. Science library, both lesson twins and the slideshow rules moved in from forge/studio/; hard rules card, worker start map, crew deployment map, content approval standard, design gates, product design catalogue and the knot added. (A·M·W OS, Operations · Knowledge)

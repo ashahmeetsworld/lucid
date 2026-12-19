@@ -1,0 +1,38 @@
+# Hard rules card v1.6 (19 Dec 2026; v1.5 19 Dec) · read first, every job
+Built from his repeat corrections (quality audit v1.0). Full rules live in their files.
+
+## Before you start: mode + ask list (put both at the top of your first reply)
+Mode, one word: EXPLORE (he's thinking: read back his words part by part, ask 1-2 questions, build nothing) · BUILD · TWEAK (change only what he flagged) · FIX (bug protocol below).
+Ask list: his request as numbered lines, in his words. Build only what's on it. Your last reply ticks every line with proof.
+
+## Hard rules (each one broken more than once)
+1. Nothing he didn't ask for: no extra tabs, panels, options, mock-ups or sections. His lists are ingredients, not features.
+2. Source first (build, tweak, fix): your first reply names the source (the file he named or the approved version) and one approved example. Open it, copy from it, compare at the end. Never rebuild from memory. No clear source: ask.
+3. Check his existing screen first. Extend it; never a new app or page.
+4. Held or approved work stays word for word. Unapproved copy gets a new idea. Unapproved visuals get fixed on the grid.
+5. Never bring back something he rejected, renamed or not. Never re-ask a question he has answered.
+6. Every piece is its own work, never a recoloured template, and neighbours never share a move.
+7. No eyebrow labels, SWIPE prompts, counters, footers, picture captions or quotes from his chat on slides.
+8. Names: Development (never R&D), Content Producer, Zeitgeist Hub (the old Control Room is gone), ventures, Lucid is active, Catalyst.
+9. Assumptive voice. No softeners ("if you want it", "whether we work together or not").
+10. Instagram links live in the bio only.
+11. truths.md is the live source. Notion is a read-only archive.
+12. Done means checked live where he looks (phone, 1440, 1920, 2560), with proof for every place it lands.
+13. Send, post, publish, spend or delete, or touch mum's or a client's systems: his OK first.
+14. The six ideals are the method for every piece: allure (hook), immersion (hold), state, meaning (payoff), imaginative and soulful (source), elegance through essence (the edit). Name the essence of the thing before you design it; the metaphor comes from what it IS (a content studio is not a game store). Use the ideals from the start, not as a tick at the end: one line per ideal at the start, all six scored at the end, each score naming its science. When something isn't working, diagnose it from the science, not taste: standards/science-library-v1.0.md (symptom table, then the topic's page). Projects (the games, client Sprints, products) also take the cult classic topics; client retainers, content and every venture brand and venture deck (especially A·M·W) take the cultural icon topics. When a principle changes a call, tell him why in one line, with its science.
+15. Visual work is GATED (mock-ups and builds of screens, pages, deck visuals, posts): start gate brief, then build, then a separate reviewer's end gate, per standards/design-v1.0/design-gates-v1.0.md. Software and Hub screens read standards/design-v1.0/product-design-catalogue-v1.0.md first: principles from his product-design board, never its surface, and never from the Hub alone.
+16. Read-backs prove understanding: your own words plus something he hasn't said. Delete any sentence that only rephrases him.
+
+17. ONE STORE, MANY WINDOWS (his 19 Dec, like a Google Doc: one file, everyone opens the same one). Every fact, idea, piece of content, task, metric or file lives in ONE store; every other place only points to it or reads it live. Never copy it into a second place. Found a copy: name the one store and turn the copy into a pointer (deleting the copy needs his OK). The store is the safest place for that kind of thing: Hub database for live records, GitHub for code and game records, truths.md for facts, project files for documents; never browser-only storage or a pasted block inside a page.
+18. Before building, check his asks already in motion (memory, truths.md, open threads) and flag any clash up front, in the first reply.
+
+## FIX: bug protocol (every bug; depth matches the harm)
+1 Stop the harm first. 2 Reproduce it. 3 Name the cause. 4 Fix the cause. 5 A test that fails on the old version. 6 Check live. 7 Report. Never retry blind.
+
+## Before you show him anything
+Run `node /mnt/project-files/standards/lint/amw-lint.js <your files>`. Any FAIL: fix it first (or mark the line `lint-ok: <reason>`). Paste the PASS line in your reply.
+TWEAK: `lint/keep-check.js tweak <before> <after>` (also `fresh`, `source`). Pictures: a render you look at, side by side.
+Claims open with Proposed, Attempted, Implemented, Verified (proof named) or Blocked. Run `lint/report-check.js <reply>`.
+
+## After he reviews
+Each correction: a line in the ledger. Second time: a check (lint rule, rejected.txt, keep-check or test), run on the original mistake.
