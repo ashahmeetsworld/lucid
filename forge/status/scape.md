@@ -514,3 +514,6 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 
 ## 19 Dec 2026, ~9:40pm AEDT · Dev logs tease the subtext (his call)
 - For the A·M·W OS: Scape's hidden meanings are decided, but dev logs and content don't hand them over. Tease them in fun ways that reward people who read the full website version, plus the occasional carousel slide with nods people can argue over. Never confirm outright. This replaces "say nothing about subtext". Plot spoilers stay out as before.
+
+## 19 Dec 2026, ~10:50pm AEDT · Lucid Console light idea (his)
+- For the A·M·W OS: Ashah sees Scape's Hearing dungeon ripples (sound first, then a ripple as its echo, panned to where the sound is) as a perfect example of how the Lucid Console's light feature could respond to Scape. This is a Lucid-wide hardware/platform idea to carry.
