@@ -1,4 +1,4 @@
-# Read this first · Worker start map · v1.18
+# Read this first · Worker start map · v1.19
 
 24 Nov 2026, Melbourne (v1.3, 25 Nov 3am Syd) · Owner: Operations (Systems desk) · Status: LIVE (his pick: A · The directory, 24 Nov 2026). Home: /mnt/project-files/standards/worker-start-map-v1.0.md · his picture: https://claude.ai/artifact/27kk77GfjbuzKJSuJw1ELA
 
@@ -60,7 +60,7 @@ Rule packs are the codes in crew map section 3: IG, POSTER, LI, VOICE, CTA, DECK
 | Cold outreach, follow-ups | EMAIL · VOICE | 4.7 · 4.7b | Outlook drafts ↔ outreach files | send (he clicks Send) |
 | Site page, pop-up | PAGE · VOICE | 4.8 | repo branch ↔ live site, checked at 390 · 1440 · 1920 · 2560 | merge |
 | Deck, playbook | DECK · VOICE · POSTER | 4.9 | artifact deck ↔ .md mirror ↔ Slides / PDF ↔ Drive folder (same links) | share or publish |
-| Workbook, lead magnet | DECK · VOICE · POSTER · EMAIL | 4.10 | workbook ↔ its Brevo list ↔ Comment WORD delivery ↔ site page | publish or switch on |
+| Lead magnet (cold outreach only, an open slot) | DECK · VOICE · POSTER | 4.10 | the lead magnet ↔ the cold letter in Outlook drafts ↔ the Session | send (he clicks Send) |
 | Session, delivery | DECK · VOICE · EMAIL | 4.13 · 4.6 | client pack ↔ Cal.com booking ↔ Session emails | send |
 | Insights (market report, funnel audit) | VOICE | 4.14 | report ↔ Zeitgeist Hub Reports | nothing |
 | Zeitgeist Hub or viewer change | PAGE | 4.11 | Claude artifact ↔ source folder | go live |
@@ -119,6 +119,7 @@ It grows with the OS. A map that falls behind is the old problem again.
 - Every skill and every thread brief opens with one line: "Before your first move, read the Worker start map: /mnt/project-files/standards/worker-start-map-v1.0.md". He approves each skill change on a card with a before-and-after note.
 
 ## Change log
+- v1.19 (20 Dec 2026): his 19 Dec word: the lead magnet is cold outreach only, an open slot for now. The job table row is now the cold-outreach lead magnet (no list, keyword or site page). Artifact twin updated the same turn; forge/house/ copy too.
 - v1.18 (19 Dec 2026): his ask for a legal/admin seat that flags threads; he named it Admin (card, 19 Dec). Always gains the Admin check; the job table gains Filing, domain, funding. Nothing removed; v1.17 kept as worker-start-map-v1.17-before-admin.md. Artifact twin updated the same turn.
 - v1.17 (19 Dec 2026): his split, cult classic = projects (games, client Sprints); cultural icon = client retainers, content, venture brands (especially A·M·W). Step 4 wording only.
 - v1.16 (19 Dec 2026): his words, the cult classic lens is for every project (client Sprints, client work, products, content, games), not only games; venture decks are the Venture Master Guides. Step 4 wording only.

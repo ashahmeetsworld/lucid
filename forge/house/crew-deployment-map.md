@@ -1,4 +1,4 @@
-# A·M·W crew deployment map · v1.0 (24 Nov 2026, Melbourne)
+# A·M·W crew deployment map · v1.3 (first 24 Nov 2026, Melbourne; v1.3 20 Dec 2026)
 
 Owner: Operations · Quality desk (Quality Checker runs the gate, Standards Keeper keeps this file).
 Status: DRAFT v1.0, written overnight on Ashah's brief (crew-deployment-prompt-v1.0.md). Skill changes are proposals until he taps yes.
@@ -91,12 +91,12 @@ The seat head decides when a piece fails 3 loops at its desks. Development's Tra
 | **Campaign Marketer** (Creative · Idea and Look) | Does it fit the launch / drop rhythm and point to the right next step? |
 | **Trend Scout** (Growth · Market Intelligence) | Is the packaging fresh (hook shape, format) and not expired? |
 | **Market Researcher** (Growth · Market Intelligence) | Are the claims, numbers and brand quotes true, and sourced? |
-| **Analyst** (Growth · Funnel OS) | Can we measure it (Comment WORD, link tags, list tag) and does it feed the right step of the flywheel? |
+| **Analyst** (Growth · Funnel OS) | Can we measure it (link tags, list tag) and does it feed the right step of the flywheel? |
 | **Distribution Planner** (Growth · Funnel OS) | Right platform, right native format, right slot, caption/hashtags/alt text in place? |
 | **Web Builder** (Growth · Funnel OS) | Does the page work at every size, every button, every pop-up? |
 | **Email Builder** (Growth · Funnel OS) | Does the email land, render, link, and obey the flow and spam rules? |
 | **Ecosystem Designer** (Growth · Funnel OS) | Does this piece connect to the one before and after it in the journey? |
-| **Lead Magnet Maker** (Growth · Funnel OS) | Does the resource match the content piece that promises it? |
+| **Lead Magnet Maker** (Growth · Funnel OS) | Does the cold-outreach lead magnet give a cold founder real value of its own and lead to the Session? |
 | **Prospector** / **Outreach Writer** / **Offer Designer** / **Call Coach** (Growth · Sales) | Real research on the founder; letter in his voice; offer/price matches truths; the Session moves to the next step |
 | **Product Designer** / **Tool Builder** (Experience · Product) | Is the tool/resource/room easy to use first time? |
 | **Onboarding Guide** / **Delivery Manager** / **Proof Collector** / **Renewal Planner** (Experience · Client Success) | Does the client always know what's next; is every result traceable? |
@@ -116,10 +116,10 @@ A station reads the packs its row lists. Memory files are in project memory (tea
 | **POSTER** any poster, slide, cover | `standards/content-approval-standard-v1.0.md` · memory `grid-ruler-method`, `composition-symmetry-standard`, `poster-review-format`, `no-eyebrow-labels` |
 | **LI** LinkedIn | LinkedIn strategy doc https://claude.ai/artifact/QR1wHP4zDyNtNDDxnLgQuM · held/approved posters `december-batch-v1.0/viewer/img/r6f/` · rules: never about A·M·W, wall-print lesson, light with structure, symmetric, real brands in their own words |
 | **VOICE** any words | skill `amw-codes` · `truths/truths.md` · memory `assumptive-voice` (softener grep), `no-eyebrow-labels`, house line (A·M·W vs RLTVMNDS resources) · Australian spelling, no emoji in brand work, no person names |
-| **CTA** | locked CTAs `december-batch-v1.0/cta-slides/v1.5-workbook/` + `session-v1.5/` · action on a button · "Only ten spots each month" · CTA "Apply", never "Book" |
-| **DECK** decks, resources, workbooks | memory `outreach-playbook-standard` (the floor), `resource-standard-field-guide` (RLTVMNDS floor), `slideshows-no-template`, `slideshows-visual-first`, `deck-pages-one-idea-real-research`, `venture-deck-framework` · RLTVMNDS opener rule: white > next section colour > black |
+| **CTA** | locked CTA `december-batch-v1.0/cta-slides/session-v1.5/` · action on a button · "Only ten spots each month" · CTA "Apply", never "Book" |
+| **DECK** decks, playbooks, the lead magnet | memory `outreach-playbook-standard` (the floor), `resource-standard-field-guide` (RLTVMNDS floor), `slideshows-no-template`, `slideshows-visual-first`, `deck-pages-one-idea-real-research`, `venture-deck-framework` · RLTVMNDS opener rule: white > next section colour > black |
 | **PAGE** site pages, pop-ups | memory `wide-screen-check`, `hub-phone-desktop-paired`, `session-page`, `composition-symmetry-standard`, `done-means-checked-everywhere` |
-| **EMAIL** | memory `email-flows-rebuild`, `session-email-flows`, `welcome-flow-live`, `resource-email-flows`, `assumptive-voice` · cold outreach: `sales-system-v1.0/cold-email-flow-v1.2.md`, Outlook only (never Gmail, never Brevo) · Spam Act: who it's from, why, easy unsubscribe |
+| **EMAIL** | memory `email-flows-rebuild`, `session-email-flows`, `welcome-flow-live`, `assumptive-voice` · cold outreach: `sales-system-v1.0/cold-email-flow-v1.2.md`, Outlook only (never Gmail, never Brevo) · Spam Act: who it's from, why, easy unsubscribe |
 | **HUB** Zeitgeist Hub | memory `zeitgeist-hub-rebuild` (he designs, Claude only builds his steps; add nothing he didn't ask for), `simple-over-complete`, `creative-pipeline-4-stage` |
 | **ROUND** any revision round | content-approval-standard §4 · memory `iterate-never-redo`, `discuss-before-answering` · viewer db "notes" + "holds"/"approvals" read before AND after the round · TWEAK = only the flagged change |
 
@@ -129,14 +129,14 @@ A station reads the packs its row lists. Memory files are in project memory (tea
 
 The workers in each row build the piece together in one room (section 1); the numbers show who leads each part, not a queue. Each row: **who · reads · what they check and add (specific to this format) · pass**.
 
-### 4.1 Instagram carousel (1080x1350, cover + 4 inside + workbook CTA + Session CTA)
+### 4.1 Instagram carousel (1080x1350, cover + 4 inside + Session CTA)
 Maker: Content Producer (with Designer).
 1. **Art Director** · IG + POSTER · Every inside slide lives in its cover's own place and texture (pixel stays pixel, drawn stays drawn, same night, same colour wash). One small faceless figure, one light that travels, colour fills the frame, one surprise per slide. Teaching = stars joined by light; flat icons and close-up objects (cup, tee, bottle, can) are out. The "swap test": if this picture could sit on another post, it's wrong. Top-right corner empty. Built in layers (picture, light, words) with one thing that moves, so it can animate. Sits in the checkerboard (pixel and drawn alternate down the grid). **Pass 8+** and every IG "Never" ticked.
-2. **Storyteller** · IG + VOICE · Reads the 7 slides as one walk. Cover = the promise. Slides 2-5 each go one layer deeper (hidden truth > why > real proof > the move), never 4 parallel tips. The figure and the light move forward slide to slide, so a swipe feels like walking further in. Each slide leaves a reason to keep going (never a "swipe" prompt). The workbook CTA reads as the next door; the Session CTA as the last step. No idea repeats. **Pass 8+.**
+2. **Storyteller** · IG + VOICE · Reads the 7 slides as one walk. Cover = the promise. Slides 2-5 each go one layer deeper (hidden truth > why > real proof > the move), never 4 parallel tips. The figure and the light move forward slide to slide, so a swipe feels like walking further in. Each slide leaves a reason to keep going (never a "swipe" prompt). The Session CTA reads as the next door. No idea repeats. **Pass 8+.**
 3. **Copywriter** · POSTER + VOICE · Each line is a claim, never a label. Hook stack across the first 3 slides. No word repeats across the whole carousel. Real brands in their own words. Assumptive voice. Fewest words that still read. **Pass 8+.**
 4. **Market Researcher** · VOICE · Every fact and quote checked against a real source, noted per slide (example caught in the December copy pass: Patagonia's line dates from 2018, so the slide uses its 1% for the planet since 1985). **Pass = every claim sourced** (checklist).
 5. **Designer** · POSTER + IG · Hook in the cover's hook position and size (pixel: x92, y108-130, 150-180px; drawn: per skill). Hooks 130px+, small lines 22px+ (the locked 20px frame text on drawn posts is exempt). All inside slides share baselines and 84px margins. Picture centred by eye and by ruler, with equal gaps above and below. Checked at phone size beside the locked feed. **Pass 8+ with a ruler overlay per slide.**
-6. **Analyst** · CTA · Right workbook CTA for this carousel's pillar; "Comment WORD" keyword is unique and tracked. **Pass** (checklist).
+6. **Analyst** · CTA · The Session CTA is in place and tracked. **Pass** (checklist).
 7. **Quality gate** (section 5).
 
 ### 4.2 Instagram reel (9:16, ~8-10s loop)
@@ -150,19 +150,19 @@ Maker: Motion Graphics Artist.
 
 ### 4.3 LinkedIn poster (1080x1350 + CTA slides)
 Maker: Content Producer (with Designer).
-1. **Creative Strategist** · LI · Right workbook for the weekday, right angle for the week (see the problem / fix the gap / see it differently / plan 2027). Never about A·M·W. A lesson worth printing for the wall. **8+.**
+1. **Creative Strategist** · LI · Right angle for the week (see the problem / fix the gap / see it differently / plan 2027). Never about A·M·W. A lesson worth printing for the wall. **8+.**
 2. **Art Director** · LI + POSTER · "Picture tells it": the picture makes sense with no headline; light with structure (glowing points joined by lines); symmetric about the centre line; few big marks; one brightest point; reads from a distance. No object illustrations. One signature move, not shared with its neighbours. **8+.**
 3. **Copywriter** · POSTER · The 4-beat stack: headline hook > picture > line 1 (what the picture can't show) > line 2 italic twist. No repeated word or idea between beats. Reads as 3 building hooks out of context. **8+.**
-3b. **Storyteller** (separate agent) · LI · The poster, workbook CTA and Session CTA read as one walk. The week's 6 posters build that week's angle. No two neighbours share a signature move (6 different moves a week, one 1-second poster and one keep-forever sheet a week, 2-3 "I" posts a month). **8+.**
+3b. **Storyteller** (separate agent) · LI · The poster and Session CTA read as one walk. The week's 6 posters build that week's angle. No two neighbours share a signature move (6 different moves a week, one 1-second poster and one keep-forever sheet a week, 2-3 "I" posts a month). **8+.**
 4. **Market Researcher** · Famous brand lines are the brand's own words; numbers sourced. **Checklist.**
 5. **Designer** · POSTER · Headline 92-259; picture centred between 259 and the first bottom text (1062, or 1104/1156) to within 2px; A·M·W centred footer only. **8+ with ruler overlay.**
 6. **Quality gate.**
 
-### 4.3b CTA slide (workbook + Session, IG and LinkedIn)
+### 4.3b CTA slide (Session, IG and LinkedIn)
 Maker: Designer.
-1. **Copywriter** · CTA · Headline + short factual subline + the action on a button; IG "Comment WORD", LinkedIn "link in the comments"; Session "Only ten spots each month". **8+.**
+1. **Copywriter** · CTA · Headline + short factual subline + the action on a button; IG link in bio, LinkedIn "link in the comments"; Session "Only ten spots each month". **8+.**
 2. **Designer** · CTA · Locked v1.5 files used unchanged, pixel for pixel; all buttons share one height. **Checklist.**
-3. **Analyst** · keyword unique and tracked. **Checklist.**
+3. **Analyst** · link tracked. **Checklist.**
 4. **Quality gate.**
 
 ### 4.4 Cover (IG cover, deck cover, YouTube thumbnail)
@@ -179,12 +179,12 @@ Maker: Copywriter.
 3. **Analyst** · CTA · CTA word matches the slide; tagged link or keyword in place. **Checklist.**
 4. **Quality gate** (delivery: lands in the Hub month board's Publish stage, approved image attached).
 
-### 4.6 Email (welcome, resource, Session flows, letters)
-Maker: Email Builder (flows) or Copywriter (letters).
+### 4.6 Email (welcome and Session flows)
+Maker: Email Builder.
 1. **Storyteller** · EMAIL · The flow is one story in order: each email is a different place in one world and hands off to the next; no two emails do the same job. Read the whole flow, not one email. **8+.**
 2. **Copywriter** · VOICE + EMAIL · Subject line hooks; one ask per email; assumptive (softener grep returns nothing); conversational, personal (his 23 Nov note: short reminders felt "weirdly ominous"). **8+.**
 3. **Email Builder** (review) · EMAIL · Renders in Gmail and Outlook on phone and desktop; every link clicks; first names fill in; sender, unsubscribe, Spam Act. **Checklist.**
-4. **Ecosystem Designer** · EMAIL · Right list in, right list out; tags fire; matches the journey map. A resource sign-up gets the resource email + Welcome 1 (no separate invite email). Session emails say Google Meet. **Checklist.**
+4. **Ecosystem Designer** · EMAIL · Right list in, right list out; tags fire; matches the journey map. Session emails say Google Meet. **Checklist.**
 5. **Quality gate.** Nothing switches on or sends without Ashah's OK.
 
 ### 4.7 Cold outreach letter (daily 4am run)
@@ -221,14 +221,13 @@ Maker: Designer (with the owning seat).
 6. **House Lead** · VOICE · Right house, no bleed (RLTVMNDS look vs A·M·W look). **Checklist.**
 7. **Quality gate.**
 
-### 4.10 Workbook / resource (lead magnet)
-Maker: Lead Magnet Maker (from the Content Producer's brief).
-1. **Product Designer** · DECK · Usable first time: fill-ins work, one job per page, the "Solves:" line is real. **8+.**
-2. **Storyteller** · DECK · Chapters build one connected system; parts call back to each other. **8+.**
-3. **Art Director + Designer** · DECK + POSTER · Its own workbook colour world; Field Guide / Playbook floor; grid proof. **8+.**
-3b. **Copywriter** · VOICE + DECK · Literal titles, few words a page, real words to use, no softeners. **8+.**
-3c. **Email Builder** · the Brevo list and the Comment WORD delivery both work end to end. **Checklist.**
-4. **Content Producer** (match check, required by the org chart) · the resource delivers exactly what the content piece promised. **Checklist.**
+### 4.10 Lead magnet (cold outreach only, an open slot for now)
+Maker: Lead Magnet Maker (with Business Development). Free value of its own for a cold founder, then the Session.
+1. **Product Designer** · DECK · Usable first time; one job per page; the value is real on its own. **8+.**
+2. **Storyteller** · DECK · One connected idea that leaves them wanting the Session. **8+.**
+3. **Art Director + Designer** · DECK + POSTER · Its own colour world; Playbook floor; grid proof. **8+.**
+3b. **Copywriter** · VOICE + DECK · Literal titles, few words a page, no softeners. **8+.**
+4. **Outreach Writer** · it travels with the cold letter and hands off to the Session. **Checklist.**
 5. **Quality gate.**
 
 ### 4.11 Zeitgeist Hub change
@@ -267,7 +266,7 @@ Maker: Analyst or Market Researcher. Reviewers: the other of the two (sources an
 
 Runs last, as a fresh agent that did not make or review the piece. It checks the crew's work AND the piece. Fails go back to the crew with the reason. Nothing fails onto Ashah's desk.
 
-**A. Content (posts, slides, covers, captions, emails, decks, workbooks)**
+**A. Content (posts, slides, covers, captions, emails, decks)**
 - [ ] Every station's score is 8+ and its notes are attached (crew-notes.md).
 - [ ] The Quality Checker's own score against `content-approval-standard-v1.0.md`: 8+ (never the maker's score).
 - [ ] Six ideals scored 8+ each (allure, immersion, state, meaning, imaginative and soulful, elegance through essence), every score with a one-line reason naming its science from `standards/science-library-v1.0.md`. A score with no science reason doesn't count. Under 8: the fix names the topic it comes from.
@@ -323,14 +322,15 @@ Each piece's `crew-notes.md` holds the crew scores (Art Director 9 · Storytelle
 | Pipeline | Stages | Output rows used |
 |---|---|---|
 | Monthly content batch | Worksheet > Macro > Waterfall > Publish | 4.12, 4.12, 4.1-4.4 + 4.3b + 4.15, 4.5 + 4.16 |
-| Flywheel | Content > Resources > Free Session > Delivery > Insights (+ Renewal) | 4.1-4.5, 4.10 + 4.8, 4.6 + 4.8, 4.13, 4.14 (+ 4.13 Renewal) |
-| Sales and outreach | 4am run > letters > follow-ups > Session | 4.7, 4.7b, 4.6 |
-| Email flows | Welcome, resources, Session, after-Session, warm | 4.6 |
-| Site and pages | home, resources, Session, Apply, pop-ups, RLTVMNDS pages | 4.8 |
-| Decks and resources | venture decks, playbooks, kits, workbooks | 4.9, 4.10 |
+| Flywheel | Content > Free Session > Delivery > Insights (+ Renewal) | 4.1-4.5, 4.6 + 4.8, 4.13, 4.14 (+ 4.13 Renewal) |
+| Sales and outreach | 4am run > letters (+ the lead magnet) > follow-ups > Session | 4.7, 4.10, 4.7b, 4.6 |
+| Email flows | Welcome, Session, after-Session, warm | 4.6 |
+| Site and pages | home, Session, Apply, pop-ups, RLTVMNDS pages | 4.8 |
+| Decks | venture decks, playbooks, kits, the lead magnet | 4.9, 4.10 |
 | Zeitgeist Hub | any page, window or stage | 4.11 |
 
 ## Change log
+- v1.3 (20 Dec 2026): his 19 Dec word: the lead magnet is cold outreach only (an open slot for now); the content-side lead magnet and the weekly email channel are erased. 4.10 rewritten for the cold-outreach lead magnet; content rows lose their lead magnet CTA; 4.6 is welcome and Session flows only.
 - v1.2 (14 Dec 2026): his usage cut. Section 6 gains "stakes first": full crew for published or client-facing work; one reviewer plus the Quality gate for internal work; standards never drop. Before copy: usage-audit-v1.0/backups/crew-deployment-map-before-usage.md.
 - v1.1 (12 Dec 2026): old Control Room retired; its rows now point to the Zeitgeist Hub (4.11, section 7, section 8).
 - v1.0 (24 Nov 2026): learning loop added (1b); every worker reads the learning ledger first.
