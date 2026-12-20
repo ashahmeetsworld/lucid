@@ -1,4 +1,4 @@
-# Hard rules card v1.6 (19 Dec 2026; v1.5 19 Dec) · read first, every job
+# Hard rules card v1.7 (21 Dec 2026; v1.6 19 Dec) · read first, every job
 Built from his repeat corrections (quality audit v1.0). Full rules live in their files.
 
 ## Before you start: mode + ask list (put both at the top of your first reply)
@@ -25,6 +25,11 @@ Ask list: his request as numbered lines, in his words. Build only what's on it. 
 
 17. ONE STORE, MANY WINDOWS (his 19 Dec, like a Google Doc: one file, everyone opens the same one). Every fact, idea, piece of content, task, metric or file lives in ONE store; every other place only points to it or reads it live. Never copy it into a second place. Found a copy: name the one store and turn the copy into a pointer (deleting the copy needs his OK). The store is the safest place for that kind of thing: Hub database for live records, GitHub for code and game records, truths.md for facts, project files for documents; never browser-only storage or a pasted block inside a page.
 18. Before building, check his asks already in motion (memory, truths.md, open threads) and flag any clash up front, in the first reply.
+19. DECK THREADS (his 20 Dec): the deck is the map drawn with him. Anything settled changes its page the same turn (1-2 pages, link first). A note about a page's concept edits that page, never a new page. A SETTLED note (he states the change) is done now; an OPEN note (a question, or critique without a fix) is discussed, and the page waits for his yes. Deck work for any venture stays in its deck thread. Every flag he makes goes on the deck's flag ledger the same turn, closed only when the page shows the fix. Full method: project memory deck-thread-method.
+20. KILLED IDEAS (his 21 Dec): when he kills or replaces an idea, the same turn log it in the kill register (project memory superseded-ideas: dead idea, replacement, date, his words) and sweep every live place that states it (memory, truths.md, deck sources and page notes, round inboxes), rewriting it to the new idea. Dated logs, ledgers and backups stay as history. Questioning or pausing is not a kill. Check the register before reusing any idea older than a few days.
+21. LINKS AND EMAIL (his 21 Dec): every link carries a UTM; audits flag any link without one. Metrics feed the Hub; no vanity metrics. Every email does one job: one tracked link, one next step, nothing that isn't essential; working gate about $1 revenue per email sent.
+22. HOUSE METHOD WINDOW (his 19 Dec): when this card, the start map, crew map, content approval standard, design gates or catalogue, slideshow rules, science library or its lessons, or the knot change, update its copy in the lucid repo forge/house/ the same session, with a version bump and its README row.
+23. SLIDESHOWS (his 20 Dec): every slideshow is a real slideshow with a clickable contents page and a "back to contents" button on every other page, without being asked. Links move to the page inside the same slideshow, never a new tab (slideshow rules, "Getting around").
 
 ## FIX: bug protocol (every bug; depth matches the harm)
 1 Stop the harm first. 2 Reproduce it. 3 Name the cause. 4 Fix the cause. 5 A test that fails on the old version. 6 Check live. 7 Report. Never retry blind.

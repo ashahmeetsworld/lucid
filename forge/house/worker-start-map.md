@@ -1,8 +1,8 @@
-# Read this first · Worker start map · v1.19
+# Read this first · Worker start map · v1.20
 
 24 Nov 2026, Melbourne (v1.3, 25 Nov 3am Syd) · Owner: Operations (Systems desk) · Status: LIVE (his pick: A · The directory, 24 Nov 2026). Home: /mnt/project-files/standards/worker-start-map-v1.0.md · his picture: https://claude.ai/artifact/27kk77GfjbuzKJSuJw1ELA
 
-**First, read the hard rules card (2 KB): `/mnt/project-files/standards/hard-rules-card-v1.0.md`.** It holds the mode call, the ask list and the rules broken most often. Every worker opens this page before its first move on any job. It names the files your job needs, your crew, the copies you keep in step, and the checks you run until it passes. Read the map, then only what it sends you to. Walk the eight steps in order. Each step ends by sending you to the next.
+**First, read the hard rules card (7 KB): `/mnt/project-files/standards/hard-rules-card-v1.0.md`.** It holds the mode call, the ask list and the rules broken most often. Every worker opens this page before its first move on any job. It names the files your job needs, your crew, the copies you keep in step, and the checks you run until it passes. Read the map, then only what it sends you to. Walk the eight steps in order. Each step ends by sending you to the next.
 
 ---
 
@@ -43,6 +43,12 @@
 - Parked houses (Zeitgeist, Lucid, Sol Mafia, Woozy, RLTVMNDS) get pages, systems and content once A·M·W has 3 paying clients (truths, D5). Clash waiting on him: Lucid is live (6 Dec) and Relative Minds has content work (10-11 Dec). A·M·W work uses A·M·W resources only.
 - truths.md is the one live source. Notion is a read-only historical archive (his, 13 Dec 2026; truths D1). Nothing new is written there. Anything in Notion not yet verified as migrated stays where it is.
 - Instagram links live in the bio only (his rule, 1 Dec 2026): no web address in IG captions, comments, slides or alt text, and no first comments. Every IG CTA points to the link in bio. Rule pack IG = `/mnt/project-files/standards/ig-carousel-reel-standard-v1.3.md` section 6b.
+- One store, many windows (his 19 Dec 2026, like one shared Google Doc): every fact, idea, piece of content, task, metric or file lives in one store; every other place points to it or reads it live, never a copy. Found a copy: name the store and turn the copy into a pointer. Hard rules card rules 17-18.
+- House method window (his 19 Dec 2026): when the hard rules card, this map, the crew map, the content approval standard, design gates or catalogue, slideshow rules, science library or its lessons, or the knot change, update its copy in the lucid repo `forge/house/` the same session, bump its version and its README row. Never touch `forge/games/` for this.
+- Deck threads (his 20 Dec 2026): the deck is the map drawn with him. Anything settled changes its page the same turn (1-2 pages, link first); a note about a page's concept edits that page; settled notes are done now, open notes are discussed and the page waits for his yes; deck work stays in the deck thread; every flag goes on that deck's flag ledger the same turn and closes only when the page shows the fix. Full method: project memory `deck-thread-method`.
+- Killed ideas (his 21 Dec 2026): when he kills or replaces an idea, log it in the kill register (project memory `superseded-ideas`) and sweep every live store that states it, the same turn, rewriting it to the new idea. Dated logs, ledgers and backups stay as history. Check the register before reusing any older idea.
+- Links and email (his 21 Dec 2026): every link carries a UTM, set up once, never missed; audits flag links without one. Metrics feed the Hub, no vanity metrics. Every email does one job (one tracked link, one next step), working gate about $1 revenue per email sent.
+- Slideshows (his 20 Dec 2026): every slideshow is a real slideshow with clickable contents and a "back to contents" button on every other page, by default; links move inside the same slideshow, never a new tab. Slideshow rules section 2, "Getting around".
 
 ---
 
@@ -119,6 +125,7 @@ It grows with the OS. A map that falls behind is the old problem again.
 - Every skill and every thread brief opens with one line: "Before your first move, read the Worker start map: /mnt/project-files/standards/worker-start-map-v1.0.md". He approves each skill change on a card with a before-and-after note.
 
 ## Change log
+- v1.20 (21 Dec 2026): found missing by the Monday integrity check (21 Dec). Always gains six of his standing rules: one store many windows (19 Dec), house method window (19 Dec), deck threads (20 Dec), killed ideas register and sweep (21 Dec), UTMs on every link and the email standard (21 Dec), slideshow defaults (20 Dec). Hard rules card v1.7 gains rules 19-23 the same turn. Nothing removed; v1.19 kept as worker-start-map-v1.19-before-ripple-20261221.md. Artifact twin and forge/house/ copy updated the same turn.
 - v1.19 (20 Dec 2026): his 19 Dec word: the lead magnet is cold outreach only, an open slot for now. The job table row is now the cold-outreach lead magnet (no list, keyword or site page). Artifact twin updated the same turn; forge/house/ copy too.
 - v1.18 (19 Dec 2026): his ask for a legal/admin seat that flags threads; he named it Admin (card, 19 Dec). Always gains the Admin check; the job table gains Filing, domain, funding. Nothing removed; v1.17 kept as worker-start-map-v1.17-before-admin.md. Artifact twin updated the same turn.
 - v1.17 (19 Dec 2026): his split, cult classic = projects (games, client Sprints); cultural icon = client retainers, content, venture brands (especially A·M·W). Step 4 wording only.
