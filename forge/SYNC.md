@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.12
+# forge/SYNC.md · Lucid house facts for the game projects · v1.13
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -92,7 +92,7 @@ Lucid now has its own game platform: one account, a library, downloads, and **au
 - How a game plugs in: `forge/platform/README.md`. Catalogue: `forge/platform/catalog.json` (each game edits only its own entry). Builds: `forge/platform/builds/<game>/<version>/index.html`.
 - Saves: keep every save key in localStorage starting with your game id and a dot (Scape `scape.`, Fatal Frenzy `ff.`). The platform syncs those keys. Never `localStorage.clear()` in a shipped build. Keep a save under 1 MB.
 - Optional hook: `window.lucidPlatform?.saveNow()` after a big moment.
-- **Medals (Catalyst v0.2, his ask 20 Dec 2026):** list your game's medals in your catalogue entry as `"achievements": [{"id": "first-steps", "title": "First steps", "description": "…", "tier": "common|rare|epic|legendary", "secret": false}]`, and award one in the game with `window.lucidPlatform?.medal('first-steps')`. Medals live on the player's one Lucid ID and are never deleted. Cross-game medals (feats lined up across several games) are set by A·M·W OS; tell it in your status file which of your feats would make a good cross-game link. Details: branch `claude/project-thread-kqrdso`, `platform/docs/LUCID-ID.md`.
+- **Achievements and medals (Catalyst v0.2, his words 20-21 Dec 2026):** a game's rewards are **achievements**; **medals** are Catalyst's own honours (tournaments, alpha testing, patronage). List your game's achievements in your catalogue entry as `"achievements": [{"id": "first-steps", "title": "First steps", "description": "…", "tier": "common|rare|epic|legendary", "secret": false}]`, and award one in the game with `window.lucidPlatform?.medal('first-steps')` (the call keeps its old name). They live on the player's one Lucid ID and are never deleted. Only a few cross-world achievements exist (set by A·M·W OS, e.g. Lucid dreamer = play time across all worlds); rare ones will unlock scarce collector items in the Catalyst store, and play (never buying) earns membership points. Tell A·M·W OS in your status file which of your feats would make a good rare. Details: branch `claude/project-thread-kqrdso`, `platform/docs/LUCID-ID.md`.
 - Keys (his rule, 12 Dec 2026): in full screen on the platform, **Escape belongs to your game** (open your menu or go back) and **F is the full-screen key** in every game. Don't use F for gameplay. Your own full-screen button or F handler is fine: the platform routes it, so one press always means one toggle.
 - **STANDING RULE (his call, 12 Dec 2026: "i basically want this to be my way of playing the games for now"): every time you publish a playable build, ship it to the platform in the same turn** with `python3 forge/platform/ship.py <game> <version> <build.html> "notes"`. Report "done" only when it prints `LIVE:` (or `SHIPPED:` if your session can't reach the platform; the 30-minute pull then takes it in), and put that line in your status entry. Live link for him: https://lucid-platform.ashahpeters.workers.dev
 - He plays in the browser at that link: sign in, press Play, and the save follows him to any computer. Downloads are optional (they let a game run offline); a desktop app comes later.
@@ -114,6 +114,7 @@ Dev log look v4 is locked (Ashah, 7 Dec 2026): pixel game title with a fade from
 
 ## Change log
 
+- 2026-12-21 · v1.13 · his words: game rewards = achievements, Catalyst honours = medals (tournaments, alpha testing, patronage); rares unlock scarce store items; points come from play only. (A·M·W OS, Experience · Product)
 - 2026-12-20 · v1.12 · Catalyst v0.2: medals per game (catalogue + lucidPlatform.medal), one Lucid ID, cross-game medals. (A·M·W OS, Experience · Product)
 - 2026-12-19 · v1.11 · his ask: forge/house/ is the source for the house method (one line above "The shared folder"); science library, lesson twins and slideshow rules moved there from forge/studio/. (A·M·W OS, Operations · Knowledge)
 
