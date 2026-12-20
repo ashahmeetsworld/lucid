@@ -58,4 +58,4 @@ His standard: long-form self-help copy at its best keeps you reading through hug
 - Make them do something mid-read (write it, picture it, decide it). Participation holds attention.
 - Recap to close, then tease the next: endings that hand off, never stop dead.
 CHECK before he sees copy: where is the open loop, where does it close, what question does the reader answer, what is the one named idea, and what does the reader do next? Missing any one = not 8+.
-The voice mix (his thought experiment, 21 Dec): effortless style (light), a pull that carries you to the last page (water), wonder that makes the vast feel simple (cosmos). Playfulness mixed with sincerity.
+The voice mix (his 21 Dec 4:39am): curious (light), cool (water), and a conviction word, still open (cosmos). Written simple and vivid. Playfulness mixed with sincerity.
