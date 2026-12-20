@@ -107,7 +107,7 @@
         <div class="list-row"><span>Any minute of the last 7 days can be restored</span><span class="dot ok"></span></div>
         <div class="list-row"><span>Medals are never deleted, only added</span><span class="dot ok"></span></div>
         <div class="list-row"><span>Recovery code for when you forget your password</span><span class="dot ok"></span></div></div>
-      <div class="panel"><h3>Profile</h3><div class="list-row"><span>Other players can see my profile and medals</span><button class="switch ${u.profile_public !== false ? 'on' : ''}" id="sw-public" aria-label="Public profile"></button></div>
+      <div class="panel"><h3>Profile</h3><div class="list-row"><span>Other players can see my profile and medals</span><button class="switch ${u.profile_public ? 'on' : ''}" id="sw-public" aria-label="Public profile"></button></div>
         <div class="row" style="margin-top:var(--s3)"><button class="btn btn-quiet" id="my-profile">See my profile</button></div></div>`;
     for (const a of apps.filter(Boolean)) {
       html += `<div class="panel"><h3>Access · ${esc(a.app === 'catalyst' ? 'Catalyst' : 'Zeitgeist Hub')}</h3>
@@ -122,7 +122,7 @@
       app.querySelectorAll('[data-unlink]').forEach(b => b.onclick = async () => { try { await api('DELETE', '/v1/me/doors/' + b.dataset.unlink); toast('Removed.'); again(); } catch (e) { toast(e.message); } });
       app.querySelectorAll('[data-grant]').forEach(b => b.onclick = async () => { const a = b.dataset.grant; try { await api('POST', `/v1/id/apps/${a}/roles`, { handle: $('#g-' + a).value.trim(), role: $('#r-' + a).value }); toast('Access given.'); again(); } catch (e) { toast(e.message); } });
       app.querySelectorAll('[data-revoke]').forEach(b => b.onclick = async () => { const [a, handle, role] = b.dataset.revoke.split('|'); try { await api('DELETE', `/v1/id/apps/${a}/roles`, { handle, role }); toast('Access removed.'); again(); } catch (e) { toast(e.message); } });
-      const sw = $('#sw-public'); if (sw) sw.onclick = async () => { const r = await call('updateMe', { profile_public: u.profile_public === false }); S.user = { ...S.user, ...r.user }; again(); };
+      const sw = $('#sw-public'); if (sw) sw.onclick = async () => { const r = await call('updateMe', { profile_public: !u.profile_public }); S.user = { ...S.user, ...r.user }; again(); };
       const mp = $('#my-profile'); if (mp) mp.onclick = () => openPlayer(u.handle);
       const bn = $('#bk-now'); if (bn) bn.onclick = async () => { bn.disabled = true; try { const r = await api('POST', '/v1/admin/backups/now'); toast(`Backed up ${r.users} accounts and ${r.medals} medals.`); again(); } catch (e) { toast(e.message); bn.disabled = false; } };
     };

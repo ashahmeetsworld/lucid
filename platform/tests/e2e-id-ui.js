@@ -17,6 +17,9 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   check('Medals page shows medals already earned', got.includes('First light') && got.includes('First wave'), got.join(', '));
   check('cross-game medal shown with what it needs', (await w.textContent('.page')).includes('Lucid dreamer'));
   await w.screenshot({ path: OUT + '/ui-1-medals.png' });
+  await w.click('.rail .me-dot'); await w.waitForSelector('#sw-public'); await sleep(400);
+  check('new profile starts private (switch off)', !(await w.$('#sw-public.on')));
+  await w.click('#sw-public'); await w.waitForSelector('#sw-public.on'); await sleep(400);
   await w.click('.rail [data-go="players"]'); await w.waitForSelector('.pl-card'); await sleep(400);
   await w.fill('#p-q', handle.slice(0, 5)); await sleep(1500);
   check('Players search finds you', (await w.$$eval('.pl-card .pl-name', e => e.map(x => x.textContent))).some(t => t.includes(handle)));

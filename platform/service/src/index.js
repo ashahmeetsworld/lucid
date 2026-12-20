@@ -82,7 +82,7 @@ async function auth(req, env) {
   return { ...s, token_hash: th };
 }
 
-const profile = u => ({ id: u.user_id || u.id, email: u.email, handle: u.handle, display_name: u.display_name, settings: JSON.parse(u.settings || '{}'), created_at: u.user_created || u.created_at, profile_public: u.profile_public === undefined ? true : !!u.profile_public, has_password: u.pw_hash === undefined ? undefined : !!u.pw_hash });
+const profile = u => ({ id: u.user_id || u.id, email: u.email, handle: u.handle, display_name: u.display_name, settings: JSON.parse(u.settings || '{}'), created_at: u.user_created || u.created_at, profile_public: !!u.profile_public, has_password: u.pw_hash === undefined ? undefined : !!u.pw_hash });
 
 // ---------- Platform Core ----------
 async function register(req, env) {

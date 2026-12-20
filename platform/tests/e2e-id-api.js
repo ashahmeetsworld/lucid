@@ -20,6 +20,8 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   r = await call('POST', '/v1/games/scape/medals/first-blood', {}, A.token); check('a game cannot award another game\'s medal', r.status === 404);
   r = await call('POST', '/v1/games/fatal-frenzy/medals/first-blood', {}, A.token); check('lining up both worlds unlocks the cross-game medal', r.j.new.includes('cross:lucid-dreamer'), JSON.stringify(r.j.new));
   // profiles + presence
+  r = await call('GET', '/v1/players/' + A.user.handle, null, B.token); check('a new profile starts private', r.status === 404);
+  await call('PATCH', '/v1/me', { profile_public: true }, A.token);
   await call('POST', '/v1/presence', { game: 'scape' }, A.token);
   r = await call('GET', '/v1/players/' + A.user.handle, null, B.token);
   check('another player sees the public profile + medals + playing now', r.status === 200 && r.j.player.medals >= 4 && r.j.player.playing === 'Scape' && r.j.medals.every(m => m.earned_at), `${r.j.player.medals} medals, playing ${r.j.player.playing}`);
