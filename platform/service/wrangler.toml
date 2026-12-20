@@ -15,12 +15,14 @@ binding = "FILES"
 id = "3d2d0295bfde4b69a5f6fe7ce639fa76"
 
 [vars]
-SERVICE_VERSION = "0.1.5"
+SERVICE_VERSION = "0.2.0"
 FORGE_RAW = "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge"
 # Secret (set with `wrangler secret put PUBLISH_KEY_SHA256`): sha256 hex of the publisher key game projects use.
+# Sign-in doors (optional, switched on when set as secrets): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET.
+DISCORD_INVITE = ""   # the Lucid Discord invite link, shown on Players
 
 [triggers]
-crons = ["*/30 * * * *"]   # pull new builds from the forge shelf
+crons = ["*/30 * * * *", "17 16 * * *"]   # pull new builds from the forge shelf; nightly backup (3:17am Melbourne)
 
 # The browser edition (built by platform/web/build.sh) is served from the same address as the API.
 [assets]

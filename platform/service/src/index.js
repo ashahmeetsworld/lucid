@@ -1,4 +1,5 @@
-// Lucid platform service · v0.1.0
+// Catalyst (Lucid platform) service · v0.2.0
+import { publicRoute, signedInRoute, syncDefs, syncStore, backup, catalystRoles } from './id.js';
 // One Worker, logical service boundaries:
 //   Platform Core   : /v1/auth/*, /v1/me, /v1/devices
 //   Distribution    : /v1/library, /v1/games/*, /v1/publish/*
@@ -12,6 +13,7 @@ const SESSION_DAYS = 90;
 const KEY_RE = /^[0-9a-f]{64}$/;
 const SAVE_MAX = 1024 * 1024;            // one save snapshot, in bytes (D1 row limit is 2 MB; keeps CPU low)
 const SAVE_KEEP = 20;                    // versions kept per save slot
+const BACKUP_CRON = '17 16 * * *';     // 3:17am Melbourne/Sydney (summer time)
 const LOCK_AFTER = 10, LOCK_MS = 15 * 60 * 1000;
 
 const enc = new TextEncoder();
@@ -68,7 +70,7 @@ async function auth(req, env) {
   const token = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
   if (!/^[0-9a-f]{64}$/.test(token)) return null;
   const th = await sha256(token);
-  const s = await env.DB.prepare('SELECT s.*, u.email, u.handle, u.display_name, u.settings, u.created_at AS user_created FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?').bind(th).first();
+  const s = await env.DB.prepare('SELECT s.*, u.email, u.handle, u.display_name, u.settings, u.profile_public, u.created_at AS user_created FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=?').bind(th).first();
   if (!s || s.expires_at < now()) return null;
   const t = now();
   if (t - s.last_seen > 60e3) { // slide the session + device "last seen", at most once a minute
@@ -80,7 +82,7 @@ async function auth(req, env) {
   return { ...s, token_hash: th };
 }
 
-const profile = u => ({ id: u.user_id || u.id, email: u.email, handle: u.handle, display_name: u.display_name, settings: JSON.parse(u.settings || '{}'), created_at: u.user_created || u.created_at });
+const profile = u => ({ id: u.user_id || u.id, email: u.email, handle: u.handle, display_name: u.display_name, settings: JSON.parse(u.settings || '{}'), created_at: u.user_created || u.created_at, profile_public: u.profile_public === undefined ? true : !!u.profile_public, has_password: u.pw_hash === undefined ? undefined : !!u.pw_hash });
 
 // ---------- Platform Core ----------
 async function register(req, env) {
@@ -110,6 +112,7 @@ async function login(req, env) {
   const u = await env.DB.prepare('SELECT * FROM users WHERE email=?').bind(who).first();
   const generic = () => fail(401, 'bad_login', 'Email or password is wrong.');
   if (!u) { await pwHash(String(b.password_key || 'x'), b64(rand(16))); return generic(); } // same cost either way
+  if (!u.pw_hash) return fail(401, 'no_password', 'This account signs in with Google or Discord. Use that button, or reset with your recovery code to set a password.');
   if (u.locked_until > now()) return fail(429, 'locked', 'Too many tries. Wait 15 minutes, or reset your password with your recovery code.');
   const ok = safeEq(await pwHash(String(b.password_key || ''), u.pw_salt), u.pw_hash);
   if (!ok) {
@@ -157,8 +160,9 @@ async function updateMe(req, env, s) {
   const name = b.display_name != null ? String(b.display_name).trim().slice(0, 40) : s.display_name;
   let settings = s.settings;
   if (b.settings && typeof b.settings === 'object') { settings = JSON.stringify(b.settings); if (settings.length > 8000) return fail(413, 'too_big', 'Settings are too big.'); }
-  await env.DB.prepare('UPDATE users SET display_name=?, settings=? WHERE id=?').bind(name || s.handle, settings, s.user_id).run();
-  return json({ user: profile({ ...s, display_name: name || s.handle, settings }) });
+  const pub = b.profile_public === undefined ? s.profile_public : (b.profile_public ? 1 : 0);
+  await env.DB.prepare('UPDATE users SET display_name=?, settings=?, profile_public=? WHERE id=?').bind(name || s.handle, settings, pub, s.user_id).run();
+  return json({ user: profile({ ...s, display_name: name || s.handle, settings, profile_public: pub }) });
 }
 
 async function devices(env, s) {
@@ -297,6 +301,9 @@ async function pullCatalog(env) {
   if (!r.ok) return { ok: false, error: 'catalog ' + r.status };
   const cat = await r.json();
   const log = [];
+  await syncDefs(env, cat).catch(e => log.push('medals: ' + e.message));
+  const sr = await fetch(`${base}/forge/platform/store.json?t=${now()}`).catch(() => null);
+  if (sr && sr.ok) await syncStore(env, (await sr.json().catch(() => ({}))).items).catch(e => log.push('store: ' + e.message));
   for (const g of cat.games || []) {
     if (!/^[a-z0-9-]{2,40}$/.test(g.id || '')) continue;
     const art = {};
@@ -403,7 +410,10 @@ async function putSave(req, env, s, gameId, slot) {
 
 // ---------- router ----------
 export default {
-  async scheduled(_event, env, ctx) { ctx.waitUntil(pullCatalog(env).catch(() => null)); },
+  async scheduled(event, env, ctx) {
+    if (event.cron === BACKUP_CRON) ctx.waitUntil(backup(env).catch(() => null)); // nightly account + medal backup
+    else ctx.waitUntil(pullCatalog(env).catch(() => null));
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, '') || '/';
@@ -415,6 +425,8 @@ export default {
       if (m === 'POST' && p === '/v1/auth/recover') return recover(req, env);
       let r;
       if (m === 'GET' && (r = p.match(/^\/v1\/assets\/(.+)$/))) return asset(env, r[1]);
+      const pr = await publicRoute(req, env, p, m, { auth, recoveryCode, normCode, newSession, cleanDevice, profile });
+      if (pr) return pr;
 
       if (m === 'POST' && p === '/v1/publish/pull') { // open: only reads the public forge shelf; at most once a minute
         const last = Number(await env.FILES.get('pull:last')) || 0;
@@ -435,7 +447,9 @@ export default {
       const s = await auth(req, env);
       if (!s) return fail(401, 'signed_out', 'Please sign in.');
       if (m === 'POST' && p === '/v1/auth/logout') { await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(s.token_hash).run(); return json({ ok: true }); }
-      if (m === 'GET' && p === '/v1/me') return json({ user: profile(s), device_id: s.device_id });
+      if (m === 'GET' && p === '/v1/me') return json({ user: { ...profile(s), roles: await catalystRoles(env, s.user_id) }, device_id: s.device_id });
+      const sr = await signedInRoute(req, env, s, p, m, url);
+      if (sr) return sr;
       if (m === 'PATCH' && p === '/v1/me') return updateMe(req, env, s);
       if (m === 'POST' && p === '/v1/me/password') return changePassword(req, env, s);
       if (m === 'GET' && p === '/v1/devices') return devices(env, s);

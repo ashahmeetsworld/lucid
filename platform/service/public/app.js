@@ -1,4 +1,4 @@
-// Lucid launcher screens · v0.1
+// Catalyst screens (Lucid platform) · v0.2
 // Open platform -> Sign in -> Library -> Game -> Play.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -66,6 +66,7 @@ function shell(inner) {
       <div class="mark">LUC<span class="beam"></span>D</div>
       <button class="nav ${S.view === 'library' || S.view === 'game' ? 'on' : ''}" data-go="library" title="Library">${I.lib}</button><div class="nav-label">Library</div>
       <button class="nav ${S.view === 'downloads' ? 'on' : ''}" data-go="downloads" title="Downloads">${I.dl}${active ? `<span class="count">${active}</span>` : ''}</button><div class="nav-label">Downloads</div>
+      ${window.CATALYST ? window.CATALYST.nav() : ''}
       <div class="grow"></div>
       <button class="me-dot" data-go="account" title="Account">${initial(S.user)}</button>
     </aside>
@@ -103,7 +104,8 @@ function renderAuth(mode = S.authTab, msg = '') {
       <div class="line">Watch · Play · Use<br>${esc(S.boot.device.name)}</div></div>
     <div class="auth-form fade-in">
       ${mode !== 'recover' ? `<div class="tabs"><button class="tab ${mode === 'signin' ? 'on' : ''}" data-tab="signin">Sign in</button><button class="tab ${mode === 'create' ? 'on' : ''}" data-tab="create">Create account</button></div>` : ''}
-      ${forms[mode]}</div></div>`;
+      ${forms[mode]}${window.CATALYST && mode !== 'recover' ? window.CATALYST.doorsHtml() : ''}</div></div>`;
+  if (window.CATALYST) window.CATALYST.wireDoors();
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => renderAuth(b.dataset.tab));
   const submit = async () => {
     const v = id => ($('#' + id) || {}).value || '';
@@ -268,7 +270,7 @@ function renderDownloads() {
 // ---------- account ----------
 async function renderAccount() {
   shell(`<div class="page"><h1 class="page-title">Account</h1><p class="page-sub">Loading…</p></div>`);
-  const [dv, st, set] = await Promise.all([call('devices').catch(() => ({ devices: [] })), call('storage'), call('settings')]);
+  const [dv, st, set, extra] = await Promise.all([call('devices').catch(() => ({ devices: [] })), call('storage'), call('settings'), window.CATALYST ? window.CATALYST.accountPanels().catch(() => ({})) : {}]);
   const u = S.user || {};
   const devs = dv.devices.map(d => `<div class="list-row"><span><b>${esc(d.name)}</b> <span class="mono dim">${esc(d.platform)} · ${d.this_device ? 'this computer' : 'seen ' + esc(ago(d.last_seen))}</span></span>
     ${d.this_device ? '<span class="chip"><span class="dot ok"></span>Here</span>' : d.signed_in ? `<button class="btn btn-quiet" data-signout="${esc(d.id)}">Sign out</button>` : '<span class="mono dim">Signed out</span>'}</div>`).join('');
@@ -291,6 +293,7 @@ async function renderAccount() {
         <div class="err" id="pw-err"></div>
         <div class="row"><button class="btn btn-quiet" id="save-pw">Change password</button></div>
         <p class="dim" style="margin-top:var(--s3)">Changing it signs out your other computers. Forgot it? Use your recovery code on the sign-in screen.</p></div>
+      ${extra.html || ''}
       <div class="panel"><h3>Sign out</h3><p>Your games stay ${WEB ? 'downloaded' : 'installed'} and your saves stay in the cloud.</p><div class="row" style="margin-top:var(--s4)"><button class="btn btn-line" id="signout">Sign out</button></div>
         <p class="mono dim" style="margin-top:var(--s4)">Lucid v${esc(S.boot.version)} · ${esc(S.boot.device.name)}</p></div>
     </div></div>`);
@@ -301,6 +304,7 @@ async function renderAccount() {
   $('#sw-cloud').onclick = async () => { S.boot.settings = await call('setSettings', { cloudSaves: set.cloudSaves === false }); renderAccount(); };
   $('#sw-auto').onclick = async () => { S.boot.settings = await call('setSettings', { autoUpdate: set.autoUpdate === false }); renderAccount(); };
   app.querySelectorAll('[data-signout]').forEach(b => b.onclick = async () => { await call('signOutDevice', b.dataset.signout); toast('Signed out that computer.'); renderAccount(); });
+  if (extra.wire) extra.wire();
 }
 
 // ---------- actions ----------
@@ -349,12 +353,13 @@ async function refresh() {
 }
 function render() {
   if (!S.user) return renderAuth();
+  if (window.CATALYST && window.CATALYST.views[S.view]) return window.CATALYST.views[S.view]();
   if (S.view === 'game') return renderGame();
   if (S.view === 'downloads') return renderDownloads();
   if (S.view === 'account') return renderAccount();
   return renderLibrary();
 }
-async function enter() { S.view = 'library'; await refresh(); }
+async function enter() { S.view = 'library'; await refresh(); if (window.CATALYST) window.CATALYST.entered(); }
 
 let pend = null; const soon = () => { clearTimeout(pend); pend = setTimeout(() => { if (S.view !== 'account' && !$('#modal').innerHTML) render(); }, 120); };
 window.lucid.on('downloads', d => { S.downloads = d; soon(); });
@@ -366,7 +371,9 @@ window.lucid.on('notice', d => toast(d.text));
 window.lucid.on('signed-out', () => { S.user = null; renderAuth('signin', 'You were signed out. Please sign in again.'); });
 
 (async () => {
+  if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r)); // extras (catalyst.js) load first
   S.boot = await call('boot');
+  if (window.CATALYST) await window.CATALYST.boot();
   document.documentElement.dataset.platform = S.boot.platform;
   if (S.boot.signedIn) { S.user = S.boot.user; try { const r = await call('me'); S.user = r.user; } catch (e) { if (e.status === 401) S.user = null; } }
   if (S.user) await enter(); else renderAuth('signin');

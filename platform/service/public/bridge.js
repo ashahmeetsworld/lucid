@@ -259,7 +259,9 @@
       try {
         const w = frame.contentWindow, d = frame.contentDocument;
         if (!w || w.__lucidHooked) return; w.__lucidHooked = true;
-        w.lucidPlatform = { version: '0.2', saveNow: () => tick(), fullscreen: { toggle: toggleFull, enter: goFull, exit: () => leaveFull(true) } };
+        w.lucidPlatform = { version: '0.3', saveNow: () => tick(), fullscreen: { toggle: toggleFull, enter: goFull, exit: () => leaveFull(true) },
+          // games award their own medals: lucidPlatform.medal('first-steps') (ids from the game's catalogue entry)
+          medal: slug => call('POST', `/v1/games/${id}/medals/${encodeURIComponent(slug)}`, {}).then(r => { if (r.new && r.new.length) emit('medals', r.new); return r; }).catch(() => ({ ok: false })) };
         // a game's own full screen calls go through the platform, so Escape capture works for it too
         w.Element.prototype.requestFullscreen = function () { lastToggle = 0; return Promise.resolve(goFull()); };
         d.exitFullscreen = () => { lastToggle = 0; return Promise.resolve(leaveFull(true)); };
@@ -278,6 +280,7 @@
     let hideT; wrap.addEventListener('mousemove', () => { wrap.classList.add('show-bar'); clearTimeout(hideT); hideT = setTimeout(() => wrap.classList.remove('show-bar'), 2200); });
     const started = Date.now();
     current = { id, wrap, url, started };
+    call('POST', '/v1/presence', { game: id }).catch(() => {});
     emit('running', { game: id, running: true });
     let pushT = null;
     const tick = async (final) => {
@@ -296,6 +299,7 @@
       await leaveFull(false);
       wrap.remove(); URL.revokeObjectURL(url); current = null;
       try { await call('POST', `/v1/library/${id}/played`, { seconds: Math.round((Date.now() - started) / 1000) }); } catch {}
+      call('POST', '/v1/presence', { game: '' }).catch(() => {});
       emit('running', { game: id, running: false }); emit('library-changed', {});
     };
     goFull();
@@ -352,6 +356,11 @@
     settings: () => settings(),
     setSettings: p => { LS.set('lucid.settings', { ...settings(), ...p }); return settings(); },
     chooseInstallDir: () => settings(),
+    // Catalyst v0.2: Lucid ID, medals, players, store (screens call the API through this one door)
+    api: (method, path, body) => call(method, path, body),
+    config: () => call('GET', '/v1/config'),
+    oauthStart: async (provider, extra) => (await call('POST', `/v1/auth/oauth/${provider}/start`, extra || {})).url,
+    oauthFinish: async code => { const r = await call('POST', '/v1/auth/oauth/finish', { code, device: device() }); await signedIn(r); return r; },
     storage: async () => { let quota = 0, usage = 0; try { const e = await navigator.storage.estimate(); quota = e.quota; usage = e.usage; } catch {} return { installed: Object.values(installed()).reduce((a, i) => a + (i.size || 0), 0), installDir: 'This browser', dataDir: 'This browser', quota, usage }; },
   };
   window.lucid = {

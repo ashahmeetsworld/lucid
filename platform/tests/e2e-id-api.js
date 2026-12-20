@@ -1,0 +1,65 @@
+// API smoke test for Catalyst v0.2 (local). Usage: node api.js <ownerSetupDone?>
+const crypto = require('crypto'); const { execSync } = require('child_process');
+const API = process.env.LUCID_API || 'http://localhost:8787';
+const res = []; const check = (n, ok, d = '') => { res.push({ n, ok, d }); console.log(ok ? 'PASS' : 'FAIL', '·', n, d ? '· ' + d : ''); };
+const key = (email, pw) => crypto.pbkdf2Sync(pw, 'lucid-platform:v1:' + email.toLowerCase(), 310000, 32, 'sha256').toString('hex');
+const call = async (m, p, body, tok, headers = {}) => { const r = await fetch(API + p, { method: m, headers: { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' }); let j = null; try { j = await r.json(); } catch {} return { status: r.status, j }; };
+const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler d1 execute lucid-platform --local --command ${JSON.stringify(sql)}`, { stdio: 'pipe' }).toString();
+(async () => {
+  const st = Date.now(); const mk = async (h) => { const email = `${h}${st}@example.com`; const r = await call('POST', '/v1/auth/register', { email, handle: h + String(st).slice(-5), password_key: key(email, 'long password here'), device: { id: 'dev-' + h, name: 'Test ' + h } }); return { ...r.j, email }; };
+  const A = await mk('owner'), B = await mk('friend');
+  check('two accounts made', !!(A.token && B.token));
+  let r = await call('GET', '/v1/me/medals', null, A.token);
+  const got = r.j.medals.filter(m => m.earned_at).map(m => m.id);
+  check('medals captured straight away for an existing account', got.includes('platform:first-light') && got.includes('platform:first-wave'), got.join(', '));
+  check('cross-game medal listed, not yet earned', r.j.medals.some(m => m.id === 'cross:lucid-dreamer' && !m.earned_at));
+  // a game medal + cross-game
+  d1(`INSERT OR IGNORE INTO achievements (id,scope,title,tier,updated_at) VALUES ('scape:first-steps','scape','First steps','common',0),('fatal-frenzy:first-blood','fatal-frenzy','First blood','common',0)`);
+  r = await call('POST', '/v1/games/scape/medals/first-steps', {}, A.token); check('a game can award its medal', r.status === 200 && r.j.new.includes('scape:first-steps'));
+  r = await call('POST', '/v1/games/scape/medals/nope', {}, A.token); check('unknown medal refused', r.status === 404);
+  r = await call('POST', '/v1/games/scape/medals/first-blood', {}, A.token); check('a game cannot award another game\'s medal', r.status === 404);
+  r = await call('POST', '/v1/games/fatal-frenzy/medals/first-blood', {}, A.token); check('lining up both worlds unlocks the cross-game medal', r.j.new.includes('cross:lucid-dreamer'), JSON.stringify(r.j.new));
+  // profiles + presence
+  await call('POST', '/v1/presence', { game: 'scape' }, A.token);
+  r = await call('GET', '/v1/players/' + A.user.handle, null, B.token);
+  check('another player sees the public profile + medals + playing now', r.status === 200 && r.j.player.medals >= 4 && r.j.player.playing === 'Scape' && r.j.medals.every(m => m.earned_at), `${r.j.player.medals} medals, playing ${r.j.player.playing}`);
+  r = await call('GET', '/v1/players?q=' + A.user.handle.slice(0, 6), null, B.token); check('player search finds them', r.j.players.some(p => p.handle === A.user.handle));
+  await call('PATCH', '/v1/me', { profile_public: false }, A.token);
+  r = await call('GET', '/v1/players/' + A.user.handle, null, B.token); check('a private profile is hidden from others', r.status === 404);
+  await call('PATCH', '/v1/me', { profile_public: true }, A.token);
+  // store hidden
+  r = await call('GET', '/v1/store', null, A.token); check('store is invisible without access', r.status === 404);
+  d1(`INSERT INTO app_roles (user_id,app,role,granted_by,created_at) VALUES ('${A.user.id}','catalyst','owner','setup',0),('${A.user.id}','zeitgeist-hub','owner','setup',0)`);
+  r = await call('GET', '/v1/me', null, A.token); check('owner role shows on the account', r.j.user.roles.includes('owner'));
+  d1(`INSERT OR REPLACE INTO store_items (id,data,sort,updated_at) VALUES ('test-tee','{"id":"test-tee","title":"Test tee","kind":"Apparel","status":"concept"}',1,0)`);
+  r = await call('GET', '/v1/store', null, A.token); check('owner sees the early store', r.status === 200 && r.j.items.length >= 1);
+  r = await call('POST', '/v1/store/test-tee/want', {}, A.token); check('owner can mark "want it"', r.j.items.find(i => i.id === 'test-tee').wanted);
+  r = await call('POST', '/v1/id/apps/catalyst/roles', { handle: B.user.handle, role: 'store' }, A.token); check('owner grants store access to a friend', r.status === 200);
+  r = await call('GET', '/v1/store', null, B.token); check('friend now sees the store', r.status === 200);
+  r = await call('POST', '/v1/id/apps/catalyst/roles', { handle: A.user.handle, role: 'admin' }, B.token); check('friend cannot grant roles', r.status === 403);
+  d1(`INSERT INTO app_roles (user_id,app,role,granted_by,created_at) VALUES ('${A.user.id}','solo-${st}','owner','setup',0)`);
+  r = await call('DELETE', `/v1/id/apps/solo-${st}/roles`, { handle: A.user.handle, role: 'owner' }, A.token); check('last owner cannot be removed', r.status === 409);
+  // Lucid ID hand-off to another app
+  const secret = 'hub-secret-' + st; const sh = crypto.createHash('sha256').update(secret).digest('hex');
+  d1(`INSERT OR REPLACE INTO apps (id,name,return_urls,secret_hash,created_at) VALUES ('zeitgeist-hub','Zeitgeist Hub','["https://hub.example.test/auth/lucid"]','${sh}',0)`);
+  r = await call('POST', '/v1/id/authorize', { app: 'zeitgeist-hub', return_url: 'https://evil.example/steal' }, A.token); check('return address not on the list is refused', r.status === 400);
+  r = await call('POST', '/v1/id/authorize', { app: 'zeitgeist-hub', return_url: 'https://hub.example.test/auth/lucid' }, A.token);
+  const code = new URL(r.j.redirect).searchParams.get('code'); check('sign-in hands back a one-time code', !!code);
+  r = await call('POST', '/v1/id/token', { app: 'zeitgeist-hub', code }, null, { 'x-app-secret': 'wrong' }); check('wrong app secret refused', r.status === 401);
+  r = await call('POST', '/v1/id/token', { app: 'zeitgeist-hub', code }, null, { 'x-app-secret': secret });
+  check('the Hub swaps the code for the player + their Hub roles', r.status === 200 && r.j.user.id === A.user.id && r.j.roles.includes('owner'), JSON.stringify(r.j && r.j.roles));
+  r = await call('POST', '/v1/id/token', { app: 'zeitgeist-hub', code }, null, { 'x-app-secret': secret }); check('a code works once only', r.status === 400);
+  r = await call('GET', `/v1/id/apps/zeitgeist-hub/users/${B.user.id}`, null, null, { 'x-app-secret': secret }); check('the Hub can re-check a player', r.status === 200 && r.j.user.handle === B.user.handle);
+  // backup + restore
+  r = await call('POST', '/v1/admin/backups/now', {}, A.token); check('nightly backup runs', r.status === 200 && r.j.users >= 2, JSON.stringify(r.j));
+  const day = r.j.day;
+  d1(`DELETE FROM earned WHERE user_id='${A.user.id}'`); // simulate losing medals (only possible by hand; no route deletes)
+  r = await call('POST', '/v1/admin/restore', { handle: A.user.handle, day }, A.token); check('lost medals come back from the backup', r.status === 200 && r.j.restored >= 4, JSON.stringify(r.j));
+  r = await call('GET', '/v1/me/medals', null, A.token); check('…and show on the account again', r.j.medals.filter(m => m.earned_at).length >= 5);
+  r = await call('GET', '/v1/admin/backups', null, B.token); check('only admins see backups', r.status === 403);
+  // doors
+  r = await call('GET', '/v1/me/doors', null, A.token); check('sign-in doors listed (password on, Google/Discord waiting for keys)', r.j.password === true && r.j.available.google === false);
+  r = await call('POST', '/v1/auth/oauth/google/start', {}, null); check('Google door says "not switched on yet" until its keys are set', r.status === 404);
+  const f = res.filter(x => !x.ok).length; console.log(`RESULT: ${f ? 'FAIL' : 'PASS'} (${res.length - f}/${res.length})`);
+  require('fs').writeFileSync('/tmp/idtest/api-results.json', JSON.stringify({ at: new Date().toISOString(), api: API, results: res }, null, 2));
+})().catch(e => { console.error('ERROR', e); process.exit(1); });
