@@ -1,4 +1,4 @@
-# Hard rules card v1.7 (21 Dec 2026; v1.6 19 Dec) · read first, every job
+# Hard rules card v1.8 (21 Dec 2026; v1.7 21 Dec) · read first, every job
 Built from his repeat corrections (quality audit v1.0). Full rules live in their files.
 
 ## Before you start: mode + ask list (put both at the top of your first reply)
@@ -36,6 +36,7 @@ Ask list: his request as numbered lines, in his words. Build only what's on it. 
 
 ## Before you show him anything
 Run `node /mnt/project-files/standards/lint/amw-lint.js <your files>`. Any FAIL: fix it first (or mark the line `lint-ok: <reason>`). Paste the PASS line in your reply.
+Site, page or anything interactive (mock-up, Hub screen, viewer, game page): run the Technical checker, `node /mnt/project-files/standards/tech-check/tech-check.js <file.html or url> --out <folder>`. It must say TECH-CHECK PASS (no errors, no jumpy scroll, animation or hover, no layout shift, no sideways overflow, no broken images, page ends at the footer) before he sees it. Paste the PASS line; read every warning, and a wide-screen paint warning means check it on his screen before calling it smooth.
 TWEAK: `lint/keep-check.js tweak <before> <after>` (also `fresh`, `source`). Pictures: a render you look at, side by side.
 Claims open with Proposed, Attempted, Implemented, Verified (proof named) or Blocked. Run `lint/report-check.js <reply>`.
 
