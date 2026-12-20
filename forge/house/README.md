@@ -10,9 +10,9 @@ These files talk in A·M·W OS terms. Where one names an A·M·W OS path (`/mnt/
 
 | File | What it governs | Version | Date | A·M·W OS original |
 |---|---|---|---|---|
-| `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v1.8 | 21 Dec 2026 | standards/hard-rules-card-v1.0.md |
-| `worker-start-map.md` | How every job is briefed and started: the eight steps, which files, which crew, which checks | v1.21 | 21 Dec 2026 | standards/worker-start-map-v1.0.md |
-| `crew-deployment-map.md` | The crew pass and Quality gate: who reviews each kind of output, and how nothing reaches him until it passes | v1.4 | 21 Dec 2026 | standards/crew-deployment-map-v1.0.md |
+| `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v1.9 | 21 Dec 2026 | standards/hard-rules-card-v1.0.md |
+| `worker-start-map.md` | How every job is briefed and started: the eight steps, which files, which crew, which checks | v1.22 | 21 Dec 2026 | standards/worker-start-map-v1.0.md |
+| `crew-deployment-map.md` | The crew pass and Quality gate: who reviews each kind of output, and how nothing reaches him until it passes | v1.5 | 21 Dec 2026 | standards/crew-deployment-map-v1.0.md |
 | `content-approval-standard.md` | The 8+ first-time bar for copy and design | v1.0 | 24 Nov 2026 | standards/content-approval-standard-v1.0.md |
 | `design-gates.md` | Start gate and end gate for every mock-up and visual build | v1.0 | 18 Dec 2026 | standards/design-v1.0/design-gates-v1.0.md |
 | `product-design-catalogue.md` | Why his product design works: read before the design start gate on any screen, app or UX | v1.0 | 17 Dec 2026 | standards/design-v1.0/product-design-catalogue-v1.0.md |
@@ -27,6 +27,7 @@ The two `science/` files are generated, never edited by hand: `python3 /mnt/proj
 `science-library.md`, `science/` and `slideshow-rules.md` used to live in `forge/studio/`. They moved here on 19 Dec 2026 so there is one copy, not two.
 
 ## Change log
+- 21 Dec 2026 · hard-rules-card v1.9, worker-start-map v1.22, crew-deployment-map v1.5: the Technical checker now checks legibility (his word: "ur quality checker needs to ensure legibility for sure"). Every piece of text must read: contrast measured over gradients, glows and moving streams (WCAG AA 4.5:1 body, 3:1 large), nothing under 12px. In a game project, apply the same bar to menus, HUD text and pages. (A·M·W OS, Operations · Quality)
 - 21 Dec 2026 · hard-rules-card v1.8, worker-start-map v1.21, crew-deployment-map v1.4: the Technical checker (his 21 Dec ask for checkers that catch little glitches straight away). Every site, page or interactive piece runs it before he sees it and must pass (errors, jumpy scroll or animation, layout shift, overflow, broken images, page end). The tool itself lives in the A·M·W OS (standards/tech-check/); in a game project apply the same pass bar through your own QUALITY-GATES.md. (A·M·W OS, Operations · Quality)
 - 21 Dec 2026 · hard-rules-card v1.7 and worker-start-map v1.20: his standing rules from 19-21 Dec carried in (one store many windows, this house method window, deck threads, killed ideas register and sweep, UTMs on every link and the email standard, slideshow defaults). Found missing by the Monday integrity check. (A·M·W OS, Operations · Knowledge)
 - 20 Dec 2026 · worker-start-map v1.19 and crew-deployment-map v1.3: the lead magnet is cold outreach only (his word, 19 Dec); the content-side lead magnet and weekly email lines erased. (A·M·W OS, Operations · Knowledge)
