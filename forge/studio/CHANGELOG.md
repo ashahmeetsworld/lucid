@@ -3,6 +3,7 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-20 · A·M·W OS · Slideshow Rules v1.4 · Section 2 "Getting around": every slideshow by default is a real slideshow with clickable contents, a faint "Back to contents" on every other page, and links that move to the page in the same slideshow, never a new tab (data-href, not href). His words, 20 Dec.
 - 2026-12-17 · A·M·W OS · Slideshow Rules v1.1 · Section 6: added "One idea per page is elegance at work" (essence, then meaning and subtext), from his note on the venture deck pages. Everything else unchanged.
 - 2026-12-17 · A·M·W OS · PLAYBOOK v0.5 · "Catch dev log moments" reworked on his note: no session-end step; capture is ongoing, done without asking, and suggested in one line as it happens. Flow added: capture log, then the full dev log on the Lucid Studios site (CTA to playtest on Catalyst), then weekly Instagram posts.
 - 2026-12-12 · Fatal Frenzy · PLAYBOOK v0.4 · Added "When he picks keepers, replace the rest with new ideas" (Part 1, Always), from his archetype note.
