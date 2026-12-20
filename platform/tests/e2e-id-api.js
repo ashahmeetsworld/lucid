@@ -11,14 +11,16 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   check('two accounts made', !!(A.token && B.token));
   let r = await call('GET', '/v1/me/medals', null, A.token);
   const got = r.j.medals.filter(m => m.earned_at).map(m => m.id);
-  check('medals captured straight away for an existing account', got.includes('platform:first-light') && got.includes('platform:first-wave'), got.join(', '));
+  check('medals captured straight away for an existing account', got.includes('platform:first-light') && got.includes('medal:first-wave'), got.join(', '));
   check('cross-game medal listed, not yet earned', r.j.medals.some(m => m.id === 'cross:lucid-dreamer' && !m.earned_at));
   // a game medal + cross-game
   d1(`INSERT OR IGNORE INTO achievements (id,scope,title,tier,updated_at) VALUES ('scape:first-steps','scape','First steps','common',0),('fatal-frenzy:first-blood','fatal-frenzy','First blood','common',0)`);
   r = await call('POST', '/v1/games/scape/medals/first-steps', {}, A.token); check('a game can award its medal', r.status === 200 && r.j.new.includes('scape:first-steps'));
   r = await call('POST', '/v1/games/scape/medals/nope', {}, A.token); check('unknown medal refused', r.status === 404);
   r = await call('POST', '/v1/games/scape/medals/first-blood', {}, A.token); check('a game cannot award another game\'s medal', r.status === 404);
-  r = await call('POST', '/v1/games/fatal-frenzy/medals/first-blood', {}, A.token); check('lining up both worlds unlocks the cross-game medal', r.j.new.includes('cross:lucid-dreamer'), JSON.stringify(r.j.new));
+  r = await call('POST', '/v1/games/fatal-frenzy/medals/first-blood', {}, A.token); check('an achievement in a second world does not unlock Lucid dreamer on its own', !r.j.new.includes('cross:lucid-dreamer'), JSON.stringify(r.j.new));
+  d1(`INSERT OR REPLACE INTO library (user_id,game_id,added_at,play_seconds) VALUES ('${A.user.id}','scape',0,200000),('${A.user.id}','fatal-frenzy',0,170000)`);
+  r = await call('GET', '/v1/me/medals', null, A.token); check('100 hours across worlds unlocks Lucid dreamer', r.j.new.includes('cross:lucid-dreamer') && r.j.medals.some(m => m.id === 'medal:first-wave' && m.scope_title === 'Medals'), JSON.stringify(r.j.new));
   // profiles + presence
   r = await call('GET', '/v1/players/' + A.user.handle, null, B.token); check('a new profile starts private', r.status === 404);
   await call('PATCH', '/v1/me', { profile_public: true }, A.token);

@@ -1,4 +1,4 @@
-// Catalyst extras · v0.2 · Lucid ID doors, medals, players, early store, access + backups
+// Catalyst extras · v0.2 · Lucid ID doors, achievements + medals, players, early store, access + backups
 // Loads after app.js and plugs into its hooks (window.CATALYST). Uses app.js helpers: S, call, shell, go, toast, esc, ago, hrs, initial, render.
 (() => {
   const api = (m, p, b) => call('api', m, p, b);
@@ -18,12 +18,12 @@
   // ---------- rail ----------
   function nav() {
     const b = (v, ic, label, on) => `<button class="nav ${on ? 'on' : ''}" data-go="${v}" title="${label}">${ic}</button><div class="nav-label">${label}</div>`;
-    return b('medals', icon.medal, 'Medals', S.view === 'medals') + b('players', icon.players, 'Players', S.view === 'players' || S.view === 'player') + (storeOn() ? b('store', icon.store, 'Store', S.view === 'store') : '');
+    return b('medals', icon.medal, 'Achievements', S.view === 'medals') + b('players', icon.players, 'Players', S.view === 'players' || S.view === 'player') + (storeOn() ? b('store', icon.store, 'Store', S.view === 'store') : '');
   }
 
   // ---------- medals ----------
   function medalCard(m) {
-    const req = m.scope === 'cross' && m.requires.length ? `<div class="m-req">${m.requires.map(x => esc(x.startsWith('any:') ? 'Any medal in ' + titleOf(x.slice(4)) : x)).join(' + ')}</div>` : '';
+    const req = m.scope === 'cross' && m.requires.length ? `<div class="m-req">${m.requires.map(x => esc(x.startsWith('any:') ? 'Any achievement in ' + titleOf(x.slice(4)) : x)).join(' + ')}</div>` : '';
     return `<div class="medal ${m.earned_at ? 'got' : 'locked'} tier-${esc(m.tier)}">
       <div class="m-badge">${icon.medal}</div>
       <div class="m-body"><div class="m-title">${esc(m.title)}</div><div class="m-desc">${esc(m.description)}</div>${req}
@@ -36,13 +36,13 @@
     return [...groups].map(([title, ms]) => `<div class="section-head"><h2>${esc(title)}</h2><span class="mono dim">${ms.filter(m => m.earned_at).length} of ${ms.length}</span></div><div class="medals">${ms.map(medalCard).join('')}</div>`).join('');
   }
   async function loadMedals() { const r = await api('GET', '/v1/me/medals'); C.medals = r.medals; C.medalsAt = Date.now(); announce(r.new); return r; }
-  function announce(ids) { for (const id of ids || []) { const m = (C.medals || []).find(x => x.id === id); toast('Medal earned: ' + (m ? m.title : id)); } }
+  function announce(ids) { for (const id of ids || []) { const m = (C.medals || []).find(x => x.id === id); toast((m && m.scope === 'medal' ? 'Medal earned: ' : 'Achievement unlocked: ') + (m ? m.title : id)); } }
   function renderMedals() {
     if (C.medals && Date.now() - (C.medalsAt || 0) > 30000) { C.medalsAt = Date.now(); loadMedals().then(() => S.view === 'medals' && renderMedals()).catch(() => {}); }
-    if (!C.medals) { shell(`<div class="page"><h1 class="page-title">Medals</h1><p class="page-sub">Loading…</p></div>`); loadMedals().then(() => S.view === 'medals' && renderMedals()).catch(e => toast(e.message)); return; }
+    if (!C.medals) { shell(`<div class="page"><h1 class="page-title">Achievements</h1><p class="page-sub">Loading…</p></div>`); loadMedals().then(() => S.view === 'medals' && renderMedals()).catch(e => toast(e.message)); return; }
     const got = C.medals.filter(m => m.earned_at).length;
-    shell(`<div class="page fade-in"><h1 class="page-title">Medals</h1>
-      <p class="page-sub">${got} earned. They live on your Lucid ID, across every world, and are backed up every night.</p>
+    shell(`<div class="page fade-in"><h1 class="page-title">Achievements</h1>
+      <p class="page-sub">${got} earned. Achievements come from playing. Medals are Catalyst's own honours, from tournaments, alpha testing and patronage. All of it lives on your Lucid ID, across every world, and is backed up every night.</p>
       ${groupMedals(C.medals)}</div>`);
   }
 
@@ -69,9 +69,9 @@
     shell(`<div class="page fade-in"><button class="btn btn-quiet" data-go="players">← Players</button>
       <div class="pl-hero"><div class="me-dot big">${initial(p)}</div><div><h1 class="page-title">${esc(p.display_name)}</h1>
         <div class="mono dim">@${esc(p.handle)} · joined ${esc(new Date(p.joined).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }))}${p.playing ? ` · <span class="dot ok"></span> playing ${esc(p.playing)}` : ''}</div></div>
-        <div class="pl-stat"><b>${p.medals}</b><span>medals</span></div></div>
+        <div class="pl-stat"><b>${p.medals}</b><span>earned</span></div></div>
       ${p.games.length ? `<div class="section-head"><h2>Worlds</h2></div><div class="pl-games">${p.games.map(g => `<div class="panel"><b>${esc(g.title)}</b><div class="mono dim">${esc(hrs(g.play_seconds))} · last ${esc(ago(g.last_played))}</div></div>`).join('')}</div>` : ''}
-      ${groupMedals(d.medals) || '<p class="empty">No medals yet.</p>'}</div>`);
+      ${groupMedals(d.medals) || '<p class="empty">Nothing earned yet.</p>'}</div>`);
     app.querySelectorAll('[data-go]').forEach(b => { if (!b.closest('.rail')) b.onclick = () => go(b.dataset.go); });
   }
 
@@ -103,18 +103,18 @@
         ${door('google', 'Google')}${door('discord', 'Discord')}
         <p class="dim" style="margin-top:var(--s3)">One Lucid ID, many doors. Connect more than one so you can always get back in.</p></div>
       <div class="panel"><h3>Your account is protected</h3>
-        <div class="list-row"><span>Nightly backup of your account, medals and newest saves</span><span class="dot ok"></span></div>
+        <div class="list-row"><span>Nightly backup of your account, achievements, medals and newest saves</span><span class="dot ok"></span></div>
         <div class="list-row"><span>Any minute of the last 7 days can be restored</span><span class="dot ok"></span></div>
-        <div class="list-row"><span>Medals are never deleted, only added</span><span class="dot ok"></span></div>
+        <div class="list-row"><span>Achievements and medals are never deleted, only added</span><span class="dot ok"></span></div>
         <div class="list-row"><span>Recovery code for when you forget your password</span><span class="dot ok"></span></div></div>
-      <div class="panel"><h3>Profile</h3><div class="list-row"><span>Other players can see my profile and medals</span><button class="switch ${u.profile_public ? 'on' : ''}" id="sw-public" aria-label="Public profile"></button></div>
+      <div class="panel"><h3>Profile</h3><div class="list-row"><span>Other players can see my profile, achievements and medals</span><button class="switch ${u.profile_public ? 'on' : ''}" id="sw-public" aria-label="Public profile"></button></div>
         <div class="row" style="margin-top:var(--s3)"><button class="btn btn-quiet" id="my-profile">See my profile</button></div></div>`;
     for (const a of apps.filter(Boolean)) {
       html += `<div class="panel"><h3>Access · ${esc(a.app === 'catalyst' ? 'Catalyst' : 'Zeitgeist Hub')}</h3>
         ${a.roles.map(r => `<div class="list-row"><span>${esc(r.display_name)} <span class="mono dim">@${esc(r.handle)}</span></span><span class="row"><span class="chip">${esc(r.role)}</span>${r.role === 'owner' && a.roles.filter(x => x.role === 'owner').length < 2 ? '' : `<button class="btn btn-quiet" data-revoke="${esc(a.app)}|${esc(r.handle)}|${esc(r.role)}">Remove</button>`}</span></div>`).join('')}
         <div class="row grant"><input id="g-${esc(a.app)}" placeholder="Player name" autocomplete="off"><select id="r-${esc(a.app)}">${(a.app === 'catalyst' ? ['store', 'admin'] : ['member', 'admin', 'owner']).map(r => `<option>${r}</option>`).join('')}</select><button class="btn btn-quiet" data-grant="${esc(a.app)}">Give access</button></div></div>`;
     }
-    if (bk) html += `<div class="panel"><h3>Backups</h3>${bk.backups.slice(0, 5).map(b => `<div class="list-row"><span>${esc(b.day)}</span><span class="mono dim">${b.users || 0} accounts · ${b.medals || 0} medals · ${Math.max(1, Math.round((b.bytes || 0) / 1024))} KB</span></div>`).join('') || '<p>First backup runs tonight at 3:17am.</p>'}
+    if (bk) html += `<div class="panel"><h3>Backups</h3>${bk.backups.slice(0, 5).map(b => `<div class="list-row"><span>${esc(b.day)}</span><span class="mono dim">${b.users || 0} accounts · ${b.medals || 0} earned · ${Math.max(1, Math.round((b.bytes || 0) / 1024))} KB</span></div>`).join('') || '<p>First backup runs tonight at 3:17am.</p>'}
       <div class="row" style="margin-top:var(--s3)"><button class="btn btn-quiet" id="bk-now">Back up now</button></div></div>`;
     const wire = () => {
       const again = () => renderAccount();
@@ -124,7 +124,7 @@
       app.querySelectorAll('[data-revoke]').forEach(b => b.onclick = async () => { const [a, handle, role] = b.dataset.revoke.split('|'); try { await api('DELETE', `/v1/id/apps/${a}/roles`, { handle, role }); toast('Access removed.'); again(); } catch (e) { toast(e.message); } });
       const sw = $('#sw-public'); if (sw) sw.onclick = async () => { const r = await call('updateMe', { profile_public: !u.profile_public }); S.user = { ...S.user, ...r.user }; again(); };
       const mp = $('#my-profile'); if (mp) mp.onclick = () => openPlayer(u.handle);
-      const bn = $('#bk-now'); if (bn) bn.onclick = async () => { bn.disabled = true; try { const r = await api('POST', '/v1/admin/backups/now'); toast(`Backed up ${r.users} accounts and ${r.medals} medals.`); again(); } catch (e) { toast(e.message); bn.disabled = false; } };
+      const bn = $('#bk-now'); if (bn) bn.onclick = async () => { bn.disabled = true; try { const r = await api('POST', '/v1/admin/backups/now'); toast(`Backed up ${r.users} accounts and ${r.medals} achievements and medals.`); again(); } catch (e) { toast(e.message); bn.disabled = false; } };
     };
     return { html, wire };
   }

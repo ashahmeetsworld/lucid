@@ -195,15 +195,20 @@ async function unlinkDoor(env, s, provider) {
 // Platform medals are earned from what the account already did, so existing players get theirs straight away.
 const PLATFORM = [
   { id: 'platform:first-light', title: 'First light', description: 'Made a Lucid ID.', tier: 'common', sort: 1 },
-  { id: 'platform:first-wave', title: 'First wave', description: 'Joined Catalyst in its first season.', tier: 'epic', sort: 2 },
   { id: 'platform:cloud-keeper', title: 'Cloud keeper', description: 'Your first save went to the cloud.', tier: 'common', sort: 3 },
   { id: 'platform:far-traveller', title: 'Far traveller', description: 'Played on two different computers.', tier: 'rare', sort: 4 },
   { id: 'platform:two-worlds', title: 'Two worlds', description: 'Played two different Lucid games.', tier: 'rare', sort: 5 },
   { id: 'platform:devoted', title: 'Devoted', description: 'Ten hours across Lucid worlds.', tier: 'epic', sort: 6 },
 ];
 // Cross-game medals: line up feats in several games. "any:<game>" = any medal from that game.
+// Medals (his 21 Dec): Catalyst's own honours, earned through tournaments, alpha testing, patronage and the like.
+// Game rewards are achievements. First wave is the only automatic medal so far; tournament and patron medals come later.
+const MEDALS = [
+  { id: 'medal:first-wave', title: 'First wave', description: 'Joined Catalyst in its first season, while it was still being built.', tier: 'epic', sort: 1 },
+];
+const DREAMER_SECS = 100 * 3600; // Lucid dreamer: 100 hours across all Lucid worlds (number open to his call)
 const CROSS = [
-  { id: 'cross:lucid-dreamer', title: 'Lucid dreamer', description: 'Earn a medal in every Lucid world.', tier: 'legendary', requires: ['any:scape', 'any:fatal-frenzy'], sort: 1 },
+  { id: 'cross:lucid-dreamer', title: 'Lucid dreamer', description: '100 hours played across all Lucid worlds.', tier: 'legendary', requires: [], sort: 1 },
 ];
 const FIRST_SEASON_END = Date.UTC(2027, 5, 30); // first wave: accounts made before 1 July 2027
 
@@ -213,6 +218,11 @@ export async function syncDefs(env, catalog) {
     ON CONFLICT(id) DO UPDATE SET title=excluded.title, description=excluded.description, tier=excluded.tier, secret=excluded.secret, requires=excluded.requires, sort=excluded.sort, retired=0, updated_at=excluded.updated_at`)
     .bind(a.id, scope, String(a.title).slice(0, 60), String(a.description || '').slice(0, 200), TIERS.includes(a.tier) ? a.tier : 'common', a.secret ? 1 : 0, JSON.stringify(a.requires || []), Number(a.sort) || 100, t);
   for (const a of PLATFORM) st.push(up(a, 'platform'));
+  for (const a of MEDALS) st.push(up(a, 'medal'));
+  // 21 Dec: First wave moved from Catalyst achievements to Medals; carry anyone's earned date across, then erase the old entry.
+  st.push(env.DB.prepare("INSERT OR IGNORE INTO earned (user_id,achievement_id,earned_at,source,device_id) SELECT user_id,'medal:first-wave',earned_at,source,device_id FROM earned WHERE achievement_id='platform:first-wave'"));
+  st.push(env.DB.prepare("DELETE FROM earned WHERE achievement_id='platform:first-wave'"));
+  st.push(env.DB.prepare("DELETE FROM achievements WHERE id='platform:first-wave'"));
   for (const a of [...CROSS, ...((catalog && catalog.cross_achievements) || [])]) if (/^cross:[a-z0-9-]{2,40}$/.test(a.id)) st.push(up(a, 'cross'));
   for (const g of (catalog && catalog.games) || []) for (const a of g.achievements || []) {
     const slug = String(a.id || '').replace(/^.*:/, '');
@@ -238,11 +248,12 @@ async function checkPlatform(env, userId) {
     FROM users u WHERE u.id=?`).bind(userId).first();
   if (!q) return [];
   const want = ['platform:first-light'];
-  if (q.created_at < FIRST_SEASON_END) want.push('platform:first-wave');
+  if (q.created_at < FIRST_SEASON_END) want.push('medal:first-wave');
   if (q.saves > 0) want.push('platform:cloud-keeper');
   if (q.devices > 1) want.push('platform:far-traveller');
   if (q.played > 1) want.push('platform:two-worlds');
   if (q.secs >= 36000) want.push('platform:devoted');
+  if (q.secs >= DREAMER_SECS) want.push('cross:lucid-dreamer');
   const fresh = [];
   for (const a of want) if (await award(env, userId, a, 'platform')) fresh.push(a);
   return fresh.concat(await checkCross(env, userId));
@@ -261,13 +272,13 @@ async function checkCross(env, userId) {
   return fresh;
 }
 async function medals(env, userId, viewerIsOwner) {
-  const all = (await env.DB.prepare(`SELECT a.*, (SELECT COUNT(*) FROM earned e WHERE e.achievement_id=a.id) AS earners FROM achievements a ORDER BY CASE a.scope WHEN 'cross' THEN 0 WHEN 'platform' THEN 1 ELSE 2 END, a.scope, a.sort`).all()).results;
+  const all = (await env.DB.prepare(`SELECT a.*, (SELECT COUNT(*) FROM earned e WHERE e.achievement_id=a.id) AS earners FROM achievements a ORDER BY CASE a.scope WHEN 'medal' THEN 0 WHEN 'cross' THEN 1 WHEN 'platform' THEN 2 ELSE 3 END, a.scope, a.sort`).all()).results;
   const players = (await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first()).n || 1;
   const mine = new Map((await env.DB.prepare('SELECT achievement_id, earned_at FROM earned WHERE user_id=?').bind(userId).all()).results.map(r => [r.achievement_id, r.earned_at]));
   const titles = new Map((await env.DB.prepare('SELECT id, title FROM games').all()).results.map(g => [g.id, g.title]));
   return all.filter(a => mine.has(a.id) || (!a.retired && (!a.secret || viewerIsOwner)) )
     .filter(a => viewerIsOwner || mine.has(a.id))
-    .map(a => ({ id: a.id, scope: a.scope, scope_title: a.scope === 'platform' ? 'Catalyst' : a.scope === 'cross' ? 'Across worlds' : (titles.get(a.scope) || a.scope),
+    .map(a => ({ id: a.id, scope: a.scope, scope_title: a.scope === 'medal' ? 'Medals' : a.scope === 'platform' ? 'Catalyst' : a.scope === 'cross' ? 'Across worlds' : (titles.get(a.scope) || a.scope),
       title: a.secret && !mine.has(a.id) ? 'Secret medal' : a.title, description: a.secret && !mine.has(a.id) ? 'Keep playing to find it.' : a.description,
       tier: a.tier, requires: JSON.parse(a.requires || '[]'), earned_at: mine.get(a.id) || null, rarity: Math.round(1000 * a.earners / players) / 10, retired: !!a.retired }));
 }
