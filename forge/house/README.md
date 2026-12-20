@@ -13,7 +13,7 @@ These files talk in A·M·W OS terms. Where one names an A·M·W OS path (`/mnt/
 | `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v1.6 | 19 Dec 2026 | standards/hard-rules-card-v1.0.md |
 | `worker-start-map.md` | How every job is briefed and started: the eight steps, which files, which crew, which checks | v1.19 | 20 Dec 2026 | standards/worker-start-map-v1.0.md |
 | `crew-deployment-map.md` | The crew pass and Quality gate: who reviews each kind of output, and how nothing reaches him until it passes | v1.3 | 20 Dec 2026 | standards/crew-deployment-map-v1.0.md |
-| `content-approval-standard.md` | The 8+ first-time bar for copy and design | v1.0 | 24 Nov 2026 | standards/content-approval-standard-v1.0.md |
+| `content-approval-standard.md` | The 8+ first-time bar for copy and design (+ the pull) | v1.1 | 21 Dec 2026 | standards/content-approval-standard-v1.0.md |
 | `design-gates.md` | Start gate and end gate for every mock-up and visual build | v1.0 | 18 Dec 2026 | standards/design-v1.0/design-gates-v1.0.md |
 | `product-design-catalogue.md` | Why his product design works: read before the design start gate on any screen, app or UX | v1.0 | 17 Dec 2026 | standards/design-v1.0/product-design-catalogue-v1.0.md |
 | `slideshow-rules.md` | His source of truth for every slideshow, deck, dev log and slide-style carousel | v1.3 | 20 Dec 2026 | standards/slideshow-rules-v1.0.md |
