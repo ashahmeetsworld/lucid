@@ -250,6 +250,12 @@ canvas.scp{object-fit:cover;image-rendering:pixelated}
 
 /* Signal band = the beam (his 21 Dec trial; hero beam removed) */
 .sig .sbeam{position:absolute;inset:0;background:linear-gradient(90deg,var(--c1),var(--c2) 35%,var(--c3) 70%,var(--c1));opacity:.6;box-shadow:0 0 60px #8f7bff99;animation:beam 6s ease-in-out infinite alternate}
+
+/* Scape section: centred, zoomed-out ranch, pixel subtitle (his pick to see live, 21 Dec) */
+.place .scene.scf{grid-column:1/13!important;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)!important;mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)!important}
+.place .scene.scf:after{content:"";position:absolute;inset:0;pointer-events:none}
+
+@media(min-width:641px){.place .scene .sci{position:absolute;width:62%!important;height:auto!important;left:19%;top:50%;transform:translateY(-52%);object-fit:fill;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%)}}@media(max-width:640px){.place h3{font-size:20px!important}}.place h3{font-family:Silkscreen,monospace!important;white-space:nowrap}.place .tx{grid-column:1/13!important;text-align:center;justify-self:center;max-width:760px}.place .tx .chips,.place .tx .b{justify-content:center}.place .scene.scf:after{background:radial-gradient(ellipse 40% 45% at 50% 50%,#0009,#0000 100%)}
 </style>
 <div class="stage">
 <div class="row top"><nav><div class="lg beam n"><span>LUC</span><i></i><span>D</span></div>
