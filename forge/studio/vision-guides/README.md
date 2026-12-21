@@ -17,3 +17,7 @@ Fatal Frenzy also has his own written vision in his words: `forge/games/fatal-fr
 ## His cult classic notes v1.0 (13 Dec 2026)
 
 His written creative-direction notes on both games, verbatim: `cult-classic-notes-v1.0.md` (full), `cult-classic-notes-fatal-frenzy-v1.0.md`, `cult-classic-notes-scape-v1.0.md`. Unlike the picture, these are his own words. They are reference notes that shape decisions, not a build order.
+
+## Game philosophies v1.0 (21 Dec 2026)
+
+His captured "GAME PHILOSOPHIES" doc for both games, verbatim: `game-philosophies-v1.0.md`. Reference that shapes decisions, not a build order. Source for the Product + World chapters of the project decks (SYNC.md v1.15).

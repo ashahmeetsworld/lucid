@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.14
+# forge/SYNC.md · Lucid house facts for the game projects · v1.15
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -156,3 +156,24 @@ His words (21 Dec): "if we discuss some shit about product and world here, or if
 3. Leave the wording on all other pages as it is (his rule: reorganise yes, change no). "Jerseys" stays until he walks that page.
 
 **Both:** read the Value and Strategy chapters and flag in your status file anything that no longer matches the game.
+
+
+## v1.15 (21 Dec 2026) · ASK: merge the cult-classic material into Product + World (one file)
+
+His words (21 Dec 2:53pm Sydney): Product and World for both games need the cult classic material he discussed; translate it and merge it into the project deck so there is ONE file, not notes in one place and pages in another.
+
+**Sources (all his, verbatim):**
+- `forge/studio/vision-guides/game-philosophies-v1.0.md` · NEW today: "GAME PHILOSOPHIES" (Scape: world, mind, dream; FF: chaos, competition, cult classic).
+- `forge/studio/vision-guides/cult-classic-notes-<game>-v1.0.md` (13 Dec) and the vision guide picture.
+- FF only: `forge/games/fatal-frenzy/vision/cult-classic-vision-v1.0.md`.
+
+**How:**
+1. Read all of the above for your game. TRANSLATE, don't paste: each idea becomes a deck page (or a line on an existing page) in the deck's look. Pages earn their place; no walls of text.
+2. Fit the spine: what the game IS and how it plays -> **Product**; the world, its meaning, mood, characters, mythology -> **World**. Value or Strategy ideas (e.g. "cult classic" ambition, community/culture loop) go in as DRAFT pages for the OS to complete.
+3. Where the material clashes with a game decision already made, the game decision stays and you list the clash in your status file for him.
+4. Keep the existing pages (reorganise yes, change no) unless a page is replaced by the stronger version of the same idea; say which in your status file.
+5. Update the live deck link the same session (forge/decks/README.md) and tick this ask in your status file.
+
+**Also (fixed by the OS today, v2.2):** the "Where it sits" quadrant had Pollution and Who cares swapped. Correct layout (Smith value theory): top-left Commodity (wanted, common), top-right Value (wanted, scarce), bottom-left **Pollution** (unwanted, common), bottom-right **Who cares** (unwanted, scarce). Keep it this way in every deck.
+
+**FF date:** 15 Jan stays. The game can be open now with bots only; promotion and social publishing start on 15 Jan (his 21 Dec).

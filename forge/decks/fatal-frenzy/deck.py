@@ -1,6 +1,6 @@
 import sys; import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','tools'))
 from base import brush, page
-V='v2.1'
+V='v2.2'
 CH={'I':('Value','#3df0ff'),'II':('Product','#ff2fb4'),'III':('World','#a66bff'),'IV':('Strategy','#ffc83d')}
 CSS='''
 :root{--ink:#06040b;--cream:#f4eee0;--pink:#ff2fb4;--cy:#3df0ff;--vio:#a66bff;--gold:#ffc83d;--lime:#c8ff3d;--red:#f0123f;--mut:#a9a2c0}
@@ -82,11 +82,11 @@ q='''<div style="left:560px;top:250px;width:800px;height:680px;border-left:3px s
 <div class="l" style="left:180px;top:270px;width:360px;text-align:right;color:var(--mut);font-size:26px">more wanted</div>
 <div class="l" style="left:1200px;top:950px;width:300px;color:var(--mut);font-size:26px">harder to get</div>
 <div class="big" style="left:620px;top:300px;font-size:34px;color:#ffffff88">Commodity</div><div class="big" style="left:1010px;top:300px;font-size:34px;color:var(--c)">Value</div>
-<div class="big" style="left:620px;top:860px;font-size:34px;color:#ffffff55">Who cares</div><div class="big" style="left:1010px;top:860px;font-size:34px;color:#ff4d6d">Pollution</div>
+<div class="big" style="left:620px;top:860px;font-size:34px;color:#ff4d6d">Pollution</div><div class="big" style="left:1010px;top:860px;font-size:34px;color:#ffffff55">Who cares</div>
 <div style="left:960px;top:250px;width:2px;height:680px;background:#ffffff33"></div><div style="left:560px;top:590px;width:800px;height:2px;background:#ffffff33"></div>
 <div style="left:1190px;top:380px;width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:0 0 40px var(--c)"></div><div class="l" style="left:1250px;top:378px;font-size:28px;font-weight:800">Fatal Frenzy</div>
 <div style="left:690px;top:430px;width:26px;height:26px;border-radius:50%;background:#a9a2c0"></div><div class="l" style="left:620px;top:470px;width:320px;font-size:24px;color:#a9a2c0">roster clones</div>
-<div style="left:1120px;top:760px;width:26px;height:26px;border-radius:50%;background:#ff4d6d"></div><div class="l" style="left:1160px;top:752px;width:280px;font-size:24px;color:#ff8da1">slop, noise, brainrot</div>'''
+<div style="left:690px;top:740px;width:26px;height:26px;border-radius:50%;background:#ff4d6d"></div><div class="l" style="left:620px;top:780px;width:320px;font-size:24px;color:#ff8da1">slop, noise, brainrot</div>'''
 P('The quadrant',h('Where it sits')+q,'I')
 
 # ---------- THE GAME
