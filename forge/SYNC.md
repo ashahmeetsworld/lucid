@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.15
+# forge/SYNC.md · Lucid house facts for the game projects · v1.16
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -177,3 +177,13 @@ His words (21 Dec 2:53pm Sydney): Product and World for both games need the cult
 **Also (fixed by the OS today, v2.2):** the "Where it sits" quadrant had Pollution and Who cares swapped. Correct layout (Smith value theory): top-left Commodity (wanted, common), top-right Value (wanted, scarce), bottom-left **Pollution** (unwanted, common), bottom-right **Who cares** (unwanted, scarce). Keep it this way in every deck.
 
 **FF date:** 15 Jan stays. The game can be open now with bots only; promotion and social publishing start on 15 Jan (his 21 Dec).
+
+
+## v1.16 (21 Dec 2026) · ASK: capture footage for the 15 Jan trailers
+
+His plan (21 Dec 3:55pm Sydney): on 15 Jan the Lucid YouTube channel opens with a 7-day roll-out. Two trailers, made with the A·M·W OS: a **teaser trailer for Scape** and an **alpha trailer for Fatal Frenzy**. Your part: capture great footage of the game's best moments.
+
+1. Keep a running list in your status file: "Trailer moments" (what happens, where in the build, why it's a wow).
+2. Record clean captures of them from the current build (1920x1080 or larger, 60 fps where the game runs at it, no debug overlays), into `forge/media/<game>/trailer-v0.1/` (large files: put them in Drive and link them in your status file).
+3. Scape: shown, not played (spoiler risk), so pick moments that build allure without giving the story away. Fatal Frenzy: chaos, X-RAY, comebacks, the roster.
+4. The cut itself is made on the OS side; you only flag when the footage is ready.
