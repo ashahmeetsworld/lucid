@@ -48,10 +48,18 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   d1(`INSERT OR REPLACE INTO store_items (id,data,sort,updated_at) VALUES ('test-tee','{"id":"test-tee","title":"Test tee","kind":"Apparel","status":"concept"}',1,0)`);
   r = await call('GET', '/v1/store', null, A.token); check('owner sees the early store', r.status === 200 && r.j.items.length >= 1);
   r = await call('POST', '/v1/store/test-tee/want', {}, A.token); check('owner can mark "want it"', r.j.items.find(i => i.id === 'test-tee').wanted);
+  // wishlist (his 21 Dec)
+  r = await call('POST', '/v1/wishlist/scape', { email_ok: true }, B.token); check('wishlist a world with emails on', r.status === 200 && r.j.wishlist.some(w => w.game === 'scape' && w.email_ok));
+  r = await call('POST', '/v1/wishlist/fatal-frenzy', {}, B.token); check('Fatal Frenzy (out first) has no wishlist', r.status === 409);
+  r = await call('POST', '/v1/wishlist/scape', {}, B.token); check('wishlist without emails is the default', r.j.wishlist.some(w => w.game === 'scape' && !w.email_ok));
+  r = await call('POST', '/v1/wishlist/scape', { email_ok: true }, B.token);
+  r = await call('POST', '/v1/wishlist/no-such-world', {}, B.token); check('unknown world refused', r.status === 404);
+  r = await call('DELETE', '/v1/wishlist/scape', null, A.token); check('removing works (empty list for someone else)', r.status === 200 && !r.j.wishlist.length);
+  r = await call('GET', '/v1/me/wishlist', null, B.token); check('wishlist reads back (same list for site + Catalyst)', r.j.wishlist.length === 1 && r.j.wishlist[0].game === 'scape' && r.j.wishlist[0].email_ok);
   r = await call('GET', '/v1/admin/room', null, B.token); check('Players room is hidden from everyone but the owner', r.status === 404);
   r = await call('GET', '/v1/admin/room', null, A.token); check('owner sees the Players room with real and test totals', r.status === 200 && r.j.players.some(p => p.handle === A.user.handle && p.kind === 'test') && typeof r.j.totals.real === 'number', JSON.stringify(r.j.totals));
   r = await call('POST', '/v1/admin/room/' + B.user.handle + '/kind', { kind: 'player' }, A.token); check('owner can mark an account real', r.status === 200 && r.j.players.find(p => p.handle === B.user.handle).kind === 'player');
-  r = await call('GET', '/v1/admin/audience', null, A.token); check('Brevo list holds real players only, EMAIL first', r.status === 200 && r.j.csv.startsWith('EMAIL,LUCID_HANDLE') && r.j.csv.includes(B.user.handle) && !r.j.csv.includes(A.user.handle), r.j.rows + ' rows');
+  r = await call('GET', '/v1/admin/audience', null, A.token); check('Brevo list holds real players only, EMAIL first', r.status === 200 && r.j.csv.startsWith('EMAIL,LUCID_HANDLE') && r.j.csv.includes(B.user.handle) && !r.j.csv.includes(A.user.handle) && r.j.csv.includes('LUCID_WISHLIST_EMAILS') && /,scape\n/.test(r.j.csv), r.j.rows + ' rows');
   r = await call('POST', '/v1/admin/room/' + B.user.handle + '/kind', { kind: 'test' }, A.token); check('…and back to test', r.j.players.find(p => p.handle === B.user.handle).kind === 'test');
   r = await call('POST', '/v1/id/apps/catalyst/roles', { handle: B.user.handle, role: 'store' }, A.token); check('owner grants store access to a friend', r.status === 200);
   r = await call('GET', '/v1/store', null, B.token); check('friend now sees the store', r.status === 200);

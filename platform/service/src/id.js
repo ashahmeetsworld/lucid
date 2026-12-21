@@ -345,6 +345,24 @@ async function presence(req, env, s) {
 }
 
 
+
+// ---------- wishlist (his 21 Dec): one list on your Lucid ID; the site's button and Catalyst share it.
+// Adding asks one explicit question: email me when it drops + news from that world, or just the wishlist. Removing stops that world's emails.
+async function wishlist(env, s) {
+  const r = (await env.DB.prepare('SELECT w.game_id, w.email_ok, w.created_at, g.title FROM wishlist w JOIN games g ON g.id=w.game_id WHERE w.user_id=? ORDER BY w.created_at').bind(s.user_id).all()).results;
+  return json({ wishlist: r.map(x => ({ game: x.game_id, title: x.title, email_ok: !!x.email_ok, added: x.created_at })) });
+}
+async function wish(req, env, s, gameId) {
+  const g = await env.DB.prepare('SELECT id, release FROM games WHERE id=?').bind(gameId).first();
+  if (!g) return fail(404, 'no_game', 'No world with that name.');
+  if (g.release !== 'upcoming') return fail(409, 'not_upcoming', 'That world is already out: play it in your library.');
+  const b = await req.json().catch(() => ({})); const ok = b.email_ok === true ? 1 : 0, t = now();
+  await env.DB.prepare('INSERT INTO wishlist (user_id,game_id,created_at,email_ok,email_at) VALUES (?,?,?,?,?) ON CONFLICT(user_id,game_id) DO UPDATE SET email_ok=excluded.email_ok, email_at=excluded.email_at')
+    .bind(s.user_id, gameId, t, ok, ok ? t : null).run();
+  return wishlist(env, s);
+}
+async function unwish(env, s, gameId) { await env.DB.prepare('DELETE FROM wishlist WHERE user_id=? AND game_id=?').bind(s.user_id, gameId).run(); return wishlist(env, s); }
+
 // ---------- Players room (his 21 Dec): his private source of truth for real vs test accounts + the owned audience ----------
 const isOwnerOf = async (env, s) => (await catalystRoles(env, s.user_id)).includes('owner');
 const ROOM_SQL = `SELECT u.id, u.kind, u.handle, u.display_name, u.email, u.email_verified, u.created_at, ${POINTS_SQL} AS points,
@@ -355,16 +373,18 @@ const ROOM_SQL = `SELECT u.id, u.kind, u.handle, u.display_name, u.email, u.emai
       (SELECT COUNT(*) FROM earned e WHERE e.user_id=u.id AND e.achievement_id LIKE 'medal:%') AS medals,
       (SELECT COALESCE(SUM(play_seconds),0) FROM library l WHERE l.user_id=u.id) AS secs,
       (SELECT MAX(last_played) FROM library l WHERE l.user_id=u.id) AS last_played,
-      (SELECT GROUP_CONCAT(game_id) FROM library l WHERE l.user_id=u.id AND l.play_seconds>0) AS worlds
+      (SELECT GROUP_CONCAT(game_id) FROM library l WHERE l.user_id=u.id AND l.play_seconds>0) AS worlds,
+      (SELECT GROUP_CONCAT(game_id) FROM wishlist w WHERE w.user_id=u.id AND w.email_ok=1) AS wish_mail
     FROM users u ORDER BY u.created_at`;
 const roomRow = r => ({ kind: r.kind, handle: r.handle, display_name: r.display_name, email: r.email, verified: !!r.email_verified, joined: r.created_at,
   last_seen: r.last_seen, devices: r.devices, doors: [r.has_pw ? 'email' : '', ...(r.doors ? r.doors.split(',') : [])].filter(Boolean),
-  achievements: r.achievements, medals: r.medals, hours: Math.round(r.secs / 360) / 10, last_played: r.last_played, worlds: r.worlds ? r.worlds.split(',') : [], points: r.points });
+  achievements: r.achievements, medals: r.medals, hours: Math.round(r.secs / 360) / 10, last_played: r.last_played, worlds: r.worlds ? r.worlds.split(',') : [], wish_mail: r.wish_mail ? r.wish_mail.split(',') : [], points: r.points });
 async function room(env, s) {
   if (!(await isOwnerOf(env, s))) return fail(404, 'not_found', 'No such route.');
   const rows = (await env.DB.prepare(ROOM_SQL).all()).results.map(roomRow);
   const week = now() - 7 * 864e5, real = rows.filter(r => r.kind === 'player');
-  return json({ players: rows, totals: { real: real.length, test: rows.length - real.length, verified: real.filter(r => r.verified).length, active_week: real.filter(r => r.last_seen && r.last_seen > week).length } });
+  const wl = (await env.DB.prepare("SELECT g.title, COUNT(*) AS n, SUM(w.email_ok) AS mail FROM wishlist w JOIN games g ON g.id=w.game_id JOIN users u ON u.id=w.user_id WHERE u.kind='player' GROUP BY w.game_id ORDER BY n DESC").all()).results;
+  return json({ wishlists: wl.map(x => ({ title: x.title, players: x.n, email: x.mail || 0 })), players: rows, totals: { real: real.length, test: rows.length - real.length, verified: real.filter(r => r.verified).length, active_week: real.filter(r => r.last_seen && r.last_seen > week).length } });
 }
 async function roomKind(req, env, s, handle) {
   if (!(await isOwnerOf(env, s))) return fail(404, 'not_found', 'No such route.');
@@ -381,8 +401,8 @@ async function audienceCsv(env, s) {
   const rows = (await env.DB.prepare(ROOM_SQL).all()).results.map(roomRow).filter(r => r.kind === 'player' && r.email);
   const day = t => t ? new Date(t).toISOString().slice(0, 10) : '';
   const q = v => { const x = String(v == null ? '' : v); return /[",\n;]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
-  const head = ['EMAIL', 'LUCID_HANDLE', 'LUCID_JOINED', 'LUCID_VERIFIED', 'LUCID_DOOR', 'LUCID_POINTS', 'LUCID_HOURS', 'LUCID_WORLDS', 'LUCID_ACHIEVEMENTS', 'LUCID_MEDALS', 'LUCID_LAST_PLAYED'];
-  const lines = [head.join(',')].concat(rows.map(r => [r.email, r.handle, day(r.joined), r.verified ? 'yes' : 'no', r.doors.join('+'), r.points, r.hours, r.worlds.join('+'), r.achievements, r.medals, day(r.last_played)].map(q).join(',')));
+  const head = ['EMAIL', 'LUCID_HANDLE', 'LUCID_JOINED', 'LUCID_VERIFIED', 'LUCID_DOOR', 'LUCID_POINTS', 'LUCID_HOURS', 'LUCID_WORLDS', 'LUCID_ACHIEVEMENTS', 'LUCID_MEDALS', 'LUCID_LAST_PLAYED', 'LUCID_WISHLIST_EMAILS'];
+  const lines = [head.join(',')].concat(rows.map(r => [r.email, r.handle, day(r.joined), r.verified ? 'yes' : 'no', r.doors.join('+'), r.points, r.hours, r.worlds.join('+'), r.achievements, r.medals, day(r.last_played), r.wish_mail.join('+')].map(q).join(',')));
   return json({ rows: rows.length, csv: lines.join('\n') + '\n' });
 }
 
@@ -487,6 +507,8 @@ export async function signedInRoute(req, env, s, p, m, url) {
   }
   if (m === 'GET' && p === '/v1/store') return store(env, s);
   if (m === 'POST' && (r = p.match(/^\/v1\/store\/([a-z0-9-]{2,40})\/want$/))) return storeWant(env, s, r[1]);
+  if (m === 'GET' && p === '/v1/me/wishlist') return wishlist(env, s);
+  if ((m === 'POST' || m === 'DELETE') && (r = p.match(/^\/v1\/wishlist\/([a-z0-9-]{2,40})$/))) return m === 'POST' ? wish(req, env, s, r[1]) : unwish(env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/room') return room(env, s);
   if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/kind$/))) return roomKind(req, env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/audience') return audienceCsv(env, s);

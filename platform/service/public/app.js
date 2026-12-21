@@ -157,7 +157,7 @@ function heroBlock(g, { detail = false } = {}) {
       <div class="ticket"><b>${esc(g.ticket)}</b><span>${esc(g.genre)}</span></div>
       <h1>${esc(g.title)}</h1>
       <p>${esc(detail ? g.tagline : g.tagline)}</p>
-      <div class="hero-actions">${primaryAction(g, true)}${detail ? '' : `<button class="btn btn-line" data-open="${g.id}">Game page</button>`}<span class="chip"><span class="dot ${sv.dot}"></span>${esc(sv.text)}</span></div>
+      <div class="hero-actions">${primaryAction(g, true)}${window.CATALYST && window.CATALYST.wishBtn ? window.CATALYST.wishBtn(g) : ''}${detail ? '' : `<button class="btn btn-line" data-open="${g.id}">Game page</button>`}<span class="chip"><span class="dot ${sv.dot}"></span>${esc(sv.text)}</span></div>
       <div class="hero-meta">
         <div class="stat"><div class="k">Last played</div><div class="v">${esc(ago(g.last_played))}</div></div>
         <div class="stat"><div class="k">Version</div><div class="v">${esc(g.installed ? 'v' + g.installed.version : g.build ? 'v' + g.build.version : '—')}</div></div>

@@ -5,6 +5,8 @@
   const C = { config: { doors: {}, discord_invite: '' }, medals: null, playersQ: '', player: null, handoff: null, appName: '' };
   const TIER = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
   const icon = {
+    wish: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
+    wished: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
     lock: '<svg viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="6" width="10" height="7.5" rx="1.5"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6"/></svg>',
     room: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>',
     medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="14" r="6"/><path d="M8.5 3h7l-2 6h-3z"/><path d="M12 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 13.6l2-.3z" fill="currentColor" stroke="none"/></svg>',
@@ -180,10 +182,46 @@
     const opens = new Date(a.community_opens), d = opens.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', timeZone: 'Australia/Melbourne' });
     const t = which === 'store' ? { title: 'Store', no: 'S—000', when: 'Coming soon', line: 'Collector pieces, and the Arcade where points earned from play turn into prizes.' }
       : { title: 'Community', no: 'C—000', when: `Opens ${d}`, line: 'Top players, events, tournaments and every player\'s trophy case.' };
-    shell(`<div class="page lockpage fade-in"><h1 class="cm-title">${esc(t.title)}</h1>
-      <div class="tk lk-tk"><div class="stub"><div class="no">${t.no}</div><h4>${unv ? 'Verify your Lucid ID to unlock' : esc(t.when)}</h4><p>${esc(t.line)}</p><div class="perf"></div>
-        <div class="lk-row">${icon.lock}<span class="mono">${unv ? 'Check your email for your Lucid ID' : which === 'store' ? 'Coming soon' : 'Coming ' + esc(d)}</span></div>${barcode()}</div></div></div>`);
+    shell(`<div class="page lockpage fade-in"><h1 class="page-title">${esc(t.title)}</h1>
+      <div class="lk-banner"><div class="lk-in"><div class="lk-when">${unv ? 'Verify your Lucid ID to unlock' : esc(t.when)}</div><p>${esc(t.line)}</p></div></div></div>`);
   }
+
+
+  // ---------- wishlist (his 21 Dec): every rank can wishlist; one explicit email choice per world; synced with the Lucid site's button ----------
+  C.wish = new Map();
+  const gameTitle = id => { const g = S.games.find(x => x.id === id); return g ? g.title : id; };
+  async function loadWish() { try { const r = await api('GET', '/v1/me/wishlist'); C.wish = new Map(r.wishlist.map(w => [w.game, w.email_ok])); } catch {} }
+  function wishBtn(g) {
+    if (g.release !== 'upcoming') return ''; // only upcoming worlds (Scape); Fatal Frenzy comes out first
+    const on = C.wish.has(g.id);
+    return `<button class="btn btn-line wish-btn ${on ? 'on' : ''}" data-wish="${esc(g.id)}">${on ? icon.wished + ' On your wishlist' : icon.wish + ' Wishlist'}</button>`;
+  }
+  function closeModal() { $('#modal').innerHTML = ''; }
+  function askWish(id) {
+    const t = gameTitle(id), on = C.wish.has(id), mail = C.wish.get(id);
+    $('#modal').innerHTML = `<div class="dialog wish-dlg fade-in"><div class="wish-beam"></div>
+      <h2>${on ? `${esc(t)} is on your wishlist` : `Wishlist ${esc(t)}`}</h2>
+      <p>${on ? (mail ? 'You get an email when it drops, plus news from the world.' : 'No emails about it. Want them?') : 'Be first to know when it drops, plus news from the world. Your choice:'}</p>
+      <div class="choices">
+        ${on ? `<button class="choice" data-wc="${mail ? 'off' : 'on'}"><div class="k">${mail ? 'Stop the emails' : 'Email me'}</div><div class="v">${mail ? 'Keep it on my wishlist' : 'When it drops, plus world news'}</div></button>
+          <button class="choice" data-wc="remove"><div class="k">Remove</div><div class="v">Take it off my wishlist</div></button>`
+        : `<button class="choice" data-wc="on"><div class="k">Yes, email me</div><div class="v">When it drops, plus world news</div></button>
+          <button class="choice" data-wc="quiet"><div class="k">Just the wishlist</div><div class="v">No emails</div></button>`}
+      </div><button class="link wish-x" data-wc="cancel">Not now</button></div>`;
+    $('#modal').querySelectorAll('[data-wc]').forEach(b => b.onclick = async () => {
+      const c = b.dataset.wc; closeModal(); if (c === 'cancel') return;
+      try {
+        const r = c === 'remove' ? await api('DELETE', `/v1/wishlist/${id}`) : await api('POST', `/v1/wishlist/${id}`, { email_ok: c === 'on' });
+        C.wish = new Map(r.wishlist.map(w => [w.game, w.email_ok]));
+        toast(c === 'remove' ? `${t} is off your wishlist.` : c === 'on' ? `${t} is on your wishlist. We'll email you when it drops.` : c === 'off' ? `No more emails about ${t}.` : `${t} is on your wishlist.`);
+        render();
+      } catch (e) { toast(e.message); }
+    });
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-wish]'); if (b) { e.stopPropagation(); askWish(b.dataset.wish); } }, true);
+  // from the Lucid site: ?wishlist=<game id> (agreed with the site thread); held until you're signed in, then asked once
+  { const q = new URLSearchParams(location.search), w = q.get('wishlist');
+    if (w && /^[a-z0-9-]{2,40}$/.test(w)) { sessionStorage.setItem('lucid.wish', w); q.delete('wishlist'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } }
 
   // ---------- Players room (owner only, his 21 Dec): real vs test accounts, the owned audience, ready for Brevo ----------
   async function renderRoom() {
@@ -199,6 +237,7 @@
       <div class="rm-head"><div><h1 class="cm-title">Players room</h1><p class="page-sub">Only you can see this. Every Lucid ID, real or test, and the audience you own.</p></div>
         ${sk('Brevo list (CSV)', 'f', 'id="rm-csv"')}</div>
       <div class="rm-stats">${stat(t.real, 'Real players', 'on')}${stat(t.verified, 'Verified emails')}${stat(t.active_week, 'Active this week')}${stat(t.test, 'Test accounts', 'dim')}</div>
+      ${(r.wishlists || []).length ? `<div class="rm-wish">${r.wishlists.map(w => `<div class="rm-wl">${icon.wished}<b>${esc(w.title)}</b><span class="mono">${w.players} wishlisted · ${w.email} want emails</span></div>`).join('')}</div>` : ''}
       <div class="chips">${[['player', 'Real players'], ['test', 'Test accounts'], ['all', 'Everyone']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-show="${k}">${l}</button>`).join('')}</div>
       <div class="rm-list">${rows.map((p, i) => `<div class="rm-row k-${p.kind}">
         <span class="mono rm-no">${code('P', r.players.indexOf(p) + 1)}</span><div class="me-dot">${initial(p)}</div>
@@ -283,6 +322,7 @@
   }
   function entered() {
     loadMedals().catch(() => {});
+    loadWish().then(() => { const w = sessionStorage.getItem('lucid.wish'); if (w) { sessionStorage.removeItem('lucid.wish'); if (S.games.some(g => g.id === w && g.release === 'upcoming')) askWish(w); } else if (S.view === 'library' || S.view === 'game') render(); });
     call('me').then(r => { const had = JSON.stringify((S.user || {}).access); S.user = r.user; if (JSON.stringify(r.user.access) !== had) render(); }).catch(() => {});
     if (C.newCode) { const code = C.newCode; C.newCode = null; showRecovery(code); return; }
     if (C.afterEnter) { const f = C.afterEnter; C.afterEnter = null; f(); return; }
@@ -303,7 +343,7 @@
   }
 
   window.lucid.on('medals', ids => { loadMedals().then(() => announce(ids)).catch(() => {}); });
-  window.CATALYST = { nav, views: { community: renderCommunity, medals: renderCommunity, players: renderCommunity, player: renderPlayer, store: renderStore, room: renderRoom }, accountPanels, doorsHtml, wireDoors, boot, entered };
+  window.CATALYST = { nav, views: { community: renderCommunity, medals: renderCommunity, players: renderCommunity, player: renderPlayer, store: renderStore, room: renderRoom }, accountPanels, doorsHtml, wireDoors, boot, entered, wishBtn };
 })();
 
 // Entry gate (his 21 Dec): opening Catalyst feels like a special place. Browsers only allow full screen after a tap,

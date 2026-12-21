@@ -15,6 +15,14 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   await w.screenshot({ path: OUT + '/ui-0-signup.png' }); await w.fill('#f-email', email); await w.fill('#f-handle', handle); await w.fill('#f-pass', password);
   await w.click('#go'); await w.waitForSelector('#code', { timeout: 60000 }); await w.click('#cont'); await w.waitForSelector('.tiles');
   await sleep(1500);
+  await w.click('[data-open="scape"]'); await w.waitForSelector('.detail .hero [data-wish]', { timeout: 8000 });
+  check('Wishlist button on the game hero', (await w.textContent('.hero [data-wish]')).includes('Wishlist'));
+  await w.click('.hero [data-wish]'); await w.waitForSelector('.wish-dlg'); await sleep(300);
+  await w.screenshot({ path: OUT + '/ui-0-wishlist.png' });
+  await w.click('[data-wc="on"]'); await sleep(900);
+  check('after choosing, the button says On your wishlist', (await w.textContent('.hero [data-wish]')).includes('On your wishlist'));
+  await w.click('[data-go="library"]'); await sleep(400); await w.click('[data-open="fatal-frenzy"]'); await sleep(600);
+  check('Fatal Frenzy (out first) has no Wishlist button', !(await w.$('.detail .hero [data-wish]')));
   const uid0 = JSON.parse(await w.evaluate(() => localStorage.getItem('lucid.user'))).id;
   check('Verified player: Community and Store show locked', !!(await w.$('.rail .nav.locked[data-go="community"]')) && !!(await w.$('.rail .nav.locked[data-go="store"]')));
   await w.click('.rail [data-go="community"]'); await w.waitForSelector('.lockpage'); await sleep(400);

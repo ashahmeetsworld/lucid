@@ -178,7 +178,7 @@ async function latestBuilds(env) {
 }
 const gameOut = (g, build, row, head) => ({
   id: g.id, title: g.title, ticket: g.ticket, tagline: g.tagline, description: g.description, genre: g.genre,
-  status: g.status, runtime: g.runtime, save_adapter: JSON.parse(g.save_adapter || '{}'), art: JSON.parse(g.art || '{}'),
+  status: g.status, release: g.release || 'out', runtime: g.runtime, save_adapter: JSON.parse(g.save_adapter || '{}'), art: JSON.parse(g.art || '{}'),
   build: build ? { version: build.version, size: build.size, sha256: build.sha256, chunks: build.chunks, entry: build.entry, notes: build.notes, released_at: build.created_at } : null,
   last_played: row ? row.last_played : 0, play_seconds: row ? row.play_seconds : 0, last_device: row ? row.last_device : '',
   cloud_save: head || null,
@@ -237,13 +237,13 @@ async function upsertGame(req, env, gameId) {
   const g = {
     title: String(b.title || gameId), ticket: String(b.ticket || ''), tagline: String(b.tagline || ''), description: String(b.description || ''),
     genre: String(b.genre || ''), status: b.status === 'in-development' ? 'in-development' : 'playable', access: b.access === 'owned' ? 'owned' : 'free',
-    runtime: b.runtime === 'native' ? 'native' : 'web', save_adapter: JSON.stringify(b.save_adapter || {}), art: JSON.stringify(b.art || {}), sort: Number(b.sort) || 100,
+    runtime: b.runtime === 'native' ? 'native' : 'web', release: b.release === 'upcoming' ? 'upcoming' : 'out', save_adapter: JSON.stringify(b.save_adapter || {}), art: JSON.stringify(b.art || {}), sort: Number(b.sort) || 100,
   };
-  await env.DB.prepare(`INSERT INTO games (id,title,ticket,tagline,description,genre,status,access,runtime,save_adapter,art,sort,created_at,updated_at)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title, ticket=excluded.ticket, tagline=excluded.tagline,
+  await env.DB.prepare(`INSERT INTO games (id,title,ticket,tagline,description,genre,status,access,runtime,save_adapter,art,sort,created_at,updated_at,release)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET release=excluded.release, title=excluded.title, ticket=excluded.ticket, tagline=excluded.tagline,
     description=excluded.description, genre=excluded.genre, status=excluded.status, access=excluded.access, runtime=excluded.runtime,
     save_adapter=excluded.save_adapter, art=excluded.art, sort=excluded.sort, updated_at=excluded.updated_at`)
-    .bind(gameId, g.title, g.ticket, g.tagline, g.description, g.genre, g.status, g.access, g.runtime, g.save_adapter, g.art, g.sort, t, t).run();
+    .bind(gameId, g.title, g.ticket, g.tagline, g.description, g.genre, g.status, g.access, g.runtime, g.save_adapter, g.art, g.sort, t, t, g.release).run();
   return json({ ok: true, id: gameId });
 }
 
