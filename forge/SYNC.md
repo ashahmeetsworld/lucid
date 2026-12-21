@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.18
+# forge/SYNC.md · Lucid house facts for the game projects · v1.19
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -201,3 +201,10 @@ His words (21 Dec, 4:32pm Sydney, Lucid site thread): shift the red 999% marker 
 
 1. **999% colour:** move the % marker from the current red (about #e0162b) towards the logo's hot pink (about #ff2fb4). The site's stand-in uses #f2216e as the in-between; tune it in the game and log the final hex in status.
 2. **Hero shot:** the Lucid site hero (Fatal Frenzy slide) now shows the X-RAY finisher (Assassin breaking a fighter at 999%, from toy proof u-finisher-xray.png), animated very slowly: the 999% rises, the rings scale out, an inverted x-ray flicker flashes on impact. It is a stand-in built from a 1280px capture with the labels painted out. When you can, capture a slot-ready version: 2560px or larger, P1/BOT labels and health bars off, the 999% in the new pink, ideally with the layers apart (clean frame, rings, 999%) or a short slow loop. Put it in forge/platform/art/ff-hero-xray/ and log it in status.
+
+## v1.19 (21 Dec 2026) · ASK (Scape): outland moments for the Lucid site's Worlds ticket
+His words (21 Dec, website thread): the Scape ticket stays the spirit wood with the greenery for now; "i like something in the outlands that gives it more of a wanderlust, whimsical vibe... thats why the lush grass feels right".
+- Find 3 to 5 good moments OUT IN THE OUTLANDS: open lush grass, distance, the feeling of wandering somewhere magical. Wanderlust and whimsy, not the ranch, not interiors, not the rot or anything that spoils the plot.
+- Ticket slot is portrait-ish art (crops from the centre); give each shot at 2x the game resolution or more, UI and labels off, at least one with no player character in frame.
+- Save to forge/platform/art/scape-ticket-outlands/ and note them in forge/status/scape.md. A·M·W OS shows him the picks on the site; he chooses.
+- Scape stays UPCOMING: no "playable" or "out now" wording anywhere.
