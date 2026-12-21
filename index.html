@@ -220,16 +220,19 @@ canvas.scp{object-fit:cover;image-rendering:pixelated}
 .hero>.ffimg{position:absolute;top:0;left:16%;width:88%;height:100%;transition:opacity .9s ease;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(0deg,transparent,#000 26%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 30%)}
 .hero>.ffimg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;image-rendering:pixelated;opacity:.92}
 .hero .gt{display:block;height:auto;margin:18px 0 18px -6px}
-.hero .ff-t{width:520px;filter:drop-shadow(0 0 40px #ff2fb488)}
-.hero .sc-t{width:440px;filter:drop-shadow(0 0 30px #ffd27a66)}
-@media(max-width:640px){.hero>.ffimg{left:0;width:100%;opacity:.55}.hero .ff-t{width:280px}.hero .sc-t{width:240px}}
+.hero .ff-t{width:520px;filter:drop-shadow(0 6px 28px #000000cc) drop-shadow(0 0 40px #ff2fb488)}
+.hero .sc-t{width:440px;filter:drop-shadow(0 6px 28px #000000e6) drop-shadow(0 0 30px #ffd27a66)}
+.hero .gt{margin-left:var(--lo,236px)}
+.tk .art .tki,.place .scene .sci{width:100%;height:100%;display:block;object-fit:cover;image-rendering:pixelated}
+.place .scene .sci{object-position:50% 40%}
+@media(max-width:640px){.hero>.ffimg{left:0;width:100%}.hero>.ffimg img{opacity:.55}.hero .ff-t{width:230px}.hero .sc-t{width:200px}.hero .gt{--lo:96px}}
 </style>
 <div class="stage">
 <div class="row top"><nav><div class="lg beam n"><span>LUC</span><i></i><span>D</span></div>
 <div class="l"><span>Games</span><span>Media</span><span>Studio</span><span>News</span><a class="fl" href="devlogs/">Dev Logs</a></div>
 <div class="r"><a class="sk f cta" href="https://lucid-platform.ashahpeters.workers.dev/?from=lucid"><span>Catalyst</span></a></div></nav></div>
 
-<div class="hero" id="hero"><canvas class="hs-hero scp" data-scp="paintMetro"></canvas><div class="ff-hero ffimg"><img src="assets/img/hero/ff-city.jpg" alt=""></div><div class="hbeam"></div>
+<div class="hero" id="hero"><div class="hs-hero ffimg"><img src="assets/img/hero/scape-kindlewick.webp" alt=""></div><div class="ff-hero ffimg"><img src="assets/img/hero/ff-city.jpg" alt=""></div><div class="hbeam"></div>
 <div class="c s1 on"><div class="chips"><span class="chip">L—002</span><span class="chip">Fighting</span><span class="chip">Platform arena</span></div>
 <img class="gt ff-t" src="assets/img/hero/ff-title.png" alt="Fatal Frenzy"><h1>[Headline for Fatal Frenzy]</h1>
 <div class="b"><span class="sk f" role="button" tabindex="0"><span>Watch trailer</span></span><span class="sk o" role="button" tabindex="0"><span>Wishlist</span></span></div></div>
@@ -240,13 +243,13 @@ canvas.scp{object-fit:cover;image-rendering:pixelated}
 <div class="sig"><img src="assets/img/p20.jpg"><div class="tick"><div class="run"><span>L—001 SCAPE</span><b>■</b><span>L—002 FATAL FRENZY</span><b>■</b><span>L—003 [NEXT WORLD]</span><b>■</b><span>[FILM TITLE]</span><b>■</b><span>L—001 SCAPE</span><b>■</b><span>L—002 FATAL FRENZY</span></div></div></div>
 
 <div class="row"><div class="sh"><h2>Worlds</h2><div class="flt" role="group" aria-label="Platform"><button class="on" data-f="all">All</button><button data-f="pc">PC</button><button data-f="console">Console</button><button data-f="mobile">Mobile</button></div></div>
-<div class="tks"><a class="tk" href="games/scape/" aria-label="Scape project deck" data-p="pc console"><div class="art"><canvas class="scp" data-scp="paintDeepwoods" data-v="shafts" style="object-position:50% 50%"></canvas></div>
+<div class="tks"><a class="tk" href="games/scape/" aria-label="Scape project deck" data-p="pc console"><div class="art"><img class="tki" src="assets/img/hero/scape-haven.jpg" alt="Scape: the Haven"></div>
 <div class="stub"><div class="no">L—001</div><h4>Scape</h4><div class="gn">JRPG · Hack and slash · Pixel art</div><div class="perf"></div><div class="bc"></div></div></a><a class="tk" href="games/fatal-frenzy/" aria-label="Fatal Frenzy project deck" data-p="pc console mobile"><div class="art"><div class="ffsvg" data-ffh="ticket" data-pal="red"></div></div>
 <div class="stub"><div class="no">L—002</div><h4>Fatal Frenzy</h4><div class="gn">Fighting · Platform arena</div><div class="perf"></div><div class="bc"></div></div></a><div class="tk" data-p=""><div class="art"><canvas data-scene="sq" data-opt='{"seed":3,"w":420,"h":500}'></canvas></div>
 <div class="stub"><div class="no">L—003</div><h4>[Next world]</h4><div class="gn">[Genre]</div><div class="perf"></div><div class="bc"></div></div></div><div class="tk" data-p=""><div class="art"><canvas data-scene="sq" data-opt='{"seed":8,"w":420,"h":500,"cols":["#00ff9c","#00e5ff","#ffcc00","#ff2fb4"]}'></canvas></div>
 <div class="stub"><div class="no">L—004</div><h4>[Next world]</h4><div class="gn">[Genre]</div><div class="perf"></div><div class="bc"></div></div></div></div></div>
 
-<div class="row place"><div class="scene scf"><canvas class="scp" data-scp="paintCastle"></canvas></div>
+<div class="row place"><div class="scene scf"><img class="sci" src="assets/img/hero/scape-ranch-night.jpg" alt="Scape: the ranch at night"></div>
 <div class="tx"><div class="chips"><span class="chip">L—001</span><span class="chip">JRPG</span><span class="chip">Hack and slash</span></div><div class="scape">SCAPE</div><h3>[Headline for Scape]</h3><p>[One or two lines on the game: what you do, what it feels like.]</p>
 <div class="b"><span class="sk f" role="button" tabindex="0"><span>Watch trailer</span></span><span class="sk o" role="button" tabindex="0"><span>Wishlist</span></span></div></div></div>
 
