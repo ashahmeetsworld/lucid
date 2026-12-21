@@ -222,7 +222,7 @@
     $('#modal').innerHTML = `<div class="dialog out-dlg fade-in"><div class="out-art" ${hero ? `style="background-image:url('${esc(hero)}')"` : ''}></div>
       <div class="out-in"><div class="wish-k mono">From your wishlist</div><h2 class="out-t">${esc(w.title)} out now</h2>
       <div class="wish-row"><button class="sk f" id="out-play"><span>Play</span></button><button class="link" id="out-later">Later</button></div></div></div>`;
-    const seen = () => api('POST', `/v1/wishlist/${w.game}/seen`).catch(() => {});
+    const seen = () => w.demo ? 0 : api('POST', `/v1/wishlist/${w.game}/seen`).catch(() => {});
     $('#out-later').onclick = () => { closeModal(); seen(); };
     $('#out-play').onclick = () => { closeModal(); seen(); S.game = w.game; go('game');
       setTimeout(() => { const b = document.querySelector(`.detail .hero [data-play="${w.game}"], .detail .hero [data-playnew="${w.game}"]`); if (b) b.click(); }, 250); };
@@ -238,25 +238,28 @@
     if (!C.room) shell(`<div class="page"><h1 class="page-title">Players room</h1><p class="page-sub">Loading…</p></div>`);
     try { C.room = await api('GET', '/v1/admin/room'); } catch (e) { toast(e.message); return; }
     if (S.view !== 'room') return;
-    const r = C.room, f = C.roomShow || 'player', t = r.totals;
-    const rows = r.players.filter(p => f === 'all' || p.kind === f);
+    const r = C.room, f = C.roomShow || 'player', t = r.totals, q = (C.roomQ || '').toLowerCase();
+    const rows = r.players.filter(p => f === 'all' || (f === 'player' ? p.kind === 'player' : f === 'vip' ? p.rank === 'vip' || p.rank === 'moderator' : p.rank === f));
+    const SPOT = { bot: 'Bot', unverified: 'Unverified', verified: 'Verified', vip: 'VIP', moderator: 'Moderator' };
     const when = x => x ? ago(x) : 'never';
     const stat = (n, label, cls = '') => `<div class="rm-stat ${cls}"><b>${n}</b><span class="mono">${label}</span></div>`;
     shell(`<div class="page room">
-      <div class="rm-head"><div><h1 class="cm-title">Players room</h1><p class="page-sub">Only you can see this. Every Lucid ID, real or test, and the audience you own.</p></div>
+      <div class="rm-head"><div><h1 class="cm-title">Players room</h1><p class="page-sub">Only you can see this. Every Lucid ID, players and bots, and the audience you own. Find anyone and set their spot.</p></div>
         ${sk('Brevo list (CSV)', 'f', 'id="rm-csv"')}</div>
-      <div class="rm-stats">${stat(t.real, 'Real players', 'on')}${stat(t.verified, 'Verified emails')}${stat(t.active_week, 'Active this week')}${stat(t.test, 'Test accounts', 'dim')}</div>
+      <div class="rm-stats">${stat(t.real, 'Real players', 'on')}${stat(t.verified, 'Verified')}${stat(t.vip, 'VIP')}${stat(t.test, 'Bots', 'dim')}</div>
       ${(r.wishlists || []).length ? `<div class="rm-wish">${r.wishlists.map(w => `<div class="rm-wl">${icon.wished}<b>${esc(w.title)}</b><span class="mono">${w.players} wishlisted · ${w.email} want emails</span></div>`).join('')}</div>` : ''}
-      <div class="chips">${[['player', 'Real players'], ['test', 'Test accounts'], ['all', 'Everyone']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-show="${k}">${l}</button>`).join('')}</div>
-      <div class="rm-list">${rows.map((p, i) => `<div class="rm-row k-${p.kind}">
+      <div class="rm-find"><input id="rm-q" class="search" type="search" placeholder="Find a player: name, @handle or email" value="${esc(C.roomQ || '')}" autocomplete="off" spellcheck="false"></div>
+      <div class="chips">${[['player', 'All players'], ['unverified', 'Unverified'], ['verified', 'Verified'], ['vip', 'VIP and up'], ['bot', 'Bots'], ['all', 'Everyone']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-show="${k}">${l}</button>`).join('')}</div>
+      <div class="rm-list">${rows.map((p, i) => `<div class="rm-row k-${p.kind}" data-find="${esc([p.display_name, p.handle, p.email].join(' ').toLowerCase())}" ${q && ![p.display_name, p.handle, p.email].join(' ').toLowerCase().includes(q) ? 'hidden' : ''}>
         <span class="mono rm-no">${code('P', r.players.indexOf(p) + 1)}</span><div class="me-dot">${initial(p)}</div>
-        <div class="pl-main"><div class="pl-name">${esc(p.display_name)} <span class="mono dim">@${esc(p.handle)}</span> ${p.kind === 'test' ? '<span class="rm-tag">Test</span>' : ''}</div>
-          <div class="pl-sub">${esc(p.email || '')} · ${p.verified ? '<span class="ok-t">verified</span>' : 'not verified'} · ${esc(p.doors.join(' + ') || 'no door')} · joined ${esc(monthYear(p.joined))} · seen ${esc(when(p.last_seen))}</div></div>
+        <div class="pl-main"><div class="pl-name">${esc(p.display_name)} <span class="mono dim">@${esc(p.handle)}</span> <span class="rm-tag s-${p.rank}">${SPOT[p.rank]}</span></div>
+          <div class="pl-sub">${esc(p.email || '')} · ${esc(p.doors.join(' + ') || 'no door')} · joined ${esc(monthYear(p.joined))} · seen ${esc(when(p.last_seen))}</div></div>
         <div class="rm-nums"><span><b>${Number(p.points || 0).toLocaleString('en-AU')}</b> points</span><span><b>${p.hours}</b> h</span><span><b>${p.achievements}</b> ach</span><span><b>${p.medals}</b> medal${p.medals === 1 ? '' : 's'}</span></div>
-        <button class="btn btn-quiet" data-kind="${esc(p.handle)}|${p.kind === 'test' ? 'player' : 'test'}">${p.kind === 'test' ? 'Mark real' : 'Mark test'}</button></div>`).join('') || '<p class="empty">Nobody here yet.</p>'}</div>
-      <p class="dim rm-foot">Test accounts never show in Community. Every account is in the nightly backup (3:17am). The Brevo list holds real players only; update choices arrive with sign-up verification.</p></div>`);
+        ${p.rank === 'moderator' ? '<span class="rm-spots mono dim">Moderator</span>' : `<div class="rm-spots" role="group" aria-label="Spot for @${esc(p.handle)}">${['bot', 'unverified', 'verified', 'vip'].map(k => `<button class="rm-spot ${p.rank === k ? 'on' : ''}" data-spot="${esc(p.handle)}|${k}">${SPOT[k]}</button>`).join('')}</div>`}</div>`).join('') || '<p class="empty">Nobody here yet.</p>'}</div>
+      <p class="dim rm-foot">Bots never show in Community. Every account is in the nightly backup (3:17am). The Brevo list holds real players only; update choices arrive with sign-up verification.</p></div>`);
     app.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { C.roomShow = b.dataset.show; renderRoom(); });
-    app.querySelectorAll('[data-kind]').forEach(b => b.onclick = async () => { const [h, k] = b.dataset.kind.split('|'); try { C.room = await api('POST', `/v1/admin/room/${encodeURIComponent(h)}/kind`, { kind: k }); toast(`@${h} marked ${k === 'test' ? 'test' : 'real'}.`); renderRoom(); } catch (e) { toast(e.message); } });
+    app.querySelectorAll('[data-spot]').forEach(b => b.onclick = async () => { const [h, k] = b.dataset.spot.split('|'); if (b.classList.contains('on')) return; try { C.room = await api('POST', `/v1/admin/room/${encodeURIComponent(h)}/rank`, { rank: k }); toast(`@${h} is now ${SPOT[k]}.`); renderRoom(); } catch (e) { toast(e.message); } });
+    $('#rm-q').oninput = e => { C.roomQ = e.target.value; const v = C.roomQ.toLowerCase(); app.querySelectorAll('.rm-row').forEach(x => { x.hidden = !!v && !x.dataset.find.includes(v); }); };
     $('#rm-csv').onclick = async () => {
       try { const { csv, rows } = await api('GET', '/v1/admin/audience'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `lucid-audience-${new Date().toLocaleDateString('en-CA')}.csv`; a.click(); toast(`Brevo list downloaded: ${rows} real player${rows === 1 ? '' : 's'}.`); } catch (e) { toast(e.message); }
     };
@@ -331,7 +334,8 @@
   }
   function entered() {
     loadMedals().catch(() => {});
-    loadWish().then(() => { const w = sessionStorage.getItem('lucid.wish'); if (w) { sessionStorage.removeItem('lucid.wish'); if (S.games.some(g => g.id === w && g.release === 'upcoming')) askWish(w); } else if ((C.outNow || []).length && S.games.some(g => g.id === C.outNow[0].game)) outNow(C.outNow[0]); else if (S.view === 'library' || S.view === 'game') render(); });
+    loadWish().then(() => { const w = sessionStorage.getItem('lucid.wish'); if (w) { sessionStorage.removeItem('lucid.wish'); if (S.games.some(g => g.id === w && g.release === 'upcoming')) askWish(w); } else if ((C.outNow || []).length && S.games.some(g => g.id === C.outNow[0].game)) outNow(C.outNow[0]);
+      else if (acc().rank === 'vip' && S.games.some(g => g.release === 'upcoming')) { const g = S.games.find(x => x.release === 'upcoming'); outNow({ game: g.id, title: g.title, demo: true }); } /* his 21 Dec: VIPs see it on every open for now, to feel the mechanism */ else if (S.view === 'library' || S.view === 'game') render(); });
     call('me').then(r => { const had = JSON.stringify((S.user || {}).access); S.user = r.user; if (JSON.stringify(r.user.access) !== had) render(); }).catch(() => {});
     if (C.newCode) { const code = C.newCode; C.newCode = null; showRecovery(code); return; }
     if (C.afterEnter) { const f = C.afterEnter; C.afterEnter = null; f(); return; }

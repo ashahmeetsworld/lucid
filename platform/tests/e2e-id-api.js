@@ -60,6 +60,15 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   r = await call('GET', '/v1/admin/room', null, A.token); check('owner sees the Players room with real and test totals', r.status === 200 && r.j.players.some(p => p.handle === A.user.handle && p.kind === 'test') && typeof r.j.totals.real === 'number', JSON.stringify(r.j.totals));
   r = await call('POST', '/v1/admin/room/' + B.user.handle + '/kind', { kind: 'player' }, A.token); check('owner can mark an account real', r.status === 200 && r.j.players.find(p => p.handle === B.user.handle).kind === 'player');
   r = await call('GET', '/v1/admin/audience', null, A.token); check('Brevo list holds real players only, EMAIL first', r.status === 200 && r.j.csv.startsWith('EMAIL,LUCID_HANDLE') && r.j.csv.includes(B.user.handle) && !r.j.csv.includes(A.user.handle) && r.j.csv.includes('LUCID_WISHLIST_EMAILS') && /,scape\n/.test(r.j.csv), r.j.rows + ' rows');
+  r = await call('POST', '/v1/admin/room/' + B.user.handle + '/rank', { rank: 'unverified' }, A.token); check('owner sets a player Unverified', r.status === 200 && r.j.players.find(p => p.handle === B.user.handle).rank === 'unverified');
+  r = await call('GET', '/v1/me', null, B.token); check('...and their access follows (play only)', r.j.user.access.rank === 'unverified' && !r.j.user.access.store);
+  r = await call('POST', '/v1/admin/room/' + B.user.handle + '/rank', { rank: 'vip' }, A.token); check('owner sets VIP', r.j.players.find(p => p.handle === B.user.handle).rank === 'vip');
+  r = await call('GET', '/v1/me', null, B.token); check('...VIP gets Community + Store', r.j.user.access.rank === 'vip' && r.j.user.access.store && r.j.user.access.community);
+  r = await call('POST', '/v1/admin/room/' + B.user.handle + '/rank', { rank: 'verified' }, A.token); check('owner sets Verified (VIP taken off)', r.j.players.find(p => p.handle === B.user.handle).rank === 'verified');
+  r = await call('POST', '/v1/admin/room/' + A.user.handle + '/rank', { rank: 'bot' }, A.token); check('the Moderator keeps their spot', r.status === 409);
+  r = await call('POST', '/v1/admin/room/' + A.user.handle + '/rank', { rank: 'vip' }, B.token); check('only the Moderator can set spots', r.status === 404);
+  r = await call('POST', '/v1/admin/room/' + B.user.handle + '/rank', { rank: 'bot' }, A.token); check('owner sets Bot', r.j.players.find(p => p.handle === B.user.handle).rank === 'bot');
+  r = await call('POST', '/v1/admin/room/' + B.user.handle + '/rank', { rank: 'vip' }, A.token);
   r = await call('POST', '/v1/admin/room/' + B.user.handle + '/kind', { kind: 'test' }, A.token); check('…and back to test', r.j.players.find(p => p.handle === B.user.handle).kind === 'test');
   r = await call('POST', '/v1/id/apps/catalyst/roles', { handle: B.user.handle, role: 'store' }, A.token); check('owner grants store access to a friend', r.status === 200);
   r = await call('GET', '/v1/store', null, B.token); check('friend now sees the store', r.status === 200);

@@ -38,6 +38,10 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   await w.screenshot({ path: OUT + '/ui-0-locked.png' });
   d1(`INSERT OR IGNORE INTO app_roles (user_id,app,role,granted_by,created_at) VALUES ('${uid0}','catalyst','vip','setup',0)`);
   await w.reload(); await w.waitForSelector('.tiles'); await sleep(1500);
+  check('VIP: "SCAPE OUT NOW" comes up on every open (his 21 Dec, for now)', !!(await w.$('.out-t')) && (await w.textContent('.out-t')).toLowerCase().includes('scape out now'));
+  await w.click('#out-later'); await sleep(300);
+  await w.reload(); await w.waitForSelector('.tiles'); await sleep(1500);
+  check('...and again on the next open', !!(await w.$('.out-t'))); await w.click('#out-later'); await sleep(300);
   check('VIP: Community and Store open', !(await w.$('.rail .nav.locked')) && !!(await w.$('.rail [data-go="store"]')));
   await w.click('.rail [data-go="community"]'); await w.waitForSelector('.cm-hero'); await sleep(500);
   check('Community hub shows the promo banner, events and players', (await w.$$('.cm-events .tk')).length >= 1 && !!(await w.$('#p-q')));
@@ -76,6 +80,14 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   await w.click('.rail [data-go="room"]'); await w.waitForSelector('.rm-row', { timeout: 8000 });
   check('owner opens the Players room: totals, real vs test, Brevo list button', (await w.$$('.rm-stat')).length === 4 && !!(await w.$('#rm-csv')) && (await w.textContent('.page')).includes('Players room'));
   await w.click('[data-show="all"]'); await w.waitForTimeout(600); await w.screenshot({ path: OUT + '/ui-6b-players-room.png' });
+  check('every row has Bot / Unverified / Verified / VIP, the Moderator row does not', (await w.$$('.rm-row .rm-spot')).length >= 4 && (await w.textContent('.page')).includes('Moderator'));
+  const anyHandle = await w.$eval('.rm-row:not(:has(span.rm-spots)) .pl-name .dim', e => e.textContent.slice(1));
+  await w.fill('#rm-q', anyHandle); await sleep(300);
+  check('find a player narrows the list', (await w.$$('.rm-row:not([hidden])')).length >= 1 && (await w.$$('.rm-row:not([hidden])')).length < (await w.$$('.rm-row')).length);
+  await w.click(`.rm-row:not([hidden]) [data-spot="${anyHandle}|vip"]`); await sleep(900);
+  check('click VIP sets their spot', !!(await w.$(`.rm-row:not([hidden]) [data-spot="${anyHandle}|vip"].on`)));
+  await w.screenshot({ path: OUT + '/ui-6c-room-spot.png' });
+  await w.click(`.rm-row:not([hidden]) [data-spot="${anyHandle}|bot"]`); await sleep(900);
   await w.goto(API + '/?app=zeitgeist-hub&return=' + encodeURIComponent('https://hub.example.test/auth/lucid'));
   await w.waitForSelector('#ho-go', { timeout: 20000 }); await sleep(300); await w.screenshot({ path: OUT + '/ui-7-handoff.png' });
   const got2 = new Promise(r => w.on('request', q => { if (q.url().startsWith('https://hub.example.test')) r(q.url()); }));

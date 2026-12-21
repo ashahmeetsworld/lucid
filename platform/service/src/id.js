@@ -294,11 +294,13 @@ async function gameAward(req, env, s, gameId, slug) {
 // Verified (basic: play; Community opens 15 Jan 2027; Store + Arcade "coming soon"), Unverified (play only, never Community or Store).
 // Verification is not switched on yet (needs the sender domain): until VERIFY_ON=1, every account counts as verified.
 const COMMUNITY_OPENS = Date.parse('2027-01-15T00:00:00+11:00');
+// one rule for every place a rank is shown: the Moderator's hand-set spot wins, otherwise verification decides
+const isVerified = (env, u) => u.verified_set === 0 || u.verified_set === 1 ? u.verified_set === 1 : (env.VERIFY_ON !== '1' || !!u.email_verified);
+const rankOf = (env, roles, u) => roles.includes('owner') ? 'moderator' : roles.some(r => r === 'vip' || r === 'admin') ? 'vip' : isVerified(env, u) ? 'verified' : 'unverified';
 export async function accessOf(env, userId, roles) {
   roles = roles || await catalystRoles(env, userId);
-  const u = await env.DB.prepare('SELECT email_verified FROM users WHERE id=?').bind(userId).first();
-  const verified = env.VERIFY_ON !== '1' || !!(u && u.email_verified);
-  const rank = roles.includes('owner') ? 'moderator' : roles.some(r => r === 'vip' || r === 'admin') ? 'vip' : verified ? 'verified' : 'unverified';
+  const u = await env.DB.prepare('SELECT email_verified, verified_set FROM users WHERE id=?').bind(userId).first();
+  const rank = rankOf(env, roles, u || {});
   const vipUp = rank === 'moderator' || rank === 'vip';
   return { rank, community: vipUp || (rank === 'verified' && now() >= COMMUNITY_OPENS), store: vipUp, room: rank === 'moderator', community_opens: COMMUNITY_OPENS };
 }
@@ -366,7 +368,8 @@ async function unwish(env, s, gameId) { await env.DB.prepare('DELETE FROM wishli
 
 // ---------- Players room (his 21 Dec): his private source of truth for real vs test accounts + the owned audience ----------
 const isOwnerOf = async (env, s) => (await catalystRoles(env, s.user_id)).includes('owner');
-const ROOM_SQL = `SELECT u.id, u.kind, u.handle, u.display_name, u.email, u.email_verified, u.created_at, ${POINTS_SQL} AS points,
+const ROOM_SQL = `SELECT u.id, u.kind, u.handle, u.display_name, u.email, u.email_verified, u.verified_set, u.created_at, ${POINTS_SQL} AS points,
+      (SELECT GROUP_CONCAT(role) FROM app_roles ar WHERE ar.user_id=u.id AND ar.app='catalyst') AS roles,
       (SELECT MAX(last_seen) FROM devices d WHERE d.user_id=u.id) AS last_seen,
       (SELECT COUNT(*) FROM devices d WHERE d.user_id=u.id) AS devices,
       (SELECT GROUP_CONCAT(provider) FROM auth_links a WHERE a.user_id=u.id) AS doors, u.pw_hash != '' AS has_pw,
@@ -377,15 +380,15 @@ const ROOM_SQL = `SELECT u.id, u.kind, u.handle, u.display_name, u.email, u.emai
       (SELECT GROUP_CONCAT(game_id) FROM library l WHERE l.user_id=u.id AND l.play_seconds>0) AS worlds,
       (SELECT GROUP_CONCAT(game_id) FROM wishlist w WHERE w.user_id=u.id AND w.email_ok=1) AS wish_mail
     FROM users u ORDER BY u.created_at`;
-const roomRow = r => ({ kind: r.kind, handle: r.handle, display_name: r.display_name, email: r.email, verified: !!r.email_verified, joined: r.created_at,
+const roomRow = env => r => ({ kind: r.kind, rank: (r.roles || '').split(',').includes('owner') ? 'moderator' : r.kind === 'test' ? 'bot' : rankOf(env, r.roles ? r.roles.split(',') : [], r), handle: r.handle, display_name: r.display_name, email: r.email, verified: !!r.email_verified, joined: r.created_at,
   last_seen: r.last_seen, devices: r.devices, doors: [r.has_pw ? 'email' : '', ...(r.doors ? r.doors.split(',') : [])].filter(Boolean),
   achievements: r.achievements, medals: r.medals, hours: Math.round(r.secs / 360) / 10, last_played: r.last_played, worlds: r.worlds ? r.worlds.split(',') : [], wish_mail: r.wish_mail ? r.wish_mail.split(',') : [], points: r.points });
 async function room(env, s) {
   if (!(await isOwnerOf(env, s))) return fail(404, 'not_found', 'No such route.');
-  const rows = (await env.DB.prepare(ROOM_SQL).all()).results.map(roomRow);
+  const rows = (await env.DB.prepare(ROOM_SQL).all()).results.map(roomRow(env));
   const week = now() - 7 * 864e5, real = rows.filter(r => r.kind === 'player');
   const wl = (await env.DB.prepare("SELECT g.title, COUNT(*) AS n, SUM(w.email_ok) AS mail FROM wishlist w JOIN games g ON g.id=w.game_id JOIN users u ON u.id=w.user_id WHERE u.kind='player' GROUP BY w.game_id ORDER BY n DESC").all()).results;
-  return json({ wishlists: wl.map(x => ({ title: x.title, players: x.n, email: x.mail || 0 })), players: rows, totals: { real: real.length, test: rows.length - real.length, verified: real.filter(r => r.verified).length, active_week: real.filter(r => r.last_seen && r.last_seen > week).length } });
+  return json({ wishlists: wl.map(x => ({ title: x.title, players: x.n, email: x.mail || 0 })), players: rows, totals: { real: real.length, test: rows.length - real.length, verified: real.filter(r => r.rank !== 'unverified').length, vip: real.filter(r => r.rank === 'vip').length, active_week: real.filter(r => r.last_seen && r.last_seen > week).length } });
 }
 async function roomKind(req, env, s, handle) {
   if (!(await isOwnerOf(env, s))) return fail(404, 'not_found', 'No such route.');
@@ -396,14 +399,31 @@ async function roomKind(req, env, s, handle) {
     env.DB.prepare('INSERT INTO role_log (at,actor,user_id,app,role,action) VALUES (?,?,?,?,?,?)').bind(now(), s.user_id, u.id, 'catalyst', 'kind:' + kind, 'set')]);
   return room(env, s);
 }
+// his 21 Dec: find anyone and set their spot: Bot, Unverified, Verified or VIP (Moderator is his alone and can't be set here)
+const SPOTS = ['bot', 'unverified', 'verified', 'vip'];
+async function roomRank(req, env, s, handle) {
+  if (!(await isOwnerOf(env, s))) return fail(404, 'not_found', 'No such route.');
+  const b = await req.json().catch(() => ({})); const spot = String(b.rank || '');
+  if (!SPOTS.includes(spot)) return fail(400, 'bad_rank', 'Pick Bot, Unverified, Verified or VIP.');
+  const u = await env.DB.prepare('SELECT id FROM users WHERE lower(handle)=lower(?)').bind(handle).first();
+  if (!u) return fail(404, 'no_player', 'No player with that name.');
+  if ((await catalystRoles(env, u.id)).includes('owner')) return fail(409, 'moderator', 'The Moderator keeps their spot.');
+  const log = (role, action) => env.DB.prepare('INSERT INTO role_log (at,actor,user_id,app,role,action) VALUES (?,?,?,?,?,?)').bind(now(), s.user_id, u.id, 'catalyst', role, action);
+  const st = [env.DB.prepare('UPDATE users SET kind=?, verified_set=? WHERE id=?').bind(spot === 'bot' ? 'test' : 'player', spot === 'unverified' ? 0 : spot === 'bot' ? null : 1, u.id),
+    spot === 'vip' ? env.DB.prepare('INSERT OR IGNORE INTO app_roles (user_id,app,role,granted_by,created_at) VALUES (?,?,?,?,?)').bind(u.id, 'catalyst', 'vip', s.user_id, now())
+                   : env.DB.prepare("DELETE FROM app_roles WHERE user_id=? AND app='catalyst' AND role='vip'").bind(u.id),
+    log('rank:' + spot, 'set')];
+  await env.DB.batch(st);
+  return room(env, s);
+}
 // Brevo import file: real players only, one row each, attributes named for Brevo (EMAIL first). Opt-in choices come with verification.
 async function audienceCsv(env, s) {
   if (!(await isOwnerOf(env, s))) return fail(404, 'not_found', 'No such route.');
-  const rows = (await env.DB.prepare(ROOM_SQL).all()).results.map(roomRow).filter(r => r.kind === 'player' && r.email);
+  const rows = (await env.DB.prepare(ROOM_SQL).all()).results.map(roomRow(env)).filter(r => r.kind === 'player' && r.email);
   const day = t => t ? new Date(t).toISOString().slice(0, 10) : '';
   const q = v => { const x = String(v == null ? '' : v); return /[",\n;]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
   const head = ['EMAIL', 'LUCID_HANDLE', 'LUCID_JOINED', 'LUCID_VERIFIED', 'LUCID_DOOR', 'LUCID_POINTS', 'LUCID_HOURS', 'LUCID_WORLDS', 'LUCID_ACHIEVEMENTS', 'LUCID_MEDALS', 'LUCID_LAST_PLAYED', 'LUCID_WISHLIST_EMAILS'];
-  const lines = [head.join(',')].concat(rows.map(r => [r.email, r.handle, day(r.joined), r.verified ? 'yes' : 'no', r.doors.join('+'), r.points, r.hours, r.worlds.join('+'), r.achievements, r.medals, day(r.last_played), r.wish_mail.join('+')].map(q).join(',')));
+  const lines = [head.join(',')].concat(rows.map(r => [r.email, r.handle, day(r.joined), r.rank === 'unverified' ? 'no' : 'yes', r.doors.join('+'), r.points, r.hours, r.worlds.join('+'), r.achievements, r.medals, day(r.last_played), r.wish_mail.join('+')].map(q).join(',')));
   return json({ rows: rows.length, csv: lines.join('\n') + '\n' });
 }
 
@@ -513,6 +533,7 @@ export async function signedInRoute(req, env, s, p, m, url) {
   if ((m === 'POST' || m === 'DELETE') && (r = p.match(/^\/v1\/wishlist\/([a-z0-9-]{2,40})$/))) return m === 'POST' ? wish(req, env, s, r[1]) : unwish(env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/room') return room(env, s);
   if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/kind$/))) return roomKind(req, env, s, r[1]);
+  if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/rank$/))) return roomRank(req, env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/audience') return audienceCsv(env, s);
   if (m === 'GET' && p === '/v1/admin/backups') return backups(env, s);
   if (m === 'POST' && p === '/v1/admin/backups/now') { if (!canManage(await catalystRoles(env, s.user_id))) return fail(403, 'not_allowed', 'Catalyst admins only.'); return json(await backup(env)); }
