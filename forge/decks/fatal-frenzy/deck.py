@@ -1,6 +1,6 @@
 import sys; import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','tools'))
 from base import brush, page
-V='v2.2'
+V='v2.3'
 CH={'I':('Value','#3df0ff'),'II':('Product','#ff2fb4'),'III':('World','#a66bff'),'IV':('Strategy','#ffc83d')}
 CSS='''
 :root{--ink:#06040b;--cream:#f4eee0;--pink:#ff2fb4;--cy:#3df0ff;--vio:#a66bff;--gold:#ffc83d;--lime:#c8ff3d;--red:#f0123f;--mut:#a9a2c0}
@@ -88,13 +88,47 @@ q='''<div style="left:560px;top:250px;width:800px;height:680px;border-left:3px s
 <div style="left:690px;top:430px;width:26px;height:26px;border-radius:50%;background:#a9a2c0"></div><div class="l" style="left:620px;top:470px;width:320px;font-size:24px;color:#a9a2c0">roster clones</div>
 <div style="left:690px;top:740px;width:26px;height:26px;border-radius:50%;background:#ff4d6d"></div><div class="l" style="left:620px;top:780px;width:320px;font-size:24px;color:#ff8da1">slop, noise, brainrot</div>'''
 P('The quadrant',h('Where it sits')+q,'I')
+# DRAFT by Fatal Frenzy project, 21 Dec 2026 (from his game philosophies v1.0, section 10)
+chain=['Depth','Mastery','Expression','Identity','Attachment','Culture']
+cs=''
+for i,t in enumerate(chain):
+    x=110+i*290; y=760-i*84
+    cs+=f'<div style="left:{x}px;top:{y}px;width:270px;height:{1000-y-90}px;background:linear-gradient(180deg,#3df0ff40,#3df0ff00);border-top:6px solid var(--c)"></div><div class="big" style="left:{x+18}px;top:{y+26}px;font-size:{29 if len(t)>9 else 38}px;color:#fff">{t}</div>'
+    if i<5: cs+=f'<div class="big" style="left:{x+250}px;top:{y-58}px;font-size:40px;color:var(--c)">›</div>'
+P('Depth becomes culture',h('Depth becomes culture')+cs+'<div class="l" style="left:110px;top:290px;width:820px">Not the biggest platform fighter. <b>The most recognisable one.</b> Each step feeds the next, and the last one gives the game a life of its own.</div>','I')
+
 
 # ---------- THE GAME
 divider('II','The fighter itself: how a match plays, and why you want one more.')
+vc=[('The bite of a fighter','#3df0ff',560,470),('The chaos of a party','#ff2fb4',860,470),('The soul of a cult art piece','#a66bff',710,730)]
+v=''.join(f'<div style="left:{x-250}px;top:{y-250}px;width:500px;height:500px;border-radius:50%;border:4px solid {c};background:radial-gradient(circle,{c}38,{c}10 70%);mix-blend-mode:screen"></div>' for t,c,x,y in vc)
+lab=[('The bite of','a fighter','#3df0ff',470,400),('The chaos of','a party','#ff2fb4',950,400),('The soul of a','cult art piece','#a66bff',710,850)]
+v+=''.join(f'<div style="left:{x-130}px;top:{y-40}px;width:260px;text-align:center"><div class="l" style="position:static;font-size:28px">{a}</div><div class="big" style="position:static;font-size:34px;color:{c};margin-top:6px">{b}</div></div>' for a,b,c,x,y in lab)
+v+='<img src="img/title.png" style="left:600px;top:520px;width:220px;filter:drop-shadow(0 0 18px #000)">'
+P('Three games in one',h('Fighter. Party. Cult art.')+v+'''<div class="l" style="left:1290px;top:400px;width:520px">Real fighting-game satisfaction, party-game chaos and a look you know in two seconds, all at once.</div>
+<div class="l" style="left:1290px;top:680px;width:520px;font-weight:800;color:#fff">Not just a good fighter. One people get obsessed with.</div>''','II')
+
 P('The match',f'''<img src="img/match.jpg" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:.9">
 <div style="inset:0;background:linear-gradient(180deg,#06040bee 0%,#06040b55 35%,#06040b00 60%,#06040bdd 100%)"></div>
-{h('Knock them into the glow')}
-<div class="l" style="left:110px;top:900px;width:1700px">Two to four fighters on the rooftops. Hits raise your percent. Fly far enough and the abyss takes you.</div>''','II')
+<div class="h" style="font-size:84px">Knock them into the glow</div>
+<div class="l" style="left:110px;top:900px;width:1700px">Two to four fighters over the abyss. Hits drain the bar, a broken fighter flies, and the abyss takes them.</div>''','II')
+
+import random as _r
+rr=_r.Random(4)
+rnd_dots=''.join(f'<div style="left:{150+rr.random()*700}px;top:{330+rr.random()*400}px;width:16px;height:16px;border-radius:50%;background:#ffffff55"></div>' for _ in range(34))
+cx,cy=1400,500
+em=''
+for k in range(14):
+    import math
+    a=k/14*6.283+0.2; r1=60; r2=140+((k*37)%5)*30
+    x1,y1=cx+r1*math.cos(a),cy+r1*math.sin(a); x2,y2=cx+r2*math.cos(a),cy+r2*math.sin(a)
+    em+=f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="#ff2fb4" stroke-width="5"/><circle cx="{x2:.0f}" cy="{y2:.0f}" r="10" fill="#fff"/>'
+em=f'<svg style="left:0;top:0" width="1920" height="1080">{em}<circle cx="{cx}" cy="{cy}" r="34" fill="#ff2fb4"/></svg>'
+P('Chaos, never random',h('Chaos, never random')+rnd_dots+em+'''
+<div class="big" style="left:110px;top:770px;font-size:52px;color:#ffffffaa">Random</div><div class="l" style="left:110px;top:840px;width:760px">Takes the choice away from you.</div>
+<div class="big" style="left:1010px;top:770px;font-size:52px;color:var(--c)">Emergent</div><div class="l" style="left:1010px;top:840px;width:800px">Gives your choice somewhere wild to go.</div>
+<div style="left:960px;top:300px;width:3px;height:600px;background:#ffffff22"></div>
+<div class="l" style="left:110px;top:950px;width:1700px;font-weight:800;color:#fff">Survive absolute chaos while becoming more and more dangerous.</div>''','II')
 
 tri=[('Hunters','get in your face',960,300,'#ff2fb4','rushdown'),('Holders','own the space',560,800,'#3df0ff','anchor'),('Twisters','bend the fight',1360,800,'#a66bff','hexer')]
 t='<svg style="left:0;top:0" width="1920" height="1080"><polygon points="960,420 640,800 1280,800" fill="none" stroke="#ffffff44" stroke-width="3" stroke-dasharray="10 10"/></svg>'
@@ -113,7 +147,7 @@ P('Frenzy',f'''{h('Fill it. Break the city.')}
 <div style="left:110px;top:420px;width:1100px;height:80px;border:4px solid #fff;transform:skewX(-14deg)"></div>
 <div style="left:118px;top:428px;width:1084px;height:64px;transform:skewX(-14deg);background:linear-gradient(90deg,#3df0ff,#4d8cff 30%,#a66bff 55%,#ff2fb4 80%,#ffc83d)"></div>
 <div class="big" style="left:1260px;top:390px;font-size:130px;color:#fff;text-shadow:6px 6px 0 var(--c)">TAB</div>
-<div class="l" style="left:110px;top:580px;width:820px">Land hits and the meter fills. Hit Tab and your fighter frenzies: a new state, a new rhythm.</div>
+<div class="l" style="left:110px;top:580px;width:820px">Take hits and the meter fills faster. Hit Tab and your fighter frenzies: a new state, a new rhythm.</div>
 <div class="l" style="left:1000px;top:580px;width:810px">The arena answers. Every fighter shakes the whole map their own way: lightning on the floor, the lights going out, gravity flipping.</div>''','II')
 
 P('The X-RAY',f'''<div style="inset:0;background:#f0123f"></div>
@@ -124,17 +158,51 @@ P('The X-RAY',f'''<div style="inset:0;background:#f0123f"></div>
 <div class="l" style="left:1180px;top:640px;width:640px;color:#fff;font-size:36px;font-weight:600">Frenzy, then a finisher on a broken fighter. The screen cuts in, the bones flash, the room loses it.</div>
 <div class="l" style="left:1180px;top:900px;width:640px;color:#06040b;font-weight:800;font-size:30px">No gore. Just the flash.</div>''','II')
 
+shouts=[('HOW DID YOU SURVIVE THAT?',60,110,290,-3,'#fff'),('RUN THAT BACK.',112,260,400,-5,'#ff2fb4'),('DID YOU SEE THAT?',60,820,610,3,'#fff'),('I&#8217;M NOT LOSING TO YOU AGAIN.',50,110,750,-2,'#3df0ff')]
+sh=''.join(f'<div class="big" style="left:{x}px;top:{y}px;font-size:{s}px;color:{c};transform:rotate({r}deg);text-shadow:6px 6px 0 #000;white-space:nowrap">{t}</div>' for t,s,x,y,r,c in shouts)
+P('Every match is an event',f'''<img src="img/clash.jpg" style="inset:0;width:1920px;height:1080px;object-fit:cover;opacity:.42">
+<div style="inset:0;background:linear-gradient(180deg,#06040bee 0%,#06040b66 30%,#06040b88 70%,#06040bf0 100%)"></div>
+{h('Every match is an event')}{sh}
+<div class="l" style="left:110px;top:900px;width:1700px">Comebacks, finishers cut off mid-swing, one player nobody can put away. The best fights are the ones the room makes together.</div>''','II')
+
 P('Easy to start, deep to master',h('Mash today. Master for years.')+'''
 <svg style="left:110px;top:330px" width="1700" height="520"><path d="M0,500 C300,480 420,120 900,90 S1500,40 1700,20" fill="none" stroke="#ff2fb4" stroke-width="8"/><path d="M0,500 L1700,500" stroke="#ffffff44" stroke-width="3"/></svg>
 <img src="img/f-rocket.png" class="px" style="left:120px;top:690px;height:120px"><div class="card" style="left:420px;top:640px;width:520px"><div class="big" style="font-size:38px;color:#fff">Day one</div><div class="l" style="margin-top:16px;font-size:29px">Buttons do something loud and fun. A first-timer still lands a frenzy.</div></div>
 <img src="img/f-assassin.png" class="px" style="left:1690px;top:380px;height:170px"><div class="card" style="left:1080px;top:470px;width:560px"><div class="big" style="font-size:38px;color:#fff">Year two</div><div class="l" style="margin-top:16px;font-size:29px">Spacing, recovery, matchups. The better player wins, every time.</div></div>''','II')
+
+P('The five-minute test',h('Five minutes. Then five hours.')+'''
+<div class="big" style="left:110px;top:330px;font-size:300px;color:#fff;text-shadow:12px 12px 0 var(--c)">5<span style="font-size:120px"> MIN</span></div>
+<div class="l" style="left:120px;top:680px;width:700px">An incredible time on the very first go.</div>
+<div class="big" style="left:860px;top:440px;font-size:120px;color:var(--c)">›</div>
+<div class="big" style="left:1040px;top:330px;font-size:300px;color:#fff;text-shadow:12px 12px 0 #a66bff">5<span style="font-size:120px"> HRS</span></div>
+<div class="l" style="left:1050px;top:680px;width:760px">Spent trying to get better, and wanting more.</div>
+<div class="l" style="left:110px;top:900px;width:1700px;font-weight:800;color:#fff">The standard every build is held to.</div>''','II')
+
+tags=[('Your main',560,300),('Your game plan',1360,300),('Your combos',480,620),('Your style',1440,620),('Your rivals',960,820)]
+tg=''.join(f'<div class="card" style="left:{x-170}px;top:{y}px;width:340px;text-align:center;padding:22px 20px"><div class="big" style="font-size:36px;color:#fff">{t}</div></div>' for t,x,y in tags)
+P('Play it your way',h('Your own way to play')+'''<div style="left:760px;top:330px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,#3df0ff55,transparent 70%)"></div>
+<img src="img/f-assassin.png" class="px" style="left:960px;top:740px;transform:translate(-50%,-100%);height:380px;filter:drop-shadow(0 0 20px #3df0ff)">'''+tg+'''
+<div class="l" style="left:110px;top:950px;width:1700px">Nobody just learns Fatal Frenzy. They grow their own way of playing it.</div>''','II')
+
+pairs=[('Chaos','with structure'),('Easy in','never shallow'),('Spectacle','with purpose'),('Expression','through mechanics'),('Competition','never stale'),('Depth','never clutter'),('Personality','in every detail')]
+pt=''
+for i,(a,b) in enumerate(pairs):
+    row=i//4; col=i%4
+    x=(110+col*430) if row==0 else (325+col*430)
+    y=330 if row==0 else 560
+    pt+=f'<div class="card" style="left:{x}px;top:{y}px;width:400px;height:190px"><div class="big" style="font-size:32px;color:#fff">{a}</div><div class="big" style="font-size:30px;color:var(--c);margin-top:16px">{b}</div></div>'
+P('Seven pairs',h('Seven pairs')+pt+'<div class="l" style="left:110px;top:830px;width:1700px">Every call has to make the match stronger.</div>','II')
+
+lines=[('Spectacle never costs readability.','Even at full frenzy, you can read the fight.'),('Easy never costs depth.','Mashing is fun. On hard it is never the best plan.'),('More never beats better.','Fewer outstanding fighters and arenas, never many average ones.')]
+ln=''.join(f'<div style="left:110px;top:{340+i*200}px;width:1700px;height:8px;background:#f0123f;box-shadow:0 0 24px #f0123f"></div><div class="big" style="left:110px;top:{366+i*200}px;font-size:52px;color:#fff">{a}</div><div class="l" style="left:110px;top:{432+i*200}px;width:1700px;font-size:30px">{b}</div>' for i,(a,b) in enumerate(lines))
+P('Three lines',h('Three lines we never cross')+ln,'II')
 
 steps=[('Brief','in progress',1),('Toy','0.2.11 · nine in',1),('First playable','one match + rematch',0),('Vertical slice','10 minutes, real look',0),('MVP','5 new players, 3 ask again',0)]
 st=''
 for i,(n,d,on) in enumerate(steps):
     x=110+i*350
     st+=f'<div style="left:{x}px;top:520px;width:60px;height:60px;border-radius:50%;{"background:var(--c);box-shadow:0 0 40px var(--c)" if on else "border:4px dashed #ffffff88"}"></div><div class="big" style="left:{x}px;top:620px;width:320px;font-size:38px;color:#fff">{n}</div><div class="l" style="left:{x}px;top:680px;width:320px;font-size:27px">{d}</div>'
-P('Where it stands',h('Where it stands')+'<div style="left:140px;top:548px;width:1420px;height:4px;background:linear-gradient(90deg,var(--c) 22%,#ffffff33 26%)"></div>'+st+'<div class="l" style="left:110px;top:880px;width:1700px;color:var(--mut)">Read live from the game\'s own record in the studio store. QA on the roster: 3.0 of 5, with the six open questions to answer next.</div>','II')
+P('Where it stands',h('Where it stands')+'<div style="left:140px;top:548px;width:1420px;height:4px;background:linear-gradient(90deg,var(--c) 22%,#ffffff33 26%)"></div>'+st+'<div class="l" style="left:110px;top:880px;width:1700px;color:var(--mut)">Read live from the game\'s own record in the studio store. QA on the roster: 3.0 of 5. The answers to its six questions now shape the next big build.</div>','II')
 
 # ---------- THE CANON
 divider('III','What makes it a cult classic: the world, the look, the sound and the people.')
@@ -142,6 +210,12 @@ P('The world',f'''<img src="img/city.jpg" style="inset:0;width:1920px;height:108
 <div style="inset:0;background:linear-gradient(180deg,#06040bf0 0%,#06040b44 40%,#06040b00 70%)"></div>
 {h('A city built to hold it down')}
 <div class="l" style="left:110px;top:300px;width:900px;text-shadow:2px 2px 0 #000">A noir metropolis stacked over a psychic abyss. It keeps building upward, away from the glow. The fighters drink it in, and the frenzy breaks through.</div>''','III')
+
+P('Found at 1 AM',f'''<img src="img/hall.jpg" style="inset:0;width:1920px;height:1080px;object-fit:cover;object-position:50% 30%">
+<div style="inset:0;background:linear-gradient(90deg,#06040bf4 0%,#06040bcc 36%,#06040b00 62%)"></div>
+{h('Found at 1 AM')}
+<div class="l" style="left:110px;top:300px;width:760px;text-shadow:2px 2px 0 #000">An underground arcade in a noir metropolis. Street culture, electronic music, underground art and psychedelic imagination, all colliding.</div>
+<div class="l" style="left:110px;top:640px;width:760px;text-shadow:2px 2px 0 #000">The first arena: a black deco hall, the abyss glow pouring up through its window. Six to twelve in all, each a piece of the city.</div>''','III')
 
 sw=[('#06040b','Noir black'),('#1b1f4a','Fog indigo'),('#3df0ff','Abyss cyan'),('#a66bff','Violet'),('#ff2fb4','Frenzy pink'),('#ffc83d','Window amber'),('#f0123f','Impact red')]
 s=''.join(f'<div style="left:{110+i*246}px;top:640px;width:226px;height:200px;background:{c};border:2px solid #ffffff33"></div><div class="l" style="left:{110+i*246}px;top:860px;width:226px;font-size:24px">{n}</div>' for i,(c,n) in enumerate(sw))
@@ -153,12 +227,27 @@ pins=['05','22','26','47','66','18']
 pp=''.join(f'<img src="img/pin{p}.jpg" style="left:{110+i*286}px;top:290px;width:270px;height:560px;object-fit:cover">' for i,p in enumerate(pins))
 P('Where the look comes from',h('From the board')+pp+'<div class="l" style="left:110px;top:900px;width:1700px">The graphic design moved on from the comic page: duotone night, a prismatic rupture, deco skylines in searchlight, hot-pink brushwork.</div>','III')
 
+sil=''
+order=[('rushdown','#c8ff3d'),('grappler','#ff3b4e'),('assassin','#3df0ff'),('anchor','#2fe0c0'),('bouncer','#ffc83d'),('warden','#4d8cff'),('hexer','#a66bff'),('echo','#ff2fb4'),('rocket','#ff8a2f')]
+for i,(f,c) in enumerate(order):
+    x=110+i*190+88
+    sil+=f'<img src="img/f-{f}.png" class="px" style="left:{x}px;top:700px;transform:translate(-50%,-100%);max-width:200px;height:{150 if f=="rocket" else 280}px;object-fit:contain;filter:brightness(0) drop-shadow(0 0 3px {c}) drop-shadow(0 0 18px {c})">'
+P('Known by shape alone',h('Known by shape alone')+'<div style="left:0;top:330px;width:1920px;height:420px;background:linear-gradient(90deg,transparent,#a66bff2a 20%,#a66bff2a 80%,transparent)"></div>'+sil+'''
+<div class="l" style="left:110px;top:800px;width:1700px">Nine shapes you can name in the dark. Each one should move, hit and sound its own way: the Grappler heavy and slow to turn, the Assassin there and gone.</div>''','III')
+
 sig=[('The slash','The hot-pink brush title, on every screen, tile and shirt.'),('The X-RAY','One flash people know from across a room.'),('The surge','Colour climbs with the frenzy, then red and black at the peak.'),('The percent','A chunky meter you read without thinking.')]
 sg=''.join(f'<div class="card" style="left:{110+(i%2)*860}px;top:{300+(i//2)*290}px;width:820px;height:250px"><div class="big" style="font-size:50px;color:var(--c)">{a}</div><div class="l" style="margin-top:20px;font-size:31px">{b}</div></div>' for i,(a,b) in enumerate(sig))
 P('Signatures',h('Known in two seconds')+sg+'<div class="l" style="left:110px;top:900px;width:1700px">The test: a two-second clip, no logo, and people still know what they are watching.</div>','III')
 
 bars=''.join(f'<div style="left:{110+i*28}px;top:{620-hgt}px;width:18px;height:{hgt*2}px;background:linear-gradient(180deg,#ff2fb4,#a66bff,#3df0ff);opacity:.85"></div>' for i,hgt in enumerate([30,60,110,80,150,210,140,90,180,240,200,120,70,160,230,190,110,60,140,220,170,100,50,90,160,130,80,40,110,190,250,210,150,90,60,120,180,140,80,40,70,130,180,120,70,30,60,100,140,90,50,30,50,80,60,40,20,40,60,30]))
-P('The sound',h('Turn it up')+bars+'<div class="l" style="left:110px;top:900px;width:1700px">Dark electronic, industrial texture, distorted bass. A soundtrack people play when they are not playing.</div>','III')
+P('The sound',h('Turn it up')+bars+'<div class="l" style="left:110px;top:900px;width:1700px">Hits that sound wet, bright and ethereal. Music with a deep low end and a hit of industrial energy. A soundtrack people play when they are not playing.</div>','III')
+
+rings=[('The match',85),('The fighters',150),('The arenas',215),('The sound',280),('The secrets',345),('The city',410)]
+rg=''.join(f'<div style="left:{660-r}px;top:{630-r}px;width:{2*r}px;height:{2*r}px;border-radius:50%;border:3px solid {"var(--c)" if i==0 else "#a66bff"+("aa" if i<3 else "55")};{"background:#a66bff55;" if i==0 else ""}"></div>' for i,(t,r) in enumerate(rings))
+rg+=''.join(f'<div class="big" style="left:510px;top:{(614 if i==0 else 630-r+20)}px;width:300px;white-space:nowrap;text-align:center;font-size:{30 if i==0 else 24}px;color:{"#fff" if i==0 else "#d8cfff"}">{t}</div>' for i,(t,r) in enumerate(rings))
+P('Bigger than the match',h('Bigger than the match')+rg+'''
+<div class="l" style="left:1190px;top:380px;width:620px">A screenshot, a bar of music or one silhouette should read as Fatal Frenzy with no logo.</div>
+<div class="l" style="left:1190px;top:660px;width:620px;font-weight:800;color:#fff">The world grows out of the game. Nothing gets bolted on.</div>''','III')
 
 js=''
 for i,(n,c,f) in enumerate(names[:5]):
@@ -225,7 +314,7 @@ P('Still open',h('Still open')+oo,'IV')
 P('End',f'''<img src="img/city.jpg" style="inset:0;width:1920px;height:1080px;object-fit:cover;opacity:.55">
 <img src="img/title.png" style="left:530px;top:250px;width:860px;filter:drop-shadow(0 0 40px #ff2fb488)">
 <div class="big" style="left:0;top:770px;width:1920px;text-align:center;font-size:72px;color:#fff;text-shadow:6px 6px 0 #ff2fb4">One more match.</div>
-<div class="mono" style="left:0;top:960px;width:1920px;text-align:center;font-size:24px;letter-spacing:.14em;color:#fff">PROJECT DECK · {V} · 20 DEC 2026</div>''',toc=False)
+<div class="mono" style="left:0;top:960px;width:1920px;text-align:center;font-size:24px;letter-spacing:.14em;color:#fff">PROJECT DECK · {V} · 21 DEC 2026</div>''',toc=False)
 
 # contents
 items=[(i+1,t,ch) for i,(t,ch,toc) in enumerate(titles) if toc]
@@ -234,8 +323,8 @@ def col(lst):
     for n,t,ch in lst:
         name,c=CH[ch]
         if t==name:
-            out+=f'<a href="#p{n}" style="display:block;margin-top:{0 if y==0 else 26}px" class="big"><span style="font-size:52px;color:{c}">{ch} · {name}</span></a>';y+=1;continue
-        out+=f'<a href="#p{n}" style="display:flex;justify-content:space-between;font-size:34px;line-height:1.6;color:#f4eee0;border-bottom:1px solid #ffffff18"><span>{t}</span><span class="mono" style="color:{c}">{n:02d}</span></a>'
+            out+=f'<a href="#p{n}" style="display:block;margin-top:{0 if y==0 else 26}px" class="big"><span style="font-size:44px;color:{c}">{ch} · {name}</span></a>';y+=1;continue
+        out+=f'<a href="#p{n}" style="display:flex;justify-content:space-between;font-size:31px;line-height:1.5;color:#f4eee0;border-bottom:1px solid #ffffff18"><span>{t}</span><span class="mono" style="color:{c}">{n:02d}</span></a>'
     return out
 half=[x for x in items if x[2] in ('I','II')], [x for x in items if x[2] in ('III',)], [x for x in items if x[2] in ('IV','V')]
 pages[1]='<style>#p2{--c:#ff2fb4}</style>'+h('Contents')+f'<div style="left:110px;top:270px;width:800px">{col([x for x in items if x[2]=='I'])}</div><div style="left:1010px;top:270px;width:800px">{col([x for x in items if x[2]=='II'])}</div>'
