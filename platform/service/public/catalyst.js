@@ -115,19 +115,47 @@
   }
 
   // ---------- early store (only accounts given access) ----------
+  // Store (his 21 Dec): built like Library. Explore is the default, the four categories are chips, and the Arcade (prize counter) sits further down the same page.
+  const CATS = ['Wear', 'Play', 'Display', 'Read'];
+  C.cat = 'Explore';
+  const myPoints = d => { const got = (d.medals || []).filter(m => m.scope !== 'medal' && m.earned_at); const secs = d.player.games.reduce((a, g) => a + (g.play_seconds || 0), 0); return got.reduce((a, m) => a + (POINTS[m.tier] || 0), 0) + Math.floor(secs / 3600); };
+  const TIERS_DRAFT = [0, 500, 1500, 4000]; // draft thresholds, names still to come from him
   async function renderStore() {
     if (!storeOn()) return go('library');
-    shell(`<div class="page"><h1 class="page-title">Store</h1><p class="page-sub">Loading…</p></div>`);
-    let r; try { r = await api('GET', '/v1/store'); } catch (e) { toast(e.message); return; }
+    if (!C.store) shell(`<div class="page"><h1 class="page-title">Store</h1><p class="page-sub">Loading…</p></div>`);
+    try { const [r, me] = await Promise.all([api('GET', '/v1/store'), C.me ? C.me : api('GET', '/v1/players/' + encodeURIComponent(S.user.handle))]); C.store = r.items; C.me = me; } catch (e) { toast(e.message); return; }
     if (S.view !== 'store') return;
-    shell(`<div class="page fade-in"><h1 class="page-title">Store</h1>
-      <p class="page-sub">Early look. Only you and the players you choose can see this. Nothing is for sale yet: tap Want it to show demand.</p>
-      <div class="store">${r.items.length ? r.items.map(i => `<div class="item">
-        <div class="item-art" ${i.art ? `style="background-image:url('${esc(i.art)}')"` : ''}><span class="tile-ticket">${esc(i.kind || 'Item')}</span></div>
-        <div class="item-body"><div class="m-title">${esc(i.title)}</div><div class="mono dim">${esc(i.world || 'Lucid')} · ${esc(i.status)}${i.price_hint ? ' · ' + esc(i.price_hint) : ''}</div>
-          <p>${esc(i.blurb)}</p>
-          <div class="row"><button class="btn ${i.wanted ? 'btn-light' : 'btn-line'}" data-want="${esc(i.id)}">${i.wanted ? 'Wanted' : 'Want it'}</button><span class="mono dim">${i.interest} want${i.interest === 1 ? 's' : ''} it</span></div></div></div>`).join('') : '<p class="empty">No items on the shelf yet.</p>'}</div></div>`);
+    const shelf = C.store.filter(i => !i.arcade), prizes = C.store.filter(i => i.arcade);
+    const show = C.cat === 'Explore' ? shelf : shelf.filter(i => i.kind === C.cat);
+    const feat = shelf.find(i => i.art) || shelf[0];
+    const pts = myPoints(C.me), tierIx = TIERS_DRAFT.filter(t => pts >= t).length - 1, next = TIERS_DRAFT[tierIx + 1];
+    const card = (i, n) => `<div class="tk st-item"><div class="tk-art" ${i.art ? `style="background-image:url('${esc(i.art)}')"` : ''}></div>
+      <div class="stub"><div class="no">${code('S', n)}</div><h4>${esc(i.title)}</h4><div class="gn">${esc(i.kind)} · ${esc(i.world || 'Lucid')} · ${esc(i.status)}</div><p>${esc(i.blurb)}</p><div class="perf"></div>
+      <div class="st-want"><button class="sk ${i.wanted ? 'f' : 'o dark'}" data-want="${esc(i.id)}"><span>${i.wanted ? 'Wanted' : 'Want it'}</span></button><span class="mono">${i.interest} want${i.interest === 1 ? 's' : ''} it</span></div></div></div>`;
+    const prize = (i, n) => { const can = pts >= i.arcade.tickets; return `<div class="ar-prize ${can ? 'near' : ''}"><div class="ar-art" ${i.art ? `style="background-image:url('${esc(i.art)}')"` : ''}><span class="ar-lock">${can ? 'Points ready' : 'Locked'}</span></div>
+      <div class="ar-body"><span class="mono">${code('A', n)}</span><b>${esc(i.title)}</b><div class="ar-need"><span>${i.arcade.tickets.toLocaleString('en-AU')} points</span><i>+</i><span>${esc(i.arcade.needs)}</span></div>
+      <div class="tc-bar"><i style="width:${Math.min(100, Math.round(100 * pts / Math.max(1, i.arcade.tickets)))}%"></i></div></div></div>`; };
+    shell(`<div class="page cm fade-in">
+      <div class="cm-top"><h1 class="page-title">Store</h1><button class="sk f" id="to-arcade"><span>Arcade ↓</span></button></div>
+      ${feat ? `<section class="cm-hero st-hero" ${feat.art ? `style="background-image:url('${esc(feat.art)}')"` : ''}><div class="cm-hero-in">
+        <div class="chips"><span class="chip on">${code('S', 1)}</span><span class="chip">${esc(feat.kind)}</span><span class="chip">${esc(feat.world || 'Lucid')}</span></div>
+        <h2 class="cm-title">${esc(feat.title)}</h2><p class="cm-sub">${esc(feat.blurb)}</p>
+        <div class="row">${sk(feat.wanted ? 'Wanted' : 'Want it', 'f', `data-want="${esc(feat.id)}"`)}</div></div></section>` : ''}
+      <div class="section-head cm-head"><div class="chips st-cats">${['Explore', ...CATS].map(c => `<button class="chip ${C.cat === c ? 'on' : ''}" data-cat="${c}">${c}</button>`).join('')}</div>
+        <span class="mono dim">Early look: only you and the players you choose see this. Nothing is for sale.</span></div>
+      <div class="cm-events st-grid">${show.map((i, n) => card(i, shelf.indexOf(i) + 1)).join('') || '<p class="empty">Nothing here yet.</p>'}</div>
+      <section class="arcade" id="arcade">
+        <div class="ar-sign"><span>ARCADE</span></div>
+        <p class="ar-lead">The prize counter. Play earns points, never money. Points plus a rare achievement or medal unlock scarce collector pieces.</p>
+        <div class="ar-top"><div class="ar-tickets"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Earned from play, never bought. Only you can see this.</span></div>
+          <div class="ar-tier"><div class="tc-label">Membership</div><b>[Tier ${tierIx + 1}]</b><div class="tc-bar"><i style="width:${next ? Math.round(100 * (pts - TIERS_DRAFT[tierIx]) / (next - TIERS_DRAFT[tierIx])) : 100}%"></i></div>
+            <span>${next ? `${(next - pts).toLocaleString('en-AU')} lifetime points to [Tier ${tierIx + 2}]. Your tier never drops.` : 'Top tier.'}</span></div></div>
+        <div class="ar-counter">${prizes.map((i, n) => prize(i, n + 1)).join('') || '<p class="empty">No prizes on the counter yet.</p>'}</div>
+        <p class="mono dim ar-draft">Draft: point amounts, tier names and how spending works are still being shaped.</p>
+      </section></div>`);
     app.querySelectorAll('[data-want]').forEach(b => b.onclick = async () => { try { await api('POST', `/v1/store/${b.dataset.want}/want`); renderStore(); } catch (e) { toast(e.message); } });
+    app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { C.cat = b.dataset.cat; renderStore(); });
+    $('#to-arcade').onclick = () => $('#arcade').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // ---------- account: sign-in options, profile, access, backups ----------

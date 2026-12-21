@@ -338,7 +338,7 @@ export async function syncStore(env, items) {
   const t = now();
   const st = items.filter(i => /^[a-z0-9-]{2,40}$/.test(String(i.id || '')) && i.title).slice(0, 200)
     .map((i, n) => env.DB.prepare('INSERT INTO store_items (id,data,sort,updated_at) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data, sort=excluded.sort, updated_at=excluded.updated_at')
-      .bind(i.id, JSON.stringify({ id: i.id, title: String(i.title).slice(0, 80), kind: String(i.kind || '').slice(0, 30), world: String(i.world || '').slice(0, 40), blurb: String(i.blurb || '').slice(0, 300), status: String(i.status || 'concept').slice(0, 30), art: i.art || null, price_hint: String(i.price_hint || '').slice(0, 30) }), Number(i.sort) || n, t));
+      .bind(i.id, JSON.stringify({ id: i.id, title: String(i.title).slice(0, 80), kind: String(i.kind || '').slice(0, 30), world: String(i.world || '').slice(0, 40), blurb: String(i.blurb || '').slice(0, 300), status: String(i.status || 'concept').slice(0, 30), art: i.art || null, price_hint: String(i.price_hint || '').slice(0, 30), arcade: i.arcade && typeof i.arcade === 'object' ? { tickets: Number(i.arcade.tickets) || 0, needs: String(i.arcade.needs || '').slice(0, 60) } : null }), Number(i.sort) || n, t));
   if (st.length) await env.DB.batch(st);
 }
 
