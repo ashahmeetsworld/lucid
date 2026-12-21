@@ -145,3 +145,14 @@
 .gate-hint { margin-top: var(--s5); font: 400 12px/1.4 var(--f-mono); color: var(--ink-3); } .gate-hint button { color: var(--ink-2); text-decoration: underline; font: inherit; }
 .fs-hint { position: fixed; left: 50%; top: 22px; transform: translateX(-50%); z-index: 9001; padding: 10px 18px; font: 400 13px/1 var(--f-mono); color: #fff; background: #000000cc; border: 1px solid #7CF7FF88; box-shadow: 0 0 24px #7cf7ff44; transition: opacity .5s; }
 .fs-hint b { color: #7CF7FF; padding: 0 4px; border: 1px solid #7CF7FF; margin: 0 2px; } .fs-hint.out { opacity: 0; }
+
+/* Top players board (his 21 Dec): top 15 by lifetime points earned */
+.lb { display: grid; gap: 6px; margin-bottom: var(--s5); }
+.lb-row { display: flex; align-items: center; gap: var(--s4); padding: 12px var(--s4); text-align: left; background: #0c0a14; border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s; }
+.lb-row:hover { border-color: #7CF7FF; box-shadow: 0 0 24px #7cf7ff33; }
+.lb-rank { width: 44px; font: italic 900 24px/1 var(--f-display); color: var(--ink-3); }
+.lb-row.top1 .lb-rank { color: #FFD36B; text-shadow: 0 0 14px #ffd36b88; } .lb-row.top2 .lb-rank { color: #7CF7FF; } .lb-row.top3 .lb-rank { color: #FF6BD6; }
+.lb-row.top1 { border-color: #ffd36b66; background: linear-gradient(90deg, #ffd36b14, #0c0a14 40%); }
+.lb-medals { display: flex; align-items: center; gap: 4px; color: var(--ink-2); } .lb-medals svg { width: 18px; height: 18px; }
+.lb-pts { min-width: 110px; text-align: right; } .lb-pts b { display: block; font: 800 22px/1 var(--f-display); background: var(--light); -webkit-background-clip: text; background-clip: text; color: transparent; } .lb-pts span { font: 400 10px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--ink-3); }
+.mark { cursor: pointer; }

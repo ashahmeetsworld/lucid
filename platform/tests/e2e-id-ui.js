@@ -18,19 +18,18 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   await w.click('#cm-me'); await w.waitForSelector('.tc-hero'); await sleep(800);
   check('My profile shows the First wave medal coin and achievements already earned', (await w.textContent('.tc-case')).includes('First wave') && (await w.$$('.cl.got')).length >= 1);
   check('cross-world achievement shown', (await w.textContent('.page')).includes('Across worlds'));
-  check('private points shown on my own profile', (await w.textContent('.page')).includes('Earned from play, never bought'));
+  check('points shown on the profile', (await w.textContent('.page')).includes('Earned from play, never bought'));
   await w.screenshot({ path: OUT + '/ui-1-profile.png' });
-  await w.click('.rail .me-dot'); await w.waitForSelector('#sw-public'); await sleep(400);
-  check('new profile starts private (switch off)', !(await w.$('#sw-public.on')));
-  await w.click('#sw-public'); await w.waitForSelector('#sw-public.on'); await sleep(400);
-  await w.click('.rail [data-go="community"]'); await w.waitForSelector('.pl-card'); await sleep(400);
-  await w.fill('#p-q', handle.slice(0, 5)); await sleep(1500);
+  await w.click('.rail [data-go="community"]'); await w.waitForSelector('.lb-row'); await sleep(400);
+  check('Top players board shows ranked players with points', (await w.$$('.lb-row')).length >= 1 && (await w.textContent('.lb')).includes('points'));
+
+  await w.fill('#p-q', handle.slice(0, 5)); await w.waitForSelector('.pl-card'); await sleep(800);
   check('Players search finds you', (await w.$$eval('.pl-card .pl-name', e => e.map(x => x.textContent))).some(t => t.includes(handle)));
   await w.screenshot({ path: OUT + '/ui-2-players.png' });
   await w.click(`[data-player="${handle}"]`); await w.waitForSelector('.tc-hero'); await sleep(400);
   check('Profile page opens as a trophy case', (await w.$$('.cl')).length >= 2);
   await w.screenshot({ path: OUT + '/ui-3-profile.png' });
-  await w.click('.rail .me-dot'); await w.waitForSelector('#sw-public'); await sleep(400);
+  await w.click('.rail .me-dot'); await w.waitForSelector('#my-profile'); await sleep(400);
   const acct = await w.textContent('.page');
   check('Account shows sign-in options + protection + profile switch', acct.includes('Sign-in options') && acct.includes('Your account is protected'));
   await w.screenshot({ path: OUT + '/ui-4-account.png', fullPage: true });

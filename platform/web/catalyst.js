@@ -53,6 +53,9 @@
       <div class="pl-sub">${p.playing ? `<span class="dot ok"></span>In ${esc(p.playing)}` : `Since ${esc(monthYear(p.joined))}`}</div></div>
       <div class="pl-medals">${icon.medal}<b>${p.medals}</b></div></button>`;
   }
+  const lbRow = p => `<button class="lb-row ${p.rank <= 3 ? 'top' + p.rank : ''}" data-player="${esc(p.handle)}"><span class="lb-rank">${String(p.rank).padStart(2, '0')}</span><div class="me-dot">${initial(p)}</div>
+      <div class="pl-main"><div class="pl-name">${esc(p.display_name)} <span class="mono dim">@${esc(p.handle)}</span></div><div class="pl-sub">${p.playing ? `<span class="dot ok"></span>In ${esc(p.playing)}` : `Since ${esc(monthYear(p.joined))}`}</div></div>
+      <div class="lb-medals">${icon.medal}<b>${p.medals}</b></div><div class="lb-pts"><b>${Number(p.points || 0).toLocaleString('en-AU')}</b><span>points</span></div></button>`;
   async function renderCommunity() {
     if (S.view !== 'community') S.view = 'community';
     const ev = EVENTS[0], hero = heroOf(ev.game);
@@ -67,8 +70,10 @@
       <div class="section-head cm-head"><h2>Events</h2><div class="chips"><span class="chip on">All</span><span class="chip">Tournaments</span><span class="chip">Challenges</span></div></div>
       <div class="cm-events">${EVENTS.map((e, i) => { const art = coverOf(e.game); return `<div class="tk"><div class="tk-art" ${art ? `style="background-image:url('${art}')"` : ''}></div>
         <div class="stub"><div class="no">${code('E', i + 1)}</div><h4>${esc(e.title)}</h4><div class="gn">${esc(e.type)} · ${esc(titleOf(e.game))} · ${esc(e.when)}</div><p>${esc(e.note)}</p><div class="perf"></div>${barcode()}</div></div>`; }).join('')}</div>
-      <div class="section-head cm-head"><h2>Players</h2><input class="search" id="p-q" placeholder="Find a player" value="${esc(C.playersQ)}" autocomplete="off"></div>
-      <div class="pl-list" id="pl-list">${C.players ? (players.length ? players.map(pCard).join('') : '<p class="empty">No players found.</p>') : '<p class="empty">Loading…</p>'}</div>
+      <div class="section-head cm-head"><h2>Top players</h2><span class="mono dim">Ranked by Lucid points: rare finds, completion and tournament wins count most.</span></div>
+      <div class="lb" id="lb">${C.board ? (C.board.length ? C.board.map(lbRow).join('') : '<p class="empty">No players yet.</p>') : '<p class="empty">Loading…</p>'}</div>
+      <div class="section-head cm-head"><h2>Find a player</h2><input class="search" id="p-q" placeholder="Search any player name" value="${esc(C.playersQ)}" autocomplete="off"></div>
+      <div class="pl-list" id="pl-list">${C.playersQ && C.players ? (players.length ? players.map(pCard).join('') : '<p class="empty">No players found.</p>') : ''}</div>
       <section class="cm-discord">${icon.discord}<div><h3>Lucid Discord</h3><p>Chat, voice and squads with other players.</p></div>
         ${C.config.discord_invite ? `<a class="sk f" href="${esc(C.config.discord_invite)}" target="_blank" rel="noopener"><span>Join the Discord</span></a>` : '<span class="chips"><span class="chip">Opening soon</span></span>'}</section>
     </div>`);
@@ -77,9 +82,10 @@
     wire();
     let t; const q = $('#p-q');
     q.oninput = () => { clearTimeout(t); t = setTimeout(async () => { C.playersQ = q.value; await loadPlayers(); }, 300); };
-    if (!C.players) loadPlayers();
+    api('GET', '/v1/leaderboard').then(r => { C.board = r.players; const box = $('#lb'); if (S.view === 'community' && box) { box.innerHTML = C.board.length ? C.board.map(lbRow).join('') : '<p class="empty">No players yet.</p>'; wire(); } }).catch(e => toast(e.message));
     async function loadPlayers() {
-      const r = await api('GET', '/v1/players' + (C.playersQ ? '?q=' + encodeURIComponent(C.playersQ) : '')).catch(e => (toast(e.message), { players: [] }));
+      const box0 = $('#pl-list'); if (!C.playersQ) { C.players = null; if (box0) box0.innerHTML = ''; return; }
+      const r = await api('GET', '/v1/players?q=' + encodeURIComponent(C.playersQ)).catch(e => (toast(e.message), { players: [] }));
       C.players = r.players; const box = $('#pl-list'); if (S.view !== 'community' || !box) return;
       box.innerHTML = C.players.length ? C.players.map(pCard).join('') : '<p class="empty">No players found.</p>'; wire();
     }
@@ -104,13 +110,13 @@
       return `<div class="tc-world"><div class="tc-world-head"><b>${esc(title)}</b><span class="mono dim">${own ? `${n} / ${ms.length}` : `${n} earned`}${g ? ` · ${esc(hrs(g.play_seconds))}` : ''}</span></div>
         ${own ? `<div class="tc-bar"><i style="width:${ms.length ? Math.round(100 * n / ms.length) : 0}%"></i></div>` : ''}<div class="tc-tiles">${ms.map(m => gem(m)).join('')}</div></div>`;
     };
-    const pts = got.reduce((a, m) => a + (POINTS[m.tier] || 0), 0) + Math.floor(secs / 3600);
+    const pts = Number(p.points || 0);
     return `<div class="tc-hero"><div class="me-dot big">${initial(p)}</div>
         <div class="tc-who"><h2>${esc(p.display_name)}</h2><div class="mono dim">@${esc(p.handle)} · since ${esc(monthYear(p.joined))}${p.playing ? ` · <span class="dot ok"></span> in ${esc(p.playing)}` : ''}</div></div>
         <div class="tc-stats"><div><b>${got.length}</b><span>achievements</span></div><div><b>${medalsGot.length}</b><span>medals</span></div><div><b>${Math.floor(secs / 3600)}</b><span>hours</span></div></div></div>
       <div class="tc-case"><div class="tc-label">Medals</div><div class="tc-shelf">${medalsGot.map((m, i) => coin(m, i + 1)).join('') || `<p class="tc-note">${own ? 'Medals come from tournaments, alpha testing and patronage.' : 'No medals yet.'}</p>`}</div><div class="tc-shelf-edge"></div></div>
-      ${own ? `<div class="tc-row"><div class="panel tc-points"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Earned from play, never bought. Only you can see this.</span></div>
-        ${rarest ? `<div class="panel tc-rarest"><div class="tc-label">Rarest achievement</div><div class="tc-rare-row">${gem(rarest, 'big')}<div><b>${esc(rarest.title)}</b><span>${pct(rarest.rarity)} of players · ${esc(rarest.scope_title)}</span></div></div></div>` : ''}</div>` : ''}
+      ${`<div class="tc-row"><div class="panel tc-points"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Earned from play, never bought.</span></div>
+        ${rarest ? `<div class="panel tc-rarest"><div class="tc-label">Rarest achievement</div><div class="tc-rare-row">${gem(rarest, 'big')}<div><b>${esc(rarest.title)}</b><span>${pct(rarest.rarity)} of players · ${esc(rarest.scope_title)}</span></div></div></div>` : ''}</div>`}
       <div class="tc-label tc-ach-label">Achievements</div><div class="tc-worlds">${[...groups].sort((x, y) => rank(x[1][0]) - rank(y[1][0])).map(world).join('') || '<p class="empty">Nothing earned yet.</p>'}</div>`;
   }
 
@@ -118,7 +124,7 @@
   // Store (his 21 Dec): built like Library. Explore is the default, the four categories are chips, and the Arcade (prize counter) sits further down the same page.
   const CATS = ['Wear', 'Play', 'Display', 'Read'];
   C.cat = 'Explore';
-  const myPoints = d => { const got = (d.medals || []).filter(m => m.scope !== 'medal' && m.earned_at); const secs = d.player.games.reduce((a, g) => a + (g.play_seconds || 0), 0); return got.reduce((a, m) => a + (POINTS[m.tier] || 0), 0) + Math.floor(secs / 3600); };
+  const myPoints = d => Number(d.player.points || 0);
   const TIERS_DRAFT = [0, 500, 1500, 4000]; // draft thresholds, names still to come from him
   async function renderStore() {
     if (!storeOn()) return go('library');
@@ -147,7 +153,7 @@
       <section class="arcade" id="arcade">
         <div class="ar-sign"><span>ARCADE</span></div>
         <p class="ar-lead">The prize counter. Play earns points, never money. Points plus a rare achievement or medal unlock scarce collector pieces.</p>
-        <div class="ar-top"><div class="ar-tickets"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Earned from play, never bought. Only you can see this.</span></div>
+        <div class="ar-top"><div class="ar-tickets"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Earned from play, never bought.</span></div>
           <div class="ar-tier"><div class="tc-label">Membership</div><b>[Tier ${tierIx + 1}]</b><div class="tc-bar"><i style="width:${next ? Math.round(100 * (pts - TIERS_DRAFT[tierIx]) / (next - TIERS_DRAFT[tierIx])) : 100}%"></i></div>
             <span>${next ? `${(next - pts).toLocaleString('en-AU')} lifetime points to [Tier ${tierIx + 2}]. Your tier never drops.` : 'Top tier.'}</span></div></div>
         <div class="ar-counter">${prizes.map((i, n) => prize(i, n + 1)).join('') || '<p class="empty">No prizes on the counter yet.</p>'}</div>
@@ -174,7 +180,7 @@
         <div class="list-row"><span>Any minute of the last 7 days can be restored</span><span class="dot ok"></span></div>
         <div class="list-row"><span>Achievements and medals are never deleted, only added</span><span class="dot ok"></span></div>
         <div class="list-row"><span>Recovery code for when you forget your password</span><span class="dot ok"></span></div></div>
-      <div class="panel"><h3>Profile</h3><div class="list-row"><span>Other players can see my profile, achievements and medals</span><button class="switch ${u.profile_public ? 'on' : ''}" id="sw-public" aria-label="Public profile"></button></div>
+      <div class="panel"><h3>Profile</h3><div class="list-row"><span>Your profile, points, achievements and medals are visible to other players.</span></div>
         <div class="row" style="margin-top:var(--s3)"><button class="btn btn-quiet" id="my-profile">See my profile</button></div></div>`;
     for (const a of apps.filter(Boolean)) {
       html += `<div class="panel"><h3>Access · ${esc(a.app === 'catalyst' ? 'Catalyst' : 'Zeitgeist Hub')}</h3>
@@ -189,7 +195,6 @@
       app.querySelectorAll('[data-unlink]').forEach(b => b.onclick = async () => { try { await api('DELETE', '/v1/me/doors/' + b.dataset.unlink); toast('Removed.'); again(); } catch (e) { toast(e.message); } });
       app.querySelectorAll('[data-grant]').forEach(b => b.onclick = async () => { const a = b.dataset.grant; try { await api('POST', `/v1/id/apps/${a}/roles`, { handle: $('#g-' + a).value.trim(), role: $('#r-' + a).value }); toast('Access given.'); again(); } catch (e) { toast(e.message); } });
       app.querySelectorAll('[data-revoke]').forEach(b => b.onclick = async () => { const [a, handle, role] = b.dataset.revoke.split('|'); try { await api('DELETE', `/v1/id/apps/${a}/roles`, { handle, role }); toast('Access removed.'); again(); } catch (e) { toast(e.message); } });
-      const sw = $('#sw-public'); if (sw) sw.onclick = async () => { const r = await call('updateMe', { profile_public: !u.profile_public }); S.user = { ...S.user, ...r.user }; again(); };
       const mp = $('#my-profile'); if (mp) mp.onclick = () => openPlayer(u.handle);
       const bn = $('#bk-now'); if (bn) bn.onclick = async () => { bn.disabled = true; try { const r = await api('POST', '/v1/admin/backups/now'); toast(`Backed up ${r.users} accounts and ${r.medals} achievements and medals.`); again(); } catch (e) { toast(e.message); bn.disabled = false; } };
     };
@@ -251,7 +256,9 @@
 // Entry gate (his 21 Dec): opening Catalyst feels like a special place. Browsers only allow full screen after a tap,
 // so the first screen is one big Enter: it opens Catalyst full screen and shows a short "F to exit" pop-up.
 (() => {
-  if (!document.fullscreenEnabled || document.fullscreenElement || navigator.webdriver) return; // e.g. iPhone: no full screen, no gate (automated test browsers skip it too)
+  const fromSite = new URLSearchParams(location.search).get('from') === 'lucid'; // his 21 Dec: only when you come through the site, not every visit
+  if (fromSite) { const u = new URL(location.href); u.searchParams.delete('from'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); }
+  if (!fromSite || !document.fullscreenEnabled || document.fullscreenElement || navigator.webdriver) return; // e.g. iPhone: no full screen, no gate (automated test browsers skip it too)
   const gate = document.createElement('div');
   gate.className = 'gate';
   gate.innerHTML = `<div class="gate-beam"></div><div class="gate-in"><div class="gate-kicker">Lucid</div><h1 class="gate-title">Catalyst</h1>
@@ -264,3 +271,6 @@
     gate.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); enter(); } }); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
+
+// The LUCID mark (sign-in screen and rail) goes back to the Lucid site's home page, same tab (his 21 Dec).
+document.addEventListener('click', e => { const m = e.target.closest('.mark'); if (m && !document.querySelector('.player')) location.href = 'https://ashahmeetsworld.github.io/lucid/'; });

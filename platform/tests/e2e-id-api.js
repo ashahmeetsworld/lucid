@@ -22,15 +22,15 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   d1(`INSERT OR REPLACE INTO library (user_id,game_id,added_at,play_seconds) VALUES ('${A.user.id}','scape',0,200000),('${A.user.id}','fatal-frenzy',0,170000)`);
   r = await call('GET', '/v1/me/medals', null, A.token); check('100 hours across worlds unlocks Lucid dreamer', r.j.new.includes('cross:lucid-dreamer') && r.j.medals.some(m => m.id === 'medal:first-wave' && m.scope_title === 'Medals'), JSON.stringify(r.j.new));
   // profiles + presence
-  r = await call('GET', '/v1/players/' + A.user.handle, null, B.token); check('a new profile starts private', r.status === 404);
-  await call('PATCH', '/v1/me', { profile_public: true }, A.token);
+  r = await call('GET', '/v1/players/' + A.user.handle, null, B.token); check('any player page opens for others, with public points', r.status === 200 && typeof r.j.player.points === 'number', String(r.j.player && r.j.player.points));
+  r = await call('GET', '/v1/leaderboard', null, B.token); check('top players board ranks by points, max 15', r.j.players.length <= 15 && r.j.players.every((p, i, a) => !i || a[i - 1].points >= p.points) && r.j.players[0].rank === 1, r.j.players.slice(0, 3).map(p => p.handle + ':' + p.points).join(' '));
   await call('POST', '/v1/presence', { game: 'scape' }, A.token);
   r = await call('GET', '/v1/players/' + A.user.handle, null, B.token);
   check('another player sees the public profile + medals + playing now', r.status === 200 && r.j.player.medals >= 4 && r.j.player.playing === 'Scape' && r.j.medals.every(m => m.earned_at), `${r.j.player.medals} medals, playing ${r.j.player.playing}`);
   r = await call('GET', '/v1/players?q=' + A.user.handle.slice(0, 6), null, B.token); check('player search finds them', r.j.players.some(p => p.handle === A.user.handle));
-  await call('PATCH', '/v1/me', { profile_public: false }, A.token);
-  r = await call('GET', '/v1/players/' + A.user.handle, null, B.token); check('a private profile is hidden from others', r.status === 404);
-  await call('PATCH', '/v1/me', { profile_public: true }, A.token);
+  r = await call('GET', '/v1/players?q=' + B.user.handle.slice(0, 7), null, A.token); check('search finds any player name', r.j.players.some(p => p.handle === B.user.handle));
+
+
   // store hidden
   r = await call('GET', '/v1/store', null, A.token); check('store is invisible without access', r.status === 404);
   d1(`INSERT INTO app_roles (user_id,app,role,granted_by,created_at) VALUES ('${A.user.id}','catalyst','owner','setup',0),('${A.user.id}','zeitgeist-hub','owner','setup',0)`);

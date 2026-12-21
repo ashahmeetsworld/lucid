@@ -291,21 +291,31 @@ async function gameAward(req, env, s, gameId, slug) {
 
 // ---------- profiles + presence ----------
 const PRESENCE_MS = 15 * 60e3;
+// Lucid points (his 21 Dec: public, the board shows the champions). Lifetime points EARNED, never a spendable balance.
+// Draft weights: achievements by tier, medals (tournaments, alpha testing, patronage) 250 each, 1 per hour played.
+const POINTS_SQL = `((SELECT COALESCE(SUM(CASE a.tier WHEN 'common' THEN 10 WHEN 'rare' THEN 25 WHEN 'epic' THEN 50 WHEN 'legendary' THEN 100 ELSE 0 END),0) FROM earned e JOIN achievements a ON a.id=e.achievement_id WHERE e.user_id=u.id AND a.scope!='medal')
+  + (SELECT COUNT(*) * 250 FROM earned e WHERE e.user_id=u.id AND e.achievement_id LIKE 'medal:%')
+  + (SELECT COALESCE(SUM(play_seconds),0) / 3600 FROM library l WHERE l.user_id=u.id))`;
+async function pointsOf(env, userId) { const r = await env.DB.prepare(`SELECT ${POINTS_SQL} AS points FROM users u WHERE u.id=?`).bind(userId).first(); return r ? r.points : 0; }
+async function leaderboard(env) {
+  const r = await env.DB.prepare(`SELECT u.*, ${POINTS_SQL} AS points FROM users u ORDER BY points DESC, u.created_at ASC LIMIT 15`).all();
+  return json({ players: await Promise.all(r.results.map(async (u, i) => ({ rank: i + 1, ...(await playerCard(env, u)) }))) });
+}
 async function playerCard(env, u) {
   const games = (await env.DB.prepare('SELECT g.id, g.title, l.play_seconds, l.last_played FROM library l JOIN games g ON g.id=l.game_id WHERE l.user_id=? AND l.play_seconds>0 ORDER BY l.last_played DESC').bind(u.id).all()).results;
   const count = (await env.DB.prepare('SELECT COUNT(*) AS n FROM earned WHERE user_id=?').bind(u.id).first()).n;
   const playing = u.presence_game && now() - u.presence_at < PRESENCE_MS ? (await env.DB.prepare('SELECT title FROM games WHERE id=?').bind(u.presence_game).first()) : null;
-  return { handle: u.handle, display_name: u.display_name, avatar: u.avatar, joined: u.created_at, medals: count, playing: playing ? playing.title : null, games };
+  return { handle: u.handle, display_name: u.display_name, avatar: u.avatar, joined: u.created_at, medals: count, points: u.points != null ? u.points : await pointsOf(env, u.id), playing: playing ? playing.title : null, games };
 }
 async function players(env, s, q) {
   q = String(q || '').trim().slice(0, 24);
-  const r = await env.DB.prepare(`SELECT * FROM users WHERE profile_public=1 ${q ? 'AND (lower(handle) LIKE lower(?) OR lower(display_name) LIKE lower(?))' : ''} ORDER BY presence_at DESC, created_at DESC LIMIT 40`)
+  const r = await env.DB.prepare(`SELECT * FROM users WHERE 1=1 ${q ? 'AND (lower(handle) LIKE lower(?) OR lower(display_name) LIKE lower(?))' : ''} ORDER BY presence_at DESC, created_at DESC LIMIT 40`)
     .bind(...(q ? [`%${q}%`, `%${q}%`] : [])).all();
   return json({ players: await Promise.all(r.results.map(u => playerCard(env, u))) });
 }
 async function player(env, s, handle) {
   const u = await env.DB.prepare('SELECT * FROM users WHERE lower(handle)=lower(?)').bind(handle).first();
-  if (!u || (!u.profile_public && u.id !== s.user_id)) return fail(404, 'no_player', 'No public player with that name.');
+  if (!u) return fail(404, 'no_player', 'No player with that name.'); // his 21 Dec: every player's public page can be opened
   if (u.id === s.user_id) await checkPlatform(env, u.id);
   return json({ player: await playerCard(env, u), medals: await medals(env, u.id, u.id === s.user_id), you: u.id === s.user_id });
 }
@@ -402,6 +412,7 @@ export async function signedInRoute(req, env, s, p, m, url) {
   if (m === 'GET' && p === '/v1/me/medals') { const fresh = await checkPlatform(env, s.user_id); return json({ medals: await medals(env, s.user_id, true), new: fresh }); }
   if (m === 'POST' && (r = p.match(/^\/v1\/games\/([a-z0-9-]+)\/medals\/([a-z0-9-]{2,40})$/))) return gameAward(req, env, s, r[1], r[2]);
   if (m === 'GET' && p === '/v1/players') return players(env, s, url.searchParams.get('q'));
+  if (m === 'GET' && p === '/v1/leaderboard') return leaderboard(env);
   if (m === 'GET' && (r = p.match(/^\/v1\/players\/([A-Za-z0-9_.-]{3,24})$/))) return player(env, s, r[1]);
   if (m === 'POST' && p === '/v1/presence') return presence(req, env, s);
   if (m === 'POST' && p === '/v1/id/authorize') return authorize(req, env, s);
