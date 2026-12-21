@@ -1,0 +1,23 @@
+# Scape design-talk flag ledger · v1.0 (22 Dec 2026)
+Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of his flags gets a line. The SECOND time a flag comes back it becomes a CHECK, run on every design reply before it is sent (and re-run on the original mistake). One store: this file. Memory and status only point here.
+
+## Pre-send checks (every design reply runs all of these)
+| # | Check | Born from (repeats) |
+|---|---|---|
+| C1 | CAMERA: does every image work in top-down 3/4, on one screen, with the player walking? No vistas, no "seen from the road/over the hills" unless shown as on-screen light/sky tint. | Lookout meeting (21 Dec) · "glow over the hills" (22 Dec 5:28am) |
+| C2 | ZONE CLOSED: is the zone before this one fully agreed (every episode has hook + play + moment, his yes)? If not, finish it first. | Moved to Kindlewick with cliff ep 11 open (22 Dec 5:28am) · earlier jumps ahead |
+| C3 | CARTOON TEST: would you watch this as an episode of the cartoon touchstone? No errands, chores, logistics, work loops, papers, sleeping. | Valley logistics eps · K2 work-loop (22 Dec 5:28am) |
+| C4 | RANGER PRESENT: once he joins, every beat has both of them, together, at once. | K2-K4 old man, two-episode split (22 Dec 4:53am) |
+| C5 | NOT BOY-CENTRED: no coincidence, "his spot", singled-out blame, everyone noticing his lamp. | His spot, blamed boy, "whose are you", lamp woman |
+| C6 | PLAY, NOT CUTSCENE: the beat is something the player does on the map. | Rescue v1, walk-toward/backs-away, lit-circle fight |
+| C7 | LOCKS FIRST: checked against memory locks before calling something a gap or proposing it. | "Touch is only a heading" |
+
+## Ledger (one line per flag, newest last)
+- 21 Dec · lookout meeting needs a valley-wide view · C1
+- 21 Dec · Touch called "only a heading" though richly discussed · C7
+- 22 Dec 4:41am · ep 11 lamp woman, every place noticing his lamp · C5
+- 22 Dec 4:53am · reply sent after his STOP · hold rule (react, wait)
+- 22 Dec 4:53am · not thinking about gameplay: Ranger always there · C4
+- 22 Dec 5:28am · "glow over the hills" assumed another camera · C1 (2nd time = check)
+- 22 Dec 5:28am · moved to Kindlewick before cliff country was finished · C2 (2nd time = check)
+- 22 Dec 5:28am · K2 = errand episode · C3 (2nd time = check)
