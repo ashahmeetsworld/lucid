@@ -528,3 +528,20 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
   - title.png (hand-lettered SCAPE) is not the in-game title wordmark (pixel SCAPE on the title menu). Check which one he wants.
   - Value creation "Belonging: ... a dog who follows you": the dog dies on day 3 (his lock) and returns as a spirit in Act 2. Line may need his eye.
   - "Finish everything": hard feats tying into Fatal Frenzy's tournaments isn't in Scape's design yet; fine as strategy, not a game fact.
+
+## 21 Dec 2026, ~3:45pm AEDT · Project deck v2.3: Product + World up to date, philosophies + cult classic notes merged (SYNC v1.15)
+- His ask (21 Dec 3:35pm): "do every open deck ask for this game now ... merge in game-philosophies-v1.0.md plus the cult classic notes ... tick each ask".
+- TICKS:
+  - [x] v1.14 ask 1 · Fill II Product + III World (done in v2.1, 16011fb; brought up to date with his locks today).
+  - [x] v1.14 ask 2 · Every picture of the game from the current build (v0.35.3 captures, interface cropped; crew sprites lifted from the dungeon-mode pick screen, locked members shown dim as they are in the build).
+  - [x] v1.14 Both · Value + Strategy read, flags below and in the 2:25pm entry.
+  - [x] v1.15 · Cult-classic material merged into the one deck. New pages, translated, not pasted:
+    - Product: How it plays (the five play principles), One rule per dungeon (nine dungeons, one rule each).
+    - World: Three acts, one life · The crew · Loss, reunion, letting go · The rot · What it leaves behind.
+    - Value (DRAFT for the A·M·W OS to complete, marked on the page and in deck.py): What they talk about (the cult following list + "You have to experience this world").
+- Pages changed (replaced by the stronger, current version of the same idea): The party (old "hero + 2 dive" line -> switch to anyone, every dungeon needs its newest member; how many go down = open, his 14 Dec call); What Scape means (landscape = outlands, mindscape = havens, dreamscape = dungeons, per the philosophies); Havens (old draft "each haven owns a time of day" -> his 14 Dec "each has a little too much of its own gift"). Contents now: I + II on page 2, III + IV on page 3. The OS quadrant fix (v2.2) kept.
+- Live link updated: https://claude.ai/artifact/2zJWTGw5WxWGBCC5QVRqLB (version 1797828019-9515). Separate reviewer pass done, its fixes in.
+- CLASHES for him (game decision kept):
+  - Cult notes imagine returning to an Act 1 place in Act 3. Acts are one-way (his lock); the deck says "you never go back to an earlier act". The Act 3 desert ranch mirage is the nearest echo.
+  - Cult notes list a "haven economy" among the systems to make cohere; no haven economy is designed yet. Not put in the deck.
+- CORRECTION to my 2:25pm flag: title.png (cream hand-lettered SCAPE with a star) IS the title treatment he asked to carry into the game (SYNC v1.8 / vision guide). Keep it; the in-game pixel title is what should move towards it.
