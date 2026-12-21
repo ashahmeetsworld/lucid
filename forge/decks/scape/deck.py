@@ -1,6 +1,6 @@
 import sys; import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','tools'))
 from base import page
-V='v2.0'
+V='v2.1'
 MIDDLE='--middle' in sys.argv
 CH={'I':('Value','#ffd27a'),'II':('Product','#8fe0ff'),'III':('World','#ff9ad1'),'IV':('Strategy','#9aff5a')}
 CSS='''
@@ -34,6 +34,7 @@ P('Cover',f'''<img src="img/corner-night.png" class="px" style="left:0;top:-60px
 <div class="l" style="left:116px;top:640px;width:740px;font-size:40px">The project deck. What the game gives, what it is, what it stands for, and how it reaches people.</div>
 <div class="pt" style="left:116px;top:960px;font-size:24px;letter-spacing:.12em;color:#fff">PROJECT DECK · {V}</div>''',toc=False)
 P('Contents','',toc=False)
+P('Contents, cont.','',toc=False)
 
 def divider(rn,line,img,pos='center'):
     name,c=CH[rn]
@@ -94,8 +95,48 @@ P('The quadrant',h('Where it sits')+q,'I')
 
 # ---------- STRATEGY
 # ---------- PRODUCT + WORLD: open, filled from the Scape project (one store)
-divider('II','Open: the Scape project fills this chapter.','square-day.jpg')
-divider('III','Open: the Scape project fills this chapter.','corner-night.png')
+divider('II','What you actually play, from one swing to a whole season.','cap-lighthouse.jpg')
+def shot(img,x,y,w,h,c='#f4ecd8',pos='center'): return f'<img src="img/{img}" class="px" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;object-fit:cover;object-position:{pos};border:6px solid {c};box-shadow:0 0 0 6px #0b0a22,0 0 40px {c}44">'
+# --- II Product: ported from the older game deck (v1.8, pages 05, 06, 21, 32, 34), words kept, pictures from build v0.35.3
+facts=[('Players','Solo','Host-your-own server later'),('Platform','PC','Browser first, if it holds up'),('Fights','Hack + slash','Real time, top-down'),('Heart','The party','A JRPG-style crew'),('Shape','Rogue-like','+ JRPG, in one game')]
+ff=''.join(f'<div style="left:110px;top:{250+i*118}px;width:760px;height:104px;border-bottom:3px dotted #ffffff33"></div><div class="pt" style="left:110px;top:{268+i*118}px;font-size:26px;color:var(--c)">{a}</div><div class="pt" style="left:330px;top:{262+i*118}px;font-size:38px;color:#fff">{b}</div><div class="l" style="left:330px;top:{308+i*118}px;font-size:26px;color:var(--mut)">{c}</div>' for i,(a,b,c) in enumerate(facts))
+P('The idea',h('The idea')+ff+shot('cap-haven.jpg',960,250,850,560,'#8fe0ff','50% 40%')+'<div class="l" style="left:110px;top:880px;width:1700px;font-size:44px;color:#fff">A pixel adventure across the havens, the outlands and the dungeons below, with a party at your side.</div>','II')
+places=[('Havens','People, shops, story. The JRPG side.','cap-kindlewick.jpg','#ffd27a'),('Outlands','Explore and scavenge.','cap-highway.jpg','#9aff5a'),('Dungeons','Dive, fight, return. The rogue-like side.','cap-dive.jpg','#c79bff')]
+pp=''.join(shot(img,110+i*580,260,540,420,c)+f'<div class="pt" style="left:{110+i*580}px;top:716px;font-size:44px;color:{c};text-shadow:0 0 24px {c}">{n}</div><div class="l" style="left:{110+i*580}px;top:780px;width:540px;font-size:32px">{d}</div>' for i,(n,d,img,c) in enumerate(places))
+P('Three kinds of place',h('Three kinds of place')+pp+'<div class="l" style="left:110px;top:910px;width:1700px">Each with its own job. You keep moving between all three, and <b>each one changes how you play</b>.</div>','II')
+goals=['Learn the swing in one minute.','Every fight is a party fight.','Falling costs seconds, not minutes.','Warm up top, wild below.','The deeper, the weirder.','Runs smooth in a browser, party on screen.']
+gg=''.join(f'<div class="win" style="left:{110+(i%3)*580}px;top:{260+(i//3)*290}px;width:540px;height:250px"><div class="pt" style="font-size:64px;color:var(--c);text-shadow:0 0 24px var(--c)">{i+1}</div><div class="l" style="margin-top:14px;font-size:36px;color:#fff">{t}</div></div>' for i,t in enumerate(goals))
+P('Design goals',h('Design goals')+gg+'<div class="l" style="left:110px;top:900px;width:1700px"><b>Every decision gets checked against these.</b></div>','II')
+P('Pass the swing','<img src="img/cap-dive.jpg" class="px" style="left:960px;top:0;width:960px;height:1080px;object-fit:cover;object-position:28% 50%">'+'<div style="left:960px;top:0;width:260px;height:1080px;background:linear-gradient(90deg,#0b0a22,#0b0a2200)"></div>'+h('Pass the<br>swing')+
+ '<div class="l" style="left:110px;top:330px;width:760px;font-size:46px;color:#fff">Mid-combo, tap and a friend finishes the combo from where they stand.</div>'
+ '<div class="l" style="left:110px;top:620px;width:760px">The one move only Scape has. One button swings. One button passes. <b>Pass again and it becomes a relay.</b></div>','II')
+P('The party',h('The party')+shot('cap-party.jpg',110,250,1000,600,'#8fe0ff','60% 45%')+
+ '<div class="l" style="left:1180px;top:260px;width:630px;font-size:40px;color:#fff">A JRPG-style party dynamic.</div>'
+ '<div class="l" style="left:1180px;top:420px;width:630px">The crew trails behind you in a line, and <b>breaks off only on a danger alert</b>.</div>'
+ '<div class="l" style="left:1180px;top:600px;width:630px">Below, you pick who dives: <b>the hero and two</b>. The rest wait by the fire.</div>'
+ '<div class="l" style="left:110px;top:910px;width:1700px">It starts with the main character and grows through the story.</div>','II')
+
+divider('III','The land you walk, the mind you think with, the dream below.','cap-kindlewick.jpg')
+# --- III World: ported from the older game deck (v1.8, pages 09, 10, 11, 25, 26, 27), words kept, pictures from build v0.35.3
+sc=[('Landscape','The world you walk','cap-ranch.jpg','#9aff5a'),('Mindscape','The world you think','cap-room.jpg','#ffd27a'),('Dreamscape','The world below','cap-spirits.jpg','#c79bff')]
+ss=''.join(shot(img,110+i*580,410,540,330,c)+f'<div class="pt" style="left:{110+i*580}px;top:770px;font-size:42px;color:{c};text-shadow:0 0 24px {c}">{n}</div><div class="l" style="left:{110+i*580}px;top:830px;font-size:30px">{d}</div>' for i,(n,d,img,c) in enumerate(sc))
+P('What Scape means',h('What Scape means')+'<div class="l" style="left:110px;top:220px;width:1700px;font-size:40px;color:#fff">The journey into the subconscious to find yourself and reshape the reality of the world you live in.</div>'+ss+'<div class="l" style="left:110px;top:940px;width:1700px">"It\'s this use of the word scape that carries the meaning." All three are linked to make one place, and it\'s malleable. <b>The mind creates reality.</b></div>','III')
+P('The world we arrive in',h('The world we arrive in')+shot('cap-haven.jpg',110,250,820,420,'#ffd27a','50% 70%')+shot('cap-overpass.jpg',990,250,820,420,'#8f7bff')+
+ '<div class="pt" style="left:110px;top:700px;font-size:40px;color:#ffd27a">The only real safe place</div><div class="l" style="left:110px;top:760px;width:820px;font-size:31px">Each haven is governed by its own leaders, with its own rules and culture.</div>'
+ '<div class="pt" style="left:990px;top:700px;font-size:40px;color:#c79bff">A lawless realm, no owner</div><div class="l" style="left:990px;top:760px;width:820px;font-size:31px">People crossed it to get between places. Over time it grew more dangerous, so people stay in the havens and don&#39;t venture far.</div>'
+ '<div class="l" style="left:110px;top:960px;width:1700px;color:var(--mut)">Scape will have its own lore, and there will be other games and media within the same world.</div>','III')
+P('Havens',h('Havens')+shot('cap-haven.jpg',110,250,560,600,'#ffd27a','50% 30%')+shot('cap-kindlewick.jpg',680,250,560,600,'#ff9ad1')+shot('cap-room.jpg',1250,250,560,600,'#ffb347')+'<div class="l" style="left:110px;top:910px;width:1700px">Different cities with different styles. <b>Each haven owns a time of day and a mood</b>, and inside it turns warm.</div>','III')
+P('Outlands',h('Outlands')+shot('cap-highway.jpg',110,250,560,600,'#9aff5a')+shot('cap-lighthouse.jpg',680,250,560,600,'#ff9a4a')+shot('cap-overpass.jpg',1250,250,560,600,'#8f7bff')+'<div class="l" style="left:110px;top:910px;width:1700px">More than the space between: <b>a sense of exploring and scavenging</b>. Packs roam, sparse early and denser later, and you can go round them.</div>','III')
+dep=[('Shallow','Spirits','Same vibe, but lesser. A part of the world everyone has accepted.','#8fe0ff',True),('Deeper','Dream beasts','Flat colour, black shapes, green smoke. The rules of the world start to bend.','#9aff5a',False),('Deepest','Deities','More cosmic and surreal as the game goes on. Godlike, even interdimensional.','#c79bff',False)]
+dd=''
+for i,(a,b,c,col,built) in enumerate(dep):
+    x=110+i*580
+    dd+=(shot('cap-spirits.jpg',x,250,540,300,col) if built else f'<div class="win dash" style="left:{x}px;top:250px;width:540px;height:300px;background:linear-gradient(180deg,#14103a,#07061a);border-color:{col}55"></div>')
+    dd+=f'<div class="pt" style="left:{x}px;top:590px;font-size:28px;color:{col}">{i+1} · {a}</div><div class="pt" style="left:{x}px;top:636px;font-size:46px;color:#fff;text-shadow:0 0 24px {col}">{b}</div><div class="l" style="left:{x}px;top:706px;width:540px;font-size:30px">{c}</div>'
+P('Deeper, weirder',h('The deeper, the weirder')+dd+'<div class="l" style="left:110px;top:930px;width:1700px">The deeper you go, the weirder it gets. <b>Every dungeon is cleared, with a boss.</b></div>','III')
+st=[('The call','In the dream','Someone below calls to the hero in dreams. In a way, their shadow self.'),('The meeting','Face to face','A recognition, and a sense of revelation even.'),('The end','Ego death','You defeat the one below. Destroying the self to rebuild the self.')]
+tt=lines([(380,300),(960,300),(1540,300)],'#c79bff')+''.join(star(380+i*580,300,'#c79bff',26)+f'<div class="pt" style="left:{130+i*580}px;top:350px;width:500px;text-align:center;font-size:28px;color:var(--c)">{i+1} · {a}</div><div class="pt" style="left:{130+i*580}px;top:396px;width:500px;text-align:center;font-size:42px;white-space:nowrap;color:#fff">{b}</div><div class="l" style="left:{130+i*580}px;top:466px;width:500px;text-align:center;font-size:32px">{c}</div>' for i,(a,b,c) in enumerate(st))
+P('The one below','<img src="img/cap-spirit-wood.jpg" class="px" style="left:0;top:640px;width:1920px;height:440px;object-fit:cover;object-position:50% 15%">'+'<div style="left:0;top:640px;width:1920px;height:160px;background:linear-gradient(180deg,#0b0a22,#0b0a2200)"></div>'+h('The one below')+tt,'III')
 divider('IV','How the value reaches people, how they hear about it, and when.','square-night.png')
 def opener(name,items):
     it=''.join(f'<div class="l" style="left:640px;top:{440+i*min(110,560//len(items))}px;width:900px;font-size:42px"><span class="pt" style="color:var(--c);margin-right:28px">▸</span>{t}</div>' for i,t in enumerate(items))
@@ -163,10 +204,11 @@ def col(lst):
         name,c=CH[ch]
         if t==name:
             out+=f'<a href="#p{n}" class="pt" style="display:block;margin-top:24px;font-size:38px;color:{c};text-shadow:0 0 18px {c}">{ch} · {name}</a>';continue
-        out+=f'<a href="#p{n}" style="display:flex;justify-content:space-between;font-size:32px;line-height:1.6;border-bottom:2px dotted #ffffff22"><span>{t}</span><span class="pt" style="color:{c}">{n:02d}</span></a>'
+        out+=f'<a href="#p{n}" style="display:flex;justify-content:space-between;font-size:30px;line-height:1.5;border-bottom:2px dotted #ffffff22"><span>{t}</span><span class="pt" style="color:{c}">{n:02d}</span></a>'
     return out
-L=[x for x in items if x[2] in('I','II','III')]; R=[x for x in items if x[2] in('IV','V')]
-pages[1]='<style>#p2{--c:#ffd27a}</style>'+h('Contents')+f'<div style="left:110px;top:230px;width:800px">{col(L)}</div><div style="left:1010px;top:230px;width:800px">{col(R)}</div>'
+A=[x for x in items if x[2]=='I']; B=[x for x in items if x[2] in('II','III')]; IV=[x for x in items if x[2]=='IV']; k=(len(IV)+1)//2
+def cpage(i,left,right,t): pages[i]=f'<style>#p{i+1}{{--c:#ffd27a}}</style>'+h(t)+f'<div style="left:110px;top:230px;width:800px">{col(left)}</div><div style="left:1010px;top:230px;width:800px">{col(right)}</div>'
+cpage(1,A,B,'Contents'); cpage(2,IV[:k],IV[k:],'Contents'); pages[2]=pages[2].replace('<div style="left:1010px;top:230px;','<div style="left:1010px;top:300px;')
 fonts='family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;500;600;700&family=Unbounded:wght@800'
-open(os.path.join(HERE,'index.html'),'w').write(page(pages,CSS,f'Scape · Project Deck {V}',fonts,'Scape project deck: value, strategy and systems for a dreamlike pixel RPG by Lucid.'))
+open(os.path.join(HERE,'index.html'),'w').write(page(pages,CSS,f'Scape · Project Deck {V}',fonts,'Scape project deck: value, product, world and strategy for a dreamlike pixel RPG by Lucid.'))
 print(len(pages),'pages')

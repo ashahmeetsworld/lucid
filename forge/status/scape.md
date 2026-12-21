@@ -517,3 +517,14 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 
 ## 19 Dec 2026, ~10:50pm AEDT · Lucid Console light idea (his)
 - For the A·M·W OS: Ashah sees Scape's Hearing dungeon ripples (sound first, then a ripple as its echo, panned to where the sound is) as a perfect example of how the Lucid Console's light feature could respond to Scape. This is a Lucid-wide hardware/platform idea to carry.
+
+## 21 Dec 2026, ~2:25pm AEDT · Project deck v2.1: II Product + III World filled (SYNC v1.14 first asks)
+- His ask (21 Dec 2:06pm): "do your first asks for the project deck."
+- Ask 1 DONE (completion, not draft): forge/decks/scape/deck.py v2.1. II Product = The idea, Three kinds of place, Design goals, Pass the swing, The party. III World = What Scape means, The world we arrive in, Havens, Outlands, The deeper the weirder, The one below. Ported from the older game deck v1.8 (pages 05, 06, 09, 10, 11, 21, 25, 26, 27, 32, 34), his words kept; draft lines that were superseded were left out (old party draft "up to three friends" replaced by his locks: line that breaks on danger alert, hero + 2 dive). Not ported: Monsters, Faces, The look, Colour and pixels, Finding your way, First playable, Build pages (old drafts the art pass and builds have moved past). Contents now runs across two pages.
+- Ask 2 DONE for II and III: every picture is a real capture from build v0.35.3 (jump-to-beat saves + dungeon mode, interface cropped out): img/cap-*.jpg. Deeper and Deepest dungeons are drawn as dashed gaps (not built yet).
+- Live link updated: https://claude.ai/artifact/2zJWTGw5WxWGBCC5QVRqLB (version 1797823316-fb6b). Separate reviewer pass done, its fixes in.
+- For the A·M·W OS (Both ask: Value and Strategy vs the game):
+  - Cover, Value creation, End and divider I use corner-night.png / corner-gold.png (boy on a station porch). No such place is in build v0.35.3: swap for real captures.
+  - title.png (hand-lettered SCAPE) is not the in-game title wordmark (pixel SCAPE on the title menu). Check which one he wants.
+  - Value creation "Belonging: ... a dog who follows you": the dog dies on day 3 (his lock) and returns as a spirit in Act 2. Line may need his eye.
+  - "Finish everything": hard feats tying into Fatal Frenzy's tournaments isn't in Scape's design yet; fine as strategy, not a game fact.
