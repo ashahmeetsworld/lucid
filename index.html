@@ -154,6 +154,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tk{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,filter .35s}
 .tk:hover{transform:translateY(-10px) rotate(-1deg)}
 a.tk,a.fl{color:inherit;text-decoration:none}a.fl:hover{color:#fff}
+a.cat{font-family:Unbounded;font-weight:900;font-size:16px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#fff;text-shadow:2px 0 0 #ff2f6baa,-2px 0 0 #3dd6ffaa,0 0 18px #8f7bff99;transition:text-shadow .2s,filter .2s;white-space:nowrap}a.cat:hover,a.cat:focus-visible{filter:brightness(1.2);text-shadow:3px 0 0 #ff2f6b,-3px 0 0 #3dd6ff,0 0 28px #8f7bffcc}
+nav .r>span{white-space:nowrap}
+@media(max-width:640px){nav .r{gap:16px}a.cat{font-size:13px}}
 .tk:hover .art{box-shadow:0 0 60px #8f7bff66}
 .tk.dim{opacity:.22;filter:grayscale(1)}
 .stack .fr{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
@@ -211,7 +214,7 @@ canvas.scp{object-fit:cover;image-rendering:pixelated}
 <div class="stage">
 <div class="row top"><nav><div class="lg beam n"><span>LUC</span><i></i><span>D</span></div>
 <div class="l"><span>Games</span><span>Media</span><span>Studio</span><span>News</span><a class="fl" href="devlogs/">Dev Logs</a></div>
-<div class="r"><span>Sign in</span><span class="sk f" role="button" tabindex="0"><span>Join the list</span></span></div></nav></div>
+<div class="r"><span>Sign in</span><a class="cat" href="https://lucid-platform.ashahpeters.workers.dev/?from=lucid">Catalyst</a><span class="sk f" role="button" tabindex="0"><span>Join the list</span></span></div></nav></div>
 
 <div class="hero" id="hero"><canvas class="hs-hero scp" data-scp="paintMetro"></canvas><div class="ff-hero ffsvg" data-ffh="hero" data-pal="red"></div><div class="hbeam"></div>
 <div class="c s1 on"><div class="chips"><span class="chip">L—002</span><span class="chip">Fighting</span><span class="chip">Platform arena</span></div>
