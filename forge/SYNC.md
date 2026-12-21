@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.16
+# forge/SYNC.md · Lucid house facts for the game projects · v1.17
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -187,3 +187,11 @@ His plan (21 Dec, 3:55pm + 4:01pm Sydney): from 15 Jan, a 7-day roll-out: 7 Inst
 2. Record clean captures of them from the current build (1920x1080 or larger, 60 fps where the game runs at it, no debug overlays), into `forge/media/<game>/trailer-v0.1/` (large files: put them in Drive and link them in your status file).
 3. Scape: shown, not played (spoiler risk), so pick moments that build allure without giving the story away. Fatal Frenzy: chaos, X-RAY, comebacks, the roster.
 4. The cut itself is made on the OS side; you only flag when the footage is ready.
+
+## v1.17 (21 Dec 2026) · RELEASE ORDER + WISHLIST
+
+His words (21 Dec): **Fatal Frenzy comes out first (15 Jan). Scape is upcoming** and carries the Wishlist. Catalyst v0.3.7 adds a Wishlist on the player's Lucid ID, shared by the Lucid site's button and Catalyst; adding asks one clear question (email me when it drops plus world news, or just the wishlist).
+- Your catalogue entry says which: `"release": "upcoming"` shows the Wishlist (Scape has it now); no field (or `"out"`) = released, no Wishlist (Fatal Frenzy).
+- Scape: keep shipping builds as before; they stay playable for the team, while players see it as upcoming.
+- Never call Scape released or playable in public copy until he says so.
+
