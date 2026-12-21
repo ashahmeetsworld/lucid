@@ -227,9 +227,9 @@ canvas.scp{object-fit:cover;image-rendering:pixelated}
 .place .scene .sci{object-position:50% 40%}
 @media(max-width:640px){.hero>.ffimg{left:0;width:100%}.hero>.ffimg img{opacity:.55}.hero .ff-t{width:230px}.hero .sc-t{width:200px}}
 .nc .ncp{margin-top:8px;color:#cfcce0;font-size:15px;line-height:1.5}
-.hbeam{--bw:clamp(30px,calc((100vw - 1344px)/2 - 24px),90px);width:var(--bw);left:max(0px,calc((100vw - 1344px)/2 - var(--bw) - 16px))}
+.hbeam{--bw:clamp(30px,calc((100vw - 1344px)/2 - 24px),90px);width:calc(var(--bw)*.7);left:max(0px,calc((100vw - 1344px)/2 - var(--bw) - 16px))}
 .hero .gt{--lo:-6px}
-@media(max-width:640px){.hbeam{--bw:12px;left:0}}
+@media(max-width:640px){.hbeam{--bw:12px;left:0;width:8px}}
 
 /* FF hero: slow X-RAY impact loop (stand-in until the game ships a slot-ready shot) */
 .hero>.ffimg svg.ffx{width:100%;height:100%;display:block;opacity:.92;image-rendering:pixelated}
@@ -242,7 +242,10 @@ canvas.scp{object-fit:cover;image-rendering:pixelated}
 .ffx .fx-sh{fill:#0a0612}
 .ffx .fx-n{fill:#f2216e;stroke:#f2ecd8;stroke-width:7px;paint-order:stroke;stroke-linejoin:round}
 .ffx .fx-999{animation:fxrise 9s cubic-bezier(.16,.7,.3,1) infinite}
-@keyframes fxflash{0%{opacity:0}1%{opacity:1}2%{opacity:0}3.2%{opacity:.85}4%{opacity:0}5.4%{opacity:.5}6%{opacity:0}100%{opacity:0}}
+@keyframes fxflash{0%{opacity:0}.6%{opacity:1}2.4%{opacity:1}2.9%{opacity:0}3.8%{opacity:1}4.8%{opacity:0}5.8%{opacity:1}6.4%{opacity:0}100%{opacity:0}}
+.hero>.ffimg svg.ffx{transform-origin:62% 60%;animation:fxpunch 9s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes fxpunch{0%{transform:none}.6%{transform:scale(1.06) translate(-8px,4px)}1.6%{transform:scale(1.045) translate(7px,-3px)}2.6%{transform:scale(1.03) translate(-4px,2px)}4%{transform:scale(1.015) translate(2px,-1px)}9%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero>.ffimg svg.ffx{animation:none}}
 @keyframes fxring{0%{transform:scale(.9);opacity:.85}100%{transform:scale(1.4);opacity:0}}
 @keyframes fxrise{0%{transform:translateY(90px);opacity:0}5%{opacity:1}34%{transform:translateY(0)}88%{transform:translateY(0);opacity:1}97%,100%{transform:translateY(0);opacity:0}}
 @media(max-width:640px){.hero>.ffimg svg.ffx{opacity:.55}}
