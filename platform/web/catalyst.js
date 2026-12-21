@@ -86,7 +86,7 @@
         ${own ? `<button class="btn btn-quiet tc-gear" data-go="account" title="Account settings">Settings</button>` : ''}</div>
       <div class="tc-case"><div class="tc-label">Medals</div><div class="tc-shelf">${shelf}</div><div class="tc-shelf-edge"></div>
         ${own && !medalsGot.length ? '<p class="tc-note">Medals come from tournaments, alpha testing and patronage.</p>' : ''}</div>
-      ${own ? `<div class="tc-row"><div class="panel tc-points"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Only you can see this. Earned by playing, never by buying.</span></div>
+      ${own ? `<div class="tc-row"><div class="panel tc-points"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Earned from play, never bought. Only you can see this.</span></div>
         ${rarest ? `<div class="panel tc-rarest"><div class="tc-label">Rarest achievement</div><div class="tc-rare-row"><div class="tc-tile got tier-${esc(rarest.tier)}">${icon.medal}</div><div><b>${esc(rarest.title)}</b><span>${pct(rarest.rarity)} of players · ${esc(rarest.scope_title)}</span></div></div></div>` : ''}</div>` : ''}
       <div class="tc-label tc-ach-label">Achievements</div><div class="tc-worlds">${[...groups].sort((x, y) => rank(x[1][0]) - rank(y[1][0])).map(world).join('') || '<p class="empty">Nothing earned yet.</p>'}</div>`;
   }
