@@ -28,84 +28,90 @@
   function announce(ids) { for (const id of ids || []) { const m = (C.medals || []).find(x => x.id === id); toast((m && m.scope === 'medal' ? 'Medal earned: ' : 'Achievement unlocked: ') + (m ? m.title : id)); } }
 
 
-  // ---------- players ----------
-  async function renderPlayers() {
-    const draw = (list, loading) => shell(`<div class="page fade-in">${commHead('players')}
-      <div class="row players-top"><input class="search" id="p-q" placeholder="Find a player" value="${esc(C.playersQ)}" autocomplete="off">
-        ${C.config.discord_invite ? `<a class="btn btn-line" href="${esc(C.config.discord_invite)}" target="_blank" rel="noopener">${icon.discord} Join the Lucid Discord</a>` : '<span class="chip"><span class="dot"></span>Discord chat: coming soon</span>'}</div>
-      <div class="pl-list">${loading ? '<p class="empty">Loading…</p>' : list.length ? list.map(pCard).join('') : '<p class="empty">No players found.</p>'}</div></div>`);
-    draw([], true);
-    let t; const hook = () => { wireTabs(); const q = $('#p-q'); if (!q) return; q.oninput = () => { clearTimeout(t); t = setTimeout(async () => { C.playersQ = q.value; const pos = q.selectionStart; await load(); const q2 = $('#p-q'); if (q2) { q2.focus(); q2.setSelectionRange(pos, pos); } }, 300); }; app.querySelectorAll('[data-player]').forEach(b => b.onclick = () => openPlayer(b.dataset.player)); };
-    const load = async () => { const r = await api('GET', '/v1/players' + (C.playersQ ? '?q=' + encodeURIComponent(C.playersQ) : '')).catch(e => (toast(e.message), { players: [] })); if (S.view === 'community' && C.tab === 'players') { draw(r.players); hook(); } };
-    hook(); await load();
+  // ---------- community hub (his 21 Dec): promo banner, events + players on one page, Discord folded in; profile one click away ----------
+  const POINTS = { common: 10, rare: 25, epic: 50, legendary: 100 }; // draft rules: earned from play, never bought
+  const monthYear = t => new Date(t).toLocaleDateString('en-AU', { month: 'short', year: 'numeric' });
+  const code = (p, n) => `${p}—${String(n).padStart(3, '0')}`;
+  const sk = (label, cls, attrs = '') => `<button class="sk ${cls}" ${attrs}><span>${label}</span></button>`;
+  const heroOf = id => { const g = S.games.find(x => x.id === id); return g && g.artUrl ? (g.artUrl.hero || g.artUrl.cover) : null; };
+  const coverOf = id => { const g = S.games.find(x => x.id === id); return g && g.artUrl ? (g.artUrl.cover || g.artUrl.hero) : null; };
+  // No real events yet: placeholders in the site's own [bracket] style until the first one is booked.
+  const EVENTS = [
+    { game: 'fatal-frenzy', type: 'Tournament', title: '[Tournament title]', when: '[Date]', note: 'Winners take a medal.' },
+    { game: 'scape', type: 'Challenge', title: '[First to … on launch day]', when: '[Date]', note: 'First player through takes a medal.' },
+    { game: 'fatal-frenzy', type: 'Challenge', title: '[Points rush]', when: '[Dates]', note: 'Earn the most points in a week.' },
+  ];
+  // collectible look: common = beam tile; rare/epic = holo gem; legendary = holo burst; medals = holo coins
+  const gem = (m, size = '') => `<div class="cl cl-${esc(m.tier)} ${m.earned_at ? 'got' : 'locked'} ${size}" title="${esc(m.title)} · ${esc(m.description)}${m.earned_at ? '' : ' (locked)'}"><i class="cl-shape"><i class="cl-shine"></i></i>${icon.medal}</div>`;
+  const coin = (m, n) => `<div class="coin-wrap"><div class="coin tier-${esc(m.tier)}" title="${esc(m.description)}"><i class="coin-face"></i><i class="cl-shine"></i>${icon.medal}</div>
+    <div class="coin-plate"><span class="mono">${code('M', n)}</span><b>${esc(m.title)}</b><span class="mono dim">${esc(monthYear(m.earned_at))}</span></div></div>`;
+  const barcode = () => '<div class="bc"></div>';
+
+  function pCard(p) {
+    return `<button class="pl-card" data-player="${esc(p.handle)}"><div class="me-dot">${initial(p)}</div>
+      <div class="pl-main"><div class="pl-name">${esc(p.display_name)} <span class="mono dim">@${esc(p.handle)}</span></div>
+      <div class="pl-sub">${p.playing ? `<span class="dot ok"></span>In ${esc(p.playing)}` : `Since ${esc(monthYear(p.joined))}`}</div></div>
+      <div class="pl-medals">${icon.medal}<b>${p.medals}</b></div></button>`;
   }
-  const pCard = p => `<button class="pl-card" data-player="${esc(p.handle)}"><div class="me-dot">${initial(p)}</div>
-    <div class="pl-main"><div class="pl-name">${esc(p.display_name)} <span class="mono dim">@${esc(p.handle)}</span></div>
-    <div class="pl-sub">${p.playing ? `<span class="dot ok"></span>Playing ${esc(p.playing)}` : `Joined ${esc(new Date(p.joined).toLocaleDateString('en-AU', { month: 'short', year: 'numeric' }))}`}</div></div>
-    <div class="pl-medals">${icon.medal}<b>${p.medals}</b></div></button>`;
-  async function openPlayer(handle) { C.player = { handle, loading: true }; S.view = 'player'; render(); try { C.player = await api('GET', '/v1/players/' + encodeURIComponent(handle)); } catch (e) { toast(e.message); C.player = null; return openTab('players'); } if (S.view === 'player') render(); }
+  async function renderCommunity() {
+    if (S.view !== 'community') S.view = 'community';
+    const ev = EVENTS[0], hero = heroOf(ev.game);
+    const players = C.players || [];
+    shell(`<div class="page cm fade-in">
+      <div class="cm-top"><h1 class="page-title">Community</h1>${sk('See my profile', 'o', 'id="cm-me"')}</div>
+      <section class="cm-hero" ${hero ? `style="background-image:url('${hero}')"` : ''}><div class="cm-hero-in">
+        <div class="chips"><span class="chip on">${code('E', 1)}</span><span class="chip">${esc(ev.type)}</span><span class="chip">${esc(titleOf(ev.game))}</span></div>
+        <h2 class="cm-title">${esc(ev.title)}</h2><p class="cm-sub">${esc(ev.when)} · ${esc(ev.note)}</p>
+        <div class="row">${sk('Enter', 'f', 'disabled title="Opens when the first event is booked"')}${sk('Watch live', 'o', 'disabled title="Opens when the first event is booked"')}</div></div></section>
+      <div class="cm-ticker"><div class="cm-run">${Array.from({ length: 3 }, () => EVENTS.map((e, i) => `<span>${code('E', i + 1)} ${esc(e.title)}</span><i>■</i>`).join('') + `<span>${players.filter(p => p.playing).length} in a world now</span><i>■</i>`).join('')}</div></div>
+      <div class="section-head cm-head"><h2>Events</h2><div class="chips"><span class="chip on">All</span><span class="chip">Tournaments</span><span class="chip">Challenges</span></div></div>
+      <div class="cm-events">${EVENTS.map((e, i) => { const art = coverOf(e.game); return `<div class="tk"><div class="tk-art" ${art ? `style="background-image:url('${art}')"` : ''}></div>
+        <div class="stub"><div class="no">${code('E', i + 1)}</div><h4>${esc(e.title)}</h4><div class="gn">${esc(e.type)} · ${esc(titleOf(e.game))} · ${esc(e.when)}</div><p>${esc(e.note)}</p><div class="perf"></div>${barcode()}</div></div>`; }).join('')}</div>
+      <div class="section-head cm-head"><h2>Players</h2><input class="search" id="p-q" placeholder="Find a player" value="${esc(C.playersQ)}" autocomplete="off"></div>
+      <div class="pl-list" id="pl-list">${C.players ? (players.length ? players.map(pCard).join('') : '<p class="empty">No players found.</p>') : '<p class="empty">Loading…</p>'}</div>
+      <section class="cm-discord">${icon.discord}<div><h3>Lucid Discord</h3><p>Chat, voice and squads with other players.</p></div>
+        ${C.config.discord_invite ? `<a class="sk f" href="${esc(C.config.discord_invite)}" target="_blank" rel="noopener"><span>Join the Discord</span></a>` : '<span class="chips"><span class="chip">Opening soon</span></span>'}</section>
+    </div>`);
+    $('#cm-me').onclick = () => openPlayer(S.user.handle);
+    const wire = () => app.querySelectorAll('[data-player]').forEach(b => b.onclick = () => openPlayer(b.dataset.player));
+    wire();
+    let t; const q = $('#p-q');
+    q.oninput = () => { clearTimeout(t); t = setTimeout(async () => { C.playersQ = q.value; await loadPlayers(); }, 300); };
+    if (!C.players) loadPlayers();
+    async function loadPlayers() {
+      const r = await api('GET', '/v1/players' + (C.playersQ ? '?q=' + encodeURIComponent(C.playersQ) : '')).catch(e => (toast(e.message), { players: [] }));
+      C.players = r.players; const box = $('#pl-list'); if (S.view !== 'community' || !box) return;
+      box.innerHTML = C.players.length ? C.players.map(pCard).join('') : '<p class="empty">No players found.</p>'; wire();
+    }
+  }
+  async function openPlayer(handle) { C.player = { handle, loading: true }; S.view = 'player'; render(); try { if (handle === S.user.handle) await loadMedals(); C.player = await api('GET', '/v1/players/' + encodeURIComponent(handle)); } catch (e) { toast(e.message); C.player = null; return go('community'); } if (S.view === 'player') render(); }
   function renderPlayer() {
     const d = C.player;
     if (!d || d.loading) { shell(`<div class="page"><p class="page-sub">Loading…</p></div>`); return; }
-    shell(`<div class="page fade-in"><button class="btn btn-quiet" id="back-players">← Players</button>${trophyCase(d, false)}</div>`);
-    $('#back-players').onclick = () => openTab('players');
+    shell(`<div class="page fade-in">${sk('← Community', 'o', 'id="back-cm"')}${trophyCase(d, !!d.you)}</div>`);
+    $('#back-cm').onclick = () => go('community');
   }
-
-
-  // ---------- community (his 21 Dec): one home for your profile + trophy case, events, players and Discord ----------
-  C.tab = 'you';
-  const POINTS = { common: 10, rare: 25, epic: 50, legendary: 100 }; // draft rules: points come from play only, never from buying
-  const TABS = [['you', 'You'], ['events', 'Events'], ['players', 'Players'], ['discord', 'Discord']];
-  function commHead(tab) {
-    return `<h1 class="page-title">Community</h1><div class="tabs comm-tabs">${TABS.map(([id, label]) => `<button class="tab ${tab === id ? 'on' : ''}" data-ctab="${id}">${label}</button>`).join('')}</div>`;
-  }
-  function wireTabs() { app.querySelectorAll('[data-ctab]').forEach(b => b.onclick = () => openTab(b.dataset.ctab)); }
-  function openTab(t) { C.tab = t; S.view = 'community'; render(); }
-  const monthYear = t => new Date(t).toLocaleDateString('en-AU', { month: 'short', year: 'numeric' });
   function trophyCase(d, own) {
     const p = d.player, list = d.medals || [];
     const medalsGot = list.filter(m => m.scope === 'medal' && m.earned_at);
-    const ach = list.filter(m => m.scope !== 'medal');
-    const got = ach.filter(m => m.earned_at);
+    const ach = list.filter(m => m.scope !== 'medal'), got = ach.filter(m => m.earned_at);
     const secs = p.games.reduce((a, g) => a + (g.play_seconds || 0), 0);
     const rarest = got.slice().sort((a, b) => a.rarity - b.rarity)[0];
-    const groups = new Map(); for (const m of ach) { if (!groups.has(m.scope_title)) groups.set(m.scope_title, []); groups.get(m.scope_title).push(m); }
-    const shelf = medalsGot.map(m => `<div class="tc-medal tier-${esc(m.tier)}" title="${esc(m.description)}"><div class="tc-disc">${icon.medal}</div><div class="tc-name">${esc(m.title)}</div><div class="tc-when">${esc(monthYear(m.earned_at))}</div></div>`).join('')
-      + Array.from({ length: Math.max(0, 5 - medalsGot.length) }, () => '<div class="tc-medal vacant"><div class="tc-disc"></div></div>').join('');
     const rank = m => m.scope === 'cross' ? 2 : m.scope === 'platform' ? 1 : 0; // games first, then Catalyst, then across worlds
+    const groups = new Map(); for (const m of ach) { if (!groups.has(m.scope_title)) groups.set(m.scope_title, []); groups.get(m.scope_title).push(m); }
     const world = ([title, ms]) => {
       const n = ms.filter(m => m.earned_at).length, g = p.games.find(x => x.title === title);
-      return `<div class="tc-world"><div class="tc-world-head"><b>${esc(title)}</b><span class="mono dim">${own ? `${n} of ${ms.length}` : `${n} earned`}${g ? ` · ${esc(hrs(g.play_seconds))}` : ''}</span></div>
-        ${own ? `<div class="tc-bar"><i style="width:${ms.length ? Math.round(100 * n / ms.length) : 0}%"></i></div>` : ''}
-        <div class="tc-tiles">${ms.map(m => `<div class="tc-tile ${m.earned_at ? 'got' : ''} tier-${esc(m.tier)}" title="${esc(m.title)} · ${esc(m.description)}${m.earned_at ? '' : ' (locked)'}">${icon.medal}</div>`).join('')}</div></div>`;
+      return `<div class="tc-world"><div class="tc-world-head"><b>${esc(title)}</b><span class="mono dim">${own ? `${n} / ${ms.length}` : `${n} earned`}${g ? ` · ${esc(hrs(g.play_seconds))}` : ''}</span></div>
+        ${own ? `<div class="tc-bar"><i style="width:${ms.length ? Math.round(100 * n / ms.length) : 0}%"></i></div>` : ''}<div class="tc-tiles">${ms.map(m => gem(m)).join('')}</div></div>`;
     };
     const pts = got.reduce((a, m) => a + (POINTS[m.tier] || 0), 0) + Math.floor(secs / 3600);
     return `<div class="tc-hero"><div class="me-dot big">${initial(p)}</div>
         <div class="tc-who"><h2>${esc(p.display_name)}</h2><div class="mono dim">@${esc(p.handle)} · since ${esc(monthYear(p.joined))}${p.playing ? ` · <span class="dot ok"></span> in ${esc(p.playing)}` : ''}</div></div>
-        <div class="tc-stats"><div><b>${got.length}</b><span>achievements</span></div><div><b>${medalsGot.length}</b><span>medals</span></div><div><b>${Math.floor(secs / 3600)}</b><span>hours</span></div></div>
-        ${own ? `<button class="btn btn-quiet tc-gear" data-go="account" title="Account settings">Settings</button>` : ''}</div>
-      <div class="tc-case"><div class="tc-label">Medals</div><div class="tc-shelf">${shelf}</div><div class="tc-shelf-edge"></div>
-        ${own && !medalsGot.length ? '<p class="tc-note">Medals come from tournaments, alpha testing and patronage.</p>' : ''}</div>
+        <div class="tc-stats"><div><b>${got.length}</b><span>achievements</span></div><div><b>${medalsGot.length}</b><span>medals</span></div><div><b>${Math.floor(secs / 3600)}</b><span>hours</span></div></div></div>
+      <div class="tc-case"><div class="tc-label">Medals</div><div class="tc-shelf">${medalsGot.map((m, i) => coin(m, i + 1)).join('') || `<p class="tc-note">${own ? 'Medals come from tournaments, alpha testing and patronage.' : 'No medals yet.'}</p>`}</div><div class="tc-shelf-edge"></div></div>
       ${own ? `<div class="tc-row"><div class="panel tc-points"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Earned from play, never bought. Only you can see this.</span></div>
-        ${rarest ? `<div class="panel tc-rarest"><div class="tc-label">Rarest achievement</div><div class="tc-rare-row"><div class="tc-tile got tier-${esc(rarest.tier)}">${icon.medal}</div><div><b>${esc(rarest.title)}</b><span>${pct(rarest.rarity)} of players · ${esc(rarest.scope_title)}</span></div></div></div>` : ''}</div>` : ''}
+        ${rarest ? `<div class="panel tc-rarest"><div class="tc-label">Rarest achievement</div><div class="tc-rare-row">${gem(rarest, 'big')}<div><b>${esc(rarest.title)}</b><span>${pct(rarest.rarity)} of players · ${esc(rarest.scope_title)}</span></div></div></div>` : ''}</div>` : ''}
       <div class="tc-label tc-ach-label">Achievements</div><div class="tc-worlds">${[...groups].sort((x, y) => rank(x[1][0]) - rank(y[1][0])).map(world).join('') || '<p class="empty">Nothing earned yet.</p>'}</div>`;
-  }
-  async function renderCommunity() {
-    if (S.view === 'medals') { C.tab = 'you'; S.view = 'community'; }
-    if (S.view === 'players') { C.tab = 'players'; S.view = 'community'; }
-    if (C.tab === 'players') return renderPlayers();
-    if (C.tab === 'events') {
-      shell(`<div class="page fade-in">${commHead('events')}<div class="panel comm-empty"><h3>Events</h3><p>Tournaments and timed challenges will be hosted here, like "first to do X on launch day". Winners take medals.</p></div></div>`); return wireTabs();
-    }
-    if (C.tab === 'discord') {
-      shell(`<div class="page fade-in">${commHead('discord')}<div class="panel comm-empty"><h3>${icon.discord} Lucid Discord</h3><p>Chat, voice and squads with other players.</p>
-        ${C.config.discord_invite ? `<a class="btn btn-light" href="${esc(C.config.discord_invite)}" target="_blank" rel="noopener">Join the Lucid Discord</a>` : '<span class="chip"><span class="dot"></span>Opening soon</span>'}</div></div>`); return wireTabs();
-    }
-    if (!C.me) shell(`<div class="page">${commHead('you')}<p class="page-sub">Loading…</p></div>`);
-    try { await loadMedals(); C.me = await api('GET', '/v1/players/' + encodeURIComponent(S.user.handle)); } catch (e) { toast(e.message); }
-    if (S.view !== 'community' || C.tab !== 'you' || !C.me) return;
-    shell(`<div class="page fade-in">${commHead('you')}${trophyCase(C.me, true)}</div>`);
-    wireTabs(); app.querySelectorAll('.tc-gear').forEach(b => b.onclick = () => go('account'));
   }
 
   // ---------- early store (only accounts given access) ----------
@@ -156,7 +162,7 @@
       app.querySelectorAll('[data-grant]').forEach(b => b.onclick = async () => { const a = b.dataset.grant; try { await api('POST', `/v1/id/apps/${a}/roles`, { handle: $('#g-' + a).value.trim(), role: $('#r-' + a).value }); toast('Access given.'); again(); } catch (e) { toast(e.message); } });
       app.querySelectorAll('[data-revoke]').forEach(b => b.onclick = async () => { const [a, handle, role] = b.dataset.revoke.split('|'); try { await api('DELETE', `/v1/id/apps/${a}/roles`, { handle, role }); toast('Access removed.'); again(); } catch (e) { toast(e.message); } });
       const sw = $('#sw-public'); if (sw) sw.onclick = async () => { const r = await call('updateMe', { profile_public: !u.profile_public }); S.user = { ...S.user, ...r.user }; again(); };
-      const mp = $('#my-profile'); if (mp) mp.onclick = () => openTab('you');
+      const mp = $('#my-profile'); if (mp) mp.onclick = () => openPlayer(u.handle);
       const bn = $('#bk-now'); if (bn) bn.onclick = async () => { bn.disabled = true; try { const r = await api('POST', '/v1/admin/backups/now'); toast(`Backed up ${r.users} accounts and ${r.medals} achievements and medals.`); again(); } catch (e) { toast(e.message); bn.disabled = false; } };
     };
     return { html, wire };
