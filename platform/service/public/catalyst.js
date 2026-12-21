@@ -366,6 +366,9 @@
   if (fromSite) { const u = new URL(location.href); u.searchParams.delete('from'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); }
   // his 21 Dec: also when you open the link signed out; signed in (auto log-in) skips it, unless you came through the site
   const signedOut = (() => { try { return !localStorage.getItem('lucid.session'); } catch { return true; } })();
+  // his 21 Dec: signed in through a direct link = no Enter screen, so a short "Press F for full screen" prompt at the top instead
+  const prompt = () => { if (document.fullscreenElement) return; const t = document.createElement('div'); t.className = 'fs-hint'; t.innerHTML = 'Press <b>F</b> for full screen'; document.body.append(t); setTimeout(() => t.classList.add('out'), 4200); setTimeout(() => t.remove(), 4800); };
+  if (!fromSite && !signedOut && document.fullscreenEnabled && !document.fullscreenElement) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => setTimeout(prompt, 900)) : setTimeout(prompt, 900); return; }
   if (!(fromSite || signedOut) || !document.fullscreenEnabled || document.fullscreenElement || navigator.webdriver) return; // e.g. iPhone: no full screen, no gate (automated test browsers skip it too)
   const gate = document.createElement('div');
   gate.className = 'gate';

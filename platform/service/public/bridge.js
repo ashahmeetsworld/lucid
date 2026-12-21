@@ -244,10 +244,11 @@
     // Escape goes to the game (its menu / back) instead of leaving full screen. Escape capture uses the Keyboard Lock
     // API (Chrome, Edge, Opera); Firefox and Safari always let Escape leave full screen, browsers don't allow otherwise.
     let lastToggle = 0;
-    const isFull = () => document.fullscreenElement === wrap;
-    const goFull = async () => { if (!isFull()) await wrap.requestFullscreen().catch(() => {}); if (isFull() && navigator.keyboard && navigator.keyboard.lock) await navigator.keyboard.lock(['Escape']).catch(() => {}); };
+    // his 21 Dec: starting a game takes Catalyst itself full screen (the game fills it), so closing the game keeps you full screen
+    const isFull = () => !!document.fullscreenElement;
+    const goFull = async () => { if (!isFull()) await document.documentElement.requestFullscreen().catch(() => {}); if (isFull() && navigator.keyboard && navigator.keyboard.lock) await navigator.keyboard.lock(['Escape']).catch(() => {}); };
     // all = leave full screen completely (F); otherwise only step out of the game's full screen (closing the game keeps the platform full screen if it was)
-    const leaveFull = async (all = true) => { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); for (let i = 0; i < 3 && document.fullscreenElement && (all || document.fullscreenElement === wrap); i++) await document.exitFullscreen().catch(() => {}); };
+    const leaveFull = async (all = true) => { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); for (let i = 0; i < 3 && all && document.fullscreenElement; i++) await document.exitFullscreen().catch(() => {}); };
     const toggleFull = () => { const n = Date.now(); if (n - lastToggle < 250) return; lastToggle = n; return isFull() ? leaveFull() : goFull(); }; // one press = one toggle, even if the game also handles F
     const onFsChange = () => {
       if (!isFull() && navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
