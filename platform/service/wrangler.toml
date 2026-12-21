@@ -19,6 +19,7 @@ SERVICE_VERSION = "0.3.1"
 FORGE_RAW = "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge"
 # Secret (set with `wrangler secret put PUBLISH_KEY_SHA256`): sha256 hex of the publisher key game projects use.
 # Sign-in doors (optional, switched on when set as secrets): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET.
+# Accounts sheet (optional): SHEET_KEY, a long random secret; GET /v1/admin/accounts.csv?key=... feeds a Google Sheet via IMPORTDATA. No emails or passwords in it.
 DISCORD_INVITE = ""   # the Lucid Discord invite link, shown on Players
 
 [triggers]

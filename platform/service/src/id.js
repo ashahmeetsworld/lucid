@@ -385,6 +385,7 @@ async function restore(req, env, s) {
 // ---------- router (called from index.js) ----------
 export async function publicRoute(req, env, p, m, h) {
   let r;
+  if (m === 'GET' && p === '/v1/admin/accounts.csv') return accountsCsv(req, env);
   if (m === 'GET' && p === '/v1/config') return json({ doors: doorsOn(env), discord_invite: env.DISCORD_INVITE || '', id_apps: true });
   if (m === 'POST' && (r = p.match(/^\/v1\/auth\/oauth\/(google|discord)\/start$/))) return oauthStart(req, env, await h.auth(req, env), r[1]);
   if (m === 'GET' && (r = p.match(/^\/v1\/auth\/oauth\/(google|discord)\/callback$/))) return oauthCallback(req, env, r[1], h.recoveryCode, h.normCode);
@@ -415,4 +416,26 @@ export async function signedInRoute(req, env, s, p, m, url) {
   if (m === 'POST' && p === '/v1/admin/backups/now') { if (!canManage(await catalystRoles(env, s.user_id))) return fail(403, 'not_allowed', 'Catalyst admins only.'); return json(await backup(env)); }
   if (m === 'POST' && p === '/v1/admin/restore') return restore(req, env, s);
   return null;
+}
+
+// ---------- accounts sheet (his 21 Dec): a simple read-only mirror he can watch fill up in a Google Sheet ----------
+// No emails, no passwords, no saves: handle, name, dates, sign-in doors and counts only. Off unless the Worker secret SHEET_KEY is set.
+async function accountsCsv(req, env) {
+  const key = new URL(req.url).searchParams.get('key') || '';
+  if (!env.SHEET_KEY || !safeEq(key, env.SHEET_KEY)) return fail(404, 'not_found', 'No such route.');
+  const rows = (await env.DB.prepare(`SELECT u.handle, u.display_name, u.created_at, u.profile_public,
+      (SELECT MAX(last_seen) FROM devices d WHERE d.user_id=u.id) AS last_seen,
+      (SELECT COUNT(*) FROM devices d WHERE d.user_id=u.id) AS devices,
+      (SELECT GROUP_CONCAT(provider) FROM auth_links a WHERE a.user_id=u.id) AS doors,
+      (SELECT COUNT(*) FROM earned e WHERE e.user_id=u.id AND e.achievement_id NOT LIKE 'medal:%') AS achievements,
+      (SELECT COUNT(*) FROM earned e WHERE e.user_id=u.id AND e.achievement_id LIKE 'medal:%') AS medals,
+      (SELECT COALESCE(SUM(play_seconds),0) FROM library l WHERE l.user_id=u.id) AS secs,
+      (SELECT GROUP_CONCAT(game_id) FROM library l WHERE l.user_id=u.id AND l.play_seconds>0) AS games,
+      u.pw_hash != '' AS has_pw
+    FROM users u ORDER BY u.created_at`).all()).results;
+  const d = t => t ? new Date(t).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : '';
+  const q = v => { const x = String(v == null ? '' : v); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  const lines = [['Player name', 'Display name', 'Joined', 'Last seen', 'Sign-in doors', 'Profile', 'Devices', 'Achievements', 'Medals', 'Hours played', 'Worlds played'].join(',')];
+  for (const r of rows) lines.push([r.handle, r.display_name, d(r.created_at), d(r.last_seen), [r.has_pw ? 'email' : '', ...(r.doors ? r.doors.split(',') : [])].filter(Boolean).join(' + '), r.profile_public ? 'public' : 'private', r.devices, r.achievements, r.medals, (r.secs / 3600).toFixed(1), (r.games || '').split(',').join(' + ')].map(q).join(','));
+  return new Response(lines.join('\n') + '\n', { headers: { 'content-type': 'text/csv; charset=utf-8', 'cache-control': 'no-store' } });
 }
