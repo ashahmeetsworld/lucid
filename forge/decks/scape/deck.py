@@ -1,0 +1,172 @@
+import sys; import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','tools'))
+from base import page
+V='v2.0'
+MIDDLE='--middle' in sys.argv
+CH={'I':('Value','#ffd27a'),'II':('Product','#8fe0ff'),'III':('World','#ff9ad1'),'IV':('Strategy','#9aff5a')}
+CSS='''
+:root{--ink:#0b0a22;--cream:#f4ecd8;--gold:#ffd27a;--mut:#a9a6cf}
+body{font-family:'Pixelify Sans',sans-serif;color:var(--cream)}
+.s{background:radial-gradient(1200px 600px at 50% 120%,var(--c)2a,transparent 70%),linear-gradient(180deg,#141038,#0b0a22 55%,#07061a)}
+.s::before{content:"";position:absolute;inset:0;background:url(img/stars.png) 0 0/1920px 1080px;opacity:.75;image-rendering:pixelated}
+.h{left:110px;top:96px;font-family:Silkscreen;font-weight:700;font-size:76px;line-height:1.05;color:#fff;text-shadow:0 0 28px var(--c),4px 4px 0 #0b0a22;z-index:3}
+.l{font-size:36px;line-height:1.35;color:var(--cream);z-index:3}
+.l b{color:var(--c);font-weight:700}
+.px{image-rendering:pixelated}
+.pt{font-family:Silkscreen;font-weight:700}
+.win{background:linear-gradient(180deg,#2a2f9a,#16186a);border:6px solid #f4ecd8;box-shadow:0 0 0 6px #0b0a22,0 0 40px #4b5bff55;padding:30px 36px}
+.win.dash{border-style:dashed}
+.ch{font-family:Silkscreen;font-size:30px;color:#fff}
+'''
+pages=[]; titles=[]
+def P(title,html,ch=None,toc=True):
+    c=CH[ch][1] if ch else '#ffd27a'
+    pages.append(f'<style>#p{len(pages)+1}{{--c:{c}}}</style>'+html); titles.append((title,ch,toc))
+def h(t): return f'<div class="h">{t}</div>'
+def star(x,y,c='#fff',s=10): return f'<div style="left:{x-s//2}px;top:{y-s//2}px;width:{s}px;height:{s}px;background:{c};box-shadow:0 0 18px {c}"></div>'
+def lines(pts,c='#ffffff66'):
+    d=' '.join(f'{x},{y}' for x,y in pts)
+    return f'<svg style="left:0;top:0;z-index:1" width="1920" height="1080"><polyline points="{d}" fill="none" stroke="{c}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="square"/></svg>'
+
+P('Cover',f'''<img src="img/corner-night.png" class="px" style="left:0;top:-60px;width:1920px;height:1222px;object-fit:cover">
+<div style="inset:0;background:linear-gradient(90deg,#0b0a22f0 0%,#0b0a22a0 40%,#0b0a2200 72%)"></div>
+<div style="left:110px;top:96px;display:flex;align-items:center;font-family:Unbounded;font-weight:800;font-size:30px;color:#fff">LUC<i style="display:inline-block;width:6px;height:56px;margin:0 3px;background:linear-gradient(180deg,#7cf7ff00,#7cf7ff 14%,#8f7bff 42%,#ff6bd6 70%,#ff6bd600);box-shadow:0 0 18px #8f7bffaa"></i>D</div>
+<img src="img/title.png" style="left:90px;top:270px;width:760px;filter:drop-shadow(0 0 30px #ffd27a66)">
+<div class="l" style="left:116px;top:640px;width:740px;font-size:40px">The project deck. What the game gives, what it is, what it stands for, and how it reaches people.</div>
+<div class="pt" style="left:116px;top:960px;font-size:24px;letter-spacing:.12em;color:#fff">PROJECT DECK · {V}</div>''',toc=False)
+P('Contents','',toc=False)
+
+def divider(rn,line,img,pos='center'):
+    name,c=CH[rn]
+    P(name,f'''<img src="img/{img}" class="px" style="inset:0;width:1920px;height:1080px;object-fit:cover;object-position:{pos};opacity:.42">
+<div style="inset:0;background:radial-gradient(900px 600px at 20% 50%,#0b0a22ee,#0b0a2266 70%)"></div>
+{lines([(150,230),(420,180),(700,260),(980,200)],c)}{star(150,230,c)}{star(420,180,c,14)}{star(700,260,c)}{star(980,200,c,8)}
+<div class="pt" style="left:110px;top:280px;font-size:64px;color:{c};text-shadow:0 0 30px {c}">{rn}</div>
+<div class="pt" style="left:104px;top:370px;font-size:170px;line-height:1;color:#fff;text-shadow:0 0 50px {c},6px 6px 0 #0b0a22;white-space:nowrap">{name}</div>
+<div class="l" style="left:116px;top:600px;width:1100px;font-size:44px">{line}</div>''',rn)
+
+# ---------- VALUE
+divider('I','Why anyone wants this, before a single step is taken.','corner-gold.png')
+P('UVP',h('The value line')+'''
+<div class="win dash" style="left:260px;top:340px;width:1400px;height:400px;display:flex;align-items:center;justify-content:center;text-align:center"><div class="l" style="font-size:52px;line-height:1.3;color:#fff">A dreamlike pixel RPG for players who live inside their worlds: one to grow up in, and miss when it ends.</div></div>
+<div class="l" style="left:110px;top:880px;width:1700px;text-align:center;color:var(--mut)">Draft for your words. It sits under Lucid's line: vivid worlds to step inside and belong to.</div>''','I')
+
+forms=[('Identity','The boy grows up, and his road looks a lot like yours.','#ffd27a','boy.png'),
+('Pleasure','Wonder. Havens you want to come home to.','#8fe0ff','corner-gold.png'),
+('Belonging','A crew, a haven, a dog who follows you.','#ff9ad1','dog1.png'),
+('Meaning','A story that means more the longer you think about it.','#c79bff','square-night.png')]
+cards=''
+for i,(t,d,c,img) in enumerate(forms):
+    x=110+i*432
+    art=(f'<img src="img/{img}" class="px" style="left:{x+200}px;top:780px;transform:translate(-50%,-100%);height:{150 if "boy" in img else 100}px">' if img in('boy.png','dog1.png') else f'<img src="img/{img}" class="px" style="left:{x+30}px;top:620px;width:350px;height:170px;object-fit:cover;border:4px solid {c}">')
+    cards+=f'<div class="win" style="left:{x}px;top:290px;width:400px;height:530px;--c:{c}"><div class="pt" style="font-size:38px;color:{c}">{t}</div><div class="l" style="margin-top:24px;font-size:32px">{d}</div></div>'+art
+P('Value creation',h('Four kinds of want')+cards+'<div class="l" style="left:110px;top:880px;width:1700px">One relief under all four: <b>a warm world away from the noise</b>, where nothing is trying to sell you a scroll.</div>','I')
+
+rows=[('Dream outcome','People miss the world when it ends','Playtesters finish Act 1 and ask for Act 2'),
+('Likelihood','Act 1 season playable · whole game in design','The whole-game draft, played on special accounts'),
+('Time delay','Shown now, playable later, on purpose','Early access opens, about month 3'),
+('Effort','Plays in the browser on Catalyst','Same: a key and a click')]
+tb=''.join(f'''<div style="left:110px;top:{300+i*150}px;width:1700px;height:130px;border-bottom:3px dotted #ffffff33"></div>
+<div class="pt" style="left:110px;top:{330+i*150}px;font-size:34px;color:#fff">{a}</div>
+<div class="l" style="left:700px;top:{326+i*150}px;width:520px;font-size:31px">{b}</div>
+<div class="l win dash" style="left:1270px;top:{308+i*150}px;width:540px;font-size:29px;padding:14px 22px">{c}</div>''' for i,(a,b,c) in enumerate(rows))
+P('Value equation',h('Now, then proven')+'<div class="pt" style="left:700px;top:250px;font-size:24px;color:var(--c)">NOW</div><div class="pt" style="left:1300px;top:250px;font-size:24px;color:var(--c)">PROVEN</div>'+tb+'<div class="l" style="left:110px;top:930px;color:var(--mut)">The gap between the columns is the build plan. Here the wait is part of the value.</div>','I')
+
+grp=[('Movers-in','Make a favourite haven their second home.',380,'#ffd27a'),('Finders','Hunt every side quest, egg and hard feat.',600,'#8fe0ff'),('Interpreters','Argue for years about what it meant.',820,'#ff9ad1')]
+g=lines([(560,380),(960,600),(1360,820)],'#ffffff55')
+for i,(n,d,y,c) in enumerate(grp):
+    x=560+i*400
+    g+=star(x,y,c,22)+f'<div class="pt" style="left:{x+40 if i<2 else x-560}px;top:{y-40}px;width:520px;{"text-align:right;" if i==2 else ""}font-size:40px;color:{c}">{n}</div><div class="l" style="left:{x+40 if i<2 else x-560}px;top:{y+14}px;width:520px;{"text-align:right;" if i==2 else ""}font-size:30px">{d}</div>'
+P('Segmentation & ICP',h('Who it is worth most to')+g+'<div class="l" style="left:110px;top:940px;width:1700px">Worth most to the <b>interpreters</b>: every theory they post pulls someone new into the world.</div>','I')
+
+P('Differentiation',h('Where else can they get it?')+'''
+<div class="win" style="left:110px;top:300px;width:520px;height:420px;background:linear-gradient(180deg,#3a2a1a,#1f160d)"><div class="pt" style="font-size:36px;color:#ffd27a">Cosy games</div><div class="l" style="margin-top:24px">Give comfort, and stop there.</div></div>
+<div class="win" style="left:700px;top:300px;width:520px;height:420px;background:linear-gradient(180deg,#2a1030,#12061a)"><div class="pt" style="font-size:36px;color:#ff9ad1">Dark games</div><div class="l" style="margin-top:24px">Give dread, and lose the warmth.</div></div>
+<div class="win" style="left:1290px;top:300px;width:520px;height:420px"><div class="pt" style="font-size:36px;color:#8fe0ff">Scape</div><div class="l" style="margin-top:24px">Both in one world: funny and odd, then it aches. And a story people keep turning over.</div></div>
+<div class="l" style="left:110px;top:820px;width:1700px">Scarce because no one else owns this world, these havens, this crew, or this dog.</div>''','I')
+
+q='''<div style="left:560px;top:250px;width:800px;height:680px;border-left:4px solid #ffffff55;border-bottom:4px solid #ffffff55"></div>
+<div class="l" style="left:180px;top:270px;width:360px;text-align:right;color:var(--mut);font-size:28px">more wanted</div>
+<div class="l" style="left:1200px;top:950px;width:300px;color:var(--mut);font-size:28px">harder to get</div>
+<div class="pt" style="left:610px;top:300px;font-size:30px;color:#ffffff88">Commodity</div><div class="pt" style="left:1000px;top:300px;font-size:30px;color:var(--c)">Value</div>
+<div class="pt" style="left:610px;top:870px;font-size:30px;color:#ffffff55">Who cares</div><div class="pt" style="left:1000px;top:870px;font-size:30px;color:#ff6f8f">Pollution</div>
+<div style="left:960px;top:250px;width:3px;height:680px;background:#ffffff33"></div><div style="left:560px;top:590px;width:800px;height:3px;background:#ffffff33"></div>'''+star(1210,400,'#ffd27a',34)+'''<div class="pt" style="left:1250px;top:380px;font-size:30px;color:#fff">Scape</div>'''+star(700,440,'#a9a6cf',18)+'''<div class="l" style="left:620px;top:470px;width:320px;font-size:26px;color:#a9a6cf">cosy clones</div>'''+star(1130,770,'#ff6f8f',18)+'''<div class="l" style="left:1160px;top:752px;width:300px;font-size:26px;color:#ff9ab0">endless loops and slop</div>'''
+P('The quadrant',h('Where it sits')+q,'I')
+
+# ---------- STRATEGY
+# ---------- PRODUCT + WORLD: open, filled from the Scape project (one store)
+divider('II','Open: the Scape project fills this chapter.','square-day.jpg')
+divider('III','Open: the Scape project fills this chapter.','corner-night.png')
+divider('IV','How the value reaches people, how they hear about it, and when.','square-night.png')
+def opener(name,items):
+    it=''.join(f'<div class="l" style="left:640px;top:{440+i*min(110,560//len(items))}px;width:900px;font-size:42px"><span class="pt" style="color:var(--c);margin-right:28px">▸</span>{t}</div>' for i,t in enumerate(items))
+    P(name,f'<div style="left:560px;top:-220px;width:800px;height:700px;border-radius:50%;background:radial-gradient(circle,#9aff5a33,transparent 65%)"></div><div class="pt" style="left:0;top:290px;width:1920px;text-align:center;font-size:84px;color:#fff;text-shadow:0 0 34px var(--c)">{name}</div>'+it,'IV')
+opener('Delivering value',['Shown, not played','Keys for the few','Finish everything','Free, when it lands','How it earns','One store, many windows','The medal shelf'])
+P('Shown, not played',f'''<img src="img/menu.jpg" class="px" style="left:1120px;top:0;width:800px;height:1080px;object-fit:cover">
+<div style="left:1120px;top:0;width:200px;height:1080px;background:linear-gradient(90deg,#0b0a22,#0b0a2200)"></div>
+{h('Shown, not played')}
+<div class="l" style="left:110px;top:330px;width:880px">The world goes out in pictures, clips and posts. The game stays closed, because the story is the thing worth protecting.</div>
+<div class="l" style="left:110px;top:620px;width:880px">You can see every haven. You cannot walk in. Yet.</div>''','IV')
+P('Keys for the few',h('Keys for the few')+f'''
+<img src="img/square-day.jpg" class="px" style="left:110px;top:280px;width:1700px;height:560px;object-fit:cover;opacity:.55">
+<div class="win" style="left:560px;top:420px;width:800px;height:270px"><div class="l" style="font-size:40px;color:#fff">A key has been given to you. Enter Scape?</div><div class="ch" style="margin-top:40px">▸ Yes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;No</div></div>
+<div class="l" style="left:110px;top:900px;width:1700px">Friends and playtesters get special accounts that open the game, with medals on the account to prove they were there first.</div>''','IV')
+med=[('Side quests','#ffd27a'),('Easter eggs','#ff9ad1'),('Hard feats','#8fe0ff'),('Every haven','#9aff5a'),('Every dungeon','#c79bff')]
+mm=''.join(f'<div style="left:{170+i*330}px;top:360px;width:200px;height:200px;background:{c};clip-path:polygon(50% 0,62% 35%,100% 38%,70% 60%,80% 100%,50% 78%,20% 100%,30% 60%,0 38%,38% 35%);filter:drop-shadow(0 0 20px {c})"></div><div class="pt" style="left:{120+i*330}px;top:600px;width:300px;text-align:center;font-size:28px;color:#fff">{n}</div>' for i,(n,c) in enumerate(med))
+P('Finish everything',h('Finish everything')+mm+'<div class="l" style="left:110px;top:760px;width:1700px">Medals for the completionists, kept on your Catalyst account and shared across Lucid games. The hard feats tie into Fatal Frenzy\'s tournaments.</div>','IV')
+P('Free, when it lands',h('Free, when it lands')+'''
+<div class="win" style="left:110px;top:320px;width:800px;height:420px"><div class="pt" style="font-size:40px;color:var(--c)">Before</div><div class="l" style="margin-top:28px">A free early-access sign-up. Your name on the list while the world is still being built.</div></div>
+<div class="win" style="left:1010px;top:320px;width:800px;height:420px"><div class="pt" style="font-size:40px;color:var(--c)">Release</div><div class="l" style="margin-top:28px">Free to play, on purpose: the release itself is the wow.</div></div>
+<div class="l" style="left:110px;top:840px;width:1700px">A free game removes the last reason not to step inside.</div>''','IV')
+P('How it earns',h('How it earns')+f'''
+<div class="win" style="left:110px;top:320px;width:800px;height:470px"><div class="pt" style="font-size:40px;color:var(--c)">Plushies</div><div class="l" style="margin-top:28px">Something soft from the world to keep close. Dropped later, with a launch moment of its own.</div></div>
+<img src="img/dog1.png" class="px" style="left:620px;top:640px;height:120px">
+<div class="win" style="left:1010px;top:320px;width:800px;height:470px"><div class="pt" style="font-size:40px;color:var(--c)">Early patrons</div><div class="l" style="margin-top:28px">The audience backs the studio directly. Their thanks lasts for good and lives outside the story.</div></div>
+<div class="l" style="left:110px;top:880px;width:1700px">Nothing sold inside the game.</div>''','IV')
+# systems pages, moved into Strategy (his 21 Dec 1:35pm: spine = Value, Product, World, Strategy)
+P('One store',h('One store, many windows')+star(960,540,'#c79bff',40)+lines([(960,540),(380,330)],'#c79bff')+lines([(960,540),(1540,330)],'#c79bff')+lines([(960,540),(380,780)],'#c79bff')+lines([(960,540),(1540,780)],'#c79bff')+'''
+<div class="pt" style="left:760px;top:600px;width:400px;text-align:center;font-size:30px;color:#fff">The studio store</div>'''+''.join(f'<div class="win" style="left:{x}px;top:{y}px;width:380px;height:110px;padding:24px 28px"><div class="l" style="font-size:30px">{t}</div></div>' for x,y,t in [(150,270,'The game project'),(1390,270,'This deck'),(150,720,'Catalyst'),(1390,720,'The Zeitgeist Hub')])+'''
+<div class="l" style="left:110px;top:920px;width:1700px">The game project writes every decision to one place. The deck, the platform and the Hub only read it.</div>''','IV')
+loop=[('Play',960,300),('Find',1300,480),('Medal',1180,800),('Show it',740,800),('Others want in',620,480)]
+lp='<svg style="left:0;top:0" width="1920" height="1080"><circle cx="960" cy="570" r="290" fill="none" stroke="#c79bff77" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="square"/></svg>'+''.join(f'<div class="win" style="left:{x-150}px;top:{y-50}px;width:300px;height:100px;padding:0;display:flex;align-items:center;justify-content:center"><span class="pt" style="font-size:26px;color:#fff">{n}</span></div>' for n,x,y in loop)
+P('The medal shelf',h('The medal shelf')+lp+'<div class="l" style="left:110px;top:960px;width:1700px;text-align:center">Medals sit on your Catalyst account, so every Lucid game adds to one shelf.</div>','IV')
+opener('Communicating value',['Build the wait','Two clubs, one launch'])
+P('Build the wait',h('Build the wait')+f'''
+<img src="img/corner-night.png" class="px" style="left:110px;top:290px;width:820px;height:522px;object-fit:cover;border:6px solid #f4ecd8">
+<div class="l" style="left:1010px;top:300px;width:800px"><b>Dev logs</b> show the craft, month by month.</div>
+<div class="l" style="left:1010px;top:470px;width:800px"><b>World posts</b> show the places and the people, image and feeling first.</div>
+<div class="l" style="left:1010px;top:640px;width:800px">The hidden meanings get <b>teased, never confirmed</b>. Plot stays out.</div>
+<div class="l" style="left:110px;top:900px;width:1700px">The longer people wait, the more the world is worth to them.</div>''','IV')
+P('Two clubs, one launch',h('Two clubs, one launch')+'''
+<div style="left:220px;top:300px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,#ff2fb444,transparent 68%);border:4px dashed #ff2fb4"></div>
+<div style="left:1000px;top:300px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,#ffd27a44,transparent 68%);border:4px dashed #ffd27a"></div>
+<div class="pt" style="left:320px;top:540px;font-size:46px;color:#fff">Fatal Frenzy</div><div class="l" style="left:320px;top:620px;width:480px">The club you <b>support</b>. Your main, your crew.</div>
+<div class="pt" style="left:1180px;top:540px;font-size:46px;color:#fff">Scape</div><div class="l" style="left:1180px;top:620px;width:440px">The club you <b>belong</b> to. A world you live in.</div>
+<div class="l" style="left:110px;top:210px;width:1700px;color:var(--mut)">Released as a pair. One hit could be luck. Two is proof.</div>''','IV')
+opener('Roadmap',['Working dates','Still open'])
+tl=[('25 Dec','Christmas alpha','a goal, on special accounts'),('Jan','Fatal Frenzy opens','Scape shown beside it'),('Jan · wk 3','Lucid content starts','dev logs and world posts'),('About month 3','Scape opens wider','ramp or trigger, to decide')]
+tt=''.join(star(170+i*430,520,'#9aff5a',24)+f'<div class="pt" style="left:{150+i*430}px;top:580px;font-size:30px;color:var(--c)">{a}</div><div class="l" style="left:{150+i*430}px;top:640px;width:390px;font-size:33px;color:#fff">{b}</div><div class="l" style="left:{150+i*430}px;top:740px;width:380px;font-size:28px;color:var(--mut)">{c}</div>' for i,(a,b,c) in enumerate(tl))
+P('Working dates',h('Working dates')+lines([(170,520),(600,520),(1030,520),(1460,520)],'#9aff5a99')+tt+'<div class="l" style="left:110px;top:900px;width:1700px">Dotted means still thinking. The Christmas alpha is a goal: getting it right comes first.</div>','IV')
+opn=['Month 3: a slow ramp, or one big opening?','How many keys, and who gets one','How early patrons are thanked, for good','When the plushies drop','Where the early-access sign-up lives']
+oo=''.join(f'<div class="win dash" style="left:{110+(i%2)*860}px;top:{290+(i//2)*200}px;width:820px;height:170px"><div class="l" style="font-size:33px;color:#fff">{t}</div></div>' for i,t in enumerate(opn))
+P('Still open',h('Still open')+oo,'IV')
+
+P('End',f'''<img src="img/corner-gold.png" class="px" style="left:0;top:-60px;width:1920px;height:1222px;object-fit:cover;opacity:.6">
+<div style="inset:0;background:radial-gradient(800px 500px at 50% 45%,#0b0a22cc,#0b0a2244)"></div>
+<img src="img/title.png" style="left:580px;top:280px;width:760px;filter:drop-shadow(0 0 30px #ffd27a66)">
+<div class="pt" style="left:0;top:700px;width:1920px;text-align:center;font-size:52px;color:#fff;text-shadow:0 0 30px #ffd27a">Come home soon.</div>
+<div class="pt" style="left:0;top:960px;width:1920px;text-align:center;font-size:24px;letter-spacing:.12em;color:#fff">PROJECT DECK · {V} · 20 DEC 2026</div>''',toc=False)
+
+items=[(i+1,t,ch) for i,(t,ch,toc) in enumerate(titles) if toc]
+def col(lst):
+    out=''
+    for n,t,ch in lst:
+        name,c=CH[ch]
+        if t==name:
+            out+=f'<a href="#p{n}" class="pt" style="display:block;margin-top:24px;font-size:38px;color:{c};text-shadow:0 0 18px {c}">{ch} · {name}</a>';continue
+        out+=f'<a href="#p{n}" style="display:flex;justify-content:space-between;font-size:32px;line-height:1.6;border-bottom:2px dotted #ffffff22"><span>{t}</span><span class="pt" style="color:{c}">{n:02d}</span></a>'
+    return out
+L=[x for x in items if x[2] in('I','II','III')]; R=[x for x in items if x[2] in('IV','V')]
+pages[1]='<style>#p2{--c:#ffd27a}</style>'+h('Contents')+f'<div style="left:110px;top:230px;width:800px">{col(L)}</div><div style="left:1010px;top:230px;width:800px">{col(R)}</div>'
+fonts='family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;500;600;700&family=Unbounded:wght@800'
+open(os.path.join(HERE,'index.html'),'w').write(page(pages,CSS,f'Scape · Project Deck {V}',fonts,'Scape project deck: value, strategy and systems for a dreamlike pixel RPG by Lucid.'))
+print(len(pages),'pages')

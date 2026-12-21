@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.13
+# forge/SYNC.md · Lucid house facts for the game projects · v1.14
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -47,15 +47,17 @@ Feel (his words): "very energised, a bit of that PS2 era video game vibe, retro 
 
 | Thing | Where | Rule from the game projects |
 |---|---|---|
-| Lucid venture deck (v1.3, live) | https://claude.ai/artifact/NAxuBYg2Z3EvBXYyomrtZH | Read only |
+| Lucid venture deck (v2.0, live) | https://claude.ai/artifact/HQcqn8JEjctfCGXSKEesC8 | Read only |
 | Zeitgeist Hub | https://claude.ai/artifact/Hd1t1BzXiSC2AYcSsH1xog | Read only |
 
 **The old Control Room is gone** (deleted 12 Dec 2026; its address now shows nothing). The Zeitgeist Hub replaces it. In your status file, new entries use the heading **"For the A·M·W OS / Zeitgeist Hub:"**. Older entries that say "Control Room" stay as they are, as history.
 
 | Lucid site | https://ashahmeetsworld.github.io/lucid/ (served from `main`) | Read only. Never push or merge to `main` |
 | Notion Central Hub 2.0 | Notion | Read-only archive since 15 Nov 2026 |
-| Scape game deck | https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD | Owned by the Scape project |
-| Fatal Frenzy game deck | https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp | Owned by the Fatal Frenzy project from v1.5 |
+| **Scape project deck (one store)** | source `forge/decks/scape/`, link https://claude.ai/artifact/2zJWTGw5WxWGBCC5QVRqLB | Shared: see forge/decks/README.md |
+| Scape game deck (older) | https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD | Source for porting into the project deck; retires only with his OK |
+| **Fatal Frenzy project deck (one store)** | source `forge/decks/fatal-frenzy/`, link https://claude.ai/artifact/5qCcVizn6U6GrBKK9RKQXH | Shared: see forge/decks/README.md |
+| Fatal Frenzy game deck (older) | https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp | Source for porting; retires only with his OK |
 | Pinterest | au.pinterest.com/woooooozy/lucid (/scape/, /fatal-frenzy/) | Private; via Claude in Chrome on his PC |
 | Venture decks (Drive) | https://drive.google.com/drive/folders/1kAAU_cH5-0u4EHILq3ZwoTO7_Ms2_sqR | Read only |
 | Slideshow Rules v1.2 (his source of truth for all slides) | forge/house/slideshow-rules.md · Notion https://app.notion.com/p/42fcc99792cd8153a476cf9b3891aa4a (archive) | Read before any slides; update on his refinements |
@@ -129,3 +131,28 @@ Dev log look v4 is locked (Ashah, 7 Dec 2026): pixel game title with a fade from
 - 2026-12-12 · v1.5 · standing rule: ship every playable build to the platform with ship.py the same turn; Scape ships Act 1 now; Fatal Frenzy links up from day one. (A·M·W OS, Experience · Product)
 - 2026-12-12 · v1.4 · the Lucid platform section + two open requests (Scape onto the platform; Fatal Frenzy plans for it). (A·M·W OS, Experience · Product)
 - 2026-12-06 · v1.2 · rule for the hub's lucid_content db: add new rows, never overwrite an existing row (his approvals, status and Publish fields live on them); a new version gets a new id, e.g. dl1-ig-v2. (A·M·W OS, Operations)
+
+
+---
+
+## v1.14 (21 Dec 2026) · STANDING: the project decks are one shared store
+
+His words (21 Dec): "if we discuss some shit about product and world here, or if in the other chat i mention value and strategy, they can all work on the one document... one side can draft another's and the other side has to complete the draft."
+
+- Each game's project deck now lives in `forge/decks/<game>/`. Spine: **Value, Product, World, Strategy** (no Systems chapter).
+- **You lead Product and World.** The A·M·W OS leads Value and Strategy. Either side drafts any chapter; the leading side completes it. Full rules: `forge/decks/README.md`.
+- **Same session rule:** when a game decision changes what a Product or World page says (a mechanic, a feature, a character, the look, a real screenshot), update that page in `forge/decks/<game>/deck.py` and the live link in the same session.
+- If he talks about Value or Strategy with you, draft it into the deck (mark it DRAFT) and say so in your status file.
+
+### First asks (open until done; tick in your status file)
+
+**Scape project**
+1. Fill **II Product** and **III World** (now empty dividers). Port the strongest Game and Mythology pages from your older game deck into the project deck's look; keep their content, re-draw only to fit the spine.
+2. Every picture of the game from the current build.
+
+**Fatal Frenzy project**
+1. **The X-RAY page** shows old art, not the move: swap in a real capture of the X-RAY from the current build.
+2. Check every other Product and World image is from the current build; replace any that are not.
+3. Leave the wording on all other pages as it is (his rule: reorganise yes, change no). "Jerseys" stays until he walks that page.
+
+**Both:** read the Value and Strategy chapters and flag in your status file anything that no longer matches the game.
