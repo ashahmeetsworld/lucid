@@ -181,7 +181,7 @@ His words (21 Dec 2:53pm Sydney): Product and World for both games need the cult
 
 ## v1.16 (21 Dec 2026) · ASK: capture footage for the 15 Jan trailers
 
-His plan (21 Dec 3:55pm Sydney): on 15 Jan the Lucid YouTube channel opens with a 7-day roll-out. Two trailers, made with the A·M·W OS: a **teaser trailer for Scape** and an **alpha trailer for Fatal Frenzy**. Your part: capture great footage of the game's best moments.
+His plan (21 Dec, 3:55pm + 4:01pm Sydney): from 15 Jan, a 7-day roll-out: 7 Instagram posts plus the usual dev notes routine; on day 7 the trailers come out on the new Lucid YouTube channel and are promoted on Instagram. Two trailers, made with the A·M·W OS: a **teaser trailer for Scape** and an **alpha trailer for Fatal Frenzy**. Your part: capture great footage of the game's best moments.
 
 1. Keep a running list in your status file: "Trailer moments" (what happens, where in the build, why it's a wow).
 2. Record clean captures of them from the current build (1920x1080 or larger, 60 fps where the game runs at it, no debug overlays), into `forge/media/<game>/trailer-v0.1/` (large files: put them in Drive and link them in your status file).
