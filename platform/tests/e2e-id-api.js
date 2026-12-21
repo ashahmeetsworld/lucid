@@ -42,6 +42,11 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   d1(`INSERT OR REPLACE INTO store_items (id,data,sort,updated_at) VALUES ('test-tee','{"id":"test-tee","title":"Test tee","kind":"Apparel","status":"concept"}',1,0)`);
   r = await call('GET', '/v1/store', null, A.token); check('owner sees the early store', r.status === 200 && r.j.items.length >= 1);
   r = await call('POST', '/v1/store/test-tee/want', {}, A.token); check('owner can mark "want it"', r.j.items.find(i => i.id === 'test-tee').wanted);
+  r = await call('GET', '/v1/admin/room', null, B.token); check('Players room is hidden from everyone but the owner', r.status === 404);
+  r = await call('GET', '/v1/admin/room', null, A.token); check('owner sees the Players room with real and test totals', r.status === 200 && r.j.players.some(p => p.handle === A.user.handle && p.kind === 'test') && typeof r.j.totals.real === 'number', JSON.stringify(r.j.totals));
+  r = await call('POST', '/v1/admin/room/' + B.user.handle + '/kind', { kind: 'player' }, A.token); check('owner can mark an account real', r.status === 200 && r.j.players.find(p => p.handle === B.user.handle).kind === 'player');
+  r = await call('GET', '/v1/admin/audience', null, A.token); check('Brevo list holds real players only, EMAIL first', r.status === 200 && r.j.csv.startsWith('EMAIL,LUCID_HANDLE') && r.j.csv.includes(B.user.handle) && !r.j.csv.includes(A.user.handle), r.j.rows + ' rows');
+  r = await call('POST', '/v1/admin/room/' + B.user.handle + '/kind', { kind: 'test' }, A.token); check('…and back to test', r.j.players.find(p => p.handle === B.user.handle).kind === 'test');
   r = await call('POST', '/v1/id/apps/catalyst/roles', { handle: B.user.handle, role: 'store' }, A.token); check('owner grants store access to a friend', r.status === 200);
   r = await call('GET', '/v1/store', null, B.token); check('friend now sees the store', r.status === 200);
   r = await call('POST', '/v1/id/apps/catalyst/roles', { handle: A.user.handle, role: 'admin' }, B.token); check('friend cannot grant roles', r.status === 403);

@@ -156,3 +156,27 @@
 .lb-medals { display: flex; align-items: center; gap: 4px; color: var(--ink-2); } .lb-medals svg { width: 18px; height: 18px; }
 .lb-pts { min-width: 110px; text-align: right; } .lb-pts b { display: block; font: 800 22px/1 var(--f-display); background: var(--light); -webkit-background-clip: text; background-clip: text; color: transparent; } .lb-pts span { font: 400 10px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--ink-3); }
 .mark { cursor: pointer; }
+
+/* ---------- Players room (owner only) ---------- */
+.room .rm-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s5); flex-wrap: wrap; margin-bottom: var(--s5); }
+.room .rm-head .cm-title { margin-top: 0; }
+.rm-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: var(--s5); }
+.rm-stat { position: relative; padding: 18px 20px; background: #0c0a14; border: 1px solid var(--line); overflow: hidden; }
+.rm-stat:before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #7CF7FF, #8F7BFF, #FF6BD6); opacity: .35; }
+.rm-stat.on:before { opacity: 1; box-shadow: 0 0 14px #8F7BFF; }
+.rm-stat b { display: block; font: 800 40px/1 var(--f-display); margin-bottom: 8px; }
+.rm-stat.on b { background: linear-gradient(100deg, #7CF7FF, #B07BFF 55%, #FF6BD6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rm-stat.dim b { color: var(--ink-3); }
+.rm-stat span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.room .chips { margin-bottom: var(--s4); }
+.rm-list { display: grid; gap: 8px; }
+.rm-row { display: flex; align-items: center; gap: var(--s4); padding: 12px var(--s4); background: #0c0a14; border: 1px solid var(--line); }
+.rm-row.k-test { opacity: .62; border-style: dashed; }
+.rm-no { font-size: 12px; color: #FF6BD6; letter-spacing: .1em; width: 54px; flex: none; }
+.rm-row .pl-main { flex: 1; }
+.rm-tag { font: 400 10px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #FFD36B; border: 1px solid #FFD36B66; padding: 3px 6px; margin-left: 6px; }
+.ok-t { color: #7CF7FF; }
+.rm-nums { display: flex; gap: 16px; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.rm-nums b { color: var(--ink); font-weight: 600; }
+.rm-foot { margin-top: var(--s5); font-size: 13px; }
+@media (max-width: 900px) { .rm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rm-nums { display: none; } }

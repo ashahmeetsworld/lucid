@@ -5,6 +5,7 @@
   const C = { config: { doors: {}, discord_invite: '' }, medals: null, playersQ: '', player: null, handoff: null, appName: '' };
   const TIER = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
   const icon = {
+    room: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>',
     medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="14" r="6"/><path d="M8.5 3h7l-2 6h-3z"/><path d="M12 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 13.6l2-.3z" fill="currentColor" stroke="none"/></svg>',
     players: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6-.2 4.8 1.3 5.5 4.4"/></svg>',
     store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>',
@@ -12,13 +13,14 @@
     discord: '<svg viewBox="0 0 24 24" width="18" height="18" fill="#8C9EFF"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-4.8 0l-.5-1a17 17 0 0 0-4.2 1.3C2.7 9.3 2 13.2 2.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7M9.1 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1m5.8 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1"/></svg>',
   };
   const roles = () => (S.user && S.user.roles) || [];
+  const ownerOn = () => roles().includes('owner');
   const storeOn = () => roles().some(r => ['owner', 'admin', 'store'].includes(r));
   const pct = n => n >= 10 ? Math.round(n) + '%' : n > 0 ? n.toFixed(1) + '%' : '0%';
 
   // ---------- rail ----------
   function nav() {
     const b = (v, ic, label, on) => `<button class="nav ${on ? 'on' : ''}" data-go="${v}" title="${label}">${ic}</button><div class="nav-label">${label}</div>`;
-    return b('community', icon.players, 'Community', ['community', 'player', 'medals', 'players'].includes(S.view)) + (storeOn() ? b('store', icon.store, 'Store', S.view === 'store') : '');
+    return b('community', icon.players, 'Community', ['community', 'player', 'medals', 'players'].includes(S.view)) + (storeOn() ? b('store', icon.store, 'Store', S.view === 'store') : '') + (ownerOn() ? b('room', icon.room, 'Players room', S.view === 'room') : '');
   }
 
   // ---------- medals ----------
@@ -164,6 +166,36 @@
     $('#to-arcade').onclick = () => $('#arcade').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+
+  // ---------- Players room (owner only, his 21 Dec): real vs test accounts, the owned audience, ready for Brevo ----------
+  async function renderRoom() {
+    if (!ownerOn()) return go('library');
+    if (!C.room) shell(`<div class="page"><h1 class="page-title">Players room</h1><p class="page-sub">Loading…</p></div>`);
+    try { C.room = await api('GET', '/v1/admin/room'); } catch (e) { toast(e.message); return; }
+    if (S.view !== 'room') return;
+    const r = C.room, f = C.roomShow || 'player', t = r.totals;
+    const rows = r.players.filter(p => f === 'all' || p.kind === f);
+    const when = x => x ? ago(x) : 'never';
+    const stat = (n, label, cls = '') => `<div class="rm-stat ${cls}"><b>${n}</b><span class="mono">${label}</span></div>`;
+    shell(`<div class="page room">
+      <div class="rm-head"><div><h1 class="cm-title">Players room</h1><p class="page-sub">Only you can see this. Every Lucid ID, real or test, and the audience you own.</p></div>
+        ${sk('Brevo list (CSV)', 'f', 'id="rm-csv"')}</div>
+      <div class="rm-stats">${stat(t.real, 'Real players', 'on')}${stat(t.verified, 'Verified emails')}${stat(t.active_week, 'Active this week')}${stat(t.test, 'Test accounts', 'dim')}</div>
+      <div class="chips">${[['player', 'Real players'], ['test', 'Test accounts'], ['all', 'Everyone']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-show="${k}">${l}</button>`).join('')}</div>
+      <div class="rm-list">${rows.map((p, i) => `<div class="rm-row k-${p.kind}">
+        <span class="mono rm-no">${code('P', r.players.indexOf(p) + 1)}</span><div class="me-dot">${initial(p)}</div>
+        <div class="pl-main"><div class="pl-name">${esc(p.display_name)} <span class="mono dim">@${esc(p.handle)}</span> ${p.kind === 'test' ? '<span class="rm-tag">Test</span>' : ''}</div>
+          <div class="pl-sub">${esc(p.email || '')} · ${p.verified ? '<span class="ok-t">verified</span>' : 'not verified'} · ${esc(p.doors.join(' + ') || 'no door')} · joined ${esc(monthYear(p.joined))} · seen ${esc(when(p.last_seen))}</div></div>
+        <div class="rm-nums"><span><b>${Number(p.points || 0).toLocaleString('en-AU')}</b> points</span><span><b>${p.hours}</b> h</span><span><b>${p.achievements}</b> ach</span><span><b>${p.medals}</b> medal${p.medals === 1 ? '' : 's'}</span></div>
+        <button class="btn btn-quiet" data-kind="${esc(p.handle)}|${p.kind === 'test' ? 'player' : 'test'}">${p.kind === 'test' ? 'Mark real' : 'Mark test'}</button></div>`).join('') || '<p class="empty">Nobody here yet.</p>'}</div>
+      <p class="dim rm-foot">Test accounts never show in Community. Every account is in the nightly backup (3:17am). The Brevo list holds real players only; update choices arrive with sign-up verification.</p></div>`);
+    app.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { C.roomShow = b.dataset.show; renderRoom(); });
+    app.querySelectorAll('[data-kind]').forEach(b => b.onclick = async () => { const [h, k] = b.dataset.kind.split('|'); try { C.room = await api('POST', `/v1/admin/room/${encodeURIComponent(h)}/kind`, { kind: k }); toast(`@${h} marked ${k === 'test' ? 'test' : 'real'}.`); renderRoom(); } catch (e) { toast(e.message); } });
+    $('#rm-csv').onclick = async () => {
+      try { const { csv, rows } = await api('GET', '/v1/admin/audience'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `lucid-audience-${new Date().toLocaleDateString('en-CA')}.csv`; a.click(); toast(`Brevo list downloaded: ${rows} real player${rows === 1 ? '' : 's'}.`); } catch (e) { toast(e.message); }
+    };
+  }
+
   // ---------- account: sign-in options, profile, access, backups ----------
   async function accountPanels() {
     const [d, ...apps] = await Promise.all([api('GET', '/v1/me/doors'), ...['catalyst', 'zeitgeist-hub'].map(a => api('GET', `/v1/id/apps/${a}/roles`).catch(() => null))]);
@@ -250,7 +282,7 @@
   }
 
   window.lucid.on('medals', ids => { loadMedals().then(() => announce(ids)).catch(() => {}); });
-  window.CATALYST = { nav, views: { community: renderCommunity, medals: renderCommunity, players: renderCommunity, player: renderPlayer, store: renderStore }, accountPanels, doorsHtml, wireDoors, boot, entered };
+  window.CATALYST = { nav, views: { community: renderCommunity, medals: renderCommunity, players: renderCommunity, player: renderPlayer, store: renderStore, room: renderRoom }, accountPanels, doorsHtml, wireDoors, boot, entered };
 })();
 
 // Entry gate (his 21 Dec): opening Catalyst feels like a special place. Browsers only allow full screen after a tap,

@@ -46,6 +46,9 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   await w.click('.rail .me-dot'); await w.waitForSelector('[data-grant]'); await sleep(500);
   check('owner sees Access panels for Catalyst + Zeitgeist Hub and Backups', (await w.$$('[data-grant]')).length === 2 && (await w.textContent('.page')).includes('Backups'));
   await w.screenshot({ path: OUT + '/ui-6-owner-account.png', fullPage: true });
+  await w.click('.rail [data-go="room"]'); await w.waitForSelector('.rm-row', { timeout: 8000 });
+  check('owner opens the Players room: totals, real vs test, Brevo list button', (await w.$$('.rm-stat')).length === 4 && !!(await w.$('#rm-csv')) && (await w.textContent('.page')).includes('Players room'));
+  await w.click('[data-show="all"]'); await w.waitForTimeout(600); await w.screenshot({ path: OUT + '/ui-6b-players-room.png' });
   await w.goto(API + '/?app=zeitgeist-hub&return=' + encodeURIComponent('https://hub.example.test/auth/lucid'));
   await w.waitForSelector('#ho-go', { timeout: 20000 }); await sleep(300); await w.screenshot({ path: OUT + '/ui-7-handoff.png' });
   const got2 = new Promise(r => w.on('request', q => { if (q.url().startsWith('https://hub.example.test')) r(q.url()); }));
