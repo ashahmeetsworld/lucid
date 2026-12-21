@@ -364,7 +364,9 @@
 (() => {
   const fromSite = new URLSearchParams(location.search).get('from') === 'lucid'; // his 21 Dec: only when you come through the site, not every visit
   if (fromSite) { const u = new URL(location.href); u.searchParams.delete('from'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); }
-  if (!fromSite || !document.fullscreenEnabled || document.fullscreenElement || navigator.webdriver) return; // e.g. iPhone: no full screen, no gate (automated test browsers skip it too)
+  // his 21 Dec: also when you open the link signed out; signed in (auto log-in) skips it, unless you came through the site
+  const signedOut = (() => { try { return !localStorage.getItem('lucid.session'); } catch { return true; } })();
+  if (!(fromSite || signedOut) || !document.fullscreenEnabled || document.fullscreenElement || navigator.webdriver) return; // e.g. iPhone: no full screen, no gate (automated test browsers skip it too)
   const gate = document.createElement('div');
   gate.className = 'gate';
   gate.innerHTML = `<div class="gate-beam"></div><div class="gate-in"><div class="gate-kicker">Lucid</div><h1 class="gate-title">Catalyst</h1>
