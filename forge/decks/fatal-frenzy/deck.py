@@ -1,6 +1,6 @@
 import sys; import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','tools'))
 from base import brush, page
-V='v2.0'
+V='v2.1'
 CH={'I':('Value','#3df0ff'),'II':('Product','#ff2fb4'),'III':('World','#a66bff'),'IV':('Strategy','#ffc83d')}
 CSS='''
 :root{--ink:#06040b;--cream:#f4eee0;--pink:#ff2fb4;--cy:#3df0ff;--vio:#a66bff;--gold:#ffc83d;--lime:#c8ff3d;--red:#f0123f;--mut:#a9a2c0}
@@ -91,11 +91,9 @@ P('The quadrant',h('Where it sits')+q,'I')
 
 # ---------- THE GAME
 divider('II','The fighter itself: how a match plays, and why you want one more.')
-P('The match',f'''<img src="img/city.jpg" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:.75">
+P('The match',f'''<img src="img/match.jpg" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:.9">
 <div style="inset:0;background:linear-gradient(180deg,#06040bee 0%,#06040b55 35%,#06040b00 60%,#06040bdd 100%)"></div>
 {h('Knock them into the glow')}
-<img src="img/f-rushdown.png" class="px" style="left:700px;top:560px;height:250px">
-<img src="img/f-grappler.png" class="px" style="left:1060px;top:540px;height:270px;transform:scaleX(-1)">
 <div class="l" style="left:110px;top:900px;width:1700px">Two to four fighters on the rooftops. Hits raise your percent. Fly far enough and the abyss takes you.</div>''','II')
 
 tri=[('Hunters','get in your face',960,300,'#ff2fb4','rushdown'),('Holders','own the space',560,800,'#3df0ff','anchor'),('Twisters','bend the fight',1360,800,'#a66bff','hexer')]
@@ -121,7 +119,7 @@ P('Frenzy',f'''{h('Fill it. Break the city.')}
 P('The X-RAY',f'''<div style="inset:0;background:#f0123f"></div>
 <div class="shard" style="left:-40px;top:120px;width:1200px;height:860px;background:#06040b"></div>
 <div class="shard" style="left:980px;top:-40px;width:1000px;height:640px;background:#f4eee0;transform:rotate(4deg)"></div>
-<img src="img/target.png" class="px" style="left:40px;top:220px;width:1080px;height:640px;object-fit:cover;clip-path:polygon(6% 0,100% 4%,92% 100%,0 94%)">
+<img src="img/xray.jpg" style="left:40px;top:220px;width:1080px;height:640px;object-fit:cover;clip-path:polygon(6% 0,100% 4%,92% 100%,0 94%)">
 <div class="big" style="left:1080px;top:120px;font-size:190px;color:#06040b;transform:rotate(-6deg)">X-RAY</div>
 <div class="l" style="left:1180px;top:640px;width:640px;color:#fff;font-size:36px;font-weight:600">Frenzy, then a finisher on a broken fighter. The screen cuts in, the bones flash, the room loses it.</div>
 <div class="l" style="left:1180px;top:900px;width:640px;color:#06040b;font-weight:800;font-size:30px">No gore. Just the flash.</div>''','II')
