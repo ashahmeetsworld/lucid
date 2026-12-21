@@ -190,7 +190,7 @@ His plan (21 Dec, 3:55pm + 4:01pm Sydney): from 15 Jan, a 7-day roll-out: 7 Inst
 
 ## v1.17 (21 Dec 2026) · RELEASE ORDER + WISHLIST
 
-His words (21 Dec): **Fatal Frenzy comes out first (15 Jan). Scape is upcoming** and carries the Wishlist. Catalyst v0.3.7 adds a Wishlist on the player's Lucid ID, shared by the Lucid site's button and Catalyst; adding asks one clear question (email me when it drops plus world news, or just the wishlist).
+His words (21 Dec): **Fatal Frenzy comes out first. Scape is upcoming** (15 Jan = start of the 7-day roll-out, not a release date he set; FF can be open now with bots, per his 21 Dec 2:53pm) and carries the Wishlist. Catalyst v0.3.7 adds a Wishlist on the player's Lucid ID, shared by the Lucid site's button and Catalyst; adding asks one clear question (email me when it drops plus world news, or just the wishlist).
 - Your catalogue entry says which: `"release": "upcoming"` shows the Wishlist (Scape has it now); no field (or `"out"`) = released, no Wishlist (Fatal Frenzy).
 - Scape: keep shipping builds as before; they stay playable for the team, while players see it as upcoming.
 - Never call Scape released or playable in public copy until he says so.
