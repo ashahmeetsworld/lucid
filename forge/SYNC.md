@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.19
+# forge/SYNC.md · Lucid house facts for the game projects · v1.20
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -207,4 +207,13 @@ His words (21 Dec, website thread): the Scape ticket stays the spirit wood with 
 - Find 3 to 5 good moments OUT IN THE OUTLANDS: open lush grass, distance, the feeling of wandering somewhere magical. Wanderlust and whimsy, not the ranch, not interiors, not the rot or anything that spoils the plot.
 - Ticket slot is portrait-ish art (crops from the centre); give each shot at 2x the game resolution or more, UI and labels off, at least one with no player character in frame.
 - Save to forge/platform/art/scape-ticket-outlands/ and note them in forge/status/scape.md. A·M·W OS shows him the picks on the site; he chooses.
+- Scape stays UPCOMING: no "playable" or "out now" wording anywhere.
+
+## v1.20 (21 Dec 2026) · ASK (Scape): six scenic "world" moments for the Lucid site's Scape ticket slideshow (widens v1.19)
+His words (21 Dec, website thread): find "good scenic moments that capture the world of the game, leaning more towards the spirits, dungeons, outlands side of things", so we can build "a solid slideshow of 6, each of their places earned".
+- Capture 8 to 10 candidates; he picks 6. Each frame must show a DIFFERENT side of the world (a spirit encounter, a dungeon room, open outlands with lush grass and distance, a sacred or strange landmark, night and day). No two frames that read as "the kid walking around town".
+- Scenic first: the place is the subject; the player can be small or absent. Wanderlust and wonder, never spoilers (no rot, no "the one below", no late-story places).
+- HUD OFF in every frame: no health bars, hearts, target brackets, prompts or labels.
+- Size: 2x game resolution or more, PNG. The ticket crops portrait from the centre, so keep the subject near the middle; a landscape frame is fine.
+- Save to forge/platform/art/scape-ticket-world/ with a one-line caption per file in forge/status/scape.md. Also, if possible, a clean HUD-off capture of the dungeon spirit moment (deck cap-spirits.jpg) and of the night spirits (dev log 2.0 a2-slip).
 - Scape stays UPCOMING: no "playable" or "out now" wording anywhere.
