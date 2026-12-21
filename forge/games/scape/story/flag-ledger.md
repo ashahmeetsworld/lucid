@@ -10,6 +10,7 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 | C4 | RANGER PRESENT: once he joins, every beat has both of them, together, at once. | K2-K4 old man, two-episode split (22 Dec 4:53am) |
 | C5 | NOT BOY-CENTRED: no coincidence, "his spot", singled-out blame, everyone noticing his lamp. | His spot, blamed boy, "whose are you", lamp woman |
 | C6 | PLAY, NOT CUTSCENE: the beat is something the player does on the map. | Rescue v1, walk-toward/backs-away, lit-circle fight |
+| C8 | CO-CREATE: open with questions, gaps, payoffs and subtext to work out TOGETHER; never open with my finished list of episodes for him to react to. Drafts only after he has shaped it. | 6 Dec "dont give me the 6 cast" · 22 Dec 5:46am "im just reacting" |
 | C7 | LOCKS FIRST: checked against memory locks before calling something a gap or proposing it. | "Touch is only a heading" |
 
 ## Ledger (one line per flag, newest last)
@@ -21,3 +22,4 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 - 22 Dec 5:28am · "glow over the hills" assumed another camera · C1 (2nd time = check)
 - 22 Dec 5:28am · moved to Kindlewick before cliff country was finished · C2 (2nd time = check)
 - 22 Dec 5:28am · K2 = errand episode · C3 (2nd time = check)
+- 22 Dec 5:46am · started from my episode list, he's only reacting · C8 (repeat of 6 Dec = check)
