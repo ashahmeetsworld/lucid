@@ -1,6 +1,6 @@
 {
   "schema": "catalyst/store v0.1",
-  "note": "Early store shelf. Owned by A·M·W OS (Experience · Product). Only accounts given store access see it in Catalyst. Categories: Wear, Play, Display, Read (his exact names, 21 Dec 2026). Nothing is for sale. Collector editions (game + art, poster, guide) belong with the game in the Library, not here.",
+  "note": "Early store shelf. Owned by A·M·W OS (Experience · Product). Only accounts given store access see it in Catalyst. Categories: Wear, Play, Display, Read (his exact names, 21 Dec 2026). Nothing is for sale. Collector editions (game + art, poster, guide) belong with the game in the Library, not here. Items with an 'arcade' block sit in the Arcade (prize counter) section instead of Explore: unlocked with tickets earned from play plus a rare achievement or medal. Draft numbers, his to set.",
   "items": [
     {
       "id": "scape-haven-tee",
@@ -40,7 +40,11 @@
       "blurb": "A limited skin for the Lucid controller, only for first-wave players. Concept from the controllers idea.",
       "status": "concept",
       "art": null,
-      "sort": 4
+      "sort": 4,
+      "arcade": {
+        "tickets": 500,
+        "needs": "First wave medal"
+      }
     },
     {
       "id": "fighter-figure",
@@ -50,7 +54,11 @@
       "blurb": "A collectible figure of a Fatal Frenzy fighter. Which fighter is still open.",
       "status": "concept",
       "art": "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge/forge/platform/art/ff-cover.jpg",
-      "sort": 5
+      "sort": 5,
+      "arcade": {
+        "tickets": 1000,
+        "needs": "Frenzy legend achievement"
+      }
     },
     {
       "id": "scape-field-journal",
