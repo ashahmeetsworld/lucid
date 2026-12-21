@@ -349,8 +349,8 @@ async function presence(req, env, s) {
 // ---------- wishlist (his 21 Dec): one list on your Lucid ID; the site's button and Catalyst share it.
 // Adding asks one explicit question: email me when it drops + news from that world, or just the wishlist. Removing stops that world's emails.
 async function wishlist(env, s) {
-  const r = (await env.DB.prepare('SELECT w.game_id, w.email_ok, w.created_at, g.title FROM wishlist w JOIN games g ON g.id=w.game_id WHERE w.user_id=? ORDER BY w.created_at').bind(s.user_id).all()).results;
-  return json({ wishlist: r.map(x => ({ game: x.game_id, title: x.title, email_ok: !!x.email_ok, added: x.created_at })) });
+  const r = (await env.DB.prepare('SELECT w.game_id, w.email_ok, w.created_at, w.release_seen, g.title, g.release FROM wishlist w JOIN games g ON g.id=w.game_id WHERE w.user_id=? ORDER BY w.created_at').bind(s.user_id).all()).results;
+  return json({ wishlist: r.map(x => ({ game: x.game_id, title: x.title, email_ok: !!x.email_ok, added: x.created_at, out_now: x.release !== 'upcoming' && !x.release_seen })) });
 }
 async function wish(req, env, s, gameId) {
   const g = await env.DB.prepare('SELECT id, release FROM games WHERE id=?').bind(gameId).first();
@@ -361,6 +361,7 @@ async function wish(req, env, s, gameId) {
     .bind(s.user_id, gameId, t, ok, ok ? t : null).run();
   return wishlist(env, s);
 }
+async function wishSeen(env, s, gameId) { await env.DB.prepare('UPDATE wishlist SET release_seen=1 WHERE user_id=? AND game_id=?').bind(s.user_id, gameId).run(); return wishlist(env, s); }
 async function unwish(env, s, gameId) { await env.DB.prepare('DELETE FROM wishlist WHERE user_id=? AND game_id=?').bind(s.user_id, gameId).run(); return wishlist(env, s); }
 
 // ---------- Players room (his 21 Dec): his private source of truth for real vs test accounts + the owned audience ----------
@@ -508,6 +509,7 @@ export async function signedInRoute(req, env, s, p, m, url) {
   if (m === 'GET' && p === '/v1/store') return store(env, s);
   if (m === 'POST' && (r = p.match(/^\/v1\/store\/([a-z0-9-]{2,40})\/want$/))) return storeWant(env, s, r[1]);
   if (m === 'GET' && p === '/v1/me/wishlist') return wishlist(env, s);
+  if (m === 'POST' && (r = p.match(/^\/v1\/wishlist\/([a-z0-9-]{2,40})\/seen$/))) return wishSeen(env, s, r[1]);
   if ((m === 'POST' || m === 'DELETE') && (r = p.match(/^\/v1\/wishlist\/([a-z0-9-]{2,40})$/))) return m === 'POST' ? wish(req, env, s, r[1]) : unwish(env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/room') return room(env, s);
   if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/kind$/))) return roomKind(req, env, s, r[1]);

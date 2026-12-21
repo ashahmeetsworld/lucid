@@ -190,33 +190,42 @@
   // ---------- wishlist (his 21 Dec): every rank can wishlist; one explicit email choice per world; synced with the Lucid site's button ----------
   C.wish = new Map();
   const gameTitle = id => { const g = S.games.find(x => x.id === id); return g ? g.title : id; };
-  async function loadWish() { try { const r = await api('GET', '/v1/me/wishlist'); C.wish = new Map(r.wishlist.map(w => [w.game, w.email_ok])); } catch {} }
+  async function loadWish() { try { const r = await api('GET', '/v1/me/wishlist'); C.wish = new Map(r.wishlist.map(w => [w.game, w.email_ok])); C.outNow = r.wishlist.filter(w => w.out_now); } catch {} }
   function wishBtn(g) {
     if (g.release !== 'upcoming') return ''; // only upcoming worlds (Scape); Fatal Frenzy comes out first
     const on = C.wish.has(g.id);
     return `<button class="btn btn-line wish-btn ${on ? 'on' : ''}" data-wish="${esc(g.id)}">${on ? icon.wished + ' On your wishlist' : icon.wish + ' Wishlist'}</button>`;
   }
   function closeModal() { $('#modal').innerHTML = ''; }
+  // his 21 Dec: "YES" or "Not now", with one tick box (never pre-ticked) for the emails
   function askWish(id) {
-    const t = gameTitle(id), on = C.wish.has(id), mail = C.wish.get(id);
+    const t = gameTitle(id), on = C.wish.has(id), mail = !!C.wish.get(id);
     $('#modal').innerHTML = `<div class="dialog wish-dlg fade-in"><div class="wish-beam"></div>
-      <h2>${on ? `${esc(t)} is on your wishlist` : `Wishlist ${esc(t)}`}</h2>
-      <p>${on ? (mail ? 'You get an email when it drops, plus news from the world.' : 'No emails about it. Want them?') : 'Be first to know when it drops, plus news from the world. Your choice:'}</p>
-      <div class="choices">
-        ${on ? `<button class="choice" data-wc="${mail ? 'off' : 'on'}"><div class="k">${mail ? 'Stop the emails' : 'Email me'}</div><div class="v">${mail ? 'Keep it on my wishlist' : 'When it drops, plus world news'}</div></button>
-          <button class="choice" data-wc="remove"><div class="k">Remove</div><div class="v">Take it off my wishlist</div></button>`
-        : `<button class="choice" data-wc="on"><div class="k">Yes, email me</div><div class="v">When it drops, plus world news</div></button>
-          <button class="choice" data-wc="quiet"><div class="k">Just the wishlist</div><div class="v">No emails</div></button>`}
-      </div><button class="link wish-x" data-wc="cancel">Not now</button></div>`;
+      <div class="wish-k mono">${on ? 'On your wishlist' : 'Wishlist'}</div>
+      <h2>${on ? esc(t) : `Wishlist ${esc(t)}?`}</h2>
+      <label class="wish-tick"><input type="checkbox" id="wish-mail" ${on && mail ? 'checked' : ''}><i></i><span><b>Be first to know when it drops.</b> Plus news from the world, by email.</span></label>
+      <div class="wish-row">${on ? `<button class="sk f" data-wc="save"><span>Save</span></button><button class="link" data-wc="remove">Remove from wishlist</button>`
+        : `<button class="sk f" data-wc="yes"><span>Yes</span></button><button class="link" data-wc="cancel">Not now</button>`}</div></div>`;
     $('#modal').querySelectorAll('[data-wc]').forEach(b => b.onclick = async () => {
-      const c = b.dataset.wc; closeModal(); if (c === 'cancel') return;
+      const c = b.dataset.wc, ok = !!($('#wish-mail') || {}).checked; closeModal(); if (c === 'cancel') return;
       try {
-        const r = c === 'remove' ? await api('DELETE', `/v1/wishlist/${id}`) : await api('POST', `/v1/wishlist/${id}`, { email_ok: c === 'on' });
+        const r = c === 'remove' ? await api('DELETE', `/v1/wishlist/${id}`) : await api('POST', `/v1/wishlist/${id}`, { email_ok: ok });
         C.wish = new Map(r.wishlist.map(w => [w.game, w.email_ok]));
-        toast(c === 'remove' ? `${t} is off your wishlist.` : c === 'on' ? `${t} is on your wishlist. We'll email you when it drops.` : c === 'off' ? `No more emails about ${t}.` : `${t} is on your wishlist.`);
+        toast(c === 'remove' ? `${t} is off your wishlist.` : ok ? `${t} is on your wishlist. You'll be first to know.` : `${t} is on your wishlist.`);
         render();
       } catch (e) { toast(e.message); }
     });
+  }
+  // his 21 Dec: when a wishlisted world comes out, the next time you open Catalyst: "<WORLD> OUT NOW" + Play, once
+  function outNow(w) {
+    const g = S.games.find(x => x.id === w.game), hero = g && g.artUrl ? (g.artUrl.hero || g.artUrl.cover) : '';
+    $('#modal').innerHTML = `<div class="dialog out-dlg fade-in"><div class="out-art" ${hero ? `style="background-image:url('${esc(hero)}')"` : ''}></div>
+      <div class="out-in"><div class="wish-k mono">From your wishlist</div><h2 class="out-t">${esc(w.title)} out now</h2>
+      <div class="wish-row"><button class="sk f" id="out-play"><span>Play</span></button><button class="link" id="out-later">Later</button></div></div></div>`;
+    const seen = () => api('POST', `/v1/wishlist/${w.game}/seen`).catch(() => {});
+    $('#out-later').onclick = () => { closeModal(); seen(); };
+    $('#out-play').onclick = () => { closeModal(); seen(); S.game = w.game; go('game');
+      setTimeout(() => { const b = document.querySelector(`.detail .hero [data-play="${w.game}"], .detail .hero [data-playnew="${w.game}"]`); if (b) b.click(); }, 250); };
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-wish]'); if (b) { e.stopPropagation(); askWish(b.dataset.wish); } }, true);
   // from the Lucid site: ?wishlist=<game id> (agreed with the site thread); held until you're signed in, then asked once
@@ -322,7 +331,7 @@
   }
   function entered() {
     loadMedals().catch(() => {});
-    loadWish().then(() => { const w = sessionStorage.getItem('lucid.wish'); if (w) { sessionStorage.removeItem('lucid.wish'); if (S.games.some(g => g.id === w && g.release === 'upcoming')) askWish(w); } else if (S.view === 'library' || S.view === 'game') render(); });
+    loadWish().then(() => { const w = sessionStorage.getItem('lucid.wish'); if (w) { sessionStorage.removeItem('lucid.wish'); if (S.games.some(g => g.id === w && g.release === 'upcoming')) askWish(w); } else if ((C.outNow || []).length && S.games.some(g => g.id === C.outNow[0].game)) outNow(C.outNow[0]); else if (S.view === 'library' || S.view === 'game') render(); });
     call('me').then(r => { const had = JSON.stringify((S.user || {}).access); S.user = r.user; if (JSON.stringify(r.user.access) !== had) render(); }).catch(() => {});
     if (C.newCode) { const code = C.newCode; C.newCode = null; showRecovery(code); return; }
     if (C.afterEnter) { const f = C.afterEnter; C.afterEnter = null; f(); return; }

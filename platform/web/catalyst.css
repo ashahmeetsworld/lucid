@@ -185,11 +185,14 @@
 .nav.locked { position: relative; opacity: .55; }
 .nav.locked .nav-lock { position: absolute; right: 6px; bottom: 6px; width: 12px; height: 12px; color: #FFD36B; display: grid; }
 .nav.locked .nav-lock svg { width: 12px; height: 12px; }
-.lk-banner { position: relative; min-height: 320px; display: flex; align-items: flex-end; margin-top: var(--s4); overflow: hidden; background: radial-gradient(80% 120% at 12% 100%, rgba(143,123,255,.22), transparent 60%), radial-gradient(60% 90% at 85% 0%, rgba(124,247,255,.12), transparent 60%), #0b0614; border: 1px solid var(--line); }
+.lk-banner { position: relative; min-height: 340px; display: flex; align-items: flex-end; margin-top: var(--s2); overflow: hidden;
+  background: radial-gradient(70% 110% at 14% 30%, rgba(143,123,255,.26), transparent 65%), radial-gradient(55% 80% at 80% 10%, rgba(124,247,255,.13), transparent 65%), radial-gradient(40% 60% at 55% 40%, rgba(255,107,214,.08), transparent 70%);
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 18%, #000 55%, transparent 100%), linear-gradient(90deg, transparent 0, #000 10%, #000 88%, transparent 100%); -webkit-mask-composite: source-in;
+  mask: linear-gradient(180deg, transparent 0, #000 18%, #000 55%, transparent 100%) intersect, linear-gradient(90deg, transparent 0, #000 10%, #000 88%, transparent 100%); }
 .lk-banner::before { content: ''; position: absolute; left: 7%; top: -10%; bottom: -10%; width: 90px; background: linear-gradient(180deg, #7CF7FF, #B07BFF 55%, #FF6BD6); opacity: .22; filter: blur(18px); animation: lkb 7s ease-in-out infinite; }
-.lk-banner::after { content: ''; position: absolute; left: calc(7% + 42px); top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #7CF7FF, #B07BFF 55%, #FF6BD6); opacity: .45; box-shadow: 0 0 18px #8F7BFF; }
+.lk-banner::after { content: ''; position: absolute; left: calc(7% + 42px); top: 8%; bottom: 8%; width: 3px; background: linear-gradient(180deg, #7CF7FF, #B07BFF 55%, #FF6BD6); opacity: .45; box-shadow: 0 0 18px #8F7BFF; }
 @keyframes lkb { 50% { opacity: .34; transform: scaleX(1.15); } }
-.lk-in { position: relative; z-index: 1; padding: var(--s6) var(--s6) var(--s6) calc(7% + 90px); max-width: 860px; }
+.lk-in { position: relative; z-index: 1; padding: var(--s6) var(--s6) calc(var(--s6) + 40px) calc(7% + 90px); max-width: 860px; }
 .lk-when { font: italic 900 clamp(34px, 4.6vw, 64px)/1 var(--f-display); text-transform: uppercase; text-shadow: 3px 3px 0 #FF6BD6, -2px -1px 0 #7CF7FF; }
 .lk-in p { color: var(--ink-2); margin-top: var(--s3); font-size: 17px; }
 @media (prefers-reduced-motion: reduce) { .lk-banner::before { animation: none; } }
@@ -207,3 +210,17 @@
 .rm-wish { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: var(--s4); }
 .rm-wl { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #FFD36B55; background: #0c0a14; color: #FFD36B; }
 .rm-wl b { color: var(--ink); font-weight: 600; } .rm-wl .mono { font-size: 11px; color: var(--ink-3); letter-spacing: .08em; }
+
+.wish-dlg .wish-k, .out-dlg .wish-k { color: #FFD36B; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; }
+.wish-tick { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0 22px; cursor: pointer; color: var(--ink-2); }
+.wish-tick input { position: absolute; opacity: 0; pointer-events: none; }
+.wish-tick i { flex: none; width: 22px; height: 22px; border: 1px solid #7CF7FF88; display: grid; place-items: center; transition: background .15s, box-shadow .15s; }
+.wish-tick input:checked + i { background: linear-gradient(135deg, #7CF7FF, #B07BFF 60%, #FF6BD6); box-shadow: 0 0 14px #8F7BFF99; }
+.wish-tick input:checked + i::after { content: ''; width: 10px; height: 5px; border: 2px solid #05040a; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.wish-tick input:focus-visible + i { outline: 2px solid #7CF7FF; outline-offset: 2px; }
+.wish-tick b { color: var(--ink); font-weight: 600; }
+.wish-row { display: flex; align-items: center; gap: 20px; }
+.out-dlg { padding: 0; overflow: hidden; width: min(720px, 92vw); }
+.out-art { height: 260px; background: #0b0614 center / cover no-repeat; image-rendering: pixelated; -webkit-mask: linear-gradient(180deg, #000 55%, transparent); mask: linear-gradient(180deg, #000 55%, transparent); }
+.out-in { padding: 0 32px 30px; margin-top: -40px; position: relative; }
+.out-t { font: italic 900 clamp(34px, 5vw, 56px)/1 var(--f-display); text-transform: uppercase; margin: 4px 0 22px; text-shadow: 3px 3px 0 #FF6BD6, -2px -1px 0 #7CF7FF; }
