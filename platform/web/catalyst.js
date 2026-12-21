@@ -247,3 +247,20 @@
   window.lucid.on('medals', ids => { loadMedals().then(() => announce(ids)).catch(() => {}); });
   window.CATALYST = { nav, views: { community: renderCommunity, medals: renderCommunity, players: renderCommunity, player: renderPlayer, store: renderStore }, accountPanels, doorsHtml, wireDoors, boot, entered };
 })();
+
+// Entry gate (his 21 Dec): opening Catalyst feels like a special place. Browsers only allow full screen after a tap,
+// so the first screen is one big Enter: it opens Catalyst full screen and shows a short "F to exit" pop-up.
+(() => {
+  if (!document.fullscreenEnabled || document.fullscreenElement || navigator.webdriver) return; // e.g. iPhone: no full screen, no gate (automated test browsers skip it too)
+  const gate = document.createElement('div');
+  gate.className = 'gate';
+  gate.innerHTML = `<div class="gate-beam"></div><div class="gate-in"><div class="gate-kicker">Lucid</div><h1 class="gate-title">Catalyst</h1>
+    <p class="gate-sub">Every world, one home.</p><button class="sk f gate-go" id="gate-go"><span>Enter</span></button>
+    <div class="gate-hint">Opens full screen · press F to exit · <button id="gate-skip">stay windowed</button></div></div>`;
+  const hint = () => { const t = document.createElement('div'); t.className = 'fs-hint'; t.innerHTML = 'Press <b>F</b> to exit full screen'; document.body.append(t); setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3200); };
+  const close = () => { gate.classList.add('out'); setTimeout(() => gate.remove(), 450); };
+  const enter = async () => { try { await document.documentElement.requestFullscreen(); hint(); } catch {} close(); };
+  const start = () => { document.body.append(gate); const b = gate.querySelector('#gate-go'); b.onclick = enter; b.focus(); gate.querySelector('#gate-skip').onclick = close;
+    gate.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); enter(); } }); };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+})();
