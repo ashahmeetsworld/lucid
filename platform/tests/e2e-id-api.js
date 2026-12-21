@@ -29,6 +29,10 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   check('another player sees the public profile + medals + playing now', r.status === 200 && r.j.player.medals >= 4 && r.j.player.playing === 'Scape' && r.j.medals.every(m => m.earned_at), `${r.j.player.medals} medals, playing ${r.j.player.playing}`);
   r = await call('GET', '/v1/players?q=' + A.user.handle.slice(0, 6), null, B.token); check('player search finds them', r.j.players.some(p => p.handle === A.user.handle));
   r = await call('GET', '/v1/players?q=' + B.user.handle.slice(0, 7), null, A.token); check('search finds any player name', r.j.players.some(p => p.handle === B.user.handle));
+  { const em = `real${st}@lucidcheck.dev`; const R = (await call('POST', '/v1/auth/register', { email: em, handle: 'real' + String(st).slice(-5), password_key: key(em, 'long password here'), device: { id: 'dev-real', name: 'Real' } })).j;
+    r = await call('GET', '/v1/leaderboard', null, R.token); check('test accounts never show on the board to real players', r.j.players.every(p => p.handle !== A.user.handle && p.handle !== B.user.handle));
+    r = await call('GET', '/v1/players?q=' + A.user.handle.slice(0, 6), null, R.token); check('test accounts never show in search to real players', !r.j.players.some(p => p.handle === A.user.handle));
+    r = await call('GET', '/v1/players/' + A.user.handle, null, R.token); check('a test account page is hidden from real players', r.status === 404); }
 
 
   // store hidden

@@ -159,8 +159,8 @@ async function oauthCallback(req, env, provider, recoveryCode, normCode) {
       let handle = cleanHandle(who.name || who.email.split('@')[0]);
       for (let i = 0; i < 5 && await env.DB.prepare('SELECT 1 FROM users WHERE lower(handle)=lower(?)').bind(handle).first(); i++) handle = handle.slice(0, 18) + String(rand(2)[0] * 7 % 1000);
       userId = newId(); code = recoveryCode(); created = true;
-      await env.DB.prepare('INSERT INTO users (id,email,handle,display_name,pw_hash,pw_salt,pw_iter,recovery_hash,settings,created_at,email_verified) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-        .bind(userId, who.email, handle, (who.name || handle).slice(0, 40), '', '', 0, await sha256(normCode(code)), '{}', t, who.verified ? 1 : 0).run();
+      await env.DB.prepare('INSERT INTO users (id,email,handle,display_name,pw_hash,pw_salt,pw_iter,recovery_hash,settings,created_at,email_verified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+        .bind(userId, who.email, handle, (who.name || handle).slice(0, 40), '', '', 0, await sha256(normCode(code)), '{}', t, who.verified ? 1 : 0, KIND_FOR(who.email)).run();
       await env.DB.prepare("INSERT OR IGNORE INTO library (user_id,game_id,added_at) SELECT ?, id, ? FROM games WHERE access='free'").bind(userId, t).run();
     }
   }
@@ -273,7 +273,7 @@ async function checkCross(env, userId) {
 }
 async function medals(env, userId, viewerIsOwner) {
   const all = (await env.DB.prepare(`SELECT a.*, (SELECT COUNT(*) FROM earned e WHERE e.achievement_id=a.id) AS earners FROM achievements a ORDER BY CASE a.scope WHEN 'medal' THEN 0 WHEN 'cross' THEN 1 WHEN 'platform' THEN 2 ELSE 3 END, a.scope, a.sort`).all()).results;
-  const players = (await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first()).n || 1;
+  const players = (await env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE kind=\'player\'').first()).n || 1;
   const mine = new Map((await env.DB.prepare('SELECT achievement_id, earned_at FROM earned WHERE user_id=?').bind(userId).all()).results.map(r => [r.achievement_id, r.earned_at]));
   const titles = new Map((await env.DB.prepare('SELECT id, title FROM games').all()).results.map(g => [g.id, g.title]));
   return all.filter(a => mine.has(a.id) || (!a.retired && (!a.secret || viewerIsOwner)) )
@@ -296,9 +296,12 @@ const PRESENCE_MS = 15 * 60e3;
 const POINTS_SQL = `((SELECT COALESCE(SUM(CASE a.tier WHEN 'common' THEN 10 WHEN 'rare' THEN 25 WHEN 'epic' THEN 50 WHEN 'legendary' THEN 100 ELSE 0 END),0) FROM earned e JOIN achievements a ON a.id=e.achievement_id WHERE e.user_id=u.id AND a.scope!='medal')
   + (SELECT COUNT(*) * 250 FROM earned e WHERE e.user_id=u.id AND e.achievement_id LIKE 'medal:%')
   + (SELECT COALESCE(SUM(play_seconds),0) / 3600 FROM library l WHERE l.user_id=u.id))`;
+// his 21 Dec: test accounts stay but never show to real players; a test account still sees other tests (so our checks run)
+async function seesTests(env, s) { const v = s && await env.DB.prepare('SELECT kind FROM users WHERE id=?').bind(s.user_id).first(); return v && v.kind === 'test' ? 1 : 0; }
+const KIND_FOR = email => /@example\.com$/i.test(String(email || '')) ? 'test' : 'player';
 async function pointsOf(env, userId) { const r = await env.DB.prepare(`SELECT ${POINTS_SQL} AS points FROM users u WHERE u.id=?`).bind(userId).first(); return r ? r.points : 0; }
-async function leaderboard(env) {
-  const r = await env.DB.prepare(`SELECT u.*, ${POINTS_SQL} AS points FROM users u ORDER BY points DESC, u.created_at ASC LIMIT 15`).all();
+async function leaderboard(env, s) {
+  const r = await env.DB.prepare(`SELECT u.*, ${POINTS_SQL} AS points FROM users u WHERE (u.kind='player' OR ?=1) ORDER BY points DESC, u.created_at ASC LIMIT 15`).bind(await seesTests(env, s)).all();
   return json({ players: await Promise.all(r.results.map(async (u, i) => ({ rank: i + 1, ...(await playerCard(env, u)) }))) });
 }
 async function playerCard(env, u) {
@@ -309,13 +312,13 @@ async function playerCard(env, u) {
 }
 async function players(env, s, q) {
   q = String(q || '').trim().slice(0, 24);
-  const r = await env.DB.prepare(`SELECT * FROM users WHERE 1=1 ${q ? 'AND (lower(handle) LIKE lower(?) OR lower(display_name) LIKE lower(?))' : ''} ORDER BY presence_at DESC, created_at DESC LIMIT 40`)
-    .bind(...(q ? [`%${q}%`, `%${q}%`] : [])).all();
+  const r = await env.DB.prepare(`SELECT * FROM users WHERE (kind='player' OR ?=1) ${q ? 'AND (lower(handle) LIKE lower(?) OR lower(display_name) LIKE lower(?))' : ''} ORDER BY presence_at DESC, created_at DESC LIMIT 40`)
+    .bind(await seesTests(env, s), ...(q ? [`%${q}%`, `%${q}%`] : [])).all();
   return json({ players: await Promise.all(r.results.map(u => playerCard(env, u))) });
 }
 async function player(env, s, handle) {
   const u = await env.DB.prepare('SELECT * FROM users WHERE lower(handle)=lower(?)').bind(handle).first();
-  if (!u) return fail(404, 'no_player', 'No player with that name.'); // his 21 Dec: every player's public page can be opened
+  if (!u || (u.kind === 'test' && u.id !== s.user_id && !(await seesTests(env, s)))) return fail(404, 'no_player', 'No player with that name.'); // his 21 Dec: every player's public page can be opened
   if (u.id === s.user_id) await checkPlatform(env, u.id);
   return json({ player: await playerCard(env, u), medals: await medals(env, u.id, u.id === s.user_id), you: u.id === s.user_id });
 }
@@ -412,7 +415,7 @@ export async function signedInRoute(req, env, s, p, m, url) {
   if (m === 'GET' && p === '/v1/me/medals') { const fresh = await checkPlatform(env, s.user_id); return json({ medals: await medals(env, s.user_id, true), new: fresh }); }
   if (m === 'POST' && (r = p.match(/^\/v1\/games\/([a-z0-9-]+)\/medals\/([a-z0-9-]{2,40})$/))) return gameAward(req, env, s, r[1], r[2]);
   if (m === 'GET' && p === '/v1/players') return players(env, s, url.searchParams.get('q'));
-  if (m === 'GET' && p === '/v1/leaderboard') return leaderboard(env);
+  if (m === 'GET' && p === '/v1/leaderboard') return leaderboard(env, s);
   if (m === 'GET' && (r = p.match(/^\/v1\/players\/([A-Za-z0-9_.-]{3,24})$/))) return player(env, s, r[1]);
   if (m === 'POST' && p === '/v1/presence') return presence(req, env, s);
   if (m === 'POST' && p === '/v1/id/authorize') return authorize(req, env, s);
@@ -434,7 +437,7 @@ export async function signedInRoute(req, env, s, p, m, url) {
 async function accountsCsv(req, env) {
   const key = new URL(req.url).searchParams.get('key') || '';
   if (!env.SHEET_KEY || !safeEq(key, env.SHEET_KEY)) return fail(404, 'not_found', 'No such route.');
-  const rows = (await env.DB.prepare(`SELECT u.handle, u.display_name, u.created_at, u.profile_public,
+  const rows = (await env.DB.prepare(`SELECT u.kind, u.handle, u.display_name, u.created_at, u.profile_public,
       (SELECT MAX(last_seen) FROM devices d WHERE d.user_id=u.id) AS last_seen,
       (SELECT COUNT(*) FROM devices d WHERE d.user_id=u.id) AS devices,
       (SELECT GROUP_CONCAT(provider) FROM auth_links a WHERE a.user_id=u.id) AS doors,
@@ -446,7 +449,7 @@ async function accountsCsv(req, env) {
     FROM users u ORDER BY u.created_at`).all()).results;
   const d = t => t ? new Date(t).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : '';
   const q = v => { const x = String(v == null ? '' : v); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
-  const lines = [['Player name', 'Display name', 'Joined', 'Last seen', 'Sign-in doors', 'Profile', 'Devices', 'Achievements', 'Medals', 'Hours played', 'Worlds played'].join(',')];
-  for (const r of rows) lines.push([r.handle, r.display_name, d(r.created_at), d(r.last_seen), [r.has_pw ? 'email' : '', ...(r.doors ? r.doors.split(',') : [])].filter(Boolean).join(' + '), r.profile_public ? 'public' : 'private', r.devices, r.achievements, r.medals, (r.secs / 3600).toFixed(1), (r.games || '').split(',').join(' + ')].map(q).join(','));
+  const lines = [['Account', 'Player name', 'Display name', 'Joined', 'Last seen', 'Sign-in doors', 'Profile', 'Devices', 'Achievements', 'Medals', 'Hours played', 'Worlds played'].join(',')];
+  for (const r of rows) lines.push([r.kind === 'test' ? 'test' : 'player', r.handle, r.display_name, d(r.created_at), d(r.last_seen), [r.has_pw ? 'email' : '', ...(r.doors ? r.doors.split(',') : [])].filter(Boolean).join(' + '), r.profile_public ? 'public' : 'private', r.devices, r.achievements, r.medals, (r.secs / 3600).toFixed(1), (r.games || '').split(',').join(' + ')].map(q).join(','));
   return new Response(lines.join('\n') + '\n', { headers: { 'content-type': 'text/csv; charset=utf-8', 'cache-control': 'no-store' } });
 }

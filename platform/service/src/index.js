@@ -98,8 +98,8 @@ async function register(req, env) {
   const salt = b64(rand(16));
   const code = recoveryCode();
   const uid = id(); const t = now();
-  await env.DB.prepare('INSERT INTO users (id,email,handle,display_name,pw_hash,pw_salt,pw_iter,recovery_hash,settings,created_at) VALUES (?,?,?,?,?,?,?,?,?,?)')
-    .bind(uid, email, handle, handle, await pwHash(password, salt), salt, 1, await sha256(normCode(code)), '{}', t).run();
+  await env.DB.prepare('INSERT INTO users (id,email,handle,display_name,pw_hash,pw_salt,pw_iter,recovery_hash,settings,created_at,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(uid, email, handle, handle, await pwHash(password, salt), salt, 1, await sha256(normCode(code)), '{}', t, /@example\.com$/i.test(email) ? 'test' : 'player').run();
   // every free game goes straight into a new player's library
   await env.DB.prepare("INSERT OR IGNORE INTO library (user_id,game_id,added_at) SELECT ?, id, ? FROM games WHERE access='free'").bind(uid, t).run();
   const token = await newSession(env, uid, cleanDevice(b.device));
