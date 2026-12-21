@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.17
+# forge/SYNC.md · Lucid house facts for the game projects · v1.18
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -195,3 +195,9 @@ His words (21 Dec): **Fatal Frenzy comes out first. Scape is upcoming** (15 Jan 
 - Scape: keep shipping builds as before; they stay playable for the team, while players see it as upcoming.
 - Never call Scape released or playable in public copy until he says so.
 
+## v1.18 (21 Dec 2026) · ASK (Fatal Frenzy): the 999% marker goes pink, plus a slot-ready X-RAY hero shot
+
+His words (21 Dec, 4:32pm Sydney, Lucid site thread): shift the red 999% marker towards the hot pink of the Fatal Frenzy logo. Not necessarily all the way: an in-between point. The game's own art should reflect that.
+
+1. **999% colour:** move the % marker from the current red (about #e0162b) towards the logo's hot pink (about #ff2fb4). The site's stand-in uses #f2216e as the in-between; tune it in the game and log the final hex in status.
+2. **Hero shot:** the Lucid site hero (Fatal Frenzy slide) now shows the X-RAY finisher (Assassin breaking a fighter at 999%, from toy proof u-finisher-xray.png), animated very slowly: the 999% rises, the rings scale out, an inverted x-ray flicker flashes on impact. It is a stand-in built from a 1280px capture with the labels painted out. When you can, capture a slot-ready version: 2560px or larger, P1/BOT labels and health bars off, the 999% in the new pink, ideally with the layers apart (clean frame, rings, 999%) or a short slow loop. Put it in forge/platform/art/ff-hero-xray/ and log it in status.
