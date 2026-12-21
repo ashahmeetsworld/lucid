@@ -5,6 +5,7 @@
   const C = { config: { doors: {}, discord_invite: '' }, medals: null, playersQ: '', player: null, handoff: null, appName: '' };
   const TIER = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
   const icon = {
+    lock: '<svg viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="6" width="10" height="7.5" rx="1.5"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6"/></svg>',
     room: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>',
     medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="14" r="6"/><path d="M8.5 3h7l-2 6h-3z"/><path d="M12 11.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 13.6l2-.3z" fill="currentColor" stroke="none"/></svg>',
     players: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6-.2 4.8 1.3 5.5 4.4"/></svg>',
@@ -13,14 +14,18 @@
     discord: '<svg viewBox="0 0 24 24" width="18" height="18" fill="#8C9EFF"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-4.8 0l-.5-1a17 17 0 0 0-4.2 1.3C2.7 9.3 2 13.2 2.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7M9.1 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1m5.8 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1"/></svg>',
   };
   const roles = () => (S.user && S.user.roles) || [];
-  const ownerOn = () => roles().includes('owner');
-  const storeOn = () => roles().some(r => ['owner', 'admin', 'store'].includes(r));
+  // ranks (his 21 Dec): the server decides; the menu shows locked tabs as "coming soon"
+  const acc = () => (S.user && S.user.access) || { rank: 'verified', community: false, store: false, room: false, community_opens: Date.parse('2027-01-15T00:00:00+11:00') };
+  const ownerOn = () => acc().room;
+  const storeOn = () => acc().store;
+  const communityOn = () => acc().community;
   const pct = n => n >= 10 ? Math.round(n) + '%' : n > 0 ? n.toFixed(1) + '%' : '0%';
 
   // ---------- rail ----------
   function nav() {
     const b = (v, ic, label, on) => `<button class="nav ${on ? 'on' : ''}" data-go="${v}" title="${label}">${ic}</button><div class="nav-label">${label}</div>`;
-    return b('community', icon.players, 'Community', ['community', 'player', 'medals', 'players'].includes(S.view)) + (storeOn() ? b('store', icon.store, 'Store', S.view === 'store') : '') + (ownerOn() ? b('room', icon.room, 'Players room', S.view === 'room') : '');
+    const lk = (v, ic, label, open, on) => open ? b(v, ic, label, on) : `<button class="nav locked ${on ? 'on' : ''}" data-go="${v}" title="${label}: coming soon">${ic}<i class="nav-lock">${icon.lock}</i></button><div class="nav-label">${label}</div>`;
+    return lk('community', icon.players, 'Community', communityOn(), ['community', 'player', 'medals', 'players'].includes(S.view)) + lk('store', icon.store, 'Store', storeOn(), S.view === 'store') + (ownerOn() ? b('room', icon.room, 'Players room', S.view === 'room') : '');
   }
 
   // ---------- medals ----------
@@ -60,6 +65,7 @@
       <div class="lb-medals">${icon.medal}<b>${p.medals}</b></div><div class="lb-pts"><b>${Number(p.points || 0).toLocaleString('en-AU')}</b><span>points</span></div></button>`;
   async function renderCommunity() {
     if (S.view !== 'community') S.view = 'community';
+    if (!communityOn()) return renderLocked('community');
     const ev = EVENTS[0], hero = heroOf(ev.game);
     const players = C.players || [];
     shell(`<div class="page cm fade-in">
@@ -129,7 +135,7 @@
   const myPoints = d => Number(d.player.points || 0);
   const TIERS_DRAFT = [0, 500, 1500, 4000]; // draft thresholds, names still to come from him
   async function renderStore() {
-    if (!storeOn()) return go('library');
+    if (!storeOn()) return renderLocked('store');
     if (!C.store) shell(`<div class="page"><h1 class="page-title">Store</h1><p class="page-sub">Loading…</p></div>`);
     try { const [r, me] = await Promise.all([api('GET', '/v1/store'), C.me ? C.me : api('GET', '/v1/players/' + encodeURIComponent(S.user.handle))]); C.store = r.items; C.me = me; } catch (e) { toast(e.message); return; }
     if (S.view !== 'store') return;
@@ -167,6 +173,18 @@
   }
 
 
+
+  // locked tabs (his 21 Dec): Community opens 15 Jan for verified players; Store + Arcade stay "coming soon" below VIP; unverified never get either
+  function renderLocked(which) {
+    const a = acc(), unv = a.rank === 'unverified';
+    const opens = new Date(a.community_opens), d = opens.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', timeZone: 'Australia/Melbourne' });
+    const t = which === 'store' ? { title: 'Store', no: 'S—000', when: 'Coming soon', line: 'Collector pieces, and the Arcade where points earned from play turn into prizes.' }
+      : { title: 'Community', no: 'C—000', when: `Opens ${d}`, line: 'Top players, events, tournaments and every player\'s trophy case.' };
+    shell(`<div class="page lockpage fade-in"><h1 class="cm-title">${esc(t.title)}</h1>
+      <div class="tk lk-tk"><div class="stub"><div class="no">${t.no}</div><h4>${unv ? 'Verify your Lucid ID to unlock' : esc(t.when)}</h4><p>${esc(t.line)}</p><div class="perf"></div>
+        <div class="lk-row">${icon.lock}<span class="mono">${unv ? 'Check your email for your Lucid ID' : which === 'store' ? 'Coming soon' : 'Coming ' + esc(d)}</span></div>${barcode()}</div></div></div>`);
+  }
+
   // ---------- Players room (owner only, his 21 Dec): real vs test accounts, the owned audience, ready for Brevo ----------
   async function renderRoom() {
     if (!ownerOn()) return go('library');
@@ -203,7 +221,9 @@
     const door = (p, label) => { const l = d.links.find(x => x.provider === p); return `<div class="list-row"><span class="door">${icon[p]} ${label}${l ? ` <span class="mono dim">${esc(l.email || l.name)}</span>` : ''}</span>
       ${l ? `<button class="btn btn-quiet" data-unlink="${p}">Remove</button>` : d.available[p] ? `<button class="btn btn-quiet" data-link="${p}">Connect</button>` : '<span class="mono dim">Coming soon</span>'}</div>`; };
     const u = S.user || {};
-    let html = `<div class="panel"><h3>Sign-in options</h3>
+    const RANK = { moderator: ['Moderator', 'Everything, including the Players room.'], vip: ['VIP', 'Early access: Community, Store and the Arcade.'], verified: ['Verified', 'Play every world. Community opens 15 January.'], unverified: ['Unverified', 'Play every world. Verify your Lucid ID to unlock Community and the Store.'] }[acc().rank] || ['Player', ''];
+    let html = `<div class="panel"><h3>Your rank</h3><div class="list-row"><span><span class="rank-chip r-${esc(acc().rank)}">${RANK[0]}</span></span><span class="dim">${RANK[1]}</span></div></div>
+      <div class="panel"><h3>Sign-in options</h3>
         <div class="list-row"><span class="door">✉ Email and password <span class="mono dim">${esc(d.email)}</span></span><span class="mono dim">${d.password ? 'On' : 'Not set'}</span></div>
         ${door('google', 'Google')}${door('discord', 'Discord')}
         <p class="dim" style="margin-top:var(--s3)">One Lucid ID, many doors. Connect more than one so you can always get back in.</p></div>
@@ -217,7 +237,7 @@
     for (const a of apps.filter(Boolean)) {
       html += `<div class="panel"><h3>Access · ${esc(a.app === 'catalyst' ? 'Catalyst' : 'Zeitgeist Hub')}</h3>
         ${a.roles.map(r => `<div class="list-row"><span>${esc(r.display_name)} <span class="mono dim">@${esc(r.handle)}</span></span><span class="row"><span class="chip">${esc(r.role)}</span>${r.role === 'owner' && a.roles.filter(x => x.role === 'owner').length < 2 ? '' : `<button class="btn btn-quiet" data-revoke="${esc(a.app)}|${esc(r.handle)}|${esc(r.role)}">Remove</button>`}</span></div>`).join('')}
-        <div class="row grant"><input id="g-${esc(a.app)}" placeholder="Player name" autocomplete="off"><select id="r-${esc(a.app)}">${(a.app === 'catalyst' ? ['store', 'admin'] : ['member', 'admin', 'owner']).map(r => `<option>${r}</option>`).join('')}</select><button class="btn btn-quiet" data-grant="${esc(a.app)}">Give access</button></div></div>`;
+        <div class="row grant"><input id="g-${esc(a.app)}" placeholder="Player name" autocomplete="off"><select id="r-${esc(a.app)}">${(a.app === 'catalyst' ? ['vip'] : ['member', 'admin', 'owner']).map(r => `<option>${r}</option>`).join('')}</select><button class="btn btn-quiet" data-grant="${esc(a.app)}">Give access</button></div></div>`;
     }
     if (bk) html += `<div class="panel"><h3>Backups</h3>${bk.backups.slice(0, 5).map(b => `<div class="list-row"><span>${esc(b.day)}</span><span class="mono dim">${b.users || 0} accounts · ${b.medals || 0} earned · ${Math.max(1, Math.round((b.bytes || 0) / 1024))} KB</span></div>`).join('') || '<p>First backup runs tonight at 3:17am.</p>'}
       <div class="row" style="margin-top:var(--s3)"><button class="btn btn-quiet" id="bk-now">Back up now</button></div></div>`;
@@ -263,6 +283,7 @@
   }
   function entered() {
     loadMedals().catch(() => {});
+    call('me').then(r => { const had = JSON.stringify((S.user || {}).access); S.user = r.user; if (JSON.stringify(r.user.access) !== had) render(); }).catch(() => {});
     if (C.newCode) { const code = C.newCode; C.newCode = null; showRecovery(code); return; }
     if (C.afterEnter) { const f = C.afterEnter; C.afterEnter = null; f(); return; }
     if (C.handoff) askHandoff();

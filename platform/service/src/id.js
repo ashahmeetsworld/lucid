@@ -289,6 +289,21 @@ async function gameAward(req, env, s, gameId, slug) {
   return json({ ok: true, new: fresh.concat(await checkCross(env, s.user_id)) });
 }
 
+
+// ---------- ranks + locks (his 21 Dec): Moderator (him: everything + Players room), VIP (beta testers: Community + Store/Arcade early),
+// Verified (basic: play; Community opens 15 Jan 2027; Store + Arcade "coming soon"), Unverified (play only, never Community or Store).
+// Verification is not switched on yet (needs the sender domain): until VERIFY_ON=1, every account counts as verified.
+const COMMUNITY_OPENS = Date.parse('2027-01-15T00:00:00+11:00');
+export async function accessOf(env, userId, roles) {
+  roles = roles || await catalystRoles(env, userId);
+  const u = await env.DB.prepare('SELECT email_verified FROM users WHERE id=?').bind(userId).first();
+  const verified = env.VERIFY_ON !== '1' || !!(u && u.email_verified);
+  const rank = roles.includes('owner') ? 'moderator' : roles.some(r => r === 'vip' || r === 'admin') ? 'vip' : verified ? 'verified' : 'unverified';
+  const vipUp = rank === 'moderator' || rank === 'vip';
+  return { rank, community: vipUp || (rank === 'verified' && now() >= COMMUNITY_OPENS), store: vipUp, room: rank === 'moderator', community_opens: COMMUNITY_OPENS };
+}
+const locked = a => fail(403, 'locked', a.rank === 'unverified' ? 'Verify your Lucid ID to unlock this.' : 'Coming soon.');
+
 // ---------- profiles + presence ----------
 const PRESENCE_MS = 15 * 60e3;
 // Lucid points (his 21 Dec: public, the board shows the champions). Lifetime points EARNED, never a spendable balance.
@@ -372,7 +387,7 @@ async function audienceCsv(env, s) {
 }
 
 // ---------- early store (not public) ----------
-const STORE_ROLES = ['owner', 'admin', 'store'];
+const STORE_ROLES = ['owner', 'admin', 'vip'];
 async function store(env, s) {
   const roles = await catalystRoles(env, s.user_id);
   if (!roles.some(r => STORE_ROLES.includes(r))) return fail(404, 'not_found', 'No such route.');
@@ -456,6 +471,10 @@ export async function signedInRoute(req, env, s, p, m, url) {
   if (m === 'DELETE' && (r = p.match(/^\/v1\/me\/doors\/(google|discord)$/))) return unlinkDoor(env, s, r[1]);
   if (m === 'GET' && p === '/v1/me/medals') { const fresh = await checkPlatform(env, s.user_id); return json({ medals: await medals(env, s.user_id, true), new: fresh }); }
   if (m === 'POST' && (r = p.match(/^\/v1\/games\/([a-z0-9-]+)\/medals\/([a-z0-9-]{2,40})$/))) return gameAward(req, env, s, r[1], r[2]);
+  if (m === 'GET' && (p === '/v1/players' || p === '/v1/leaderboard' || p.startsWith('/v1/players/'))) {
+    const a = await accessOf(env, s.user_id);
+    if (!a.community && !(p.startsWith('/v1/players/') && decodeURIComponent(p.slice(12)).toLowerCase() === String(s.handle || '').toLowerCase())) return locked(a);
+  }
   if (m === 'GET' && p === '/v1/players') return players(env, s, url.searchParams.get('q'));
   if (m === 'GET' && p === '/v1/leaderboard') return leaderboard(env, s);
   if (m === 'GET' && (r = p.match(/^\/v1\/players\/([A-Za-z0-9_.-]{3,24})$/))) return player(env, s, r[1]);

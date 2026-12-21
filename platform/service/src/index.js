@@ -1,5 +1,5 @@
 // Catalyst (Lucid platform) service · v0.2.0
-import { publicRoute, signedInRoute, syncDefs, syncStore, backup, catalystRoles } from './id.js';
+import { publicRoute, signedInRoute, syncDefs, syncStore, backup, catalystRoles, accessOf } from './id.js';
 // One Worker, logical service boundaries:
 //   Platform Core   : /v1/auth/*, /v1/me, /v1/devices
 //   Distribution    : /v1/library, /v1/games/*, /v1/publish/*
@@ -447,7 +447,7 @@ export default {
       const s = await auth(req, env);
       if (!s) return fail(401, 'signed_out', 'Please sign in.');
       if (m === 'POST' && p === '/v1/auth/logout') { await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(s.token_hash).run(); return json({ ok: true }); }
-      if (m === 'GET' && p === '/v1/me') return json({ user: { ...profile(s), roles: await catalystRoles(env, s.user_id) }, device_id: s.device_id });
+      if (m === 'GET' && p === '/v1/me') { const roles = await catalystRoles(env, s.user_id); return json({ user: { ...profile(s), roles, access: await accessOf(env, s.user_id, roles) }, device_id: s.device_id }); }
       const sr = await signedInRoute(req, env, s, p, m, url);
       if (sr) return sr;
       if (m === 'PATCH' && p === '/v1/me') return updateMe(req, env, s);

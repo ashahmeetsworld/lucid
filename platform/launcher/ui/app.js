@@ -78,49 +78,70 @@ function shell(inner) {
 function go(view, game) { S.view = view; if (game) S.game = game; render(); const m = $('#main'); if (m) m.scrollTop = 0; }
 
 // ---------- auth ----------
+// Sign-in screen (his 21 Dec): one Lucid ID gate, high-tech and secure but open. Log in = the vault, centred in front of the orb;
+// sign up = the orb takes the stage on the left (it's your arrival). Subtle VHS from Lucid's 2am post; the CRT powers on once.
+const AUTH_KEYS = `<div class="a2-keys mono"><span><i class="kc">Enter</i>Continue</span><span><i class="kc">Tab</i>Next</span><span><i class="kc">F</i>Full screen</span></div>`;
+function authShell() {
+  if ($('#a2')) return $('#a2');
+  const wave = [0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M0 ${230 + i * 6} C 300 ${120 + i * 14}, 560 ${330 - i * 10}, 820 ${220 + i * 5} S 1350 ${110 + i * 16}, 1600 ${210 + i * 7}" stroke="url(#a2w)" stroke-width="${i == 3 ? 1.6 : .7}" opacity="${(1 - Math.abs(i - 3) * .22).toFixed(2)}"/>`).join('');
+  const cols = ['#7CF7FF', '#8F7BFF', '#FF6BD6', '#9BFF9B'];
+  const blocks = Array.from({ length: 9 }, (_, i) => `<div class="a2-blk" style="--x:${(i * 37 + 11) % 92}%;--y:${(i * 53 + 7) % 90}%;--w:${18 + (i * 29) % 70}px;--h:${3 + (i * 7) % 9}px;--c:${cols[i % 4]};--t:${5 + (i * 3) % 7}s;--d:${(i * 1.3).toFixed(1)}s"></div>`).join('');
+  app.innerHTML = `<div class="a2" id="a2">
+    <svg class="a2-wave" viewBox="0 0 1600 400" preserveAspectRatio="none" fill="none"><defs><linearGradient id="a2w" x1="0" x2="1"><stop offset="0" stop-color="#7CF7FF" stop-opacity="0"/><stop offset=".3" stop-color="#7CF7FF"/><stop offset=".6" stop-color="#8F7BFF"/><stop offset="1" stop-color="#FF6BD6" stop-opacity="0"/></linearGradient></defs>${wave}</svg>
+    <div class="a2-orb"><div class="a2-core"></div><div class="a2-ring"></div></div><div class="a2-divide"></div>${blocks}
+    <div class="a2-bar"><div class="mark">LUC<span class="beam"></span>D</div><span class="mono">Lucid ID · <b>Secure connection</b></span></div>
+    <div class="a2-stage"><div class="a2-vault" id="a2v"></div></div>
+    <div class="a2-tag mono">Watch · Play · Use<br>${esc(S.boot.device.name)}</div>
+    ${AUTH_KEYS}<div class="a2-foot mono">Encrypted in transit · Backed up nightly · Never sold</div>
+    <div class="a2-grain"></div><div class="a2-roll"></div><div class="a2-scan"></div><div class="a2-vig"></div></div>`;
+  return $('#a2');
+}
 function renderAuth(mode = S.authTab, msg = '') {
   S.authTab = mode; lastShell = { key: null, html: null };
+  const lockLine = `<div class="a2-lock"><svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.5"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6"/></svg><span><b>Your password never leaves this device.</b> It is scrambled here before anything is sent.</span></div>`;
+  const doors = window.CATALYST && mode !== 'recover' ? window.CATALYST.doorsHtml() : '';
   const forms = {
-    signin: `<h1>Welcome back</h1><p class="muted">One account. Every world. Any computer.</p>
-      <label class="field"><span>Email</span><input id="f-email" type="email" autocomplete="username" autofocus></label>
-      <label class="field"><span>Password</span><input id="f-pass" type="password" autocomplete="current-password"></label>
+    signin: `<h1>Sign in to Catalyst</h1><p class="a2-sub">One Lucid ID for every world.</p>${doors}
+      <label class="a2-f"><span class="mono">Email</span><input id="f-email" type="email" autocomplete="username" autofocus></label>
+      <label class="a2-f"><span class="mono">Password</span><input id="f-pass" type="password" autocomplete="current-password"></label>
       <div class="err" id="err">${esc(msg)}</div>
-      <div class="row"><button class="btn btn-light btn-big" id="go">Sign in</button><button class="link" data-tab="recover">Forgot password?</button></div>`,
-    create: `<h1>Create your account</h1><p class="muted">Your library, saves and settings follow you to any computer.</p>
-      <label class="field"><span>Email</span><input id="f-email" type="email" autocomplete="email" autofocus></label>
-      <label class="field"><span>Player name</span><input id="f-handle" autocomplete="nickname" maxlength="24"></label>
-      <label class="field"><span>Password (10+ characters)</span><input id="f-pass" type="password" autocomplete="new-password"></label>
+      <button class="a2-go" id="go">Sign in</button>${lockLine}
+      <p class="a2-new"><button class="link" data-tab="recover">Forgot password?</button> · New here? <button class="link a2-cy" data-tab="create">Create your Lucid ID</button></p>`,
+    create: `<h1>Create your Lucid ID</h1><p class="a2-sub">One account for Catalyst and every world. Your library, saves and trophies follow you anywhere.</p>${doors}
+      <label class="a2-f"><span class="mono">Email</span><input id="f-email" type="email" autocomplete="email" autofocus></label>
+      <label class="a2-f"><span class="mono">Player name</span><input id="f-handle" autocomplete="nickname" maxlength="24"></label>
+      <label class="a2-f"><span class="mono">Password (10+ characters)</span><input id="f-pass" type="password" autocomplete="new-password"></label>
       <div class="err" id="err">${esc(msg)}</div>
-      <button class="btn btn-light btn-big" id="go">Create account</button>`,
-    recover: `<h1>Reset your password</h1><p class="muted">Use the recovery code you saved when you made your account.</p>
-      <label class="field"><span>Email</span><input id="f-email" type="email" autofocus></label>
-      <label class="field"><span>Recovery code</span><input id="f-code" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
-      <label class="field"><span>New password (10+ characters)</span><input id="f-pass" type="password" autocomplete="new-password"></label>
+      <button class="a2-go" id="go">Create Lucid ID</button>${lockLine}
+      <p class="a2-new">Have a Lucid ID? <button class="link a2-cy" data-tab="signin">Sign in</button></p>`,
+    recover: `<h1>Reset your password</h1><p class="a2-sub">Use the recovery code you saved when you made your Lucid ID.</p>
+      <label class="a2-f"><span class="mono">Email</span><input id="f-email" type="email" autofocus></label>
+      <label class="a2-f"><span class="mono">Recovery code</span><input id="f-code" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
+      <label class="a2-f"><span class="mono">New password (10+ characters)</span><input id="f-pass" type="password" autocomplete="new-password"></label>
       <div class="err" id="err">${esc(msg)}</div>
-      <div class="row"><button class="btn btn-light btn-big" id="go">Reset and sign in</button><button class="link" data-tab="signin">Back to sign in</button></div>`,
+      <button class="a2-go" id="go">Reset and sign in</button>
+      <p class="a2-new"><button class="link a2-cy" data-tab="signin">Back to sign in</button></p>`,
   };
-  app.innerHTML = `<div class="auth">
-    <div class="auth-stage"><div class="mark">LUC<span class="beam"></span>D</div><div class="ring"></div><div class="core"></div>
-      <div class="line">Watch · Play · Use<br>${esc(S.boot.device.name)}</div></div>
-    <div class="auth-form fade-in">
-      ${mode !== 'recover' ? `<div class="tabs"><button class="tab ${mode === 'signin' ? 'on' : ''}" data-tab="signin">Sign in</button><button class="tab ${mode === 'create' ? 'on' : ''}" data-tab="create">Create account</button></div>` : ''}
-      ${forms[mode]}${window.CATALYST && mode !== 'recover' ? window.CATALYST.doorsHtml() : ''}</div></div>`;
+  const shell = authShell();
+  shell.classList.toggle('split', mode === 'create');
+  const v = $('#a2v'); v.innerHTML = forms[mode]; v.classList.remove('swap'); void v.offsetWidth; v.classList.add('swap');
+  const f = v.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 30);
   if (window.CATALYST) window.CATALYST.wireDoors();
-  app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => renderAuth(b.dataset.tab));
+  v.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => renderAuth(b.dataset.tab));
   const submit = async () => {
-    const v = id => ($('#' + id) || {}).value || '';
+    const val = id => ($('#' + id) || {}).value || '';
     const btn = $('#go'); btn.disabled = true; $('#err').textContent = '';
     try {
-      if (mode === 'signin') { const r = await call('login', { email: v('f-email'), password: v('f-pass') }); S.user = r.user; await enter(); }
-      else if (mode === 'create') { const r = await call('register', { email: v('f-email'), handle: v('f-handle'), password: v('f-pass') }); S.user = r.user; showCode(r.recovery_code, 'Account made.'); }
-      else { const r = await call('recover', { email: v('f-email'), recovery_code: v('f-code'), new_password: v('f-pass') }); S.user = r.user; showCode(r.recovery_code, 'Password reset. Your old recovery code no longer works.'); }
+      if (mode === 'signin') { const r = await call('login', { email: val('f-email'), password: val('f-pass') }); S.user = r.user; await enter(); }
+      else if (mode === 'create') { const r = await call('register', { email: val('f-email'), handle: val('f-handle'), password: val('f-pass') }); S.user = r.user; showCode(r.recovery_code, 'Lucid ID made.'); }
+      else { const r = await call('recover', { email: val('f-email'), recovery_code: val('f-code'), new_password: val('f-pass') }); S.user = r.user; showCode(r.recovery_code, 'Password reset. Your old recovery code no longer works.'); }
     } catch (e) { $('#err').textContent = e.code === 'offline' ? 'No connection. Check your internet and try again.' : e.message; btn.disabled = false; }
   };
   $('#go').onclick = submit;
-  app.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') submit(); });
+  v.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') submit(); });
 }
 function showCode(code, lead) {
-  $('.auth-form').innerHTML = `<h1>Save your recovery code</h1><p class="muted">${esc(lead)} This code is the only way back in if you forget your password. Keep it somewhere safe. It won't be shown again.</p>
+  $('#a2v').innerHTML = `<h1>Save your recovery code</h1><p class="a2-sub">${esc(lead)} This code is the only way back in if you forget your password. Keep it somewhere safe. It won't be shown again.</p>
     <div class="code-box" id="code">${esc(code)}</div>
     <div class="row"><button class="btn btn-line" id="copy">Copy code</button><button class="btn btn-light" id="cont">I've saved it</button></div>`;
   $('#copy').onclick = () => { navigator.clipboard.writeText(code); toast('Recovery code copied.'); };
@@ -376,7 +397,15 @@ window.lucid.on('signed-out', () => { S.user = null; renderAuth('signin', 'You w
   if (window.CATALYST) await window.CATALYST.boot();
   document.documentElement.dataset.platform = S.boot.platform;
   if (S.boot.signedIn) { S.user = S.boot.user; try { const r = await call('me'); S.user = r.user; } catch (e) { if (e.status === 401) S.user = null; } }
-  if (S.user) await enter(); else renderAuth('signin');
+  // From the Lucid site's sign-up (his 21 Dec): #create=<email> opens Create your Lucid ID with the email filled in.
+  // It rides in the #fragment, which browsers never send to a server, and is wiped from the address bar at once.
+  // Link from the site: /?from=lucid&signup=1#email=<encoded email> (agreed with the Lucid site thread); #create=<email> also works.
+  const qs = new URLSearchParams(location.search), su = qs.get('signup') === '1';
+  const hm = /^#(?:create|email)(?:=(.*))?$/.exec(location.hash || '') || (su ? [] : null); let pre = '';
+  if (hm) { try { pre = decodeURIComponent(hm[1] || '').slice(0, 254); } catch {} qs.delete('signup'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '')); }
+  if (S.user) await enter();
+  else if (hm) { renderAuth('create'); const e = $('#f-email'); if (e && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pre)) { e.value = pre; const h = $('#f-handle'); if (h) setTimeout(() => h.focus(), 60); } }
+  else renderAuth('signin');
 })();
 
 // F = full screen on the platform's own screens too (his rule, 12 Dec 2026). Never while typing; inside a game the player handles F.

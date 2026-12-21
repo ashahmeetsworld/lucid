@@ -7,11 +7,22 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); const w = await ctx.newPage();
   const errs = []; w.on('pageerror', e => errs.push(e.message));
-  await w.goto(API + '/');
-  await w.click('[data-tab="create"]'); await w.fill('#f-email', email); await w.fill('#f-handle', handle); await w.fill('#f-pass', password);
+  await w.goto(API + '/'); await w.waitForSelector('#a2v h1'); await sleep(2200);
+  check('sign-in opens as the vault, centred', !(await w.$('.a2.split')) && (await w.textContent('#a2v h1')) === 'Sign in to Catalyst');
+  await w.screenshot({ path: OUT + '/ui-0-signin.png' });
+  await w.click('[data-tab="create"]'); await sleep(1300);
+  check('sign-up moves the orb to the left', !!(await w.$('.a2.split')) && (await w.textContent('#a2v h1')) === 'Create your Lucid ID');
+  await w.screenshot({ path: OUT + '/ui-0-signup.png' }); await w.fill('#f-email', email); await w.fill('#f-handle', handle); await w.fill('#f-pass', password);
   await w.click('#go'); await w.waitForSelector('#code', { timeout: 60000 }); await w.click('#cont'); await w.waitForSelector('.tiles');
   await sleep(1500);
-  check('Community in the menu, Store hidden', !!(await w.$('.rail [data-go="community"]')) && !(await w.$('.rail [data-go="store"]')));
+  const uid0 = JSON.parse(await w.evaluate(() => localStorage.getItem('lucid.user'))).id;
+  check('Verified player: Community and Store show locked', !!(await w.$('.rail .nav.locked[data-go="community"]')) && !!(await w.$('.rail .nav.locked[data-go="store"]')));
+  await w.click('.rail [data-go="community"]'); await w.waitForSelector('.lockpage'); await sleep(400);
+  check('locked Community says when it opens', (await w.textContent('.lockpage')).includes('15 January'));
+  await w.screenshot({ path: OUT + '/ui-0-locked.png' });
+  d1(`INSERT OR IGNORE INTO app_roles (user_id,app,role,granted_by,created_at) VALUES ('${uid0}','catalyst','vip','setup',0)`);
+  await w.reload(); await w.waitForSelector('.tiles'); await sleep(1500);
+  check('VIP: Community and Store open', !(await w.$('.rail .nav.locked')) && !!(await w.$('.rail [data-go="store"]')));
   await w.click('.rail [data-go="community"]'); await w.waitForSelector('.cm-hero'); await sleep(500);
   check('Community hub shows the promo banner, events and players', (await w.$$('.cm-events .tk')).length >= 1 && !!(await w.$('#p-q')));
   await w.screenshot({ path: OUT + '/ui-1-community.png' });

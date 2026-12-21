@@ -21,6 +21,13 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   r = await call('POST', '/v1/games/fatal-frenzy/medals/first-blood', {}, A.token); check('an achievement in a second world does not unlock Lucid dreamer on its own', !r.j.new.includes('cross:lucid-dreamer'), JSON.stringify(r.j.new));
   d1(`INSERT OR REPLACE INTO library (user_id,game_id,added_at,play_seconds) VALUES ('${A.user.id}','scape',0,200000),('${A.user.id}','fatal-frenzy',0,170000)`);
   r = await call('GET', '/v1/me/medals', null, A.token); check('100 hours across worlds unlocks Lucid dreamer', r.j.new.includes('cross:lucid-dreamer') && r.j.medals.some(m => m.id === 'medal:first-wave' && m.scope_title === 'Medals'), JSON.stringify(r.j.new));
+  // ranks (his 21 Dec): below VIP, Community is "coming soon" until 15 Jan 2027; Store stays locked; own page still opens
+  r = await call('GET', '/v1/me', null, B.token); check('a new player is Verified with Community and Store locked', r.j.user.access.rank === 'verified' && !r.j.user.access.store && (r.j.user.access.community === (Date.now() >= Date.parse('2027-01-15T00:00:00+11:00'))), JSON.stringify(r.j.user.access));
+  if (!r.j.user.access.community) { r = await call('GET', '/v1/leaderboard', null, B.token); check('Community answers "coming soon" before 15 Jan', r.status === 403 && r.j.error === 'locked' || r.j.code === 'locked', JSON.stringify(r.j)); }
+  r = await call('GET', '/v1/store', null, B.token); check('Store is locked below VIP', r.status === 404);
+  r = await call('GET', '/v1/players/' + B.user.handle, null, B.token); check('your own page still opens', r.status === 200);
+  d1(`INSERT INTO app_roles (user_id,app,role,granted_by,created_at) VALUES ('${A.user.id}','catalyst','vip','setup',0),('${B.user.id}','catalyst','vip','setup',0)`);
+  r = await call('GET', '/v1/me', null, B.token); check('VIP gets Community and Store early', r.j.user.access.rank === 'vip' && r.j.user.access.community && r.j.user.access.store);
   // profiles + presence
   r = await call('GET', '/v1/players/' + A.user.handle, null, B.token); check('any player page opens for others, with public points', r.status === 200 && typeof r.j.player.points === 'number', String(r.j.player && r.j.player.points));
   r = await call('GET', '/v1/leaderboard', null, B.token); check('top players board ranks by points, max 15', r.j.players.length <= 15 && r.j.players.every((p, i, a) => !i || a[i - 1].points >= p.points) && r.j.players[0].rank === 1, r.j.players.slice(0, 3).map(p => p.handle + ':' + p.points).join(' '));
@@ -29,14 +36,13 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   check('another player sees the public profile + medals + playing now', r.status === 200 && r.j.player.medals >= 4 && r.j.player.playing === 'Scape' && r.j.medals.every(m => m.earned_at), `${r.j.player.medals} medals, playing ${r.j.player.playing}`);
   r = await call('GET', '/v1/players?q=' + A.user.handle.slice(0, 6), null, B.token); check('player search finds them', r.j.players.some(p => p.handle === A.user.handle));
   r = await call('GET', '/v1/players?q=' + B.user.handle.slice(0, 7), null, A.token); check('search finds any player name', r.j.players.some(p => p.handle === B.user.handle));
-  { const em = `real${st}@lucidcheck.dev`; const R = (await call('POST', '/v1/auth/register', { email: em, handle: 'real' + String(st).slice(-5), password_key: key(em, 'long password here'), device: { id: 'dev-real', name: 'Real' } })).j;
+  { const em = `real${st}@lucidcheck.dev`; const R = (await call('POST', '/v1/auth/register', { email: em, handle: 'real' + String(st).slice(-5), password_key: key(em, 'long password here'), device: { id: 'dev-real', name: 'Real' } })).j; d1(`INSERT INTO app_roles (user_id,app,role,granted_by,created_at) VALUES ('${R.user.id}','catalyst','vip','setup',0)`);
     r = await call('GET', '/v1/leaderboard', null, R.token); check('test accounts never show on the board to real players', r.j.players.every(p => p.handle !== A.user.handle && p.handle !== B.user.handle));
     r = await call('GET', '/v1/players?q=' + A.user.handle.slice(0, 6), null, R.token); check('test accounts never show in search to real players', !r.j.players.some(p => p.handle === A.user.handle));
     r = await call('GET', '/v1/players/' + A.user.handle, null, R.token); check('a test account page is hidden from real players', r.status === 404); }
 
 
   // store hidden
-  r = await call('GET', '/v1/store', null, A.token); check('store is invisible without access', r.status === 404);
   d1(`INSERT INTO app_roles (user_id,app,role,granted_by,created_at) VALUES ('${A.user.id}','catalyst','owner','setup',0),('${A.user.id}','zeitgeist-hub','owner','setup',0)`);
   r = await call('GET', '/v1/me', null, A.token); check('owner role shows on the account', r.j.user.roles.includes('owner'));
   d1(`INSERT OR REPLACE INTO store_items (id,data,sort,updated_at) VALUES ('test-tee','{"id":"test-tee","title":"Test tee","kind":"Apparel","status":"concept"}',1,0)`);

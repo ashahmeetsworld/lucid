@@ -180,3 +180,18 @@
 .rm-nums b { color: var(--ink); font-weight: 600; }
 .rm-foot { margin-top: var(--s5); font-size: 13px; }
 @media (max-width: 900px) { .rm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rm-nums { display: none; } }
+
+/* ---------- ranks + locked tabs ---------- */
+.nav.locked { position: relative; opacity: .55; }
+.nav.locked .nav-lock { position: absolute; right: 6px; bottom: 6px; width: 12px; height: 12px; color: #FFD36B; display: grid; }
+.nav.locked .nav-lock svg { width: 12px; height: 12px; }
+.lockpage { --paper: #eeede8; }
+.lockpage .lk-tk { box-shadow: 0 0 60px #8F7BFF33;  max-width: 560px; margin-top: var(--s5); min-height: 0; }
+.lockpage .stub { flex: 1; }
+.lockpage .stub h4 { font: 800 28px/1.1 var(--f-display); margin: 6px 0 10px; }
+.lk-row { display: flex; align-items: center; gap: 10px; color: #0b0b10; margin: 0 0 14px; }
+.lk-row svg { width: 14px; height: 16px; }
+.rank-chip { font: 400 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border: 1px solid #ffffff40; }
+.rank-chip.r-moderator { color: #05040a; border: 0; background: linear-gradient(100deg, #7CF7FF, #B07BFF 55%, #FF6BD6); box-shadow: 0 0 14px #8F7BFF88; }
+.rank-chip.r-vip { color: #FFD36B; border-color: #FFD36B88; }
+.rank-chip.r-verified { color: #7CF7FF; border-color: #7CF7FF66; }
