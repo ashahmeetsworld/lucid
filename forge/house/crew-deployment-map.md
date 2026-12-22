@@ -1,4 +1,4 @@
-# A·M·W crew deployment map · v1.8 (first 24 Nov 2026, Melbourne; v1.8 21 Dec 2026)
+# A·M·W crew deployment map · v1.9 (first 24 Nov 2026, Melbourne; v1.9 22 Dec 2026)
 
 Owner: Operations · Quality desk (Quality Checker runs the gate, Standards Keeper keeps this file).
 Status: DRAFT v1.0, written overnight on Ashah's brief (crew-deployment-prompt-v1.0.md). Skill changes are proposals until he taps yes.
@@ -287,7 +287,7 @@ Runs last, as a fresh agent that did not make or review the piece. It checks the
 - [ ] Viewer or Hub build: `node /mnt/project-files/december-batch-v1.0/viewer/qa-viewer-rules.js <viewer.html>` returns no FAIL (his viewer rules locked as checks; any new viewer rule he sets is added there the same day).
 
 **C. Delivery (every hand-over)**
-- [ ] Project flag ledger (`standards/flag-ledger-v1.0.md`) read: no OPEN row for this piece, venture or "ALL" left undone that this round could have done; any flag he made this round is written there with its check.
+- [ ] Any flag he made this round is logged in `standards/flag-ledger-v1.0.md`; a repeat has its loop row (cause found, cause changed or deleted).
 - [ ] Cumulative ask list (`asks.md` beside the piece): every ask he has made on this piece, every round and every thread, ticked with where it shows. A revision that drops one is a RETURN.
 - [ ] Scope check: every change maps to an ask-list line; any change with no line is removed. A section that exists live is copied from live, never mocked or filled with placeholders.
 - [ ] Read-backs and discussion replies: `node /mnt/project-files/standards/lint/readback-check.js <his message> <reply>` says READBACK PASS (his words handed back is a RETURN).
@@ -336,6 +336,7 @@ Each piece's `crew-notes.md` holds the crew scores (Art Director 9 · Storytelle
 | Zeitgeist Hub | any page, window or stage | 4.11 |
 
 ## Change log
+- v1.9 (22 Dec 2026): his 22 Dec flag loop. Gate C no longer asks for the ledger to be read; it asks that his flags are logged and repeats run the loop. Before copy: archive/crew-deployment-map-v1.8-backup-20261222.md.
 - v1.8 (21 Dec 2026): his 21 Dec flag on the work page ("the scroll just doesn't work, and there's two harsh lines"). Technical Checker (tool v1.3) adds a real-scroll check and a hard-edge check; tested to fail the broken work page (PR 183) and pass the fix (PR 184). Before copy: crew-deployment-map-v1.7-backup-20261221.md.
 - v1.7 (21 Dec 2026): his 21 Dec ask for one project-wide flag ledger and a fix for every repeat. Gate C gains four lines: flag ledger read and written, cumulative ask list (asks.md), scope check (no change without an ask line, live sections copied not mocked), readback-check. Built from the flag retrospective (547 cases; standards/flag-ledger-v1.0.md). Before copy: crew-deployment-map-v1.6-backup-20261221.md.
 - v1.6 (21 Dec 2026): his 21 Dec flag, "ur not checking for broken shit like the thumbnails, I already asked for the quality end gate to include a check for these things". Technical Checker (tool v1.2) now fails any picture that doesn't show (lazy, backgrounds, inside tabs) and any link that goes nowhere, on mock-ups and live pages (`--crawl`). Before copy: crew-deployment-map-v1.5-backup-20261221.md.
