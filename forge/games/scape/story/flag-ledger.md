@@ -12,6 +12,7 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 | C6 | PLAY, NOT CUTSCENE: the beat is something the player does on the map. | Rescue v1, walk-toward/backs-away, lit-circle fight |
 | C8 | CO-CREATE: open with questions, gaps, payoffs and subtext to work out TOGETHER; never open with my finished list of episodes for him to react to. Drafts only after he has shaped it. | 6 Dec "dont give me the 6 cast" · 22 Dec 5:46am "im just reacting" |
 | C9 | HIS TERMS: a reference name (e.g. the firefly film) means the reference's FEEL unless he says the in-game thing; repeat his meaning in his sense (greyer = less black and white, not bleaker). | 21 Dec Fireflies DNA vs grave · 22 Dec 9:25pm |
+| C10 | EPISODE ANATOMY: each episode has its own A story (starts and resolves inside it), a B strand, the underlying thread moving, plus hook, play, moment. Merge test: if two episodes could merge with nothing lost, they're one episode. | Splits that read as 1-2 eps (repeat, 23 Dec 1:30am) |
 | C7 | LOCKS FIRST: checked against memory locks before calling something a gap or proposing it. | "Touch is only a heading" |
 
 ## Ledger (one line per flag, newest last)
@@ -27,3 +28,4 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 - 22 Dec 9:25pm · read his "grave of the fireflies" (the REFERENCE's feel) as the literal grave · new check C9 below
 - 22 Dec 9:25pm · "greyer" must be said as "less black and white", never "bleaker" · wording, folded into C9
 - 23 Dec 12:30am · said "only tell" for his head-turn example (he never said only) · C9: never narrow or upgrade his words
+- 23 Dec 1:30am · my episode splits often read as 1-2 episodes; no clear A/B + thread · C10
