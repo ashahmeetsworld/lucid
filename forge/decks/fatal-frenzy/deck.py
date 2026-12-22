@@ -82,7 +82,7 @@ q='''<div style="left:560px;top:250px;width:800px;height:680px;border-left:3px s
 <div class="l" style="left:180px;top:270px;width:360px;text-align:right;color:var(--mut);font-size:26px">more wanted</div>
 <div class="l" style="left:1200px;top:950px;width:300px;color:var(--mut);font-size:26px">harder to get</div>
 <div class="big" style="left:620px;top:300px;font-size:34px;color:#ffffff88">Commodity</div><div class="big" style="left:1010px;top:300px;font-size:34px;color:var(--c)">Value</div>
-<div class="big" style="left:620px;top:860px;font-size:34px;color:#ff4d6d">Pollution</div><div class="big" style="left:1010px;top:860px;font-size:34px;color:#ffffff55">Who cares</div>
+<div class="big" style="left:620px;top:860px;font-size:34px;color:#ff4d6d">Pollution</div><div class="big" style="left:1010px;top:860px;font-size:34px;color:#ffffff55">Indifference</div>
 <div style="left:960px;top:250px;width:2px;height:680px;background:#ffffff33"></div><div style="left:560px;top:590px;width:800px;height:2px;background:#ffffff33"></div>
 <div style="left:1190px;top:380px;width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:0 0 40px var(--c)"></div><div class="l" style="left:1250px;top:378px;font-size:28px;font-weight:800">Fatal Frenzy</div>
 <div style="left:690px;top:430px;width:26px;height:26px;border-radius:50%;background:#a9a2c0"></div><div class="l" style="left:620px;top:470px;width:320px;font-size:24px;color:#a9a2c0">roster clones</div>
@@ -253,7 +253,7 @@ js=''
 for i,(n,c,f) in enumerate(names[:5]):
     x=150+i*340
     js+=f'''<svg style="left:{x}px;top:300px" width="300" height="360" viewBox="0 0 300 360"><path d="M90,10 L150,40 L210,10 L295,70 L255,140 L230,120 L230,350 L70,350 L70,120 L45,140 L5,70 Z" fill="#0d0a1c" stroke="{c}" stroke-width="6"/><text x="150" y="250" text-anchor="middle" font-family="Archivo" font-style="italic" font-weight="900" font-size="110" fill="{c}">0{i+1}</text></svg><div class="big" style="left:{x}px;top:680px;width:300px;text-align:center;font-size:30px;color:{c}">{n}</div>'''
-P('Wear your main',h('Wear your main')+js+'<div class="l" style="left:110px;top:800px;width:1700px">The fighters are the jerseys. You back a fighter like a club, and you wear its colours to prove it.</div>','III')
+P('Wear your main',h('Wear your main')+js+'<div class="l" style="left:110px;top:800px;width:1700px">The sports club, applied to merch. You back a fighter like a club, and you wear its colours to prove it.</div>','III')
 
 made=[('Clips','"Did you see that?"'),('Tier lists','the arguments'),('Fan art','the fighters, redrawn'),('Combo videos','the deep end'),('Playlists','the sound, taken home'),('Tournaments','the stories, made live')]
 mm=''.join(f'<div style="left:{110+(i%3)*580}px;top:{330+(i//3)*250}px;width:540px;height:210px;border-left:8px solid var(--c);padding-left:30px"><div class="big" style="font-size:52px;color:#fff">{a}</div><div class="l" style="margin-top:14px;font-style:italic">{b}</div></div>' for i,(a,b) in enumerate(made))
@@ -281,7 +281,7 @@ P('Tournaments',h('The studio hosts the fights')+'''
 <div class="l" style="left:1180px;top:790px;width:640px">Belonging through support and friendly competition.</div>''','IV')
 P('How it earns',h('Paid for by fans')+'''
 <div class="card" style="left:110px;top:330px;width:800px;height:420px"><div class="big" style="font-size:60px;color:var(--c)">Tournaments</div><div class="l" style="margin-top:30px">Entry, events and the nights people travel for.</div></div>
-<div class="card" style="left:1010px;top:330px;width:800px;height:420px"><div class="big" style="font-size:60px;color:var(--c)">Jerseys</div><div class="l" style="margin-top:30px">Your main, worn. Merch that means you belong to a side.</div></div>
+<div class="card" style="left:1010px;top:330px;width:800px;height:420px"><div class="big" style="font-size:60px;color:var(--c)">Merch</div><div class="l" style="margin-top:30px">Your main, worn. Merch that means you belong to a side.</div></div>
 <div class="l" style="left:110px;top:840px;width:1700px">The game stays free. No squeezing players with paid tricks inside it.</div>''','IV')
 # systems pages, moved into Strategy (his 21 Dec 1:35pm: spine = Value, Product, World, Strategy)
 P('One store',h('One store, many windows')+'''
@@ -289,7 +289,7 @@ P('One store',h('One store, many windows')+'''
 '''+''.join(f'<div style="left:{x}px;top:{y}px;width:360px;height:110px;border:3px solid #ffffff55;padding:22px 26px" class="l">{t}</div>' for x,y,t in [(150,300,'The game project'),(1410,300,'This deck'),(150,700,'Catalyst'),(1410,700,'The Zeitgeist Hub')])+'''
 <svg style="left:0;top:0" width="1920" height="1080"><g stroke="#c8ff3d" stroke-width="3" stroke-dasharray="8 8"><path d="M510,355 L760,470"/><path d="M1160,470 L1410,355"/><path d="M510,755 L760,610"/><path d="M1160,610 L1410,755"/></g></svg>
 <div class="l" style="left:110px;top:900px;width:1700px">The game project writes every decision to one place. The deck, the platform and the Hub only read it.</div>''','IV')
-loop=[('Sign up',960,300),('Bracket',1330,470),('Clips',1240,800),('Medals',680,800),('Jerseys',590,470)]
+loop=[('Sign up',960,300),('Bracket',1330,470),('Clips',1240,800),('Medals',680,800),('Merch',590,470)]
 lp='<svg style="left:0;top:0" width="1920" height="1080"><circle cx="960" cy="580" r="300" fill="none" stroke="#c8ff3d55" stroke-width="4" stroke-dasharray="14 12"/></svg>'+''.join(f'<div style="left:{x-130}px;top:{y-50}px;width:260px;height:100px;background:#06040b;border:4px solid var(--c);display:flex;align-items:center;justify-content:center" class="big"><span style="font-size:38px;color:#fff">{n}</span></div>' for n,x,y in loop)
 P('The tournament loop',h('The tournament loop')+lp+'<div class="l" style="left:110px;top:960px;width:1700px;text-align:center">Each lap pulls the next player in. Medals carry over to every Lucid game on Catalyst.</div>','IV')
 opener('Communicating value',[('01','Made for the clip'),('02','Two clubs, one launch')])
@@ -307,7 +307,7 @@ opener('Roadmap',[('01','Working dates'),('02','Still open')])
 tl=[('Jan','Fatal Frenzy open on Catalyst','set up by about 15 Jan'),('Jan · wk 3','Lucid content starts','the seven-day stream'),('About month 3','Scape opens wider','ramp or trigger, to decide'),('Jun 2027','Demo target','soft, not firm')]
 tt=''.join(f'<div style="left:{150+i*430}px;top:500px;width:40px;height:40px;border-radius:50%;border:4px dashed var(--c)"></div><div class="big" style="left:{150+i*430}px;top:580px;font-size:32px;color:var(--c)">{a}</div><div class="l" style="left:{150+i*430}px;top:640px;width:380px;font-size:31px;font-weight:700">{b}</div><div class="l" style="left:{150+i*430}px;top:740px;width:380px;font-size:27px;color:var(--mut)">{c}</div>' for i,(a,b,c) in enumerate(tl))
 P('Working dates',h('Working dates')+'<div style="left:170px;top:518px;width:1400px;height:0;border-top:4px dashed #ffffff55"></div>'+tt+'<div class="l" style="left:110px;top:900px;width:1700px">Dashed means still thinking. Week by week, with A·M·W first in early January.</div>','IV')
-opn=['Why do they fight?','Original names for all nine before anyone outside sees them','Tournament format, prizes and cadence','Who makes the jerseys, and when they drop','When the desktop app follows the browser']
+opn=['Why do they fight?','Original names for all nine before anyone outside sees them','Tournament format, prizes and cadence','Who makes the merch, and when it drops','When the desktop app follows the browser']
 oo=''.join(f'<div class="l dash" style="left:{110+(i%2)*860}px;top:{300+(i//2)*190}px;width:820px;height:160px;padding:30px 34px;font-size:33px">{t}</div>' for i,t in enumerate(opn))
 P('Still open',h('Still open')+oo,'IV')
 
