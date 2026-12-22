@@ -26,3 +26,4 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 - 22 Dec 5:46am · started from my episode list, he's only reacting · C8 (repeat of 6 Dec = check)
 - 22 Dec 9:25pm · read his "grave of the fireflies" (the REFERENCE's feel) as the literal grave · new check C9 below
 - 22 Dec 9:25pm · "greyer" must be said as "less black and white", never "bleaker" · wording, folded into C9
+- 23 Dec 12:30am · said "only tell" for his head-turn example (he never said only) · C9: never narrow or upgrade his words
