@@ -45,3 +45,17 @@ Write like the Copywriter (hook stacks: 3 hooks back to back that build) and the
 - Un-held pieces get visible, substantial improvement, not nudges. Show before/after and the full-set overview.
 - Buttons by stage: Approve for finished pieces (LinkedIn, CTAs), Hold for pieces still in progress (Instagram).
 - When he asks for a verdict, rate honestly against these rules and propose the fix for each. He then says "update them all".
+
+## 5. The pull (v1.1, his 21 Dec 2026: the copy bar he wants to hit)
+His standard: long-form self-help copy at its best keeps you reading through huge books. These are the mechanics behind that, as checks. Qualities, not imitation; no person names in brand copy.
+- Open a loop early, close it later: promise a payoff ("in a moment...", "by the end of this...") and pay it off. Every closed loop opens the next one.
+- Ask the reader a question they answer in their head. The answer pulls them forward.
+- Story, then the distinction, then the action: a scene, the named idea it proves, a step to take now.
+- Name the idea: a handle the reader can carry and repeat (our owned words).
+- Raise the stakes: what it costs to stay the same, and what life looks like on the other side.
+- Speak to one person, as "you", with certainty and warmth.
+- Pace it: short paragraphs, one-line punches, rhythm that changes before it tires.
+- Make them do something mid-read (write it, picture it, decide it). Participation holds attention.
+- Recap to close, then tease the next: endings that hand off, never stop dead.
+CHECK before he sees copy: where is the open loop, where does it close, what question does the reader answer, what is the one named idea, and what does the reader do next? Missing any one = not 8+.
+The voice mix (his 21 Dec 4:39am): curious (light), cool (water), and a conviction word, still open (cosmos). Written simple and vivid. Playfulness mixed with sincerity.
