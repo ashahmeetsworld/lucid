@@ -37,24 +37,23 @@ def tile(name,frames,tag,col,note,bg):
     d.rectangle((10,h+2,10+len(tag)*12+14,h+22),fill=col); d.text((16,h+4),tag,font=F(14),fill=(20,20,30))
     d.text((10,h+28),note,font=F2(14),fill=(200,200,215)); return t
 D2BG=(27,30,58,255); D3BG=(22,40,30,255)
-D2=[('skulker',[v2('d2-skulker',f) for f in ('idle0','idle1','tell')],'WORK','cardboard cut-out ("South Park"): needs n20 shape',WORK),
- ('lurker',[v2('d2-lurker',f) for f in ('idle0','idle1','tell')],'WORK','cardboard cut-out: needs n20 shape',WORK),
- ('swarm',[v2('d2-swarm',f) for f in ('idle0','idle1','tell')],'WORK','cardboard cut-out: needs n20 shape',WORK),
- ('brute',[v2('d2-brute',f) for f in ('idle0','idle1','tell')],'WORK','cardboard cut-out: needs n20 shape',WORK),
- ('shadow grunt',[r3(f) for f in ('idle0','idle1','tell')],'NEW','your r2 design ("looks great"), now truly black',NEW),
- ('spindly shadow',[r1(f) for f in ('idle0','idle1','tell')],'NEW','r1 silhouette ("kinda cool"), now truly black',NEW),
- ('great shadow (boss)',[v2('d2-great-shadow',f) for f in ('idle0','idle1','tell')],'WORK','cardboard cut-out: needs n20 shape',WORK),
- ('lure',[v2('d2-lure',f) for f in ('idle0','idle1','tell')],'KEEP','skull "pretty decent"',KEEP),
- ('pairs',[v2('d2-pairs',f) for f in ('idle0','idle1','tell')],'KEEP','skull "pretty decent"',KEEP),
- ('flare-burst',[v2('d2-flare-burst',f) for f in ('idle0','idle1','tell')],'KEEP','tell: "like the animation look"',KEEP),
- ('great skull-flame (mini-boss)',[v2('d2-great-skull-flame',f) for f in ('idle0','idle1','tell')],'KEEP','skull "pretty decent"',KEEP)]
-D3=[('helmeted',[v2('d3-helmeted',f) for f in ('idle0','idle1','tell')],'KEEP','keep as is (8-9)',KEEP),
- ('grinning',[v2('d3-grinning',f) for f in ('idle0','idle1','tell')],'KEEP','idle1 "i fw it"',KEEP),
- ('cup',[v2('d3-cup',f) for f in ('idle0','idle1','tell')],'KEEP','keep as is (8-9)',KEEP),
- ('floating-eye',[v2('d3-floating-eye',f) for f in ('idle0','idle1','tell')],'KEEP','"i fw it"',KEEP),
- ('half-reverted',[v2('d3-half-reverted',f) for f in ('half','clean')],'KEEP','clean ghost "i fw it"',KEEP),
- ('smell spirit',[L(A+f'style-test-r2/smell-spirit-{f}.png') for f in ('idle0','idle1','tell')],'MAYBE','"like an 8 ... not sure for the game" (grotesque)',MAYBE),
- ('skeleton king (boss)',[v2('d3-skeleton-king',f) for f in ('idle0','idle1','tell','fade')],'KEEP','ribcage "pretty good"',KEEP)]
+# v0.4: ONLY what he commented on at 7.5+ (or corrected per his note). Uncommented = rejected (<7.5), listed in REJECTED.
+D2=[('shadow grunt',[r3(f) for f in ('idle0','idle1','tell')],'CORRECTED','r2 design "looks great", recoloured truly black per your note',NEW),
+ ('spindly shadow',[r1(f) for f in ('idle0','idle1','tell')],'CORRECTED','r1 silhouette "kinda cool", truly black',NEW),
+ ('great skull-flame (mini-boss)',[v2('d2-great-skull-flame',f) for f in ('idle0','idle1','tell')],'7.5+','"pretty decent"',KEEP),
+ ('flare-burst',[v2('d2-flare-burst',f) for f in ('idle0','idle1','tell')],'7.5+','tell: "i like the animation look"',KEEP)]
+D3=[('grinning',[v2('d3-grinning',f) for f in ('idle0','idle1','tell')],'7.5+','idle1 "i actually fw it"',KEEP),
+ ('floating-eye',[v2('d3-floating-eye',f) for f in ('idle0','idle1','tell')],'7.5+','"i fw it"',KEEP),
+ ('half-reverted',[v2('d3-half-reverted',f) for f in ('half','clean')],'7.5+','clean ghost "i fw it"',KEEP),
+ ('smell spirit',[L(A+f'style-test-r2/smell-spirit-{f}.png') for f in ('idle0','idle1','tell')],'~8, UNSURE','"kinda grotesque ... idk if i like it for the game"',MAYBE),
+ ('skeleton king (boss)',[v2('d3-skeleton-king',f) for f in ('idle0','idle1','tell','fade')],'7.5+','"pretty good"',KEEP)]
+REJECTED=[
+ 'skulker, lurker, swarm, brute, great shadow (v0.2): blob + dot eyes = "South Park" cardboard cut-outs. Need n20 gesture: ragged limbs, stretched pose.',
+ 'lure, pairs (v0.2 D2), helmeted, cup (v0.2 D3): not commented = below 7.5.',
+ 'style-test skull-flames r1/r2: "considerably worse" than v0.2. Redrew from scratch instead of lifting the pick.',
+ 'r2 shadow colours (violet body, lilac sheen, cyan seams) and r3 (cyan + pink eyes on a red pool): D2 shadows must be BLACK, "so u cant see shit".',
+ 'Haven 1 walls test: "way too flat and nothing like the locations we have". Not asked for.',
+ 'Darkened in-game Ranger on sheets: always the full-colour sprite.']
 def section(title,items,bg,W=2600):
     tiles=[tile(n,fr,tag,col,note,bg) for n,fr,tag,note,col in items]
     rows=[];row=[];x=0
@@ -70,12 +69,14 @@ def section(title,items,bg,W=2600):
     return im
 a=section('D2  HEARING  shadows (truly black) + skull-flames',D2,D2BG)
 b=section('D3  SMELL  mutated spirits + skeleton king',D3,D3BG)
+rej=Image.new('RGBA',(a.width,60+30*len(REJECTED)),(30,16,20,255)); dr=ImageDraw.Draw(rej); dr.text((12,12),'REJECTED, AND WHY (read before every brief)',font=F(24),fill=(255,150,150))
+for i,s in enumerate(REJECTED): dr.text((16,50+30*i),'x  '+s,font=F2(17),fill=(235,210,210))
 head=Image.new('RGBA',(a.width,96),(16,16,26,255)); d=ImageDraw.Draw(head)
-d.text((12,10),'SCAPE  MONSTER MASTER SHEET  v0.3   (continues board v0.2; one living sheet: keep, fix, remove, add)',font=F(28),fill=(253,233,184))
-d.text((12,52),'All at 4x beside the boy + Ranger (full colour).   KEEP = you approved   WORK = your note to fix   NEW = awaiting your verdict   MAYBE = you were unsure.   Removed: style-test skull-flames (worse than v0.2), violet r2/r3 shadow colours, walls.',font=F2(16),fill=(200,200,215))
-out=Image.new('RGBA',(a.width,head.height+a.height+b.height),(16,16,26,255))
+d.text((12,10),'SCAPE  MONSTER MASTER SHEET  v0.4   only your 7.5+ picks; we climb from here to 9',font=F(28),fill=(253,233,184))
+d.text((12,52),'All at 4x beside the boy + Ranger (full colour). Green = you commented 7.5+. Blue = your pick, corrected to your note. Pink = you were unsure.',font=F2(16),fill=(200,200,215))
+out=Image.new('RGBA',(a.width,head.height+a.height+b.height+rej.height),(16,16,26,255)); out.paste(rej,(0,head.height+a.height+b.height))
 out.paste(head,(0,0)); out.paste(a,(0,head.height)); out.paste(b,(0,head.height+a.height))
-out.save(OUT+'monster-master-v0.3.png'); RANGER.save(OUT+'ranger-full-colour-native.png'); BOY.save(OUT+'boy-native.png')
+out.save(OUT+'monster-master-v0.4.png'); RANGER.save(OUT+'ranger-full-colour-native.png'); BOY.save(OUT+'boy-native.png')
 for n,fr in (('shadow-grunt',('idle0','idle1','tell')),): [r3(f).save(OUT+f'd2-{n}-{f}.png') for f in fr]
 for f in ('idle0','idle1','tell'): r1(f).save(OUT+f'd2-spindly-shadow-{f}.png')
 print(out.size, RANGER.size, BOY.size)
