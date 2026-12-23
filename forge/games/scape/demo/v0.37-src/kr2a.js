@@ -9,7 +9,7 @@ const HOUSES37 = [['h37_grey', 1290, 2262, 62, 22], ['h37_dust', 1370, 2260, 68,
 // the families' boards on the houses that were already there: the old hill's four homes and two on the south row
 const SIGNS37 = [['sun', 597 + 36, 2198 + 144], ['fish', 597 + 448, 2198 + 142], ['bell', 597 + 178, 2198 + 146], ['moon', 597 + 552, 2198 + 142]];
 const GAP37 = {x: 1609, y: 2858, hw: 17};
-const LAMPS37 = [[1442, 2388], [1572, 2388], [1250, 2292], [1700, 2496]];
+const LAMPS37 = [[1442, 2388], [1640, 2388], [1250, 2292], [1700, 2496]];
 // the wall over the roots: down from the end of ep 4 (seen), a way through while ep 5 runs (open), planked over by the town after that
 const gap37Seen = () => { const s = S17(); return !!(s.v37 && s.v37.crack >= 5) || !!(E32().paid) || !!s.vouched; };
 const gap37Open = () => { const s = S17(); return !!(s.v37 && s.v37.crack >= 5) && !s.v37.done5 && !E32().paid && !s.vouched; };

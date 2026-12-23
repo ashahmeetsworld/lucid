@@ -10,7 +10,7 @@ const ep5On = () => act37() && !!e37().done4;
 const CAMP37 = {x: 1528, y: 2920}, FOLK5 = {}, IN37 = {x: 1609, y: 2830}, OUT37 = {x: 1609, y: 2890};
 const night5 = () => ep5On() && !!e37().night && !e37().dawn;
 const inside5 = () => scene === 'wild' && hero.y < 2852 && hero.x > 1237 && hero.x < 1767 && hero.y > 2150;
-const campOn37 = () => gap37Seen() && !!story.dogGone;
+const campOn37 = () => gap37Seen() && !!story.dogGone && (!act37() || !!e37().done4);     // they come the morning after
 function guard5Talk(f, who) { const e = e37(), me = who ? 'guard17b' : 'guard17';
   if (!e.shut) return shut37();
   if (e.night) return say2([[me, who ? '(He looks at you. He looks at the road. He doesn\'t say anything.)' : 'Go home, lad. It\'s late.']]);
@@ -40,7 +40,7 @@ INTERACT.wild.push({x: CAMP37.x, y: CAMP37.y + 14, r: 22, badge: [CAMP37.x, CAMP
       () => say2([['boy', 'You put the lamp inside your coat. It\'s warm. A bit of light gets out at the buttons, and that\'s all.'], ['nb37a', 'They swing the lamps one way, then the other. Go when it\'s the other.']], () => { questSync(); saveGame('r2-night'); }));
     const nt = hour >= 18.3 || hour < 5; card32(nt ? 'You don\'t sleep, exactly. The roots creak. It gets light.' : 'You sit. The light goes long across the grass.', () => { if (nt) { if (hour > 12) s.hd = (s.hd || 0) + 1; hour = 6.2; } else hour = 18.6; hearts = HMAX; s.lastRest = {sc: 'wild', x: CAMP37.x, y: CAMP37.y + 20}; }, () => {}); }});
 { const s0 = say; say = function (tx, d) { if (/^A farmer by the fence line/.test(tx || '') && campOn37()) return; return s0.apply(this, arguments); }; }
-{ const fm = FOLK.find(f => f.scene === 'wild' && Math.hypot(f.x - 1597, f.y - 2996) < 30); if (fm) hush37(fm, () => !campOn37()); }           // the old fence-line farmer stood inside a boulder here
+{ const fm = FOLK.find(f => f.scene === 'wild' && Math.hypot(f.x - 1597, f.y - 2996) < 30); if (fm) hush37(fm, () => !campOn37() && !act37()); }           // the old fence-line farmer stood inside a boulder here
 for (const f of [scavF, busW]) hush37(f, () => !ep5On());
 hush37(mm32, () => !ep5On());
 { const na0 = nightActive; nightActive = function () { return ep5On() ? false : na0(); }; }
@@ -48,7 +48,7 @@ hush37(mm32, () => !ep5On());
 
 // ---- the lantern guards inside: each walks his line, swings his lamp, stops, turns. A pool of light you can see the edge of.
 const G37 = [
-  {id: 'g37a', run: 0, a: [1390, 2788], b: [1556, 2788], sp: 27, row: 0},
+  {id: 'g37a', run: 0, a: [1446, 2788], b: [1556, 2788], sp: 27, row: 0},
   {id: 'g37b', run: 1, a: [1404, 2546], b: [1650, 2546], sp: 30, row: 1},
   {id: 'g37c', run: 2, a: [1410, 2386], b: [1668, 2386], sp: 28, row: 0}].map(q => { const f = folk(q.id, 'wild', q.a[0], q.a[1], q.row, [''], {}); f.sheet2 = true; f.still = true; f.when = () => night5() && (e37().run || 0) >= q.run && !!e37().night; return Object.assign(q, {f, to: 1, hold: 0, ang: 0, det: 0, rays: []}); });
 const KIND37 = folk('g37k', 'wild', 1652, 2800, 1, [''], {face: -1}); KIND37.sheet2 = true; KIND37.still = true; KIND37.when = () => night5() && (e37().looked || 0) > 0; SPK.g37k = () => [KIND37.x, KIND37.y, KIND37.y - 31];
@@ -94,10 +94,10 @@ function deliver37() { const e = e37(), r = e.run; e.got = 0; e.run = r + 1; e.m
     () => { items.add('plum37'); uiSync(); card32('Nobody says thank you. Somebody gives you the good blanket. You lie there and look at the stars through the roots until they go pale.', () => { e.dawn = 1; hour = 6.3; hearts = HMAX; hero.x = CAMP37.x + 6; hero.y = CAMP37.y + 26; hero.dir = 1; snapCam(); }, () => { questSync(); saveGame('r2-dawn'); }); }); }
 const LOAF37 = [1609, 2884];
 INTERACT.wild.push({x: LOAF37[0], y: LOAF37[1] + 4, r: 26, label: 'to look', badge: [LOAF37[0], LOAF37[1] - 18], when: () => ep5On() && !!e37().dawn,
-  act() { say2([['boy', 'There\'s a loaf on the stones, right in the middle of the gap. Still warm. No mark on it.'], ['boy', 'You didn\'t carry this one.'], ['boy', 'You eat it walking up and down. By the time you\'ve finished, somebody on the other side has started hammering.']], done5_37); }});
+  act() { say2([['boy', 'The others have gone home. Somebody\'s folded the blanket.'], ['boy', 'There\'s a loaf on the stones, right in the middle of the gap. Still warm. No mark on it.'], ['boy', 'You didn\'t carry this one.'], ['boy', 'You eat it walking up and down. By the time you\'ve finished, somebody on the other side has started hammering.']], done5_37); }});
 function done5_37() { const e = e37(), s = S17(), o = E32(); e.done5 = 1; s.hd = Math.max(3, (s.hd || 0) + 1);
   Object.assign(o, {told: 1, hands: 1, sent: {nm: 2, mm: 2}, met: 'nm', carry: null, bed: 1, dn: 1, sick: 1, eat: 1, salt: 1, tr: 4, paid: 1, trade: 1}); s.atGate = true; s.chair = true; s.shedOK = true; RNG17.st = 'off'; hour = Math.max(hour, 7);
-  items.add('honey37'); uiSync(); questSync(); saveGame('r2-ep6'); v17Audio('crate'); setTimeout(() => { if (!convo && !cut) say('Three planks, right across the gap. And the bee man\'s left you a comb of honey, wrapped in a leaf.', 4); }, 500); }
+  items.add('honey37'); uiSync(); questSync(); saveGame('r2-ep6'); v17Audio('crate'); setTimeout(() => { if (!convo && !cut) say('There\'s a comb of honey in your satchel, wrapped in a leaf. Nobody saw who.', 3.6); }, 3200); }
 Object.assign(ITEMS, {plum37: {name: 'Her jar of plums', key: true, d: 'Put by for her. Somebody wanted it to get out.'}, honey37: {name: 'A comb of honey', key: false, d: 'Wrapped in a leaf. He\'ll say it wasn\'t him.'}});
 
 // ---- drawing: the camp, the lights, the parcel in his arms, the lamp inside his coat
@@ -109,11 +109,13 @@ Object.assign(ITEMS, {plum37: {name: 'Her jar of plums', key: true, d: 'Put by f
     if (KIND37.when()) { items_.push({x: KIND37.x, y: KIND37.y - 46, hw: 90, hh: 70, d: () => drawCone37(KG37)}); items_.push({x: KIND37.x, y: KIND37.y + .5, hw: 12, hh: 44, d: () => drawLantern37(KG37)}); }
     items_.push({x: TR37.x + 24, y: TR37.y + 3, hw: 20, hh: 30, d: () => { wlSprAt('crate_or', TR37.x + 22, TR37.y + 3, a, b, t); wlSprAt('crate_ap', TR37.x + 36, TR37.y + 5, a, b, t); if (e.run === 0 && !e.got) k37Draw('parcel37_0', TR37.x + 22, TR37.y - 9, a, b, t); }});
     for (const k of [1, 2]) if (e.run === k && !e.got) items_.push({x: DROP37[k][0], y: DROP37[k][1], hw: 8, hh: 14, d: () => { k37Draw('parcel37_' + k, DROP37[k][0], DROP37[k][1], a, b, t); if (Math.sin(anim * 2.4) > .55) { g.fillStyle = '#ffe9b0'; const x = DROP37[k][0] + 5, y = DROP37[k][1] - 12; g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); } }}); }; }
+// what he's carrying, small enough to see his face over
+function armful37(k, x, y) { const C = [['#1e1626', '#8a7050', '#a88a62', '#d8c8a0'], ['#1e1626', '#4a6478', '#68889a', '#d8c8a0'], ['#1e1626', '#7a4a66', '#9a6482', '#d8c8a0']][k]; g.fillStyle = C[0]; g.fillRect(x - 5, y - 6, 10, 8); g.fillStyle = C[1]; g.fillRect(x - 4, y - 5, 8, 6); g.fillStyle = C[2]; g.fillRect(x - 4, y - 5, 8, 2); g.fillStyle = C[3]; g.fillRect(x - 1, y - 5, 1, 6); g.fillRect(x - 4, y - 3, 8, 1); }
 function loafPx37(x, y) { ['...oooooo...', '.ooLLLLLLoo.', 'oLLbLLbLLbDo', 'oLbbLbbLbbDo', 'oDDDDDDDDDDo', '.oooooooooo.'].forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] !== '.') { g.fillStyle = {o: '#4a2812', L: '#e0a050', b: '#f4c878', D: '#b06a2c'}[r[i]]; g.fillRect(x - 6 + i, y - 7 + j, 1, 1); } }); }
 const hood37 = () => night5() && scene === 'wild';
 { const p0 = n18Pool; n18Pool = function (x, y, R, k, cool) { if (R === 48 && x === hero.x && hood37()) return p0(x, y, 30, k * .75, cool); return p0(x, y, R, k, cool); }; }
 { const dh0 = drawHero; drawHero = function (sheets, a, b, t, warm) { const s = S17(), h = hood37(), l = s.lamp; let r; if (h) s.lamp = 'coat'; try { r = dh0(sheets, a, b, t, warm); } finally { if (h) s.lamp = l; }
-    if (h && !hero.down) { g.fillStyle = 'rgba(255,190,90,.9)'; if (hero.dir !== 1) g.fillRect(Math.round(hero.x), Math.round(hero.y) - 10, 1, 2); if (e37().got && !UP37.has(hero.dir)) k37Draw('parcel37_' + Math.min(2, e37().run), hero.x, hero.y - 7 - (hero.moving ? Math.floor(hero.walk) % 2 : 0), a, b, t); }
+    if (h && !hero.down) { g.fillStyle = 'rgba(255,190,90,.9)'; if (hero.dir !== 1) g.fillRect(Math.round(hero.x), Math.round(hero.y) - 10, 1, 2); if (e37().got && !UP37.has(hero.dir)) armful37(Math.min(2, e37().run), Math.round(hero.x) + (hero.dir === 2 ? -4 : hero.dir === 3 ? 4 : 0), Math.round(hero.y) - 6 - (hero.moving ? Math.floor(hero.walk) % 2 : 0)); }
     return r; }; }
 // the square and the hill path are busy with lamps on the night: the way in is the wall, the way out is the wall
 for (const d of SCENES.wild.doors) if (d.to === 'haven') { const g0 = d.gate; d.gate = function () { const why = g0 && g0.call(this); if (why) return why; return ep5On() ? 'Two of them on the square, talking, with their lamps up. Not that way.' : null; }; }

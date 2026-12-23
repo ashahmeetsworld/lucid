@@ -77,7 +77,7 @@ INTERACT.haven.push({x: TUB37[0], y: TUB37[1] + 6, r: 32, label: 'to let it go',
   else saveGame('r2-koi'); }});
 // ---- the crack: one line on the ground, in outland coordinates, drawn in the square's own scene and outside it
 const UP37 = new Set([1, 6, 7]);                                   // facing away: what he's carrying is in front of him
-{ const lg0 = loadGame; loadGame = function () { V37b.carry = -1; V37b.run = 0; V37b.busy = false; return lg0.apply(this, arguments); }; }
+{ const lg0 = loadGame; loadGame = function () { V37b.carry = -1; V37b.pan = null; V37b.fall = 0; V37b.run = 0; V37b.busy = false; return lg0.apply(this, arguments); }; }
 const CRK37 = (() => { const P = [[949, 2528], [992, 2533], [1040, 2526], [1100, 2538], [1172, 2529], [1236, 2535], [1306, 2527], [1392, 2539], [1476, 2528], [1566, 2538], [1652, 2527], [1716, 2514], [1731, 2486], [1726, 2442], [1734, 2402], [1722, 2386], [1676, 2383], [1636, 2370], [1612, 2356], [1634, 2362], [1666, 2364], [1690, 2358], [1692, 2346]];
   let seed = 37; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, out = []; let L = 0;
   for (let i = 0; i < P.length - 1; i++) { const [x0, y0] = P[i], [x1, y1] = P[i + 1], d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(d / 5));
@@ -85,13 +85,13 @@ const CRK37 = (() => { const P = [[949, 2528], [992, 2533], [1040, 2526], [1100,
   out.push([...P[P.length - 1], L, 0]); out.L = L; out.stair = 0; for (const p of out) if (!out.stair && p[1] < 2445 && p[0] > 1700) out.stair = p[2]; return out; })();
 const crkLen37 = () => { const e = e37(), c = e.crack || 0; return c < 3 && !gap37Seen() ? 0 : c === 3 ? Math.min(CRK37.L, e.cl || 0) : CRK37.L; };
 // segs from length a to b, shifted by (ox, oy): a dark split with a lit lower lip and small side cracks
-function crkDraw37(ox, oy, n, y0 = -1e9, y1 = 1e9) { const L = crkLen37(); if (L <= 0) return; const dk = n > .5 ? '#07060e' : '#2a1a16', lip = n > .5 ? 'rgba(120,130,170,.35)' : 'rgba(255,240,200,.55)', dk2 = n > .5 ? 'rgba(7,6,14,.7)' : 'rgba(60,38,28,.75)';
-  for (let i = 0; i < CRK37.length - 1; i++) { const p = CRK37[i], q = CRK37[i + 1]; if (p[2] > L) break; if (p[1] < y0 || p[1] >= y1) continue;
+function crkDraw37(ox, oy, n, y0 = -1e9, y1 = 1e9, x0 = -1e9) { const L = crkLen37(); if (L <= 0) return; const dk = n > .5 ? '#07060e' : '#2a1a16', lip = n > .5 ? 'rgba(120,130,170,.35)' : 'rgba(255,240,200,.55)', dk2 = n > .5 ? 'rgba(7,6,14,.7)' : 'rgba(60,38,28,.75)';
+  for (let i = 0; i < CRK37.length - 1; i++) { const p = CRK37[i], q = CRK37[i + 1]; if (p[2] > L) break; if (p[1] < y0 || p[1] >= y1 || p[0] < x0) continue;
     const m = Math.max(1, Math.ceil(Math.max(Math.abs(q[0] - p[0]), Math.abs(q[1] - p[1])))), th = p[2] > L - 14 ? 1 : p[3] > .35 ? 3 : 2;
     for (let j = 0; j < m; j++) { const x = Math.round(p[0] + (q[0] - p[0]) * j / m + ox), y = Math.round(p[1] + (q[1] - p[1]) * j / m + oy); g.fillStyle = lip; g.fillRect(x, y + th - 1, 1, 1); g.fillStyle = dk; g.fillRect(x, y - 1, 1, th); }
     if (p[3] > .72) { const s = p[3] > .86 ? 1 : -1, k = 5 + Math.round(p[3] * 7); g.fillStyle = dk2; for (let j = 1; j < k; j++) g.fillRect(Math.round(p[0] + ox + j * (.7 + p[3] * .4)), Math.round(p[1] + oy + s * j * .55), 1, 1); } } }
-{ const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { vw(items_, a, b, t, n); if (!K37.ready || scene !== 'wild' || crkLen37() <= 0 || hero.x < 1000 || hero.y > 2960) return;
-    for (const [y0, y1] of [[2500, 2600], [2470, 2500], [2440, 2470], [2410, 2440], [2375, 2410], [2300, 2375]]) items_.push({x: 1480, y: y0 - 12, hw: 400, hh: 200, d: () => crkDraw37(0, 0, n, y0, y1)});
+{ const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { vw(items_, a, b, t, n); if (!K37.ready || (scene !== 'wild' && scene !== 'haven') || crkLen37() <= 0 || (scene === 'wild' ? hero.x < 1000 || hero.y > 2960 : hero.x < 360)) return;
+    for (const [y0, y1] of [[2500, 2600], [2470, 2500], [2440, 2470], [2410, 2440], [2375, 2410], [2300, 2375]]) items_.push({x: 1480, y: y0 - 12, hw: 400, hh: 200, d: () => crkDraw37(0, 0, n, y0, y1, 1234)});
     if (e37().split || (e37().crack || 0) > 3 || gap37Seen()) items_.push({x: 1731, y: 2396, hw: 24, hh: 60, d: () => k37Draw('split37', 1731, 2440, a, b, t)}); }; }
 { const dk0 = drawKoi; drawKoi = function (n) { const e = e37(), c = e.crack || 0, [a, b, t] = mixAt(hour), dry = act37() && c >= 2 && K37.ready;
     if (!K37.ready || !act37() || c < 1) dk0(n);
@@ -109,15 +109,16 @@ function crkDraw37(ox, oy, n, y0 = -1e9, y1 = 1e9) { const L = crkLen37(); if (L
 function crk37Step(dt) { const e = e37(); if (!ep4On() || e.crack !== 3 || cut || convo) return;
   const wx = scene === 'haven' ? hero.x + 597 : hero.x, wy = scene === 'haven' ? hero.y + 2198 : hero.y; if (scene !== 'haven' && scene !== 'wild') return;
   let best = 1e9, at = 0; for (const p of CRK37) { if (p[2] > (e.cl || 0) + 60) break; const d = Math.hypot(p[0] - wx, p[1] - wy); if (d < best) { best = d; at = p[2]; } }
-  if (best > 90 && (e.cl || 0) > 40) return;
-  const want = Math.min(CRK37.L, Math.max(e.cl || 0, at + 130)); if (want > (e.cl || 0) && (V37b.run || want >= CRK37.L || want > (e.cl || 0) + 60)) { if (!V37b.run) { V37b.run = 1; v17Audio('thud'); shakeT = Math.max(shakeT, .15); } e.cl = Math.min(want, (e.cl || 0) + dt * 190);
+  const top = scene === 'wild' && wy < 2394 && wx > 1380;                                               // he took the hill path instead: it's already on its way up the stair
+  if (best > 90 && (e.cl || 0) > 40 && !top) return;
+  const want = top ? CRK37.L : Math.min(CRK37.L, Math.max(e.cl || 0, at + 130)); if (want > (e.cl || 0) && (V37b.run || want >= CRK37.L || want > (e.cl || 0) + 60)) { if (!V37b.run) { V37b.run = 1; v17Audio('thud'); shakeT = Math.max(shakeT, .15); } e.cl = Math.min(want, (e.cl || 0) + dt * (top ? 420 : 190));
     if (e.cl >= want) { V37b.run = 0; saveGame('r2-crack'); } }
   if (!e.split && e.cl > CRK37.stair) { e.split = 1; v17Audio('crate'); shakeT = .5; say('A step splits, right across.', 2.4); }
   if (!e.limb && scene === 'wild' && e.split && Math.hypot(wx - 1624, wy - 2374) < 44) { e.limb = 1; say('It bends in under the big tree. Then it goes on.', 2.6); }
   if (e.cl >= CRK37.L - 1) { e.crack = 4; e.cl = CRK37.L; V37b.run = 0; v17Audio('thud'); shakeT = .7; questSync(); saveGame('r2-house'); } }
 
 // ---- the seventh house
-const FND37 = [['fnd37a', 1660, 2374, 6, false, 1], ['fnd37b', 1740, 2372, 11, true, -1], ['fnd37c', 1636, 2380, 7, true, 1]].map(([id, x, y, row, two, face]) => { const f = npc17(id, 'wild', x, y, row, two, () => ep4On() && !!e37().seen, () => fndTalk37(f), {face}); f.still = true; return f; });
+const FND37 = [['fnd37a', 1666, 2374, 6, false, 1], ['fnd37b', 1740, 2372, 11, true, -1], ['fnd37c', 1612, 2382, 7, true, 1]].map(([id, x, y, row, two, face]) => { const f = npc17(id, 'wild', x, y, row, two, () => ep4On() && !!e37().seen, () => fndTalk37(f), {face}); f.still = true; return f; });
 Object.assign(ROLES, {fnd37a: 'Old neighbour', fnd37b: 'Neighbour', fnd37c: 'Neighbour with the hammer'});
 function fndTalk37(f) { const L = {fnd37a: ['There. Good as new. You\'d never know.', 'Get home before dark, sweetheart. Your gran will be wondering where you are.'], fnd37b: ['Have another biscuit. Have two.', 'It\'s nobody\'s, pet. It\'s never been anybody\'s.'], fnd37c: ['Eleven nails. I counted. I always count.', 'That\'ll hold. The last lot did.']}[f.id]; say2([[f.id, L[f.line++ % 2]]]); }
 look37('wild', 1690, 2356, 26, [1690, 2300], () => { const e = e37(), c = e.crack || 0;
@@ -128,10 +129,19 @@ function boardUp37() { const e = e37(); for (const f of FND37) f.hop = .3; v17Au
     () => card32('They fetch planks. Everybody brings a few nails. Somebody gives you a biscuit. You hold the ladder till the light goes gold, and nobody says what it\'s for.', () => { e.board = 1; hour = 17.6; }, () => say2([['fnd37a', 'There. Good as new.'], ['fnd37a', 'Get home before dark, sweetheart. Your gran will be wondering where you are.']], () => { questSync(); saveGame('r2-board'); }))); }
 
 // ---- out through the gate at dusk: behind him, the wall over the roots comes down
-function end4_37() { const e = e37(); if (e.crack === 5) return; V37b.busy = true; runCut([
-    {at: .2, fn: () => { v17Audio('growl'); shakeT = .8; }}, {at: 1.1, fn: () => { v17Audio('crate'); v17Audio('thud'); shakeT = 1; e.crack = 5; }},
-    {at: 1.5, fn: () => say('Off along the wall, stones come down. A lot of them. Then it\'s quiet, and nobody says anything about it.', 4)},
-    {at: 6, fn: () => { V37b.busy = false; card32('You don\'t go home to bed. You walk the road until it\'s light.', () => { e.done4 = 1; const s = S17(); s.hd = (s.hd || 0) + 1; hour = 7.6; hearts = HMAX; hero.x = 890; hero.y = 2988; hero.dir = 1; snapCam(); }, () => { questSync(); saveGame('r2-ep5'); }); }}]); }
+function end4_37() { const e = e37(); if (e.crack === 5) return; V37b.busy = true; hero.moving = false; runCut([
+    {at: .2, fn: () => { v17Audio('growl'); shakeT = .5; }}, {at: .6, fn: () => { V37b.pan = [GAP37.x, GAP37.y - 6]; }}, {at: 2.1, fn: () => { v17Audio('crate'); shakeT = .7; V37b.fall = anim; }},
+    {at: 2.7, fn: () => { v17Audio('thud'); shakeT = 1; e.crack = 5; }}, {at: 5.4, fn: () => { V37b.pan = null; }},
+    {at: 6.6, fn: () => { V37b.fall = 0; V37b.busy = false; card32('You don\'t go home to bed. You walk the road until it\'s light.', () => { e.done4 = 1; const s = S17(); s.hd = (s.hd || 0) + 1; hour = 7.6; hearts = HMAX; hero.x = 890; hero.y = 2988; hero.dir = 1; snapCam(); }, () => { questSync(); saveGame('r2-ep5'); }); }}]); }
+{ const c0 = camT; camT = function () { const q = V37b.pan; if (!q || scene !== 'wild') return c0(); return [Math.round(q[0] - W / 2), Math.round(q[1] - H / 2)]; }; }
+// the wall coming down: stones drop, dust goes up and hangs
+function fall37() { const t = anim - V37b.fall; if (!V37b.fall || t < 0 || t > 4.2) return; const X = GAP37.x, Y = GAP37.y, n = chNight();
+  for (let i = 0; i < 16; i++) { const q = t - (i % 5) * .13; if (q < 0 || q > 1.1) continue; const x = X - 34 + (i * 41) % 68, y = Math.min(Y + 6 + (i % 4) * 4, Y - 34 + (i * 7) % 16 + q * q * 150); g.fillStyle = '#3a3230'; g.fillRect(Math.round(x), Math.round(y), 7, 6); g.fillStyle = i % 2 ? '#a89a7c' : '#8a7e68'; g.fillRect(Math.round(x) + 1, Math.round(y) + 1, 5, 4); }
+  const disc = (x, y, r, c) => { g.fillStyle = c; for (let j = -r; j <= r; j++) { const w = Math.round(Math.sqrt(r * r - j * j)); g.fillRect(x - w, y + j, w * 2 + 1, 1); } };      // hard-edged puffs, in the game's own pixels
+  const P = chNight() > .5 ? ['#3c4468', '#4c5678', '#606a8c'] : ['#a8987a', '#c8b894', '#e6dab8'];
+  for (let i = 0; i < 38; i++) { const a = i * 2.4, born = .2 + (i % 6) * .07, q = t - born, life = 1.5 + (i * 7 % 10) * .16; if (q < 0 || q > life) continue; const u = q / life, d = (8 + (i * 13) % 36) * (.45 + Math.min(1, q * 1.4) * .75), r = Math.round((6 + (i * 5) % 9) * Math.min(1, q * 6) * (1 - u * u)); if (r < 1) continue;
+    const x = Math.round(X + Math.cos(a) * d * 1.25), y = Math.round(Y - 14 + Math.sin(a) * d * .62 - q * 7 * (1 + i % 3)); disc(x, y + 1, r, P[0]); disc(x, y, r, P[1]); if (r > 3) disc(x - (r >> 2), y - (r >> 2), r >> 1, P[2]); } g.globalAlpha = 1; }
+{ const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { vw(items_, a, b, t, n); if (V37b.fall) items_.push({x: GAP37.x, y: GAP37.y + 40, hw: 60, hh: 100, d: fall37}); }; }
 
 { const sa = story13After; story13After = function (dt) { sa(dt); if (!act37()) return; const e = e37();
     if (ep4On()) { if (hour > 17 && !e.board) hour = 17; if (e.board && hour > 18.8) hour = 18.8; if (hour < 5.2) hour = 5.2;      // the day waits for him
