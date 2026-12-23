@@ -1,0 +1,3 @@
+S.t0 = Date.now(); await S.start(); L(S.T(), await S.door('d.to==="out"')); await drain(); L(S.T(), await st()); 
+S.gran = async () => { for (let k = 0; k < 8; k++) { const [x, y] = JSON.parse(await E('JSON.stringify([gran.x, gran.y])')); await walk(x, y + 14, {r: 8, max: 20000, until: 'Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 20'}); if (await E('Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 24')) { await press('Enter', 400); if (await E('!!(convo||talk.on||cut)')) return 'talk'; } } return 'no gran'; };
+L('gran', await S.gran('story.talkedGran'), await st()); await drain(); L(S.T(), await st()); await shot('d1b.jpg');

@@ -1,0 +1,11 @@
+L(S.T(), await st());
+
+await wait(300); L('lamp', await use('LAMP1.spot', 'to take the lamp'), await E('S17().lamp')); 
+L('dog', await use('[dogS.x+10,dogS.y+6]', 'to call the dog')); await drain();
+L(S.T(), await S.door('d.side==="w"')); L(S.T(), await st()); await shot('n1w.jpg');
+L('bus', await use('[BUS.x+18,BUS.y+6]', 'to talk')); await wait(300); await drain(); L(S.T(), await st());
+await walk(500, 3890, {r: 12}); await shot('n1night.jpg');
+L(S.T(), await S.door('d.side==="e" && d.to==="out"')); await wait(5000); await drain(); await wait(1500); L(S.T(), await st()); await shot('n1dusk.jpg');
+L('door w lamp', await S.door0('d.to==="house"'), await S.say()); 
+L('hang', await use('LAMP1.spot', 'to hang the lamp')); await wait(500); await shot('n1hang.jpg'); await drain(); L(await st(), await E('S17().lamp'));
+L(S.T(), await S.door('d.to==="house"')); L('bed', await use('[262,128]', 'to sleep')); await wait(12000); await drain(); L(S.T(), await st());

@@ -1,0 +1,2 @@
+L(S.T(), await S.door('d.side==="n"')); await walk(1715, 3373, {r: 14, until: 'DAM27.ready'}); L(S.T(), 'dam', await st()); await walk(1700, 3390, {r: 10, max: 9000});
+for (let i = 0; i < 160 && await E('scene') !== 'ambush'; i++) { await wait(400); await drain(); if (i % 40 === 30) { L('waiting', await st(), await E('ambArena(hero.x,hero.y)')); await walk(await E('AMB.x|0'), await E('AMB.y|0'), {r: 20, max: 5000}); } } L(S.T(), 'fight', await st()); await shot('n3fight.jpg');

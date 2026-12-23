@@ -1,0 +1,2 @@
+L('bus', await use('[BUS.x+18,BUS.y+6]', 'to talk')); await wait(300); await drain(); L(S.T(), await st()); await shot('d1bus.jpg');
+L(S.T(), await S.door('d.side==="e" && d.to==="out"')); await wait(5000); await drain(); await wait(1500); L(S.T(), await st()); await shot('d1dusk.jpg');

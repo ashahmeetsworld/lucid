@@ -1,0 +1,1 @@
+S.t0=Date.now(); await S.jump(0); await E('story.talkedGran=story.hens=story.wood=story.water=story.chores=story.jam=story.rooster=true;crate.broken=true;items.add("jam");0'); await wait(500); L(await st());

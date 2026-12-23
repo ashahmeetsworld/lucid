@@ -1,0 +1,2 @@
+for (let i = 0; i < 480 && await E('SLIP30.dam') !== 1 && !(await E('amb.alone')); i++) { await p.keyboard.press('Space'); await wait(260); await drain(); } L(S.T(), 'slip prompt', await E('SLIP30.dam')); await press('q', 600);
+for (let i = 0; i < 80 && !(await E('amb.alone && !cut')); i++) await wait(500); L(S.T(), 'alone', await st()); await shot('n3alone.jpg');

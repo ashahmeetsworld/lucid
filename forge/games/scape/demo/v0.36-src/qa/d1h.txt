@@ -1,0 +1,3 @@
+L(S.T(), await S.door('d.to==="house"')); if (await E('scene') === 'out') { await press('Enter', 1800); } L(await st()); 
+L('bed', await use('[262,128]', 'to sleep')); await wait(12000); await drain(); L(S.T(), await st());
+L(S.T(), await S.door('d.to==="out"')); await shot('d2a.jpg');

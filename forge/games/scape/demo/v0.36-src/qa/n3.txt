@@ -1,0 +1,4 @@
+await S.jump(4); L(await S.door("d.to===\"out\"")); L('gran am', await S.gran('story.d3am')); await drain(); L(await st());
+L('lamp', await use('LAMP1.spot', 'to take the lamp')); L(S.T(), await S.door('d.side==="n"')); L(S.T(), await st());
+await walk(817, 2950, {r: 14, until: '(interactNear()||{}).label==="to talk" && Math.hypot(hero.x-grocer.x,hero.y-grocer.y)<24'}); await press('Enter', 500); await shot('n3groc.jpg'); await drain(); L(S.T(), await st(), await E('JSON.stringify([...items])'));
+L('home', await S.door('d.to==="out" && d.side==="s"')); L(S.T(), await st()); L('gran wick', await S.gran('S17().wick')); L(S.T(), await st());
