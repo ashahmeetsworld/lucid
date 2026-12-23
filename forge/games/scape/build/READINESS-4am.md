@@ -55,6 +55,23 @@ WAITING FOR ASHAH (size card sent 24 Dec ~3am): port + tunnels, Haven 1, Kindlew
 - If he picked "Keep all of Act 1": after M3, continue in this order with the same loop, each piece needing its PLACE refs named on its board before it starts.
 - If he picked "Smaller" OR HAS NOT ANSWERED: run M1-M3 only and record these as WAITING FOR ASHAH in PROGRESS.md. Silence is NOT a yes to dropping them; it only means they wait for his word.
 
+
+## 3b · From the full read of the beats book, deck and play notes (24 Dec 3:05am)
+Applies to all three pieces:
+- No lock-and-key walls. No quick-time events. The crew always follows (beats p9).
+- Every dungeon needs its newest member to get through: the witch in D3, the Ranger in D2 (deck line 123).
+- Challenging, never confusing. Party and followers never stick, float over solids or get cut off. Test every interaction with real keys from every side (play notes).
+- Normal enemies take 3 hits like the first dungeon wave. Big health bars belonged to the dam only, so mini-boss and boss bars are new and must read clearly (play notes item 18).
+- Every dungeon is cleared with a boss (deck line 150). The witch is "stuck-up and spotless, until she isn't" (deck line 151).
+
+Older text these pieces must NOT follow (the later locks win):
+- The beats book still says "humming dark", "humming mound", read-by-hum, and "light returns when the ambush is cleared" (p2, p8, p12-13, p26-28). D2 is the MINE. Never use a hum.
+- Beats p36-37 (E17 as built) has the source under the square, a warm way vs cold way, Grandma's kitchen and "a lid shut over the source". It has NO king. The lock is two halves (clean air to her, then the stench to the king), the king is the source, and his fall clears the air.
+- Beats p39 and deck line 126 give only the first half of Smell. The second half and "she burns rooms clean" come from the locks.
+- No source defines what the reek does as a mini-boss. It was liked as a sprite ("hahah i like it"). Its attacks are a DRAFT: keep them to one piece of Smell's rule, e.g. it pushes stench that seals the room until her repulsion opens it, and mark them draft in the report.
+- The play notes of 9 Dec said "no new dungeon build without co-design". He has since approved the Smell and Hearing rooms (23 Dec) and gave the build go, so that is superseded.
+- The beats book needs updating for D2 (mine) and D3 (king). Do this at the next booklet update, not tonight.
+
 ## 4 · How every piece runs (the loop)
 1. **Start gate (before drawing):** one image board = his PLACE refs + CRAFT refs + liked enemies + the 7 checks (camera, map logic, dimension, draw-from, locks, gameplay, judge whole). Every check YES or it doesn't start. The board IS the maker's brief (never image > words > generation).
 2. **Build** in a separate build thread via the coordinator, every agent brief starting "[TIMEBOX 12m] Run `date` at start; before 12 minutes pass, stop, save files, and return what is done + what is left." No foreground step over 10 minutes. Read the thread between steps.
