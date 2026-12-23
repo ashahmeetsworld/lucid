@@ -41,3 +41,12 @@ Reviewer questions learned (ask every time):
 - LESSON 2: measure frame rate at night in every new place. Off-screen valley items cost the village 60 to 7 frames a second (in the test browser).
 - LESSON 3: climbs and stairs need 24 px of floor, checked with the real walking test, not by eye.
 - LESSON 4: in the dark, dark creatures need a thin cold edge and the people need a little lamp colour, or the best moment is black on black.
+
+## R5 (cliff eps 12-13, v0.40, 24 Dec)
+- Reviewer finish 6 then 6.5 after fixes / potential 8.5 (ep 12 6.5, ep 13 7).
+- WHY NOT 7: a clean-up rule for old scenery also hid the enemies, so both road fights had invisible enemies until the reviewer asked what the fight looked like. The bot fought them blind and still won, so the logs looked fine.
+- LESSON 1: after every fight test, LOOK at a picture taken two seconds in and name every enemy in it. A won fight in the log proves nothing about what a person sees.
+- LESSON 2: a rule that hides things must name what it hides, never "everything small in this area".
+- LESSON 3: a count that means loss (fireflies) only ever goes one way. Write the numbers down in order before building.
+- LESSON 4: test scripts must check that a fight was won before taking the next picture.
+- LESSON 5: measure frame rate where the round ENDS too. Kindlewick at dusk ran at 13 to 27 in the test browser because every person asked for the whole list of lamps.

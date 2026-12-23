@@ -41,5 +41,6 @@
  "_beats_book_note": "2026-12-23T16:50 = every lock in scape-notes-doc.md up to its 16:50 UTC save has been read against that section and folded in.",
  "_r2_note": "valley + haven1 bumped 24 Dec: the newer locks were only the 4:00/4:02am boss picks, nothing for these sections. Eps 4-5 as-built DRAFT lines added to the book data.",
  "_r3_note": "24 Dec 8:06am AEDT: eps 6-8 built from the valley locks to 24 Dec 3:16am. As-built DRAFT lines added to the book data (act1_data.py); the rendered book pages still show v0.18.1.",
- "_beats_cliff_note": "24 Dec AEDT: cliff eps 9-11 as built in beats/as-built-eps-9-11-v0.39.md (DRAFT fills marked); the book pages were current for R4, no newer cliff lock found."
+ "_beats_cliff_note": "24 Dec AEDT: cliff eps 9-11 as built in beats/as-built-eps-9-11-v0.39.md (DRAFT fills marked); the book pages were current for R4, no newer cliff lock found.",
+ "_r5_note": "24 Dec AEDT: cliff eps 12-13 as built in beats/as-built-eps-12-13-v0.40.md (DRAFT fills marked). STALE: the d2 pages of the book and deck still predate Ashah's Hearing boss pick (the hanging one, 24 Dec 4:02am); fix before the dungeon round."
 }

@@ -622,3 +622,12 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - DRAFT for him: the three fires and the two seats, the woman with the bundle, gathering and handing over the arrows, the hand-hold climb, the shuffle along the log, the village folk.
 - Learned: play every cutscene to its end; check night frame rate in each new place; show key moments on the ground, captions second. Changed: CALIBRATION, the round 5 brief.
 - Source: games/scape/demo/v0.39-src/. Next = round 5 (games/scape/build/BRIEF-R5-cliff-end.md).
+
+## 24 Dec 2026, 9:36am to 10:37am AEDT · Act 1 pass 1, round 5: cliff ending, eps 12-13, v0.40 LIVE
+- New: episode 12 "The spill" (black pours over the cliff village at nine in the morning, three people led out, the old war road, the firefly grave, the sealed pass) and episode 13 "The mine" (the walk back, the two of them open it, the approved first room, then Kindlewick's south gate at dusk). The mine's entrance and first room are unchanged.
+- Story-beat menu: five new starts, one past the mine. Kindlewick at dusk runs faster.
+- Reviewer: finish 6, then 6.5 after fixes; potential 8.5.
+- Tested with real keys: end of ep 11 to inside Kindlewick in one unbroken run on the final build (7 min 48 s, no script errors); fainting, reloading, older starts, Dungeon Mode. Sound, phone size and a run from New Game not tested.
+- DRAFT for him: how the mine opens, the goats' warning, the three doors, the ring of lamps, the road and its holes, the arrow that never lands, the sleeve, the goat that follows, the dusk arrival.
+- Learned: a won fight in the log can still be invisible on screen; look at a picture of every fight. Changed: CALIBRATION, the round 6 brief.
+- Source: games/scape/demo/v0.40-src/. Next = round 6 (games/scape/build/BRIEF-R6-kindlewick-1.md).

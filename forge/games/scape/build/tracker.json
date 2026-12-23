@@ -1,6 +1,6 @@
 {
- "updated": "24 Dec 9:36am Melbourne time",
- "now": "Round 4 is live. Round 5 (episodes 12 to 13) is next, in its own thread",
+ "updated": "24 Dec 10:37am Melbourne time",
+ "now": "Round 5 is live as v0.40. Next: round 6, Kindlewick episodes 14 to 16.",
  "now_steps": [
   [
    "done",
@@ -8,31 +8,27 @@
   ],
   [
    "done",
-   "Reference pictures opened, three episodes planned"
+   "Reference pictures opened, two episodes planned"
   ],
   [
    "done",
-   "Drawing the cliff country: cliff bowls, ledges, cliff homes"
+   "Drawing the old war road, the pass and the mine yard"
   ],
   [
    "done",
-   "Episode 9, Up out of the valley"
+   "Episode 12, The spill"
   ],
   [
    "done",
-   "Episode 10, The arrows run out + the rescue"
+   "Episode 13, The mine: walking him in, opening it, first room joined on"
   ],
   [
    "done",
-   "Episode 11, His country + the sleep scene"
+   "Jump-to-story-beat menu and saves, with a start past the mine at Kindlewick"
   ],
   [
    "done",
-   "Jump-to-story-beat menu and saves"
-  ],
-  [
-   "done",
-   "Played with real keys from the end of episode 8"
+   "Played with real keys from the end of episode 11"
   ],
   [
    "done",
@@ -88,10 +84,14 @@
    "R4 · Cliff country, episodes 9-11: the climb, the rescue, the night by the fire",
    "0.39",
    "review 6.5, potential 8.5"
+  ],
+  [
+   "Cliff ending · episodes 12 and 13, into the mine",
+   "0.40",
+   "finish 6.5 / potential 8.5"
   ]
  ],
  "next": [
-  "R5 · Cliff eps 12-13",
   "R6 · Kindlewick eps 14-16",
   "R7 · Kindlewick eps 17-19",
   "R8 · Port + ferry eps 20-21",
