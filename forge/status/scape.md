@@ -603,7 +603,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Learned: anything crossing a map join gets checked from both sides, day and night, before the first review. Changed: CALIBRATION, the round 3 brief.
 - Beats book v0.18.1 (eps 4-5 as built). Source: games/scape/demo/v0.37-src/. Next = round 3 (games/scape/build/BRIEF-R3-valley-end.md).
 
-## 24 Dec 2026, 6:33am to 8:15am AEDT · Act 1 pass 1, round 3: valley eps 6-8, v0.38 LIVE
+## 24 Dec 2026, 6:33am to 8:06am AEDT · Act 1 pass 1, round 3: valley eps 6-8, v0.38 LIVE
 - New: episode 6 "Roots cut", episode 7 "Refused at the gate", episode 8 "The hill slips". The valley turns from green to autumn as the roots are cut. The teal caravan is in. The night bus is retired.
 - Fixed: the lane behind the town's west wall ran into a cliff; it has stairs now, and it is the way out of the valley.
 - Story-beat menu: five new starts. The old Arrow Tree and Humming Dark are listed as "Older ep" until round 4 replaces them; the Arrow Tree stands on the hill above the town for now.
