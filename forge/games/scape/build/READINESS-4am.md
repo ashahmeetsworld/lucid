@@ -30,44 +30,33 @@ The ONE file every build run reads in full before anything else. It replaces "re
 | Play notes + ledger | scape/notes/play-notes-v0.26.md, reset-ledger-v1.0.md | Open notes that must not regress. |
 | Workflow lessons | forge/studio/PLAYBOOK.md (all games) | How we work; general lessons go here too (Fatal Frenzy reads it). |
 
-## 3 · Milestones, in priority order (stop wherever usage ends; each is shippable alone)
-Rule: FEWER, BETTER inside each piece. A finished 7.5+ piece beats three 6s. Never start a piece that can't finish.
+## 3 · ORDER (his call 24 Dec 3:39am, overrides everything earlier): ACT 1 IN PLAY SEQUENCE, SHIP EVERY ROUND, DUNGEONS LAST
+His words: "do it in rounds, and ship frequently ... as much of whatever u got up to being playable in catalyst ... do the dungeons last ... develop in order of play sequence so wherever u get up to ... i can play up until that". Expect a first pass at 6-8; Haven 1 and Kindlewick exist and mostly need extending.
 
-**M1 · Smell room 2 = the MINI-BOSS ROOM (the reek, a mini-boss fight with a health bar)**
-- His key rooms (23 Dec 7:39pm): first room, mini-boss room, boss room, each playable on its own. D3 has two mini-bosses (his 19 Dec); this is the first. Mini-boss = health bar, 2-3 attacks, teaches one piece of the dungeon's rule, can be brute-forced.
-- Locks: the map flips at the midpoint: first follow CLEAN air to her, then only she can navigate the stench, follow it to its source (the king). Fumes hurt and seal rooms; she burns a room clean after the fight; deep in she can only HOLD the stench, not erase it. Repulsion opens immune mutants. Blue = pure fire, green = toxic fire. Golden shrine, rotten from the first step.
-- PLACE refs: d3-notes-2-shrine-room.png, d3-notes-4-overgrown-ruin.png (the INSIDE is shrine/ruin, NOT a natural cave: R7). Craft: d3-notes-1-golden-dome-ENTRANCE.png. Not the build: d3-notes-3-cave.png.
-- Built so far: room 1 + entrance (scape/dungeon/d3-smell/room1, his honest 5.5 / 6, DON'T CHANGE them).
-- Enemies: reek ("hahah i like it"), trail clean/in stench, mourner, bloom, pufflings (all liked).
-- Questions: vision Q2, Q6, Q10 + narrative "does each room teach one thing", world memory test.
-- Done = the reek reads as a mini-boss (bigger, health bar, 2-3 readable attacks); a first-time player knows which way the stench flows without a pointer; one new idea vs room 1; walls have dimension (3/4 depth like the anchor); 0 console errors; real-key run entrance > r1 > r2.
+PASS 1 (complete Act 1, in play order; ship after EACH round):
+- R1 · Ranch, eps 1-3. These are FIRM: only extend them or fix glitches. Ship.
+- R2 · Valley eps 1-2 + Haven 1 expansion (market district, koi, hall; residential district with the tree; roots through the wall). Ship.
+- R3 · Valley eps 3-5 (roots cut, refused at the gate as the land turns, hill slips). Ship.
+- R4 · Cliff eps 1-3 (up out of the valley, arrows run out + the rescue, his country). Ship.
+- R5 · Cliff eps 4-5 (the spill; the way into the mine). Ship. D2 itself is skipped through the jump menu until the dungeon round.
+- R6 · Kindlewick K1-K3 (reorganised, style kept). Ship.
+- R7 · K4-K6 (shrine approach, back in town, tunnels). Ship. D3 skipped through the jump menu.
+- R8 · Port + ferry (the cove, the crossing). Ship.
+- R9 · DUNGEONS LAST: Smell mini-boss + boss, then Hearing mini-boss + boss. The mine (0.35.5) and Smell room 1 (0.35.4) already exist. Ship each.
+PASS 2: start again from R1 and lift every section toward 9, using everything learned. Same rounds, ship each.
+STOP when (1) the usage limit hits (HARD STOP, never continue after a reset), or (2) every section scores 9.
 
-**M2 · Smell room 3 (the skeleton king, boss)**
-- Locks: king = an old master of her craft whose blue fire rotted green; source of the stench; beating him clears the dungeon's air (restorative); payoff = his flame turns blue again as he fades (NO crown). She can't burn and fight at once.
-- PLACE refs: d3-notes-2-shrine-room.png (heart of the shrine), d3-notes-1 (gold). Enemies: king from master sheet if present, else draw from the D3 v0.2 set (his 8-9).
-- Done = the air visibly clears after the win; the blue-flame turn reads without words; boss pattern readable in 2 tries.
+Every round:
+- Episode content comes from the locked layers in memory scape-notes-doc (zone > arc > episode P/L/Pr). Fill the blanks from those layers and mark the fills DRAFT in the report. Never contradict a lock.
+- Run check_fresh for that round's sections. A lock made in the run goes into the beats book (and the deck) the same session.
+- THE JUMP-TO-STORY-BEAT MENU is updated for every episode built, so he can jump past unbuilt or skipped parts (dungeons). Each entry is played to its beat. Save slots still load.
+- Refs per place: valley/Haven 1 = the existing first haven + qa/haven-refs + refs-all/valley-turning-autumn-caravan.png. Cliff = pins n71 (cliff bowls) + n4, fireflies. Kindlewick = refs-all/kindlewick-his-13dec/ + art/kindlewick-v4. Port = n02, n44, n55, n75, n53. Dungeons = section 3-old below. Open each as a picture before drawing.
+- After the round: the reviewer score, CALIBRATION line, the next round's brief changed, PROGRESS.md, commit, ship.
 
-**M3 · Hearing (the MINE) MINI-BOSS ROOM** (only if tonight's entrance + room 1 shipped; read its thread's lessons first)
-- Mini-boss = the great skull-flame (his "sounds cool" 23 Dec); draw from the bell + choir pieces he loved; its fall snuffs the last light.
-- Locks: see BRIEF-entrance-room1.md v1.1 (scape/dungeon/d2-hearing/). Skull-flames light the scene but pull you toward the shadows.
-- PLACE refs: d2-notes-3-walkway-CLOSEST-TO-MINE.png, pins n52 + n71. Craft only: d2-notes-1-crypt.
+Dungeon pieces (R9), kept for reference:
+- Smell mini-boss room: the reek is the PROPOSED first mini-boss. D3 has two mini-bosses (his 19 Dec); the second is not chosen. Build both as DRAFT unless he names them. Smell boss = the skeleton king (locks in 3b).
+- Hearing mini-boss = the great skull-flame (draft; bell/choir pieces). Hearing boss = the great shadow that lives where the richest light seam was, seen only in pieces by skull-flame flares and tracked by sound. Phase 2 = false sounds with no ripple. The first swing ever = its final blow. ITS LOOK = HIS PICK (ask; if not picked by R9, draft it from the master sheet's kept shadow pieces and mark it DRAFT).
 
-HIS CALL (size card, 24 Dec 2:48am): "Keep all of Act 1 in the order". After M3, continue down this list with the same loop, shipping each piece. Stop at the usage limit (hard stop below).
-
-**M4 · Port + smugglers' tunnels**
-- Locks: an outlander cove where nobody's from here and nobody asks for papers; no rot (no old wounds, salt of the earth); "outlanders look after their own". Tunnels = the old fire masters' roads (shrine > sea), buried under Kindlewick, reached by a cellar hatch in a building the witch has access to; they must feel truly secret and believable. The false name exists on paper only, for the crossing.
-- PLACE refs: pins n02 (canals), n44 (warm pier), n55 (tall ship at a stone quay), n75 (stilt houses), n53, all in refs-all/. Bar from 13 Dec: canal density, a warm pier, a big ship ("plaza next to a pond" = fail).
-- Done = reads as a cove port at outlands zoom; the tunnel reads as old fire-master stonework, not a sewer.
-
-**M5 · Haven 1 expansion** (PRESERVE the existing build and expand it around the tree)
-- Locks: gates open onto the MARKET district (koi ponds, town hall); climb to the RESIDENTIAL district with the sacred TREE as centrepiece (names carved like lovers carve trees, oldest low and wide, newest high, a sawn-off limb). Six founding families with painted signboards; 2-3 empty houses keep faded boards. Roots break through the wall on the market side = where outlanders camp and the boy sleeps.
-- PLACE refs: the existing first haven (the bar his art is judged by) + /mnt/project-files/scape/qa/haven-refs/. Castle walls were flagged as bad: lift them to the haven's standard.
-
-**M6 · Kindlewick reorganise** (keep its style)
-- Locks: K-zone parable/learns/principle (memory scape-notes-doc 23 Dec 11:35am-5:30pm); moths in the light; the Lantern Stage and dusk bell; the dome legend and star; welcomes everyone and sees no one.
-- PLACE refs: refs-all/kindlewick-his-13dec/ (his own pictures) + art/kindlewick-v4/ (the current look).
-
-**M7 · Episode gaps** (his call 24 Dec 2:52am: "as long as we have enough layers of complexity established ... u can easily fill the blanks"): fill gaps FROM the agreed layers (zone > arc > episode parable/learns/principle > A/B/moment; memory scape-notes-doc + the Act 1 episode-layer message of 24 Dec ~3am). Every filled piece is marked DRAFT in the report for him to judge. Never contradict a lock.
 ## 3b · From the full read of the beats book, deck and play notes (24 Dec 3:05am)
 Applies to all three pieces:
 - No lock-and-key walls. No quick-time events. The crew always follows (beats p9).

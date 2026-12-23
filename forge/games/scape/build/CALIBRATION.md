@@ -7,7 +7,7 @@ Scale: his 9 = reviewer 7-8. Target: reviewer 7+ on the FIRST draft. Append one 
 | 23 Dec | Skull-flames r4 | 7.5-8 | his "cooked hard" | (hit) drew from his skull-flame ref, true variations | keep: real variations, not recuts |
 | 24 Dec | Smell entrance + room 1 | 5-6 | his 5.5 / 6 "honest level" | zoomed in (R6); shrine outside vs cave inside (R7); walls lacked dimension | camera check; map-logic check; 3/4 dimension check |
 | 24 Dec | Hearing brief v1.0 | n/a | void | built on the crypt; mine locked 19 Dec (R8) | brief line 1 = locks from memory with dates; refs tagged PLACE vs CRAFT |
-| 24 Dec | Hearing mine entrance + room 1 | (not logged) | reviewer 6.6 / 6.2; his = pending | flat shadow at the door; boards read broken-open not sealed; nothing says protect the Ranger; long black stretches; full-outline echoes made scribble | dark rooms show only shapes a player can name, checked in real-play frames |
+| 24 Dec | Hearing mine entrance + room 1 | (not logged) | reviewer 6.6 / 6.2; HIS: entrance 7, room 6-6.5 ("so so dope"); he also lifted Smell entrance to 7 | flat shadow at the door; boards read broken-open not sealed; nothing says protect the Ranger; long black stretches; full-outline echoes made scribble | dark rooms show only shapes a player can name, checked in real-play frames |
 
 Reviewer questions learned (ask every time):
 1. At play zoom, does the WHOLE picture sit next to the PLACE ref without shame?
