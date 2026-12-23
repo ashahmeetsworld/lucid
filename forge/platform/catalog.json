@@ -151,6 +151,13 @@
           "size": 25116694,
           "sha256": "53fa58629cbfa08ba4aff48142a2cf4f989e2f7fc0d6dab9eb5f2b2baef42585",
           "notes": "Act 1 pass 1, round 1: the ranch, eps 1-3. Grandma's lamp ritual, new haven errands, night walk home, stairs up to the haven fixed. Reviewer 6.5/10, potential 8."
+        },
+        {
+          "version": "0.37",
+          "path": "forge/platform/builds/scape/0.37/index.html",
+          "size": 25274760,
+          "sha256": "044209349d24c1820d843e4c972f9c63d9cc8e1172795f31f58bc3badc897689",
+          "notes": "Act 1 v0.37: episodes 4 The cracks and 5 Shut out rebuilt, first haven's new hill and great tree, jump menu updated. Reviewer finish 6.5 / potential 8; crack and fish fixes after that not rescored."
         }
       ],
       "release": "upcoming"
