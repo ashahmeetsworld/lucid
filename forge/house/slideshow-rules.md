@@ -1,6 +1,6 @@
-# Slideshow Rules · v1.3
+# Slideshow Rules · v1.4
 
-20 Dec 2026 · v1.3 (v1.2 19 Dec 2026, v1.1 17 Dec 2026, v1.0 7 Dec 2026) · Owner: Operations (Knowledge desk) · Status: LIVE
+20 Dec 2026 · v1.4 (v1.3 20 Dec 2026, v1.2 19 Dec 2026, v1.1 17 Dec 2026, v1.0 7 Dec 2026) · Owner: Operations (Knowledge desk) · Status: LIVE
 
 The one source of truth for how Ashah's slideshows look, feel and present information. It covers every deck, playbook, resource, workbook, venture deck, game deck, dev log and slide-style carousel, in this project and in every project outside it (Scape, Fatal Frenzy and any new one).
 
@@ -41,7 +41,7 @@ Use the types this deck's job needs. Don't force all of them in.
 | Page | What it does | Source |
 |---|---|---|
 | Cover | Title card. On Lucid work, the LUCID logo is on the first slide. | Lucid, 6 Dec 2026 |
-| Contents | Clickable. Lists every page under its chapter, across two pages if it's long. New pages go into the contents too. | his ask, 4-5 Dec 2026 |
+| Contents | Clickable, by default, on every slideshow, without being asked. Lists every page under its chapter, across two pages if it's long. New pages go into the contents too. Each entry moves to its page inside the same slideshow (see "Getting around" below). | his ask, 4-5 Dec 2026; default 20 Dec 2026 |
 | Section title | Opens a chapter (see section 9). | Playbook floor |
 | Idea opener | Giant number, title, "Solves:" line, one-line image. | Playbook floor, 23 Nov |
 | Diagram page | One diagram carries the idea: big numerals, rings, bars, versus columns, branches, timeline, ladder, funnel. | Playbook floor, 23 Nov |
@@ -50,6 +50,13 @@ Use the types this deck's job needs. Don't force all of them in.
 | Rounds page | Rounds of one thing side by side, the pick marked (see section 10). | Scape dev logs, 6 Dec |
 | Gap / open page | Anything not decided is drawn unfinished (dashed, "waiting on you"). Never fill it in. | truths deck 15 Nov, venture decks 20 Nov |
 | Changes page | Last slide of a source-of-truth deck: the same change log as its .md. | truths deck, 15 Nov |
+
+**Getting around (default on every slideshow, his 20 Dec 2026).** "can u just give me an actual slideshow with clickable contents... maybe een temrporairly add a fiant "back to contents" button on the other pages for quickly going through the pages. i tihnk this is how all slideshows we do eer should ahve this. i always have to ask for the contents to be clickabel when i asked ti to be a default requirement for all of them, and i think the back to contents should be another one just so its navigable" (20 Dec 2026).
+- **A real slideshow.** Deliver a slideshow (the Slides artifact), never a scrolling HTML draft page.
+- **Clickable contents.** Every contents entry jumps to its page. Never wait for him to ask.
+- **"Back to contents" on every other page.** A faint pill, top right (right 120px, top 36px, 24px Arial, dark glass, 70% opacity), clear of the page's own art. Check the corner is empty on every page first.
+- **Links move, they never open.** "make sure the links on the slideshows dont open new tabs. its not an open function its a move to another page funciton. they can be mixed up but dont make the error." (20 Dec 2026). Every link to a page in the same slideshow (contents, back to contents, "see page 12", sources page numbers) moves to that page in the same tab. In the Slides artifact that means `data-href="#<slide id>"` on the element, never `<a href="...#slide-N">` (that opens a new tab). Only links out to other websites may open a new tab.
+- **Check it live** before he sees it: present mode, click a contents entry and a back button, confirm you land on the right page and no new tab opened.
 
 **Venture decks** use his chapters: Market, Brand, Systems, Offer stack (Product line for product ventures), Strategy. Never write "Flywheel" or "Roadmap" as chapter names again (renamed 25 Nov 2026). Market pages use literal titles: "the page titles need to be a bit more literal. 'who walks in' should be 'segmentation & icp'" (21 Nov 2026). His Market page list: Research & Insight, Segmentation & ICP, Customer Psychology (after Segmentation, 23 Nov), Positioning, Differentiation, Brand Equity. Market pages get as much craft as Brand pages: "why does the market section considerably lack more character than the others?" (21 Nov 2026).
 
@@ -213,6 +220,7 @@ Other quick pointers:
 
 - A separate checker who didn't make it scores the work against his references and approved pages, loops until it passes (max 3 rounds), and only then does he see it (Studio Book, 6 Dec 2026; crew pass, 24 Nov 2026).
 - Proof with every round: the whole-set image, a ruler overlay, phone legibility, real fonts rendered, no clipping, version stamped, links and date checked.
+- Navigation check: contents entries and "Back to contents" move to the right page in the same tab (section 2, "Getting around").
 - Read his notes, holds and approvals before and after every round. Praised parts stay exactly (24 Nov 2026).
 
 ## 16. Keeping this page current
@@ -222,6 +230,7 @@ Other quick pointers:
 - Game projects that hear a new rule write it into forge/house/slideshow-rules.md and log it in forge/studio/CHANGELOG.md. A·M·W OS carries it into this .md.
 
 ## Change log
+- v1.4 · 20 Dec 2026 · Section 2: "Getting around" made default on every slideshow: a real slideshow, clickable contents, a faint "Back to contents" on every other page, and links move to the page in the same slideshow, never a new tab. His words: "i always have to ask for the contents to be clickabel when i asked ti to be a default requirement for all of them, and i think the back to contents should be another one" and "its not an open function its a move to another page funciton." Contents row and section 15 check updated to match. Nothing removed.
 - v1.3 · 20 Dec 2026 · Section 9: subsection opener pages, his note on the A·M·W Strategy chapter: "heading is centered and slightly larger... maybe a similar glow to the title page but more subtle. so it feels like the sub page rather than another ordinary page."
 - v1.2 · 19 Dec 2026 · The Lucid copy moved from forge/studio/ to forge/house/ (his ask, 19 Dec 2026: one window into the house method for the game projects). Paths only; no rule changed.
 - v1.1 · 17 Dec 2026 · Section 6: added "One idea per page is elegance at work" (essence, then meaning and subtext), his note on the venture deck pages: "ties back to elegance as essence + meaning and subtext". Same day: copies list and section 16 now name the two live file copies only; Notion is a read-only archive (project rule, 13 Dec 2026). Everything else unchanged.
