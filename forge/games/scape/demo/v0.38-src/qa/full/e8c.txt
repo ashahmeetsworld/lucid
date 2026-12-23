@@ -1,0 +1,3 @@
+await p.keyboard.up('ShiftLeft'); L(await E('JSON.stringify(r3())')); await shot('r_1.jpg');
+L(await S.adv('!!X8.fin&&!cut&&!convo',40)); await walk(1609,2912,{r:5,max:12000}); await p.keyboard.down('ArrowUp'); let q=0; for(let i=0;i<70;i++){ await wait(300); const f=JSON.parse(await E('JSON.stringify(X8.fin)')); if(!f||f.done)break; if(i%8===0)L(JSON.stringify(f)); if(f.j===2&&q<1){q=1;await shot('r_2.jpg');} if(f.j===5&&q<2){q=2;await wait(900);await shot('r_3.jpg');} } await p.keyboard.up('ArrowUp');
+L(await st());

@@ -1,0 +1,6 @@
+const adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',200); else await wait(300); if(fn) await fn(i);} return 'NO';};
+await p.keyboard.down('ShiftLeft'); const near=l=>`(()=>{const q=interactNear();return q&&(typeof q.label==="function"?q.label():q.label)==="${l}"})()`;
+L(await walk(1990,3616,{r:6,max:30000,until:near('to look')}), await st()); await shot('q_1.jpg'); await press('Enter',300); await adv('!convo',20);
+L(await walk(2024,3640,{r:6,max:30000,until:near('to call it')}), await st()); await press('Enter',300); await adv('!convo',20); L(await st(), await E('JSON.stringify(flock38.map(s=>[s.x|0,s.y|0]))'));
+L(await walk(1052,3362,{r:8,max:60000,until:near('to call it')}), await st()); await shot('q_2.jpg'); await press('Enter',300); await adv('!convo',20);
+L(await walk(1330,3410,{r:8,max:40000,until:'r3().s7===2'}), await st()); await adv('!convo',20); await wait(300); await shot('q_3.jpg'); L(await st(), await E('JSON.stringify(r3())')); await S.snap('/tmp/r3/s_ep7c.json'); L(errs);

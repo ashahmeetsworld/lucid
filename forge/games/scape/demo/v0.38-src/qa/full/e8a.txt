@@ -1,0 +1,2 @@
+L('at', await st()); await walk(1528,2938,{r:4,max:6000,until:S.near('to sit a while')}); await press('Enter',500); await S.adv('ep8On()&&!cut&&!convo',90); L('ep8', await st(), await E('JSON.stringify(r3())')); await shot('r_1.jpg');
+S.i=0; L(await S.adv('s8()===1&&X8.on&&!cut&&!convo',60,async i=>{ if(i===8) await shot('r_2.jpg'); })); await wait(400); await shot('r_3.jpg'); L(await st(), await E('JSON.stringify(X8)').catch(()=>'')); await S.snap('/tmp/r3/s_ep8a.json'); L(errs.slice(1));

@@ -1,0 +1,1 @@
+await shot('F_2.jpg'); L('dawn', await S.adv('!!r3().dawn8&&!cut',90)); L('note', await S.adv('!!r3().note&&!cut&&!convo&&!X8.busy',90)); L(await st()); L(errs);

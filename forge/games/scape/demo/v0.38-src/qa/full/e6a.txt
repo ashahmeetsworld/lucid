@@ -1,0 +1,5 @@
+await S.start(); await S.jumpT('Ep 5 · After dark'); await E('Object.assign(e37(),{run:3,looked:2,dawn:1});hour=6.6;0'); await wait(500);
+L('at gap', await S.door === undefined, await walk(1609,2888,{r:8,max:15000}), await st()); await press('Enter',300); await drain(); await wait(400); L('done5', await E('!!e37().done5'), await st()); await shot('e6_0.jpg');
+await S.snap('/tmp/r3/s_ep6.json');
+await p.keyboard.down('ShiftLeft'); L(await walk(1230,2900,{r:10,max:30000,until:'!!X38.ph'}), await st(), await E('X38.ph'));
+await wait(300); await shot('e6_1.jpg'); L(errs);

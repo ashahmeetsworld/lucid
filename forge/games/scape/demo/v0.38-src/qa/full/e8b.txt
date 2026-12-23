@@ -1,0 +1,7 @@
+await p.keyboard.up('ShiftLeft');
+S.push=async(x,ms)=>{ await walk(x,2905,{r:5,max:6000}); await p.keyboard.down('ArrowUp'); await wait(ms); await p.keyboard.up('ArrowUp'); };
+S.sl=async()=>JSON.parse(await E('JSON.stringify({n:k8().length,k:k8(),c:X8.carry,f:X8.fin&&X8.fin.p,j:X8.fin&&X8.fin.j,b:X8.bursts,s:(X8.sl||[]).map((s,i)=>[i,SL38[i],s.on?+s.p.toFixed(2):-1])})'));
+let T0=Date.now(), pics=0; while(Date.now()-T0<120000){ const s=await S.sl(); if(s.f!=null) break; const o=s.s.filter(q=>q[2]>=0&&!s.k.includes(q[0])).sort((a,b)=>b[2]-a[2]); if(!o.length){await wait(300);continue;}
+ if(s.c<0&&o[0][2]<.45){ await walk(1424,2996,{r:8,max:6000,until:S.near('to take a door')}); await press('Enter',150); if(!pics++) await shot('r_4.jpg'); continue; }
+ await S.push(o[0][1], 900); if(pics===1){pics++; await shot('r_5.jpg');} if(await E(S.near('to jam it in'))){ await press('Enter',300); L(((Date.now()-T0)/1000).toFixed(0)+'s', JSON.stringify(await S.sl())); await shot('r_6.jpg'); } }
+L(JSON.stringify(await S.sl()), await st()); await S.snap('/tmp/r3/s_ep8b.json'); L(errs.slice(1));

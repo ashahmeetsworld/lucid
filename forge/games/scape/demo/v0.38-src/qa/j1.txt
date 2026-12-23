@@ -1,0 +1,3 @@
+const T=JSON.parse(await E('JSON.stringify(JUMP27.map(j=>j[1]))')); await p.keyboard.press('Enter'); await wait(900); let n=0;
+for(const i of S.J){ await E(`localStorage.setItem(SAVE_KEY, JUMP27[${i}][2]);loadGame();0`); await wait(2600); await S.adv('!convo&&!cut',30); await shot('j_'+(++n)+'.jpg'); const a=await E('[hero.x,hero.y]+""'); const s=await st(); let mv=''; for(const k of ['ArrowRight','ArrowLeft','ArrowDown','ArrowUp']){ await p.keyboard.down(k); await wait(350); await p.keyboard.up(k); const b=await E('[hero.x,hero.y]+""'); if(b!==a) mv+=k[5]; } L(i, T[i], s, 'moves', mv); }
+L(errs.slice(2));

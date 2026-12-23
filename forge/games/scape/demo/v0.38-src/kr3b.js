@@ -160,7 +160,7 @@ function step6_38(dt) { const r = r3(), s = r.s6 || 0; if (hour < 7) hour = 7; i
 { const c0 = camT; camT = function () { if (scene !== 'wild' || !(X38.pan || X38.follow)) return c0(); const q = X38.pan || frontHead38(); return [Math.round(q[0] - W / 2), Math.round(q[1] - H / 2)]; }; }
 { const q0 = questText; questText = function () { if (!act38()) return q0(); if (ep7On()) return typeof quest7_38 === 'function' ? quest7_38() : ''; if (ep8On()) return typeof quest8_38 === 'function' ? quest8_38() : ''; const r = r3(), s = r.s6 || 0;
     if (X38.ph === 'A') return X38.carry >= 0 ? 'Off the root. Down by the sign.' : 'Get the hives off the root.'; if (X38.ph === 'B') return X38.knock < 3 ? 'Wake him up.' : HEN38.st === 'run' ? 'The hen!' : 'Stand clear of the tree.'; if (X38.ph === 'C') return 'Her row.';
-    return s === 0 ? 'Somebody\'s sawing, up by the gate.' : s === 1 ? 'They\'ve moved along the wall, to the old men\'s tree.' : s === 2 ? 'The last root goes under the camp. Stop them.' : r.shoot ? 'Take it to the fire.' : 'Her row.'; }; }
+    return s === 0 ? 'Somebody\'s sawing, further along the wall.' : s === 1 ? 'They\'ve moved along the wall, to the old men\'s tree.' : s === 2 ? 'The last root goes under the camp. Stop them.' : r.shoot ? 'Take it to the fire.' : 'Her row.'; }; }
 // ---- the ground opens where he'd be stuck: no hives where the hives were, no fence once it's down
 { const wb = wlBlock; wlBlock = function (x, y) { if (scene === 'wild' && mine38() && y > 2920 && y < 3112 && x > 560 && x < 790) {
       if (y > 3004 && y < 3026 && x > 734 && x < 766) { for (let i = 0; i < 3; i++) { const p = hivePos38(i); if (p && !(X38.carry === i) && Math.abs(x - p[0]) < 5 && y > p[1] - 5 && y < p[1] + 2) return true; } return false; }
