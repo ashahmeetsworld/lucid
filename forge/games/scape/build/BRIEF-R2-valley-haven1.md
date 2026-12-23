@@ -3,6 +3,13 @@
 # R2 · Valley eps 1-2 + Haven 1 expansion (Act 1 pass 1, round 2). Ship at the end.
 Read first: READINESS-4am.md, CALIBRATION.md (incl. R1's line: apply its lesson here), memory scape-notes-doc.md in full (19 Dec 11:10pm - 22 Dec 3:11am valley/Haven 1 locks; 23 Dec 10:15am-12:22pm valley layer; 24 Dec 3:12am episode locks). check_fresh.py <notes time> valley haven1. Build from story-beats-v0.18.md "The new Act 1". NEW EPISODE NUMBERS: ranch 1-3, valley 4-8, cliff 9-13, Kindlewick 14-19, port 20-21 (the jump menu uses these). V1 = ep 4, V2 = ep 5.
 
+FROM R1 (v0.36, weld base now 0.36; module + weld.py + bots in forge/games/scape/demo/v0.36-src/):
+- LESSON: play INTO each story state from the previous episode, not only from its jump start. The lamp-after-loss worked from the menu but never appeared in real play. Also scan stair heads for width (a 3 px gap on the haven stairs was fixed for every cliff stair; check new stairs too).
+- His lamp = teal, item lamp01, state S17().lamp = hook / hand / step. The brass lamp34 in the old later episodes is a SECOND lamp: settle it (one lamp, his) as those episodes are rebuilt.
+- The jump menu for eps 4+ still holds the OLD episodes and names: rename/replace each as you build it.
+- The morning after the loss he can't leave the yard without the lamp, so ep 4 can assume he has it.
+- Reminders: two per errand at most.
+
 LOCKS:
 - Valley zone: parable "a town that heals by cutting things out"; learns "kind people can still shut the door"; principle "belonging built by keeping others out weakens the very thing it protects". Engine = "the home you knew, turned". Rot effects start only after Grandma is gone and grow as you search. Non-linear triggers, never confusing. No "boy is special", and the boy is never the convenient centre.
 - After Grandma: no rest prompt anywhere; the ranch bed = he hops in, lies awake, hops straight out (discoverable).
