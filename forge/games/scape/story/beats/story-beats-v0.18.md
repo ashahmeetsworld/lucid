@@ -10,7 +10,7 @@ Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call ·
 - **Dungeon 2 is the mine.** The old dark is gone. New pages: the place, its three key rooms, why it matters.
 - **Dungeon 3 is the golden shrine.** Two halves, her burn-clean loop, and the king who makes the stench.
 - **Enemy families.** One page per family, sitting with its dungeon.
-- **How current is this book?.** Current to 24 Dec, 3:12am: the ranch, the valley, haven 1, dungeons 1 to 3 and their enemies. Still being folded in: cliff country, Kindlewick, the port.
+- **How current is this book?.** Current to 24 Dec, 3:12am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft.
 
 ## The whole game
 
@@ -226,7 +226,7 @@ Out of the dark into a town of light. Finally arrived.
 - A · The light pulls you in, and the town welcomes travellers. Pure allure after the mine. The Ranger stays quiet.
 - B · The town's pride: the legend of the old fire masters and their dome. One small hint, heard in passing.
 - DRAFT: Moment · Their first night inside the glow of the lantern festival.
-- STILL OPEN: Nothing important is found on arrival.
+- Nothing important is found on arrival. Things happen first.
 
 #### E15 · Their side
 You see why they love the light, and come to like them.

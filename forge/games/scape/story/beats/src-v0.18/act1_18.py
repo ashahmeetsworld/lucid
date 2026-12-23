@@ -52,6 +52,32 @@ hero("Act 1 · haven 1, the family tree", "HAVEN 1 · THE TREE", "The town's liv
      ["He knows he isn't on it. He's an outlander, and always was.", "One limb has been sawn off. A family was cut out.", "It has stopped growing. The top is crammed with names.", "Two or three houses stand empty, kept for a name."],
      ["v_tree"], None, None, "LOCKED", cap="Stand-in, from his pins. The real tree isn't drawn yet")
 page(f'''<h2 class="pt">HAVEN 1 · DRAFTS TO JUDGE IN PLAY</h2><div class="se18w dr18"><div class="se18"><div class="zk">SIGNBOARDS</div><p>Six founding families. A bold painted board by each door, and the same symbol carved on the tree. Empty houses keep faded ones.</p></div><div class="se18"><div class="zk">TWO STORIES</div><p>The town hall holds the official list of founders. The tree holds the true one.</p></div><div class="se18"><div class="zk">THE OLD MARK</div><p>The mark from the broken stones is carved where the roots break the wall. In plain view. Nobody connects it but the player.</p></div><div class="se18"><div class="zk">THE PHOTO WALL</div><p>One pale square where a picture used to hang. It matches the empty house from episode 4.</p></div></div><p class="zf18">Proposed, not settled. Fine to build. Easy to pull out.</p>''', "Act 1 · haven 1, drafts", cls="z z18")
+# cliff country
+zone18("cliff", [], ["For the boy it's grief. He's down and out. Nothing here is a bummer for its own sake.", "Arrows, a figure on a cliff, and more and more fireflies: he's less alone the higher he goes.", "Two dangers out here: the spirits he let loose, and what spills from the mine.", "The mine runs from this shadow side to the sunset side. Kindlewick is the light at its end.", "Goats and jokes only come once the Ranger's with him."])
+trio18("Act 1 · the first sleep", "HIS FIRST SLEEP SINCE GRANDMA", [
+    (pic18("c_fire"), "A spot by the fire", "The cliff folk give him a place outside. Press Enter and he lies down."),
+    (stage18(["m_ranger0"], "f2", 8), "The Ranger stays up", "He sits. He keeps looking round, the way he always does. Fade to black."),
+    (pic18("poplar"), "Morning", "The Ranger is still up. He never slept. That's the whole scene.")],
+    "Three nights asleep at the ranch, then none, then this. Much later, the Ranger finally sleeps.")
+# Kindlewick
+zone18("kindlewick", [], ["Fireflies on the cliffs, moths here. You're one of them.", "It welcomes you. The opposite of the first haven, and it stays that way.", "Devoted, not villains. They love the light so much they emptied the mountain for it.", "Keep the town as it's built. Reorganise it, don't redraw it.", "The Ranger and the witch bond over Kindlewick, and make it light for each other. The boy sits in the middle."])
+trio18("Act 1 · Kindlewick, three fires", "THREE FIRES", [
+    (pic18("kw_night"), "Kindlewick's flame", "Natural. Made by hand from wax and wick. Honest, carried, kept."),
+    (pic18("d3_blue"), "The witch's blue", "Pure. It looks cold and burns hottest. The town calls it dangerous, though its dome was built with it."),
+    (pic18("d3_fumes"), "The king's green", "Toxic. Blue fire gone rotten. It feeds the stench.")],
+    "Fire makes things and unmakes them. All of Kindlewick country turns on that.")
+trio18("Act 1 · Kindlewick, the war notice", "AN OLD NOTICE ON A WALL", [
+    (pic18("s8_kw_day"), "The recall", "In the war with the cliffs, Kindlewick called every light-keeper home. The outlands were left dark."),
+    (stage18(["m_ranger0"], "f2", 8), "The Ranger stops", "He stands there and says nothing. You see how bitter he is, and why."),
+    (pic18("ranch_night"), "The note under it", "One outland post still burned after the recall. The light was not theirs.")],
+    "Never the lamp, never the ranch by name. A player who remembers Grandma may work it out.")
+trio18("Act 1 · the lamp", "THE LAMP · START TO FINISH", [
+    (pic18("ranch_night"), "Only the trader knows it", "The haven's market trader spots the maker's mark, and takes it for work from over the mountain."),
+    (pic18("kw_night"), "Not one of theirs", "Kindlewick doesn't know the mark. It's old outland work, no more. The dome carries the same star."),
+    (pic18("p_lanes"), "Its maker", "A smuggler on the old fire masters' roads. That was Grandma's merchant all along.")],
+    "It never draws danger. Nobody else remarks on it. After this he just carries it, for years.")
+# the port
+zone18("port", ["p_cove"], ["Nobody's from here, so there are no old wounds for the rot to pour into.", "Salt of the earth: humble people helping each other. Salt in the air is a quiet extra. Nobody mentions it.", "Only this port is safe. Others aren't.", "The boy is pulled both ways. What he let out is what tips him onto the boat."])
 for e in EPS:
     if e[1] in DONE18: ep18(e)
 page(f'''<img class="cov-bg" src="img/map_v21.jpg"/><div class="cov-shade"></div><div class="zopen"><div class="zk">THE OLD BUILD · EPISODES 4 TO 21</div><h1 class="zh1">What the new<br>Act 1 replaces</h1>

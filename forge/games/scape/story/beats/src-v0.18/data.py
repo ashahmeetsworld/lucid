@@ -12,7 +12,7 @@ VERSION = "v0.18"
 DATE = "24 Dec 2026"
 BUILT_NOTE = "Act 1 is built as a season in 8 milestones, and all 8 are playable. The final playthrough pass is done, and the whole season now plays in demo v0.32. Episode pages show the build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31."
 
-AS_OF = "Current to 24 Dec, 3:12am: the ranch, the valley, haven 1, dungeons 1 to 3 and their enemies. Still being folded in: cliff country, Kindlewick, the port."
+AS_OF = "Current to 24 Dec, 3:12am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
 
 CHANGES = [
     ("Act 1, re-shaped", "Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back."),

@@ -454,7 +454,7 @@ page(f'''<h2 class="pt">CHECKER ITEMS · WHAT V0.2 DID</h2><div class="tw fr-cre
 
 exec(open(os.path.join(HERE, 'd14pages.py')).read())
 exec(open(os.path.join(HERE, 'new18.py')).read())
-DONE18 = {'valley'}  # countries folded in so far
+DONE18 = {'valley', 'cliff', 'kindlewick', 'port'}  # countries folded in so far
 exec(open(os.path.join(HERE, 'act1_18.py')).read())
 
 # ---- v0.14: the final pass
