@@ -43,3 +43,5 @@ One file. Every decision about monsters is written here the moment it is made. M
 6. Size tier stated per piece: small (<= boy), grunt (~ boy to 1.4x), mini-boss (~2x), boss (3-4x).
 7. Feeling at least as strong as the pick it came from.
 Sheets: each creature appears once (frames + one in-game panel), no self-awarded badges, no "FINAL" labels; the critic's scores go on the sheet.
+
+- 24 Dec 2:19am (his, round 4): HOLLOW devilish tell "this is a pretty huge improvement. i like this" (LIKED). Why it worked: grin kept, star eye + waving arms removed, slanted brows only, shape lost in the black.
