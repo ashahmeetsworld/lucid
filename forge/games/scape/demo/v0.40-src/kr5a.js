@@ -27,6 +27,7 @@ const YFRONT40 = {frame: [346, 178, 266], cart: [326, 340, 384], stakeL: [316, 3
 { const c0 = camT; camT = function () { if (!inYard40() || X38.pan) return c0(); const [x, y] = YD40, k = (v, a, b) => a > b ? (a + b) / 2 : Math.max(a, Math.min(b, v)); return [Math.round(k(hero.x - W / 2, x + 90, x + 710 - W)), Math.round(k(hero.y - H * .72, y + 96, y + 540 - H))]; }; }
 const gloom40 = () => { const x = hero.x, up = hero.y < 400, k = up ? .5 + (x - 2300) / 1000 : .44 + (x - 2100) / 1900; return Math.max(.44, Math.min(.88, k)); };
 { const mx = mixAt; mixAt = function (h) { if (scene !== 'wild' || !has5()) return mx(h); if (inYard40()) return ['dusk', 'night', .6]; if (inRoad40()) return ['dusk', 'night', X40.gl == null ? gloom40() : X40.gl]; const q = mx(h), k = X40.sky || 0; if (k <= 0 || !in39(hero.x, hero.y)) return q; return [q[2] < .5 ? q[0] : q[1], 'night', Math.min(1, k)]; }; }
+{ const p0 = PHASE; PHASE = h => { if (scene !== 'wild' || !has5() || r5().done13 || !in39(hero.x, hero.y)) return p0(h); return h < 6 ? p0(h) : 'morning'; }; }          // the clock keeps saying morning. That's the point
 { const d0 = dark39; dark39 = function (cx, cy, n) { if (inYard40()) return; return d0(cx, cy, n); }; }
 // ---- moving him between places, with whoever's with him
 function tele40(at, x, y, dir) { r5().at = at || undefined; hero.x = x; hero.y = y; hero.kx = hero.ky = 0; hero.dir = dir; hero.moving = false; X39.py = null; X38.pan = null; X40.pin = null; X40.tail = []; X40.trail = null; placeCompanions(true); for (const p of party) { p.x = x + (dir === 2 ? 15 : -15); p.y = y + 5; p.wait = 0; p.fadeIn = 1; p.dir = dir; } for (const f of FF39) { f.x = x + (Math.random() - .5) * 90; f.y = y + (Math.random() - .5) * 60; } X39.stuck = []; X39.eyes = []; WL_CC.clear(); snapCam(); uiSync(); questSync(); }
@@ -67,4 +68,7 @@ function yfly40(f) { const t = anim * f.sp, x = Math.round(YD40[0] + f.x + Math.
       items_.push({x: hero.x, y: cy + H + 160, hw: 900, hh: 900, d: () => { for (const f of YF40) yfly40(f); }}); }
     if (typeof draw40 === 'function') draw40(items_, a, b, t, n, cx, cy);
     items_.push({x: hero.x, y: cy + H + 151, hw: 900, hh: 900, d: () => { spill40Draw(cx, cy); if (shapes40.length) eyes40Draw(cx, cy); if (typeof late40 === 'function') late40(a, b, t, n, cx, cy); }}); }; }
+// what the old valley keeps in those same places (a lamp post, the mound's pulse and its bowls) stays out of the picture while he's here
+{ const LP = [], ix = ix13Items; let was = null; const lamps = () => { const at = at40(); if (at === was) return; was = at; if (at) { for (let i = WL_LAMPS.length - 1; i >= 0; i--) if (WL_LAMPS[i][0] > 1690 && WL_LAMPS[i][0] < 3400 && WL_LAMPS[i][1] < 1950) LP.push(...WL_LAMPS.splice(i, 1)); } else WL_LAMPS.push(...LP.splice(0)); };
+  ix13Items = function (items_) { lamps(); const n0 = items_.length; ix(items_); if (!at40()) return; for (let i = items_.length - 1; i >= n0; i--) if ((items_[i].hw || 0) < 60 && in39(items_[i].x, items_[i].y) && items_[i].y !== hero.y) items_.splice(i, 1); }; }
 window.__kr5 = {X40, tele40, shapes40, lamps40, ev: s => eval(s)};

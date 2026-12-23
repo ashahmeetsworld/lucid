@@ -4,7 +4,7 @@
   const all = {kid: 1, quiet: 1, mush: 1}, R0 = {s12: 4, got: all, bad: {v1: 1, v2: 1}, at: 'road'}, R1 = {...R0, s12: 6, bad: {v1: 1, v2: 1, r1: 1, r2: 1}, post: 1, done12: 1, s13: 0};
   const N = [make('ep12', 'Ep 12 · The spill', {x: 868, y: 304, dir: 0, hour: 7.7}, {}), make('ep12b', 'Ep 12 · The old war road', {x: R40.gw[0], y: R40.gw[1] + 24, dir: 0, hour: 10}, {...R0, ff: 12}),
     make('ep13', 'Ep 13 · The other way', {x: 2934, y: 262, dir: 0, hour: 10.2}, R1), make('ep13b', 'Ep 13 · The sealed mine', {x: YD40[0] + 400, y: YD40[1] + 470, dir: 1, hour: 10.4}, {...R1, at: 'yard', s13: 3}),
-    make('ep14', 'Ep 14 · Kindlewick, at dusk', {x: 4460, y: 1690, dir: 1, hour: 18.3}, {...R1, at: undefined, s13: 9, done13: 1})];
+    make('ep14', 'Ep 14 · Kindlewick, at dusk', {x: 4462, y: 1656, dir: 1, hour: 19.2}, {...R1, at: undefined, s13: 9, done13: 1})];
   JUMP27.splice(at('Ep 11 · A bit of ground by the fire') + 1, 0, ...N);
   const T = {12: 'The spill', 13: 'The mine', 14: 'Kindlewick, at dusk'}, ix = t => JUMP27.map((j, i) => t(j[1]) ? i : -1).filter(i => i >= 0);
   for (const m of JG28) for (const e of m[2]) e.t40 = 0;
