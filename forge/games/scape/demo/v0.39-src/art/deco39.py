@@ -11,6 +11,7 @@ FOOT = {'pine0': 5, 'pine1': 6, 'pine2': 7, 'pine3': 7, 'oak0': 12, 'oak1': 13, 
 placed = []
 def ok(x, y, r): return all(np.hypot(x-a, (y-b)*1.4) > r + s for a, b, s in placed)
 def put(n, x, y, block=True, r=None):
+    if n[:4] in ('pine', 'oak0', 'oak1') and any(abs(x-a) < 34 and b - 6 < y < b + 70 for a, b in SEE): return
     r = r if r is not None else FOOT.get(n, 0); D.append([n, int(x), int(y)]); placed.append((x, y, r))
     if block and r: 
         for j in range(int(y - r*.55)//4, int(y + 2)//4 + 1):
@@ -43,7 +44,7 @@ for _ in range(9000):                                                        # i
     if ok(x, y, FOOT[n] + (16 if edge else 60)) and not (lipnear and n in ('pine3',)): put(n, x, y)
 for x, y, n in [(566,1560,'oak1'),(1000,1580,'oak0'),(520,1650,'red2'),(1030,1620,'red1'),(640,1628,'rock2')]:
     if (L.face[y-2:y+3, x-10:x+11] < 0).all(): put(n, x, y)
-for _ in range(900):                                                         # soft growth, no footprint
+for _ in range(1700):                                                        # soft growth, no footprint
     x, y = rng.integers(60, 1430), rng.integers(180, H-70)
     if free(x, y, 6) and ok(x, y, 14): put('tuft%d' % rng.integers(3), x, y, False, 5)
 # the village
@@ -52,7 +53,7 @@ V = [('wash0', 1010, hb(1010)+44), ('wash1', 640, hb(640)+22), ('cart', 780, hb(
      ('mush1', 1062, 236), ('mush0', 1088, 240), ('mush2', 1118, 258), ('mush2', 1040, 252)]
 for n, x, y in V: put(n, x, y, True, {'wash0': 0, 'wash1': 0, 'cart': 14, 'crate': 10, 'crane': 5, 'lant': 3, 'pot': 9, 'log': 17, 'seat': 8}.get(n, 0))
 for n, x, y, r in [('log', 836, 1740, 17), ('log', 446, 1376, 17), ("seat", 1002, 1010, 8), ("seat", 1080, 1010, 8)]: put(n, x, y, True, r)
-for x, y in ((880,1730),(400,1366),(1040,1000),(700,262),(904,268)): placed.append((x, y, 14)); g[(y-8)//4:(y+3)//4, (x-13)//4:(x+13)//4+1] = False
+for x, y in ((880,1730),(400,1366),(1040,1000),(700,262),(904,268)): placed.append((x, y, 14)); g[(y-10)//4:(y+6)//4+1, (x-16)//4:(x+16)//4+1] = False
 for k in ('s0', 's1', 's2', 's3'): X, t0, t1 = L.ST[k]; g[(t0-14)//4:(t1+14)//4, (X-18)//4:(X+18)//4+1] = True          # the whole width of every stair, head to foot
 seen = np.zeros_like(g); q = deque([(1950//4, 490//4)]); seen[q[0]] = True
 while q:

@@ -1,0 +1,6 @@
+Real-key driver for the build: POST a JS snippet to it.
+  cd /tmp/r4; (cat pre.txt; echo 'await p.keyboard.press("Enter"); await wait(500);'; cat my.txt) > full_my.txt; T=100 ./run.sh 9310 < full_my.txt     (each call must finish in <100 s; one call at a time)
+Every call reboots the page. In my.txt you have: await S.jumpT('Ep 9 · Up out of the valley')  (others: 'Ep 9 · The ledge above', "Ep 10 · The arrows run out", "Ep 10 · He's out of arrows", 'Ep 11 · His country', 'Ep 11 · A bit of ground by the fire')
+  await walk(x,y,{r:8,max:20000,until:S.near('to light it')})   real arrow keys; until is optional   await press('Enter',300)   await S.fight(50)  bot fights with Space
+  await S.adv('!cut&&!convo',30)  presses Enter through talk   await wait(ms)   await shot('rv_name') -> /tmp/r4/shots/rv_name.png   L(await st(), await E('hearts'), errs)  prints
+Places (x,y): valley stair foot 490,1950; bowl fire 880,1746; woman 1096,1672; stair 1172,1660->1480; ledge fire 400,1386; stair 306,1270->1080; empty seats 1040,1024; stair 1200,980->800; arena 612,632; hand-holds 344,571 and 520,439; village 700,290; bed 862,300

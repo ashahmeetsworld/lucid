@@ -33,3 +33,11 @@ Reviewer questions learned (ask every time):
 - FACT: the reviewer's number has not predicted a pick in these rounds.
 - READING (not Ashah's words): the reviewer scores how finished and rule-safe a drawing is; Ashah picks the idea and the feeling. Both r5 picks are one strange thing hanging in the air over you, with a face you get at once.
 - CHANGE: options get two scores, IDEA (would you remember it, does it give the fight its shape, does it feel like the dungeon) and FINISH (how close the drawing is to done). Recommend from IDEA. FINISH only says how much lifting is left. Never drop or bury an option for low finish.
+
+## R4 (cliff eps 9-11, v0.39, 24 Dec)
+- Reviewer finish 6.5 / potential 8.5. Same finish as R1-R3: first drafts keep landing at 6.5.
+- WHY NOT 7: key moments still leaned on a caption (kicked fire, arrow hand-over). Both were fixed by showing the result ON THE GROUND and giving the two people one still second side by side.
+- LESSON 1: a scene that freezes the game can hide behind "the caption is still up". Play every cutscene to its end and read the error list before looking at pictures.
+- LESSON 2: measure frame rate at night in every new place. Off-screen valley items cost the village 60 to 7 frames a second (in the test browser).
+- LESSON 3: climbs and stairs need 24 px of floor, checked with the real walking test, not by eye.
+- LESSON 4: in the dark, dark creatures need a thin cold edge and the people need a little lamp colour, or the best moment is black on black.

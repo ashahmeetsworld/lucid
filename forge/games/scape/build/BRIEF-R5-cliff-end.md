@@ -7,7 +7,15 @@ Read first:
 - story-beats-v0.18.md cliff pages
 - memory scape-notes-doc.md in full
 Then run check_fresh.py <notes time> cliff d2.
-Build on the latest shipped base (0.38+ / R4's). PASS 1 BAR: no progression-breaking bugs.
+Build on the latest shipped base (0.39 = R4). PASS 1 BAR: no progression-breaking bugs.
+
+R4 NOTES (what round 5 builds on)
+- Base 0.39. The land north of y 1950 (x < 1610) is one indexed picture: extend it in v0.39-src/art/land39.py + deco39.py (4 light palettes, no photo grading). Rebuild: land39 > kit39 > deco39.
+- Start from done11: morning, village shelf (y 200-330), the mushroom mouth of the old workings at (1090, 240) is a ready way toward the sealed mine. East wall x ~1200-1300 is free for the pass.
+- Helpers to reuse: pack39 (fights with waves), hush39 (clear a caption), save39 (never save inside a cutscene directly), k39Draw, LT39 lights, fireflies r4().ff (dim them for ep 12), rim39 for dark creatures.
+- The Ranger is a party follower here; story.ranger must stay false (it switches the old land back on).
+- Key moments: show it on the ground first, captions second. Every caption comes down before the next key pose.
+- Check frame rate at night in each new place; floors 24 px wide on any climb.
 
 LOCKS
 - Ep 12 · The spill. P "the last lights going out" · L "the dark came from the war, not from nowhere" · Pr "the wound you won't face keeps growing" (ALL LOCKED).

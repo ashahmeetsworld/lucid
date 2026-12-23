@@ -1,6 +1,6 @@
 {
- "updated": "24 Dec 8:06am Melbourne time",
- "now": "Round 3 is live. Next up: round 4, cliff country, episodes 9 to 11",
+ "updated": "24 Dec 9:35am Melbourne time",
+ "now": "Round 4 · Cliff country, episodes 9 to 11",
  "now_steps": [
   [
    "done",
@@ -12,19 +12,19 @@
   ],
   [
    "done",
-   "Valley turning from green to autumn"
+   "Drawing the cliff country: cliff bowls, ledges, cliff homes"
   ],
   [
    "done",
-   "Episode 6, Roots cut"
+   "Episode 9, Up out of the valley"
   ],
   [
    "done",
-   "Episode 7, Refused at the gate"
+   "Episode 10, The arrows run out + the rescue"
   ],
   [
    "done",
-   "Episode 8, The hill slips"
+   "Episode 11, His country + the sleep scene"
   ],
   [
    "done",
@@ -32,15 +32,15 @@
   ],
   [
    "done",
-   "Played with real keys from the end of episode 5"
+   "Played with real keys from the end of episode 8"
   ],
   [
    "done",
    "Separate review, fixes"
   ],
   [
-   "done",
-   "Ship to Catalyst as v0.38"
+   "doing",
+   "Ship to Catalyst"
   ]
  ],
  "done": [
@@ -86,7 +86,6 @@
   ]
  ],
  "next": [
-  "R4 · Cliff eps 9-11",
   "R5 · Cliff eps 12-13",
   "R6 · Kindlewick eps 14-16",
   "R7 · Kindlewick eps 17-19",

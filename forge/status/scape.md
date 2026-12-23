@@ -612,3 +612,13 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - DRAFT for him: what he does in eps 6 and 7, all three moments, holding the hill with front doors.
 - Learned: people walking with him must never block him or steal his prompt; walk every road to its end. Changed: CALIBRATION, the round 4 brief.
 - Source: games/scape/demo/v0.38-src/. Next = round 4 (games/scape/build/BRIEF-R4-cliff-start.md).
+
+## 24 Dec 2026, 8:08am to 9:34am AEDT · Act 1 pass 1, round 4: cliff country, eps 9-11, v0.39 LIVE
+- New: the land behind the mountain (five shelves, a waterfall bowl, homes cut in the rock), episode 9 "Up out of the valley", episode 10 "The arrows run out" (the boy runs in; the bandaged Ranger joins), episode 11 "His country" (the night by the small fire). It gets dark hours early there. One new dark creature from the old mine, fireflies that gather round him.
+- Story-beat menu: six new starts. The old Arrow Tree and Humming Dark entries are gone, their land too. Remaining old episodes are listed as "Older ep".
+- Fixed on the way: the stair at the north end of the valley was tight with a stone on it; it is clear now.
+- Reviewer (one round): finish 6.5, potential 8.5. Twelve fixes after that not rescored.
+- Tested with real keys: end of ep 8 into ep 9, then eps 9 to 11 in one unbroken run on the final build; losing, leaving, reloading, every jump-menu entry. No script errors. Sound, phone size and a run from New Game not tested.
+- DRAFT for him: the three fires and the two seats, the woman with the bundle, gathering and handing over the arrows, the hand-hold climb, the shuffle along the log, the village folk.
+- Learned: play every cutscene to its end; check night frame rate in each new place; show key moments on the ground, captions second. Changed: CALIBRATION, the round 5 brief.
+- Source: games/scape/demo/v0.39-src/. Next = round 5 (games/scape/build/BRIEF-R5-cliff-end.md).
