@@ -64,11 +64,16 @@ let seventh37 = () => 0;                                                      //
     for (const [nm, x, y] of HOUSES37) items_.push(k37Item(nm === 'h37_seventh' ? nm + seventh37() : nm, x, y, a, b, t, {occ: true}));
     items_.push(k37Item('tree37', HILL37.tree[0], HILL37.tree[1], a, b, t, {occ: true, hw: 90}));
     items_.push(k37Item('gate37', 919, 2858, a, b, t));
+    items_.push({x: 1247, y: 2490, hw: 12, hh: 98, d: () => endWall37(n)});
     for (const [x, y] of BUTT37) items_.push(k37Item('buttress37', x, y, a, b, t, {sort: y + .5}));
     for (const [f, x, y] of BAN37) items_.push(k37Item('banner_' + f, x, y, a, b, t, {sort: y + .4}));
     if (gap37Seen()) items_.push(k37Item('rootgap37', GAP37.x, GAP37.y, a, b, t, {sort: GAP37.y - 2}));
     if (gap37Seen() && !gap37Open()) items_.push({x: GAP37.x, y: GAP37.y + 1, hw: 24, hh: 40, d: () => planks37(n)});
     items_.push(k37Item('rootmark37', 1530, 2874, a, b, t)); }; }
+// the terrace in the square stopped dead at the edge of its picture: the last shop gets its own end wall, going back like every other house's
+function endWall37(n) { const mix = (d, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), A = p(d), B = p(k), q = Math.min(1, n * 1.15); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * q)).join()})`; };
+  const W1 = mix('#3f6da8', '#1c2a58'), W2 = mix('#345c92', '#17234c'), O = mix('#2a2030', '#0c0e24'), T = mix('#2f7a68', '#1a2f50'), R1 = mix('#3f9478', '#223c5c'), R2 = mix('#35846c', '#1e3554'), R3 = mix('#2f7462', '#1a2f4c'), S1 = mix('#6a6358', '#23284a'), S2 = mix('#8a8272', '#2c3258');
+  for (let i = 0; i < 21; i++) { const x = 1237 + i, top = Math.round(2427 - i * 1.6), bot = Math.round(2493 - i), last = i === 20; for (let y = 2395; y < top; y++) { const v = (x + (y >> 1)) % 6; g.fillStyle = y === 2395 ? O : v < 2 ? R3 : v < 4 ? R2 : R1; g.fillRect(x, y, 1, 1); } for (let y = top; y <= bot; y++) { const v = y + i; g.fillStyle = last || y === bot ? O : y - top < 3 ? (y === top ? O : T) : y > bot - 8 ? (((v >> 2) + (i >> 2)) % 2 ? S1 : S2) : v % 5 === 0 ? W2 : W1; g.fillRect(x, y, 1, 1); } } }
 function planks37(n) { const c = n > .5 ? ['#2a2638', '#4a4258', '#5c526a'] : ['#4a2e1c', '#9a6c40', '#c08a54'], X = GAP37.x, Y = GAP37.y;   // new boards nailed over a hole, in a hurry
   for (const [dx, dy, w, s] of [[-20, -24, 40, -1], [-22, -15, 43, 1], [-19, -7, 39, 0]]) for (let i = 0; i < w; i++) { const y = Y + dy + Math.round(s * i / 14); g.fillStyle = c[0]; g.fillRect(X + dx + i, y - 1, 1, 7); g.fillStyle = i === 3 || i === w - 4 ? c[0] : c[1]; g.fillRect(X + dx + i, y, 1, 5); g.fillStyle = c[2]; g.fillRect(X + dx + i, y, 1, 1); } }
 // the boards on the old hill's homes are drawn in the haven's own scene (and through its window, from outside)
@@ -82,6 +87,7 @@ function hill37Block(x, y) {
   if (y > 2390 && y < 2410 && x > 1232 && (x < HILL37.stair[0] || x > HILL37.stair[1])) return true;
   if (y >= 2384 && y < 2476 && ((x > HILL37.stair[0] - 7 && x < HILL37.stair[0]) || (x >= HILL37.stair[1] && x < 1757))) return true;
   for (const [, hx, hy, w, d] of HOUSES37) if (y <= hy + 1 && y >= hy - d) { const k = hy - y; if (x > hx - w / 2 + k - 3 && x < hx + w / 2 + k + 3) return true; }
+  if (x > 1236 && x < 1250 && y > 2428 && y < 2495) return true;                                                       // the blue shop's end wall
   const [tx, ty] = HILL37.tree; if (((x - tx) / 50) ** 2 + ((y - ty + 2) / 12) ** 2 < 1) return true;
   if (y > 2866 && y < 2876 && x > 1508 && x < 1552) return true;
   return false; }

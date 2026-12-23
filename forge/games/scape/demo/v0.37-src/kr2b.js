@@ -27,15 +27,15 @@ function told37() { const e = e37(); if (e.told) return; e.told = 1; S17().atGat
     return say2([[me, ['Any luck? Ask the grocer. She knows everybody\'s business.', 'Go on through, lad. You don\'t need to show me.'][f.line++ % 2]]]); }; }
 // the outside stall
 act1Of(grocer, () => { if (!act37()) return null; const e = e37();
-  return () => say2(e.done4 ? [['grocer17', ['Nothing to sell, love. They\'ve stopped the carts. I live in there and I had to be asked twice.', 'It\'ll blow over. They\'re only frightened. They\'re lovely, mostly.'][grocer.line++ % 2]]]
+  return () => say2(e.done4 ? [['grocer17', ['Nothing to sell, love. They\'ve stopped the carts. I live in there and I had to be asked twice.', 'It\'ll blow over. It usually does.'][grocer.line++ % 2]]]
     : [['grocer17', ['Your gran? Not today, love. Ask my sister, inside. She\'s got her jar put by.', 'She\'ll be somewhere. She\'s always somewhere, your gran.'][grocer.line++ % 2]]]); });
 
 // ---- asking round the square
 const ASK37 = {
-  vendor: [['boy', 'You ask if she\'s been in.'], ['vendor', 'Your gran? Not since the eggs, love.'], ['vendor', 'She\'s never late for her plums. Look, there\'s her jar. I\'ve had it put by since Tuesday.'], ['vendor', 'No, leave it there. She\'ll want to tell me off about the lid herself.']],
-  sitter: [['boy', 'You ask if she\'s been by.'], ['sitter', 'Her? She has that chair. By the wall, out of the wind.'], ['sitter', 'Nobody\'s ever told her it\'s hers. It\'s just that nobody else sits in it.'], ['sitter', 'It\'s been empty all week, now you say.']],
-  sweeper: [['boy', 'You ask if she\'s come past.'], ['sweeper', 'I only see feet, down here. I know everyone by their feet.'], ['sweeper', 'Hers I\'d have seen. Left boot squeaks.'], ['sweeper', 'No. No squeak. I\'d have looked up.']],
-  gardener: [['boy', 'You ask if she\'s been up.'], ['gardener', 'She told me my roses were sulking. Last month, this was. She was right, too.'], ['gardener', 'I haven\'t seen her since. I\'ll ask everyone. I\'ll ask them twice.']]};
+  vendor: [['boy', 'Has my gran been in?'], ['vendor', 'Your gran? Not since the eggs, love.'], ['vendor', 'She\'s never late for her plums. Look, there\'s her jar. I\'ve had it put by since Tuesday.'], ['vendor', 'No, leave it there. She\'ll want to tell me off about the lid herself.']],
+  sitter: [['boy', 'Have you seen my gran?'], ['sitter', 'Not today. She has that chair. By the wall, out of the wind.'], ['sitter', 'Nobody\'s ever told her it\'s hers. It\'s just that nobody else sits in it.'], ['sitter', 'It\'s been empty all week, now you say.']],
+  sweeper: [['boy', 'Has my gran come past?'], ['sweeper', 'I only see feet, down here. I know everyone by their feet.'], ['sweeper', 'Hers I\'d have seen. Left boot squeaks.'], ['sweeper', 'No. No squeak. I\'d have looked up.']],
+  gardener: [['boy', 'Has my gran been up?'], ['gardener', 'She told me my roses were sulking. Last month, this was. She was right, too.'], ['gardener', 'I haven\'t seen her since. I\'ll ask everyone. I\'ll ask them twice.']]};
 const AGAIN37 = {
   vendor: ['Her jar\'s still here. I\'ll keep it as long as it takes.', 'Have you eaten? You\'ve got the look of someone who hasn\'t.'],
   sitter: ['I keep looking at that chair. Now you\'ve got me doing it.', 'She\'ll turn up. She\'ll turn up and want that chair.'],
@@ -76,6 +76,8 @@ INTERACT.haven.push({x: TUB37[0], y: TUB37[1] + 6, r: 32, label: 'to let it go',
   if (e.koi >= 3) { e.cl = 0; say2([['gardener', 'All of them. Oh, well done. Well done, you.'], ['gardener', 'It\'s only a pond. We\'ll have it filled by the weekend. You\'d never know.'], ['boy', 'The crack doesn\'t stop at the edge of the pond.']], () => { e.crack = 3; questSync(); saveGame('r2-koi'); }); }
   else saveGame('r2-koi'); }});
 // ---- the crack: one line on the ground, in outland coordinates, drawn in the square's own scene and outside it
+const UP37 = new Set([1, 6, 7]);                                   // facing away: what he's carrying is in front of him
+{ const lg0 = loadGame; loadGame = function () { V37b.carry = -1; V37b.run = 0; V37b.busy = false; return lg0.apply(this, arguments); }; }
 const CRK37 = (() => { const P = [[949, 2528], [992, 2533], [1040, 2526], [1100, 2538], [1172, 2529], [1236, 2535], [1306, 2527], [1392, 2539], [1476, 2528], [1566, 2538], [1652, 2527], [1716, 2514], [1731, 2486], [1726, 2442], [1734, 2402], [1722, 2386], [1676, 2383], [1636, 2370], [1612, 2356], [1634, 2362], [1666, 2364], [1690, 2358], [1692, 2346]];
   let seed = 37; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, out = []; let L = 0;
   for (let i = 0; i < P.length - 1; i++) { const [x0, y0] = P[i], [x1, y1] = P[i + 1], d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(d / 5));
@@ -101,29 +103,29 @@ function crkDraw37(ox, oy, n, y0 = -1e9, y1 = 1e9) { const L = crkLen37(); if (L
     if (scene === 'haven' && act37() && (e.crack || 0) >= 2) out.push({x: TUB37[0], y: TUB37[1], hw: 18, hh: 18, d: () => { const k = e.koi || 0; k37Draw('tub37_' + (k ? 1 : 0), TUB37[0], TUB37[1], a, b, t); }});
     return out; }; }
 { const hb0 = havenBlock; havenBlock = function (x, y) { if (act37() && (e37().crack || 0) >= 2 && Math.abs(x - TUB37[0]) < 15 && y > TUB37[1] - 8 && y < TUB37[1] + 2) return true; return hb0(x, y); }; }
-{ const dh0 = drawHero; drawHero = function (sheets, a, b, t, warm) { const r = dh0(sheets, a, b, t, warm); if (V37b.carry < 0 || scene !== 'haven') return r; const y = hero.y - 13 - (Math.sin(anim * 10) > .3 ? 1 : 0); k37Draw('koi37_' + V37b.carry + (Math.sin(anim * 10) > 0 ? 1 : 0), hero.x + (hero.dir === 1 ? 0 : 1), y, a, b, t); return r; }; }
+{ const dh0 = drawHero; drawHero = function (sheets, a, b, t, warm) { const r = dh0(sheets, a, b, t, warm); if (V37b.carry < 0 || scene !== 'haven' || UP37.has(hero.dir)) return r; const y = hero.y - 13 - (Math.sin(anim * 10) > .3 ? 1 : 0); k37Draw('koi37_' + V37b.carry + (Math.sin(anim * 10) > 0 ? 1 : 0), hero.x + (hero.dir === 1 ? 0 : 1), y, a, b, t); return r; }; }
 
 // ---- it runs ahead of him, in jumps, whenever he catches it up
 function crk37Step(dt) { const e = e37(); if (!ep4On() || e.crack !== 3 || cut || convo) return;
   const wx = scene === 'haven' ? hero.x + 597 : hero.x, wy = scene === 'haven' ? hero.y + 2198 : hero.y; if (scene !== 'haven' && scene !== 'wild') return;
   let best = 1e9, at = 0; for (const p of CRK37) { if (p[2] > (e.cl || 0) + 60) break; const d = Math.hypot(p[0] - wx, p[1] - wy); if (d < best) { best = d; at = p[2]; } }
   if (best > 90 && (e.cl || 0) > 40) return;
-  const want = Math.min(CRK37.L, Math.max(e.cl || 0, at + 130)); if (want > (e.cl || 0) + (V37b.run ? 0 : 60) || (V37b.run && want > (e.cl || 0))) { if (!V37b.run) { V37b.run = 1; v17Audio('thud'); shakeT = Math.max(shakeT, .15); } e.cl = Math.min(want, (e.cl || 0) + dt * 190);
+  const want = Math.min(CRK37.L, Math.max(e.cl || 0, at + 130)); if (want > (e.cl || 0) && (V37b.run || want >= CRK37.L || want > (e.cl || 0) + 60)) { if (!V37b.run) { V37b.run = 1; v17Audio('thud'); shakeT = Math.max(shakeT, .15); } e.cl = Math.min(want, (e.cl || 0) + dt * 190);
     if (e.cl >= want) { V37b.run = 0; saveGame('r2-crack'); } }
   if (!e.split && e.cl > CRK37.stair) { e.split = 1; v17Audio('crate'); shakeT = .5; say('A step splits, right across.', 2.4); }
-  if (!e.limb && scene === 'wild' && e.split && Math.hypot(wx - 1624, wy - 2374) < 44) { e.limb = 1; say('It bends in under the big tree, below the limb that was sawn off. Then it goes on.', 3.6); }
+  if (!e.limb && scene === 'wild' && e.split && Math.hypot(wx - 1624, wy - 2374) < 44) { e.limb = 1; say('It bends in under the big tree. Then it goes on.', 2.6); }
   if (e.cl >= CRK37.L - 1) { e.crack = 4; e.cl = CRK37.L; V37b.run = 0; v17Audio('thud'); shakeT = .7; questSync(); saveGame('r2-house'); } }
 
 // ---- the seventh house
 const FND37 = [['fnd37a', 1660, 2374, 6, false, 1], ['fnd37b', 1740, 2372, 11, true, -1], ['fnd37c', 1636, 2380, 7, true, 1]].map(([id, x, y, row, two, face]) => { const f = npc17(id, 'wild', x, y, row, two, () => ep4On() && !!e37().seen, () => fndTalk37(f), {face}); f.still = true; return f; });
 Object.assign(ROLES, {fnd37a: 'Old neighbour', fnd37b: 'Neighbour', fnd37c: 'Neighbour with the hammer'});
-function fndTalk37(f) { const L = {fnd37a: ['There. Good as new. You\'d never know.', 'Get home before dark, sweetheart. Your gran will be wondering where you are.'], fnd37b: ['Have another biscuit. Have two.', 'It\'s nobody\'s, pet. It\'s never been anybody\'s.'], fnd37c: ['Eleven nails. That\'ll hold till the next time.', 'I didn\'t say next time.']}[f.id]; say2([[f.id, L[f.line++ % 2]]]); }
+function fndTalk37(f) { const L = {fnd37a: ['There. Good as new. You\'d never know.', 'Get home before dark, sweetheart. Your gran will be wondering where you are.'], fnd37b: ['Have another biscuit. Have two.', 'It\'s nobody\'s, pet. It\'s never been anybody\'s.'], fnd37c: ['Eleven nails. I counted. I always count.', 'That\'ll hold. The last lot did.']}[f.id]; say2([[f.id, L[f.line++ % 2]]]); }
 look37('wild', 1690, 2356, 26, [1690, 2300], () => { const e = e37(), c = e.crack || 0;
   if (!act37() || c < 4 || e.board) return say2([['boy', e.board || gap37Seen() ? 'Planks, right across. New nails. You can still see a bit of the door.' : ['Nobody home. It\'s the only house up here with nothing on the step.', 'There\'s a sign, but it\'s been painted over. More than once.'][(V37b.h7 = (V37b.h7 || 0) + 1) % 2]]]);
-  say2([['boy', 'The crack goes in under the door. The front of the house has come open like a jacket.'], ['boy', 'The paint\'s come off the sign, too. There\'s something under it. Somebody\'s mark, like the ones on the other houses.']], () => { e.seen = 1; boardUp37(); }); });
+  say2([['boy', 'The crack goes in under the door. It comes out again in the wall, and goes up it as high as you can see.'], ['boy', 'The paint\'s come off the sign, too. There\'s something under it. Somebody\'s mark, like the ones on the other houses.']], () => { e.seen = 1; boardUp37(); }); });
 function boardUp37() { const e = e37(); for (const f of FND37) f.hop = .3; v17Audio('crate');
-  say2([['fnd37a', 'Come away from there, love. You\'ll get dust on you.'], ['boy', 'Whose house is it?'], ['fnd37b', 'Nobody\'s, pet. It\'s never been anybody\'s.'], ['boy', 'There\'s a sign under the paint.'], ['fnd37c', 'Old paint. Old house. It settles, every few years.'], ['boy', 'It came all the way from the pond.'], ['fnd37a', 'It\'s nothing. We\'ll have it tidy before tea.']],
-    () => card32('They fetch planks. Everybody brings a few nails. Somebody gives you a biscuit. It takes them no time at all, like people who have done it before.', () => { e.board = 1; hour = 17.6; }, () => say2([['fnd37a', 'There. Good as new.'], ['fnd37a', 'Get home before dark, sweetheart. Your gran will be wondering where you are.']], () => { questSync(); saveGame('r2-board'); }))); }
+  say2([['fnd37a', 'Come away from there, love. You\'ll get dust on you.'], ['boy', 'Whose house is it?'], ['fnd37b', 'Nobody\'s, pet. It\'s never been anybody\'s.'], ['boy', 'There\'s a sign under the paint.'], ['fnd37c', 'Old paint. Old house. It settles, every few years.'], ['boy', 'It came all the way from the pond.'], ['fnd37a', 'It\'s nothing. We\'ll have it tidy by tonight.']],
+    () => card32('They fetch planks. Everybody brings a few nails. Somebody gives you a biscuit. You hold the ladder till the light goes gold, and nobody says what it\'s for.', () => { e.board = 1; hour = 17.6; }, () => say2([['fnd37a', 'There. Good as new.'], ['fnd37a', 'Get home before dark, sweetheart. Your gran will be wondering where you are.']], () => { questSync(); saveGame('r2-board'); }))); }
 
 // ---- out through the gate at dusk: behind him, the wall over the roots comes down
 function end4_37() { const e = e37(); if (e.crack === 5) return; V37b.busy = true; runCut([
@@ -153,7 +155,7 @@ function hush37(f, fn) { const w0 = f.when; f.when = () => fn() && (!w0 || w0())
 btn32.when = () => ep4On(); btn32.y = 350;
 for (const q of INTERACT.haven) if (typeof q.x === 'function' && Math.abs(q.x() - btn32.x) < .01 && q.label === 'to talk') { q.when = () => ep4On(); q.act = () => { const e = e37(); btn32.hop = .2;
   if ((e.crack || 0) === 2) return say2([['btn32', 'Mind your sleeves, love. Fish are wetter than they look.']]);
-  if ((e.crack || 0) >= 3) return say2([['btn32', ['You can\'t darn that. I\'ve looked.', 'They\'ll cover it up. They\'re very good at covering up. You should see their elbows.'][btn32.line++ % 2]]]);
+  if ((e.crack || 0) >= 3) return say2([['btn32', ['You can\'t darn that. I\'ve looked.', 'It\'s gone right under my stool. I\'ve moved the stool.'][btn32.line++ % 2]]]);
   if (e.hands) return say2([['btn32', ['Cold hands, too. She has cold hands.', 'Buttons. String. Needles. Two for one, if it\'s you.'][btn32.line++ % 2]]]);
   say2([['btn32', 'You. Come here a minute. Give us your hands.'], ['boy', 'She turns them over. Her thumbs are cold and very strong.'], ['btn32', 'You\'ve got her hands.'], ['boy', 'You know her? Has she been in?'], ['btn32', 'Not this week. I\'d have felt it. Every month I sell her the same brown button, and every month she says it\'s the wrong brown.'], ['btn32', 'You tell her I\'ve got the right one now.']],
     () => { e.hands = 1; e.asks = e.asks || {}; e.asks.btn = 1; const k = asks37(); questSync(); saveGame('r2-ask'); if (k === 1) shake37(); else if (k >= 3 && (e.crack || 0) < 2) drain37(); }); }; }

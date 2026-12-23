@@ -14,10 +14,10 @@ const campOn37 = () => gap37Seen() && !!story.dogGone;
 function guard5Talk(f, who) { const e = e37(), me = who ? 'guard17b' : 'guard17';
   if (!e.shut) return shut37();
   if (e.night) return say2([[me, who ? '(He looks at you. He looks at the road. He doesn\'t say anything.)' : 'Go home, lad. It\'s late.']]);
-  return say2([[me, who ? ['I know. I know. It\'s not you, it\'s the list.', 'I\'d let you. You know I would.'][f.line++ % 2] : ['Names on the wall only. I don\'t write it, I just stand next to it.', 'It\'s for a week. That\'s what they said last time, too.'][f.line++ % 2]]]); }
+  return say2([[me, who ? ['I know. I know. It\'s not you, it\'s the list.', 'I\'d let you. You know I would.'][f.line++ % 2] : ['Only the families with names on the wall. I don\'t write it, I just stand next to it.', 'It\'s for a week. That\'s what they said last time, too.'][f.line++ % 2]]]); }
 function shut37() { const e = e37(); if (e.shut) return; e.shut = 1; v17Audio('crate');
-  say2([['guard17', 'Hold on, lad. Not today.'], ['boy', 'You let me in yesterday.'], ['guard17', 'Yesterday there wasn\'t a crack. Somebody\'s brought something in with them, they reckon. So it\'s names on the wall only, till it\'s mended.'],
-    ['boy', 'It came from under the pond.'], ['guard17b', '...That\'s not what it says on the notice.'], ['guard17', 'It\'s not personal. They\'re good people. They\'re just frightened.'], ['boy', 'There\'s smoke further along the wall, where the stones came down.']], () => { questSync(); saveGame('r2-shut'); }); }
+  say2([['guard17', 'Hold on, lad. Not today.'], ['boy', 'You let me in yesterday.'], ['guard17', 'Yesterday there wasn\'t a crack. Somebody\'s brought something in with them, they reckon. So it\'s families with a name on the wall, till it\'s mended.'],
+    ['boy', 'It came from under the pond.'], ['guard17b', '...That\'s not what it says on the notice.'], ['guard17', 'It\'s not personal, lad.'], ['boy', 'There\'s smoke further along the wall, where the stones came down.']], () => { questSync(); saveGame('r2-shut'); }); }
 
 // ---- the camp under the roots
 const N5 = {
@@ -84,7 +84,7 @@ function trader37Talk() { const e = e37();
     () => { e.got = 1; e.lampmark = 1; v17Audio('crate'); questSync(); saveGame('r2-got'); }); }
 for (const k of [1, 2]) INTERACT.wild.push({x: DROP37[k][0], y: DROP37[k][1] + 2, r: 24, label: 'to take it', badge: [DROP37[k][0], DROP37[k][1] - 18], when: () => night5() && e37().run === k && !e37().got,
   act() { const e = e37(); e.got = 1; v17Audio('crate'); questSync(); saveGame('r2-got'); say(k === 1 ? 'A bottle, wrapped. Nobody leaves a bottle on a step by accident.' : 'A twist of seed. And under it, a jar of plums. You know that jar.', 3.4); }});
-function kind37() { const e = e37(); e.looked = 1; KG37.ang = Math.atan2(hero.y - KIND37.y, hero.x - KIND37.x); KIND37.x = hero.x > 1625 ? 1560 : 1654; KIND37.y = 2794; KIND37.face = hero.x > KIND37.x ? 1 : -1; KG37.ang = Math.atan2((hero.y - KIND37.y) / .8, hero.x - KIND37.x); const a0 = KG37.ang, a1 = -Math.PI / 2 + (KIND37.face > 0 ? -.7 : .7); hero.moving = false;
+function kind37() { const e = e37(); e.looked = 1; KG37.ang = Math.atan2(hero.y - KIND37.y, hero.x - KIND37.x); KIND37.x = hero.x > 1580 ? hero.x - 54 : 1646; KIND37.y = 2784; KIND37.face = hero.x > KIND37.x ? 1 : -1; KG37.ang = Math.atan2((hero.y - KIND37.y) / .8, hero.x - KIND37.x); const a0 = KG37.ang, a1 = -Math.PI / 2 + (KIND37.face > 0 ? -.7 : .7); hero.moving = false;
   runCut([{at: 0, fn: () => { v17Audio('hum'); KG37.det = .9; }}, {at: 1.9, fn: () => { KG37.det = 0; }}, {at: 2.1, dur: 1.5, during: k => { let d = a1 - a0; while (d > Math.PI) d -= 6.2832; while (d < -Math.PI) d += 6.2832; KG37.ang = a0 + d * k * k * (3 - 2 * k); KIND37.face = Math.cos(KG37.ang) >= 0 ? 1 : -1; cone37(KG37, 78); }},
     {at: 4, fn: () => { e.looked = 2; saveGame('r2-kind'); questSync(); }}]); }
 function deliver37() { const e = e37(), r = e.run; e.got = 0; e.run = r + 1; e.miss = 0; v17Audio('crate');
@@ -113,7 +113,7 @@ function loafPx37(x, y) { ['...oooooo...', '.ooLLLLLLoo.', 'oLLbLLbLLbDo', 'oLbb
 const hood37 = () => night5() && scene === 'wild';
 { const p0 = n18Pool; n18Pool = function (x, y, R, k, cool) { if (R === 48 && x === hero.x && hood37()) return p0(x, y, 30, k * .75, cool); return p0(x, y, R, k, cool); }; }
 { const dh0 = drawHero; drawHero = function (sheets, a, b, t, warm) { const s = S17(), h = hood37(), l = s.lamp; let r; if (h) s.lamp = 'coat'; try { r = dh0(sheets, a, b, t, warm); } finally { if (h) s.lamp = l; }
-    if (h && !hero.down) { g.fillStyle = 'rgba(255,190,90,.9)'; if (hero.dir !== 1) g.fillRect(Math.round(hero.x), Math.round(hero.y) - 10, 1, 2); if (e37().got) k37Draw('parcel37_' + Math.min(2, e37().run), hero.x, hero.y - 7 - (hero.moving ? Math.floor(hero.walk) % 2 : 0), a, b, t); }
+    if (h && !hero.down) { g.fillStyle = 'rgba(255,190,90,.9)'; if (hero.dir !== 1) g.fillRect(Math.round(hero.x), Math.round(hero.y) - 10, 1, 2); if (e37().got && !UP37.has(hero.dir)) k37Draw('parcel37_' + Math.min(2, e37().run), hero.x, hero.y - 7 - (hero.moving ? Math.floor(hero.walk) % 2 : 0), a, b, t); }
     return r; }; }
 // the square and the hill path are busy with lamps on the night: the way in is the wall, the way out is the wall
 for (const d of SCENES.wild.doors) if (d.to === 'haven') { const g0 = d.gate; d.gate = function () { const why = g0 && g0.call(this); if (why) return why; return ep5On() ? 'Two of them on the square, talking, with their lamps up. Not that way.' : null; }; }
@@ -129,7 +129,7 @@ function ep5Step37(dt) { const e = e37(); if (!e.done4) return;
     if (e.got && hero.y > 2866 && Math.hypot(hero.x - CAMP37.x, (hero.y - CAMP37.y) * 1.2) < 58) return deliver37(); } }
 function quest5_37() { const e = e37(); if (!e.shut) return 'Back up to the gate. Ask again.'; if (e.dawn) return 'There\'s something in the gap.';
   if (!e.night) return !e.met || !Object.keys(e.met).length ? 'Smoke, along the wall, east of the gate.' : metAll5() ? 'Sit with them till it\'s dark.' : 'Hear them all out.';
-  if (e.got) return inside5() ? 'Back out through the gap.' : 'To the fire.';
+  if (e.got) return (scene === 'haven' || inHavenW(hero.x, hero.y)) ? 'Back out through the gap.' : 'To the fire.';
   return ['Through the gap. The cart by the bottom cottages.', 'Through the gap. A bottle on a step, in the lane.', 'Through the gap. Seed, under the big tree.'][Math.min(2, e.run || 0)]; }
 window.__kr2 = {ev: s => eval(s)};
 // the square's own night was a shade deeper than the ward's round it, so the join showed: lift it to match

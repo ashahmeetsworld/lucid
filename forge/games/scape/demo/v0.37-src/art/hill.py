@@ -236,7 +236,7 @@ def h_seventh(ax, yb, stage=0):
     """The seventh house. stage 0 shut up and tidy · 1 the crack has reached it: split wall, the sign's paint coming away · 2 boarded."""
     def ex(cv, G):
         fam_board(cv, ax - 29, yb - 40, 'bird', 'painted' if stage else 'blank')
-        if stage: crackline(cv, [(ax - 12, yb - 1), (ax - 9, yb - 10), (ax - 13, yb - 18), (ax - 7, yb - 27), (ax - 11, yb - 36), (ax - 5, yb - 46), (ax - 8, yb - 56), (ax - 3, yb - 66)])
+        if stage: crackline(cv, [(ax - 12, yb - 1), (ax - 9, yb - 10), (ax - 13, yb - 18), (ax - 7, yb - 27), (ax - 11, yb - 36), (ax - 5, yb - 46), (ax - 8, yb - 56), (ax - 3, yb - 66)], 5); crackline(cv, [(ax - 13, yb - 18), (ax - 20, yb - 24), (ax - 24, yb - 22)], 2); crackline(cv, [(ax - 11, yb - 36), (ax - 2, yb - 40), (ax + 3, yb - 38)], 2); crackline(cv, [(ax - 5, yb - 46), (ax - 14, yb - 53)], 2)
         if stage == 2: boards(cv, ax - 2, yb - 27, 14, 26, 3); boards(cv, ax + 17, yb - 34, 11, 12, 5)
         if stage == 1:
             for (a, b) in ((-15, 1), (-9, 2), (-6, 1), (-17, 3)): cv.rect(ax + a, yb + b, ax + a + 2, yb + b + 1, 'CR2'); cv.hl(ax + a, ax + a + 2, yb + b + 2, 'OL')
