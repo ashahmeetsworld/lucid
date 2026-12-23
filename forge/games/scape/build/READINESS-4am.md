@@ -30,7 +30,7 @@ The ONE file every build run reads in full before anything else. It replaces "re
 | Workflow lessons | forge/studio/PLAYBOOK.md (all games) | How we work; general lessons go here too (Fatal Frenzy reads it). |
 
 ## 3 · Milestones, in priority order (stop wherever usage ends; each is shippable alone)
-Rule: FEWER, BETTER. A finished, 7.5+ room beats three 6s. If usage is short, do M1 only.
+Rule: FEWER, BETTER inside each piece. A finished 7.5+ piece beats three 6s. Never start a piece that can't finish.
 
 **M1 · Smell room 2 = the MINI-BOSS ROOM (the reek, a mini-boss fight with a health bar)**
 - His key rooms (23 Dec 7:39pm): first room, mini-boss room, boss room, each playable on its own. D3 has two mini-bosses (his 19 Dec); this is the first. Mini-boss = health bar, 2-3 attacks, teaches one piece of the dungeon's rule, can be brute-forced.
@@ -51,11 +51,22 @@ Rule: FEWER, BETTER. A finished, 7.5+ room beats three 6s. If usage is short, do
 - Locks: see BRIEF-entrance-room1.md v1.1 (scape/dungeon/d2-hearing/). Skull-flames light the scene but pull you toward the shadows.
 - PLACE refs: d2-notes-3-walkway-CLOSEST-TO-MINE.png, pins n52 + n71. Craft only: d2-notes-1-crypt.
 
-WAITING FOR ASHAH (size card sent 24 Dec ~3am): port + tunnels, Haven 1, Kindlewick, episode gaps.
-- If he picked "Keep all of Act 1": after M3, continue in this order with the same loop, each piece needing its PLACE refs named on its board before it starts.
-- If he picked "Smaller" OR HAS NOT ANSWERED: run M1-M3 only and record these as WAITING FOR ASHAH in PROGRESS.md. Silence is NOT a yes to dropping them; it only means they wait for his word.
+HIS CALL (size card, 24 Dec 2:48am): "Keep all of Act 1 in the order". After M3, continue down this list with the same loop, shipping each piece. Stop at the usage limit (hard stop below).
 
+**M4 · Port + smugglers' tunnels**
+- Locks: an outlander cove where nobody's from here and nobody asks for papers; no rot (no old wounds, salt of the earth); "outlanders look after their own". Tunnels = the old fire masters' roads (shrine > sea), buried under Kindlewick, reached by a cellar hatch in a building the witch has access to; they must feel truly secret and believable. The false name exists on paper only, for the crossing.
+- PLACE refs: pins n02 (canals), n44 (warm pier), n55 (tall ship at a stone quay), n75 (stilt houses), n53, all in refs-all/. Bar from 13 Dec: canal density, a warm pier, a big ship ("plaza next to a pond" = fail).
+- Done = reads as a cove port at outlands zoom; the tunnel reads as old fire-master stonework, not a sewer.
 
+**M5 · Haven 1 expansion** (PRESERVE the existing build and expand it around the tree)
+- Locks: gates open onto the MARKET district (koi ponds, town hall); climb to the RESIDENTIAL district with the sacred TREE as centrepiece (names carved like lovers carve trees, oldest low and wide, newest high, a sawn-off limb). Six founding families with painted signboards; 2-3 empty houses keep faded boards. Roots break through the wall on the market side = where outlanders camp and the boy sleeps.
+- PLACE refs: the existing first haven (the bar his art is judged by) + /mnt/project-files/scape/qa/haven-refs/. Castle walls were flagged as bad: lift them to the haven's standard.
+
+**M6 · Kindlewick reorganise** (keep its style)
+- Locks: K-zone parable/learns/principle (memory scape-notes-doc 23 Dec 11:35am-5:30pm); moths in the light; the Lantern Stage and dusk bell; the dome legend and star; welcomes everyone and sees no one.
+- PLACE refs: refs-all/kindlewick-his-13dec/ (his own pictures) + art/kindlewick-v4/ (the current look).
+
+**M7 · Episode gaps:** only where an episode's parable/learns/principle and A/B/moment are LOCKED in memory. Anything not locked = list it for him, don't invent it (co-create rule).
 ## 3b · From the full read of the beats book, deck and play notes (24 Dec 3:05am)
 Applies to all three pieces:
 - No lock-and-key walls. No quick-time events. The crew always follows (beats p9).
