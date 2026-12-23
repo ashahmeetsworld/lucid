@@ -2,7 +2,7 @@
 // He asks after her; everyone is kind and nobody has seen her. A crack opens under the pond while he's in town, runs ahead of him down
 // the lane, splits a step, passes the great tree's sawn-off limb and stops at an empty house with a painted-over sign. The families
 // board it up and say it's nothing. Whose house it was stays open. Replaces the old visiting hour (k32) from the gate onward.
-// State, in the save: S17().e37 = {told, asks:{id:1}, crack:0..5, koi:0..3, cl:px, split, seen, board, done4, ...ep 5's own}
+// State, in the save: S17().v37 = {told, asks:{id:1}, crack:0..5, koi:0..3, cl:px, split, seen, board, done4, ...ep 5's own}
 //   crack 1 = the first tremor · 2 = the pond is dry · 3 = the crack is running · 4 = it has reached the house · 5 = the wall is down
 // ===============================================================================================================================
 const act37 = () => { const s = S17(); return m2On() && !story.ranger && !s.vouched && !E32().paid && !e37().done5; };       // eps 4 and 5
@@ -135,6 +135,7 @@ function end4_37() { const e = e37(); if (e.crack === 5) return; V37b.busy = tru
     if (ep4On()) { if (hour > 17 && !e.board) hour = 17; if (e.board && hour > 18.8) hour = 18.8; if (hour < 5.2) hour = 5.2;      // the day waits for him
       if (V37b.carry >= 0 && scene !== 'haven') { if (e.fish) e.fish[V37b.carry] = 0; V37b.carry = -1; }
       if (e.crack === 2 && V37b.carry < 0 && e.fish && calm37()) e.fish.forEach((k, i) => { if (k === 1) e.fish[i] = 0; });               // a save made mid-carry puts the fish back
+      if (!e.told && calm37() && scene === 'wild' && Math.hypot(hero.x - GATE17.x, hero.y - GATE17.y - 40) < 80) return told37();       // also picks up a save made in the old visiting hour
       crk37Step(dt);
       if (e.board && !V37b.busy && calm37() && scene === 'wild' && hero.y > GATE17.y + 24 && hero.y < 3100) end4_37(); }
     ep5Step37(dt); }; }
@@ -148,7 +149,14 @@ function end4_37() { const e = e37(); if (e.crack === 5) return; V37b.busy = tru
 
 // ---- the old visiting-hour people stay home until their own episodes are rebuilt
 function hush37(f, fn) { const w0 = f.when; f.when = () => fn() && (!w0 || w0()); for (const q of INTERACT[f.scene]) if (typeof q.x === 'function' && Math.abs(q.x() - f.x) < .01 && Math.abs(q.y() - f.y) < 41 && q.label === 'to talk') { const q0 = q.when; q.when = () => fn() && (!q0 || q0()); } }
-hush37(btn32, () => !m2On());
+// the button woman: in the square while he's asking round, tray on its strap. She knew her by her hands (ep 9 comes back to this)
+btn32.when = () => ep4On(); btn32.y = 350;
+for (const q of INTERACT.haven) if (typeof q.x === 'function' && Math.abs(q.x() - btn32.x) < .01 && q.label === 'to talk') { q.when = () => ep4On(); q.act = () => { const e = e37(); btn32.hop = .2;
+  if ((e.crack || 0) === 2) return say2([['btn32', 'Mind your sleeves, love. Fish are wetter than they look.']]);
+  if ((e.crack || 0) >= 3) return say2([['btn32', ['You can\'t darn that. I\'ve looked.', 'They\'ll cover it up. They\'re very good at covering up. You should see their elbows.'][btn32.line++ % 2]]]);
+  if (e.hands) return say2([['btn32', ['Cold hands, too. She has cold hands.', 'Buttons. String. Needles. Two for one, if it\'s you.'][btn32.line++ % 2]]]);
+  say2([['btn32', 'You. Come here a minute. Give us your hands.'], ['boy', 'She turns them over. Her thumbs are cold and very strong.'], ['btn32', 'You\'ve got her hands.'], ['boy', 'You know her? Has she been in?'], ['btn32', 'Not this week. I\'d have felt it. Every month I sell her the same brown button, and every month she says it\'s the wrong brown.'], ['btn32', 'You tell her I\'ve got the right one now.']],
+    () => { e.hands = 1; e.asks = e.asks || {}; e.asks.btn = 1; const k = asks37(); questSync(); saveGame('r2-ask'); if (k === 1) shake37(); else if (k >= 3 && (e.crack || 0) < 2) drain37(); }); }; }
 for (const [f, id, L] of [[mm32, 'mm32', ['She buys my honey. She hasn\'t been down for it. That\'s not like her.', 'Bees are cross. Something under the ground woke them up.']], [nm32, 'nm32', ['Evening. Sit if you want. Don\'t if you don\'t.', 'Ground shook. Hen hasn\'t laid since. She\'s taking it personally.']]])
   act1Of(f, () => m2On() && !E32().sick && (act37() || e37().done5) ? () => say2([[id, e37().done5 ? (id === 'mm32' ? ['She always came the long way round, your gran. By the old highway, past the bus stop. Never said why.', 'I found a jar on my step. Nobody\'s owned up to it. I haven\'t asked very hard.'] : ['Evening. Somebody left a parcel on my chair. I\'m not saying anything about it.', 'Sit. The fire\'s for sitting at.'])[f.line++ % 2] : L[f.line++ % 2]]]) : null);
 

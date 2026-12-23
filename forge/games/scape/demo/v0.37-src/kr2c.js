@@ -4,7 +4,7 @@
 // He's the only one who fits through the gap. After dark: three runs past the lantern guards, each a little deeper. The trader who deals
 // off the books looks twice at his lamp. On the last run a guard sees him and turns his lantern away. In the morning there's a loaf in
 // the gap that he didn't carry. (DRAFT parable: a gift carried in the dark. Payoff of the lamp's mark is ep 8.)
-// State in S17().e37: shut, met:{id:1}, night, run 0..3, got 0|1, looked 0..2, dawn, done5
+// State in S17().v37: shut, met:{id:1}, night, run 0..3, got 0|1, looked 0..2, dawn, done5
 // ===============================================================================================================================
 const ep5On = () => act37() && !!e37().done4;
 const CAMP37 = {x: 1528, y: 2920}, FOLK5 = {}, IN37 = {x: 1609, y: 2830}, OUT37 = {x: 1609, y: 2890};
@@ -27,7 +27,7 @@ const N5 = {
     more: ['He coughs all night. I only know because I\'m up listening.', 'Forty years of honey, and not once have they asked me to sit down.']},
   bus: {f: ['nb37c', CAMP37.x + 56, CAMP37.y + 12, 7, false, -1], first: [['nb37c', 'Oh, it\'s you. Sit, sit. I\'ve a row dug and nothing to put in it. Seed day was today.'], ['nb37c', 'They think we brought it. The crack. As if you could carry one in a bag.'], ['nb37c', 'They\'re not bad people. They sent out a blanket. They just sent it out through the bars.']],
     more: ['If it\'s not in the ground by the weekend, that\'s the tomatoes gone.', 'No word of her? No. I leave a plate out, you know. In case.']}};
-Object.assign(ROLES, {nb37a: 'The man from the car', nb37b: 'The bee man', nb37c: 'The bus woman', trader37: 'Trader', g37a: 'Guard', g37b: 'Guard', g37c: 'Guard'});
+Object.assign(ROLES, {btn32: 'Button seller', nb37a: 'The man from the car', nb37b: 'The bee man', nb37c: 'The bus woman', trader37: 'Trader', g37a: 'Guard', g37b: 'Guard', g37c: 'Guard'});
 const metAll5 = () => { const m = e37().met || {}; return !!(m.scav && m.bee && m.bus); };
 for (const k in N5) { const N = N5[k], [id, x, y, row, two, face] = N.f; const f = (N.sheet3 ? npc32(id, 'wild', x, y, row, () => ep5On() && !e37().dawn, () => nb37Talk(k), {face}) : npc17(id, 'wild', x, y, row, two, () => ep5On() && !e37().dawn, () => nb37Talk(k), {face})); FOLK5[k] = f; }
 function nb37Talk(k) { const e = e37(), N = N5[k], f = FOLK5[k], id = N.f[0]; e.met = e.met || {}; if (!e.shut) e.shut = 1;
@@ -59,7 +59,7 @@ function sees37(q, len) { const dx = hero.x - q.f.x, dy = (hero.y - 2 - q.f.y) /
   for (let r = 14; r < d - 8; r += 6) if (solid37(q.f.x + (hero.x - q.f.x) * r / d, q.f.y - 2 + (hero.y - q.f.y) * r / d)) return false; return true; }
 function guards37Step(dt) { const e = e37(); if (!night5() || scene !== 'wild') return; const len = SEE37.len * ((e.miss || 0) >= 2 ? .78 : 1), stop = !!cut || !!convo;
   for (const q of G37) { if (!q.f.when()) continue;
-    if (!stop) { const T = q.to ? q.b : q.a, dx = T[0] - q.f.x; if (q.hold > 0) { q.hold -= dt; const want = q.to ? 0 : Math.PI; if (q.hold < 1.1) q.ang += (want - q.ang) * Math.min(1, dt * 4.5); if (q.hold <= 0) q.ang = want; }
+    if (!stop) { const T = q.to ? (q.run === 0 && e.run === 2 ? [1490, 2788] : q.b) : q.a, dx = T[0] - q.f.x; if (q.hold > 0) { q.hold -= dt; const want = q.to ? 0 : Math.PI; if (q.hold < 1.1) q.ang += (want - q.ang) * Math.min(1, dt * 4.5); if (q.hold <= 0) q.ang = want; }
       else if (Math.abs(dx) < 1.5) { q.to = q.to ? 0 : 1; q.hold = (e.miss || 0) >= 2 ? 2.8 : 2; } else { const m = Math.sign(dx) * q.sp * dt; q.f.x += m; q.ang = (dx > 0 ? 0 : Math.PI) + Math.sin(anim * 1.3) * .16; } q.f.face = Math.cos(q.ang) >= 0 ? 1 : -1; }
     cone37(q, len);
     if (stop || !inside5()) { q.det = 0; continue; }
@@ -78,12 +78,13 @@ const TR37 = {x: 1296, y: 2792}, trader37 = npc17('trader37', 'wild', TR37.x, TR
 const DROP37 = [null, [1296, 2505], [1566, 2385]];
 function trader37Talk() { const e = e37();
   if (e.run > 0 || e.got) return say2([['trader37', ['Go on. I was never here. Nor were you.', 'Keep it covered up, that light. I mean it kindly.'][trader37.line++ % 2]]]);
+  if (e.lampmark) return say2([['trader37', 'They put it back? Course they did. They\'re very tidy.'], ['trader37', 'Here. It fell off again.']], () => { e.got = 1; v17Audio('crate'); questSync(); saveGame('r2-got'); });
   say2([['trader37', 'We\'re shut.'], ['trader37', '...You\'re small. You came through the wall.'], ['boy', 'It\'s for the man at the car. He only wants a plain one.'], ['trader37', 'They all only want a plain one. Here. It fell off the back. I didn\'t see where it went.'],
     ['trader37', 'What have you got under your coat, that\'s glowing?'], ['boy', 'You show it. The trader looks at the lamp. Then looks again, at the underneath.'], ['trader37', 'Where did you get that?'], ['boy', 'It\'s my gran\'s.'], ['trader37', '...Nobody round here made that. That\'s from over the mountain, that is.'], ['trader37', 'Put it away. Off you go. There\'ll be a bottle on a step in the lane, if somebody was to be passing.']],
     () => { e.got = 1; e.lampmark = 1; v17Audio('crate'); questSync(); saveGame('r2-got'); }); }
 for (const k of [1, 2]) INTERACT.wild.push({x: DROP37[k][0], y: DROP37[k][1] + 2, r: 24, label: 'to take it', badge: [DROP37[k][0], DROP37[k][1] - 18], when: () => night5() && e37().run === k && !e37().got,
   act() { const e = e37(); e.got = 1; v17Audio('crate'); questSync(); saveGame('r2-got'); say(k === 1 ? 'A bottle, wrapped. Nobody leaves a bottle on a step by accident.' : 'A twist of seed. And under it, a jar of plums. You know that jar.', 3.4); }});
-function kind37() { const e = e37(); e.looked = 1; KG37.ang = Math.atan2(hero.y - KIND37.y, hero.x - KIND37.x); KIND37.x = hero.x > 1625 ? 1566 : 1656; KIND37.face = hero.x > KIND37.x ? 1 : -1; KG37.ang = Math.atan2((hero.y - KIND37.y) / .8, hero.x - KIND37.x); const a0 = KG37.ang, a1 = -Math.PI / 2 + (KIND37.face > 0 ? -.7 : .7); hero.moving = false;
+function kind37() { const e = e37(); e.looked = 1; KG37.ang = Math.atan2(hero.y - KIND37.y, hero.x - KIND37.x); KIND37.x = hero.x > 1625 ? 1560 : 1654; KIND37.y = 2794; KIND37.face = hero.x > KIND37.x ? 1 : -1; KG37.ang = Math.atan2((hero.y - KIND37.y) / .8, hero.x - KIND37.x); const a0 = KG37.ang, a1 = -Math.PI / 2 + (KIND37.face > 0 ? -.7 : .7); hero.moving = false;
   runCut([{at: 0, fn: () => { v17Audio('hum'); KG37.det = .9; }}, {at: 1.9, fn: () => { KG37.det = 0; }}, {at: 2.1, dur: 1.5, during: k => { let d = a1 - a0; while (d > Math.PI) d -= 6.2832; while (d < -Math.PI) d += 6.2832; KG37.ang = a0 + d * k * k * (3 - 2 * k); KIND37.face = Math.cos(KG37.ang) >= 0 ? 1 : -1; cone37(KG37, 78); }},
     {at: 4, fn: () => { e.looked = 2; saveGame('r2-kind'); questSync(); }}]); }
 function deliver37() { const e = e37(), r = e.run; e.got = 0; e.run = r + 1; e.miss = 0; v17Audio('crate');
@@ -124,7 +125,7 @@ function ep5Step37(dt) { const e = e37(); if (!e.done4) return;
   if (scene !== 'wild') return;
   if (!e.shut && calm37() && Math.hypot(hero.x - GATE17.x, hero.y - GATE17.y - 40) < 70) return shut37();
   guards37Step(dt); if (!calm37()) return;
-  if (night5()) { if (e.got && e.run === 2 && !e.looked && inside5() && hero.y > 2730 && hero.x > 1500) return kind37();
+  if (night5()) { if (e.got && e.run === 2 && !e.looked && inside5() && hero.y > 2792 && Math.abs(hero.x - GAP37.x) < 74) return kind37();
     if (e.got && hero.y > 2866 && Math.hypot(hero.x - CAMP37.x, (hero.y - CAMP37.y) * 1.2) < 58) return deliver37(); } }
 function quest5_37() { const e = e37(); if (!e.shut) return 'Back up to the gate. Ask again.'; if (e.dawn) return 'There\'s something in the gap.';
   if (!e.night) return !e.met || !Object.keys(e.met).length ? 'Smoke, along the wall, east of the gate.' : metAll5() ? 'Sit with them till it\'s dark.' : 'Hear them all out.';
@@ -133,3 +134,11 @@ function quest5_37() { const e = e37(); if (!e.shut) return 'Back up to the gate
 window.__kr2 = {ev: s => eval(s)};
 // the square's own night was a shade deeper than the ward's round it, so the join showed: lift it to match
 haven37Over = (a, b, t, n) => { if (n < .3) return; const k = Math.min(1, (n - .3) / .5); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgb(${Math.round(11 * k)},${Math.round(16 * k)},${Math.round(8 * k)})`; g.fillRect(0, 0, 640, 600); g.restore(); };
+// nobody minds a stall at ten at night
+{ const dn0 = drawNpc; drawNpc = function (q, a, b, t) { if (night5()) return; return dn0(q, a, b, t); }; }
+// ---- the bed at the ranch, once she's gone: he gets in, lies awake, and gets straight out again. Nothing asks him to.
+INTERACT.house.push({x: 262, y: 118, r: 22, label: 'to lie down', badge: [276, 70], when: () => m2On() && !sleepOK13(),
+  act() { const hx = hero.x, hy = hero.y; V37b.bed = ((V37b.bed || 0) + 1); runCut([{at: 0, dur: .35, during: k => { hero.z = Math.sin(k * Math.PI) * 9; hero.x = hx + (276 - hx) * k; hero.y = hy + (89 - hy) * k; hero.dir = 0; }}, {at: .4, fn: () => { hero.z = 0; v17Audio('dust'); }},
+    {at: .6, dur: .8, during: k => { cardDim = k * .62; }}, {at: 1.6, fn: () => { say(['You lie on top of the covers with your boots on. The house ticks.', 'The other pillow\'s still flat on one side.', 'You count the boards in the ceiling. There are the same number as before.'][(V37b.bed - 1) % 3], 3); }},
+    {at: 4.4, dur: .6, during: k => { cardDim = .62 * (1 - k); }}, {at: 5, dur: .35, during: k => { hero.z = Math.sin(k * Math.PI) * 9; hero.x = 276 + (hx - 276) * k; hero.y = 89 + (hy - 89) * k; }}, {at: 5.4, fn: () => { hero.z = 0; hero.x = hx; hero.y = hy; cardDim = 0; }}]); }});
+for (const q of INTERACT.house) if (q.x === 262 && q.y === 118 && q.label === 'to look') { const w0 = q.when; q.when = () => !m2On() && w0(); }

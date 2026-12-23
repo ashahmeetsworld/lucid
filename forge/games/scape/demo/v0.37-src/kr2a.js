@@ -9,11 +9,11 @@ const HOUSES37 = [['h37_grey', 1290, 2262, 62, 22], ['h37_dust', 1370, 2260, 68,
 // the families' boards on the houses that were already there: the old hill's four homes and two on the south row
 const SIGNS37 = [['sun', 597 + 36, 2198 + 144], ['fish', 597 + 448, 2198 + 142], ['bell', 597 + 178, 2198 + 146], ['moon', 597 + 552, 2198 + 142]];
 const GAP37 = {x: 1609, y: 2858, hw: 17};
-const LAMPS37 = [[1442, 2388], [1652, 2388], [1250, 2292], [1700, 2496]];
+const LAMPS37 = [[1442, 2388], [1572, 2388], [1250, 2292], [1700, 2496]];
 // the wall over the roots: down from the end of ep 4 (seen), a way through while ep 5 runs (open), planked over by the town after that
-const gap37Seen = () => { const s = S17(); return !!(s.e37 && s.e37.crack >= 5) || !!(E32().paid) || !!s.vouched; };
-const gap37Open = () => { const s = S17(); return !!(s.e37 && s.e37.crack >= 5) && !s.e37.done5 && !E32().paid && !s.vouched; };
-function e37() { const s = S17(); return s.e37 || (s.e37 = {}); }
+const gap37Seen = () => { const s = S17(); return !!(s.v37 && s.v37.crack >= 5) || !!(E32().paid) || !!s.vouched; };
+const gap37Open = () => { const s = S17(); return !!(s.v37 && s.v37.crack >= 5) && !s.v37.done5 && !E32().paid && !s.vouched; };
+function e37() { const s = S17(); return s.v37 || (s.v37 = {}); }
 
 function k37Init() {
   if (K37.ready || !K37.img || typeof WL_READY === 'undefined' || !WL_READY || !WL_BUCK.size) return;
@@ -25,7 +25,8 @@ function k37Init() {
   const paved = (x, y) => { const i = x - HILL37.x, j = y - HILL37.y; return i >= 0 && j >= 0 && i < G[2] && j < G[3] && K37.G.data[(j * G[2] + i) * 4 + 3] > 0; };
   const inHouse = (x, y) => HOUSES37.some(([, hx, hy, w, d]) => x > hx - w / 2 - 8 && x < hx + w / 2 + d + 6 && y > hy - d - 14 && y < hy + 8);
   const camp = o => o.x > 1390 && o.x < 1690 && o.y > 2862 && o.y < 2965 && /^(boulder|rock|grass|bloom|bush|fern)/.test(o.s);
-  const drop = o => { if (camp(o)) return true; if (o.x < HILL37.x || o.x > 1757 || o.y < 2160 || o.y > 2520) return false; if (/^(shedx17|sack|pots|hw|htower|wall|lamppost|bench)/.test(o.s) && o.y < 2210) return false;
+  const beat37 = o => o.x > 1375 && o.x < 1580 && o.y > 2766 && o.y < 2822 && /^(boulder|rock)/.test(o.s);        // the night guard's line
+  const drop = o => { if (camp(o) || beat37(o)) return true; if (o.x < HILL37.x || o.x > 1757 || o.y < 2160 || o.y > 2520) return false; if (/^(shedx17|sack|pots|hw|htower|wall|lamppost|bench)/.test(o.s) && o.y < 2210) return false;
     if (/^boulder|^rock/.test(o.s)) return o.y > 2205; return o.y < 2492 && (paved(o.x, o.y) || paved(o.x, o.y - 3) || inHouse(o.x, o.y) || Math.hypot((o.x - HILL37.tree[0]) / 130, (o.y - HILL37.tree[1]) / 46) < 1 || (o.y > 2388 && o.y < 2414)); };
   const swap = o => (o.s === 'gatearch' && Math.abs(o.x - 919) < 4 && Math.abs(o.y - 2858) < 6) || (/^(banner|torch)$/.test(o.s) && Math.abs(o.x - 919) < 60 && Math.abs(o.y - 2858) < 8);
   for (const [k, b] of WL_BUCK) for (let i = b.length - 1; i >= 0; i--) { const o = b[i];
