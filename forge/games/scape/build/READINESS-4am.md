@@ -58,7 +58,7 @@ Dungeon pieces (R9), kept for reference:
 - Hearing mini-boss = the great skull-flame (draft; bell/choir pieces). Hearing boss = the great shadow that lives where the richest light seam was, seen only in pieces by skull-flame flares and tracked by sound. Phase 2 = false sounds with no ripple. The first swing ever = its final blow. ITS LOOK = HIS PICK (ask; if not picked by R9, draft it from the master sheet's kept shadow pieces and mark it DRAFT).
 
 ## 3b · From the full read of the beats book, deck and play notes (24 Dec 3:05am)
-Applies to all three pieces:
+Applies to every round:
 - No lock-and-key walls. No quick-time events. The crew always follows (beats p9).
 - Every dungeon needs its newest member to get through: the witch in D3, the Ranger in D2 (deck line 123).
 - Challenging, never confusing. Party and followers never stick, float over solids or get cut off. Test every interaction with real keys from every side (play notes).
@@ -85,7 +85,7 @@ Older text these pieces must NOT follow (the later locks win):
 8. **Save progress:** update PROGRESS.md + commit to forge after every piece (and every 20 minutes). A cut-off run loses at most one step.
 
 ## 5 · Usage plan (fail gracefully)
-- Priority = M1 > M2 > M3. Never start a piece that can't finish in the usage left: if under ~25% of the 5-hour window remains, finish/ship the current piece and stop.
+- Priority = play order R1 > R2 > ... > R9 (dungeons last), then pass 2 from R1. Never start a piece that can't finish in the usage left: if under ~25% of the 5-hour window remains, finish/ship the current piece and stop.
 - Cheapest checks first (screenshot at play zoom vs ref) before any long run. One reviewer pass per round, not several.
 - HARD STOP (his words, 23 Dec 5:55pm): "fail gracefully until u hit the 5 hour limit. if the limit resets do not continue aftrewards". When the limit is hit, stop. Nothing restarts automatically after a reset.
 - If usage cuts out mid-piece: PROGRESS.md says what's shipped and the next step. "Resume" means the next run ASHAH starts, never an automatic one.
