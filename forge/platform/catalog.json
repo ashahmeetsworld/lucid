@@ -158,6 +158,13 @@
           "size": 25274760,
           "sha256": "044209349d24c1820d843e4c972f9c63d9cc8e1172795f31f58bc3badc897689",
           "notes": "Act 1 v0.37: episodes 4 The cracks and 5 Shut out rebuilt, first haven's new hill and great tree, jump menu updated. Reviewer finish 6.5 / potential 8; crack and fish fixes after that not rescored."
+        },
+        {
+          "version": "0.38",
+          "path": "forge/platform/builds/scape/0.38/index.html",
+          "size": 25406207,
+          "sha256": "b0b223ee0952d810552be294975c38b52fb5fff26b878fc33795689d6026fab7",
+          "notes": "Valley episodes 6 to 8: roots cut, refused at the gate, the hill slips. New jump starts. Reviewer finish 6.5, potential 8.5 (last small fixes not re-scored)."
         }
       ],
       "release": "upcoming"
