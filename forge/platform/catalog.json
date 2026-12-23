@@ -144,6 +144,13 @@
           "size": 25096900,
           "sha256": "1a12e2912bd539f51903c60602f6e010638c9d508b5e5c15f3c3ba853984c51b",
           "notes": "Dungeon Mode: Hearing dungeon, the mine: entrance + room 1 (test). Reviewer: entrance 6.6, room 6.2"
+        },
+        {
+          "version": "0.36",
+          "path": "forge/platform/builds/scape/0.36/index.html",
+          "size": 25116694,
+          "sha256": "53fa58629cbfa08ba4aff48142a2cf4f989e2f7fc0d6dab9eb5f2b2baef42585",
+          "notes": "Act 1 pass 1, round 1: the ranch, eps 1-3. Grandma's lamp ritual, new haven errands, night walk home, stairs up to the haven fixed. Reviewer 6.5/10, potential 8."
         }
       ],
       "release": "upcoming"
