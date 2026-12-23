@@ -20,6 +20,7 @@ def cap(name, fn, W=420, H=340, ax=None, ay=None):
     gl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gp = gl.load()
     for (x, y), c in HV_NIGHT.items():
         if 0 <= x < W and 0 <= y < H: gp[x, y] = (hx3(c) if isinstance(c, str) else tuple(c)) + (255,)
+    if name.startswith(('h37_grey', 'h37_dust', 'h37_seventh')): gl = Image.new('RGBA', (W, H), (0, 0, 0, 0))   # nobody home
     HV_NIGHT.clear()
     bb = base.getbbox(); KIT[name] = (base.crop(bb), ax - bb[0], ay - bb[1], gl.crop(bb) if gl.getbbox() else None)
 
@@ -137,10 +138,10 @@ def great_tree(ax, ay):
                     for q in range(sx): P(x + i * sx + q, y + j, cut)
                     P(x + i * sx + sx - 1, y + j + 1, lip) if (j + 1 >= len(rows) or rows[j + 1][i] not in ch) else None
     A = lambda f: [r.replace('o', 'Y') if f in ('sun', 'wheel') else r for r in FAM[f][1]]
-    carve(A('wheel'), ax - 34, ay - 13, 3, BK[1], BK[6], sy=2); carve(A('sun'), ax - 4, ay - 13, 3, BK[1], BK[5], sy=2)
-    carve(A('fish'), ax - 24, ay - 31, 2, BK[0], BK[6], sy=2); carve(A('bell'), ax - 4, ay - 32, 2, BK[0], BK[6], sy=2)
+    carve(A('wheel'), ax - 34, ay - 13, 3, BK[2], BK[5], sy=2); carve(A('sun'), ax - 2, ay - 12, 3, BK[2], BK[4], sy=2)
+    carve(A('fish'), ax - 25, ay - 32, 2, 'b98a50', BK[1], sy=2); carve(A('bell'), ax - 3, ay - 36, 2, 'b98a50', BK[1], sy=2)
     carve(A('moon'), ax - 24, ay - 46, 1, 'e2c48a', BK[1]); carve(A('leaf'), ax - 12, ay - 49, 1, 'ecd09a', BK[1])
-    for (nx, ny, n, c) in ((-25, -37, 8, 'c79c5e'), (-13, -39, 11, 'c79c5e'), (-22, -56, 7, 'f2dcac'), (-10, -58, 9, 'f2dcac'), (-24, -61, 5, 'f2dcac'), (2, -52, 6, 'f2dcac'), (3, -45, 8, 'e2c48a'), (-14, -64, 6, 'fff0c8'), (-4, -65, 5, 'fff0c8')):
+    for (nx, ny, n, c) in ((-25, -37, 8, 'c79c5e'), (-14, -40, 8, 'c79c5e'), (-22, -56, 7, 'f2dcac'), (-10, -58, 9, 'f2dcac'), (-24, -61, 5, 'f2dcac'), (2, -50, 6, 'f2dcac'), (3, -44, 8, 'e2c48a'), (-14, -64, 6, 'fff0c8'), (-4, -65, 5, 'fff0c8')):
         for i in range(n):                                                    # names: little rows of cut strokes
             if i % 3 == 2: continue
             P(ax + nx + i, ay + ny, c); P(ax + nx + i, ay + ny + (1 if i % 2 else 2), c); P(ax + nx + i, ay + ny + 3, BK[1])
