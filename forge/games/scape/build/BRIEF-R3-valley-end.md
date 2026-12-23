@@ -5,9 +5,17 @@ Read first:
 - READINESS-4am.md
 - CALIBRATION.md: apply the R1 + R2 lessons
 - PROGRESS.md
-- story-beats-v0.18.md "The new Act 1", valley pages (eps 4-8)
+- story-beats-v0.18.1.md "The new Act 1", valley pages (eps 4-8)
 - memory scape-notes-doc.md in full (20 Dec 12:17am - 22 Dec 3:11am valley locks; 24 Dec 3:12am episode locks)
 Then run check_fresh.py <notes time> valley haven1.
+
+FROM R2 (24 Dec, v0.37 live), READ BEFORE BUILDING
+- Weld on 0.37, not older. State = S17().v37 through e37() (S17().e37 belongs to old ep 11, never use it).
+- Ep 5 ends with done5 = 1 and also sets the old paid flags, so the OLD ep 6 (night bus) starts after it. R3 replaces that start: hook ep 6 to e37().done5 and retire the night bus the way kr2c.js retires the visiting-hour content.
+- Where things stand: gap by the gatehouse planked shut; camp under the roots outside the wall (scavenger, bee man, bus woman), its fire is a light rest spot; seventh house boarded; crack runs pond > lane > stair > tree > house and stays drawn.
+- Already planted (DRAFT): the trader looked twice at the lamp's over-the-mountain mark (pays off in ep 8); her plum jar and the honeycomb are in his bag; one guard turned his lantern away.
+- Lessons: (1) anything that crosses the join between the square and the lane (wild x 1237) is checked from both sides, day and night, before review 1. (2) Every key moment must read with captions off. (3) Hand-overs are SEEN: the thing changes hands, somebody moves. (4) Test the odd route: other path, standing still, caught while carrying.
+- Test scripts to copy: forge/games/scape/demo/v0.37-src/qa/ (drv.js, run.sh, init.txt + the step files).
 
 PASS 1 BAR: no bug or break that ruins progression (no inaccessible areas, soft-locks, stuck followers or dead triggers). Minor polish waits for pass 2.
 
@@ -23,6 +31,6 @@ ALSO
 - Jump menu entries for eps 6-8 at their natural starts; saves load.
 - Real-key play from the start of ep 6 to the valley exit.
 - Glitch check; reviewer at play zoom vs the refs.
-- CALIBRATION line; ship to Catalyst with the honest score (weld on 0.35.5+).
+- CALIBRATION line; ship to Catalyst with the honest score (weld on 0.37).
 - PROGRESS NEXT = R4; commit (never main).
 - Report: version, what changed, screenshot, score, time, one lesson, DRAFT list. No dialogue shown.

@@ -592,3 +592,13 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Tested with real keys in overlapping stretches, not one unbroken run; the last enemies in the spirit wood and at the dam were cleared by the test, not by keys. Day 1 from New Game was replayed on the shipped file. Nobody has listened to the sound.
 - Weak: putting the lamp down after the loss happens off screen; the lamp is hard to see in tall grass facing right.
 - Source: games/scape/demo/v0.36-src/ (kr1.js, weld.py, qa/). Next = round 2 (games/scape/build/BRIEF-R2-valley-haven1.md).
+
+## 24 Dec 2026, 4:59am to 6:29am AEDT · Act 1 pass 1, round 2: valley eps 4-5 + first haven's hill, v0.37 LIVE
+- New: a second hill in the first haven (great tree, family signs, five houses, the empty seventh house), a new gatehouse and roots through the wall. Episode 4 "The cracks" and episode 5 "Shut out" replace the old episodes 4 and 5. The old visiting-hour content is retired.
+- Story-beat menu: four new starts. Saves, Continue and Dungeon Mode checked.
+- Reviewer: finish 5.9, 6.2, then 6.5; potential 8. Two fixes after that (crack under the square's trees, the carried fish) not rescored.
+- Tested with real keys in stages from saves, not one unbroken run. Sound and phone size not tested. No script errors.
+- Weak: camp hand-overs are mostly text; the first tremor is easy to miss.
+- DRAFT for him: what the three night runs carry, the guard who looks away, the morning after, the camp trio, the trader spotting the lamp mark.
+- Learned: anything crossing a map join gets checked from both sides, day and night, before the first review. Changed: CALIBRATION, the round 3 brief.
+- Beats book v0.18.1 (eps 4-5 as built). Source: games/scape/demo/v0.37-src/. Next = round 3 (games/scape/build/BRIEF-R3-valley-end.md).

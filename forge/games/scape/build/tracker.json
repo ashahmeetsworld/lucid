@@ -1,14 +1,18 @@
 {
- "updated": "24 Dec 4:59am Melbourne time",
- "now": "Between rounds · R1 is live, R2 starts next",
+ "updated": "24 Dec 6:33am Melbourne time",
+ "now": "Round 2 is live (v0.37). Next up: round 3, valley episodes 6 to 8",
  "now_steps": [
   [
    "done",
-   "R1 shipped to Catalyst as v0.36"
+   "Episodes 4 and 5 and the haven's new hill shipped"
   ],
   [
-   "todo",
-   "R2 starts: valley eps 4-5 + Haven 1"
+   "done",
+   "Story beats book updated to v0.18.1"
+  ],
+  [
+   "done",
+   "Lessons written into the round 3 brief"
   ]
  ],
  "done": [
@@ -41,10 +45,14 @@
    "R1 · Ranch, episodes 1-3",
    "0.36",
    "review 6.5, potential 8"
+  ],
+  [
+   "R2 · Valley, episodes 4-5 + first haven's new hill",
+   "0.37",
+   "review 6.5, potential 8"
   ]
  ],
  "next": [
-  "R2 · Valley eps 4-5 + Haven 1 expansion",
   "R3 · Valley eps 6-8",
   "R4 · Cliff eps 9-11",
   "R5 · Cliff eps 12-13",
