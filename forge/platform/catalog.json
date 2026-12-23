@@ -137,6 +137,13 @@
           "size": 23341467,
           "sha256": "858326e01a72f1701ae02fa4cfc6c5a0b9990b2baca294d35f515f426dde0553",
           "notes": "Act 1 v0.35.4: Dungeon Mode gains a Dungeons list; Smell dungeon entrance + room 1 test (honest 6/10), entrance at outlands zoom."
+        },
+        {
+          "version": "0.35.5",
+          "path": "forge/platform/builds/scape/0.35.5/index.html",
+          "size": 25096900,
+          "sha256": "1a12e2912bd539f51903c60602f6e010638c9d508b5e5c15f3c3ba853984c51b",
+          "notes": "Dungeon Mode: Hearing dungeon, the mine: entrance + room 1 (test). Reviewer: entrance 6.6, room 6.2"
         }
       ],
       "release": "upcoming"
