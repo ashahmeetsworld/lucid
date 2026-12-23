@@ -111,11 +111,11 @@ function d2Gather(s, rdt, dt) {                                     // rooted: i
   else if (s.gs === 'shut' && s.gt <= 0) { s.gs = 'wait'; s.gt = .4; }
 }
 function d2Mark(s) { fx.push({k: 'ring', x: s.x, y: s.y - 12, r0: 2, r1: 11, t: 0, max: .2, col: '190,212,255', w: 1}); }
-function landOnSpirit(s, P) { if (s.rooted || s.kind === 'gathering') s.vx = s.vy = 0; d3Land(s, P); d2Mark(s); d3Snd('snapj', s.x, s.y, .5); }
+function landOnSpirit(s, P) { if (s.rooted || s.kind === 'gathering') s.vx = s.vy = 0; const f0 = fx.length; d3Land(s, P); for (let i = fx.length - 1; i >= f0; i--) if (fx[i].k === 'ring') fx.splice(i, 1); d3Snd('snapj', s.x, s.y, .5); }
 function strike(u, s) { if (s.state === 'calm' || s.state === 'rise') return false; const ex = s.x - u.x, ey = s.y - u.y, d = hyp(ex, ey) || 1; stats.hits++; s.steps = Math.max(0, s.steps - 1); s.hitT = .16; d2Mark(s); chime(s.x, s.y - 10, CLEAN_A, 5); hitstop = Math.max(hitstop, .03);
   if (!s.K.rooted) { s.vx = ex / d * 40; s.vy = ey / d * 28; } if (s.steps <= 0) calmIt(s); else if (s.state === 'notice') { s.state = 'hurt'; s.t = .35; s.backAfter = .2; } return true; }
 function calmIt(s) { s.state = 'calm'; s.calmT = .7; shakeT = Math.max(shakeT, .1); stats.calmed++; toks.delete(s); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; puff(s.x, s.y - 14, Math.cos(a) * 52, Math.sin(a) * 32, i % 2 ? 'rgba(226,238,255,A)' : 'rgba(140,184,255,A)', 0, 0, .8, 1); } }
-function dropFrom(s) { if (Math.random() < (s.kind === 'hollow' ? .9 : .3)) orbs.push({x: s.x, y: s.y + 2, tx: s.x, ty: s.y + 4, z: 6, vz: 50, t: 0, taken: false, col: [255, 120, 110], kind: 'heart'}); }
+function dropFrom(s) { if (Math.random() < (BOY.hearts > 7 ? 0 : s.kind === 'hollow' ? .8 : .25)) orbs.push({x: s.x, y: s.y + 2, tx: s.x, ty: s.y + 4, z: 6, vz: 50, t: 0, taken: false, col: [255, 120, 110], kind: 'heart'}); }
 
 // ---- the Ranger. He doesn't need the light. When he plants he stands dead still, turns his head to each sound and shoots at what he
 // hears; planted, he can't look after himself. That's the boy's job. A hit breaks it, and he needs a moment to settle again. ---------
@@ -128,14 +128,14 @@ function allyAI(u, dt) {
         if (P.cd <= 0 && D3.t - H_.t > BEAT + .3 && H_.s.state !== 'calm' && spirits.includes(H_.s) && !(H_.s.kind === 'gathering')) { d3Fire(u, H_.s); d3Snd('bolt', u.x, u.y, .8); D2.stat.shots++; P.cd = 3; } }
       return [0, 0]; }
     if (P.broke > .4) { return [0, 0]; } }
-  else { const side = u.x < B.x ? -1 : 1; gx = B.x + side * 23; gy = B.y + 9; want = 5; if (!walkable(gx, gy)) { gx = B.x - side * 23; if (!walkable(gx, gy)) { gx = B.x + 9; gy = B.y + 24; } } }
+  else { const nr = nearestSpirit(B.x, B.y, 70, s => s.kind !== 'gathering' || s.gs !== 'wait'), side = nr ? (nr.x > B.x ? -1.25 : 1.25) : u.x < B.x ? -1 : 1; gx = B.x + side * 23; gy = B.y + 9; want = 5; if (!walkable(gx, gy)) { gx = B.x - side * 23; if (!walkable(gx, gy)) { gx = B.x + 9; gy = B.y + 24; } } }
   const dist = hyp(gx - u.x, gy - u.y); if (!A.mv && dist > want + 5) A.mv = true; else if (A.mv && dist < want) A.mv = false;
   if (!A.mv) return [0, 0]; const [sx, sy] = steer(u, gx, gy), d8 = dirOf(sx, sy); if (d8 !== A.wd) { A.wt += dt; if (A.wt > .12 || !u.moving) { A.wd = d8; A.wt = 0; } } else A.wt = 0; return DIRV[A.wd]; }
 function rangerStep(u, dt) { u.cd = Math.max(0, u.cd - dt); u.shotAnim = Math.max(0, u.shotAnim - dt); u.chg = null; }
 function d3TailCheck() {} function fumeStep() {} function d3Expose() {}
 
 function d3Common(rdt) {
-  const B = BOY; for (const r of D2.rings) r.t += rdt; D2.rings = D2.rings.filter(r => r.t < r.max);
+  const B = BOY; for (const r of D2.rings) r.t += rdt; D2.rings = D2.rings.filter(r => r.t < r.max + .75);
   D2.lamp += (D2.lampTo - D2.lamp) * Math.min(1, rdt * 1.2);
   if ((D2.drip -= rdt) <= 0) { D2.drip = rnd(4, 8); d3Snd('drip', B.x + rnd(-160, 160), B.y - 80, .5); }
   if (D3.won && !D3.exitOpen) { D3.quiet += rdt; if (D3.quiet > .9 && !D3.s.dr) { D3.s.dr = 1; D2.lampTo = 46; d3Snd('drain', 471, 180); } if (D3.quiet > 2.2) D3.exitOpen = true; }   // the dark lets go of the way on: the lamp gets its reach back
@@ -151,7 +151,7 @@ let DKC = null, DKX = null, DKD = null;
 function d2Dark() {
   const cx = Math.floor(CAM.x) - 3, cy = Math.floor(CAM.y) - 3, w = VW + 6, h = VH + 6; if (!DKC || DKC.width !== w || DKC.height !== h) { DKC = hrCan(w, h); DKX = DKC.getContext('2d'); DKD = DKX.createImageData(w, h); }
   const L = [[BOY.x, BOY.y - 4, D2.lamp + (Math.floor(anim * 6) % 3 === 0 ? .6 : 0), 1]]; for (const s of spirits) if (s.rv) { const t = s.rv.t; L.push([s.x, s.y - 6, 40 * Math.min(1, t * 6) * Math.max(0, 1 - t / 1.9), .8]); }
-  for (const o of arrows) L.push([o.x, o.y + 12, 9, .7]); for (const o of orbs) if (!o.taken) L.push([o.x, o.y - 2, 10, .8]);
+  for (const o of arrows) L.push([o.x, o.y + 12, 9, .7]); for (const o of orbs) if (!o.taken) L.push([o.x, o.y - 2, 5, .5]);
   const d = new Uint32Array(DKD.data.buffer); d.fill(0xff050202);
   for (const [lx, ly, r, a] of L) { if (r < 2) continue; const R_ = r * 1.35, x0 = Math.max(0, Math.floor(lx - R_ - cx)), x1 = Math.min(w, Math.ceil(lx + R_ - cx)), y0 = Math.max(0, Math.floor(ly - R_ * .8 - cy)), y1 = Math.min(h, Math.ceil(ly + R_ * .8 - cy));
     for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) { const wx = cx + i, wy = cy + j, dx = wx - lx, dy = (wy - ly) / .76, ds = Math.sqrt(dx * dx + dy * dy), an = Math.atan2(dy, dx);
@@ -163,16 +163,21 @@ function d2Dark() {
 let RGC = null, RGX = null;
 function d2Rings() { if (!D2.rings.length) return; const cx = Math.floor(CAM.x) - 3, cy = Math.floor(CAM.y) - 3, w = VW + 6, h = VH + 6; if (!RGC || RGC.width !== w || RGC.height !== h) { RGC = hrCan(w, h); RGX = RGC.getContext('2d'); }
   RGX.globalCompositeOperation = 'source-over'; RGX.clearRect(0, 0, w, h);
-  for (const r of D2.rings) { const q = r.t / r.max, R_ = 4 + (r.r - 4) * q, al = Math.min(1, (1 - q) * 1.7);
-    for (const [back, a, lw] of [[13, .22, 12], [6, .5, 8], [1.5, .95, 4]]) { if (R_ - back < 1) continue; RGX.strokeStyle = `rgba(255,255,255,${(a * al).toFixed(3)})`; RGX.lineWidth = lw; RGX.beginPath(); RGX.ellipse(r.x - cx, r.y - cy, R_ - back, (R_ - back) * .72, 0, 0, 6.284); RGX.stroke(); } }
+  for (const r of D2.rings) { const q = Math.min(1, r.t / r.max), R_ = 4 + (r.r - 4) * q, al = r.t < r.max ? 1 : Math.max(0, 1 - (r.t - r.max) / .3), li = Math.max(0, 1 - Math.max(0, r.t - r.max * .55) / (r.max * .45 + .75));
+    RGX.fillStyle = `rgba(255,255,255,${(.42 * li).toFixed(3)})`; RGX.beginPath(); RGX.ellipse(r.x - cx, r.y - cy, R_, R_ * .72, 0, 0, 6.284); RGX.fill();   // what it touched keeps answering for a moment, whole, then goes
+    for (const [back, a, lw] of [[17, .3, 14], [8, .6, 10], [2, 1, 6]]) { if (R_ - back < 1) continue; RGX.strokeStyle = `rgba(255,255,255,${(a * al).toFixed(3)})`; RGX.lineWidth = lw; RGX.beginPath(); RGX.ellipse(r.x - cx, r.y - cy, R_ - back, (R_ - back) * .72, 0, 0, 6.284); RGX.stroke(); } }
   RGX.globalCompositeOperation = 'source-in'; RGX.drawImage(IMG['d2:r1-echo'], cx, cy, w, h, 0, 0, w, h); g.drawImage(RGC, cx, cy);
-  for (const r of D2.rings) { const q = r.t / r.max, R_ = 4 + (r.r - 4) * q, al = Math.min(1, (1 - q) * 1.5), n = Math.round(R_ * 5); for (let i = 0; i < n; i++) { const a = i / n * 6.283, x = Math.round(r.x + Math.cos(a) * R_), y = Math.round(r.y + Math.sin(a) * R_ * .72); if ((i * 7 + Math.floor(R_)) % 5 > 3 - q * 1.5) continue; g.fillStyle = `rgba(${q < .3 ? '222,236,255' : '142,178,240'},${(al * .8).toFixed(3)})`; g.fillRect(x, y, 1, 1); }
+  for (const r of D2.rings) { if (r.t >= r.max) continue; const q = r.t / r.max, R_ = 4 + (r.r - 4) * q, al = Math.min(1, (1 - q) * 1.5), n = Math.round(R_ * 5); for (let i = 0; i < n; i++) { const a = i / n * 6.283, x = Math.round(r.x + Math.cos(a) * R_), y = Math.round(r.y + Math.sin(a) * R_ * .72); if ((i * 7 + Math.floor(R_)) % 5 > 3 - q * 1.5) continue; g.fillStyle = `rgba(${q < .3 ? '222,236,255' : '142,178,240'},${(al * .8).toFixed(3)})`; g.fillRect(x, y, 1, 1); }
     if (q < .22) { g.fillStyle = `rgba(226,238,255,${(.8 * (1 - q / .22)).toFixed(3)})`; g.fillRect(Math.round(r.x) - 2, Math.round(r.y), 5, 1); g.fillRect(Math.round(r.x), Math.round(r.y) - 1, 1, 3); } } }
 function d3DrawSpirit(s) { const S = D2SPR[s.kind]; if (!S) return; const tell = s.kind === 'gathering' ? s.gs === 'tell' || (s.gs === 'shut' && s.gt > 1.35) : s.state === 'windup' || (s.state === 'attack' && s.atk === 'lunge'), F = tell ? S.tell : S.idle[Math.abs(Math.floor(anim * 2.4 + s.i * .7)) % 2], flip = s.H.faceL ? s.face > 0 : s.face < 0;
   let x = Math.round(s.x - (flip ? F.W - 1 - F.ax : F.ax)), y = Math.round(s.y - (F.H - 1)); if (s.state === 'windup' || s.gs === 'tell') x += Math.floor(anim * 18) % 2;
   if (s.rv) { const t = s.rv.t; if (t > .7) return; g.globalAlpha = (1 - t / .7) * .9; if (t < .1) { g.drawImage(flip ? F.wf : F.w, x, y); } else { const h = Math.max(1, Math.round(F.H * (1 - t / .7))); g.drawImage(flip ? F.f : F.n, 0, 0, F.W, h, x, y, F.W, h); } g.globalAlpha = 1; return; }
   if (tell) g.drawImage(flip ? F.rimf : F.rim, x - 1, y - 1); g.drawImage(flip ? F.f : F.n, x, y); if (s.hitT > 0) { g.globalAlpha = Math.min(1, s.hitT / .1) * .8; g.drawImage(flip ? F.hotf : F.hot, x - 1, y - 1); g.globalAlpha = 1; } }
 function d2Unit(u) { g.filter = 'brightness(1.32) saturate(1.12)'; u === BOY ? drawHeroItem() : drawCrew(u); g.filter = 'none'; }   // full colour: never the darkened pair
+const OVC = hrCan(96, 96), OVX = OVC.getContext('2d');
+function d2Over(u) { const ox = Math.round(u.x) - 48, oy = Math.round(u.y) - 64, G = g; OVX.setTransform(1, 0, 0, 1, 0, 0); OVX.globalCompositeOperation = 'source-over'; OVX.globalAlpha = 1; OVX.clearRect(0, 0, 96, 96); OVX.setTransform(1, 0, 0, 1, -ox, -oy); g = OVX; d2Unit(u);
+  OVX.globalAlpha = 1; OVX.globalCompositeOperation = 'destination-out'; for (const o of D2ROOM.obs) if (o[1] > u.y && Math.abs(o[0] - u.x) < 60 && o[1] - u.y < 62) d2Prop(o); if (u.y < 186) OVX.drawImage(IMG['d2:r1-tunnel'], 424, 126);
+  for (const s of spirits) if (!s.rv && s.y > u.y && s.y - u.y < 60 && Math.abs(s.x - u.x) < 60) d3DrawSpirit(s); OVX.globalCompositeOperation = 'source-over'; g = G; g.drawImage(OVC, ox, oy); }
 function d2Prop(o) { const [x, y, , k] = o, im = IMG[k === 'cart' ? 'd2:r1-cart' : 'd2:r1-prop']; g.drawImage(im, x - (k === 'cart' ? 32 : 12), y - (k === 'cart' ? 43 : 58)); }
 function d2Clot() {   // the dark standing in the way on, until the room is quiet: a wall of it, folding over itself
   const k = 1 - clamp((D3.quiet - .9) / 1.6, 0, 1); if (!D3.won || k > 0) { g.fillStyle = '#050509'; for (let i = 0; i < 30; i++) { const x = 445 + i * 1.75, h = (50 + D2N(i * .4, anim * .7) * 22) * k; g.fillRect(Math.round(x), Math.round(196 - h), 2, Math.round(h + D2N(i * .5 + 9, anim * .5) * 9 * k)); } } }
@@ -191,14 +196,15 @@ function d3Draw() {
   it1.sort((a, b) => a.y - b.y); for (const i of it1) i.d();
   d2Dark(); d2Rings();
   // over the dark: the two of them (you never lose yourselves), and a shadow's face the moment it comes for you
-  const it2 = units.map(u => ({y: u.down ? u.y - 20 : u.y, d: () => { if (u.y < 186 && u.y > 122) return; if (D2ROOM.obs.some(o => o[1] > u.y && Math.abs(o[0] - u.x) < (o[3] === 'cart' ? 24 : 9) && o[1] - u.y < 40)) return; if (spirits.some(s => !s.rv && s.y > u.y && Math.abs(s.x - u.x) < 18 && s.y - u.y < 26)) return; d2Unit(u); }}));
+  const it2 = units.map(u => ({y: u.down ? u.y - 20 : u.y, d: () => d2Over(u)}));
   for (const s of spirits) if (!s.rv && (s.state === 'windup' || s.state === 'attack' || s.gs === 'tell' || (s.gs === 'shut' && s.gt > 1.35) || s.hitT > 0)) it2.push({y: s.y, d: () => d3DrawSpirit(s)});
-  for (const o of orbs) it2.push({y: o.y, d: () => drawOrb(o)}); it2.sort((a, b) => a.y - b.y); for (const i of it2) i.d();
+  for (const s of spirits) if (s.kind === 'gathering' && s.gs === 'tell') { const k = 1 - s.gt / .8; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + s.i, L = (9 + D2N(i * 3, s.i) * 12) * Math.min(1, k * 1.8); for (let q = 4; q < L + 4; q++) { g.fillStyle = q > L ? '#3c4a6c' : '#8fa2c8'; g.fillRect(Math.round(s.x + Math.cos(a + Math.sin(q * .7 + i) * .1) * q), Math.round(s.y + Math.sin(a) * q * .6), 1, 1); } } }   // the floor cracks under your feet first
+  for (const o of orbs) it2.push({y: o.y, d: () => { g.globalAlpha = hyp(o.x - BOY.x, o.y - BOY.y) < D2.lamp ? 1 : .4; drawOrb(o); g.globalAlpha = 1; }}); it2.sort((a, b) => a.y - b.y); for (const i of it2) i.d();
   drawParts(); for (const o of arrows) drawArrow(o); drawFx(false);
   const Rg = units[1]; if (Rg && Rg.down) { g.globalAlpha = .4 + .3 * Math.sin(anim * 4); pixEllipse(Rg.x, Rg.y, 10, 4, `rgb(${AMBER})`); g.globalAlpha = 1; if (D3.revT > 0) for (let i = 0; i < 24 * D3.revT / 1.3; i++) { const a = i / 24 * 6.283 - 1.57; g.fillStyle = `rgb(${AMBER})`; g.fillRect(Math.round(Rg.x + Math.cos(a) * 12), Math.round(Rg.y - 6 + Math.sin(a) * 6), 1, 1); } }
   dreamOverlay(); altOverlay(); g.restore(); d2Hud(); present();
 }
 let HUK = '', HUT = 0;   // the hearts sink back into the dark when nothing is happening to them
 function d2Hud() { g = gh; const k = units.map(u => u.hearts).join() + (slip.on ? 1 : 0) + Math.floor(slip.meter * 6); if (k !== HUK) { HUK = k; HUT = D3.t; } if (D3.t < HUT) HUT = D3.t; drawHUD();
-  const a = clamp(1.6 - (D3.t - HUT) * .4, .34, 1); if (a < 1) { g.globalCompositeOperation = 'destination-in'; g.fillStyle = `rgba(0,0,0,${a.toFixed(2)})`; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'source-over'; } g = gw; }
+  const a = clamp(1.6 - (D3.t - HUT) * .4, .5, 1); if (a < 1) { g.globalCompositeOperation = 'destination-in'; g.fillStyle = `rgba(0,0,0,${a.toFixed(2)})`; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'source-over'; } g = gw; }
 window.__d2 = {D2, get units() { return units; }, get spirits() { return spirits; }, get mode() { return mode; }};

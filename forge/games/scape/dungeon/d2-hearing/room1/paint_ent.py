@@ -30,6 +30,7 @@ for bb, hh, tt, tone, s in [(b3, b3 - t3, t3, -2.6, (13, 30)), (b2, h2, t2, -1.4
     if bb is not b3:
         up = b2 if bb is b1 else b3; tm = (YY >= A(up)) & (YY < A(tt)); g = 1.0 + noise(rng, 11, 6) * 2.4 + n3 * 1.4 + (1 if bb is b1 else -.2) - np.clip((A(up) + 9 - YY) / 9, 0, 1) * 1.8 - np.clip((np.abs(XX - 400) - 190) / 200, 0, 1.4)
         put(im, tm, GRASS[:6], g, .9); put(im, tm & (n2 + n3 * .4 > .98), ROCK, g + 1.6)
+    fz = A(np.clip((np.abs(xs - 400) - 125) / 90, 0, 1)); f = f * (1 - .42 * fz) + 1.0 * fz
     put(im, m, ROCK, f)
 p = Pen(im)
 # lit broken rim + overhanging moss + hanging strands
@@ -65,7 +66,7 @@ p.shade(MX + 43, MY - 50, 11, 50, .55); p.shade(MX - 48, MY - 56, 96, 9, .55)
 # rails: out of the dark, across the yard, ending bent in the grass
 RL = [(400, 240), (400, 300), (398, 322), (388, 344), (370, 364), (346, 380), (318, 392), (292, 400)]
 RP = rails(p, rng, RL)
-for yy in range(236, 262): p.shade(MX - 26, yy, 52, 1, .25 + .5 * (yy - 236) / 26)
+for yy in range(236, 262): p.shade(MX - 26, yy, 52, 1, .03 + .55 * (max(0, yy - 246) / 16) ** 1.6)
 # the bowl's cut stairs, right side (up to the ledge)
 sx0 = 556; yb = int(b1[sx0 + 12]) + 6; N = 17
 for y in range(yb - N * 6 - 4, yb + 1):   # the trench the steps are cut in: left cheek in shadow, right cheek lit
@@ -108,6 +109,9 @@ for r0 in (294, 288, 282):
         p.r(WOOD[0], x - 4, y - 4, 8, 8); p.r(WOOD[5], x - 3, y - 4, 6, 8); p.r(WOOD[5], x - 4, y - 3, 8, 6); p.r(WOOD[3], x - 2, y - 2, 4, 4); p.r(WOOD[5], x - 1, y - 1, 2, 2); p.r(WOOD[6], x - 3, y - 4, 4, 1); p.r(WOOD[2], x, y)
 # the dark has soaked into the ground at the mouth and runs out along the rails
 sh = np.clip(1.25 - np.hypot((XX - 400) / 62, (YY - 262) / 40), 0, 1) * (.2 + 1.0 * n2) * (.75 + .5 * n3); sh = np.where(YY > 255, sh, 0); m = (sh > .34 + DITH * .28); im[m] = (im[m] * .34).astype(np.uint8); m = (sh > .62 + DITH * .2); im[m] = SHADOW
+for x, y in ((338, 292), (351, 289), (364, 293)):   # the ones who stayed in there: a stake and a helmet each
+    p.shade(x - 2, y, 9, 2, .5); p.r(WOOD[0], x - 1, y - 11, 4, 12); p.r(WOOD[4], x, y - 11, 1, 11); p.r(WOOD[2], x + 1, y - 11, 1, 11); [p.r(IRON[0], x + 1 - w, y - 17 + i, w * 2, 1) for i, w in enumerate((2, 4, 5, 5, 6, 6, 7, 6))]; [p.r(IRON[2], x + 1 - w, y - 16 + i, w * 2, 1) for i, w in enumerate((2, 3, 4, 4, 5))]
+    p.r(IRON[3], x - 2, y - 15, 2, 3); p.r(IRON[4], x - 1, y - 16, 2, 1); p.r(IRON[1], x - 5, y - 11, 12, 1); p.r(IRON[3], x - 5, y - 11, 4, 1); p.r(IRON[0], x, y - 15, 3, 3); p.r(IRON[1], x + 1, y - 14, 1, 1); tuft(p, rng, x + 1, y + 1, 3)
 # shadow side of the mountain: cool light pooled on the yard, the rest sinks into blue-black
 f = im.astype(np.float32); dd = np.hypot((XX - 400) / 250, (YY - 318) / 190); k = np.clip(1.26 - dd * .84, .13, 1.08) - np.clip((np.abs(XX - 400) - 95) / 160, 0, .26) * (YY < A(b1))
 bands = np.round((k + (DITH - .5) * .05) * 12) / 12; mg = np.clip(1 - np.hypot((XX - 400) / 105, (YY - 214) / 80), 0, 1)[..., None]; f = f * bands[..., None] * (1 + mg * np.array([.02, .1, .26], np.float32)) + np.array([10, 12, 30], np.float32) * np.clip(1 - bands, 0, 1)[..., None]
@@ -127,8 +131,10 @@ for i in range(5): q.r(WOOD[1 if i < 4 else 0], cx + 48 + i, g - 71 - (i + 1) //
 for i in range(40): xx = cx - 46 + rng.integers(0, 92); L = rng.integers(1, 4); q.r(GRASS[3], xx, g - 73, 2, 1 + L // 2); q.r(GRASS[4], xx, g - 73)
 for x in (cx - 33, cx + 33):   # iron straps + bolts
     q.r(IRON[1], x - 6, g - 58, 12, 4); q.r(IRON[2], x - 6, g - 58, 12, 1); q.r(IRON[4], x - 4, g - 57); q.r(IRON[4], x + 3, g - 57); q.r(IRON[1], x - 6, g - 9, 12, 4); q.r(IRON[2], x - 6, g - 9, 12, 1)
-plank(q, rng, cx - 36, g - 52, cx + 35, g - 47, 7); plank(q, rng, cx + 37, g - 42, cx - 34, g - 35, 7, 1); plank(q, rng, cx - 37, g - 29, cx + 6, g - 33, 7); plank(q, rng, cx - 35, g - 15, cx - 10, g - 20, 7, 1); plank(q, rng, cx + 37, g - 24, cx + 17, g - 20, 6)
+plank(q, rng, cx - 36, g - 52, cx + 35, g - 47, 7); plank(q, rng, cx + 37, g - 46, cx - 34, g - 40, 7, 1); plank(q, rng, cx - 37, g - 27, cx - 12, g - 30, 7); plank(q, rng, cx - 35, g - 15, cx - 10, g - 20, 7, 1); plank(q, rng, cx + 37, g - 24, cx + 17, g - 20, 6)
 plank(q, rng, cx - 38, g - 8, cx - 14, g - 11, 6, 1); plank(q, rng, cx + 38, g - 11, cx + 20, g - 9, 6, 1)
+for sgn, n_ in ((-1, 24), (1, 17)):   # the chain that held it shut, snapped
+    for i in range(n_): x = cx + sgn * (33 - i * .62); y = g - 34 + i * .95 + 4 * np.sin(i / n_ * 3.1); q.r(IRON[0], x, y, 3, 2); q.r(IRON[4 if i % 3 == 0 else 3], x, y, 2 if i % 2 else 1, 1)
 for x, L in ((cx - 20, 9), (cx + 2, 6), (cx + 21, 10)):    # dead miners' lamps on the beam: nobody took them back
     q.r(IRON[2], x, g - 59, 1, L - 4); y = g - 63 + L; q.r(IRON[0], x - 3, y, 7, 9); q.r(IRON[3], x - 2, y, 5, 2); q.r([30, 34, 50], x - 2, y + 2, 5, 4); q.r([84, 96, 116], x - 2, y + 2, 1, 3); q.r(IRON[2], x - 2, y + 6, 5, 2)
 for i in range(26): tuft(q, rng, cx + rng.choice([-1, 1]) * (26 + rng.random() * 20), g + 2, 3)
