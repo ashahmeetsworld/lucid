@@ -42,3 +42,4 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 - Two axes: purpose and purity; function and feeling. "function delivers value, feelings communicates value." Elegance = the form where function and feeling agree.
 - Tests: "What must something contain to remain what it is?" · "What can be removed without compromising what it is?"
 - Parable and principle are two different ways into one idea, NOT the parable as a story of the principle. Never reduce the world's parables to one theme.
+- Form model (his, A·M·W deck 23 Dec 11:57am): a line is a STATEMENT, not a list, e.g. "An inner world colliding with reality." "Function delivers value, feeling communicates value" = background thinking only, never written into lines.
