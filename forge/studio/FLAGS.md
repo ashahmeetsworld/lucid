@@ -19,3 +19,4 @@ Statuses (A·M·W OS): Raised, Logged, Investigating, Root-fixed, Watching (14 d
 - 23 Dec 11:21pm-11:53pm: smell monsters "dope af", "snapping": built from his picks shown side by side, judged in the scene, he picked.
 - 24 Dec 1:41am: room 1 clip "doesnt look too bad".
 - 24 Dec 2:00am: entrance zoom-out "looks good now": fixed from the game's own camera formula, measured, not eyeballed.
+- 24 Dec 2:20am: Hearing r4 "actually cooked hard with the fire skull ones", bell + choir "SO PEAK", hollow "huge improvement". 10 min in a separate build thread. KEEP: brief = his picks on the board + one-line idea per piece, each shown lit in the scene beside the boy; every Smell/shadow lesson applied up front.
