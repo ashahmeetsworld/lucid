@@ -106,6 +106,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Do:** run it past a separate checker first (see Part 2). Show the passed version with proof: link, screenshot, version, date.
 - **Proof:** "have a quality checker to make sure it fits and put it on a loop until it passes" (6 Dec 2026, Scape). "quality check everything" (6 Dec 2026, Scape).
 
+### Start gate before any visual build: brief, blockout, then detail · Always
+- **When:** any art or level piece handed to a maker (sprites, scenes, rooms, UI).
+- **Do:** the brief carries, per piece: its anchor image, the camera shown on that kind of object (what 3/4 means for a wall, a creature, a flame), the exact size against the boy, its floor, the ONE quality each ref gives, and the reviewer's full checklist up front. Then a 5-minute blockout gate (silhouette + 3/4 planes + scale, no detail) is reviewed before any finish work. The reviewer also asks "does it still feel like the ref?", not only "does it pass the rules". Max 3 loops, then show him with an honest score.
+- **Proof:** "do u think this round is taking too long bc the start gate or brief was insufficnet ... a lesson like that is useful ... not just with the same kind of output, but simialr ones relating to the game" (23 Dec 2026, Scape). Round 1 of the style test was drawn front-on and failed review on camera; round 2 fixed the rules but lost the shadow's menace.
+
 ### Take admin off him; ask only for real decisions · Always
 - **When:** any repeat step that would land on him (approvals, copying files between projects, reminders).
 - **Do:** automate it or let the projects do it. Keep his yes for things that go public, cost money, or change his direction.
