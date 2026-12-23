@@ -45,8 +45,8 @@ PASS 1 (complete Act 1, in play order; ship after EACH round):
 - R8 · Port + ferry (the cove, the crossing). Ship.
 - R9 · DUNGEONS LAST, KEY ROOMS ONLY in pass 1 (his 3:56am, overrides 3:52am). Order:
   (1) Hearing mini-boss: the BELL
-  (2) Smell mini-boss: ONE of the two
-  (3) Hearing final boss
+  (2) Smell mini-boss: THE THUNDERHEAD (his pick 24 Dec 4am "for now"; keep the sprite SWAPPABLE: all 6 r5 options stay available; LIFTED frames: art/enemies/bosses-r5/thunderhead-{idle,tell,rain,empty,clean}0/1.png 124x98 same anchor; beats: drifts > fills while floor ring lights > rains > hangs low + empty = hit window > heals blue; thunderhead.py draws ring/rain apart)
+  (3) Hearing final boss = C THE HANGING ONE (his pick 24 Dec 4:02am). B (the room, inside its mouth) and maybe A (the seam) as phases = his idea, phase order DRAFT. LIFTED frames: bosses-r5/hanging-{hang0,hang1,swingL,swingR,heard,bite,in0,in1,end}.png (+ -flare = how one flare catches it; -lit NEVER in game). PHASES (his "dope af" 4:03am): seam arrival > hangs and swings > stops dead when it hears you > bites where the last sound was > you're inside its mouth (false sounds, no ripple) > the eye opens and the FIRST SWING lands.
   (4) meeting the witch
   (5) Smell final boss (the king)
   (6) the Ranger's Q (Target mode) moment
@@ -61,6 +61,7 @@ Every round:
 - Run check_fresh for that round's sections. A lock made in the run goes into the beats book (and the deck) the same session.
 - THE JUMP-TO-STORY-BEAT MENU is updated for every episode built, so he can jump past unbuilt or skipped parts (dungeons). Each entry is played to its beat. Save slots still load.
 - Refs per place: valley/Haven 1 = the existing first haven + qa/haven-refs + refs-all/valley-turning-autumn-caravan.png. Cliff = pins n71 (cliff bowls) + n4, fireflies. Kindlewick = refs-all/kindlewick-his-13dec/ + art/kindlewick-v4. Port = n02, n44, n55, n75, n53. Dungeons = section 3-old below. Open each as a picture before drawing.
+- LIVE TRACKER (his ask 24 Dec 4:05am): update https://claude.ai/artifact/9u6Pi9ZGWUwikiSPs5crV5 at every step start/finish and every ship (how: TRACKER.md in this folder). Check it against PROGRESS.md at each ship.
 - After the round: the reviewer score, CALIBRATION line, the next round's brief changed, PROGRESS.md, commit, ship.
 
 Dungeon pieces (R9), kept for reference:
