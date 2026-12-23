@@ -1,0 +1,19 @@
+await boot(!!S.keep);
+S.start = async () => { await press('Enter', 700); if (await E('TITLE')) await press('Enter', 700); await wait(2500); await drain(); };
+S.t0 = Date.now(); S.T = () => ((Date.now() - S.t0) / 1000).toFixed(0) + 's';
+S.say = async () => E('sayEl && sayEl.classList.contains("on") ? sayEl.textContent : ""');
+// talk to Grandma with Enter until a condition holds
+S.gran = async (cond) => { for (let k = 0; k < 10; k++) { const [x, y] = JSON.parse(await E('JSON.stringify([gran.x, gran.y])')); await walk(x, y + 12, {r: 8, max: 12000, until: 'Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 18'}); if (await E('Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 24')) { await press('Enter', 400); await drain(); if (await E('!!(talk.on)')) await press('Enter', 300); if (await E(cond)) return 'ok ' + k; } } return 'NO GRAN: ' + cond; };
+
+S.exit = async (sc, side, i) => {}; 
+S.door0 = async (pred) => { const d = JSON.parse(await E(`JSON.stringify(SCENES[scene].doors.find(d => ${pred}))`)); const sc0 = await E('scene'); const cx = (d.x0 + d.x1) / 2, cy = (d.y0 + d.y1) / 2; const s = d.side; 
+  const r = await walk(cx, cy, {r: 4, max: 90000}); if (await E('scene') === sc0) { if (d.kind === 'press') await press('Enter', 300); else await hold({n: 'ArrowUp', s: 'ArrowDown', w: 'ArrowLeft', e: 'ArrowRight'}[s] || 'ArrowUp', 900); } await wait(1300); return [r, sc0 + ' -> ' + await E('scene')]; };
+S.door = async (pred, n = 4) => { const sc0 = await E('scene'); let r; for (let k = 0; k < n; k++) { r = await S.door0(pred); const say = await S.say(); if (say) L('   says:', say); await drain(); if (await E('scene') !== sc0) return [k, ...r]; await wait(700); } return ['FAILED', ...r]; };
+S.jump = async i => { await E(`localStorage.setItem(SAVE_KEY, JUMP27[${i}][2]);0`); await boot(true); await E('0'); await p.keyboard.press('Enter'); await wait(500); if (await E('TITLE')) { await E('loadGame();0'); } await wait(2500); await drain(); L('JUMP', await E(`JUMP27[${i}][1]`), await st(), 'lamp', await E('S17().lamp')); };
+S.res = async f => { await p.keyboard.press('Enter'); await wait(900); const j = process.getBuiltinModule('fs').readFileSync(f, 'utf8'); await E(`localStorage.setItem(SAVE_KEY, ${JSON.stringify(j)});loadGame();0`); await wait(2500); await drain(); L('RESUME', await st(), await E('S17().lamp')); };
+S.snap = async f => { await E('saveGame("bot");0'); process.getBuiltinModule('fs').writeFileSync(f, await E('localStorage.getItem(SAVE_KEY)')); };
+S.jumpT = async t => { const i = await E(`JUMP27.findIndex(j => j[1] === ${JSON.stringify(t)})`); if (i < 0) return L('no jump', t); await S.jump(i); };
+S.big = async (x0, y0, w, h, hr, name, k = 1) => { const u = await E(`(() => { const o = [W, H, cv.width, cv.height]; const h0 = hour; hour = ${hr}; W = ${w}; H = ${h}; cv.width = W; cv.height = H; g.imageSmoothingEnabled = false; const [a, b, t] = mixAt(hour), n = NIGHTNESS[a] * (1 - t) + NIGHTNESS[b] * t; let u; try { g.setTransform(1,0,0,1,0,0); drawWorld(a, b, t, n, ${x0}, ${y0}); g.setTransform(1,0,0,1,0,0); drawWorld(a, b, t, n, ${x0}, ${y0}); const c = document.createElement('canvas'); c.width = W * ${k}; c.height = H * ${k}; const q = c.getContext('2d'); q.imageSmoothingEnabled = false; q.drawImage(cv, 0, 0, c.width, c.height); u = c.toDataURL('image/jpeg', .9); } finally { hour = h0; [W, H, cv.width, cv.height] = o; fit(); } return u; })()`);
+  process.getBuiltinModule('fs').writeFileSync('/tmp/r2/shots/' + name + '.jpg', Buffer.from(u.split(',')[1], 'base64')); };
+await S.res('/tmp/r2/f1a.json'); L('lamp', await use('LAMP1.spot', 'to take the lamp')); L(await S.door('d.side==="n"')); L(await st(), await E('S17().lamp'));
+L(await walk(905,2992,{r:14,max:80000}), await st()); await S.snap('/tmp/r2/f2.json'); L(S.T(), errs.join('|'));

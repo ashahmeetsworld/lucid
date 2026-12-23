@@ -100,10 +100,11 @@ function crkDraw37(ox, oy, n, y0 = -1e9, y1 = 1e9, x0 = -1e9) { const L = crkLen
     else { k37Draw('pondfloor37', 320, 322, a, b, t); if (dry && c === 2) FISH37.forEach(([x, y], i) => { if (!(e.fish || [])[i]) k37Draw('koi37_' + i + (Math.sin(anim * 9 + i * 2) > .2 ? 1 : 0), x, y - (Math.sin(anim * 9 + i * 2) > .8 ? 2 : 0), a, b, t); }); }
     crkDraw37(-597, -2198, n); }; }
 { const ai0 = actorItems; actorItems = function (a, b, t) { const out = ai0(a, b, t) || []; const e = e37();
+    if (crkLen37() > 0) out.push({x: 500, y: 344, hw: 155, hh: 20, d: () => {}});               // empty, but it makes the square lay its trees, lamps and carts back over the crack
     if (scene === 'haven' && act37() && (e.crack || 0) >= 2) out.push({x: TUB37[0], y: TUB37[1], hw: 18, hh: 18, d: () => { const k = e.koi || 0; k37Draw('tub37_' + (k ? 1 : 0), TUB37[0], TUB37[1], a, b, t); }});
     return out; }; }
 { const hb0 = havenBlock; havenBlock = function (x, y) { if (act37() && (e37().crack || 0) >= 2 && Math.abs(x - TUB37[0]) < 15 && y > TUB37[1] - 8 && y < TUB37[1] + 2) return true; return hb0(x, y); }; }
-{ const dh0 = drawHero; drawHero = function (sheets, a, b, t, warm) { const r = dh0(sheets, a, b, t, warm); if (V37b.carry < 0 || scene !== 'haven' || UP37.has(hero.dir)) return r; const y = hero.y - 13 - (Math.sin(anim * 10) > .3 ? 1 : 0); k37Draw('koi37_' + V37b.carry + (Math.sin(anim * 10) > 0 ? 1 : 0), hero.x + (hero.dir === 1 ? 0 : 1), y, a, b, t); return r; }; }
+{ const dh0 = drawHero; drawHero = function (sheets, a, b, t, warm) { const r = dh0(sheets, a, b, t, warm); if (V37b.carry < 0 || scene !== 'haven' || UP37.has(hero.dir)) return r; const y = hero.y - 3 - (Math.sin(anim * 10) > .3 ? 1 : 0); k37Draw('koi37_' + V37b.carry + (Math.sin(anim * 10) > 0 ? 1 : 0), hero.x + (hero.dir === 2 ? -4 : hero.dir === 3 ? 4 : 0), y, a, b, t); return r; }; }
 
 // ---- it runs ahead of him, in jumps, whenever he catches it up
 function crk37Step(dt) { const e = e37(); if (!ep4On() || e.crack !== 3 || cut || convo) return;
@@ -113,7 +114,7 @@ function crk37Step(dt) { const e = e37(); if (!ep4On() || e.crack !== 3 || cut |
   if (best > 90 && (e.cl || 0) > 40 && !top) return;
   const want = top ? CRK37.L : Math.min(CRK37.L, Math.max(e.cl || 0, at + 130)); if (want > (e.cl || 0) && (V37b.run || want >= CRK37.L || want > (e.cl || 0) + 60)) { if (!V37b.run) { V37b.run = 1; v17Audio('thud'); shakeT = Math.max(shakeT, .15); } e.cl = Math.min(want, (e.cl || 0) + dt * (top ? 420 : 190));
     if (e.cl >= want) { V37b.run = 0; saveGame('r2-crack'); } }
-  if (!e.split && e.cl > CRK37.stair) { e.split = 1; v17Audio('crate'); shakeT = .5; say('A step splits, right across.', 2.4); }
+  if (!e.split && e.cl > CRK37.stair) { e.split = 1; v17Audio('crate'); shakeT = .5; if (Math.hypot(wx - 1731, wy - 2430) < 170 && wy > 2400) say('A step splits, right across.', 1.8); }
   if (!e.limb && scene === 'wild' && e.split && Math.hypot(wx - 1624, wy - 2374) < 44) { e.limb = 1; say('It bends in under the big tree. Then it goes on.', 2.6); }
   if (e.cl >= CRK37.L - 1) { e.crack = 4; e.cl = CRK37.L; V37b.run = 0; v17Audio('thud'); shakeT = .7; questSync(); saveGame('r2-house'); } }
 
