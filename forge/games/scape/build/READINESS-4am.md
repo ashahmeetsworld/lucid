@@ -43,8 +43,9 @@ PASS 1 (complete Act 1, in play order; ship after EACH round):
 - R6 · Kindlewick K1-K3 (reorganised, style kept). Ship.
 - R7 · K4-K6 (shrine approach, back in town, tunnels). Ship. D3 skipped through the jump menu.
 - R8 · Port + ferry (the cove, the crossing). Ship.
-- R9 · DUNGEONS LAST: Smell mini-boss + boss, then Hearing mini-boss + boss. The mine (0.35.5) and Smell room 1 (0.35.4) already exist. Ship each.
-PASS 2: start again from R1 and lift every section toward 9, using everything learned. Same rounds, ship each.
+- R9 · DUNGEONS LAST, HEARING FIRST (his 3:52am): all of Hearing (bell + choir mini-bosses, the boss, the rooms between), then all of Smell. The mine (0.35.5) and Smell room 1 (0.35.4) already exist. Ship each.
+PASS 1 BAR (his 3:52am): no bugs or breaks that ruin progression. Fix every inaccessible area, soft-lock, stuck follower or broken trigger in the round that finds it. Minor bugs can wait for pass 2.
+PASS 2: start again from R1 and lift every section toward 9, using everything learned. Same rounds, ship each. From pass 2 on, each round also includes a PERSONAL PLAYTHROUGH: play the whole section as a first-time player, real keys from its start, to FEEL the experience (pacing, clarity, mood). Log what feels off, then fix it.
 STOP when (1) the usage limit hits (HARD STOP, never continue after a reset), or (2) every section scores 9.
 
 Every round:
