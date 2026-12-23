@@ -113,6 +113,11 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **End gate:** side by side with the pick and refs; check the pixels before saying "fixed" (colour count, 1x crop); full-colour party sprites only. If the feeling got weaker, go back to the pick.
 - **Proof:** 23 Dec 2026, Scape: style test r1-r3 drifted (front-on, violet shadow, worse skull-flames, darkened Ranger kept after saying it was fixed). His words: "u process it through words and not the image directly", "keep this as the main document", "they ended good but they didnt look like they came from the right start", "why? bc they came with the references".
 
+### A time he sets is scheduled the same turn · Always
+- **When:** he names a start time or deadline for work (e.g. the 4am overnight build).
+- **Do:** create the scheduled task in that turn, check it in the scheduled-task list, and tell him it's set with the time. Never park it behind "confirm first": his naming the time is the go.
+- **Proof:** "why is the 4am trigger not set wtf ... i could have not known gone to bed and then fucked us" (23 Dec 2026, Scape, RED FLAG).
+
 ### Take admin off him; ask only for real decisions · Always
 - **When:** any repeat step that would land on him (approvals, copying files between projects, reminders).
 - **Do:** automate it or let the projects do it. Keep his yes for things that go public, cost money, or change his direction.

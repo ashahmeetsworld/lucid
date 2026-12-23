@@ -41,7 +41,7 @@ D2BG=(27,30,58,255); D3BG=(22,40,30,255)
 D2=[('shadow grunt',[r3(f) for f in ('idle0','idle1','tell')],'CORRECTED','r2 design "looks great", recoloured truly black per your note',NEW),
  ('spindly shadow',[r1(f) for f in ('idle0','idle1','tell')],'CORRECTED','r1 silhouette "kinda cool", truly black',NEW),
  ('great skull-flame (mini-boss)',[v2('d2-great-skull-flame',f) for f in ('idle0','idle1','tell')],'7.5+','"pretty decent"',KEEP),
- ('flare-burst',[v2('d2-flare-burst',f) for f in ('idle0','idle1','tell')],'7.5+','tell: "i like the animation look"',KEEP)]
+ ('flare-burst',[v2('d2-flare-burst',f) for f in ('idle0','idle1','tell')],'7.5+ / RESIZE','"like the animation" / standard skull-flames slightly smaller than the boy',WORK)]
 D3=[('grinning',[v2('d3-grinning',f) for f in ('idle0','idle1','tell')],'7.5+','idle1 "i actually fw it"',KEEP),
  ('floating-eye',[v2('d3-floating-eye',f) for f in ('idle0','idle1','tell')],'7.5+','"i fw it"',KEEP),
  ('half-reverted',[v2('d3-half-reverted',f) for f in ('half','clean')],'7.5+','clean ghost "i fw it"',KEEP),
@@ -69,8 +69,14 @@ def section(title,items,bg,W=2600):
     return im
 a=section('D2  HEARING  shadows (truly black) + skull-flames',D2,D2BG)
 b=section('D3  SMELL  mutated spirits + skeleton king',D3,D3BG)
-rej=Image.new('RGBA',(a.width,60+30*len(REJECTED)),(30,16,20,255)); dr=ImageDraw.Draw(rej); dr.text((12,12),'REJECTED, AND WHY (read before every brief)',font=F(24),fill=(255,150,150))
-for i,s in enumerate(REJECTED): dr.text((16,50+30*i),'x  '+s,font=F2(17),fill=(235,210,210))
+REJ=[(v2('d2-skulker','idle0'),'cut-out'),(v2('d2-lurker','idle0'),'cut-out'),(v2('d2-swarm','idle0'),'cut-out'),(v2('d2-brute','idle0'),'cut-out'),(v2('d2-great-shadow','idle0'),'cut-out'),
+ (v2('d2-lure','idle0'),'<7.5'),(v2('d2-pairs','idle0'),'<7.5'),(v3:=v2('d3-helmeted','idle0'),'<7.5'),(v2('d3-cup','idle0'),'<7.5'),
+ (L(A+'style-test-r1/skull-flame-idle0.png'),'worse'),(L(A+'style-test-r2/skull-flame-idle0.png'),'worse'),(L(A+'style-test-r2/shadow-idle0.png'),'not black'),(L(A+'style-test-r3/shadow-idle0.png'),'not black')]
+th=[up(i,2) for i,_ in REJ]; rh=max(i.height for i in th)+70
+rej=Image.new('RGBA',(a.width,rh+50),(30,16,20,255)); dr=ImageDraw.Draw(rej); dr.text((12,10),'NOT THIS (rejected), shown as pictures',font=F(22),fill=(255,150,150)); x=12
+for im,(_,tg) in zip(th,REJ):
+    if x+im.width>a.width-12: break
+    rej.paste(im,(x,44+rh-60-im.height),im); dr.line((x,44,x+im.width,44+rh-60),fill=(220,60,60),width=2); dr.text((x,44+rh-50),tg,font=F(14),fill=(235,200,200)); x+=im.width+18
 head=Image.new('RGBA',(a.width,96),(16,16,26,255)); d=ImageDraw.Draw(head)
 d.text((12,10),'SCAPE  MONSTER MASTER SHEET  v0.4   only your 7.5+ picks; we climb from here to 9',font=F(28),fill=(253,233,184))
 d.text((12,52),'All at 4x beside the boy + Ranger (full colour). Green = you commented 7.5+. Blue = your pick, corrected to your note. Pink = you were unsure.',font=F2(16),fill=(200,200,215))
