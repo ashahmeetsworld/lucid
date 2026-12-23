@@ -28,10 +28,10 @@ hero("Act 1 · dungeon 2, the mine", "DUNGEON 2 · CLIFF COUNTRY", "The mine", "
      cap="His refs, for timber and crystal light. The mine itself is far darker.")
 trio18("Act 1 · dungeon 2, room by room", "THE MINE · THREE KEY ROOMS", [
     (pic18("sn003_004"), "The first room", "You can't see the floor. The lamp reaches arm's length. A sound comes first, from its own side; its ripple follows a beat later. Shadows only."),
-    (stage18(["m_bell0"], "f2"), "The mini-boss", "The great skull-flame. It lights the room, and its light pulls you toward the shadows."),
+    (stage18(["m_bell0", "m_choir0"], "f2", 2), "Two mini-bosses", "The great bell and the great choir. Both are great skull-flames: they light the room, and their light pulls you toward the shadows."),
     (pic18("d2_rock"), "The boss", "A great shadow in the seam that once glowed brightest. Then it throws false sounds: the ones with no ripple are lies.")],
     "The final blow is the first swing they ever pass. Either one can finish it.",
-    ["What the boss looks like. Its third phase needs a play test.", "How the mini-boss fights, and what its fall does to the light."])
+    ["What the boss looks like. Its third phase needs a play test.", "Draft: the bell comes earlier, the choir deeper.", "How each one fights, and what its fall does to the light."])
 trio18("Act 1 · dungeon 2, what it means", "WHY IT HAS TO BE THE MINE", [
     (stage18(["m_ranger0"], "f2", 8), "It's his wound", "The war's grave, tied to his dad. The Ranger faces it here. The spill threatens his country, so he has no choice."),
     (pic18("d2_rock"), "People made this dark", "Kindlewick and the cliff folk took the light out of the mountain. Shadows moved in."),
@@ -44,10 +44,10 @@ family("Enemies · the mine's shadows", "ENEMY FAMILY · THE MINE", "The shadows
         [("Gathering, the wave", ["m_wave0", "m_wave1"], "w"), ("Gathering, the maw", ["m_maw1"], "w")]], "f2",
        ["How each one fights.", "One more shape, tall and spindly, is still in work."], px=3)
 family("Enemies · the skull-flames", "ENEMY FAMILY · THE MINE", "The skull-flames", "The only light down there, and it isn't safe.",
-       ["They light the scene, and draw you toward the shadows.", "They come after the first room, once you've learned to listen.", "The lamp is different: it never lures and never lets you down."],
+       ["They light the scene, and draw you toward the shadows.", "They come after the first room. The two great ones are both mini-bosses.", "The lamp is different: it never lures and never lets you down."],
        [[("Flare-burst", ["m_flare0", "m_flare1"], "k"), ("Wisp", ["m_wisp0", "m_wisp1"], "k"), ("Lantern", ["m_lantern0", "m_lantern1"], "k"), ("Trio", ["m_trio0", "m_trio1"], "k")],
-        [("Great one: the bell", ["m_bell0"], "k"), ("Great one: the choir", ["m_choir0"], "k")]], "f2",
-       ["Which great one is the mini-boss, or both. Its attacks."], px=3)
+        [("Mini-boss: the great bell", ["m_bell0"], "k"), ("Mini-boss: the great choir", ["m_choir0"], "k")]], "f2",
+       ["Where they sit. Draft: the bell earlier, the choir deeper.", "How each one attacks."], px=3)
 
 # ---- dungeon 3: the shrine
 hero("Act 1 · dungeon 3, the shrine", "DUNGEON 3 · KINDLEWICK'S OUTSKIRTS", "The golden shrine", "A famous dome, built by the old masters of fire. Beautiful from outside, rotten from the first step.",

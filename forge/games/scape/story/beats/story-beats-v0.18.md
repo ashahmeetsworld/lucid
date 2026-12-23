@@ -10,7 +10,7 @@ Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call ·
 - **Dungeon 2 is the mine.** The old dark is gone. New pages: the place, its three key rooms, why it matters.
 - **Dungeon 3 is the golden shrine.** Two halves, her burn-clean loop, and the king who makes the stench.
 - **Enemy families.** One page per family, sitting with its dungeon.
-- **How current is this book?.** Current to 24 Dec, 3:12am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft.
+- **How current is this book?.** Current to 24 Dec, 3:49am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft.
 
 ## The whole game
 
@@ -40,7 +40,7 @@ Road of the game: haven: the first haven → dungeon: spirit wood → turn: dog 
 ## Nine dungeons, nine lessons
 
 - **D1 · the spirit wood** (Act 1) · *Read it, then hit it* · HIS. Every spirit breathes open and guarded. Watch the tell, strike while it's open. Enemies: wisps, sprouts, antlered sheets: upset, not evil.
-- **D2 · the mine** (Act 1) · *Fight by ear* · HIS. An old mine sealed off in cliff country, eaten by shadow; the way through the mountain. Sound first, then its ripple. The Ranger plants and fires at what he hears while the boy covers him. The boss's false sounds have no ripple. Enemies: true-black shadows; skull-flames whose light isn't safe.
+- **D2 · the mine** (Act 1) · *Fight by ear* · HIS. An old mine sealed off in cliff country, eaten by shadow; the way through the mountain. Sound first, then its ripple. The Ranger plants and fires at what he hears while the boy covers him. The boss's false sounds have no ripple. Enemies: true-black shadows; skull-flames whose light isn't safe; two mini-bosses, the great bell and the great choir (order is a draft: bell earlier, choir deeper).
 - **D3 · the golden shrine** (Act 1) · *Follow the clean air, then the stench* · HIS. A golden dome in Kindlewick's outskirts. Clean trails lead to the witch; then only she can follow the stench to its source, the skeleton king. She shoves spirits out of the fumes, the crew strikes, she burns the room clean. Enemies: mutated spirits that turn back to clean blue; the skeleton king.
 - **D4 · the market below** (Act 2) · *Know the price* · DRAFT. Power-ups on offer mid-fight. Take them now and pay later. Spend well or run dry. Enemies: first dream beasts: hungry, bargaining.
 - **D5 · the heavy rooms** (Act 2) · *Brace and hold* · DRAFT. Weight and contact. Some hits must be taken and held, not dodged. The Mender keeps you up. Enemies: beasts that cling and press.
