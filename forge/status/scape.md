@@ -602,3 +602,13 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - DRAFT for him: what the three night runs carry, the guard who looks away, the morning after, the camp trio, the trader spotting the lamp mark.
 - Learned: anything crossing a map join gets checked from both sides, day and night, before the first review. Changed: CALIBRATION, the round 3 brief.
 - Beats book v0.18.1 (eps 4-5 as built). Source: games/scape/demo/v0.37-src/. Next = round 3 (games/scape/build/BRIEF-R3-valley-end.md).
+
+## 24 Dec 2026, 6:33am to 8:15am AEDT · Act 1 pass 1, round 3: valley eps 6-8, v0.38 LIVE
+- New: episode 6 "Roots cut", episode 7 "Refused at the gate", episode 8 "The hill slips". The valley turns from green to autumn as the roots are cut. The teal caravan is in. The night bus is retired.
+- Fixed: the lane behind the town's west wall ran into a cliff; it has stairs now, and it is the way out of the valley.
+- Story-beat menu: five new starts. The old Arrow Tree and Humming Dark are listed as "Older ep" until round 4 replaces them; the Arrow Tree stands on the hill above the town for now.
+- Reviewer (one round): finish 6.5, potential 8.5. Fixes after that not rescored.
+- Tested with real keys: end of ep 5 to the way out, in two overlapping runs, then the changed parts again. Losing the cart fight, doing nothing in ep 6 and leaving the storm were tried. No script errors. Sound, phone size and a full run on the final file not tested.
+- DRAFT for him: what he does in eps 6 and 7, all three moments, holding the hill with front doors.
+- Learned: people walking with him must never block him or steal his prompt; walk every road to its end. Changed: CALIBRATION, the round 4 brief.
+- Source: games/scape/demo/v0.38-src/. Next = round 4 (games/scape/build/BRIEF-R4-cliff-start.md).

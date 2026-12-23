@@ -6,6 +6,14 @@ Read first:
 - story-beats-v0.18.md "The new Act 1", cliff pages 34-41
 - memory scape-notes-doc.md in full (19 Dec 7:57pm - 23 Dec 2:40am cliff locks; 24 Dec 3:12am episode locks)
 Then run check_fresh.py <notes time> cliff.
+
+FROM R3 (24 Dec, v0.38 live), READ BEFORE BUILDING
+- Weld on 0.38. State = S17().r3 through r3(); hook ep 9 to r3().done8.
+- Where things stand: he is at the top of a new stair behind the town's west wall (508,2089), facing up the hill, with an arrow in the ground ahead. The trader has named Kindlewick, over the mountain. The gates shut at dusk for good.
+- STOPGAP to replace: weld.py moved the old Arrow Tree to (1010,1958) and kr3e.js re-laid its arrow trail from the stair, so the old Ranger meeting still plays. R4 retires it, plus the two "Older ep" jump entries.
+- Lessons: (1) followers are walk-through (ghost38) and the thing in his hands wins the prompt over a chat. (2) Walk the way out with keys early: a painted road can end in a cliff. (3) Bake pixel drawing into a canvas once and skip it off screen, or the game runs 10x slower. (4) Camera pans: draw distance follows the camera, not the boy.
+- Test scripts: forge/games/scape/demo/v0.38-src/qa/ (full/ = the whole run from the end of ep 5).
+
 PASS 1 BAR: no progression-breaking bugs.
 
 ZONE LOCKS

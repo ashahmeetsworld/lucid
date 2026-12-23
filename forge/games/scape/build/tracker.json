@@ -1,18 +1,46 @@
 {
- "updated": "24 Dec 6:33am Melbourne time",
- "now": "Round 2 is live (v0.37). Next up: round 3, valley episodes 6 to 8",
+ "updated": "24 Dec 8:15am Melbourne time",
+ "now": "Round 3 is live. Next up: round 4, cliff country, episodes 9 to 11",
  "now_steps": [
   [
    "done",
-   "Episodes 4 and 5 and the haven's new hill shipped"
+   "Locks, lessons and the live build read"
   ],
   [
    "done",
-   "Story beats book updated to v0.18.1"
+   "Reference pictures opened, three episodes planned"
   ],
   [
    "done",
-   "Lessons written into the round 3 brief"
+   "Valley turning from green to autumn"
+  ],
+  [
+   "done",
+   "Episode 6, Roots cut"
+  ],
+  [
+   "done",
+   "Episode 7, Refused at the gate"
+  ],
+  [
+   "done",
+   "Episode 8, The hill slips"
+  ],
+  [
+   "done",
+   "Jump-to-story-beat menu and saves"
+  ],
+  [
+   "done",
+   "Played with real keys from the end of episode 5"
+  ],
+  [
+   "done",
+   "Separate review, fixes"
+  ],
+  [
+   "done",
+   "Ship to Catalyst as v0.38"
   ]
  ],
  "done": [
@@ -50,10 +78,14 @@
    "R2 · Valley, episodes 4-5 + first haven's new hill",
    "0.37",
    "review 6.5, potential 8"
+  ],
+  [
+   "R3 · Valley, episodes 6-8: roots cut, refused at the gate, the hill slips",
+   "0.38",
+   "review 6.5, potential 8.5"
   ]
  ],
  "next": [
-  "R3 · Valley eps 6-8",
   "R4 · Cliff eps 9-11",
   "R5 · Cliff eps 12-13",
   "R6 · Kindlewick eps 14-16",
