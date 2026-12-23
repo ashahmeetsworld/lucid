@@ -45,7 +45,7 @@ PASS 1 (complete Act 1, in play order; ship after EACH round):
 - R8 · Port + ferry (the cove, the crossing). Ship.
 - R9 · DUNGEONS LAST, KEY ROOMS ONLY in pass 1 (his 3:56am, overrides 3:52am). Order:
   (1) Hearing mini-boss: the BELL
-  (2) Smell mini-boss: ONE of the two
+  (2) Smell mini-boss: THE THUNDERHEAD (his pick 24 Dec 4am "for now"; keep the sprite SWAPPABLE: all 6 r5 options stay available; use the lifted frames from the sprites thread, bosses-r5/reek-thunderhead-*)
   (3) Hearing final boss
   (4) meeting the witch
   (5) Smell final boss (the king)
