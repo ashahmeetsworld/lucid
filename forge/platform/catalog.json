@@ -172,6 +172,13 @@
           "size": 26178687,
           "sha256": "b2f65946dc7b60753338a96dcee64b171b5324f0ca21c7b46dc4133644b3ad7d",
           "notes": "Act 1 pass 1, round 4: cliff country, episodes 9 to 11. The climb out of the valley, the rescue, the night by the fire. Reviewer 6.5, potential 8.5."
+        },
+        {
+          "version": "0.40",
+          "path": "forge/platform/builds/scape/0.40/index.html",
+          "size": 27020525,
+          "sha256": "8255f64aef5d20200c8b3eb66a6999ba4d3c20de54d0b92866dd6d27996c47a9",
+          "notes": "Act 1 pass 1, round 5: episodes 12 The spill and 13 The mine, into the first mine room and out at Kindlewick. Reviewer finish 6.5, potential 8.5."
         }
       ],
       "release": "upcoming"
