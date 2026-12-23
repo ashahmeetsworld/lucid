@@ -56,7 +56,7 @@ Every round:
 
 Dungeon pieces (R9), kept for reference:
 - Smell mini-boss room: the reek is the PROPOSED first mini-boss. D3 has two mini-bosses (his 19 Dec); the second is not chosen. Build both as DRAFT unless he names them. Smell boss = the skeleton king (locks in 3b).
-- Hearing mini-boss = the great skull-flame (draft; bell/choir pieces). Hearing boss = the great shadow that lives where the richest light seam was, seen only in pieces by skull-flame flares and tracked by sound. Phase 2 = false sounds with no ripple. The first swing ever = its final blow. ITS LOOK = HIS PICK (ask; if not picked by R9, draft it from the master sheet's kept shadow pieces and mark it DRAFT).
+- Hearing mini-bosses = BOTH the great BELL and the great CHOIR (his 3:49am "we need both"); placement draft: bell earlier, choir deeper (two mini-bosses like Smell). Sprites art/enemies/hearing-r4/great-bell-*, great-choir-*. Hearing boss = the great shadow that lives where the richest light seam was, seen only in pieces by skull-flame flares and tracked by sound. Phase 2 = false sounds with no ripple. The first swing ever = its final blow. ITS LOOK = HIS PICK (ask; if not picked by R9, draft it from the master sheet's kept shadow pieces and mark it DRAFT).
 
 ## 3b · From the full read of the beats book, deck and play notes (24 Dec 3:05am)
 Applies to every round:
