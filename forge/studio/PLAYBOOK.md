@@ -276,6 +276,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 
 ## All games · build runs (24 Dec 2026, from Scape; Fatal Frenzy applies the same)
 - **One readiness pack per build run**, read in full before anything: sources map (what governs what), milestones in priority order each with its named reference files, locks, done-lines, questions, usage plan, resume record. The person never re-lists the steps. (Scape: forge/games/scape/build/READINESS-4am.md.)
+- **In the dark, show only shapes a player can name** (24 Dec, Hearing room): list what each flash of light must reveal (wall foot, prop, enemy) and draw those whole; never edge-detect the full picture. Check it in frames from real play, not posed stills.
 - **References are named per piece, not per project.** A brief that says "use the refs" gets zero refs used (Scape 8-milestone build: 0 refs in 6 hours). Each piece lists its exact files, tagged PLACE (what it is) or CRAFT (how well it's drawn).
 - **Locks before pictures.** Line 1 of every brief = the person's locks for that place, read from memory with dates. Pictures set mood and craft; they never override a lock.
 - **Search before asking.** No question goes to the person until notes, memory and the ledger were searched for it.
