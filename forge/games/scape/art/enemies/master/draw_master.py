@@ -38,6 +38,8 @@ def tile(name,frames,tag,col,note,bg):
     d.text((10,h+28),note,font=F2(14),fill=(200,200,215)); return t
 D2BG=(27,30,58,255); D3BG=(22,40,30,255); D1BG=(26,40,44,255)
 H2=A+'enemies/hearing-r2/'; S2=A+'enemies/smell-r2/'; S3=A+'enemies/smell-r3/'
+H3=A+'enemies/hearing-r3/'; H4=A+'enemies/hearing-r4/'; NEWC=(255,160,90)
+def r(d,n,*frs): return [L(d+f'{n}-{f}.png') for f in (frs or ('idle0','idle1','tell'))]
 def h2(n,fr): return L(H2+f'{n}-{fr}.png')
 D1=[('pip',[L(OUT+'d1-pip.png')],'IN GAME','spirit wood (built): lunges',KEEP),
  ('moss',[L(OUT+'d1-moss.png')],'IN GAME','spirit wood (built): throws orbs',KEEP),
@@ -50,7 +52,15 @@ D2=[('shadow grunt',[r3(f) for f in ('idle0','idle1','tell')],'CORRECTED','r2 de
  ('skull-flame: wisp',[h2('skull-flame-wisp',f) for f in ('idle0','idle1','tell')],'7.5+','"ur variations are really good and im happy"',KEEP),
  ('skull-flame: lantern',[h2('skull-flame-lantern',f) for f in ('idle0','idle1','tell')],'7.5+','"these ones are coming through really well"',KEEP),
  ('skull-flame: trio',[h2('skull-flame-trio',f) for f in ('idle0','idle1','tell')],'7.5+','"they all look great"',KEEP),
- ('watcher (lit by the lantern)',[h2('watcher',f) for f in ('idle0','tell')],'CLOSEST','"closest to that creepiness in the actual dungeon"',NEW)]
+ ('watcher (lit by the lantern)',[h2('watcher',f) for f in ('idle0','tell')],'CLOSEST','"closest to that creepiness in the actual dungeon"',NEW),
+ # v0.6: masks he liked in round 3; everything from round 4 is new and waiting for him
+ ('masks',r(H3,'masks'),'YOU LIKED','round 3, kept as is',KEEP),
+ ('great skull-flame: the bell',r(H4,'great-bell'),'NEW, NOT APPROVED','round 4, mini-boss idea 1 of 3',NEWC),
+ ('great skull-flame: the choir',r(H4,'great-choir'),'NEW, NOT APPROVED','round 4, mini-boss idea 2 of 3',NEWC),
+ ('great skull-flame: the buried one',r(H4,'great-buried'),'NEW, NOT APPROVED','round 4, mini-boss idea 3 of 3',NEWC),
+ ('hollow (new tell)',r(H4,'hollow'),'NEW, NOT APPROVED','round 4: "less cheeky more devilish"',NEWC),
+ ('gathering A: the wave',r(H4,'gathering-wave'),'NEW, NOT APPROVED','round 4, version 1 of 2',NEWC),
+ ('gathering B: the throat',r(H4,'gathering-throat'),'NEW, NOT APPROVED','round 4, version 2 of 2',NEWC)]
 D3=[('grinning',[v2('d3-grinning',f) for f in ('idle0','idle1','tell')],'7.5+','idle1 "i actually fw it"',KEEP),
  ('floating-eye',[v2('d3-floating-eye',f) for f in ('idle0','idle1','tell')],'7.5+','"i fw it"',KEEP),
  ('half-reverted',[v2('d3-half-reverted',f) for f in ('half','clean')],'7.5+','clean ghost "i fw it"',KEEP),
@@ -58,6 +68,8 @@ D3=[('grinning',[v2('d3-grinning',f) for f in ('idle0','idle1','tell')],'7.5+','
  ('mourner',[L(S2+f'mourner-{f}.png') for f in ('idle0','idle1','tell')]+[L(S3+f'mourner-{f}.png') for f in ('clean0',)],'7.5+','"dope af" (+ clean state)',KEEP),
  ('bloom',[L(S2+f'bloom-{f}.png') for f in ('idle0','idle1','tell')]+[L(S3+f'bloom-{f}.png') for f in ('clean0',)],'7.5+','"i love this" (+ clean state)',KEEP),
  ('pufflings',[L(S2+f'pufflings-{f}.png') for f in ('idle0','idle1','tell')]+[L(S3+f'pufflings-{f}.png') for f in ('clean0',)],'7.5+','"yeh i like it too" (+ clean state)',KEEP),
+ ('reek',r(S3,'reek','idle0','idle1','tell','clean0'),'YOU LIKED','round 3 (+ clean state)',KEEP),
+ ('trail',r(S3,'trail','idle0','idle1','tell','clean0'),'YOU LIKED','round 3 (+ clean state)',KEEP),
  ('skeleton king (boss)',[v2('d3-skeleton-king',f) for f in ('idle0','idle1','tell','fade')],'7.5+','"pretty good"',KEEP)]
 REJECTED=[
  'skulker, lurker, swarm, brute, great shadow (v0.2): blob + dot eyes = "South Park" cardboard cut-outs. Need n20 gesture: ragged limbs, stretched pose.',
@@ -98,11 +110,11 @@ for ri,r in enumerate(rows):
     for im,tg,x in r:
         rej.paste(im,(x,y0+rh-60-im.height),im); dr.line((x,y0,x+im.width,y0+rh-60),fill=(220,60,60),width=2); dr.text((x,y0+rh-50),tg,font=F(14),fill=(235,200,200))
 head=Image.new('RGBA',(a.width,96),(16,16,26,255)); d=ImageDraw.Draw(head)
-d.text((12,10),'SCAPE  MONSTER MASTER SHEET  v0.5   only your 7.5+ picks; we climb from here to 9',font=F(28),fill=(253,233,184))
-d.text((12,52),'All at 4x beside the boy + Ranger (full colour). Green = you commented 7.5+. Blue = your pick, corrected to your note. Pink = you were unsure. D1 = the real in-game sprites.',font=F2(16),fill=(200,200,215))
+d.text((12,10),'SCAPE  MONSTER MASTER SHEET  v0.6   your picks, plus round 4 waiting for you',font=F(28),fill=(253,233,184))
+d.text((12,52),'All at 4x beside the boy + Ranger (full colour). Green = you commented 7.5+. Blue = your pick, corrected to your note. Pink = you were unsure. Orange = new, not approved by you yet. D1 = the real in-game sprites.',font=F2(16),fill=(200,200,215))
 out=Image.new('RGBA',(a.width,head.height+c.height+a.height+b.height+rej.height),(16,16,26,255)); y=0
 for part in (head,c,a,b,rej): out.paste(part,(0,y)); y+=part.height
-out.save(OUT+'monster-master-v0.5.png'); RANGER.save(OUT+'ranger-full-colour-native.png'); BOY.save(OUT+'boy-native.png')
+out.save(OUT+'monster-master-v0.6.png'); RANGER.save(OUT+'ranger-full-colour-native.png'); BOY.save(OUT+'boy-native.png')
 for n,fr in (('shadow-grunt',('idle0','idle1','tell')),): [r3(f).save(OUT+f'd2-{n}-{f}.png') for f in fr]
 for f in ('idle0','idle1','tell'): r1(f).save(OUT+f'd2-spindly-shadow-{f}.png')
 print(out.size, RANGER.size, BOY.size)

@@ -1,8 +1,8 @@
-# SCAPE MONSTERS: THE SOURCE (v1.2, 23 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v1.3, 24 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
-- Master sheet (his 7.5+ picks + NOT THIS row): master/monster-master-v0.4.png (code master/draw_master.py)
+- Master sheet (his 7.5+ picks + NOT THIS row): master/monster-master-v0.6.png (code master/draw_master.py)
 - How the picks are built, measured: ../dna/pixel-dna-v0.1.png
 - Brief boards: smell-r1/brief-board-smell.png, hearing-r1/brief-board-hearing.png
 - Range bar: ../refs-all/n28.png (six different body plans). Shadow shape bar: ../refs-all/n20.png
@@ -25,6 +25,8 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Smell may be built first (his lean, 23 Dec: "its already a 9").
 
 ## His verdicts (newest first)
+- 23 Dec 11:52pm (round 3): masks liked, kept as is; reek + trail liked; HOLLOW "this is going somewhere ... too happy and joyous ... needs a deivlishness to the face even with the simiarl grin...less cheeky more devilish"; GATHERING "i dont hate this but needs a bit of work"; skull-flames "really good and im happy. all we need is the miniboss version".
+- Round 4 (24 Dec, hearing-r4/, NOT YET SEEN BY HIM): great skull-flame ideas bell / choir / buried one, hollow's new tell, gathering A the wave / B the throat. Reviewer 7.5 / 8 / 7.5 / 8 / 7 / 8, taken before the last fixes. Master v0.6 carries them as "NEW, NOT APPROVED".
 - 23 Dec 11:25pm (round 2): SMELL mourner "dope af", bloom "i love this", pufflings "i like it too" (his picks overrule the critic's CUTs: keep, add clean blue states). HEARING shadows "getting weird", "goofy", "broken", "south park vibe"; dropper + skitter "another spider vibe i dont want" / "looks broken...too much like a spider"; seam "wtf is this"; swarm "literally like nothing". Skull-flame wisp/lantern/trio = no real new variations (all recuts of one flare). ROOT CAUSE: shadows were drawn as physical bodies (legs, abdomens) and broke the throughline + the D2 lock; smell works because each starts as a ghost.
 - HONOUR n20 (A·M·W definition): take its question, never its outputs. Question = what makes it frightening when you barely see it. Scape answer: the shadow is PART OF THE DARK (edges melt into the floor, no countable limbs), its shape shows only where light catches it, the whites are rare (tell / close / lit only). Never "that's very n20".
 - 23 Dec: master v0.4 "pretty damn good as is ... 7.5-8"; shadows need the most work: iterations and variations. Flare-burst too big.

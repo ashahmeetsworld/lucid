@@ -545,3 +545,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
   - Cult notes imagine returning to an Act 1 place in Act 3. Acts are one-way (his lock); the deck says "you never go back to an earlier act". The Act 3 desert ranch mirage is the nearest echo.
   - Cult notes list a "haven economy" among the systems to make cohere; no haven economy is designed yet. Not put in the deck.
 - CORRECTION to my 2:25pm flag: title.png (cream hand-lettered SCAPE with a star) IS the title treatment he asked to carry into the game (SYNC v1.8 / vision guide). Keep it; the in-game pixel title is what should move towards it.
+
+## 24 Dec 2026, 2:02am to 2:15am AEDT · Hearing monster sprites, round 4 (sprites only, nothing shipped)
+- New in games/scape/art/enemies/hearing-r4/: three great skull-flame mini-boss ideas (bell, choir, buried one), hollow's devilish tell, two gatherings (the wave, the throat). Sheet: round-4.png. None approved by him yet.
+- Separate reviewer: 7.5 / 8 / 7.5 / 8 / 7 / 8, given before the last fixes. Nothing reached 9.
+- Master sheet v0.6: adds masks, reek and trail (he liked them in round 3) and the round 4 pieces, marked "NEW, NOT APPROVED".
+- Time guard check: did not trigger in this thread (studio/FLAGS.md R1).
