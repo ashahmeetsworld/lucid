@@ -130,6 +130,13 @@
           "size": 22328537,
           "sha256": "96af08750d5bb66abeff6630ec6a3d1e985caceab82a7be681d1d3b4135c5a3a",
           "notes": "Act 1 demo v0.35.3: jump menu by episode 1-21"
+        },
+        {
+          "version": "0.35.4",
+          "path": "forge/platform/builds/scape/0.35.4/index.html",
+          "size": 23341467,
+          "sha256": "858326e01a72f1701ae02fa4cfc6c5a0b9990b2baca294d35f515f426dde0553",
+          "notes": "Act 1 v0.35.4: Dungeon Mode gains a Dungeons list; Smell dungeon entrance + room 1 test (honest 6/10), entrance at outlands zoom."
         }
       ],
       "release": "upcoming"
