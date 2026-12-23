@@ -265,3 +265,6 @@ html[data-platform="web"] .drag { display: none; }
 .a2 .code-box { margin: 0 0 16px; }
 @media (max-width: 900px) { .a2.split .a2-stage { padding: 90px 16px; } .a2.split .a2-orb { left: 50%; } .a2-divide, .a2-tag, .a2-keys, .a2-foot { display: none; } }
 @media (prefers-reduced-motion: reduce) { .a2, .a2 *, .a2 *:after { animation: none !important; transition: none !important; } }
+
+/* art loops as video (23 Dec): fills its frame like the still under it */
+.art-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; pointer-events: none; }

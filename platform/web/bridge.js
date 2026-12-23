@@ -325,7 +325,7 @@
       const i = inst[g.id] || null;
       if (online && settings().autoUpdate && i && g.build && i.version !== g.build.version && !(current && current.id === g.id)) setTimeout(() => enqueue(g, 'update'), 0);
       return { ...g, installed: i, update: !!(i && g.build && i.version !== g.build.version), running: !!(current && current.id === g.id), sync: publicState(g.id),
-        artUrl: { cover: g.art.cover ? `${API}/v1/assets/${g.art.cover}` : null, hero: g.art.hero ? `${API}/v1/assets/${g.art.hero}` : null } };
+        artUrl: Object.fromEntries(['cover', 'hero', 'cover_video', 'hero_video'].map(k => [k, g.art[k] ? `${API}/v1/assets/${g.art[k]}` : null])) };
     });
     if (online) retryAll();
     return { games: out, online };

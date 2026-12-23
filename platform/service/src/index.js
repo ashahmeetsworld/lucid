@@ -216,11 +216,21 @@ async function buildChunk(env, s, gameId, version, n) {
   return new Response(data, { headers: { 'content-type': 'application/octet-stream', 'cache-control': 'private, max-age=86400' } });
 }
 
-async function asset(env, key) {
+// art loops ship as video (his 23 Dec crash fix: huge animated WebPs froze and crashed weaker computers)
+const ART_TYPE = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', mp4: 'video/mp4', webm: 'video/webm' };
+async function asset(env, key, req) {
   if (!/^[a-z0-9-]+\/[a-z0-9._-]+$/.test(key)) return fail(404, 'no_asset', 'Not found.');
   const r = await env.FILES.getWithMetadata(`asset/${key}`, 'arrayBuffer');
   if (!r.value) return fail(404, 'no_asset', 'Not found.');
-  return new Response(r.value, { headers: { 'content-type': (r.metadata && r.metadata.type) || 'application/octet-stream', 'cache-control': 'public, max-age=3600' } });
+  const type = (r.metadata && r.metadata.type) || 'application/octet-stream', size = r.value.byteLength;
+  const head = { 'content-type': type, 'cache-control': 'public, max-age=3600', 'accept-ranges': 'bytes' };
+  const m = req && /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || ''); // videos ask for byte ranges (Safari needs it)
+  if (m && (m[1] || m[2])) {
+    let a = m[1] ? +m[1] : Math.max(0, size - +m[2]), b = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+    if (a >= size || a > b) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
+    return new Response(r.value.slice(a, b + 1), { status: 206, headers: { ...head, 'content-range': `bytes ${a}-${b}/${size}` } });
+  }
+  return new Response(r.value, { headers: head });
 }
 
 // ---------- Publishing (game projects push builds here) ----------
@@ -308,11 +318,11 @@ async function pullCatalog(env) {
     if (!/^[a-z0-9-]{2,40}$/.test(g.id || '')) continue;
     const art = {};
     for (const [k, v] of Object.entries(g.art || {})) {
-      if (typeof v === 'string' && /\.(png|jpe?g|webp)$/i.test(v)) {
+      if (typeof v === 'string' && /\.(png|jpe?g|webp|mp4|webm)$/i.test(v)) {
         const key = `${g.id}/${k}-${(await sha256(v + (g.art_rev || ''))).slice(0, 10)}.${v.split('.').pop().toLowerCase()}`;
         if (!(await env.FILES.get(`asset/${key}`, 'stream'))) {
           const a = await fetch(`${base}/${v.replace(/^\//, '')}`);
-          if (a.ok) await env.FILES.put(`asset/${key}`, a.body, { metadata: { type: a.headers.get('content-type') && !a.headers.get('content-type').startsWith('text/') ? a.headers.get('content-type') : (/png$/i.test(v) ? 'image/png' : 'image/jpeg') } });
+          if (a.ok) await env.FILES.put(`asset/${key}`, a.body, { metadata: { type: ART_TYPE[v.split('.').pop().toLowerCase()] || 'application/octet-stream' } });
         }
         art[k] = key;
       } else art[k] = v;
@@ -424,7 +434,7 @@ export default {
       if (m === 'POST' && p === '/v1/auth/login') return login(req, env);
       if (m === 'POST' && p === '/v1/auth/recover') return recover(req, env);
       let r;
-      if (m === 'GET' && (r = p.match(/^\/v1\/assets\/(.+)$/))) return asset(env, r[1]);
+      if (m === 'GET' && (r = p.match(/^\/v1\/assets\/(.+)$/))) return asset(env, r[1], req);
       const pr = await publicRoute(req, env, p, m, { auth, recoveryCode, normCode, newSession, cleanDevice, profile });
       if (pr) return pr;
 

@@ -149,10 +149,12 @@ function showCode(code, lead) {
 }
 
 // ---------- library ----------
+// art loops play as muted video over the still (his 23 Dec crash fix: big animated WebPs froze weaker computers)
+const artVid = url => url ? `<video class="art-vid" src="${url}" muted autoplay loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture></video>` : '';
 function heroBlock(g, { detail = false } = {}) {
   const sv = syncView(g);
   const art = g.artUrl && g.artUrl.hero ? `style="background-image:url('${g.artUrl.hero}')"` : '';
-  return `<section class="hero"><div class="hero-art" ${art}></div><div class="orb"></div>
+  return `<section class="hero"><div class="hero-art" ${art}>${artVid(g.artUrl && g.artUrl.hero_video)}</div><div class="orb"></div>
     <div class="hero-body fade-in">
       <div class="ticket"><b>${esc(g.ticket)}</b><span>${esc(g.genre)}</span></div>
       <h1>${esc(g.title)}</h1>
@@ -194,7 +196,7 @@ function renderLibrary() {
     const st = g.status === 'in-development' ? 'In development' : job(g) ? 'Downloading' : g.installed ? (g.update ? 'Update ready' : (WEB ? 'Ready · v' : 'Installed · v') + g.installed.version) : (WEB ? 'Play in browser' : 'Not installed');
     const art = g.artUrl && g.artUrl.cover ? `style="background-image:url('${g.artUrl.cover}')"` : '';
     return `<button class="tile ${g.status === 'in-development' ? 'dev' : ''}" data-open="${g.id}">
-      <div class="tile-art" ${art}><span class="tile-ticket">${esc(g.ticket)}</span><span class="tile-name">${esc(g.title)}</span></div>
+      <div class="tile-art" ${art}>${artVid(g.artUrl && g.artUrl.cover_video)}<span class="tile-ticket">${esc(g.ticket)}</span><span class="tile-name">${esc(g.title)}</span></div>
       <div class="tile-foot"><span>${esc(st)}</span><span class="dot ${sv.dot}" title="${esc(sv.text)}"></span></div></button>`;
   }).join('');
   const drawn = shell(`${heroBlock(featured)}<div class="lib-wrap">${notes.length ? `<div class="notices">${notes.join('')}</div>` : ''}
