@@ -49,3 +49,4 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 - 23 Dec 3:45pm · listed K1 (A, no B) and K2 (B, no A) as two episodes: they are one (merge test C10 failed, 2nd time) · run C10 on every list before sending
 - 23 Dec 4:22pm · shaped K episodes from A/B/moment before their parable/principle/learns (RED FLAG) · C12 order fixed. Also: "kicked out" moment repeats the valley; Kindlewick must contrast the first haven (it welcomes)
 - 23 Dec 5:19pm · K3 learns was a principle (2nd mix-up); K1/K2 parables were mysterious titles, not stories · C12 tests added
+- 23 Dec 5:27pm · GREEN FLAG: reading the approved winners first and naming WHY they work produced lines he passed first time (K1 parable, K3 learns) · C13 = always do this before writing new lines
