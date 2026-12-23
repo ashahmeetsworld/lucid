@@ -1,0 +1,5 @@
+await S.jumpT('Ep 12 · The spill'); await E('Object.assign(r5(),{s12:1,got:{kid:1,quiet:1},foll:["mush"],bad:{v1:1,v2:1}});X40.sky=1;X40.placed=0;hero.x=900;hero.y=300;0'); await wait(900); await shot('q0');
+L(await walk(770,300,{r:8,onConvo:'stop',max:20000})); await wait(3300); await shot('q1'); let i=0; for(;i<14&&await E('!!convo');i++){await press('Enter',350);} await wait(3400); await shot('q2'); await wait(6200); L(await st()); await shot('q3');
+L(await use('[1074,250]','to go in')); await shot('q4'); await wait(3000); await shot('q5'); await wait(6000); L(await st(), await E('at40()')); await shot('q6');
+await walk(2230,600,{r:8}); await shot('q7'); L(await st()); await E('saveGame("bot");0'); await S.snap('/tmp/r5/road.json');
+return errs;

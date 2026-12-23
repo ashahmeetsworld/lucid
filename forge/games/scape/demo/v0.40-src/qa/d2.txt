@@ -1,0 +1,1 @@
+await boot(true); await wait(800); await E('openDungeon();0'); await wait(500); await shot('x0'); await press('ArrowDown'); await press('ArrowDown'); await press('Enter',3500); await shot('x1'); return [await E('(()=>{const f=document.getElementById("dngFrame");return f&&[f.style.cssText,f.getBoundingClientRect().width]})()'),errs];

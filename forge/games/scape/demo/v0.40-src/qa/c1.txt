@@ -1,0 +1,6 @@
+// odd routes and reloads
+S.rl = async n => { await E('saveGame("bot");0'); await boot(true); await p.keyboard.press('Enter'); await wait(500); if (await E('TITLE')) await E('loadGame();0'); await wait(1800); await drain(); L('reload', n, await st(), await E('JSON.stringify([s12(),s13(),X40.tail,nGot40(),at40(),party.length])')); };
+await S.jumpT('Ep 12 · The spill'); await E('r5().s12=1;X40.placed=0;hero.x=850;hero.y=285;0'); await wait(500); L(await use('[842,262]','to knock')); await wait(1300); await drain(); await wait(300); await S.rl('kid behind him'); await shot('c0');
+L('faint: ', await walk(930,290,{r:6,until:'!!PK22.cur'})); await E('hearts=1;0'); for(let i=0;i<60&&await E('!!PK22.cur');i++) await wait(500); await wait(1200); L(await st(), await E('hearts'), await E('JSON.stringify([F39.kid.x|0,F39.kid.y|0,X40.tail])')); await shot('c1');
+await E('Object.assign(r5(),{s12:3,got:{kid:1,quiet:1,mush:1},foll:[]});X40.tail=[];X40.placed=0;hero.x=700;hero.y=300;0'); await wait(400); await S.rl('he has gone in'); await shot('c2'); L(await walk(344,600,{r:10,max:25000})); L('down the wall', await st()); await shot('c3');
+return errs;
