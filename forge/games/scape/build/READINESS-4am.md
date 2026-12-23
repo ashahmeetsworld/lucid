@@ -22,7 +22,7 @@ The ONE file every build run reads in full before anything else. It replaces "re
 | Pinterest pins | /mnt/project-files/scape/art/refs-all/ + pinterest-read-v1.1/read-v1.1.md | Look, palette, density, depth. |
 | Style standard | /mnt/project-files/scape/art/style-standard/ | Palette + rendering ("eastward with an earthbound / stardew leaning palette"). |
 | Monster master sheet | /mnt/project-files/scape/art/enemies/master/ + enemies/SOURCE.md | Which enemies are liked (keep), work, rejected. |
-| Story beats book | /mnt/project-files/scape/story/beats/story-beats-v0.17.8.pdf | What each dungeon/episode is for (feeling, what it plants). STALE on D2: still says "humming dark" (his ABSOLUTE NO) and lacks the mine. Notes win. |
+| Story beats book | /mnt/project-files/scape/story/beats/story-beats-v0.18.pdf | v0.18 (24 Dec): CURRENT for d2 (mine pp29-31, enemies 32-33), d3 (shrine pp44-46, enemies 47-48). act1/haven1/kindlewick/port still the 15 Dec plan (check_fresh fails them on purpose): for those use the notes locks. STILL OPEN in the book (not his yes yet): mine boss look + phase 3, mini-boss attacks + light effect, bell/choir, shadow fighting, witch meeting play, king attacks, reek attacks, shrine 2nd mini-boss = DRAFT when built. |
 | Cult Classic Vision + Guide | forge/games/scape/vision/cult-classic-vision-v1.0.md (section 10 = 10 questions) + /mnt/project-files/scape/Cult Classic Guide v1.0.pdf | The bar: "the player should leave feeling like they've lived a little life". Quality lens only, never changes plot. |
 | The 100 questions | /mnt/project-files/scape/qa/narrative-qa-v0.1.md (10 dimensions + world memory test + his 5 Scape-ness checks) + scape/notes/playtest-review-prompt-v1.md | Pick the 5-8 that fit each piece; never run all 100. |
 | Project deck | forge/decks/scape/deck.py (live https://claude.ai/artifact/2zJWTGw5WxWGBCC5QVRqLB) | Product/World pages: "One rule per dungeon", "How it plays". If a build changes them, update the deck the same session. |
@@ -77,12 +77,12 @@ Applies to all three pieces:
 - Every dungeon is cleared with a boss (deck line 150). The witch is "stuck-up and spotless, until she isn't" (deck line 151).
 
 Older text these pieces must NOT follow (the later locks win):
-- The beats book still says "humming dark", "humming mound", read-by-hum, and "light returns when the ambush is cleared" (p2, p8, p12-13, p26-28). D2 is the MINE. Never use a hum.
+- (Fixed in v0.18 for the dungeon pages.) The old E08 "humming dark" pages are marked as built and replaced. D2 is the MINE. Never use a hum.
 - Beats p36-37 (E17 as built) has the source under the square, a warm way vs cold way, Grandma's kitchen and "a lid shut over the source". It has NO king. The lock is two halves (clean air to her, then the stench to the king), the king is the source, and his fall clears the air.
 - Beats p39 and deck line 126 give only the first half of Smell. The second half and "she burns rooms clean" come from the locks.
 - No source defines what the reek does as a mini-boss. It was liked as a sprite ("hahah i like it"). Its attacks are a DRAFT: keep them to one piece of Smell's rule, e.g. it pushes stench that seals the room until her repulsion opens it, and mark them draft in the report.
 - The play notes of 9 Dec said "no new dungeon build without co-design". He has since approved the Smell and Hearing rooms (23 Dec) and gave the build go, so that is superseded.
-- The beats book needs updating for D2 (mine) and D3 (king). Do this at the next booklet update, not tonight.
+- Beats book v0.18 + deck v2.4 updated for D2/D3 on 24 Dec; check_fresh passes d2, d3, enemies.
 
 ## 4 · How every piece runs (the loop)
 1. **Start gate (before drawing):** one image board = his PLACE refs + CRAFT refs + liked enemies + the 7 checks (camera, map logic, dimension, draw-from, locks, gameplay, judge whole). Every check YES or it doesn't start. The board IS the maker's brief (never image > words > generation).
