@@ -5,7 +5,7 @@ rng = np.random.default_rng(52); D = os.path.dirname(os.path.abspath(__file__)) 
 im = np.zeros((H, W, 3), np.uint8); im[:] = (9, 10, 22)
 xs = np.arange(W); wob = lambda s, a: (noise(rng, s, 9, 3, W)[0] - .5) * 2 * a
 d = np.maximum(0, np.abs(xs - 400) - 74)
-b1 = 262 + (d / 170) ** 1.35 * 104 + wob(23, 6) * np.minimum(1, d / 30) + wob(7, 2) * np.minimum(1, d / 20)         # foot of the main cliff: a bowl round the yard
+butt = (noise(rng, 58, 9, 3, W)[0] - .5) * 2; b1 = 262 + (d / 170) ** 1.35 * 104 + butt * 17 * np.minimum(1, d / 40) + wob(23, 6) * np.minimum(1, d / 30) + wob(7, 2) * np.minimum(1, d / 20)         # foot of the main cliff: a bowl round the yard
 h1 = 96 + wob(60, 12) + 10 * np.exp(-((xs - 400) / 60) ** 2)
 t1 = b1 - h1; b2 = t1 - 30 - wob(40, 9) - 12 * np.exp(-((xs - 330) / 70) ** 2); h2 = 74 + wob(50, 14); t2 = b2 - h2; b3 = t2 - 24 - wob(30, 8); t3 = b3 - 90
 A = lambda v: v[None, :]
@@ -18,9 +18,12 @@ put(im, yard, DIRT, lev)
 gm = (n1 * .5 + n2 * .35 + n3 * .15) - path * .42 + np.clip((np.abs(XX - 400) - 90) / 300, 0, .2)
 gl = 1.2 + n2 * 1.8 + n3 * 1.6 + (n1 - .5) * 1.4 - np.clip((A(b1) + 12 - YY) / 12, 0, 1)
 put(im, yard & (gm > .43), GRASS[:6], gl - 1.0 * (gm < .47), .9)
+for off in (-13, 13):   # wheel ruts worn into the way in
+    c_ = 424 + off + 13 * np.sin((YY - 262) / 47); r_ = yard & (np.abs(XX - c_) < 2.2) & (YY > 292) & (n2 > .46); im[r_] = (im[r_] * .86).astype(np.uint8); r_ = yard & (np.abs(XX - c_ - 3) < 1) & (YY > 292) & (n2 > .52); im[r_] = np.minimum(255, im[r_] * 1.06).astype(np.uint8)
 # --- cliff faces, back to front
 for bb, hh, tt, tone, s in [(b3, b3 - t3, t3, -2.6, (13, 30)), (b2, h2, t2, -1.4, (12, 26)), (b1, h1, t1, -.1, (12, 27))]:
-    f = rockface(rng, *s, tone=tone); v = (YY - A(tt)) / A(hh); m = (v >= 0) & (v < 1)
+    big = noise(rng, 58, 200); big = (np.roll(big, -14, 1) - np.roll(big, 14, 1)) * 5.2; rec = np.clip(.38 - noise(rng, 44, 170), 0, .4) * 9; led = noise(rng, 34, 13)
+    fa, fb = rockface(rng, *s, tone=tone), rockface(rng, s[0] * 1.9, s[1] * 1.5, tone=tone + .2); f = np.where(noise(rng, 62, 60) > .52, fb, fa) + big - rec - np.where((led > .74) & (led < .8), 1.8, 0) + np.where((led >= .8), 1.0, 0); v = (YY - A(tt)) / A(hh); m = (v >= 0) & (v < 1)
     side = np.gradient(b1 if bb is b1 else bb); side = np.convolve(np.pad(side, 8, 'edge'), np.ones(17) / 17, 'valid')
     f = f - np.clip(v - .55, 0, 1) * 3.4 + np.clip(.16 - v, 0, 1) * 7 + A(side) * (1.0) - np.clip((np.abs(XX - 400) - 190) / 200, 0, 1.6)
     # top surface above this face
@@ -52,13 +55,13 @@ for i in range(34): a = rng.random() * np.pi; stone(p, rng, 400 - np.cos(a) * (5
 MX, MY = 400, 264; hw, hh = 27, 50
 for yy in range(MY - hh - 12, MY + 1):
     t = (yy - (MY - hh - 12)) / 12; w = hw + 7 if t > 1 else (hw + 7) * np.sqrt(max(0, 1 - (1 - t) ** 2)); p.r((4, 4, 9), MX - w, yy, 2 * w, 1)
-for k in range(260):   # cut rock lip round the hole
-    a = rng.random() * np.pi; r = 1 + rng.random() * .12; x = MX - np.cos(a) * (hw + 13) * r; y = MY - 14 - np.sin(a) * (hh + 6) * r; l = 4.4 - np.cos(np.pi - a) * 1.4 + rng.random() * 1.6 - .5; q = rng.integers(2, 5); p.r(ROCK[0], x - 1, y - 1, q + 2, q + 1); p.r(ROCK[int(np.clip(l, 2, 7))], x, y, q, q - 1); p.r(ROCK[int(np.clip(l + 1, 2, 8))], x, y, q - 1, 1)
 post(p, rng, MX - 17, MY - 38, MY - 5, 5, 0); post(p, rng, MX + 12, MY - 38, MY - 5, 5, 0); beam(p, rng, MX - 21, MX + 21, MY - 43, 6, 0)
 for yy in range(MY - 37, MY - 4):  # swallow the back set in the dark
     k = .34 + .22 * (yy - MY + 37) / 33; p.shade(MX - 26, yy, 52, 1, k)
 save(im, D + 'ent-base0.png')
 p.shade(MX - 44, MY, 92, 7, .6)
+for i in range(16): p.shade(MX + 43, MY - 66 + i, 17 - i // 3, 1, .6); 
+p.shade(MX + 43, MY - 50, 11, 50, .55); p.shade(MX - 48, MY - 56, 96, 9, .55)
 # rails: out of the dark, across the yard, ending bent in the grass
 RL = [(400, 240), (400, 300), (398, 322), (388, 344), (370, 364), (346, 380), (318, 392), (292, 400)]
 RP = rails(p, rng, RL)
@@ -83,9 +86,9 @@ for i in range(330):
     x, y = rng.integers(90, 710), rng.integers(270, 556)
     if y < b1[x] + 8: continue
     if gm[y, x] > .44: tuft(p, rng, x, y, rng.integers(2, 5), .35)
-    elif rng.random() < .5 and abs(RP - (x, y)).sum(1).min() > 16: stone(p, rng, x, y, rng.integers(3, 8), rng.integers(2, 5), 1.6)
+    elif (rng.random() < .16 or (y < b1[x] + 34 and rng.random() < .7)) and abs(RP - (x, y)).sum(1).min() > 16: stone(p, rng, x, y, rng.integers(3, 8), rng.integers(2, 5), 1.6)
 for x, y in [(330, 420), (470, 398), (452, 452), (506, 356)]:   # old tools, half sunk
-    for q in range(17): p.r(WOOD[1], x + q, y - q * .4 + 1); p.r(WOOD[4], x + q, y - q * .4)
+    for q in range(17): p.r(WOOD[1], x + q, y - q * .4 + 2); p.r(WOOD[4], x + q, y - q * .4, 1, 2)
     p.r(IRON[0], x + 14, y - 11, 4, 9); p.r(IRON[2], x + 15, y - 11, 2, 8); p.r(IRON[4], x + 15, y - 11, 1, 3); tuft(p, rng, x + 1, y + 2, 3)
 for i in range(46):   # brush gathered along the foot of the rock, thinning out into the yard
     x = rng.integers(70, 730); y = b1[x] + 10 + rng.random() ** 2 * 60
@@ -104,22 +107,23 @@ for r0 in (294, 288, 282):
         for z in range(17, 0, -1): p.r(WOOD[1], x + 3 + z, y - 4 - z // 2, 1, 8)
         p.r(WOOD[0], x - 4, y - 4, 8, 8); p.r(WOOD[5], x - 3, y - 4, 6, 8); p.r(WOOD[5], x - 4, y - 3, 8, 6); p.r(WOOD[3], x - 2, y - 2, 4, 4); p.r(WOOD[5], x - 1, y - 1, 2, 2); p.r(WOOD[6], x - 3, y - 4, 4, 1); p.r(WOOD[2], x, y)
 # the dark has soaked into the ground at the mouth and runs out along the rails
-sh = np.clip(1.25 - np.hypot((XX - 400) / 62, (YY - 262) / 40), 0, 1) * (.45 + 1.1 * n2) * (.75 + .5 * n3); sh = np.where(YY > 255, sh, 0); m = (sh > .34 + DITH * .28); im[m] = (im[m] * .34).astype(np.uint8); m = (sh > .62 + DITH * .2); im[m] = SHADOW
+sh = np.clip(1.25 - np.hypot((XX - 400) / 62, (YY - 262) / 40), 0, 1) * (.2 + 1.0 * n2) * (.75 + .5 * n3); sh = np.where(YY > 255, sh, 0); m = (sh > .34 + DITH * .28); im[m] = (im[m] * .34).astype(np.uint8); m = (sh > .62 + DITH * .2); im[m] = SHADOW
 # shadow side of the mountain: cool light pooled on the yard, the rest sinks into blue-black
-f = im.astype(np.float32); dd = np.hypot((XX - 400) / 250, (YY - 318) / 190); k = np.clip(1.2 - dd * .66, .16, 1.1)
-bands = np.round((k + (DITH - .5) * .05) * 12) / 12; f = f * bands[..., None] + np.array([10, 12, 30], np.float32) * np.clip(1 - bands, 0, 1)[..., None]
+f = im.astype(np.float32); dd = np.hypot((XX - 400) / 250, (YY - 318) / 190); k = np.clip(1.26 - dd * .84, .13, 1.08) - np.clip((np.abs(XX - 400) - 95) / 160, 0, .26) * (YY < A(b1))
+bands = np.round((k + (DITH - .5) * .05) * 12) / 12; mg = np.clip(1 - np.hypot((XX - 400) / 105, (YY - 214) / 80), 0, 1)[..., None]; f = f * bands[..., None] * (1 + mg * np.array([.02, .1, .26], np.float32)) + np.array([10, 12, 30], np.float32) * np.clip(1 - bands, 0, 1)[..., None]
 im[:] = np.clip(f, 0, 255).astype(np.uint8)
 save(im, D + 'ent-base.png')
 # ================= front pieces, drawn sorted with everyone =====================================================================
 def canvas(w, h): return np.zeros((h, w, 4), np.uint8)
 F = {}
 c = canvas(108, 92); q = Pen(c); cx = 54; g = 88          # the frame + boards (ground line g)
-post(q, rng, cx - 38, g - 60, g, 10); post(q, rng, cx + 28, g - 60, g, 10); post(q, rng, cx - 27, g - 55, g - 1, 5, 0); post(q, rng, cx + 22, g - 55, g - 1, 5, 0)
+post(q, rng, cx - 38, g - 60, g, 10); sideface(q, cx - 28, g - 60, g, 5); post(q, rng, cx + 28, g - 60, g, 10); sideface(q, cx + 38, g - 60, g, 5); post(q, rng, cx - 27, g - 55, g - 1, 5, 0); post(q, rng, cx + 22, g - 55, g - 1, 5, 0)
 beam(q, rng, cx - 48, cx + 48, g - 71, 12, 1, 1); beam(q, rng, cx - 34, cx + 34, g - 79, 7, 1)
 for s in (-1, 1):
     for i in range(12): q.r(WOOD[0], cx + s * (27 - i) - 2, g - 48 - i, 5, 5); 
     for i in range(12): q.r(WOOD[4 if s < 0 else 3], cx + s * (27 - i) - 1, g - 47 - i, 3, 3)
-q.shade(cx - 40, g - 59, 80, 5, .5)
+q.r(WOOD[1], cx - 47, g - 59, 94, 3); q.r(WOOD[0], cx - 47, g - 56, 94, 1)
+for i in range(5): q.r(WOOD[1 if i < 4 else 0], cx + 48 + i, g - 71 - (i + 1) // 2, 1, 13)
 for i in range(40): xx = cx - 46 + rng.integers(0, 92); L = rng.integers(1, 4); q.r(GRASS[3], xx, g - 73, 2, 1 + L // 2); q.r(GRASS[4], xx, g - 73)
 for x in (cx - 33, cx + 33):   # iron straps + bolts
     q.r(IRON[1], x - 6, g - 58, 12, 4); q.r(IRON[2], x - 6, g - 58, 12, 1); q.r(IRON[4], x - 4, g - 57); q.r(IRON[4], x + 3, g - 57); q.r(IRON[1], x - 6, g - 9, 12, 4); q.r(IRON[2], x - 6, g - 9, 12, 1)
@@ -129,6 +133,9 @@ for x, L in ((cx - 20, 9), (cx + 2, 6), (cx + 21, 10)):    # dead miners' lamps 
     q.r(IRON[2], x, g - 59, 1, L - 4); y = g - 63 + L; q.r(IRON[0], x - 3, y, 7, 9); q.r(IRON[3], x - 2, y, 5, 2); q.r([30, 34, 50], x - 2, y + 2, 5, 4); q.r([84, 96, 116], x - 2, y + 2, 1, 3); q.r(IRON[2], x - 2, y + 6, 5, 2)
 for i in range(26): tuft(q, rng, cx + rng.choice([-1, 1]) * (26 + rng.random() * 20), g + 2, 3)
 for x, w in ((cx - 45, 12), (cx + 42, 13), (cx + 32, 8), (cx - 31, 7)): stone(q, rng, x, g - 1, w, 8, 2.4)
+for y in range(g - 55, g - 36):   # the lintel's shadow falls across the top boards
+    k = .42 if y < g - 47 else .62 if y < g - 41 else .8; c[y, cx - 28:cx + 28, :3] = (c[y, cx - 28:cx + 28, :3] * k).astype(np.uint8)
+c[..., :3] = (c[..., :3] * np.array([.86, .88, .98])).astype(np.uint8)
 save(c, D + 'ent-frame.png'); F['frame'] = [400 - cx, 266 - g, 266]
 c = canvas(64, 48); q = Pen(c)                            # the ore cart, off its rails, tipped
 for i in range(24):

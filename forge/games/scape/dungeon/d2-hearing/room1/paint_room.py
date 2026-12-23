@@ -18,7 +18,7 @@ for r in range(1, 12):
 lev = 2.0 + n1 * 1.3 + n2 * 1.5 + n3 * 1.3 - np.clip((9 - edgeD) / 9, 0, 1) * 1.7; back = np.zeros((H, W)); 
 for k in range(1, 13): m = np.zeros((H, W), bool); m[k:] = wall[:-k]; back[FL & m & (back == 0)] = 13 - k
 put(im, FL, DIRT, lev - back / 13 * 2.0)
-d1, d2, idn, ox, oy = cells(rng, 15, 10, 4); q = rng.random(idn.max() + 1); crack = FL & ((d2 - d1) < .07) & (q[idn] < .55); im[crack] = (im[crack] * .62).astype(np.uint8); hl = FL & ((d2 - d1) > .07) & ((d2 - d1) < .15) & (oy < 0) & (q[idn] < .4); im[hl] = np.minimum(255, im[hl] * 1.22).astype(np.uint8)
+d1, d2, idn, ox, oy = cells(rng, 15, 10, 4); q = rng.random(idn.max() + 1); crack = FL & ((d2 - d1) < .07) & (q[idn] < .75); im[crack] = (im[crack] * .45).astype(np.uint8); hl = FL & ((d2 - d1) > .07) & ((d2 - d1) < .15) & (oy < 0) & (q[idn] < .4); im[hl] = np.minimum(255, im[hl] * 1.35).astype(np.uint8)
 # walls: rock cut flat by hand: long low courses, pick marks all leaning one way
 f = rockface(rng, 21, 15, .5); pick = ((XX * .8 + YY * 1.6 + n2 * 9) % 7 < 1.1) & (n1 + n3 * .5 > .72); f = f - pick * 1.5 + np.roll(pick, 1, 1) * .9
 f = f - np.clip((12 - dep) / 12, 0, 1) * 1.6 + np.clip((dep - WH + 4) / 4, 0, 1) * 2.4; put(im, wall, ROCK, f)
@@ -42,7 +42,7 @@ for x, y, h in [(322, 164, 6), (351, 168, 8), (356, 168, 5), (398, 160, 7), (424
 for x, y, h in [(312, 196, 7), (548, 206, 9), (554, 208, 6), (226, 284, 8), (584, 410, 7), (190, 360, 9)]: crystal(p, x, y, h, h < 8)
 # timber sets on the back walls, same make as the mouth
 def tset(x0, x1, yb):   # posts to the floor line, a cap across
-    p.shade(x0 - 2, yb, x1 - x0 + 14, 5, .55); post(p, rng, x0, yb - 40, yb + 2, 8); post(p, rng, x1, yb - 40, yb + 2, 8); beam(p, rng, x0 - 5, x1 + 13, yb - 49, 10); p.shade(x0 - 5, yb - 39, x1 - x0 + 18, 4, .55)
+    p.shade(x0 - 2, yb, x1 - x0 + 14, 5, .55); post(p, rng, x0, yb - 40, yb + 2, 8); sideface(p, x0 + 8, yb - 40, yb + 2); post(p, rng, x1, yb - 40, yb + 2, 8); sideface(p, x1 + 8, yb - 40, yb + 2); beam(p, rng, x0 - 5, x1 + 13, yb - 49, 10); p.shade(x0 - 5, yb - 39, x1 - x0 + 18, 4, .55)
 tset(220, 276, 264); tset(330, 400, 186); tset(512, 546, 186); p.r((3, 3, 7), 0, 0, 1, 1)
 for y0 in (178,):   # the way on: a framed tunnel
     pass
@@ -53,21 +53,24 @@ for i in range(230):
     e = edgeD[y, x] < 9 or back[y, x] > 4
     if e or rng.random() < .3: stone(p, rng, x, y, rng.integers(4, 11 if e else 7), rng.integers(3, 8 if e else 5), 2.3)
 for x, y in [(250, 330), (520, 372), (360, 226), (540, 290), (300, 412)]:   # picks and a helmet or two where they fell
-    for q_ in range(17): p.r(WOOD[1], x + q_, y - q_ * .4 + 1); p.r(WOOD[5], x + q_, y - q_ * .4)
+    for q_ in range(17): p.r(WOOD[1], x + q_, y - q_ * .4 + 2); p.r(WOOD[5], x + q_, y - q_ * .4, 1, 2)
     p.r(IRON[0], x + 14, y - 11, 4, 9); p.r(IRON[3], x + 15, y - 11, 2, 8); p.r(IRON[4], x + 15, y - 11, 1, 3)
 for x, y in [(268, 336), (516, 380), (376, 232)]: p.r(IRON[0], x - 4, y - 7, 9, 8); p.r(IRON[2], x - 3, y - 6, 7, 6); p.r(IRON[2], x - 4, y - 3, 9, 3); p.r(IRON[3], x - 2, y - 6, 4, 3); p.r(IRON[4], x - 2, y - 5, 2, 1); p.r(IRON[1], x - 6, y, 13, 2)
 save(im, D + 'r1-base.png')
 def canvas(w, h): return np.zeros((h, w, 4), np.uint8)
-c = canvas(24, 62); q = Pen(c); post(q, rng, 8, 6, 58, 8); beam(q, rng, 2, 22, 1, 7); q.r(ROCK[0], 5, 57, 14, 3); q.r(ROCK[4], 6, 56, 12, 2); q.r(IRON[2], 7, 40, 10, 2); save(c, D + 'r1-prop.png')
-c = np.array(Image.open(D + 'ent-cart.png')); g_px = (c[..., 1].astype(int) > c[..., 2] + 6) & (c[..., 1] > c[..., 0]); g_px[:36] = False; c[g_px] = 0; save(c, D + 'r1-cart.png')
-c = canvas(92, 62); q = Pen(c); post(q, rng, 10, 4, 60, 9); post(q, rng, 72, 4, 60, 9); beam(q, rng, 2, 90, 1, 12); save(c, D + 'r1-tunnel.png')
+c = canvas(24, 62); q = Pen(c); post(q, rng, 7, 6, 58, 8); sideface(q, 15, 6, 58, 4); beam(q, rng, 1, 20, 1, 7); q.r(WOOD[1], 2, 8, 18, 2); [q.r(WOOD[1], 21 + i, 1 - (i + 1) // 2, 1, 8) for i in range(3)]; q.r(ROCK[0], 5, 57, 14, 3); q.r(ROCK[4], 6, 56, 12, 2); q.r(IRON[2], 7, 40, 10, 2); save(c, D + 'r1-prop.png')
+c = np.array(Image.open(D + 'ent-cart.png')); g_px = (c[..., 1].astype(int) > c[..., 2] + 2) & (c[..., 1] > c[..., 0]); g_px[:36] = False; c[g_px] = 0; save(c, D + 'r1-cart.png')
+c = canvas(92, 62); q = Pen(c); post(q, rng, 8, 4, 60, 9); sideface(q, 17, 4, 60, 5); post(q, rng, 70, 4, 60, 9); sideface(q, 79, 4, 60, 5); beam(q, rng, 1, 86, 1, 12); q.r(WOOD[1], 2, 13, 84, 3); [q.r(WOOD[1], 87 + i, 1 - (i + 1) // 2, 1, 13) for i in range(4)]; save(c, D + 'r1-tunnel.png')
 OBS = [[330, 300, 6, 'prop'], [520, 320, 6, 'prop'], [250, 312, 6, 'prop'], [456, 396, 6, 'prop'], [400, 262, 6, 'prop'], [256, 386, 17, 'cart']]
 # the echo picture: only edges. A ring of sound lights the ones it is touching, thin and blue.
 full = Image.fromarray(im).convert('RGBA')
 for x, y, r, k in sorted(OBS, key=lambda o: o[1]): s = Image.open(D + ('r1-prop.png' if k == 'prop' else 'r1-cart.png')); full.alpha_composite(s, (x - (12 if k == 'prop' else 32), y - (58 if k == 'prop' else 43)))
-full.alpha_composite(Image.open(D + 'r1-tunnel.png'), (424, 126)); a = np.asarray(full.convert('L')).astype(float); gx = np.abs(np.roll(a, -1, 1) - a); gy = np.abs(np.roll(a, -1, 0) - a); e = np.maximum(gx, gy)
-base = np.where(FL, 30, 36); on = (e > base) & (near | (dist < 8)); on |= FL & ~np.roll(FL, 1, 0) | FL & ~np.roll(FL, -1, 0) | FL & ~np.roll(FL, 1, 1) | FL & ~np.roll(FL, -1, 1)
-o = np.zeros((H, W, 4), np.uint8); s = np.clip(e / 90, .35, 1); o[..., 0] = 60 + 90 * s; o[..., 1] = 120 + 90 * s; o[..., 2] = 220 + 30 * s; o[..., 3] = np.where(on, 110 + 145 * s, 0); save(o, D + 'r1-echo.png')
+for o_ in OBS: Pen(im).shade(o_[0] - 4, o_[1] - 1, 22, 5, .6)
+save(im, D + 'r1-base.png'); full.alpha_composite(Image.open(D + 'r1-tunnel.png'), (424, 126)); a = np.asarray(full.convert('L')).astype(float); gx = np.abs(np.roll(a, -1, 1) - a); gy = np.abs(np.roll(a, -1, 0) - a); e = np.maximum(gx, gy)
+base = np.where(FL, 44, 30); on = (e > base) & (near | (dist < 8)); nb = sum(np.roll(np.roll(on, i, 0), j, 1).astype(int) for i in (-1, 0, 1) for j in (-1, 0, 1)); nb2 = sum(np.roll(np.roll(on & (nb > 2), i, 0), j, 1).astype(int) for i in range(-2, 3) for j in range(-2, 3)); on &= (nb > 2) & (nb2 > 5); on |= FL & ~np.roll(FL, 1, 0) | FL & ~np.roll(FL, -1, 0) | FL & ~np.roll(FL, 1, 1) | FL & ~np.roll(FL, -1, 1)
+for x, y, r, k in OBS + [[436, 184, 0, 'tunnel']]:   # props answer with their whole outline
+    a_ = np.asarray(Image.open(D + f'r1-{k}.png'))[..., 3] > 0; ax, ay = {'prop': (x - 12, y - 58), 'cart': (x - 32, y - 43), 'tunnel': (424, 126)}[k]; pad = np.pad(a_, 1); ed = pad & ~(np.roll(pad, 1, 0) & np.roll(pad, -1, 0) & np.roll(pad, 1, 1) & np.roll(pad, -1, 1)); ed = ed[1:-1, 1:-1]; on[ay:ay + a_.shape[0], ax:ax + a_.shape[1]] |= ed
+o = np.zeros((H, W, 4), np.uint8); s = np.clip(e / 60, .5, 1); o[..., 0] = 60 + 90 * s; o[..., 1] = 120 + 90 * s; o[..., 2] = 220 + 30 * s; o[..., 3] = np.where(on, 110 + 145 * s, 0); save(o, D + 'r1-echo.png')
 json.dump({'rects': RECTS, 'obs': OBS, 'rail': RL}, open(D + 'room.json', 'w'))
 A = Image.new('RGB', (1720, 1500)); A.paste(full.convert('RGB').crop((160, 80, 640, 500)).resize((1720, 1505), 0)); A.save('/tmp/h/room-full.png')
 B = Image.new('RGBA', (W, H), (2, 2, 5, 255)); B.alpha_composite(Image.fromarray(o)); B.crop((160, 80, 640, 500)).resize((960, 840), 0).convert('RGB').save('/tmp/h/room-echo.png')
