@@ -6,18 +6,19 @@ Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call ·
 
 ## What's new in v0.18
 
+- **Act 1, re-shaped.** Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back.
 - **Dungeon 2 is the mine.** The old dark is gone. New pages: the place, its three key rooms, why it matters.
 - **Dungeon 3 is the golden shrine.** Two halves, her burn-clean loop, and the king who makes the stench.
 - **Enemy families.** One page per family, sitting with its dungeon.
-- **How current is this book?.** Current to 24 Dec, 3:12am: the ranch, dungeons 1 to 3 and their enemies. Not folded in yet: valley, haven 1, cliff, Kindlewick, port. Those pages still show the older plan.
+- **How current is this book?.** Current to 24 Dec, 3:12am: the ranch, the valley, haven 1, dungeons 1 to 3 and their enemies. Still being folded in: cliff country, Kindlewick, the port.
 
 ## The whole game
 
 A boy grows up across three one-way acts. He loses his dog, then his home, walks out into a vast land, gathers a crew of six, goes down through nine dungeons and up through seven havens. At the very bottom he meets the god he has to beat, and it is him.
 
-- **Act 1 · The boy · Home, lost** (about 13). Three slow days at the ranch, then the loss. Alone into the outlands: a haven that won't take him, the Ranger, Kindlewick, the witch. A night ferry out. 2 havens · 3 dungeons · Ranger · Controller · spirits.
-- **Act 2 · The teen · The big world** (about 18). Five years on. The big city, built against the rot. The hustler, the refuge, the dog's spirit returns. He speaks the truth, then goes in alone. 3 havens · 3 dungeons · hustler · Mender · spirits + dream beasts.
-- **Act 3 · The young man · The deep** (about 19). The deep. A crumbling fortress, a memory desert, Grandma let go. At the bottom he meets himself, and lets that self go. 2 havens · 3 dungeons · Breaker · Trickster · spirits + dream beasts + deities.
+- **Act 1 · The boy · Home, lost** (10). Three slow days at the ranch, then the loss. Then four countries: a valley that turns, dark cliffs and the Ranger, Kindlewick and the witch, a port and a night ferry. 2 havens · 3 dungeons · Ranger · Controller · spirits.
+- **Act 2 · The teen · The big world** (15). Five years on. The big city, built against the rot. The hustler, the refuge, the dog's spirit returns. He speaks the truth, then goes in alone. 3 havens · 3 dungeons · hustler · Mender · spirits + dream beasts.
+- **Act 3 · The young man · The deep** (20). The deep. A crumbling fortress, a memory desert, Grandma let go. At the bottom he meets himself, and lets that self go. 2 havens · 3 dungeons · Breaker · Trickster · spirits + dream beasts + deities.
 
 Road of the game: haven: the first haven → dungeon: spirit wood → turn: dog dies → joins: Ranger → dungeon: the mine → haven: Kindlewick → joins: Controller → dungeon: golden shrine → haven: the big city → joins: Striker → dungeon: the market below → turn: the dog returns → haven: the fourth haven → joins: Mender → dungeon: the heavy rooms → haven: the fifth haven → dungeon: alone → haven: the sixth haven → dungeon: the mirror palace → joins: Breaker → dungeon: the memory dungeon → joins: Trickster → haven: the last haven → dungeon: the bottom
 
@@ -75,6 +76,246 @@ Lean: A in Act 1 (the dream is new and quiet), B grows in Act 2 as the rot sprea
 - Close seconds: Bandaged Hoodie, Singlet and Plate. Close seconds he likes as directions (maybe extra characters later), not picks.
 
 # Act 1 · The boy
+
+
+## The new Act 1 (his locks 19-24 Dec). Build from this section.
+LOCKED = his yes. DRAFT = proposed: build it, he judges it in play.
+
+Ages: boy 10 / 15 / 20 · Ranger 20 / 25 / 30 · witch 15 / 20 / 25.
+
+Ranch, days 1 to 3: he takes Grandma's lamp out on each adventure and she has him hang it on its hook before bed. Errands send him to the haven and other parts of the valley. Once she's gone he never hangs it up; he takes it with him. In bed he lies awake and hops straight out. Everything else in episodes 1 to 3 stays.
+
+
+### The valley · episodes 4 to 8
+Low country, sheltered from the war. Outlands and the first haven. Boyhood slips. Pushed away.
+
+- Parable (LOCKED): <i class="zmm">a town that heals by cutting things out</i>
+- Learns (LOCKED): <i class="zmm">kind people can still shut the door</i>
+- Principle (LOCKED): <i class="zmm">belonging built by keeping others out weakens the very thing it protects</i>
+
+#### E04 · The cracks
+He goes up to the haven to find Grandma. Something is coming up through the town.
+
+- Parable (DRAFT): <i class="zmm">a crack that runs back to what the town buried</i>
+- Learns (LOCKED): <i class="zmm">this town keeps something buried</i>
+- Principle (LOCKED): <i class="zmm">what's covered up doesn't stay covered</i>
+- A · Has anyone seen her? Everyone is kind. Nobody has. Her plum jar is still set aside.
+- B · A crack spreads while he's in town. The koi pond drains, a step splits. It runs past the tree's sawn-off limb to an empty house with a painted-over sign.
+- Moment · The founders board the house up and say it's nothing.
+- STILL OPEN: Whose house it is stays open on purpose. It isn't the boy's family.
+
+#### E05 · Shut out
+The market closes to outlanders. That's everyone he ran errands for.
+
+- Parable (DRAFT): <i class="zmm">a gift carried in the dark</i>
+- Learns (DRAFT): <i class="zmm">the haven's walls keep out the people who feed it</i>
+- Principle (DRAFT): <i class="zmm">the kindest acts are often the ones nobody sees</i>
+- A · By day a guard turns him back. By night he sneaks goods past the ban to his valley neighbours.
+- He meets the market trader, who helps off the books.
+- It's a stealth mission. Never a waiting game, never an unclear switch from day to night.
+- STILL OPEN: B and the moment.
+
+#### E06 · Roots cut
+The rot is in the great tree. The town cuts off the sick part.
+
+- Parable (DRAFT): <i class="zmm">a tree that loses its feet to save its leaves</i>
+- Learns (DRAFT): <i class="zmm">the town would rather lose its roots than its pride</i>
+- Principle (DRAFT): <i class="zmm">fear cuts deeper than the thing it fears</i>
+- The founders cut the sick roots outside the wall. It's the sawn-off limb all over again.
+- The damage runs downhill into the outlanders' land. Their homesteads are hit hard.
+- STILL OPEN: What the player does here. B and the moment. It has to stand apart from the next episode.
+
+#### E07 · Refused at the gate
+The rot reaches the homesteads. The neighbours go to the haven for help.
+
+- Parable (DRAFT): <i class="zmm">the neighbours who knocked and weren't let in</i>
+- Learns (DRAFT): <i class="zmm">the rot follows the people a town abandons</i>
+- Principle (DRAFT): <i class="zmm">a door shut on others closes on you too</i>
+- Neighbours he knows are turned away. They camp where the roots break through the wall.
+- The valley starts to turn: green to autumn.
+- Side quests feed in: animals lost at night, tracks that lead back to the homesteads.
+- STILL OPEN: What the player does here. B and the moment.
+
+#### E08 · The hill slips
+One night the hill gives way. The town takes shelter. The ones outside hold it up.
+
+- Parable (LOCKED): <i class="zmm">the ones shut out hold up the hill</i>
+- Learns (LOCKED): <i class="zmm">the outlanders were holding the town up all along</i>
+- Principle (LOCKED): <i class="zmm">what you push away is often what held you</i>
+- The boy and the valley's outlanders hold the roots.
+- The tree lives, but it isn't cured. The source is somewhere else.
+- The town still shuts its gates at dusk. For good.
+- Push: no haven will have him. Pull: the market trader knows the lamp's mark. It's from over the mountain.
+- STILL OPEN: B and the moment.
+
+### Cliff country · episodes 9 to 13
+Pure outlands, no haven. Behind the mountain, so dusk comes early. Alone, then belonging.
+
+- Parable (LOCKED): <i class="zmm">the firefly and the dark</i>
+- Learns (LOCKED): <i class="zmm">he was never as alone as he felt</i>
+- Principle (LOCKED): <i class="zmm">belonging is found by showing up for someone, not by being let in</i>
+
+#### E09 · Up out of the valley
+Alone, climbing, with a danger that doesn't let up.
+
+- Parable (LOCKED): <i class="zmm">a boy climbing away from everything he knew</i>
+- Learns (LOCKED): <i class="zmm">someone up here is fighting the same dark</i>
+- Principle (LOCKED): <i class="zmm">grief makes you feel more alone than you are</i>
+- A figure on a cliff. You reach the spot, and he's gone.
+- Where danger was, only arrows are left. Mostly you stumble on them.
+- A few scattered outlanders, wary of anyone from the valley.
+- Fireflies, a few at first. More the higher he climbs.
+- STILL OPEN: Its A, B and moment. The first cliff split failed for being only walking and arrows.
+
+#### E10 · The arrows run out
+The trail ends at a night fight someone is losing.
+
+- Parable (LOCKED): <i class="zmm">the one who kept watch needs watching</i>
+- Learns (DRAFT): <i class="zmm">even the watcher can't hold back the dark alone</i>
+- Principle (LOCKED): <i class="zmm">courage is running toward someone else's danger</i>
+- Arrows stuck in walls, and the danger still there. Then a trail of them, with signs of a struggle.
+- The spill from the mine has overwhelmed the Ranger. The boy runs in, the way the dog ran in for him.
+- Bigger than a normal night fight. You beat it together, and both live. No passing the swing yet.
+- They talk. He joins, and follows from here on.
+- STILL OPEN: B.
+
+#### E11 · His country
+With the Ranger beside him, the cliffs open up. Wonder comes back.
+
+- Parable (DRAFT): <i class="zmm">the boy sleeps while the watcher keeps the fire</i>
+- Learns (DRAFT): <i class="zmm">out here people survive by watching each other's backs</i>
+- Principle (DRAFT): <i class="zmm">you rest easiest when someone's watching over you</i>
+- The cliff folk take the boy in. Old mining people who live on the cliffs and grow mushrooms in the dark.
+- First sleep since Grandma. Next page.
+- Goats in impossible places, licking salt off the rock. The first laugh in a while.
+- STILL OPEN: A and B.
+
+#### E12 · The spill
+The dark pours out of the sealed mine, and the fireflies go out.
+
+- Parable (LOCKED): <i class="zmm">the last lights going out</i>
+- Learns (LOCKED): <i class="zmm">the dark came from the war, not from nowhere</i>
+- Principle (LOCKED): <i class="zmm">the wound you won't face keeps growing</i>
+- The cliff folk's homes are under threat. The Ranger can't hide any more.
+- Old war places. A grave with fireflies round it. Nobody says whose.
+- The pass is sealed by the spill. The mine is the only way through.
+- STILL OPEN: Its A, B and moment. How the sealed mine gets opened.
+
+#### E13 · The mine
+Dungeon 2. In through the dark, out into the light.
+
+- Parable (LOCKED): <i class="zmm">a man walks back into the place that took his father</i>
+- Learns (DRAFT): <i class="zmm">the bravest man you know is scared too</i>
+- Principle (LOCKED): <i class="zmm">fear faced together gets smaller</i>
+- The dungeon has its own pages, next.
+- After it: warm light at the tunnel's end, and fireflies start to come back.
+
+### Kindlewick country · episodes 14 to 19
+The sunset side of the mountain. A town of light and wax, and its outskirts. Finally arrived. Then the cost.
+
+- Parable (LOCKED): <i class="zmm">the moth and the flame</i>
+- Learns (LOCKED): <i class="zmm">the light has a cost someone else pays</i>
+- Principle (LOCKED): <i class="zmm">what you devote yourself to can consume you, and what you love most deserves the most honest look</i>
+
+#### E14 · The glow
+Out of the dark into a town of light. Finally arrived.
+
+- Parable (LOCKED): <i class="zmm">a town that welcomes everyone and sees no one</i>
+- Learns (LOCKED): <i class="zmm">here, everyone is welcome</i>
+- Principle (DRAFT): <i class="zmm">being welcomed isn't the same as being seen</i>
+- A · The light pulls you in, and the town welcomes travellers. Pure allure after the mine. The Ranger stays quiet.
+- B · The town's pride: the legend of the old fire masters and their dome. One small hint, heard in passing.
+- DRAFT: Moment · Their first night inside the glow of the lantern festival.
+- STILL OPEN: Nothing important is found on arrival.
+
+#### E15 · Their side
+You see why they love the light, and come to like them.
+
+- Parable (LOCKED): <i class="zmm">a town that makes light so it never has to face the dark</i>
+- Learns (LOCKED): <i class="zmm">they love the light because they fear the dark</i>
+- Principle (DRAFT): <i class="zmm">you can't outrun the dark by lighting more lamps</i>
+- B · The war notice. The Ranger stops at it, and his bitterness shows.
+- Late on: the lamp's mark is not one of theirs.
+- They're devoted, not villains.
+- STILL OPEN: A: a real event that shows their side. No errands, no tour.
+
+#### E16 · The turn
+Festival night. The people who took his country's light are kind to him.
+
+- Parable (LOCKED): <i class="zmm">the axe forgets, the tree remembers</i>
+- Learns (LOCKED): <i class="zmm">the Ranger never left the war</i>
+- Principle (LOCKED): <i class="zmm">indifference can wound deeper than hate</i>
+- A · The festival, everyone at the Lantern Stage.
+- The confrontation is inside him. They welcome him and don't know what they did.
+- Nobody gets kicked out. That's the first haven's story.
+- STILL OPEN: B and the moment. Matching the lamp's star to the dome was turned down as this episode's B.
+
+#### E17 · The shrine
+Dungeon 3. They go looking for where the lamp's light came from.
+
+- Parable (LOCKED): <i class="zmm">a girl who burns away everything she can't stand to look at</i>
+- Learns (DRAFT): <i class="zmm">magic once made Kindlewick beautiful</i>
+- Principle (LOCKED): <i class="zmm">what you refuse to face doesn't go away</i>
+- The lamp's mark isn't Kindlewick's. The legend of the dome carries the same star. The player spots it; nobody points.
+- They expect a wonder, and find a wound.
+- They meet the witch, and she joins partway.
+- STILL OPEN: How meeting her plays. The dungeon has its own pages, next.
+
+#### E18 · Back in town
+She walks back into the town that avoids her.
+
+- Parable (LOCKED): <i class="zmm">a town that crosses the street from its own daughter</i>
+- Learns (LOCKED): <i class="zmm">Kindlewick made her what she is</i>
+- Principle (LOCKED): <i class="zmm">disgust is learned, not born</i>
+- A stall turns away. Someone crosses the street. You learn her past without being told.
+- She keeps her distance as she walks. The two are the same thing.
+- She warms to the Ranger first, in gossip and jokes. She's cold to the boy.
+- She knows someone in town with a cellar hatch.
+- STILL OPEN: Who that person is, and where. B and the moment.
+
+#### E19 · The tunnels
+The old fire masters' roads, from the shrine to the sea.
+
+- Parable (LOCKED): <i class="zmm">under the town that sells light, its keepers live in the dark</i>
+- Learns (DRAFT): <i class="zmm">Kindlewick's light was carried in from the dark</i>
+- Principle (DRAFT): <i class="zmm">the ones who keep the light are rarely the ones who own it</i>
+- Down the hatch to the smugglers who still use the roads.
+- The lamp's maker is one of them. Grandma's merchant was never the town's.
+- The witch becomes an outlander too.
+- The roads lead to the port.
+- STILL OPEN: Who else has the fire. A, B and the moment.
+
+### The port · episodes 20 to 21
+An outlaw cove, hard to reach on purpose. The rot can't take hold here. A threshold. Push and pull.
+
+- Parable (LOCKED): <i class="zmm">a cove where nobody's from here and nobody asks for papers</i>
+- Learns (LOCKED): <i class="zmm">outlanders look after their own</i>
+- Principle (LOCKED): <i class="zmm">leaving is how growing up begins</i>
+
+#### E20 · The cove
+Nobody's from here. Nobody asks for papers.
+
+- Parable (LOCKED): <i class="zmm">a borrowed name</i>
+- Learns (DRAFT): <i class="zmm">out here nobody's from anywhere</i>
+- Principle (LOCKED): <i class="zmm">you can start over without becoming someone else</i>
+- Humble, ordinary outlanders who help each other.
+- Forged papers give him a false name, for the crossing only. Nobody calls him by it.
+- He's found people who look after their own, and he has to leave them.
+- STILL OPEN: Its A, B and moment.
+
+#### E21 · The crossing
+A night ferry. The end of Act 1.
+
+- Parable (DRAFT): <i class="zmm">the land going under the horizon</i>
+- Learns (DRAFT): <i class="zmm">what he let out is bigger than his home</i>
+- Principle (DRAFT): <i class="zmm">leaving is how growing up begins</i>
+- He leaves the ranch and his boyhood behind, to understand what he let out.
+- One hint on board: over the water, they know about this.
+- The boat sails off. That's the season's last image.
+- The crossing is long. He's 15 when Act 2 opens.
+- STILL OPEN: Its A story. Without one it's only a boat trip.
+
+# The old Act 1 build (episodes 4 to 21 are replaced by the section above; never build from these)
 
 
 ## Act 1 as a season (21 episodes, 8 milestones)
@@ -135,126 +376,126 @@ All 21 episodes play in demo v0.32.
 - **What it plants:** Everything after this is walked without him.
 - **Shots:** No errands today. · A magpie in the wreck. · Her bucket, and a dead thing. · Too many. · He didn't slow down. · A mound by the kennel.
 
-### E04 · Visiting Hour · The day after · haven 1, from outside · noon · demo v0.32
+### E04 · Visiting Hour · The day after · haven 1, from outside · noon · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. Without Grandma he's a visitor: one hour at noon.
 2. A wall of family names, one branch scratched out.
 3. An old button seller knows his hands.
 - **What it plants:** A scratched-out branch. Farms below take strays.
 - **Shots:** A visitor's bench. · One hour, by the handbell. · The wall of family names. · The bell's gone.
 
-### E05 · The Tree on the Line · Just outside the wall · morning and night · demo v0.29
+### E05 · The Tree on the Line · Just outside the wall · morning and night · demo v0.29 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. Two old neighbours who won't speak. He carries their insults.
 2. One of them falls sick. The other sends soup.
 3. They knew Grandma: she always took the long way.
 - **What it plants:** Her long way round: the old highway at dusk.
 - **Shots:** One tree, forty years of notes. · The morning man. · The night man. · A cold fire.
 
-### E06 · The Night Bus · The old highway · night · a choice · demo v0.32
+### E06 · The Night Bus · The old highway · night · a choice · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. A widow waits at a dead stop for a bus that never comes.
 2. It comes lit from inside. Her husband has a message.
 3. Tell her, or say nothing. Arrows from the dark save him.
 - **What it plants:** The arrows all point one way.
 - **Shots:** The night bus. · Things in the dark. · Flowers on the bench.
 
-### E07 · The Arrow Tree · Out in the scrub · morning · a meeting · demo v0.32
+### E07 · The Arrow Tree · Out in the scrub · morning · a meeting · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. A dead tree full of arrows, one for every night outside.
 2. The Ranger. The same gate turned him away.
 3. Grandma fed him for years. He owes her, so he comes.
 - **What it plants:** An arrow from the tree. Her lamp, last seen moving.
 - **Shots:** The arrow tree. · Asleep in its lee. · One arrow, pulled. · Her post on the track.
 
-### E08 · The Humming Dark · The humming mound · dungeon 2 · fought by ear · demo v0.29 · AS BUILT IN V0.29 · REPLACED BY THE MINE
+### E08 · The Humming Dark · The humming mound · dungeon 2 · fought by ear · demo v0.29 · OLD ACT 1 · REPLACED BY THE MINE
 1. Fought by ear: a wobble is scared, a climbing hum is hunting.
 2. The slip wakes on its own when it's bad.
 3. Her lamp at the water, cold. The Ranger is hurt.
 - **What it plants:** Her lamp, carried out. A healer who wants papers.
 - **Shots:** Black, not dark. · A hunting hum. · The slip wakes. · He's in front of you. · Her lamp. · A healer for people with papers.
 
-### E09 · The Cut · Haven 1, outside the wall and under it · night · demo v0.29
+### E09 · The Cut · Haven 1, outside the wall and under it · night · demo v0.29 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. No papers, no healer. The button seller shows a way under the wall.
 2. Her line's arm of the tree, cut through. A green shoot.
 3. Her lamp carries a Kindlewick mark.
 - **What it plants:** The road east. No papers here, ever.
 - **Shots:** Bleeding at the gate. · The fig on the east side. · Under the founding tree. · A shoot from the stump. · A Kindlewick mark. · East, then.
 
-### E10 · Rain · The low road east · one whole day · no fights · demo v0.32
+### E10 · Rain · The low road east · one whole day · no fights · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. A flood traps them in a container with a stranger and a baby.
 2. The Ranger's marching song. The dog's name, said out loud.
 3. His name on the door. A dark lighthouse to the east.
 - **What it plants:** Mars, said out loud. A crew under the bridge.
 - **Shots:** The road is water. · A container, a stove. · A baby and a song. · Names on the door. · The water goes down. · The broken overpass.
 
-### E11 · Outlander Law · Under the overpass · evening · demo v0.32
+### E11 · Outlander Law · Under the overpass · evening · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. The overpass crew: no names, three rules.
 2. Keep his name, or give it up for the fire.
 3. Lamp oil now, a debt later.
 - **What it plants:** The chalk cross, due at the port.
 - **Shots:** The law on a car door. · Room by the fire. · A fridge that bites. · A chalk cross.
 
-### E12 · The Lighthouse · Out on the heath · two nights · demo v0.32
+### E12 · The Lighthouse · Out on the heath · two nights · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. An old keeper's knees give out. The boy lights the lighthouse for him.
 2. Two nights of climbing. No ships ever come.
 3. Second dawn: a town of lights to the east.
 - **What it plants:** One measure of oil, for his own light.
 - **Shots:** A whole drum of oil. · The glass turns. · Things wait past the light. · No ships. · Lights on the fells. · Lit again.
 
-### E13 · The Wax Carts · Kindlewick by day · haven 2 · the way in · demo v0.30
+### E13 · The Wax Carts · Kindlewick by day · haven 2 · the way in · demo v0.30 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. No papers, so in under a wax cart.
 2. A town that makes light, from honey and wax.
 3. The lampwright still keeps Grandma's order. He doesn't know she's gone.
 - **What it plants:** Her usual, from his shelf.
 - **Shots:** Render Row. · The lampwright's step. · Dusk turns the town round. · The Low Lanes.
 
-### E14 · Lantern Night · Kindlewick by night · the Lantern Stage · demo v0.32
+### E14 · Lantern Night · Kindlewick by night · the Lantern Stage · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. A troupe pulls him on stage to finish a play.
 2. The lanterns come to watch. A girl heckles every line.
 3. The light is failing because the bees are dying.
 - **What it plants:** The girl in the front row. The lanterns walk out.
 - **Shots:** The lanterns sit. · A heckler. · Wrong ending. · The light is failing.
 
-### E15 · The Grey Orchard · East of the wall · day into night · where the wax comes from · demo v0.32
+### E15 · The Grey Orchard · East of the wall · day into night · where the wax comes from · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. Half the orchard has gone grey. The hives are silent.
 2. One hive still hums. He carries it out by humming too.
 3. The Ranger hums with him. The grey points up the fells.
 - **What it plants:** The last hive, saved.
 - **Shots:** A grey orchard. · Lanterns by the trees. · Humming home. · Something huge on the fells.
 
-### E16 · The Old One · Up the fells · dusk to dark · format break, no words · demo v0.32
+### E16 · The Old One · Up the fells · dusk to dark · format break, no words · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. No words. A vast see-through creature waits for dark.
 2. Pictures rise in the pond: stones set, someone walking away.
 3. It looks down at the town. The square's light goes out.
 - **What it plants:** It's coming from under the square.
 - **Shots:** As big as the hill. · A far shore in the pond. · Hands setting a stone. · The square goes out.
 
-### E17 · Under the Square · Under Kindlewick · dungeon 3 · the witch joins · demo v0.32 · AS BUILT IN V0.32 · REPLACED BY THE GOLDEN SHRINE
+### E17 · Under the Square · Under Kindlewick · dungeon 3 · the witch joins · demo v0.32 · OLD ACT 1 · REPLACED BY THE GOLDEN SHRINE
 1. Under the square, every room has a warm way and a cold way. Only the cold is true.
 2. The warm way is Grandma's kitchen, gone wrong.
 3. The witch joins. A lid shut over the source.
 - **What it plants:** The witch. A ring of stones like the one at home.
 - **Shots:** Her kitchen, down here. · The girl, in a chalk ring. · The hole in the floor. · The square, overrun.
 
-### E18 · Bad Papers · Kindlewick by day · a choice · demo v0.32
+### E18 · Bad Papers · Kindlewick by day · a choice · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. The town blames outsiders. Every gate shuts.
 2. A forged name to get out, or keep his own and ride as cargo.
 3. The witch is thrown out too.
 - **What it plants:** Nobody in the crew belongs anywhere now.
 - **Shots:** Someone else's name. · The loud man turns away. · The south gate. · The wall, planked.
 
-### E19 · Daylight · The smugglers' tunnels · underground · funny · demo v0.31
+### E19 · Daylight · The smugglers' tunnels · underground · funny · demo v0.31 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. Tiny smugglers who've never seen the sky.
 2. The toll: tell them what's up there.
 3. Their tunnel ends under the port.
 - **What it plants:** A cellar door into the port.
 - **Shots:** Four little lights. · Clouds, explained. · The painted sky. · One hand in daylight.
 
-### E20 · The Port · The cove on the bay · dusk to night · a debt · demo v0.31
+### E20 · The Port · The cove on the bay · dusk to night · a debt · demo v0.31 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. A lawless port. The chalk cross opens doors.
 2. A lost kid hiding in a coil of rope. Her people went over without her.
 3. The debt is paid. The kid comes too.
 - **What it plants:** The kid aboard. The ferry leaves at night.
 - **Shots:** The chalk is seen. · Two eyes in a rope. · The arrow pays. · Up the gangplank.
 
-### E21 · Across Anyway · The night ferry · finale · end of Act 1 · demo v0.32
+### E21 · Across Anyway · The night ferry · finale · end of Act 1 · demo v0.32 · OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER
 1. The night ferry, on deck or in the hold.
 2. A hint: over the water, they know about this.
 3. Her lamp, lit at the bow. Years at sea.
@@ -861,7 +1102,7 @@ The deep. A crumbling fortress, a memory desert, Grandma let go. At the bottom h
 
 **Q8 · Ages across the acts**
 
-- Settled (his call): Act 2 is five years after Act 1, because the ferry crossing is a long journey. Boy about 13, then about 18
+- Settled (his call): Act 2 is five years after Act 1, because the ferry crossing is a long journey. Boy 10, then 15, then 20
 - Still open: his age in Act 3, and the Ranger's and the witch's
 - The old lean (13 / 16 / 19) no longer fits Act 2
 - Lean: Act 3 and the crew's ages: his call.

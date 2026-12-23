@@ -11,7 +11,7 @@ for name in ('story-beats-v0.18.html', 'story-beats-v0.18.md'):
     import design14
     for hx in (data.HIDDEN_OVERVIEW, design14.HIDDEN_FRAME14): t = t.replace(hx, '').replace(H.escape(hx), '')
     t = re.sub(r'<style>.*?</style>', '', t, flags=re.S)
-    t = re.sub(r'<div class="zmean">.*?</div>|<i class="zmm">.*?</i>', '', t, flags=re.S)  # internal meaning tags (his ask 16 Dec)
+    t = re.sub(r'<div class="zmean[^"]*">.*?</div>|<i class="zmm">.*?</i>', '', t, flags=re.S)  # internal meaning tags (his ask 16 Dec)
     for m in re.finditer(BANNED, t, flags=re.I):
         bad.append(f'{name}: "{t[max(0,m.start()-40):m.end()+30]}"')
 print("\n".join(bad) if bad else 'hidden-frame words: clean (outside the internal strip)')

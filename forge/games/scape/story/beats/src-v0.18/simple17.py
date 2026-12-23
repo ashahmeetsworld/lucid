@@ -82,4 +82,5 @@ SEASON = [tuple(e[:4]) + (TURN17.get(e[0], e[4]),) + tuple(e[5:]) for e in SEASO
 SEASON_NOTE = "All 21 episodes play in demo v0.32."
 
 # v0.18: these two episodes describe the old built demo; their dungeons have been replaced
-REPLACED = {8: "AS BUILT IN V0.29 · REPLACED BY THE MINE", 17: "AS BUILT IN V0.32 · REPLACED BY THE GOLDEN SHRINE"}
+REPLACED = {n: "OLD ACT 1 · STILL IN THE LIVE GAME, REPLACED ON PAPER" for n in range(4, 22)}
+REPLACED[8] = "OLD ACT 1 · REPLACED BY THE MINE"; REPLACED[17] = "OLD ACT 1 · REPLACED BY THE GOLDEN SHRINE"

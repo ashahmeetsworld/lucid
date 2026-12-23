@@ -3,6 +3,7 @@ import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from data import *
 exec(open(os.path.join(HERE, 'simple17.py')).read())
+from act1_data import *
 OUT = os.path.join(HERE, '..', 'build', 'story-beats-v0.18.md')
 BUILT = {'yes': 'built', 'part': 'part built', 'no': 'not built'}
 L = []; w = L.append
@@ -43,6 +44,20 @@ w("## The crew\n")
 for c in CREW: w(f"- **{c['role']}** · {c['st']} · {c['joins']}. Look: {c['look']}. {c['who']}")
 w(f"- Close seconds: {', '.join(n for _, _, n in CREW_SECONDS)}. {CREW_SECONDS_NOTE}\n")
 w("# Act 1 · The boy\n")
+w("\n## The new Act 1 (his locks 19-24 Dec). Build from this section.\nLOCKED = his yes. DRAFT = proposed: build it, he judges it in play.\n")
+w("Ages: boy 10 / 15 / 20 · Ranger 20 / 25 / 30 · witch 15 / 20 / 25.\n")
+w("Ranch, days 1 to 3: he takes Grandma's lamp out on each adventure and she has him hang it on its hook before bed. Errands send him to the haven and other parts of the valley. Once she's gone he never hangs it up; he takes it with him. In bed he lies awake and hops straight out. Everything else in episodes 1 to 3 stays.\n")
+def tri_md(t):
+    for l, (x, v) in zip(("Parable", "Learns", "Principle"), t): w(f'- {l} ({"LOCKED" if v else "DRAFT"}): <i class="zmm">{x}</i>')
+for z in ZONES:
+    if not z["tri"]: continue
+    w(f"\n### {z['n']} · episodes {z['eps']}\n{z['place']} {z['feel']}\n"); tri_md(z["tri"])
+    for e in EPS:
+        if e[1] != z["id"]: continue
+        w(f"\n#### E{e[0]:02d} · {e[2]}\n{e[3]}\n"); tri_md(e[6])
+        for x, v in e[7]: w(f"- {'' if v else 'DRAFT: '}{x}")
+        if e[8]: w("- STILL OPEN: " + " ".join(e[8]))
+w("\n# The old Act 1 build (episodes 4 to 21 are replaced by the section above; never build from these)\n")
 w("\n## Act 1 as a season (21 episodes, 8 milestones)")
 w(SEASON_NOTE + "\n")
 for mm in MILESTONES: w(f"- **M{mm[0]} · {mm[1]}** · {mm[3].upper()} · arrives: {mm[2]}. Episodes " + ", ".join(str(e[0]) for e in SEASON if e[3] == mm[0]) + ".")

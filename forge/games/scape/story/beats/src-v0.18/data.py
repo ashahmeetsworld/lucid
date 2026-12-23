@@ -12,9 +12,10 @@ VERSION = "v0.18"
 DATE = "24 Dec 2026"
 BUILT_NOTE = "Act 1 is built as a season in 8 milestones, and all 8 are playable. The final playthrough pass is done, and the whole season now plays in demo v0.32. Episode pages show the build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31."
 
-AS_OF = "Current to 24 Dec, 3:12am: the ranch, dungeons 1 to 3 and their enemies. Not folded in yet: valley, haven 1, cliff, Kindlewick, port. Those pages still show the older plan."
+AS_OF = "Current to 24 Dec, 3:12am: the ranch, the valley, haven 1, dungeons 1 to 3 and their enemies. Still being folded in: cliff country, Kindlewick, the port."
 
 CHANGES = [
+    ("Act 1, re-shaped", "Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back."),
     ("Dungeon 2 is the mine", "The old dark is gone. New pages: the place, its three key rooms, why it matters."),
     ("Dungeon 3 is the golden shrine", "Two halves, her burn-clean loop, and the king who makes the stench."),
     ("Enemy families", "One page per family, sitting with its dungeon."),
@@ -39,11 +40,11 @@ RULES = [
 SPINE = "A boy grows up across three one-way acts. He loses his dog, then his home, walks out into a vast land, gathers a crew of six, goes down through nine dungeons and up through seven havens. At the very bottom he meets the god he has to beat, and it is him."
 
 ACTS = [
-    dict(n=1, who="The boy", sub="Home, lost", age="about 13", line="Three slow days at the ranch, then the loss. Alone into the outlands: a haven that won't take him, the Ranger, Kindlewick, the witch. A night ferry out.",
+    dict(n=1, who="The boy", sub="Home, lost", age="10", line="Three slow days at the ranch, then the loss. Then four countries: a valley that turns, dark cliffs and the Ranger, Kindlewick and the witch, a port and a night ferry.",
          havens="2", dungeons="3", crew="Ranger · Controller", enemies="spirits"),
-    dict(n=2, who="The teen", sub="The big world", age="about 18", line="Five years on. The big city, built against the rot. The hustler, the refuge, the dog's spirit returns. He speaks the truth, then goes in alone.",
+    dict(n=2, who="The teen", sub="The big world", age="15", line="Five years on. The big city, built against the rot. The hustler, the refuge, the dog's spirit returns. He speaks the truth, then goes in alone.",
          havens="3", dungeons="3", crew="hustler · Mender", enemies="spirits + dream beasts"),
-    dict(n=3, who="The young man", sub="The deep", age="about 19", line="The deep. A crumbling fortress, a memory desert, Grandma let go. At the bottom he meets himself, and lets that self go.",
+    dict(n=3, who="The young man", sub="The deep", age="20", line="The deep. A crumbling fortress, a memory desert, Grandma let go. At the bottom he meets himself, and lets that self go.",
          havens="2", dungeons="3", crew="Breaker · Trickster", enemies="spirits + dream beasts + deities"),
 ]
 
@@ -405,7 +406,7 @@ OPENQ = [
     ("Does the dog have a name?", ["A · a fixed name", "B · the player paints it on the kennel sign", "C · never named"], "For now A: Mars, a temporary name, said first in Rain (ep 10).", ""),
     ("Does Grandma vanish on day 3? (the build says yes)", ["A · gone without a trace, a mystery to the end", "B · she's there and sends him off", "C · taken to a haven, alive but out of reach"], "A. It gives Act 2 its question.", ""),
     ("Why is the witch in the Undercroft?", ["A · came for something that only grows there, too proud to say she's stuck", "B · her apprentice test, and she's failing it", "C · she shut the grille herself and the spell went wrong"], "A, with a hint of C found later.", ""),
-    ("Ages across the acts", ["Settled (his call): Act 2 is five years after Act 1, because the ferry crossing is a long journey. Boy about 13, then about 18", "Still open: his age in Act 3, and the Ranger's and the witch's", "The old lean (13 / 16 / 19) no longer fits Act 2"], "Act 3 and the crew's ages: his call.", ""),
+    ("Ages across the acts", ["Settled (his call): Act 2 is five years after Act 1, because the ferry crossing is a long journey. Boy 10, then 15, then 20", "Still open: his age in Act 3, and the Ranger's and the witch's", "The old lean (13 / 16 / 19) no longer fits Act 2"], "Act 3 and the crew's ages: his call.", ""),
     ("What does the guide look like in Act 2?", ["A · a different stranger each time, the same eyes", "B · a creature from below only he sees", "C · a figure in reflections"], "A. In the crowd, never a follower.", ""),
     ("What breaks before the sixth dungeon?", ["A · the crew splits over the haven's choice", "B · one of the crew is badly hurt protecting him", "C · the truth about the stones comes out"], "C, leading into A.", ""),
     ("Does the game end at the ranch?", ["A · an epilogue walk home, porch lamp lit", "B · no, the ranch only in memory", "C · someone else lives there, and it's all right"], "A. Keep what's inside the house open.", ""),

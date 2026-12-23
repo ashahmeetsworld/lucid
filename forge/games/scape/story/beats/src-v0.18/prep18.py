@@ -27,4 +27,13 @@ r = Image.open(S + 'art/crew/ranger-bandage-v0.2/ranger8-bandage-A.png').convert
 r.save(f'{OUT}/m_ranger0.png')
 bg = Image.new('RGBA', (r.width + 2, r.height + 4), (226, 220, 206, 255)); bg.paste(r, (1, 2), r)
 bg.resize((bg.width * 6, bg.height * 6), Image.NEAREST).save(f'{OUT}/pt_ranger18.png'); bg.resize((bg.width * 6, bg.height * 6), Image.NEAREST).save(f'{OUT}/ranger_front18.png')
+R = S + 'art/refs-all/'
+for k, p in {'v_turn': 'valley-turning-autumn-caravan', 'v_cut': 'n46', 'v_slip': 'n33', 'v_tree': 'n62', 'c_bowl': 'n71', 'c_up': 'n60', 'c_fire': 'p38', 'c_spill': 'n43', 'p_town': 'n02', 'p_ship': 'n55', 'p_cove': 'n75', 'p_lanes': 'n89'}.items():
+    im = Image.open(R + p + '.png').convert('RGB')
+    if k == 'c_fire': im = im.crop((34, 24, im.width - 10, im.height - 10))
+    if k == 'v_cut': im = im.crop((186, 160, im.width, im.height))
+    if k == 'v_tree': im = im.crop((0, 110, im.width, im.height))
+    if k == 'v_slip': im = im.crop((0, 0, 270, im.height))
+    im.resize((im.width * 2, im.height * 2), Image.NEAREST).save(f'{OUT}/{k}.jpg', quality=90)
+for i in range(1, 7): Image.open(R + f'kindlewick-his-13dec/kw{i}.jpg').convert('RGB').save(f'{OUT}/kw{i}.jpg', quality=90)
 print('v0.18 images', len(SPR) + 5)

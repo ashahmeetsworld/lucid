@@ -137,8 +137,8 @@ def charpage(key, role, joins, lede, lines, pic):
     page(f'''<div class="zchar"><img class="pxl" src="img/{CREWIMG[key]}"/><div class="zrole">{E(role.upper())}</div></div>
 <div class="zimg zimg2"><img src="{_im(pic)}"/></div>
 <div class="ztxt ztxt2"><div class="zk">A NEW FACE · {E(joins.upper())}</div><h2 class="zt">{E(role)}</h2>{_mean(role)}<p class="zl">{E(lede)}</p>{_beats(lines)}{_notes(role)}</div>''', f"Character · {role}", cls="z zc2")
-charpage("ranger", "The Ranger", "joins in episode 7", "A young veteran, about twenty. Hears everything, flinches at loud noise.",
-         ["A rescue for both of them, not a recruit.", "Ranged and steady. Worse alone, though he'd never say so.", "Proving ground: the mine, his own old wound."], "pt_scene_ranger")
+charpage("ranger", "The Ranger", "joins in episode 10", "A young veteran, twenty. Hears everything. Barely sleeps.",
+         ["One eye bandaged. A rescue for both of them, not a recruit.", "Ranged and steady. Worse alone, though he'd never say so.", "Proving ground: the mine, his own old wound."], "pt_scene_ranger")
 charpage("witch", "The witch", "joins in episode 17", "A stuck-up young witch, found in a spotless room she sealed against the rot.",
          ["She got deep alone and got stuck.", "Her magic shoves things away.", "She has to accept help from outlanders."], "pt_scene_witch")
 charpage("hustler", "The hustler", "joins in the big city", "Sells you something useless with total belief. Wrong about nearly everything, never slows down.",
@@ -155,7 +155,7 @@ hero("Act 1 · haven 1, next pass", "HAVEN 1 · NEXT PASS", "The town that never
      ["Let in, never given a home: always the outlander kid.", "Empty houses stay empty rather than go to him."],
      ["haven_arrive", "haven_night_art"], None, None, "LOCKED")
 hero("Act 1 · haven 1, the hill", "HAVEN 1 · THE LAND", "The hill the tree holds", "The town sits on the one hill a great tree holds steady. The land below keeps shifting.",
-     ["Firm and closed above; loose and wild below, where he grew up.", "Open: is the tree alive? Where is the door?"],
+     ["Firm and closed above; loose and wild below, where he grew up.", "The tree is alive, and it has stopped growing."],
      ["sn002_000", "map_haven"], None, None, "LOCKED · OPEN BITS",
      cap="His notes-doc ref and the current map")
 hero("Act 1 · haven 1, who came first", "HAVEN 1 · THE SECRET", "Who was here first", "The founding families hide how they got the hill.",
