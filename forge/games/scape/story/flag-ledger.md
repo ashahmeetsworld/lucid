@@ -46,3 +46,4 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 - Form model (his, A·M·W deck 23 Dec 11:57am): a line is a STATEMENT, not a list, e.g. "An inner world colliding with reality." "Function delivers value, feeling communicates value" = background thinking only, never written into lines.
 - 23 Dec 12:22pm · offered a port parable though he had already named it ("a cove where nobody's from here and nobody asks for papers"); "a borrowed name" = an EPISODE parable, not a zone one · C7/C9: re-read his last verdicts before proposing; keep zone vs episode scale apart (C12)
 - 23 Dec 2:52pm · brushed his avoidance-bond + witch-warms-to-Ranger point; missed that he tied her distance to the town's reactions; moved on with his core question (what happens back in Kindlewick) open · C14 + C2
+- 23 Dec 3:45pm · listed K1 (A, no B) and K2 (B, no A) as two episodes: they are one (merge test C10 failed, 2nd time) · run C10 on every list before sending
