@@ -186,19 +186,36 @@ for v in (0, 1): put(f'slump38_{v}', slump(v), 37, 36)
 
 # ---- where the saw went through: the root's end, seen from the front. 0 black right through · 1 a dark heart · 2 clean
 def cut(v):
-    s = S(26, 22); s.ell(12, 11, 11, 8.6, '#5a3824'); s.ell(12, 11, 9.6, 7.2, '#8a5a34' if v else '#4a3230'); C = [['#2a1c2c', '#3a283c', '#221624'], ['#d8b078', '#c0925a', '#e4c48e'], ['#f0d8a4', '#d8b478', '#fae8c0']][v]
-    s.ell(12, 11, 8.4, 6.2, C[0]); s.ell(12, 11, 6.4, 4.6, C[1]); s.ell(12, 11, 5.2, 3.6, C[0]); s.ell(12, 11, 3.4, 2.4, C[1]); s.ell(12, 11, 2.2, 1.5, C[2])
-    if v == 0: [s.px(x, y, '#6a4a6a') for x, y in [(7, 9), (10, 14), (16, 9), (15, 13), (12, 8)]]; s.r(9, 17, 1, 3, '#2a1c2c'); s.r(14, 18, 1, 3, '#2a1c2c')
-    if v == 1: s.ell(13, 11, 3, 2.2, '#3a283c'); s.px(15, 12, '#5a3e54'); s.px(17, 10, '#5a3e54')
-    if v == 2: s.px(6, 8, '#fffbe6'); s.px(7, 7, '#fffbe6'); s.px(12, 11, '#b88a50'); s.r(10, 17, 1, 2, '#f4c860')
+    s = S(40, 34); cx, cy = 19, 16; B = ['#4a3824', '#7c5634', '#a87c4c', '#c89c64'] if v else ['#2a2024', '#4a3c3a', '#64544c', '#7c6a5c']
+    random.seed(40 + v)
+    for y in range(34):
+        for x in range(40):
+            a = math.atan2((y - cy) / 13, (x - cx) / 16.5); d = math.hypot((x - cx) / 16.5, (y - cy) / 13) - .035 * math.sin(a * 5 + v) - .03 * math.sin(a * 9)
+            if d > 1: continue
+            if d > .84: c = B[3] if a < -.6 and a > -2.6 else B[1] if a > .4 and a < 2.8 else B[2]
+            elif d > .79: c = B[0]
+            else:
+                r = d * 12.4 + math.sin(a * 3 + 1) * .35; ring = int(r) % 2
+                if v == 0: c = ['#2c1e2e', '#3c2a40'][ring] if d > .3 else '#1a121e'
+                elif v == 1: c = ['#deb880', '#c4965c'][ring] if d > .3 else ('#6a4a4a' if d > .24 else '#34243a')
+                else: c = ['#fbe8c2', '#e8c78e'][ring] if d > .1 else '#c89c5c'
+                if v == 2 and -2.7 < a < -1.6 and .3 < d < .7: c = '#fffaea'
+                if v == 0 and random.random() < .06: c = '#74547c'
+            s.px(x, y, c)
+    if v == 0:
+        for x, h in ((12, 5), (17, 7), (24, 4)): s.r(x, 26, 1, h, '#1a121e')
+    if v == 1:
+        for x, y in ((25, 14), (13, 19), (21, 22)): s.px(x, y, '#5a3e54'); s.px(x + 1, y, '#5a3e54')
+    if v == 2:
+        for x, h in ((13, 4), (22, 5)): s.r(x, 27, 1, h, '#f8d070'); s.px(x, 27 + h, '#ffe9a8')
     s.outline('#24140f'); return s
-for v in (0, 1, 2): put(f'cut38_{v}', cut(v), 12, 18)
+for v in (0, 1, 2): put(f'cut38_{v}', cut(v), 19, 27)
 def saw():
-    s = S(40, 12); s.r(4, 4, 32, 3, '#b0bac4'); s.r(4, 4, 32, 1, '#e8f0f4')
-    for x in range(4, 36, 2): s.px(x, 7, '#8a949e')
-    for x in (1, 36): s.r(x, 0, 3, 7, '#a06a3c'); s.r(x, 0, 1, 7, '#d09a64')
+    s = S(54, 13); s.r(4, 4, 46, 4, '#b0bac4'); s.r(4, 4, 46, 1, '#e8f0f4')
+    for x in range(4, 50, 2): s.px(x, 8, '#8a949e')
+    for x in (1, 50): s.r(x, 0, 3, 7, '#a06a3c'); s.r(x, 0, 1, 7, '#d09a64')
     s.outline(); return s
-put('saw38', saw(), 20, 7)
+put('saw38', saw(), 27, 8)
 def tar():
     s = S(16, 16); s.r(3, 5, 10, 8, '#4a4a52'); s.r(3, 5, 2, 8, '#7a7a84'); s.ell(8, 5, 5, 2, '#17131c'); s.r(6, 4, 3, 1, '#4a4460'); s.r(9, 0, 1, 6, '#a06a3c'); s.outline(); return s
 put('tar38', tar(), 8, 14)
