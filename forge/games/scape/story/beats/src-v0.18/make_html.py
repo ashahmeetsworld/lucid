@@ -454,6 +454,7 @@ page(f'''<h2 class="pt">CHECKER ITEMS · WHAT V0.2 DID</h2><div class="tw fr-cre
 
 exec(open(os.path.join(HERE, 'd14pages.py')).read())
 exec(open(os.path.join(HERE, 'new18.py')).read())
+exec(open(os.path.join(HERE, 'act1_18.py')).read())
 
 # ---- v0.14: the final pass
 fp_checks = "".join(f'<div class="fpc"><div class="fpch">{E(a)}</div><div class="fpct">{E(b)}</div></div>' for a, b in FINAL_CHECKS)

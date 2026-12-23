@@ -12,7 +12,7 @@ VERSION = "v0.18"
 DATE = "24 Dec 2026"
 BUILT_NOTE = "Act 1 is built as a season in 8 milestones, and all 8 are playable. The final playthrough pass is done, and the whole season now plays in demo v0.32. Episode pages show the build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31."
 
-AS_OF = "Dungeons 1 to 3 and their enemies: up to date with every call to 24 Dec, 2:20am. Not folded in yet: the new Act 1 (four countries, episodes, ages), haven 1, Kindlewick and the port. Those pages still show the older plan."
+AS_OF = "Current to 24 Dec, 3:12am: the ranch, dungeons 1 to 3 and their enemies. Not folded in yet: valley, haven 1, cliff, Kindlewick, port. Those pages still show the older plan."
 
 CHANGES = [
     ("Dungeon 2 is the mine", "The old dark is gone. New pages: the place, its three key rooms, why it matters."),

@@ -9,7 +9,7 @@ Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call ·
 - **Dungeon 2 is the mine.** The old dark is gone. New pages: the place, its three key rooms, why it matters.
 - **Dungeon 3 is the golden shrine.** Two halves, her burn-clean loop, and the king who makes the stench.
 - **Enemy families.** One page per family, sitting with its dungeon.
-- **How current is this book?.** Dungeons 1 to 3 and their enemies: up to date with every call to 24 Dec, 2:20am. Not folded in yet: the new Act 1 (four countries, episodes, ages), haven 1, Kindlewick and the port. Those pages still show the older plan.
+- **How current is this book?.** Current to 24 Dec, 3:12am: the ranch, dungeons 1 to 3 and their enemies. Not folded in yet: valley, haven 1, cliff, Kindlewick, port. Those pages still show the older plan.
 
 ## The whole game
 

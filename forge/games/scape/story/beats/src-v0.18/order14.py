@@ -16,6 +16,7 @@ order += S("Act 1") + S("Act 1 · the season")
 for n in range(1, 22):
     order += ep(n)
     if n == 2: order += S("Enemies · dungeon 1")
+    if n == 3: order += S("Act 1 · the ranch, two additions")
     if n == 3: order += S("Act 1 · haven 1, next pass") + S("Act 1 · haven 1, the hill") + S("Act 1 · haven 1, who came first") + S("Act 1 · haven 1, stuck")
     if n == 7: order += S("Character · The Ranger")
     if n == 8: order += S("Act 1 · dungeon 2, the mine") + S("Act 1 · dungeon 2, room by room") + S("Act 1 · dungeon 2, what it means") + S("Enemies · the mine's shadows") + S("Enemies · the skull-flames")
@@ -31,5 +32,5 @@ for k, i in enumerate(order):
     b, s, c, bb = RAW[i]; _render(b, REN.get(s, s), c, bb)
 APXSET = set(s for i in rest for s in [RAW[i][1]])
 GROUPS = [("Start here", lambda s: s in ("How to read", "Contents", "What's new")), ("The world", lambda s: s.startswith("Whole game · ")),
-          ("Act 1 · the boy", lambda s: s in ("Act 1", "Act 1 · the season") or s.startswith("Episode ") or s.startswith("Act 1 · meet") or s.startswith("Act 1 · haven") or s.startswith("Act 1 · dungeon") or s.startswith("Act 1 · enemies")),
+          ("Act 1 · the boy", lambda s: s in ("Act 1", "Act 1 · the season") or s.startswith("Episode ") or s.startswith("Act 1 · meet") or s.startswith("Act 1 · haven") or s.startswith("Act 1 · the ranch") or s.startswith("Act 1 · dungeon") or s.startswith("Act 1 · enemies")),
           ("Act 2 · the teen", lambda s: s == "Act 2" or (s.startswith("Act 2 · ") and s not in OLDSPR)), ("Act 3 · the young man", lambda s: s == "Act 3" or (s.startswith("Act 3 · ") and s not in OLDSPR))]
