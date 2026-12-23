@@ -1,0 +1,73 @@
+# ---- v0.18: dungeons 2 and 3 brought up to his 19-24 Dec locks, plus one page per enemy family (his 19 Dec rule).
+# Only his calls are stated as fact. Anything he hasn't settled sits in a STILL OPEN box.
+def _open(xs): return f'<div class="znotes zopn"><div class="znh">STILL OPEN</div><ul>' + ''.join(f'<li>{E(x)}</li>' for x in xs) + '</ul></div>' if xs else ''
+def _spr(k, px): 
+    from PIL import Image as _I
+    im = _I.open(os.path.join(HERE, '..', 'build', 'img', k + '.png')); return f'<img class="pxl" src="img/{k}.png" style="width:{im.width*px}px;height:{im.height*px}px"/>'
+def trio18(sec, title, cols, foot, openq=()):
+    c = "".join(f'<div class="zc zc18">{pic}<div class="zch">{E(h)}</div><div class="zcl">{E(t)}</div></div>' for pic, h, t in cols)
+    page(f'<h2 class="pt">{E(title)}</h2><div class="z3">{c}</div><p class="zf18">{E(foot)}</p>{_open(openq)}', sec, cls="z z18")
+def pic18(k): return f'<img src="img/{k}.jpg"/>'
+def stage18(ks, cls, px=3): return f'<div class="zst18 {cls}">{"".join(_spr(k, px) for k in ks)}</div>'
+def family(sec, kicker, title, lede, beats, rows, cls, openq, px=3, scale=("m_boy0", "m_ranger0")):
+    out = ""
+    for row in rows:
+        out += '<div class="frow">' + "".join(f'<div class="fig"><div class="figs">{"".join(_spr(k, px) for k in ks)}</div><b>{E(n)}</b><span class="t{t}">{ {"k":"KEPT","w":"IN WORK","g":"IN THE GAME"}[t] }</span></div>' for n, ks, t in row) + '</div>'
+    sc = "".join(_spr(k, px) for k in scale)
+    page(f'<div class="fam18 {cls}"><div class="fsc">{sc}<i>for scale</i></div>{out}</div><div class="ztxt"><div class="zk">{E(kicker)}</div><h2 class="zt zt18">{E(title)}</h2><p class="zl">{E(lede)}</p>{_beats(beats)}{_open(openq)}</div>', sec, cls="z z18")
+
+# ---- dungeon 1 family (already in the game)
+family("Enemies · dungeon 1", "ENEMY FAMILY · DUNGEON 1", "The wood's spirits", "Upset, not evil. You calm them; you never kill them.",
+       ["Every one breathes open and guarded. Wait for the open.", "Pip lunges. Moss throws orbs. Elder fans them out.", "Once the stones break, they're loose. They're the first danger he meets at the dam."],
+       [[("Pip", ["m_pip0"], "g"), ("Moss", ["m_moss0"], "g"), ("Elder", ["m_elder0"], "g")]], "f1", ["The big one at the dam still needs its picture here."], px=6)
+
+# ---- dungeon 2: the mine
+hero("Act 1 · dungeon 2, the mine", "DUNGEON 2 · CLIFF COUNTRY", "The mine", "An old mine, sealed off, eaten by shadow. The only way through the mountain.",
+     ["Kindlewick and the cliff folk dug out its glowing ore. That's why it's pure dark.", "The rot poured into that old wound, and now it spills out.", "Seven to nine rooms. The dark in here is a substance."],
+     ["sn003_005", "sn003_004", "d2_rock"], "ranger", ("Target mode", "He plants, and fires at what he hears. The boy covers him."), "LOCKED",
+     cap="His refs, for timber and crystal light. The mine itself is far darker.")
+trio18("Act 1 · dungeon 2, room by room", "THE MINE · THREE KEY ROOMS", [
+    (pic18("sn003_004"), "The first room", "You can't see the floor. The lamp reaches arm's length. A sound comes first, from its own side; its ripple follows a beat later. Shadows only."),
+    (stage18(["m_bell0"], "f2"), "The mini-boss", "The great skull-flame. It lights the room, and its light pulls you toward the shadows."),
+    (pic18("d2_rock"), "The boss", "A great shadow in the seam that once glowed brightest. Then it throws false sounds: the ones with no ripple are lies.")],
+    "The final blow is the first swing they ever pass. Either one can finish it.",
+    ["What the boss looks like. Its third phase needs a play test.", "How the mini-boss fights, and what its fall does to the light."])
+trio18("Act 1 · dungeon 2, what it means", "WHY IT HAS TO BE THE MINE", [
+    (stage18(["m_ranger0"], "f2", 8), "It's his wound", "The war's grave, tied to his dad. The Ranger faces it here. The spill threatens his country, so he has no choice."),
+    (pic18("d2_rock"), "People made this dark", "Kindlewick and the cliff folk took the light out of the mountain. Shadows moved in."),
+    (pic18("kw_night"), "Light at the end", "It runs from the mountain's shadow side to the sunset side. Once the boss falls, the tunnel's end glows, and fireflies start to live here again.")],
+    "A rite of passage: down into the dark, out into Kindlewick's light.")
+family("Enemies · the mine's shadows", "ENEMY FAMILY · THE MINE", "The shadows", "Truly black. Part of the dark, until light catches an edge.",
+       ["Heard before seen. Their ripples come first.", "White shows rarely: when one is lit, close, or about to strike.", "Never quite solid. Their edges melt into the floor."],
+       [[("Shadow grunt", ["m_grunt0", "m_grunt1"], "k"), ("Masks", ["m_masks0", "m_masks1"], "k")],
+        [("Hollow", ["m_hollow0", "m_hollow1"], "k"), ("Watcher", ["m_watcher0", "m_watcher1"], "w")],
+        [("Gathering, the wave", ["m_wave0", "m_wave1"], "w"), ("Gathering, the maw", ["m_maw1"], "w")]], "f2",
+       ["How each one fights.", "One more shape, tall and spindly, is still in work."], px=3)
+family("Enemies · the skull-flames", "ENEMY FAMILY · THE MINE", "The skull-flames", "The only light down there, and it isn't safe.",
+       ["They light the scene, and draw you toward the shadows.", "They come after the first room, once you've learned to listen.", "The lamp is different: it never lures and never lets you down."],
+       [[("Flare-burst", ["m_flare0", "m_flare1"], "k"), ("Wisp", ["m_wisp0", "m_wisp1"], "k"), ("Lantern", ["m_lantern0", "m_lantern1"], "k"), ("Trio", ["m_trio0", "m_trio1"], "k")],
+        [("Great one: the bell", ["m_bell0"], "k"), ("Great one: the choir", ["m_choir0"], "k")]], "f2",
+       ["Which great one is the mini-boss, or both. Its attacks."], px=3)
+
+# ---- dungeon 3: the shrine
+hero("Act 1 · dungeon 3, the shrine", "DUNGEON 3 · KINDLEWICK'S OUTSKIRTS", "The golden shrine", "A famous dome, built by the old masters of fire. Beautiful from outside, rotten from the first step.",
+     ["The lamp's mark and the town's legend of the dome lead them here. They expect a wonder.", "It's in the outskirts, not under the town. In, then back out."],
+     ["sn003_008", "d3_ent", "sn004_009"], "witch", ("Forcefield", "A fume pool too thick to burn. She shields herself and crosses it alone."), "LOCKED",
+     cap="His ref, the first build of the entrance, and his shrine room ref")
+trio18("Act 1 · dungeon 3, two halves", "THE SHRINE · IT TURNS HALFWAY", [
+    (pic18("d3_clear"), "First, follow clean air", "Clean trails and scorch marks are her work. They lead to the witch, deep inside and stuck."),
+    (pic18("d3_fumes"), "Then, follow the stench", "Now it's the map. Only she can cross it, so she leads toward the thing that disgusts her most."),
+    (stage18(["m_king0"], "f3", 3), "The skeleton king", "An old master of her craft whose blue fire rotted green. He is the source of the stench.")],
+    "Beat him and the air clears. His flame turns blue again as he fades.",
+    ["How the meeting with her plays.", "His attacks and phases."])
+hero("Act 1 · dungeon 3, how a room goes", "DUNGEON 3 · THE LOOP", "Shove, strike, burn", "In the fumes the mutated spirits can't be hurt. She changes that.",
+     ["She shoves them out of the fumes, and they open up. The crew strikes.", "Then she burns the room clean. She can't burn and fight at once: that's how she got stuck.", "Deep in, she can only hold the stench back.", "Blue is pure fire. Green is toxic fire.", "She came because she couldn't stand seeing her craft's finest work spoiled."],
+     ["d3_blue"], None, None, "LOCKED", cap="First room, as built so far")
+family("Enemies · the shrine's spirits", "ENEMY FAMILY · THE SHRINE", "The mutated spirits", "Once lovely. The fumes made their ugliness show.",
+       ["Stronger, even untouchable, inside the stench.", "Each one you beat turns back into its clean blue self.", "Blue never means hostile."],
+       [[("Grinner", ["m_grin0", "m_grin1"], "k"), ("Floating eye", ["m_eye0", "m_eye1"], "k"), ("Turning back", ["m_half0", "m_half1"], "k"), ("Bloom", ["m_bloom0", "m_bloom1"], "k")],
+        [("Mourner", ["m_mourner0", "m_mourner1"], "k"), ("Pufflings", ["m_pufflings0", "m_pufflings1"], "k")],
+        [("Trail", ["m_trail0", "m_trail1"], "k"), ("Reek", ["m_reek0", "m_reek1"], "k")]], "f3",
+       ["Two mini-bosses. The reek is lined up as the first; its attacks are a draft, and the second isn't chosen."], px=3)
+page(f'''<div class="fam18 f3 king">{_spr("m_king0", 4)}<div class="kar">▸</div>{_spr("m_king1", 4)}</div><div class="ztxt"><div class="zk">BOSS · THE SHRINE</div><h2 class="zt zt18">The skeleton king</h2>
+<p class="zl">What's left of an old fire master, still on his seat.</p>{_beats(["His green fire makes the stench. Everything in here breathes it.", "Once, his fire was the same pure blue as hers.", "What you win is his flame, blue again, as he goes."])}{_open(["His attacks and phases."])}</div>''', "Enemies · the skeleton king", cls="z z18")

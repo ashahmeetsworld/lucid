@@ -1,0 +1,30 @@
+# v0.18 pictures: enemy sprites from the monster master sheet's own files (never redrawn), dungeon captures and refs.
+import os, sys
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'build', 'img')
+S = '/mnt/project-files/scape/'; A = S + 'art/enemies/'
+SPR = {}
+def add(name, *paths):
+    for i, p in enumerate(paths): SPR[f'm_{name}{i}'] = A + p + '.png'
+def three(name, base): add(name, base + '-idle0', base + '-tell')
+three('grunt', 'master/d2-shadow-grunt'); three('spindly', 'master/d2-spindly-shadow'); three('watcher', 'hearing-r2/watcher'); three('masks', 'hearing-r3/masks')
+three('hollow', 'hearing-r4/hollow'); three('wave', 'hearing-r4/gathering-wave'); three('maw', 'hearing-r4/gathering-throat')
+three('flare', 'd2-d3-v0.2/d2-flare-burst'); three('wisp', 'hearing-r2/skull-flame-wisp'); three('lantern', 'hearing-r2/skull-flame-lantern'); three('trio', 'hearing-r2/skull-flame-trio')
+three('bell', 'hearing-r4/great-bell'); three('choir', 'hearing-r4/great-choir')
+three('grin', 'd2-d3-v0.2/d3-grinning'); three('eye', 'd2-d3-v0.2/d3-floating-eye'); add('half', 'd2-d3-v0.2/d3-half-reverted-half', 'd2-d3-v0.2/d3-half-reverted-clean')
+for n in ('mourner', 'bloom', 'pufflings'): add(n, f'smell-r2/{n}-idle0', f'smell-r3/{n}-clean0')
+for n in ('reek', 'trail'): add(n, f'smell-r3/{n}-idle0', f'smell-r3/{n}-clean0')
+add('king', 'd2-d3-v0.2/d3-skeleton-king-idle0', 'd2-d3-v0.2/d3-skeleton-king-fade')
+for n in ('pip', 'moss', 'elder'): add(n, f'master/d1-{n}')
+add('boy', 'master/boy-native'); add('ranger', 'master/ranger-full-colour-native')
+for k, p in SPR.items():
+    im = Image.open(p).convert('RGBA'); im = im.crop(im.getbbox()); im.save(f'{OUT}/{k}.png')
+for k, p in {'d2_rock': S + 'dungeon/d2-hearing/n52.png', 'd3_fumes': S + 'dungeon/d3-smell/room1/02-fumes-bounce.png', 'd3_blue': S + 'dungeon/d3-smell/room1/03-revert-to-blue.png',
+             'd3_clear': S + 'dungeon/d3-smell/room1/04-room-cleared.png', 'd3_ent': S + 'dungeon/d3-smell/room1/entrance-zoomed-out.png'}.items():
+    im = Image.open(p).convert('RGB'); im.thumbnail((1480, 1280)); im.save(f'{OUT}/{k}.jpg', quality=88)
+# the Ranger with his kept look: linen strip over one eye (bandage v0.2)
+r = Image.open(S + 'art/crew/ranger-bandage-v0.2/ranger8-bandage-A.png').convert('RGBA').crop((0, 0, 28, 34)); r = r.crop(r.getbbox())
+r.save(f'{OUT}/m_ranger0.png')
+bg = Image.new('RGBA', (r.width + 2, r.height + 4), (226, 220, 206, 255)); bg.paste(r, (1, 2), r)
+bg.resize((bg.width * 6, bg.height * 6), Image.NEAREST).save(f'{OUT}/pt_ranger18.png'); bg.resize((bg.width * 6, bg.height * 6), Image.NEAREST).save(f'{OUT}/ranger_front18.png')
+print('v0.18 images', len(SPR) + 5)
