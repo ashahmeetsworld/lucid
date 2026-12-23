@@ -1,5 +1,5 @@
-# The Science of the Six Ideals · v2.0 text twin
-Generated word for word from the lesson's content source (artifact version 1797607964-3569) so the game projects can read it here. The pictures and diagrams live in the lesson: https://claude.ai/artifact/QwrhSbipKQ7jYEpZ3gpQfx. Never edit this file by hand; regenerate it when the lesson changes.
+# The Science of the Six Ideals · v2.1 text twin
+Generated word for word from the lesson's content source (artifact version 1797983843-d754) so the game projects can read it here. The pictures and diagrams live in the lesson: https://claude.ai/artifact/QwrhSbipKQ7jYEpZ3gpQfx. Never edit this file by hand; regenerate it when the lesson changes.
 
 ## I · Style, Allure and Sex Appeal
 *Allure pulls them in. It’s the magnetism.* Not sexual. A desire trigger: the pull that makes people want to get closer before they know why.
@@ -492,7 +492,7 @@ Ask: Are we judging too early? · What’s our box? · Where’s the fun in it?
 *Elegance through essence is the discipline that governs the rest.* Minimalism the way it’s meant to be. Every feature and element focused on the purest essence of the thing, cutting the noise to get to the gem.
 
 ### 21 · Find the Essence
-Reduction to the core. How to find the one thing a piece of work is, before designing anything.
+The irreducible minimum. Purpose and purity, function and feeling: what is left when every decoration and compromise is gone.
 
 **Picture it.** Making stock. A full pot simmers for hours until what’s left is a small amount holding all of the flavour.
 
@@ -501,7 +501,7 @@ Reduction to the core. How to find the one thing a piece of work is, before desi
 - Hours of simmering: Reduction: patient, deliberate, over time
 - A little, full of flavour: The essence: less of it, and stronger
 
-**How it works: Distillation.** Everything it could be, boiled down to what it must be.
+**How it works: Two axes, four checks.** Purpose and purity, function and feeling. The essence holds all four.
 
 **Why it works: Attention is a narrow door.** Cognitive psychology: the mind holds only a few things at once, and choices slow it down.
 - People can hold only about four things in mind at once. Everything else falls away.
@@ -512,7 +512,7 @@ Reduction to the core. How to find the one thing a piece of work is, before desi
 - Say it in a line: If it won’t fit, it isn’t found.
 - One idea: Not three. One.
 - Test every part: Serve the essence, or go.
-Ask: What is it, in one line? · What’s the one idea? · What doesn’t serve it?
+Ask: What must it contain to stay itself? · What can go without losing it? · What’s it for, and how should it feel?
 
 ### 22 · Subtraction as Craft
 Cutting as a skill. Why people add by instinct, and how to make removing a deliberate step.
@@ -545,7 +545,7 @@ Beauty as fit. How form that serves the essence becomes elegant, and why clarity
 **Unpack it: The wing.**
 - Flight: The essence: what the thing is for
 - Every feather in its place: Every element shaped by that one purpose
-- Beautiful, with nothing for show: Elegance is form that fits
+- Beautiful, with nothing for show: Elegance: the form where function and feeling agree
 
 **How it works: Maximum effect, minimum means.** The most feeling from the fewest parts, held together as one.
 
@@ -555,10 +555,10 @@ Beauty as fit. How form that serves the essence becomes elegant, and why clarity
 - Beauty lives where many parts read as one: variety held by a single idea.
 
 **Remember it: Form is the essence made visible.**
-- Fit the purpose: Shape follows what it’s for.
+- Where both agree: Function and feeling, in one form.
 - Unity in variety: Many parts, one idea.
 - Make it clear: Clarity is felt as beauty.
-Ask: Does every element earn its place? · What ties it all together? · Is it easy to take in?
+Ask: Does every element earn its place? · Where do function and feeling agree? · What ties it all together?
 
 ### 24 · Essence Governs the Rest
 The discipline over all six. How the essence keeps allure, immersion, state, meaning and imagination in tune.
