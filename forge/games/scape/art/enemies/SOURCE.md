@@ -45,3 +45,4 @@ One file. Every decision about monsters is written here the moment it is made. M
 Sheets: each creature appears once (frames + one in-game panel), no self-awarded badges, no "FINAL" labels; the critic's scores go on the sheet.
 
 - 24 Dec 2:19am (his, round 4): HOLLOW devilish tell "this is a pretty huge improvement. i like this" (LIKED). Why it worked: grin kept, star eye + waving arms removed, slanted brows only, shape lost in the black.
+- 24 Dec 2:19am (his, round 4): GATHERING A the wave "this with work could be relaly good" (WORK: keep the leaning arms with real hands).
