@@ -1,0 +1,2 @@
+L(await E(`(() => { let o = ''; for (let y = 120; y < 232; y += 4) { let r = ''; for (let x = 180; x < 330; x += 4) r += Math.hypot(hero.x-x,hero.y-y)<3?'@':free(x,y)?'.':'#'; o += y + ' ' + r + '\\n'; } return o; })()`)); L(await E('JSON.stringify([hero.x|0,hero.y|0,items.has("feed"),!!story.rooster, crate.x, crate.y])')); await shot('x.jpg');
+L('hens', await use('CHORE.hens', 'to feed the hens')); await drain(); L(await st());

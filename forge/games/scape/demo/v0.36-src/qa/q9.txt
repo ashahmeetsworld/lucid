@@ -1,0 +1,3 @@
+L(await st()); L(await E('JSON.stringify([!!pending,talk.on,!!cut,!!convo,hero.punch,hero.down,hero.charge,CH17,uiOpen&&uiOpen(),keys])'));
+await p.keyboard.press('Escape'); await hold('ArrowUp',600); L(await st()); await hold('ArrowDown',600); L(await st());await hold('ArrowLeft',600); L(await st()); await shot('q9.jpg');
+L(await E(`(()=>{let o='';for(let y=330;y<400;y+=3){let r=y+' ';for(let x=280;x<370;x+=2)r+=free(x,y)?'.':'#';o+=r+'\\n';}return o})()`));

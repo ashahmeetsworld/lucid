@@ -1,0 +1,1 @@
+L(await st(), await E('JSON.stringify([dogC.on, story.hasDog, dogC.x|0, dogC.y|0, dogS])')); await shot('x.jpg');

@@ -1,0 +1,4 @@
+// every stair head in the outlands: how wide is the way through just above the top step?
+L(await E(`(()=>{const B=wlBlock,sc=scene;scene='wild';const hits=[],W_=WL.w,H_=WL.h;let tops=[];
+for(let y=8;y<H_-8;y+=2){let run=0;for(let x=4;x<W_;x+=2){const a=c21At(x,y),b=c21At(x,y-2);const top=a&&a.st===1&&!(b&&b.st===1)&&!v17Block(x,y);if(top)run++;else{if(run>=5)tops.push([x-run*2,x-2,y]);run=0;}}}
+const o=tops.map(([x0,x1,y])=>{let best=0,cur=0;for(let x=x0-4;x<=x1+4;x++){let ok=true;for(let d=-14;d<=6;d+=2){for(const [i,j] of [[-4,0],[4,0],[-4,-2],[4,-2],[0,0]])if(wlBlock((x+i)|0,(y+d+j)|0)){ok=false;break;}if(!ok)break;}cur=ok?cur+1:0;best=Math.max(best,cur);}return [x0,x1,y,best];});scene=sc;return JSON.stringify(o);})()`));

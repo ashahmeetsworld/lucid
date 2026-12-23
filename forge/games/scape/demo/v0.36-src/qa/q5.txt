@@ -1,0 +1,1 @@
+L(await E(`JSON.stringify(FOLK.filter(f=>f.scene==='wild'&&Math.hypot(f.x-1061,f.y-3067)<120).map(f=>[f.id,f.x|0,f.y|0,f.still,f.when?f.when():1]))`)); L(await E('folkBlock.toString()+zoneBlock.toString().slice(0,500)')); L(await E('JSON.stringify([dogC.x,dogC.y,dogC.st,dogC.moving])'));

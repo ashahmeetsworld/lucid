@@ -9,7 +9,7 @@ Object.assign(ITEMS, {
   lamp01: {name: 'Grandma\'s lamp', key: true, d: 'Brass, dented on one side. It lives on the hook by the front door.'},
   oil01: {name: 'Oil for Grandma\'s lamp', key: true, d: 'A square tin with her initial scratched in the lid. The grocer keeps it by for her.'},
   loaf01: {name: 'An unmarked loaf', key: true, d: 'Crusty end, still warm. They don\'t sell to him. They sold to you.'}});
-const LAMP1 = {hook: [172, 86], spot: [172, 119], swing: 0, nag: {}, denyT: 0, doorSaid: -9};
+const LAMP1 = {hook: [172, 86], spot: [172, 119], step: [187, 118], swing: 0, nag: {}, denyT: 0, doorSaid: -9};
 
 // ---- where the lamp is: 'hook' | 'hand' | 'step' (on the boards, the morning after) ------------------------------------------------
 function lamp1St() { const s = S17();
@@ -30,7 +30,7 @@ function lamp1Take() { const s = S17(), after = !!story.called; lamp1Set('hand')
 function lamp1Hang() { const s = S17(), bed = lamp1Bed(); lamp1Set('hook'); LAMP1.swing = 1; v17Audio('lamp');
   if (bed && !s.lampIn) { s.lampIn = true; return say2([['boy', 'It swings twice, then settles.'], ['gran', 'There. Now I know you\'re in.']], () => saveGame('lamp')); }
   say(bed ? 'It swings twice, then settles. You\'re in.' : 'Back on its hook.', 2.6); saveGame('lamp'); }
-INTERACT.out.push({x: LAMP1.spot[0], y: LAMP1.spot[1], r: 19, badge: [LAMP1.hook[0], LAMP1.hook[1] - 12],
+INTERACT.out.push({x: LAMP1.spot[0], y: LAMP1.spot[1], r: 19, badge: () => lamp1St() === 'step' ? [LAMP1.step[0], LAMP1.step[1] - 16] : [LAMP1.hook[0], LAMP1.hook[1] - 12],
   label: () => lamp1St() === 'hand' ? 'to hang the lamp' : 'to take the lamp',
   when: () => !!story.talkedGran && (story.dogGone ? !!story.called && lamp1St() === 'step' : lamp1St() !== 'hand' ? lamp1Sent() : lamp1Bed()) && !lamp1Gran(),
   act: () => lamp1St() === 'hand' ? lamp1Hang() : lamp1Take()});
@@ -60,15 +60,18 @@ const act1Of = (f, fn) => { const q = INTERACT.wild.find(o => (o.label === 'to t
 act1Of(grocer, () => { const s = S17();
   if (oil1Open()) return () => say2([['grocer17', 'Egg lad! No eggs? Then you\'re here for her oil.'], ['grocer17', 'It\'s paid. It\'s always paid. I\'ve never once had the pleasure of asking.'], ['grocer17', 'Keep it upright, love.']],
     () => { s.oil1 = 1; items.add('oil01'); uiSync(); questSync(); saveGame('oil'); });
-  if (story.day === 2 && story.eggs && !story.haven1 && !(items.has('tomatoes17') && !s.tomGiven)) return () => say2([['grocer17', s.eggIn ? 'Through the gate, love, up to the counter. My sister\'s expecting them.' : 'Egg lad! Not out here, love, they\'ll cook. My sister\'s got the counter inside. She does the bread.'],
-    ['grocer17', 'Show those two your gran\'s token and go straight up.']], () => { s.eggIn = true; questSync(); saveGame('eggIn'); });
+  if (story.day === 2 && story.eggs && !story.haven1) { if (items.has('tomatoes17') && !s.tomGiven) { LAMP1.eggNext = true; return null; } return egg1Say; }   // the tomatoes from the bus come first, then the eggs
   return null; });
+function egg1Say() { const s = S17(); say2([['grocer17', s.eggIn ? 'Through the gate, love, up to the counter. My sister\'s expecting them.' : 'Egg lad! Not out here, love, they\'ll cook. My sister\'s got the counter inside. She does the bread.'],
+    ['grocer17', 'Show those two your gran\'s token and go straight up.']], () => { s.eggIn = true; questSync(); saveGame('eggIn'); }); }
 { const gt0 = granTalk13; granTalk13 = function () { const s = S17();
     if (story.day === 3 && !story.dogGone && !story.ambush && items.has('oil01')) { aWas = true; aTap = false;
       return say2([['gran', 'You went all that way? Good lad. Come here, then. Give us the lamp.'], ['gran', 'Now you trim it. Flat. Not on the slant, you\'re not cutting a sandwich.'],
         ['boy', 'She makes you do it twice. The second time, the flame sits up straight.'], ['gran', 'There. It\'ll do you for years, that.']],
       () => { items.delete('oil01'); s.oil1 = 2; s.wick = true; uiSync(); questSync(); saveGame('wick'); }); }
     return gt0(); }; }
+// her counter is deeper than the old talk circle, so you had to press right up against it: the circle sits in front of the stall now
+{ const q = INTERACT.wild.find(o => o.label === 'to talk' && typeof o.x === 'function' && Math.abs(o.x() - grocer.x) < .01 && Math.abs(o.y() - grocer.y) < 2); if (q) { q.y = () => grocer.y + 18; q.r = 26; } }
 // on the haven road that morning he just walks with you (west is still where he'd rather go)
 { const dl0 = dogLead; dogLead = function (dt, hd) { if (scene === 'wild' && d3s31() === 1 && hero.y < 3500 && hero.x > 860) { lead.scene = ''; return false; } return dl0(dt, hd); }; }
 
@@ -89,6 +92,9 @@ const loaf1Got = () => { S17().loaf = 2; items.add('loaf01'); uiSync(); questSyn
       if (story.eggs && !story.haven1) return say2([...NPC_LINES.vendorEggs, ...LOAF_GET], () => { loaf1Got(); beat('haven1'); });
       return say2(LOAF_GET, loaf1Got); }
     return tt0(id); }; }
+
+// the dog doesn't bolt while you're still up by the car with the loaf in your hands
+{ const cs0 = chaseStart; chaseStart = function () { if (items.has('loaf01') && hero.y < 3090) return; return cs0(); }; }
 
 // ---- his own thoughts ----------------------------------------------------------------------------------------------------------------------
 { const q0 = questText; questText = function () { const S = story, s = S17(), r = q0();
@@ -113,7 +119,7 @@ function lamp1Hook(n) { const [x, y] = LAMP1.hook, dk = n > .5;
     out.push({x: LAMP1.hook[0], y: 40, hw: 6, hh: 20, d: () => { const [x, y] = LAMP1.hook; lamp1Hook(n);
       if (!lamp1OnWall()) return; LAMP1.swing = Math.max(0, LAMP1.swing - 1 / 150); const w = LAMP1.swing > 0 ? Math.round(Math.sin(LAMP1.swing * 14) * 2 * LAMP1.swing) : 0;
       lamp1Px(LAMP1_PX, x - 1 + w, y - 3, n); if (n > .4) glow(x + 3 + w, y + 3, 20, 'rgba(255,186,90,A)', .5 * n * (.92 + .08 * Math.sin(anim * 7.3))); }});
-    if (st === 'step' && story.called) out.push({x: LAMP1.hook[0], y: 114, hw: 4, hh: 10, d: () => { g.fillStyle = 'rgba(20,14,40,.3)'; g.fillRect(LAMP1.hook[0] - 3, 113, 8, 2); lamp1Px(LAMP1_PX, LAMP1.hook[0] - 3, 104, n); }}); }; }
+    if (st === 'step' && story.called) out.push({x: LAMP1.step[0], y: LAMP1.step[1], hw: 4, hh: 10, d: () => { const [x, y] = LAMP1.step; g.fillStyle = 'rgba(20,14,40,.3)'; g.fillRect(x - 3, y - 1, 9, 2); lamp1Px(LAMP1_PX, x - 4, y - 10, n); }}); }; }
 // in his hand: which side it hangs depends on the way he faces. Tucked away while he swings, dodges or is down.
 const LAMP1_HAND = [[-10, -11], [5, -11], [-9, -10], [3, -10], [-10, -11], [5, -11], [-10, -11], [5, -11]];
 const LAMP1_SC = new Set(['out', 'wild', 'haven', 'circle', 'dungeon']);
@@ -128,7 +134,8 @@ const LAMP1_SC = new Set(['out', 'wild', 'haven', 'circle', 'dungeon']);
     if (R === 48 && x === hero.x && !lamp1Quiet()) { const s = S17(); return lamp1St() === 'hand' ? p0(x, y, s.wick ? 80 : 72, k * 1.7 * (.95 + .05 * Math.sin(anim * 7.3)), cool) : p0(x, y, 34, k * .6, cool); }
     return p0(x, y, R, k, cool); }; }
 // keep the satchel and the flag together (loads, jumps, new games)
-{ const ve0 = v17Every; v17Every = function (dt) { const h = lamp1St() === 'hand'; if (h !== items.has('lamp01')) { h ? items.add('lamp01') : items.delete('lamp01'); uiSync(); } return ve0(dt); }; }
+{ const ve0 = v17Every; v17Every = function (dt) { if (LAMP1.eggNext && !convo && !cut && !talk.on) { LAMP1.eggNext = false; if (S17().tomGiven && scene === 'wild') egg1Say(); }
+    const h = lamp1St() === 'hand'; if (h !== items.has('lamp01')) { h ? items.add('lamp01') : items.delete('lamp01'); uiSync(); } return ve0(dt); }; }
 { const n0 = newGame13; newGame13 = function () { n0(); LAMP1.nag = {}; LAMP1.swing = 0; S17().lamp = 'hook'; }; }
 // ---- the top step: where a cliff stair's top edge steps up by a pixel or two, its handrail was drawn right across the way, so the
 // stair up to the haven could only be climbed through a gap 3 px wide. A sliver of rail or lip (up to 4 px deep) with clear steps
@@ -137,4 +144,16 @@ const LAMP1_SC = new Set(['out', 'wild', 'haven', 'circle', 'dungeon']);
   v17Block = function (px, py) { if (!vb0(px, py)) return false; const q = c21At(px, py); if (!q || q.st !== 1) return true;
     const dn = near(px, py, 1), up = near(px, py, -1); if (dn === null || up === null || dn - up > 6) return true;
     const b = c21At(px, dn), a = c21At(px, up); return !((b && b.st === 1) || (a && a.st === 1)); }; }
+// ---- the jump menu: the ranch's starts carry the lamp, the dam start is late on day 3 with the dog beside you, and two new starts -----
+{ const at = t => JUMP27.findIndex(j => j[1] === t), edit = (t, fn) => { const i = at(t); if (i < 0) return null; const d = JSON.parse(JUMP27[i][2]); d.story.s17 = d.story.s17 || {}; fn(d, d.story, d.story.s17); return [JUMP27[i][0], JUMP27[i][1], JSON.stringify(d)]; };
+  const put = (t, fn) => { const r = edit(t, fn); if (r) JUMP27[at(t)] = r; }, has = (d, ...L) => { for (const k of L) if (!d.items.includes(k)) d.items.push(k); };
+  const D1 = 'Ep 1 · Day 1 · the chores', D2 = 'Ep 1 · Day 2 · eggs for the haven', HV1 = 'Ep 1 · Day 2 · the first haven', SW = 'Ep 2 · The spirit wood', D3 = 'Ep 3 · Day 3 · morning', DAMT = 'Ep 3 · Day 3 · the dam';
+  for (const t of [D1, D2, D3]) put(t, (d, S, s) => { s.lamp = 'hook'; });
+  for (const t of [HV1, SW]) put(t, (d, S, s) => { s.lamp = 'hand'; has(d, 'lamp01'); });
+  put(DAMT, (d, S, s) => { d.hour = 17.2; S.d3am = true; S.d3s31 = 3; S.hasDog = true; s.lamp = 'hand'; has(d, 'lamp01'); });
+  const dusk = edit(D2, (d, S, s) => { Object.assign(d, {scene: 'wild', x: 860, y: 3727, dir: 3, hour: 18.6}); S.day = 1; S.glimmer = false; delete S.supper19; S.hasDog = true; s.lamp = 'hand'; has(d, 'lamp01'); });
+  if (dusk) JUMP27.splice(at(D2), 0, ['ep1dusk', 'Ep 1 · Day 1 · home at dusk', dusk[2]]);
+  const dawn = edit(DAMT, (d, S, s) => { Object.assign(d, {scene: 'house', x: 244, y: 128, dir: 0, hour: 6.9}); Object.assign(S, {hasDog: false, d3talk: true, ambush: true, dogGone: true, granGone: true, sawEmpty: true, called: true}); s.lamp = 'step'; s.keep = null; s.signs = 2; s.graveSaid = true; d.items = d.items.filter(k => k !== 'lamp01'); });
+  if (dawn) JUMP27.splice(at(DAMT) + 1, 0, ['ep3dawn', 'Ep 3 · The morning after', dawn[2]]);
+  for (const m of JG28) for (const e of m[2]) e[2] = JUMP27.map((j, i) => j[1].startsWith('Ep ' + e[0] + ' ·') ? i : -1).filter(i => i >= 0); }
 window.__kr1 = {LAMP1, lamp1St, ev: s => eval(s)};

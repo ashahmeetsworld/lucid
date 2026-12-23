@@ -1,0 +1,3 @@
+await E('scene="wild";hero.x=1066;hero.y=3080;0'); await hold('ArrowUp',900); L(await st());
+L(await E(`JSON.stringify(WL_OBJ.filter(o=>Math.abs(o.x-1062)<30&&Math.abs(o.y-3066)<24).map(o=>[o.s,o.x,o.y,o.tag]))`));
+L(await E(`(()=>{let o='';for(let y=3056;y<3080;y+=1){let r=String(y).padStart(4)+' ';for(let x=1036;x<1085;x+=1)r+=(blocks().some(p=>inPoly(x,y,p)))?'B':liveBlock(x,y)?'#':'.';o+=r+'\\n';}return o})()`));

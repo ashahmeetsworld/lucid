@@ -1,4 +1,4 @@
-L(S.T(), 'items', await E('JSON.stringify([S17().lamp,[...items]])')); await S.jump0;
+L(S.T(), 'items', await E('JSON.stringify([S17().lamp,[...items]])')); 
 L(S.T(), await S.door('d.side==="w"')); L(await st());
 await walk(874, 3690, {r: 12, until: 'Math.hypot(hero.x-889,(hero.y-3653)*1.25)<28'}); await walk(886, 3672, {r: 5, max: 8000}); await press('Enter', 600); await drain(); L('magpie', await E('D3C.magpie'));
 for (let k = 0; k < 4 && await E('story.d3s31') === 1; k++) { await walk(338, 3640, {r: 8}); await press('Enter', 500); await drain(); } L(S.T(), 'shed', await E('story.d3s31')); await wait(3000);
