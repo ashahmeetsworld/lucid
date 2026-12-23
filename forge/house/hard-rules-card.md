@@ -12,7 +12,7 @@ Name the essence of the piece (what it is, the one feeling, what can go). Then y
 FIX mode: stop the harm, reproduce it, name the cause, fix the cause, add a test that fails on the old version, check live, report. Never retry blind.
 
 ## The rules
-1. **Only what he asked, checked by a fresh reader, not by memory.** Every element names the message of his that asked for it, and the fresh reader (`standards/fresh-reader-v1.0.md`) runs before he sees anything. While he's discussing, discuss and build nothing.
+1. **Only what he asked, checked by a fresh reader, not by memory.** Every element names the message of his that asked for it, and the fresh reader (`standards/fresh-reader-v1.0.md`) runs before he sees anything. While he's discussing, discuss first; build as you talk only when he asks for that.
 2. **Source first.** Name the file he named or the approved version, open it, copy from it, compare at the end. Extend his existing screen; never a new one. Approved words stay word for word.
 3. **What's gone stays gone.** Never bring back a rejected idea under a new name, and never re-ask an answered question. When he kills an idea, erase it from every live place the same turn.
 4. **One store.** Every fact or file lives in one place; everywhere else points to it. truths.md is the live source; Notion is a read-only archive. Flag clashes with his asks already in motion in your first reply.
