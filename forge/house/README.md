@@ -18,7 +18,7 @@ These files talk in A·M·W OS terms. Where one names an A·M·W OS path (`/mnt/
 | `product-design-catalogue.md` | Why his product design works: read before the design start gate on any screen, app or UX | v1.0 | 17 Dec 2026 | standards/design-v1.0/product-design-catalogue-v1.0.md |
 | `slideshow-rules.md` | His source of truth for every slideshow, deck, dev log and slide-style carousel | v1.4 | 20 Dec 2026 | standards/slideshow-rules-v1.0.md |
 | `science-library.md` | The six ideals and the cult classic and cultural icon lenses as working tools: when to reach for which topic, symptom table | v1.1 | 19 Dec 2026 | standards/science-library-v1.0.md |
-| `science/six-ideals-v2.0.md` | **The Science of the Six Ideals**, the full lesson, word for word (the six ideals, 24 topics) | v2.1 | 23 Dec 2026 (topics 21 essence + 23 elegance) | lesson artifact version 1797983843-d754 |
+| `science/six-ideals-v2.0.md` | **The Science of the Six Ideals**, the full lesson, word for word (the six ideals, 24 topics) | v2.2 | 23 Dec 2026 (chapter VI wording, topics 21-24) | lesson artifact version 1797983843-d754 |
 | `science/cultural-icons-and-cult-classics-v2.0.md` | **The Science of Cultural Icons and Cult Classics**, the full lesson, word for word (21 topics) | v2.0 | 18 Dec 2026 | lesson artifact version 1797608013-dfc3 |
 | `the-knot.md` | **The Knot**: the concept and how to apply it (one clean job, loop it through, find the tangle, pull) | v1.0 | 19 Dec 2026 | standards/the-knot-v1.0.md (from the Relative Minds Toolkit v1.3 + IP trio posts copy v1.2) |
 
