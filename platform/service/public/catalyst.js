@@ -285,6 +285,8 @@
         <div class="list-row"><span>Recovery code for when you forget your password</span><span class="dot ok"></span></div></div>
       <div class="panel"><h3>Profile</h3><div class="list-row"><span>Your profile, points, achievements and medals are visible to other players.</span></div>
         <div class="row" style="margin-top:var(--s3)"><button class="btn btn-quiet" id="my-profile">See my profile</button></div></div>`;
+    if (acc().rank !== 'moderator') html += `<div class="panel"><h3>Delete your Lucid ID</h3><div class="list-row"><span>Removes your account, saves, achievements, medals and wishlist for good. Backups roll off within 35 days.</span></div>
+        <div class="row" style="margin-top:var(--s3)"><button class="btn btn-quiet" id="del-me">Delete my Lucid ID</button></div></div>`;
     for (const a of apps.filter(Boolean)) {
       html += `<div class="panel"><h3>Access · ${esc(a.app === 'catalyst' ? 'Catalyst' : 'Zeitgeist Hub')}</h3>
         ${a.roles.map(r => `<div class="list-row"><span>${esc(r.display_name)} <span class="mono dim">@${esc(r.handle)}</span></span><span class="row"><span class="chip">${esc(r.role)}</span>${r.role === 'owner' && a.roles.filter(x => x.role === 'owner').length < 2 ? '' : `<button class="btn btn-quiet" data-revoke="${esc(a.app)}|${esc(r.handle)}|${esc(r.role)}">Remove</button>`}</span></div>`).join('')}
@@ -294,6 +296,13 @@
       <div class="row" style="margin-top:var(--s3)"><button class="btn btn-quiet" id="bk-now">Back up now</button></div></div>`;
     const wire = () => {
       const again = () => renderAccount();
+      const del = $('#del-me'); if (del) del.onclick = () => {
+        const me = (S.user || {}).handle || '';
+        $('#modal').innerHTML = `<div class="dialog fade-in"><h2>Delete your Lucid ID?</h2><p>This can't be undone. Your saves, achievements, medals and wishlist go with it. Type <b>${esc(me)}</b> to confirm.</p>
+          <input id="del-h" autocomplete="off" spellcheck="false" placeholder="${esc(me)}"><div class="row" style="margin-top:var(--s4)"><button class="btn btn-quiet" id="del-no">Keep it</button><button class="btn btn-quiet btn-danger" id="del-yes">Delete for good</button></div></div>`;
+        $('#del-no').onclick = closeModal;
+        $('#del-yes').onclick = async () => { try { await api('DELETE', '/v1/me', { handle: $('#del-h').value }); ['lucid.session', 'lucid.user'].forEach(k => localStorage.removeItem(k)); location.replace('/'); } catch (e) { toast(e.message); } };
+      };
       app.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => { try { location.href = await call('oauthStart', b.dataset.link); } catch (e) { toast(e.message); } });
       app.querySelectorAll('[data-unlink]').forEach(b => b.onclick = async () => { try { await api('DELETE', '/v1/me/doors/' + b.dataset.unlink); toast('Removed.'); again(); } catch (e) { toast(e.message); } });
       app.querySelectorAll('[data-grant]').forEach(b => b.onclick = async () => { const a = b.dataset.grant; try { await api('POST', `/v1/id/apps/${a}/roles`, { handle: $('#g-' + a).value.trim(), role: $('#r-' + a).value }); toast('Access given.'); again(); } catch (e) { toast(e.message); } });

@@ -3,7 +3,7 @@ const crypto = require('crypto'); const { execSync } = require('child_process');
 const API = process.env.LUCID_API || 'http://localhost:8787';
 const res = []; const check = (n, ok, d = '') => { res.push({ n, ok, d }); console.log(ok ? 'PASS' : 'FAIL', '·', n, d ? '· ' + d : ''); };
 const key = (email, pw) => crypto.pbkdf2Sync(pw, 'lucid-platform:v1:' + email.toLowerCase(), 310000, 32, 'sha256').toString('hex');
-const call = async (m, p, body, tok, headers = {}) => { const r = await fetch(API + p, { method: m, headers: { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' }); let j = null; try { j = await r.json(); } catch {} return { status: r.status, j }; };
+const call = async (m, p, body, tok, headers = {}) => { const r = await fetch(API + p, { method: m, headers: { 'content-type': 'application/json', ...(tok ? { authorization: 'Bearer ' + tok } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined, redirect: 'manual' }); let j = null; try { j = await r.json(); } catch {} return { status: r.status, j, res: r }; };
 const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler d1 execute lucid-platform --local --command ${JSON.stringify(sql)}`, { stdio: 'pipe' }).toString();
 (async () => {
   const st = Date.now(); const mk = async (h) => { const email = `${h}${st}@example.com`; const r = await call('POST', '/v1/auth/register', { email, handle: h + String(st).slice(-5), password_key: key(email, 'long password here'), device: { id: 'dev-' + h, name: 'Test ' + h } }); return { ...r.j, email }; };
@@ -96,6 +96,13 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   // doors
   r = await call('GET', '/v1/me/doors', null, A.token); check('sign-in doors listed (password on, Google/Discord waiting for keys)', r.j.password === true && r.j.available.google === false);
   r = await call('POST', '/v1/auth/oauth/google/start', {}, null); check('Google door says "not switched on yet" until its keys are set', r.status === 404);
+  // delete your own Lucid ID (23 Dec)
+  r = await call('DELETE', '/v1/me', { handle: 'nope' }, B.token); check('delete needs your exact name', r.status === 400);
+  r = await call('DELETE', '/v1/me', { handle: A.user.handle }, A.token); check('the Moderator account can not be deleted here', r.status === 409);
+  r = await call('DELETE', '/v1/me', { handle: B.user.handle.toUpperCase() }, B.token); check('a player deletes their Lucid ID', r.status === 200 && r.j.deleted === B.user.handle);
+  r = await call('GET', '/v1/me', null, B.token); check('...their session is gone', r.status === 401);
+  r = await call('GET', '/v1/players/' + B.user.handle, null, A.token); check('...and so is their profile', r.status === 404);
+  r = await call('GET', '/', null, null); check('security headers on every answer', !!r.res && r.res.headers.get('x-content-type-options') === 'nosniff' && /frame-ancestors 'none'/.test(r.res.headers.get('content-security-policy') || ''));
   const f = res.filter(x => !x.ok).length; console.log(`RESULT: ${f ? 'FAIL' : 'PASS'} (${res.length - f}/${res.length})`);
   require('fs').writeFileSync('/tmp/idtest/api-results.json', JSON.stringify({ at: new Date().toISOString(), api: API, results: res }, null, 2));
 })().catch(e => { console.error('ERROR', e); process.exit(1); });

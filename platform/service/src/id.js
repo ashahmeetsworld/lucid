@@ -506,6 +506,18 @@ export async function publicRoute(req, env, p, m, h) {
   if (m === 'GET' && (r = p.match(/^\/v1\/id\/apps\/([a-z0-9-]+)$/))) { const a = await env.DB.prepare('SELECT id, name FROM apps WHERE id=?').bind(r[1]).first(); return a ? json({ app: a }) : fail(404, 'no_app', 'Unknown app.'); }
   return null;
 }
+// A player deletes their own Lucid ID (23 Dec, outside security check): typed name to confirm; everything tied to them goes.
+// The Moderator can't delete theirs here (an app always keeps its owner). Nightly backups roll off within 35 days.
+const USER_TABLES = ['sessions', 'devices', 'library', 'saves', 'auth_links', 'one_time', 'app_roles', 'role_log', 'earned', 'store_interest', 'wishlist'];
+async function deleteMe(req, env, s) {
+  const b = await req.json().catch(() => ({}));
+  const u = await env.DB.prepare('SELECT id, handle FROM users WHERE id=?').bind(s.user_id).first();
+  if (!u) return fail(404, 'no_player', 'No account.');
+  if (String(b.handle || '').trim().toLowerCase() !== u.handle.toLowerCase()) return fail(400, 'confirm', 'Type your player name exactly to confirm.');
+  if ((await catalystRoles(env, u.id)).includes('owner')) return fail(409, 'moderator', 'The Moderator account can\'t be deleted here.');
+  await env.DB.batch([...USER_TABLES.map(t => env.DB.prepare(`DELETE FROM ${t} WHERE user_id=?`).bind(u.id)), env.DB.prepare('DELETE FROM users WHERE id=?').bind(u.id)]);
+  return json({ ok: true, deleted: u.handle });
+}
 export async function signedInRoute(req, env, s, p, m, url) {
   let r;
   if (m === 'GET' && p === '/v1/me/doors') return doors(env, s);
@@ -532,6 +544,7 @@ export async function signedInRoute(req, env, s, p, m, url) {
   if (m === 'POST' && (r = p.match(/^\/v1\/wishlist\/([a-z0-9-]{2,40})\/seen$/))) return wishSeen(env, s, r[1]);
   if ((m === 'POST' || m === 'DELETE') && (r = p.match(/^\/v1\/wishlist\/([a-z0-9-]{2,40})$/))) return m === 'POST' ? wish(req, env, s, r[1]) : unwish(env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/room') return room(env, s);
+  if (m === 'DELETE' && p === '/v1/me') return deleteMe(req, env, s);
   if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/kind$/))) return roomKind(req, env, s, r[1]);
   if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/rank$/))) return roomRank(req, env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/audience') return audienceCsv(env, s);

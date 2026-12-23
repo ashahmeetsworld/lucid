@@ -238,3 +238,6 @@ span.rm-spots { border: 0; font-size: 11px; letter-spacing: .14em; text-transfor
 .rm-tag.s-unverified { color: var(--ink-3); border-color: var(--line); }
 .rm-tag.s-verified { color: #7CF7FF; border-color: #7CF7FF55; }
 .rm-tag.s-vip, .rm-tag.s-moderator { color: #FF6BD6; border-color: #FF6BD666; }
+/* delete your Lucid ID (23 Dec) */
+#del-h { width: 100%; max-width: 360px; margin-top: var(--s3); padding: 12px 14px; font: 400 15px/1 var(--f-mono); color: var(--ink); background: #0c0a14; border: 1px solid var(--line); border-radius: 10px; outline: none; }
+#del-h:focus { border-color: #FF6B8A88; box-shadow: 0 0 0 3px #FF6B8A22; }

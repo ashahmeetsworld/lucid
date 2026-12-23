@@ -419,12 +419,32 @@ async function putSave(req, env, s, gameId, slot) {
 }
 
 // ---------- router ----------
+const SECURITY_HEADERS = {
+  'strict-transport-security': 'max-age=31536000',
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+  'content-security-policy': "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+};
 export default {
   async scheduled(event, env, ctx) {
     if (event.cron === BACKUP_CRON) ctx.waitUntil(backup(env).catch(() => null)); // nightly account + medal backup
     else ctx.waitUntil(pullCatalog(env).catch(() => null));
   },
-  async fetch(req, env) {
+  // Front door (23 Dec, outside security check): http goes to https, pages come from the assets, every answer carries the security headers
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname);
+    if (url.protocol === 'http:' && !local) { url.protocol = 'https:'; return new Response(null, { status: 301, headers: { location: url.toString() } }); }
+    const api = url.pathname.startsWith('/v1/') || url.pathname === '/health';
+    const res = api || !env.ASSETS ? await this.route(req, env, ctx) : await env.ASSETS.fetch(req);
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) if (!out.headers.has(k)) out.headers.set(k, v);
+    if (local) out.headers.delete('strict-transport-security');
+    return out;
+  },
+  async route(req, env) {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, '') || '/';
     const m = req.method;
