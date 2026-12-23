@@ -1,0 +1,2 @@
+L(await E(`JSON.stringify((()=>{const o=[];for(let y=3056;y<3084;y+=4){let r='';for(let x=1044;x<1084;x+=4)r+=WL_CG[(y>>2)*CGW+(x>>2)]?'#':'.';o.push(y+' '+r+' bits '+[1052,1056,1060,1064,1068].map(x=>bits21(x,y)).join(',')+' '+v17Block(1060,y,1));}return o})())`));
+L(await E('v17Block.toString().slice(0,1200)'));

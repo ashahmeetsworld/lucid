@@ -78,7 +78,7 @@ D3=[('grinning',[v2('d3-grinning',f) for f in ('idle0','idle1','tell')],'7.5+','
  ('reek',r(S3,'reek','idle0','idle1','tell','clean0'),'YOU LIKED','round 3 (+ clean state)',KEEP),
  ('trail',r(S3,'trail','idle0','idle1','tell','clean0'),'YOU LIKED','round 3 (+ clean state)',KEEP),
  # v0.7: round 5, the two mini-bosses
- ('THE THUNDERHEAD (first mini-boss), lifted',r(B5,'thunderhead','idle0','tell1','rain0','empty0','clean0'),'YOUR PICK, FOR NOW','drifting, full, raining, empty, healed',KEEP),
+ ('THE THUNDERHEAD (first mini-boss), lifted',[i.crop((13,0,111,98)) for i in r(B5,'thunderhead','idle0','tell1','rain0','empty0','clean0')],'YOUR PICK, FOR NOW','drifting, full, raining, empty, healed',KEEP),
  ('mini-boss 1 A: the gulp',r(B5,'reek-gulp','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 1 of 3',MAYBE),
  ('mini-boss 1 B: the thunderhead',r(B5,'reek-thunderhead','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 2 of 3',MAYBE),
  ('mini-boss 1 C: the ring',r(B5,'reek-ring','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 3 of 3',MAYBE),

@@ -1,0 +1,3 @@
+await E('scene="wild";hero.x=1062;hero.y=3073;0');
+L(await E(`(()=>{let o='';for(let y=3056;y<3080;y+=1){let r=String(y).padStart(4)+' ';for(let x=1040;x<1085;x+=1)r+=free(x,y)?'.':(wlBlock(x,y)?'#':'L');o+=r+'\\n';}return o})()`));
+await hold('ArrowUp',900); L(await st()); L(await E('liveBlock.toString().slice(0,900)')); L(await E('wlBlock.toString().slice(0,600)'));

@@ -1,0 +1,1 @@
+S.t0 = Date.now(); L(S.T(), await walk(4300, 3000, {r: 60, max: 100000}), await st()); await shot('w_road.jpg'); for (const [x, y] of [[3400, 3000], [2500, 3000], [1700, 3300]]) L(S.T(), await walk(x, y, {r: 60, max: 100000}), await st());

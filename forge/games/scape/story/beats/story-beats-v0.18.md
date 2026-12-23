@@ -85,6 +85,8 @@ Ages: boy 10 / 15 / 20 · Ranger 20 / 25 / 30 · witch 15 / 20 / 25.
 
 Ranch, days 1 to 3: he takes Grandma's lamp out on each adventure and she has him hang it on its hook before bed. Errands send him to the haven and other parts of the valley. Once she's gone he never hangs it up; he takes it with him. In bed he lies awake and hops straight out. Everything else in episodes 1 to 3 stays.
 
+BUILT in v0.36 (24 Dec): the lamp ritual; a day 2 loaf for the scavenger; a day 3 trip for lamp oil and a new wick; the night walk home from the spirit wood. The loaf, oil and wick errands and the night-walk line are DRAFT until Ashah has played them. After the loss the lamp waits on the porch boards and he takes it with him.
+
 
 ### The valley · episodes 4 to 8
 Low country, sheltered from the war. Outlands and the first haven. Boyhood slips. Pushed away.

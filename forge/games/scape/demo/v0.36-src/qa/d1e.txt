@@ -1,0 +1,3 @@
+for (let k = 0; k < 4 && !(await E('!!story.wood')); k++) { const R = JSON.parse(await E('JSON.stringify([ROUND.x,ROUND.y])')); await walk(R[0] - 14, R[1] + 1, {r: 5, max: 9000}); await hold('ArrowRight', 60); if (!k) await press('Space', 500); await hold('Space', 1100); await wait(900); await drain(); } L(S.T(), 'wood', await E('!!story.wood'));
+L('water', await use('CHORE.water', 'to work the pump')); await drain();
+L(S.T(), await st()); L(await S.gran('story.jam')); L(S.T(), await st());

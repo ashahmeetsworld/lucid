@@ -1,0 +1,1 @@
+L(await st()); await S.door('d.side==="w"'); L(await st()); L('w', await walk(889, 3676, {r: 6, max: 20000})); L(await st()); await press('Enter',400); L(await st(), await S.say()); await press('Enter',500); L(await st()); await shot('wreck.jpg'); await drain(); L(await E('D3C.magpie')); 

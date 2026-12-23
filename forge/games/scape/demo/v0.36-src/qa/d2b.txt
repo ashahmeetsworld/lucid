@@ -1,0 +1,5 @@
+L(S.T(), await S.door('d.to==="haven" && d.side==="n"')); await drain(); L(S.T(), await st()); await shot('hv.jpg');
+L('vendor', JSON.parse(await E('JSON.stringify(NPCS.map(n=>[n.id,n.x|0,n.y|0]))')));
+for (let k = 0; k < 5 && !(await E('story.haven1')); k++) { const [x, y] = JSON.parse(await E('(() => { const n = NPCS.find(n=>n.id==="vendor"); return JSON.stringify([n.x,n.y]); })()')); await walk(x, y + 12, {r: 10, until: '(havenNear()||{}).n && havenNear().n.id==="vendor"'}); await press('Enter', 700); if (!k) await shot('baker.jpg'); await drain(); } L(S.T(), await st());
+L(S.T(), await S.door('d.to==="wild" && !d.side')); await drain(); L(S.T(), await st());
+await walk(1080, 3130, {r: 20, until: 'story.chasing'}); await drain(); L(S.T(), await st()); await shot('chase.jpg');

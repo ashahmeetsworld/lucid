@@ -1,0 +1,1 @@
+L(await E(`(()=>{let o='';for(let y=3054;y<3076;y+=1){let r=y+' ';for(let x=1040;x<1084;x+=1){const q=c21At(x,y);r+=v17Block(x,y)?(q&&q.st===1?'S':'X'):!q?'.':q.st===1?'s':q.k==='lip'?'l':q.k==='shade'?'h':q.k[0];}o+=r+'\\n';}return o})()`)); L(await E('c21At.toString().slice(0,1500)'));

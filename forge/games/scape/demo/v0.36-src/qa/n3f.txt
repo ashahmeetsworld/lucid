@@ -1,0 +1,4 @@
+L(S.T(), await S.door('d.to==="house"')); await wait(1500); await drain(); L(S.T(), await st()); L('bed', await use('[262,128]', 'to rest')); await wait(15000); await drain(); L(S.T(), await st());
+L('keep', await use('[196,150]', 'to take one thing')); await wait(500); await press('Enter', 600); await drain(); await shot('n3keep.jpg'); L(S.T(), await st(), await E('S17().keep'));
+L(S.T(), await S.door('d.to==="out"')); await shot('n3step.jpg'); L('lamp state', await E('S17().lamp')); L('gate', await S.door0('d.side==="n"'), await S.say(), await E('scene')); L('take', await use('LAMP1.spot', 'to take the lamp')); await wait(700); await shot('n3take.jpg'); await drain(); L(await E('JSON.stringify([S17().lamp,S17().wick,[...items]])'));
+L(S.T(), await S.door('d.side==="n"')); L(S.T(), await st());

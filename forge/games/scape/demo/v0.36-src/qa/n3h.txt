@@ -1,0 +1,1 @@
+L('home', await S.door('d.to==="out" && d.side==="s"')); L(S.T(), await st()); L('gran wick', await S.gran('S17().wick')); L(S.T(), await st());

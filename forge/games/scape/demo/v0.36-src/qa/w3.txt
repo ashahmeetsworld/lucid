@@ -1,0 +1,1 @@
+await walk(2300, 2900, {r: 40, max: 60000}); L(await st()); await shot('w_road.jpg');

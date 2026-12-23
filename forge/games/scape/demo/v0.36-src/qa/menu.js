@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const E=s=>p.evaluate(s=>__slot.ev(s),s);await p.goto('file:///tmp/r1/new2.html');await p.waitForFunction(()=>window.__scape&&__scape.wlReady&&window.__slot,null,{timeout:180000});await p.keyboard.press('Enter');await p.waitForTimeout(900);
+const vis=()=>p.evaluate(()=>[...document.querySelectorAll('[data-m]')].filter(e=>e.offsetParent).map(e=>e.dataset.m+':'+e.textContent.trim().slice(0,40)));
+console.log(JSON.stringify(await vis()));for(const re of [/beat/i,/dungeon/i]){const L=await vis();const m=L.find(x=>re.test(x));console.log('->',m);if(!m)continue;await p.click(`[data-m="${m.split(':')[0]}"]`);await p.waitForTimeout(600);console.log(JSON.stringify(await vis()).slice(0,1500));await p.screenshot({path:'/tmp/r1/shots/menu_'+re.source+'.jpg',type:'jpeg',quality:85});await p.keyboard.press('Escape');await p.waitForTimeout(500);}
+console.log(errs);await b.close()})();

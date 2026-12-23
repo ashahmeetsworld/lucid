@@ -1,0 +1,6 @@
+await S.jump(1); L(await S.door("d.to===\"out\""));
+L("gran eggs", await S.gran("story.eggs")); L(S.T(), await st()); L("lamp", await use("LAMP1.spot", "to take the lamp"));
+L('dog', await use('[dogS.x+10,dogS.y+6]', 'to call the dog')); await drain();
+L(S.T(), await S.door('d.side==="n"')); await drain(); L(S.T(), await st()); await shot('d2n.jpg');
+await walk(1034, 3060, {r: 30, until: 'SCAV.on'}); await drain(); L(S.T(), 'scav', await st()); await shot('scav.jpg');
+const t1 = Date.now(); while (Date.now() - t1 < 60000 && await E('SCAV.on')) { await walk(await E('SCAV.x') | 0, await E('SCAV.y') | 0, {r: 16, max: 900}); await press('Space', 160); await press('Space', 160); } await drain(); L(S.T(), 'scav done', await E('S17().scavDone'));

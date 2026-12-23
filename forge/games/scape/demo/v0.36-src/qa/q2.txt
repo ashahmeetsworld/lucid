@@ -1,0 +1,2 @@
+await E('scene="wild";hero.x=1062;hero.y=3071;snapCam();0'); await wait(400);
+L(await st()); L(await E(`(()=>{let o='';for(let y=2790;y<3160;y+=8){let r=String(y).padStart(4)+' ';for(let x=760;x<1140;x+=5)r+=(Math.abs(x-hero.x)<4&&Math.abs(y-hero.y)<5)?'@':free(x,y)?'.':'#';o+=r+'\\n';}return o})()`)); await shot('q.jpg');

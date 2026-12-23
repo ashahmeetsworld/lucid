@@ -1,0 +1,2 @@
+L(S.T(), await S.door("d.side===\"n\""));
+await walk(819, 2946, {r: 5, max: 200000}); await press('Enter', 500); await shot('n3groc.jpg'); await drain(); L(S.T(), await st(), await E('JSON.stringify([...items])'));
