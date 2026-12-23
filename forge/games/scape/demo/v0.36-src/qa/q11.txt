@@ -1,0 +1,1 @@
+L(await st()); L(await E('JSON.stringify([amb.stage,amb.wt|0,hearts,hero.down,spirits.filter(s=>s.state!=="calm").length,SLIP30.dam,amb.alone,amb.fin])')); await shot('q11.jpg');
