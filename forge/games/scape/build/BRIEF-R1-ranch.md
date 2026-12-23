@@ -1,7 +1,7 @@
-[TIMEBOX 12m] Run `date` at start; before 12 minutes pass, stop, save files, and return what is done + what is left.
+[TIMEBOX 12m] applies to EACH helper or step, not the round: run `date` at the start of each step; before 12 minutes pass, stop, save files, and return what is done + what is left. The build thread then carries on step by step until round 1 is SHIPPED.
 
 # R1 · Ranch, episodes 1-3 (Act 1 pass 1, round 1). Ship at the end.
-Read first: /mnt/project-files/scape/build/READINESS-4am.md (whole), CALIBRATION.md, then memory /channel_private/scape-notes-doc.md in full. Run check_fresh.py <scape-notes-doc updated time> act1.
+Read first: /mnt/project-files/scape/build/READINESS-4am.md (whole), CALIBRATION.md, then memory /channel_private/scape-notes-doc.md in full. Run check_fresh.py <scape-notes-doc updated time> ranch (deck verified; beats book ranch pages come from the book thread, else use the notes locks).
 
 Eps 1-3 are FIRM (his words). Extend and fix only; change nothing he approved.
 Base: the live Act 1 build + the dungeon welds of 0.35.5 (Arena, Smell, Hearing must stay in the Dungeons list).
@@ -19,6 +19,6 @@ Then:
 - reviewer score at play zoom
 - CALIBRATION line
 - ship to Catalyst with the honest score (ship.py)
-- update PROGRESS.md NEXT = R2, and commit to forge (never main)
+- update PROGRESS.md NEXT = R2 (BRIEF-R2-valley-haven1.md), and commit to forge (never main)
 
 No dialogue shown in reports. Report: version, what changed, screenshot, score, time, one lesson.
