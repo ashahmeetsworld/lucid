@@ -8,7 +8,8 @@ Scale: his 9 = reviewer 7-8. Target: reviewer 7+ on the FIRST draft. Append one 
 | 24 Dec | Smell entrance + room 1 | 5-6 | his 5.5 / 6 "honest level" | zoomed in (R6); shrine outside vs cave inside (R7); walls lacked dimension | camera check; map-logic check; 3/4 dimension check |
 | 24 Dec | Hearing brief v1.0 | n/a | void | built on the crypt; mine locked 19 Dec (R8) | brief line 1 = locks from memory with dates; refs tagged PLACE vs CRAFT |
 | 24 Dec | Hearing mine entrance + room 1 | (not logged) | reviewer 6.6 / 6.2; HIS: entrance 7, room 6-6.5 ("so so dope"); he also lifted Smell entrance to 7 | flat shadow at the door; boards read broken-open not sealed; nothing says protect the Ranger; long black stretches; full-outline echoes made scribble | dark rooms show only shapes a player can name, checked in real-play frames |
-| 24 Dec | Round 5: Smell mini-bosses x6, great shadow x4 | 6-8 / 5.5-7.5 | reviewer 6.5-8 / 5.5-7.5; HIS: waiting | shadow drafts were heads and smiles (a body again); hall was brick, not mine; water read as vines | boss of the dark = part of the place (wall, room), judged in the flare view first |
+| 24 Dec | Round 5: Smell mini-bosses x6, great shadow x4 | 6-8 / 5.5-7.5 | reviewer 6.5-8 / 5.5-7.5; picks: thunderhead, hanging one | shadow drafts were heads and smiles (a body again); hall was brick, not mine; water read as vines | boss of the dark = part of the place (wall, room), judged in the flare view first |
+| 24 Dec | R1 ranch eps 1-3 (v0.36) | finish 6 / potential 8 | finish 6.5 / potential 8 (lamp 6.5/8, errands 6.5/7.5); last small fixes not re-scored; Ashah: not played yet | the lamp's payoff (put down after the loss) happens off screen; lamp state only worked from the jump menu, not in real play; too many reminders of the same errand | reach every story state by PLAYING into it, never only from its jump start; scan every stair head for passable width (under 8 px = a break); max two reminders per errand |
 
 Reviewer rule (24 Dec 4am, from his picks differing from our scores): score FINISH and POTENTIAL separately. He picks on potential + resonance (thunderhead over gulp, hanging one over seam).
 
@@ -19,3 +20,14 @@ Reviewer questions learned (ask every time):
 4. Is every lock on the board visible in the build?
 5. In the dark, can the player name every shape that shows?
 6. Would he say this is a 9? If unsure, it isn't: score 6.
+
+## Where the reviewer and Ashah differ (Ashah, 24 Dec 4:02am: "intersting how ur ratings and my picks differ" / "take notes")
+| Date | Reviewer's top | Ashah's pick | Ashah's words |
+|---|---|---|---|
+| 23 Dec | mourner, bloom, pufflings marked down | all three liked | "dope af", "i love this", "yeh i like it too" |
+| 24 Dec r4 | the choir 8 | the bell 7.5 (then both) | "THIS" / "AND THIS ARE SO PEAK" |
+| 24 Dec r5 Smell | keeper 8, censer 8 | the thunderhead 6.5, re-scored 7 | "with a level up to a 9 theyd all be amazing...so its really where the potential and the resonance is" |
+| 24 Dec r5 Hearing | the seam 7.5 | the hanging one 6 | "im laning C for sure" |
+- FACT: the reviewer's number has not predicted a pick in these rounds.
+- READING (not Ashah's words): the reviewer scores how finished and rule-safe a drawing is; Ashah picks the idea and the feeling. Both r5 picks are one strange thing hanging in the air over you, with a face you get at once.
+- CHANGE: options get two scores, IDEA (would you remember it, does it give the fight its shape, does it feel like the dungeon) and FINISH (how close the drawing is to done). Recommend from IDEA. FINISH only says how much lifting is left. Never drop or bury an option for low finish.

@@ -583,3 +583,12 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Picks: first Smell mini-boss = THE THUNDERHEAD "for now", the other five options stay available. Hearing boss = C THE HANGING ONE, with B (inside its mouth) as phase 2 and A as its arrival.
 - Lifted frames in games/scape/art/enemies/bosses-r5/: thunderhead-*.png (10 frames, adds an "empty, hit it now" beat) and hanging-*.png. Boards: thunderhead-lift.png, hanging-one-lift.png. Reviewer: thunderhead idea 7.5 / finish 7.5; hanging one idea 8.5 / finish 7; fixes after that not re-scored. Master sheet v0.8.
 - Learned: the reviewer's score has not predicted Ashah's picks. Changed: options are scored for IDEA and FINISH separately, and recommended from IDEA (scape/build/CALIBRATION.md in the project files).
+
+## 24 Dec 2026, 4:06am to 4:59am AEDT · Act 1 pass 1, round 1: the ranch, eps 1-3, v0.36 LIVE
+- New: Grandma's lamp ritual on days 1 to 3 (off the hook in the morning, his light at night, back on the hook before bed; after the loss he keeps it). Day 2 loaf for the scavenger and day 3 lamp oil + wick, both sending him to the haven (DRAFT).
+- Fixed: the stairs up to the haven had a 3-pixel gap at the top; the egg errand was unclear; the grocer, ute and shed needed exact contact; the walk home from the spirit wood was in daylight. The house, the dam fight and the night after it are unchanged.
+- Story-beat menu: 22 starts, two new. Saves, Continue and the Dungeons list (Arena, Smell, Hearing) checked.
+- Reviewer: finish 6 then 6.5, potential 8. Small fixes after that not rescored.
+- Tested with real keys in overlapping stretches, not one unbroken run; the last enemies in the spirit wood and at the dam were cleared by the test, not by keys. Day 1 from New Game was replayed on the shipped file. Nobody has listened to the sound.
+- Weak: putting the lamp down after the loss happens off screen; the lamp is hard to see in tall grass facing right.
+- Source: games/scape/demo/v0.36-src/ (kr1.js, weld.py, qa/). Next = round 2 (games/scape/build/BRIEF-R2-valley-haven1.md).

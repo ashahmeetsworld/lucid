@@ -285,3 +285,4 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Learn inside the run:** after each piece, change the next piece's brief/board before starting it.
 - **Fewer, better:** priority order with a cut-off; finish and ship the current piece, never start one that can't finish.
 - **Sources of truth carry an "up to date as of" date** (24 Dec, his red flag, all games): a registry lists each source and its as_of; the start gate runs a script that fails if any is older than the newest lock. A lock goes into its source the same session. (Scape: forge/games/scape/build/SOURCES.json + check_fresh.py.)
+- **Play INTO a story state, don't only jump to it** (24 Dec 2026, Scape v0.36): a test start sets every flag for you, so it hides states real play never reaches (the lamp after the loss worked from the menu and never appeared in play). Also scan every stair and gate for passable width: a 3-pixel gap looks open and plays as a wall.
