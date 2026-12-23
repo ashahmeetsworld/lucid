@@ -19,9 +19,11 @@
         "slot": "main"
       },
       "art": {
-        "cover": "forge/platform/art/scape-cover-menu-loop.webp",
-        "hero": "forge/platform/art/scape-hero-kw-night.webp",
-        "accent": "#7CF7FF"
+        "cover": "forge/platform/art/scape-cover-menu-loop-poster.jpg",
+        "hero": "forge/platform/art/scape-hero-kw-night-poster.jpg",
+        "accent": "#7CF7FF",
+        "hero_video": "forge/platform/art/scape-hero-kw-night.mp4",
+        "cover_video": "forge/platform/art/scape-cover-menu-loop.mp4"
       },
       "builds": [
         {
@@ -149,9 +151,11 @@
         "slot": "main"
       },
       "art": {
-        "cover": "forge/platform/art/ff-cover-v06c-calm.webp",
-        "hero": "forge/platform/art/ff-hero-v06c.webp",
-        "accent": "#FF6BD6"
+        "cover": "forge/platform/art/ff-cover-v06c-calm-poster.jpg",
+        "hero": "forge/platform/art/ff-hero-v06c-poster.jpg",
+        "accent": "#FF6BD6",
+        "hero_video": "forge/platform/art/ff-hero-v06c.mp4",
+        "cover_video": "forge/platform/art/ff-cover-v06c-calm.mp4"
       },
       "builds": [
         {
