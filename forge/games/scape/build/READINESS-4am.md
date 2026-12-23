@@ -35,7 +35,8 @@ His words: "do it in rounds, and ship frequently ... as much of whatever u got u
 
 PASS 1 (complete Act 1, in play order; ship after EACH round):
 - R1 · Ranch, eps 1-3. These are FIRM: only extend them or fix glitches. Ship.
-- R2 · Valley eps 1-2 + Haven 1 expansion (market district, koi, hall; residential district with the tree; roots through the wall). Ship.
+- (Episode numbers: ranch 1-3, valley 4-8, cliff 9-13, Kindlewick 14-19, port 20-21.)
+- R2 · Valley eps 1-2 (eps 4-5) + Haven 1 expansion (market district, koi, hall; residential district with the tree; roots through the wall). Ship.
 - R3 · Valley eps 3-5 (roots cut, refused at the gate as the land turns, hill slips). Ship.
 - R4 · Cliff eps 1-3 (up out of the valley, arrows run out + the rescue, his country). Ship.
 - R5 · Cliff eps 4-5 (the spill; the way into the mine). Ship. D2 itself is skipped through the jump menu until the dungeon round.
