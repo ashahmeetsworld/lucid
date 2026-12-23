@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.20
+# forge/SYNC.md · Lucid house facts for the game projects · v1.21
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -217,3 +217,9 @@ His words (21 Dec, website thread): find "good scenic moments that capture the w
 - Size: 2x game resolution or more, PNG. The ticket crops portrait from the centre, so keep the subject near the middle; a landscape frame is fine.
 - Save to forge/platform/art/scape-ticket-world/ with a one-line caption per file in forge/status/scape.md. Also, if possible, a clean HUD-off capture of the dungeon spirit moment (deck cap-spirits.jpg) and of the night spirits (dev log 2.0 a2-slip).
 - Scape stays UPCOMING: no "playable" or "out now" wording anywhere.
+
+## v1.21 (23 Dec 2026) · CATALYST ART: moving art ships as video, never animated WebP
+A new player's browser froze then crashed on Catalyst's Library. Cause: the animated WebP banners (Scape hero 289 frames at 1600x900, ~1.7 GB once decoded) ate 500-900 MB of memory. Catalyst now plays moving art as small looping MP4s over a still poster (the Library adds ~80 MB).
+- Done for you: `forge/platform/art/<name>.mp4` + `<name>-poster.jpg` made from your current WebPs; `catalog.json` art now = `hero`/`cover` (poster still) + `hero_video`/`cover_video` (MP4). Your WebPs stay where they are.
+- From now on: ship moving art as MP4 (H.264, muted, loops cleanly, even width and height, under ~3 MB) plus a JPG still of its first frame. Stills stay JPG/PNG/WebP (not animated).
+
