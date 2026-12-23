@@ -13,7 +13,7 @@ These files talk in A·M·W OS terms. Where one names an A·M·W OS path (`/mnt/
 | `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v1.14 | 22 Dec 2026 | standards/hard-rules-card-v1.0.md |
 | `worker-start-map.md` | How every job is briefed and started: the eight steps, which files, which crew, which checks | v1.26 | 22 Dec 2026 | standards/worker-start-map-v1.0.md |
 | `crew-deployment-map.md` | The crew pass and Quality gate: who reviews each kind of output, and how nothing reaches him until it passes | v1.9 | 22 Dec 2026 | standards/crew-deployment-map-v1.0.md |
-| `content-approval-standard.md` | The 8+ first-time bar for copy and design | v1.2 | 23 Dec 2026 | standards/content-approval-standard-v1.0.md |
+| `content-approval-standard.md` | The 8+ first-time bar for copy and design | v1.3 | 23 Dec 2026 | standards/content-approval-standard-v1.0.md |
 | `design-gates.md` | Start gate and end gate for every mock-up and visual build | v1.0 | 18 Dec 2026 | standards/design-v1.0/design-gates-v1.0.md |
 | `product-design-catalogue.md` | Why his product design works: read before the design start gate on any screen, app or UX | v1.0 | 17 Dec 2026 | standards/design-v1.0/product-design-catalogue-v1.0.md |
 | `slideshow-rules.md` | His source of truth for every slideshow, deck, dev log and slide-style carousel | v1.4 | 20 Dec 2026 | standards/slideshow-rules-v1.0.md |
@@ -27,6 +27,7 @@ The two `science/` files are generated, never edited by hand: `python3 /mnt/proj
 `science-library.md`, `science/` and `slideshow-rules.md` used to live in `forge/studio/`. They moved here on 19 Dec 2026 so there is one copy, not two.
 
 ## Change log
+- 23 Dec 2026 · content-approval-standard v1.3: section 6, Essence first (his 23 Dec): distil each thing's essence before presenting it, so people feel the value. (A·M·W OS, Operations · Knowledge)
 - 23 Dec 2026 · content-approval-standard v1.2 (v1.1 21 Dec): section 5, The pull, adds open and close loop copy checks and the voice mix line; and his 23 Dec rule that the Copywriter lifts his real phrases from the project threads into scripts, carousel lines and captions. In a game project: lift real player and team phrases the same way. (A·M·W OS, Operations · Knowledge)
 - 22 Dec 2026 · hard-rules-card v1.14, worker-start-map v1.26, crew-deployment-map v1.9: flags work as a feedback loop (his words: "its investigated and resovled at a root level, it doesnt close until the red flags for the same thing stop persisting"). A repeat gets one row: find the rule or habit that caused it, change or delete it (deleting first), watch 14 days, close, reopen if it returns. The ledger is no longer read before every reply; each piece's ask list holds his exact words and is reread after any compression. In a game project: keep one flag list in `forge/studio/`, run each repeat through this loop, and keep each piece's asks in his words. (A·M·W OS, Operations · Quality)
 - 21 Dec 2026 · hard-rules-card v1.13: every message that reports an update to a deliverable carries its live link in that same message (his FLAG: "i thought i made it a standing rule"). The report check now fails an update reply with no link. In a game project: every build, page or asset update you report carries its link. (A·M·W OS, Operations · Quality)

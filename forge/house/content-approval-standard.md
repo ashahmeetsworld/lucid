@@ -1,4 +1,4 @@
-# A·M·W content approval standard · v1.2 (23 Dec 2026; v1.1 21 Dec, v1.0 24 Nov 2026)
+# A·M·W content approval standard · v1.3 (23 Dec 2026; v1.2 23 Dec, v1.1 21 Dec, v1.0 24 Nov 2026)
 
 Learned from the December LinkedIn posters: 24 posters, 8 rounds, and his 1-10 copy scoring. This is what gets Ashah's approval the first time. Every creative seat reads it before making any poster, slide, carousel or cover.
 
@@ -62,7 +62,12 @@ His standard: long-form self-help copy at its best keeps you reading through hug
 CHECK before he sees copy: where is the open loop, where does it close, what question does the reader answer, what is the one named idea, and what does the reader do next? Missing any one = not 8+.
 The voice mix (his 21 Dec 4:39am): curious (light), cool (water), and a conviction word, still open (cosmos). Written simple and vivid. Playfulness mixed with sincerity.
 
+## 6. Essence first (v1.3, his 23 Dec 2026)
+A general marketing rule we abide by: distil the essence of each thing before presenting it (each part of the Session, each part of the anatomy, the Sprint's entry, any offer or idea). When the essence is presented clearly, in its function, purpose and feeling, people feel the value. Landing pages, content and copy all carry the essence, never the decoration around it. This is elegance through essence applied to communication.
+CHECK: can you say what this piece is for, why it matters and how it should feel, in one line each? If not, distil it first.
+
 ## Change log
+- v1.3 · 23 Dec 2026 · Section 6, Essence first (his 23 Dec: distil each thing's essence so people feel the value).
 - v1.2 · 23 Dec 2026 · His own words first: the Copywriter's process and gate also lift his real phrases from the project threads into scripts, carousel lines and captions (his 23 Dec).
 - v1.1 · 21 Dec 2026 · Section 5, The pull: open and close loop copy checks, plus the voice mix line (his 21 Dec).
 - v1.0 · 24 Nov 2026 · First version, from the December LinkedIn posters.
