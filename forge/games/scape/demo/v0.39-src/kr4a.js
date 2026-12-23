@@ -26,6 +26,9 @@ const IX39 = new Set(INTERACT.wild);                                            
 // ---- what stood on the old flat isn't here: its trees, its people, its prompts, its night things
 { const v0 = wlVisible; wlVisible = function (cx, cy) { const L = v0(cx, cy); if (cx > CL39.W || cy > CL39.H || !on39()) return L; return L.filter(o => o.x > 1610 || o.y > 1962); }; }
 { const b0 = wlBlock; wlBlock = function (x, y) { if (!(x < 1610 && y < 1950) || !on39()) return b0(x, y) || gate39(x, y); return !K39.walk.ok(x, y); }; }
+// the wooden stair at the north end of the valley: its whole width, and no stone on the top step
+{ const b1 = wlBlock; wlBlock = function (x, y) { if (x > 496 && x < 518 && y > 2050 && y < 2122 && on39()) return false; return b1(x, y); };
+  let done = false; const st = story13After; story13After = function (dt) { st(dt); if (done || typeof WL_READY === 'undefined' || !WL_READY) return; done = true; for (const o of WL_OBJ.slice()) if (/^rock/.test(o.s) && Math.abs(o.x - 505) < 14 && o.y > 2050 && o.y < 2125) { WL_OBJ.splice(WL_OBJ.indexOf(o), 1); const b = WL_BUCK.get((o.x >> 8) + ',' + (o.y >> 8)); if (b && b.includes(o)) b.splice(b.indexOf(o), 1); } }; }
 { const f0 = pk22Free; pk22Free = function (x, y) { if (!in39(x, y) || !on39()) return f0(x, y); return !wlBlock(x | 0, y | 0) && !wlBlock((x + 10) | 0, y | 0) && !wlBlock((x - 10) | 0, y | 0) && !wlBlock(x | 0, (y + 7) | 0); }; }
 for (const f of FOLK) if (f.scene === 'wild' && in39(f.x, f.y)) hush37(f, () => !on39());
 { const n0 = interactNear; interactNear = function () { if (scene !== 'wild' || !on39() || !in39(hero.x, hero.y)) return n0(); let best = null, bd = 1e9; for (const q of INTERACT.wild) { if (IX39.has(q) || (q.when && !q.when())) continue; const qx = typeof q.x === 'function' ? q.x() : q.x, qy = typeof q.y === 'function' ? q.y() : q.y, d = Math.hypot(hero.x - qx, (hero.y - qy) * 1.25); if (d < q.r && d < bd) { bd = d; best = q; } } return best; }; }
@@ -46,7 +49,7 @@ const k39Item = (name, x, y, a, b, t, o = {}) => { const I = K39.A[name], tall =
 // ---- the light on the ground and the dark round it. The lamp gets him through; it isn't bright enough for all of it
 const LT39 = [], DK39 = {c: null, s: null, k: 0};                                                // LT39: [x, y, radius, warmth] this frame, filled by the parts below
 const FIRE39 = [[880, 1730], [400, 1366], [1040, 1000], [700, 262], [904, 268]];                    // the three laid on the way up · the cliff folk's · the small one
-const fireSt39 = i => i >= 3 ? 'lit' : has4() ? (r4().fire || [])[i] || (i === 2 && (r4().s9 || 0) >= 6 ? 'lit' : '') : '';
+const fireSt39 = i => i >= 3 ? 'lit' : has4() ? (r4().fire || [])[i] || (i === 2 && (r4().s9 || 0) >= 3 ? 'lit' : '') : '';
 const LAN39 = CL39.deco.filter(d => d[0] === 'lant').map(d => [d[1], d[2] - 18]), DOOR39 = CL39.homes.filter(h => !h[2]), WIN39 = CL39.homes.filter(h => h[2]);
 const near39 = (x, y, r = 0) => { const [cx, cy] = K39.cam || [hero.x - W / 2, hero.y - H / 2]; return x > cx - 80 - r && x < cx + W + 80 + r && y > cy - 60 - r && y < cy + H + 110 + r; };
 function lights39(n) { LT39.length = 0; if (lamp1St() === 'hand' && !hero.down) LT39.push([hero.x, hero.y - 8, 82, 0]); else LT39.push([hero.x, hero.y - 8, 40, 0]);

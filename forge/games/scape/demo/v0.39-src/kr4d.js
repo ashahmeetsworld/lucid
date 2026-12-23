@@ -6,7 +6,7 @@
 // Ranger hasn't moved. That's all. The climb, the shuffling along, the bowl and the mushrooms are DRAFT fills.)
 // Saved in S17().r4: s11 (0 climbing · 1 they've gone quiet · 2 said to sit · 3 shown the spot · 4 slept), met{}, done11
 // ===============================================================================================================================
-const CB39 = [[CL39.st.climb[0], CL39.st.climb[4] + 24, CL39.st.climb[1] + 4], [CL39.st.climb[2], CL39.st.climb[3] - 14, CL39.st.climb[4] + 6]];   // [x, top, foot] of each climb
+const CB39 = [[CL39.st.climb[0], CL39.st.climb[4] + 38, CL39.st.climb[1] - 2], [CL39.st.climb[2], CL39.st.climb[3], CL39.st.climb[4] - 4]];   // [x, top, foot] of each climb
 const onHold39 = (x, y) => CB39.find(c => Math.abs(x - c[0]) < 12 && y > c[1] && y < c[2]);
 function climb39(dt) { const c = onHold39(hero.x, hero.y), y0 = X39.py; if (c && y0 != null && !cut && Math.abs(hero.y - y0) < 14) { hero.y = y0 + (hero.y - y0) * .52; hero.x += (c[0] - hero.x) * Math.min(1, dt * 6); hero.dir = 1; X39.hold = (X39.hold || 0) + Math.abs(hero.y - y0); if (X39.hold > 11) { X39.hold = 0; v17Audio('dust'); puff(hero.x + (Math.random() - .5) * 14, hero.y - 18, (Math.random() - .5) * 10, 16, 'rgba(180,150,130,A)', 0, 0, .6, 1); } } X39.py = hero.y;
   const R = pk22Ranger(); if (R) { const q = onHold39(R.x, R.y); if (q) { R.x += (q[0] - R.x) * Math.min(1, dt * 6); if (R.moving) R.dir = 1; } } }

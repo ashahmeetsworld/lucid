@@ -43,4 +43,9 @@ function draw39c(items_, a, b, t, n, cx, cy) { const r = r4(); if (!r.done9) ret
   if (ep10On() && seen10() && !pk22Ranger() && near39(CORN39[0], CORN39[1], 60)) { items_.push({x: RN39.x, y: RN39.y, hw: 9, hh: 34, keep39: 1, d: () => drawMember(RN39, a, b, t)}); for (const s of X39.mob || []) items_.push({x: s.x, y: s.y, hw: 14, hh: 34, keep39: 1, d: () => drawSpirit(s)}); } }
 function over39c(a, b, t, n, cx, cy) { if (X39.give39 > 0) { const R = pk22Ranger(); if (R) { const k = 1.1 - X39.give39; for (let i = 0; i < 3; i++) { const q = Math.min(1, Math.max(0, k * 2.4 - i * .3)), x = hero.x + (R.x - hero.x) * q, y = hero.y - 18 + (R.y - hero.y) * q - Math.sin(q * 3.14) * 12; if (q > 0 && q < 1) k39Draw('arrow3', x, y + 14, 'day', 'day', 0); } } } }
 { const sp0 = SPK.ranger; SPK.ranger = () => !pk22Ranger() && ep10On() ? [RN39.x, RN39.y, RN39.y - 33] : sp0(); }
-function quest10_39() { const s = r4().s10 || 0, n = r4().ar || 0; if (inFight10()) return X39.give ? 'Together.' : 'Get to him.'; if (PK22.cur) return 'Keep them off.'; return s === 1 ? 'He\'s out of arrows.' : s === 2 ? '' : n ? `Follow the arrows. (${n} in your hand)` : 'Follow the arrows.'; }
+function quest10_39() { const s = r4().s10 || 0, n = r4().ar || 0; if (inFight10()) return X39.give ? 'Together.' : 'Get to him.'; if (PK22.cur) return 'Keep them off.'; return s === 1 ? 'He\'s out of arrows.' : s === 2 ? 'It\'s quiet.' : n ? `Follow the arrows. (${n} in your hand)` : 'Follow the arrows.'; }
+
+// up here in the dark he has to read as a man, not a hole: a little of the lamp's light on him
+{ const dm = drawMember; drawMember = function (p, a, b, t) { dm(p, a, b, t); if (p.id !== 'ranger' || scene !== 'wild' || !LIVE39() || n39() < .3) return; const a0 = g.globalAlpha; g.globalAlpha = a0 * .42 * n39(); dm(p, 'gold', 'gold', 0); g.globalAlpha = a0; }; }
+// no scorekeeping while somebody's fighting for his life
+{ const s0 = say; say = function (text, dur) { if (PK22.cur && PK22.cur.r39 && /(is|are) calm\.$|^Ranger: /.test(text)) return; return s0(text, dur); }; }

@@ -53,6 +53,7 @@ V = [('wash0', 1010, hb(1010)+44), ('wash1', 640, hb(640)+22), ('cart', 780, hb(
 for n, x, y in V: put(n, x, y, True, {'wash0': 0, 'wash1': 0, 'cart': 14, 'crate': 10, 'crane': 5, 'lant': 3, 'pot': 9, 'log': 17, 'seat': 8}.get(n, 0))
 for n, x, y, r in [('log', 836, 1740, 17), ('log', 446, 1376, 17), ("seat", 1002, 1010, 8), ("seat", 1080, 1010, 8)]: put(n, x, y, True, r)
 for x, y in ((880,1730),(400,1366),(1040,1000),(700,262),(904,268)): placed.append((x, y, 14)); g[(y-8)//4:(y+3)//4, (x-13)//4:(x+13)//4+1] = False
+for k in ('s0', 's1', 's2', 's3'): X, t0, t1 = L.ST[k]; g[(t0-14)//4:(t1+14)//4, (X-18)//4:(X+18)//4+1] = True          # the whole width of every stair, head to foot
 seen = np.zeros_like(g); q = deque([(1950//4, 490//4)]); seen[q[0]] = True
 while q:
     j, i = q.popleft()
