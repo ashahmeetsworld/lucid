@@ -9,7 +9,7 @@
 // ===============================================================================================================================
 const K38 = {A: __KIT38_IDX__, C: {}, glow: null, ready: false, img: null, root: []};
 const X38 = {ph: '', t: 0, saw: 0, sawI: -1, carry: -1, put: [], lost: [], knock: 0, tree: 0, fence: 0, pan: null, follow: false, lift: 0, bee: 0, stand: false, half: 0, walk: new Map()};
-const reset38 = () => { Object.assign(X38, {ph: '', t: 0, saw: 0, sawI: -1, carry: -1, put: [], lost: [], knock: 0, tree: 0, fence: 0, pan: null, follow: false, lift: 0, bee: 0, stand: false, half: 0}); X38.walk.clear(); FR38.on = false; FR38.warm = false; air38.k = 0; hero.z = 0; };
+const reset38 = () => { Object.assign(X38, {ph: '', t: 0, saw: 0, sawI: -1, carry: -1, put: [], lost: [], knock: 0, tree: 0, fence: 0, pan: null, follow: false, lift: 0, bee: 0, stand: false, half: 0}); X38.walk.clear(); FR38.on = false; FR38.warm = false; air38.k = 0; hero.z = 0; if (cut && !story.dogFire) cut = null; };   // a save loaded in the middle of a scene drops the scene
 { const lg0 = loadGame; loadGame = function () { reset38(); if (typeof reset7_38 === 'function') reset7_38(); if (typeof reset8_38 === 'function') reset8_38(); return lg0.apply(this, arguments); }; }
 const CUT38 = ROOT38.map(R => rootAt38(R, R.cut).map(Math.round));
 function k38Init() { if (K38.ready || !K38.img || !WL_READY) return; const cv_ = im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); return c; };

@@ -28,7 +28,8 @@ const vn38 = (x, y, s, k) => { const u = x / s, v = y / s, i = Math.floor(u), j 
 // how far this spot has turned: 0..1.5 (the thresholds below give it hard, pixel-art edges)
 function q38(x, y) { const T = TURN38; if (x > T.x1 || y < T.y0) return 0; if (x > 540 && x < 1772 && y > 2140 && y < 2850) return 0;
   let q = 0; const n = (vn38(x, y, 74, 381) * .62 + vn38(x, y, 23, 382) * .3 + wlH(x >> 1, y >> 1, 383) * .08 - .5);
-  if (T.lv > 0) { const e = Math.min(1, (T.x1 - x) / 420) * Math.min(1, (y - T.y0) / 260), d = Math.hypot(x - T.ranch[0], (y - T.ranch[1]) * 1.15), g_ = Math.max(0, Math.min(1, (d - T.ranch[2]) / 130)); q = (T.lv * 1.25 + n * .95) * e * g_ - (1 - g_) * .3; }
+  if (T.lv > 0) { const e = Math.min(1, (T.x1 - x) / 420) * Math.min(1, (y - T.y0) / 260), d = Math.hypot(x - T.ranch[0], (y - T.ranch[1]) * 1.15), rd = Math.hypot(Math.max(0, 952 - x, x - 1432), Math.max(0, 3465 - y, y - 3765)), g_ = Math.max(0, Math.min(1, (d - T.ranch[2]) / 130, (rd - 16) / 90));   // the ranch keeps its green, and so does the ground just outside its fence
+    q = (T.lv * 1.25 + n * .95) * e * g_ - (1 - g_) * .3; }
   if (T.lv > 0) for (const [px, py, pr] of T.keep) { const d = Math.hypot(x - px, (y - py) * 1.3); if (d < pr * 1.5) q = Math.min(q, (d / pr - .8) * 1.6 + n * .5); }
   const c = cuts38(); for (let i = 0; i < c; i++) { const R = ROOT38[i], B = R.box; if (x < B[0] || x > B[2] || y < B[1] || y > B[3]) continue; const [d, at] = rootNear38(R, x, y); if (at < R.cut - 6) continue; q = Math.max(q, 1.35 - d / R.r * 1.1 + n * .7); }
   return q; }

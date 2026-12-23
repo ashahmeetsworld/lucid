@@ -9,6 +9,8 @@ if (D / 'art/kit38.png').exists():
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'
 assert h.count(MARK) == 1, h.count(MARK); assert 'kr3a.js' not in h
 h = h.replace(MARK, '\n' + m + MARK)
+# until round 4: the Arrow Tree and the camp under it stand on the hill behind the town, on the way out of the valley
+OLD = 'const TREE33 = {x: 2440, y: 3780};'; assert h.count(OLD) == 1; h = h.replace(OLD, 'const TREE33 = {x: 1010, y: 1958};')
 tag = re.findall(r'demo v[\d.]+</div>', h); assert len(tag) == 1, tag
 h = h.replace(tag[0], f'demo v{ver}</div>')
 pathlib.Path(out).write_text(h, encoding='utf-8'); print('ok', out, len(h))
