@@ -11,7 +11,7 @@ The ONE file every build run reads in full before anything else. It replaces "re
 3. `forge/studio/FLAGS.md` (every open red flag = a check in this run).
 4. The milestone's row in section 3 below: open EVERY reference file it names and look at it as a picture before drawing.
 5. `CALIBRATION.md` (this folder): the reviewer's scale and every past first-draft miss.
-6. FRESHNESS CHECK (his red flag 24 Dec 2:50am): take the [updated: ...] date from memory_read of scape-notes-doc.md and run `python3 /mnt/project-files/scape/build/check_fresh.py <that date>`. FAIL = update the stale source (beats book, deck, style standard, monster sheet) BEFORE a build uses it. A source that is being updated in another thread is used only for the parts it has already updated; the rest comes from the locks.
+6. FRESHNESS CHECK (his red flag 24 Dec 2:50am): take the [updated: ...] date from memory_read of scape-notes-doc.md and run `python3 /mnt/project-files/scape/build/check_fresh.py <that UTC time> <the piece's sections, e.g. d3 enemies>`. FAIL = update the stale source (beats book, deck, style standard, monster sheet) BEFORE a build uses it. The check is per section, so a stale Act 1 page doesn't block a Smell build. The thread that updates a section bumps its as_of (date AND time) in SOURCES.json. The reviewer spot-checks one lock against the page, because the check trusts the typed time.
 7. `PROGRESS.md` (this folder): where the last run stopped. Resume there; never redo a shipped piece.
 
 ## 2 · Sources map (what governs what)
@@ -67,7 +67,7 @@ HIS CALL (size card, 24 Dec 2:48am): "Keep all of Act 1 in the order". After M3,
 - Locks: K-zone parable/learns/principle (memory scape-notes-doc 23 Dec 11:35am-5:30pm); moths in the light; the Lantern Stage and dusk bell; the dome legend and star; welcomes everyone and sees no one.
 - PLACE refs: refs-all/kindlewick-his-13dec/ (his own pictures) + art/kindlewick-v4/ (the current look).
 
-**M7 · Episode gaps:** only where an episode's parable/learns/principle and A/B/moment are LOCKED in memory. Anything not locked = list it for him, don't invent it (co-create rule).
+**M7 · Episode gaps** (his call 24 Dec 2:52am: "as long as we have enough layers of complexity established ... u can easily fill the blanks"): fill gaps FROM the agreed layers (zone > arc > episode parable/learns/principle > A/B/moment; memory scape-notes-doc + the Act 1 episode-layer message of 24 Dec ~3am). Every filled piece is marked DRAFT in the report for him to judge. Never contradict a lock.
 ## 3b · From the full read of the beats book, deck and play notes (24 Dec 3:05am)
 Applies to all three pieces:
 - No lock-and-key walls. No quick-time events. The crew always follows (beats p9).
