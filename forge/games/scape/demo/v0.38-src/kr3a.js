@@ -54,16 +54,18 @@ const pink38 = (r, g_, b) => r > 120 && r > g_ * 1.18 && b > g_ * 1.02;
 // ---- the things that grow: three autumn copies of the sprite sheet (gold, orange, red), each graded for the four lights
 const ATL38 = {A: [], ok: false};
 const FOL38 = /^(oak|grass|bush|fern|willow|cherry17|rain20|reeds|btuft|wheat)/, TREE38 = /^(oak|willow|cherry17|rain20)/;
-function atl38Build() { if (ATL38.ok || !WL_READY) return; const D = WATL.day, w = D.width, h = D.height, src = D.getContext('2d').getImageData(0, 0, w, h), S_ = src.data, rects = []; for (const k in WL_IDX) if (FOL38.test(k)) rects.push([...WL_IDX[k].r, k]);
-  for (const r of [1, 3, 4]) { const o = new ImageData(w, h), d = o.data; for (const [rx, ry, rw, rh, k] of rects) { const ch = /^cherry/.test(k), M = RLUT38[r], tree = TREE38.test(k);
-      for (let y = ry; y < Math.min(h, ry + rh); y++) for (let x = rx; x < Math.min(w, rx + rw); x++) { const i = (y * w + x) * 4; if (!S_[i + 3]) continue; const R = S_[i], G = S_[i + 1], B = S_[i + 2]; d[i + 3] = S_[i + 3];
-        if (green38(R, G, B) || (ch && pink38(R, G, B)) || (tree && G > R * 1.05 && G >= B * .95)) { const L = Math.min(255, Math.round((.3 * R + .59 * G + .11 * B) * (ch ? .8 : 1.12))) * 3; d[i] = M[L]; d[i + 1] = M[L + 1]; d[i + 2] = M[L + 2]; } else { d[i] = R; d[i + 1] = G; d[i + 2] = B; } } }
+function atl38Build() { if (ATL38.ok || !WL_READY) return; const D = WATL.day, src = D.getContext('2d').getImageData(0, 0, D.width, D.height), S_ = src.data, dw = D.width;
+  // packed small, only what grows: a whole second set of full-size sheets made the game crawl
+  const L = Object.keys(WL_IDX).filter(k => FOL38.test(k)).sort((p, q) => WL_IDX[q].r[3] - WL_IDX[p].r[3]), aw = 768; let px = 0, py = 0, rh = 0; ATL38.I = {}; const at = {}; for (const k of L) { const [rx, ry, rw, rh_] = WL_IDX[k].r, id = rx + ',' + ry + ',' + rw + ',' + rh_; if (!at[id]) { if (px + rw + 1 > aw) { px = 0; py += rh + 1; rh = 0; } at[id] = [px, py]; px += rw + 1; rh = Math.max(rh, rh_); } ATL38.I[k] = {...WL_IDX[k], r: [at[id][0], at[id][1], rw, rh_]}; } const ah = py + rh + 1;
+  for (const r of [1, 3, 4]) { const o = new ImageData(aw, ah), d = o.data; for (const k of L) { const [rx, ry, rw, rh_] = WL_IDX[k].r, [nx, ny] = ATL38.I[k].r, ch = /^cherry/.test(k), M = RLUT38[r], tree = TREE38.test(k);
+      for (let y = 0; y < rh_; y++) for (let x = 0; x < rw; x++) { const i = ((y + ry) * dw + x + rx) * 4, j = ((y + ny) * aw + x + nx) * 4; if (!S_[i + 3]) continue; const R = S_[i], G = S_[i + 1], B = S_[i + 2]; d[j + 3] = S_[i + 3];
+        if (green38(R, G, B) || (ch && pink38(R, G, B)) || (tree && G > R * 1.05 && G >= B * .95)) { const L_ = Math.min(255, Math.round((.3 * R + .59 * G + .11 * B) * (ch ? .8 : 1.12))) * 3; d[j] = M[L_]; d[j + 1] = M[L_ + 1]; d[j + 2] = M[L_ + 2]; } else { d[j] = R; d[j + 1] = G; d[j + 2] = B; } } }
     const T = {}; for (const m of STATES) T[m] = toCanvas(wlGrade(o, m, true)); ATL38.A.push(T); }
   ATL38.ok = true; }
 const turned38 = o => { if (FR38.on) { const R = ROOT38[FR38.i], B = R.box; if (o.x > B[0] && o.x < B[2] && o.y > B[1] && o.y < B[3]) { if (o.fr38 !== FR38.i) { o.fr38 = FR38.i; const [d, at] = rootNear38(R, o.x, o.y); o.at38 = d < R.r * .92 && at >= R.cut - 6 ? at + d * .5 : 1e9; } if (o.at38 < FR38.f) return TREE38.test(o.s) ? 0 : 1; } }
   if (o.q38k !== TURN38.key) { o.q38k = TURN38.key; const tree = TREE38.test(o.s), h = wlH(o.x, o.y, 387), q = q38(o.x, o.y + (tree ? 6 : 0)); o.q38 = q <= .22 + (tree ? h * .55 : h * .2) ? -1 : tree ? (h < .4 ? 0 : h < .82 ? 1 : 2) : q > 1.02 ? 1 : 0; } return o.q38; };
 { const ws = wlSpr; wlSpr = function (o, a, b, t, alpha = 1) { if (!(TURN38.key || FR38.on) || !ATL38.ok || !o || !o.s || scene !== 'wild' || o.x > TURN38.x1 || o.y < TURN38.y0 || !FOL38.test(o.s)) return ws.apply(this, arguments);
-    const k = turned38(o); if (k < 0) return ws.apply(this, arguments); const w0 = WATL; WATL = ATL38.A[k]; try { return ws.apply(this, arguments); } finally { WATL = w0; } }; }
+    const k = turned38(o); if (k < 0) return ws.apply(this, arguments); const I = ATL38.I[o.s]; if (!I) return ws.apply(this, arguments); const p = o.P38 || (o.P38 = {...o, I}); const w0 = WATL; WATL = ATL38.A[k]; try { return ws.call(this, p, a, b, t, alpha); } finally { WATL = w0; } }; }
 function turnSync38() { const lv = turn38(), c = cuts38(), key = lv || c ? lv + '/' + c : ''; if (key === TURN38.key) return; TURN38.lv = lv; TURN38.key = key; if (key) atl38Build();
   for (const M of [WL_CDAY, WL_CC]) for (const k of [...M.keys()]) { const [i, j] = k.split(',').map(Number); if (i * 256 <= TURN38.x1 && j * 256 + 256 >= TURN38.y0) M.delete(k); } }
 // leaves on the air: a few a screen, always falling the same way
