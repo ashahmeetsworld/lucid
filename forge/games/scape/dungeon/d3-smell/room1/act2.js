@@ -1,0 +1,764 @@
+// ===== ported from Act 1 (demo v0.18 r19.js), adapted for the horde =====
+let PSTYLE = 1; const PDUR = [.24, .3, .5], PNAMES = ['Jab', 'Smear', 'Haymaker'];
+const PSEQ = [[[.08, 0], [.32, 1], [.55, 2], [1, 3]],                   // Jab: a blink of wind-up, straight out
+              [[.14, 0], [.36, 1], [.6, 2], [1, 3]],                    // Smear: the arc rides the extend frame
+              [[.1, 0], [.38, 4], [.68, 5], [1, 3]]];                   // Haymaker: long wind-up with the bigger twist, then the hook
+const lerp = (a, b, k) => a + (b - a) * k;
+function punchPose() {
+  const [dx, dy] = DIRV[hero.dir], mvName = hero.charge != null ? 'charge' : hero.move || 'jab1';
+  let f, fk = 0, sh = 'p', live = false, pt = hero.punch;
+  if (mvName === 'charge') { f = 4; }                                      // holding for the heavy: the Haymaker's big wind-up
+  else if (mvName === 'jab1') { const seq = PSEQ[PSTYLE]; let i = 0; while (i < seq.length - 1 && pt >= seq[i][0]) i++;
+    f = seq[i][1]; const t0 = i ? seq[i - 1][0] : 0; fk = (pt - t0) / (seq[i][0] - t0); live = f === 1 || f === 2 || f === 5; }
+  else { const seq = MOVES[mvName].seq; let i = 0; while (i < seq.length - 1 && pt >= seq[i][0]) i++;
+    const q = seq[i]; f = q[2]; sh = q[1]; live = !!q[3]; const t0 = i ? seq[i - 1][0] : 0; fk = (pt - t0) / (q[0] - t0); }
+  const CF = sh === 'm' ? MCF : PCF, hx = Math.round(hero.x), hy = Math.round(hero.y);
+  const m = CF.meta[hero.dir][f], mh = sh === 'p' && f === 5 ? PCF.meta[hero.dir][1] : m;   // the hook lands where the straight would
+  const P = {pt, f, fk, sh, mv: mvName, sx: hx + m[0], sy: hy + m[1], dfx: hx + (m[4] ?? m[2]), dfy: hy + (m[5] ?? m[3]), live, bx: 0, by: 0, tx: 0, ty: 0};
+  const n = Math.hypot(dx, dy * .8) || 1, reach = mvName === 'kick' ? 5 : mvName === 'heavy' ? 6 : 4;   // the blow reaches a little past the drawn knuckles
+  P.fx = hx + mh[2] + dx / n * reach; P.fy = hy + mh[3] + dy * .8 / n * reach;
+  P.ext = live ? 9 : (sh === 'p' && f === 3) ? 4 : 0;
+  return P;
+}
+// =====================================================================================================================
+// v0.9 · MOVES. Space / K is the attack button:
+//   tap, tap, tap   -> 3-hit combo: jab (the 7/8/9 style), jab with the other hand, kick finisher (2 pips on an OPEN spirit)
+//   during / just after a dodge -> dash-strike: a lunge punch that travels ~24px and hits anything along the way
+//   hold >= .45s, release -> heavy haymaker: big knockback, dazes; on a GUARDED spirit it is a safe "break" (no rage)
+// seq rows: [end of segment (0..1), sheet ('p' punch sheet | 'm' moves sheet), frame, live]
+// =====================================================================================================================
+const MOVES = {
+  jab1:  {dur: () => PDUR[PSTYLE], step: 3},
+  jab2:  {dur: () => .26, step: 3, seq: [[.14, 'p', 3, 0], [.6, 'm', 0, 1], [1, 'm', 1, 0]]},
+  kick:  {dur: () => .44, step: 3, stepK: .55, seq: [[.32, 'm', 2, 0], [.7, 'm', 3, 1], [1, 'm', 4, 0]]},
+  dash:  {dur: () => .3, step: 24, stepK: .7, seq: [[.7, 'm', 5, 1], [1, 'p', 3, 0]]},
+  heavy: {dur: () => .46, step: 4, seq: [[.14, 'p', 4, 0], [.62, 'p', 5, 1], [1, 'p', 3, 0]]},
+};
+const COMBO = ['jab1', 'jab2', 'kick'], COMBO_WIN = .35, CHARGE_T = .45, DASH_WIN = .15;
+const HEAVY = () => hero.move === 'heavy' || hero.move === 'kick' || (hero.move === 'jab1' && PSTYLE === 2);
+// soft lock: a new hit turns him toward the nearest spirit in reach (8 directions), else toward the held stick
+function softAim(ix, iy, reach) {
+  let best = null, bd = reach;
+  for (const s of spirits) { if (s.state === 'calm') continue; const d = Math.hypot(s.x - hero.x, (s.y - hero.y) * 1.2); if (d < bd) { bd = d; best = s; } }
+  if (best) { const vx = best.x - hero.x, vy = best.y - hero.y, a = Math.atan2(vy, vx), o = Math.round(a / (Math.PI / 4));
+    const v = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]][(o + 8) % 8]; hero.dir = DIRS[v[0] + ',' + v[1]]; return best; }
+  if (ix || iy) hero.dir = DIRS[ix + ',' + iy];
+  return null;
+}
+const moveLog = [];                                                                           // last moves thrown (QA hook)
+function startMove(m, ix = 0, iy = 0) {
+  moveLog.push(m); if (moveLog.length > 40) moveLog.shift();
+  hero.broke = false; hero.move = m; hero.punch = .0001; hero.hitDone = false; hero.wasLive = false; hero.charge = null; hero.atkBuf = 0; hero.stepped = 0; hero.dust = false;
+  hero.cp = slip.counterT > 0 ? slip.counterT : 0;
+  softAim(ix, iy, m === 'dash' ? 46 : m === 'heavy' ? 36 : 30);
+  if (m === 'dash') { hero.trail = []; hero.inv = Math.max(hero.inv, .16); for (let i = 0; i < 5; i++) { const [dx, dy] = DIRV[hero.dir]; puff(hero.x - dx * 4, hero.y, -dx * 30 + (Math.random() - .5) * 20, -dy * 16 - Math.random() * 6, 'rgba(206,190,150,A)', 0, 0, .4, 1); } }
+  if (m === 'heavy') { shakeT = Math.max(shakeT, .05); }
+}
+function attackStep(rdt, dt, ix, iy) {
+  const press = IN.tap || (IN.punch && !IN.was); IN.was = !!IN.punch; IN.tap = false;   // pTap: a tap shorter than a frame still counts
+  hero.comboT = Math.max(0, hero.comboT - dt); hero.dashOk = Math.max(0, hero.dashOk - rdt); hero.atkBuf = Math.max(0, hero.atkBuf - rdt);
+  if (press) { hero.held = 0; hero.atkBuf = .3; } else if (IN.punch) hero.held += dt;
+  if (mode !== 'play' || hero.down) { hero.charge = null; return; }
+  // dash-strike: a press during the dodge lunges out of it (once the hop is under way); just after it, straight away
+  if (hero.dodge) { if (press) { hero.dashQ = true; hero.atkBuf = 0; }
+    if (hero.dashQ && hero.dodge.t >= .14) { hero.dodge = null; hero.z = 0; hero.dashQ = false; startMove('dash', ix, iy); }
+    return; }
+  if (hero.dashQ) { hero.dashQ = false; startMove('dash', ix, iy); return; }
+  if (press && hero.dashOk > 0 && !hero.punch) { hero.dashOk = 0; startMove('dash', ix, iy); return; }
+  // charging the heavy
+  if (hero.charge != null) {
+    hero.charge += dt;
+    if (hero.held >= CHARGE_T && !hero.charged) { hero.charged = true; chargeReady(); }
+    if (!IN.punch) { const go_ = hero.charged; hero.charge = null; hero.charged = false; if (go_) startMove('heavy', ix, iy); else hero.combo = 0; }
+    return; }
+  if (hero.punch) {
+    if (hero.hold) return;                                                                  // posed by a test hook
+    const M = MOVES[hero.move], before = hero.punch;
+    hero.punch += dt / M.dur();
+    const sk = M.stepK || .4, k0 = Math.min(1, before / sk), k1 = Math.min(1, hero.punch / sk), [dx, dy] = DIRV[hero.dir], n = Math.hypot(dx, dy) || 1;
+    if (k1 > k0) { const d_ = M.step * (k1 - k0), nx = hero.x + dx / n * d_, ny = hero.y + dy / n * d_;   // the step into each hit (the dash: the lunge itself)
+      if (free(nx, ny)) { hero.x = nx; hero.y = ny; } else if (free(nx, hero.y)) hero.x = nx; else if (free(hero.x, ny)) hero.y = ny;
+      if (hero.move === 'dash') hero.trail.push([hero.x, hero.y, .2]); }
+    const P = punchPose();
+    if (P.live) hero.wasLive = true;
+    else if (hero.wasLive && !hero.hitDone && !hero.whiffed) { hero.whiffed = true; whoosh(P); }
+    if (hero.punch >= 1) {
+      const m = hero.move; hero.punch = 0; hero.hitDone = false; hero.cp = 0;
+      if (IN.punch && hero.held > .12 && (m === 'jab1' || m === 'jab2')) { hero.charge = 0; hero.charged = false; return; }   // still holding: wind up the heavy
+      if ((m === 'jab1' || m === 'jab2') && !hero.broke) { hero.combo = COMBO.indexOf(m) + 1; hero.comboT = COMBO_WIN; } else { hero.combo = 0; hero.comboT = 0; }
+      if (hero.atkBuf > 0 && hero.combo) { startMove(COMBO[hero.combo], ix, iy); }        // a press in the second half of the hit chains on at once
+    }
+    return; }
+  if (hero.atkBuf > 0 && !hero.dodge) { const i = hero.comboT > 0 ? hero.combo : 0; hero.comboT = 0; startMove(COMBO[i], ix, iy); }
+  else if (IN.punch && hero.held > .2 && hero.charge == null) { hero.charge = 0; hero.charged = false; }
+  if (hero.comboT <= 0 && !hero.punch) hero.combo = 0;
+}
+function chargeReady() {                                                                   // the heavy is ready: a small flash on the fist (r2: fist-sized, never over his body)
+  const P = punchPose(); fx.push({k: 'ring', x: P.dfx, y: P.dfy, r0: 1, r1: 4, t: 0, max: .18, col: '255,236,190', w: 1});
+  const [dx] = DIRV[hero.dir], bx = dx || 1;                                                    // two sparks flick off the fist AWAY from his body (never across his face)
+  for (const vy of [-9, 9]) fx.push({k: 'star', x: P.dfx, y: P.dfy, vx: -bx * 14, vy, t: 0, max: .18, col: '255,220,150'});
+}
+// charge: a warm glow building on the drawn-back fist, sparks drawn in, a little dust at his feet
+function chargeFx(P, under) {                                                                    // v0.9 r2: the glow sits on the FIST only (~6px), BEHIND his hand
+  const k = Math.min(1, hero.held / CHARGE_T), x = P.dfx, y = P.dfy;                                 // (drawn before the sprite, so his body and arm stay clean)
+  if (under) { if (Math.random() < .25 * k) puff(hero.x + (Math.random() - .5) * 10, hero.y, (Math.random() - .5) * 18, -Math.random() * 4, 'rgba(206,190,150,A)', 0, 0, .4, 1);
+    stepGlow(x, y, 3, 3, hero.charged ? '255,214,140' : '255,180,110', .35 + .35 * k + (hero.charged && Math.sin(anim * 30) > 0 ? .2 : 0));
+    const t = anim * 9; g.fillStyle = hero.charged ? '#fff6dc' : '#ffd8a0';                           // sparks drawn in toward the fist, also behind him
+    for (let i = 0; i < 3; i++) { const a = t + i * 2.1, r = 5 - 3 * ((anim * 3 + i / 3) % 1); g.fillRect(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r * .7), 1, 1); }
+    return; }
+  if (hero.charged && Math.sin(anim * 30) > 0) { g.fillStyle = '#fff6dc'; g.fillRect(Math.round(x), Math.round(y) - 1, 1, 1); }   // ready: a glint ON the knuckles
+}
+// a miss: a quick pale arc of air where the blow went
+function whoosh(P) {
+  const [dx, dy] = DIRV[hero.dir], big = hero.move === 'kick' || hero.move === 'heavy';
+  fx.push({k: 'arc', x: P.sx, y: P.sy, ex: P.fx, ey: P.fy, t: 0, max: big ? .2 : .14, s: (hero.move === 'jab2' ? -1 : 1) * (dy < 0 ? -1 : 1), big});
+}
+// the new moves' own effects (jab 1 keeps the 7/8/9 style effects)
+function moveSwoosh(P, hx, hy, dx, dy) {
+  g.save();
+  if (dy < 0) { g.beginPath(); g.rect(hx - 60, hy - 70, 120, 100); g.rect(hx - 8, hy - 29, 16, 17); g.clip('evenodd'); }   // facing away: nothing crosses his head
+  const k = P.live ? Math.max(0, 1 - P.fk * .9) : 0, mv = P.mv;
+  if (mv === 'jab2' && k > 0) {                                                                 // two short speed ticks, like the jab
+    if (dx === 0) impact(P, dy, k);
+    else { g.fillStyle = `rgba(255,240,206,${(.9 * k).toFixed(2)})`;                             // r2: toward / away from camera the ticks would ring the fist in white
+    const ux = dx || (dy > 0 ? .3 : .2), uy = dy * (dx ? .35 : 1), m = Math.hypot(ux, uy), vx = ux / m, vy = uy / m;
+    for (const s of [-1, 1]) g.fillRect(Math.round(P.dfx - vx * 4 - vy * s * 3), Math.round(P.dfy - vy * 4 + vx * s * 3), 2, 1); } }
+  if (mv === 'kick' && k > 0) kickWhoosh(P, dx, dy, k);                                         // v0.9 r2: from the boot, along the kick
+  if (mv === 'dash' && P.live) {                                                               // speed smear: long streaks streaming back from him
+    const n = Math.hypot(dx, dy) || 1, vx = dx / n, vy = dy / n, a = 1 - P.fk * .6;
+    for (let i = 0; i < 5; i++) { const o = (i - 2) * 3, L = 10 + ((i * 7) % 5) * 3, ox = hx - vy * o, oy = hy - 12 + vx * o * .8;
+      for (let q = 6; q < 6 + L; q++) { g.fillStyle = `rgba(255,236,200,${(a * (1 - (q - 6) / L) * .8).toFixed(2)})`; g.fillRect(Math.round(ox - vx * q), Math.round(oy - vy * q * .8), 1, 1); } }
+    if (dx === 0) impact(P, dy, a); }
+  if (mv === 'heavy') {
+    if (P.f === 5 && dx === 0) impact(P, dy, Math.max(0, 1 - Math.max(0, P.fk - .45) * 1.8));   // (the trail itself is drawn under the sprite: heavyTrail)
+    if (P.f === 5 && !hero.dust) { hero.dust = true; for (let i = 0; i < 8; i++) puff(hero.x - dx * 4 + (Math.random() - .5) * 8, hero.y, -dx * 26 + (Math.random() - .5) * 24, -Math.random() * 8, 'rgba(214,186,140,A)', 0, 0, .5, 1); } }
+  g.restore();
+}
+// v0.9 r2 kick whoosh: starts AT the boot and sweeps on in the kick's direction, 2px wide at the boot tapering to 1px,
+// with a slight curl to the open side (a warm leading edge, pale core), so it reads as the foot's own path, not a loose ribbon
+function kickWhoosh(P, dx, dy, a) {
+  if (a <= .02) return;
+  const n = Math.hypot(dx, dy * .8) || 1, vx = dx / n, vy = dy * .8 / n, side = dy === 0 ? 1 : dx === 0 ? 1 : -1, px = -vy * side, py = vx * side, L = 11, seen = new Set();
+  for (let q = 1; q <= L; q++) { const k = q / L, bend = Math.sin(k * Math.PI * .8) * 1.6, wdt = k < .5 ? 2 : 1, al = a * (1 - k * .75);
+    for (let w = 0; w < wdt; w++) { const x = Math.round(P.dfx + vx * q + px * (bend + w)), y = Math.round(P.dfy + vy * q + py * (bend + w)), key = x * 999 + y;
+      if (seen.has(key)) continue; seen.add(key);
+      g.fillStyle = w === 0 ? `rgba(255,236,196,${al.toFixed(2)})` : `rgba(214,138,72,${(al * .9).toFixed(2)})`; g.fillRect(x, y, 1, 1); } }
+}
+// Smear: a fat crescent in warm off-white swept around the shoulder and ending at the fist, for a couple of frames
+function smear(P, dx, dy, a) {
+  if (a <= .02) return;
+  const cx = dx === 0 ? hero.x + 1 : P.sx, cy = dx === 0 ? hero.y - 10 : P.sy;
+  const r = Math.max(7, Math.hypot(P.dfx - cx, P.dfy - cy)), th = Math.atan2(P.dfy - cy, P.dfx - cx);
+  const [ux, uy] = dy === 0 ? [0, 1] : dx === 0 ? [1, 0] : [0, 1];                                 // sweep on the open side (below / to his right)
+  const s = Math.cos(th + 1) * ux + Math.sin(th + 1) * uy > Math.cos(th - 1) * ux + Math.sin(th - 1) * uy ? 1 : -1;
+  const n = Math.ceil(r * 2.2), seen = new Set();
+  for (let i = 0; i <= n; i++) { const k = i / n, an = th + s * (1 - k) * 1.9, wdt = 1 + Math.round(k * 2.2);
+    for (let q = 0; q < wdt; q++) { const rr = r + 1 - q, x = Math.round(cx + Math.cos(an) * rr), y = Math.round(cy + Math.sin(an) * rr), key = x * 999 + y;
+      if (seen.has(key)) continue; seen.add(key);
+      g.fillStyle = q === 0 ? `rgba(214,138,72,${(a * .9).toFixed(2)})` : `rgba(255,232,186,${a.toFixed(2)})`; g.fillRect(x, y, 1, 1); } }
+}
+// v0.9 r3 heavy release: a tapered warm streak trailing BEHIND the fist (back along the punch, 3px at the knuckles -> 1px),
+// drawn under the sprite so his sleeve and fist always sit on top of it; two thin speed lines either side of the arm
+function heavyTrail(P, dx, dy, a) {
+  if (a <= .02 || dx === 0) return;                                                              // toward / away from camera: impact ticks instead
+  const n = Math.hypot(dx, dy * .8) || 1, vx = dx / n, vy = dy * .8 / n, px = -vy, py = vx, L = 13, seen = new Set();
+  for (let q = 2; q <= L; q++) { const k = q / L, wdt = k < .35 ? 3 : k < .7 ? 2 : 1, al = a * (1 - k * .8);
+    for (let w = 0; w < wdt; w++) { const o = w - (wdt - 1) / 2, x = Math.round(P.dfx - vx * q + px * o), y = Math.round(P.dfy - vy * q + py * o), key = x * 999 + y;
+      if (seen.has(key)) continue; seen.add(key);
+      g.fillStyle = Math.abs(o) < .6 ? `rgba(255,236,196,${al.toFixed(2)})` : `rgba(214,138,72,${(al * .9).toFixed(2)})`; g.fillRect(x, y, 1, 1); } }
+  g.fillStyle = `rgba(255,232,186,${(a * .8).toFixed(2)})`;
+  for (const o of [-4, 4]) for (let q = 4; q < 10; q++) g.fillRect(Math.round(P.dfx - vx * q + px * o), Math.round(P.dfy - vy * q + py * o), 1, 1);
+}
+// impact ticks around the fist for punches toward / away from the camera, where a straight line can't show the motion
+function impact(P, dy, k) { if (k <= 0) return;
+  g.fillStyle = `rgba(255,236,196,${(.95 * k).toFixed(2)})`; const ox = P.dfx, oy = P.dfy + (dy > 0 ? 0 : -1);
+  for (const [a, b] of [[1, -1], [1, 1], [-.4, dy]]) { g.fillRect(Math.round(ox + a * 5), oy + b * 5, 1, 1); g.fillRect(Math.round(ox + a * 6), oy + b * 6, 1, 1); }   // ticks on the open side only, never across his face
+  g.fillRect(ox + 6, oy, 2, 1); }
+function drawSwoosh(P, hx, hy, dx, dy) {
+  const f = P.f, k = f === 1 ? 1 : f === 2 ? Math.max(0, 1 - P.fk * 1.4) : f === 5 ? Math.max(0, 1 - Math.max(0, P.fk - .45) * 1.8) : 0;   // full on the hit, fading through the hold
+  if (k <= 0 && f !== 0) return;
+  g.save();
+  if (dy < 0) { g.beginPath(); g.rect(hx - 60, hy - 70, 120, 100); g.rect(hx - 8, hy - 29, 16, 17); g.clip('evenodd'); }   // facing away: no effect ever crosses his head
+  swooshFx(P, f, k, dx, dy); g.restore();
+}
+function swooshFx(P, f, k, dx, dy) {
+  if (k > 0 && dx === 0 && PSTYLE !== 1) impact(P, dy, k);
+  if (PSTYLE === 0) { if (k > 0) { g.fillStyle = `rgba(255,240,206,${(.9 * k).toFixed(2)})`;   // two short speed ticks
+      const ux = dx || (dy > 0 ? .3 : .2), uy = dy * (dx ? .35 : 1), m = Math.hypot(ux, uy), vx = ux / m, vy = uy / m;
+      for (const s of [-1, 1]) g.fillRect(Math.round(P.dfx - vx * 4 - vy * s * 3), Math.round(P.dfy - vy * 4 + vx * s * 3), 2, 1); } }
+  else if (PSTYLE === 1) smear(P, dx, dy, k);
+  else if (f === 5) { /* Haymaker release: heavyTrail, drawn under the sprite in drawHero */ }
+  else { if (k > 0) {                                                                            // (straight frames) heavy speed lines behind the fist
+      const r = Math.hypot(P.dfx - P.sx, P.dfy - P.sy) || 1, vx = (P.dfx - P.sx) / r, vy = (P.dfy - P.sy) / r;
+      g.fillStyle = `rgba(255,232,186,${(.85 * k).toFixed(2)})`;
+      for (const o of [-4, 4]) for (let q = 3; q < 9; q++) g.fillRect(Math.round(P.dfx - vx * q - vy * o), Math.round(P.dfy - vy * q + vx * o), 1, 1); } }
+  if (PSTYLE === 2) {                                                                             // Haymaker: dust from the planted foot
+    if ((f === 1 || f === 5) && !hero.dust) { hero.dust = true; for (let i = 0; i < 6; i++) puff(hero.x - dx * 4 + (Math.random() - .5) * 6, hero.y, -dx * 20 + (Math.random() - .5) * 20, -Math.random() * 8, 'rgba(214,186,140,A)'); }
+    if (f === 0) hero.dust = false; }
+}
+const parts = []; let shakeT = 0;
+function puff(x, y, vx, vy, col, z = 0, vz = 0, life = .5, sz = 1) { parts.push({x, y, z, vx, vy, vz, life, max: life, col, sz}); }
+function drawParts() { for (const p of parts) { const k = Math.min(1, p.life / p.max * 1.5);
+  if (p.fe !== undefined) { const x = Math.round(p.x), y = Math.round(p.y - p.z), tilt = Math.sin(p.fe) > 0 ? 1 : -1;      // feather: quill tip + vane, rocking
+    if (p.z > 0) { g.fillStyle = `rgba(30,18,28,${(.18 * k).toFixed(2)})`; g.fillRect(Math.round(p.x) - 1, Math.round(p.y) + 1, 3, 1); }
+    const px_ = [[-1, 0], [0, 0], [1, 0], [2 * tilt, -1]];                                   // a curved 4px feather, rocking left/right
+    g.fillStyle = `rgba(58,32,22,${(.55 * k).toFixed(2)})`; for (const [u, v] of px_) for (const [a2, b2] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) if (!px_.some(([u2, v2]) => u2 === u + a2 && v2 === v + b2)) g.fillRect(x + u + a2, y + v + b2, 1, 1);
+    g.fillStyle = p.col.replace('A', k.toFixed(2)); for (const [u, v] of px_) g.fillRect(x + u, y + v, 1, 1); continue; }
+  g.fillStyle = p.col.replace('A', k.toFixed(2)); g.fillRect(Math.round(p.x), Math.round(p.y - p.z), p.sz, p.sz); } }
+const half = rows => rows.map(r => r + r.slice(0, -1).split('').reverse().join(''));
+const SPIRIT_KINDS = {
+  pip: {name: 'Pip', hp: 4, r: 6, speed: 30, notice: 84, range: 42, keep: 24, wind: .5, recover: .8, cool: 1.1, attack: 'lunge', lunge: 175, float: 7,
+    grid: half(['....LL', '..LLWW', '.LWWWW', '.LWeWW', 'LWWeWW', 'LWWWWm', 'LWcWWW', '.LWWWW', '.LLWWW', '..MLLW', '...MLL', '....ML', '.....M']),
+    col: {W: '#ecfff4', L: '#a6f0cc', M: '#5ec4a6', O: '#1c4c48', e: '#0f2a2c', m: '#2a6a5a', a: '#a6f0cc'}, glow: [150, 255, 210]},
+  moss: {name: 'Moss', hp: 4, r: 7, speed: 22, notice: 104, range: 112, keep: 70, wind: .55, recover: .7, cool: 1.7, attack: 'orb', float: 5,
+    grid: half(['......a', '....LLL', '...LWWW', '..LWWWW', '..LWeWW', '..LWeWW', '..LWcWm', '...LWWW', 'L..LLWW', 'LL.LWWW', '.LLLWWW', '...LWWW', '...MLWW', '...ML..', '...M...']),
+    col: {W: '#f0ffe0', L: '#bcec9c', M: '#74c27a', O: '#1e4a30', e: '#14301c', m: '#3a6a3a', a: '#8ad86a'}, glow: [190, 255, 160]},
+  elder: {name: 'Elder', hp: 5, r: 9, speed: 15, notice: 92, range: 96, keep: 46, wind: .75, recover: 1.0, cool: 2.0, attack: 'fan', lunge: 120, float: 9,
+    grid: half(['a.a......', '.aa......', '..aa.LLLL', '...LLWWWW', '..LWWWWWW', '..LWWWWWW', '..LWeWWWW', '..LWeWWWW', '..LWcWWWm', '...LWWWWW', '..LLWWWWW', '.LWWWWWWW', 'LWWWWWWWW', 'LWWWWWWWW', '.LWWWWWWW', '.LWWWWWWW', '..MLWWLWW', '..M.MLM.L', '...M..M..']),
+    col: {W: '#f2f4ff', L: '#c0c8fa', M: '#8090e0', O: '#283066', e: '#1a1e40', m: '#4a5090', a: '#e8dcff'}, glow: [175, 195, 255]},
+};
+const CALM_COL = {W: '#fff8ec', L: '#ffdcc8', M: '#f2acbc', O: '#7a3e58', e: '#5a2a3a', m: '#c0607a', a: '#ffe8a0', c: '#ff9ab0'};
+// ---- A · CALM THE SPIRIT: a rule that belongs to an ENCOUNTER (this fight), not to spirits in general -------------------
+// steps = mood pips to clear; open/guard = seconds of each half of the mood rhythm.
+// A hit while OPEN calms it; what a hit while GUARDED does is the spirit type's `guardRule` (v0.9.1, see below).
+// v0.9: pips split in halves (unit = 2 per pip; s.steps counts halves): a jab chips half a pip, the kick finisher,
+// the dash-strike and the heavy a whole one (calm table), so a full combo clears two pips.
+// v0.9 (fairer openings): OPEN ~2x longer, GUARDED shorter; ONE spirit attacks at a time (the attack token), the others
+// hover at mid range; every attack has a clear >= minWind wind-up and a >= minRecover OPEN recover; dodging through or
+// past an attack (within overPx during the dodge) leaves that spirit OVEREXTENDED: dazed + OPEN for `overext` seconds.
+// The heavy: on OPEN 1 pip + big knockback + daze; on GUARDED a safe "break" (no rage, knockback, shorter daze) - in every rule.
+//
+// v0.9.1 · GUARD RULES. Each spirit TYPE picks what a (non-heavy) hit on it while GUARDED does: kinds[k].guardRule, falling
+// back to the encounter's guardRule. No rule can ever push its pips above the starting max.
+//   'bounce' : the blow deflects. No calm, no heal, no rage: a steel "clink" spark, the shell flashes, the hero is nudged
+//              back (deflectPush) and his combo string is broken. The starter spirits (Pip, Moss, Elder) use this.
+//   'refill' : the guard mends it: 1 lost pip comes back (refillUnits halves), never above its start. For tougher spirits.
+//   'rage'   : the v0.9 rule, kept for reference: rageUnits back (capped at its start) and its next attack winds up faster.
+// COMBO GRACE (all rules): once a combo opener / dash-strike / heavy lands while it is OPEN, the rest of that combo string
+// counts as OPEN on that spirit even if it guards mid-string (ends with the string or after graceT seconds).
+// GUARD WARNING: warnT seconds before an OPEN spirit guards, its corner brackets blink in 3x at half strength + a soft tick.
+// v0.9.1 rebalance: with no rage heals each spirit gets one more pip (7 / 9 / 10) so a decent run stays ~60s.
+const ENCOUNTERS = {
+  spiritWood: {rule: 'calm', unit: 2, calm: {jab1: 1, jab2: 1, kick: 2, dash: 2, heavy: 2}, soothePush: 22, kickPush: 80, heavyPush: 110,
+    guardRule: 'bounce', deflectPush: 90, refillUnits: 2, rageUnits: 2, rageWind: .8, rageCd: .25, graceT: .9, warnT: .5,
+    minWind: .5, minRecover: .9, shaken: 3.4, shy: .9, shyPx: 40, overext: 1.5, overPx: 10, heavyDaze: 1.2, breakDaze: 1.0, tokenGap: .8, hoverMin: 54,
+    kinds: {pip: {steps: 7, open: 2.5, guard: 1.0, guardRule: 'bounce'}, moss: {steps: 9, open: 2.9, guard: 1.2, guardRule: 'bounce'},   // steps in whole pips (x unit halves)
+      elder: {steps: 10, open: 3.2, guard: 1.4, guardRule: 'bounce'}}},
+};
+// v0.9.1 · tiny WebAudio blips (the page had no sound before): armed by the first key / tap, silent in the headless sim
+// and while sfx.muted. tick: three soft rising ticks across the guard warning; clink: a bright metallic deflect.
+const sfx = (() => { let ac = null, armed = false, mute = false;
+  const arm = () => { armed = true; }; addEventListener('keydown', arm, {once: true}); addEventListener('pointerdown', arm, {once: true});
+  const ctx = () => { if (mute || SIM || !armed || document.hidden) return null;
+    if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { ac = new A(); } catch (e) { mute = true; return null; } }
+    if (ac.state === 'suspended') ac.resume().catch(() => {}); return ac; };
+  const blip = (a, at, f0, f1, dur, type, vol) => { const t = a.currentTime + at, o = a.createOscillator(), v = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(vol, t + .005); v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(v); v.connect(a.destination); o.start(t); o.stop(t + dur + .02); };
+  return {
+    tick() { const a = ctx(); if (!a) return; [[0, 660], [.16, 790], [.32, 940]].forEach(([at, f]) => blip(a, at, f, f * 1.12, .05, 'sine', .035)); },
+    clink() { const a = ctx(); if (!a) return; blip(a, 0, 2350, 2150, .14, 'triangle', .06); blip(a, 0, 3520, 3300, .1, 'sine', .03); blip(a, .004, 1250, 1000, .04, 'square', .012); },
+    get muted() { return mute; }, set muted(v) { mute = !!v; } }; })();
+const guardRule = s => { const [E, C] = calmCfg(s); return (C && C.guardRule) || (E && E.guardRule) || 'bounce'; };
+const calmCfg = s => { const E = s.enc && ENCOUNTERS[s.enc]; return E && E.rule === 'calm' ? [E, s.C || E.kinds[s.kind]] : [null, null]; };
+function calmInit(s) { const [, C] = calmCfg(s); if (!C) return s;
+  const E = ENCOUNTERS[s.enc]; s.U = E.unit || 1; s.steps = s.start = C.steps * s.U; s.open = true; s.ph = C.open * (.35 + .3 * s.i); s.openK = 1; s.rflash = 0; s.soft = 0; s.rage = false; s.daze = 0; s.backT = 0; s.orbit = s.i % 2 ? 1 : -1; return s; }
+function hurtHero(fromX, fromY) {
+  if (hero.inv > 0 || hero.down) return;
+  hero.hearts = Math.max(0, hero.hearts - hitCost()); hero.inv = 1.0; hero.flash = .16; if (hero === units[lead]) shakeT = Math.max(shakeT, .16); stats.hurt++;   // 1s of blinking invulnerability
+  const d = Math.hypot(hero.x - fromX, hero.y - fromY) || 1, nf = hero.alt && hero.alt.on && hero.id === 'breaker';   // Beast mode: nothing makes him flinch
+  if (!nf) { hero.kx = (hero.x - fromX) / d * 150; hero.ky = (hero.y - fromY) / d * 110;
+  hero.punch = 0; hero.charge = null; hero.charged = false; hero.combo = 0; hero.comboT = 0; hero.dodge = null; hero.atk = null; hero.chg = null; }
+  for (let i = 0; i < 8; i++) puff(hero.x, hero.y - 12, (Math.random() - .5) * 70, (Math.random() - .5) * 40, 'rgba(255,240,230,A)', 0, 0, .45, 1);
+  if (hero.hearts === 0) { hero.down = 1; stats.deaths++; if (hero.alt) hero.alt.on = false; downed(hero); }
+}
+// dazed = OPEN, can't move or attack; stars over its head. Used by overextension and by the heavy.
+function daze(s, t) {
+  if (s.state === 'calm') return;
+  if (toks.delete(s)) tokCd = Math.max(tokCd, .3);
+  if (s.boss) t *= .4; const was = s.state === 'dazed' ? s.t : 0; s.state = 'dazed'; s.t = Math.max(was, t); s.dazeMax = s.t; s.open = true;
+}
+function overextend(s) {
+  if (s.state === 'calm' || s.state === 'dazed') return;
+  const [E] = calmCfg(s); stats.over++;
+  const dx = hero.x - s.x, dy = hero.y - s.y, d = Math.hypot(dx, dy) || 1;
+  if (s.atk !== 'lunge') { s.vx = dx / d * 70; s.vy = dy / d * 50; } else { s.vx *= .25; s.vy *= .25; }   // a shooter stumbles after its shot
+  daze(s, E ? E.overext : 1.5); if (hero === BOY) setMark(s, 'open', BOY);
+  fx.push({k: 'ring', x: s.x, y: s.y - s.z - 6, r0: 3, r1: 18, t: 0, max: .35, col: '255,244,200', w: 1});
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; fx.push({k: 'star', x: s.x, y: s.y - s.z - 6, vx: Math.cos(a) * 34, vy: Math.sin(a) * 22, t: 0, max: .4, col: '255,240,200'}); }
+}
+function spiritStep(dt) {
+  let hx = hero.x, hy = hero.y;
+  stats.t += dt; tokCd = Math.max(0, tokCd - dt);
+  for (const t of [...toks]) if (!spirits.includes(t) || !['windup', 'attack', 'recover'].includes(t.state)) { toks.delete(t); tokCd = Math.max(tokCd, tokGap()); }
+  for (const s of spirits) {
+    hero = targetFor(s); hx = hero.x; hy = hero.y;
+    if (s.state === 'rise') { s.t -= dt; s.bob += dt * 4; const k = 1 - Math.max(0, s.t) / .9; s.z = s.K.float * k - (s.rise ? 6 * (1 - k) : 0); s.ra = k;
+      if (s.t <= 0) { s.state = 'notice'; s.alert = .55; s.cd = .5 + Math.random(); s.ra = 1; } continue; }
+    const K = s.K, [E, C] = calmCfg(s); s.bob += dt * (s.state === 'calm' ? 3.2 : 4.4); s.flash = Math.max(0, s.flash - dt); s.t -= dt;
+    if (C) { s.rflash = Math.max(0, s.rflash - dt); s.soft = Math.max(0, s.soft - dt); s.dflash = Math.max(0, (s.dflash || 0) - dt); }
+    const dx = hx - s.x, dy = hy - s.y, dist = Math.hypot(dx, dy) || 1;
+    if (Math.abs(dx) > 2 && s.state !== 'attack' && s.state !== 'dazed') s.face = dx > 0 ? 1 : -1;
+    // mood drifts toward what the state wants (see note above)
+    const want = {idle: .35, notice: .7, windup: 1, attack: 1, recover: .6, hurt: .8, dazed: .4, calm: 0}[s.state];
+    s.mood += (Math.min(want, (C ? s.steps / s.start : s.hp / K.hp) + .2) - s.mood) * Math.min(1, dt * 1.5);
+    if (s.state === 'calm') {                                                          // horde: it drifts up, warms and fades where it was calmed
+      s.calmK = Math.min(1, s.calmK + dt * .8); s.z += (K.float + 16 - s.z) * Math.min(1, dt * 1.2);
+      if (s.calmT > 0) { s.calmT -= dt; if (s.calmT <= 0 && !s.orbOut) { s.orbOut = true; dropFrom(s); } }
+      s.fade = (s.fade || 0) + (s.calmK >= 1 ? dt : 0);
+      continue; }
+    s.vx *= Math.pow(.02, dt); s.vy *= Math.pow(.02, dt);
+    if (Math.abs(s.vx) + Math.abs(s.vy) > 1) moveSpirit(s, s.vx * dt, s.vy * dt);
+    const sp = K.speed * (.7 + .5 * s.mood) * dt;
+    const go = (tx, ty, k = 1) => { const ex = tx - s.x, ey = ty - s.y, e = Math.hypot(ex, ey); if (e > 1) moveSpirit(s, ex / e * sp * k, ey / e * sp * k); };
+    if (FREEZE) continue;
+    if (C) {                                                                          // the mood rhythm: OPEN <-> GUARDED
+      if (s.state === 'dazed') s.open = true;
+      else if (s.state === 'windup' || s.state === 'attack') { s.open = false; s.ph = .3; }
+      else if (s.state === 'recover') { s.open = true; s.ph = Math.max(s.ph, C.open * .5); }   // just after its attack: always OPEN
+      else if ((s.ph -= dt) <= 0) { s.open = !s.open; s.ph = (s.open ? C.open : C.guard) * (.85 + Math.random() * .3); }
+      // v0.9.1 guard warning: the last warnT of an OPEN spell (the brackets blink in, a soft rising tick)
+      const w_ = s.open && s.ph < E.warnT && (s.state === 'notice' || s.state === 'hurt' || s.state === 'idle');
+      if (w_ && !s.warn) { stats.warns++; if (s.state !== 'idle') sfx.tick(); }
+      s.warn = w_;
+      s.openK += ((s.open ? 1 : 0) - s.openK) * Math.min(1, dt * 9); }
+    s.backT = Math.max(0, (s.backT || 0) - dt);
+    switch (s.state) {
+      case 'idle':
+        if (s.t <= 0) { s.t = 1.6 + Math.random() * 2; s.tx = s.hx + (Math.random() - .5) * 50; s.ty = s.hy + (Math.random() - .5) * 30; }
+        go(s.tx, s.ty, .5);
+        if (!hero.down) { s.state = 'notice'; s.t = .55; s.alert = .55; s.cd = .6; }
+        break;
+      case 'notice': {                                                                 // engaged: the token holder closes in and strikes,
+        s.alert = Math.max(0, (s.alert || 0) - dt); s.cd -= dt * (.6 + .6 * s.mood);   // the others hover at mid range
+        const free_ = !E || toks.has(s) || (toks.size < maxToks() && tokCd <= 0), ready = free_ && s.cd <= 0;
+        const keep = Math.min(VH * .36, ready || !E ? K.keep : Math.max(K.keep, E.hoverMin));
+        if (s.alert <= 0) {
+          if (s.backT > 0) go(s.x - dx, s.y - dy, 1.15);                               // backing off after taking a hit
+          else if (E && s.open && !ready && dist < E.shyPx) go(s.x - dx, s.y - dy, E.shy);  // soft-glowing and not about to strike: it shies off (dash in to catch it)
+          else if (dist > keep + 10) go(hx, hy); else if (dist < keep - 8) go(s.x - dx, s.y - dy, .8);
+          else go(s.x - dy / dist * 20 * (s.orbit || 1), s.y + dx / dist * 20 * (s.orbit || 1), .5);   // circle round him a little
+        }
+        if (ready && s.alert <= 0 && s.backT <= 0 && dist < K.range && onScreen(s) && !hero.down) {
+          s.state = 'windup'; s.t = Math.max(E ? E.minWind : 0, K.wind * (s.rage && E ? E.rageWind : 1)); s.rage = false; s.aim = [hx, hy - 10]; if (E) toks.add(s); stats.attacks = (stats.attacks || 0) + 1; }
+        if (hero.down) { s.state = 'idle'; s.t = 0; }
+        break; }
+      case 'windup':
+        if (s.t > .12) s.aim = [hx, hy - 10];                                          // the aim locks just before it goes
+        if (s.t <= 0) { s.state = 'attack'; s.overDone = false;
+          const kind = K.attack === 'fan' ? (s.alt++ % 2 ? 'lunge' : 'fan') : K.attack; s.atk = kind;
+          const ax = s.aim[0] - s.x, ay = s.aim[1] + 10 - s.y, ad = Math.hypot(ax, ay) || 1;
+          if (kind === 'lunge') { s.t = .32; s.vx = ax / ad * K.lunge; s.vy = ay / ad * K.lunge; s.hit = false; s.minD = undefined; s.perfDone = false; }
+          else { s.t = .3; const n = kind === 'fan' ? (s.boss ? 7 : 3) : 1;
+            for (let k = 0; k < n; k++) { const an = Math.atan2(ay, ax) + (k - (n - 1) / 2) * (n > 3 ? .27 : .38);
+              shots.push({x: s.x, y: s.y, z: s.z + 6, vx: Math.cos(an) * 52, vy: Math.sin(an) * 52, life: 3.4, col: K.glow, from: s}); }
+            s.vx = -ax / ad * 40; s.vy = -ay / ad * 40; } }
+        break;
+      case 'attack':
+        if (s.atk === 'lunge') { moveSpirit(s, s.vx * dt, s.vy * dt);
+          const d_ = Math.hypot(hx - s.x, (hy - 6) - s.y), R_ = K.r + 7;
+          if (hero.dodge && !hero.down && d_ < R_ + (E ? E.overPx : 0) && !s.overDone) {            // dodged through / past it
+            s.overDone = s.hit = true; if (slip.on && !s.perfDone) { s.perfDone = true; perfectSlip(); }
+            if (E) { overextend(s); break; } }
+          if (!s.hit && d_ < R_ && hero.inv <= 0) { s.hit = true; hurtHero(s.x, s.y); }
+          else if (!s.hit) nearMiss(s, d_, R_, s.t <= 0); }
+        if (s.t <= 0) { s.state = 'recover'; s.t = Math.max(E ? E.minRecover : 0, K.recover); s.vx *= .2; s.vy *= .2; if (s.boss && ++s.sum % 3 === 0) summon(s); }
+        break;
+      case 'recover': if (s.t <= 0) { s.state = 'notice'; s.cd = K.cool * (1.4 - .6 * s.mood); s.alert = 0; } break;
+      case 'hurt': if (s.t <= 0) { s.state = 'notice'; s.cd = Math.max(s.cd, .9); s.alert = 0; s.backT = s.backAfter || .4; } break;
+      case 'dazed': s.vx *= Math.pow(.2, dt); s.vy *= Math.pow(.2, dt);
+        if (s.t <= 0) { s.state = 'notice'; s.cd = Math.max(s.cd, .7); s.alert = 0; s.backT = .5; if (C) { s.open = false; s.ph = s.shake_ ? E.shaken : C.guard * .7; s.shake_ = false; } }
+        break;
+    }
+  }
+  hero = BOY;
+  // the hero's hit lands on a spirit (the dash-strike hits anything along its path)
+  if (hero.punch && !hero.hitDone) { const P = punchPose();
+    if (P.live) { const big = hero.move === 'kick' || hero.move === 'heavy' ? 3 : hero.move === 'dash' ? 2 : 0;
+      for (const s of spirits) { if (s.state === 'calm') continue;
+        const d1 = Math.hypot(P.fx - s.x, P.fy - (s.y - s.z - 6)), d2 = Math.hypot(P.fx - s.x, P.fy - s.y), d3 = hero.move === 'dash' ? Math.hypot(hero.x - s.x, hero.y - s.y) - 3 : 99;
+        if (Math.min(d1, d2, d3) < s.K.r + 7 + big) { hero.hitDone = true; landOnSpirit(s, P); break; } } } }
+  // orbs fired by spirits: slow, glowing, fade out
+  for (let i = shots.length - 1; i >= 0; i--) { const o = shots[i]; o.life -= dt; o.x += o.vx * dt; o.y += o.vy * dt;
+    if (Math.random() < dt * 20) puff(o.x, o.y - o.z, (Math.random() - .5) * 6, (Math.random() - .5) * 6, `rgba(${o.col.join(',')},A)`, 0, 0, .35, 1);
+    for (const u of units) { if (u.down || o.life <= 0) continue; hero = u;
+    const od = Math.hypot(o.x - hero.x, o.y - hero.y), E = o.from && calmCfg(o.from)[0];
+    if (od < 7 + (E ? E.overPx : 0) && hero.dodge && !o.overDone && !hero.down) { o.overDone = true;           // dodged past its shot: it overreached
+      if (od < 7 && slip.on && !o.perfDone) { o.perfDone = true; perfectSlip(); }
+      if (E) overextend(o.from); }
+    if (od < 7 && hero.inv <= 0 && !hero.down) { hurtHero(o.x - o.vx * .1, o.y - o.vy * .1); o.life = 0; }
+    else if (!hero.down) nearMiss(o, od, 7, false);
+    }
+    hero = BOY;
+    if (o.life <= 0 || !walkable(o.x, o.y) && o.life < 3.2) { for (let k = 0; k < 5; k++) puff(o.x, o.y - o.z, (Math.random() - .5) * 30, (Math.random() - .5) * 20, `rgba(${o.col.join(',')},A)`, 0, 0, .4, 1); shots.splice(i, 1); } }
+  // dropped orbs and hearts: pop out, settle, get collected by walking over them
+  for (const o of orbs) { if (o.taken) continue; o.t += dt;
+    if (o.z > 0 || o.vz > 0) { o.x += (o.tx - o.x) * Math.min(1, dt * 3); o.y += (o.ty - o.y) * Math.min(1, dt * 3); o.vz -= 160 * dt; o.z = Math.max(0, o.z + o.vz * dt); if (o.z === 0 && o.vz < 0) o.vz = o.vz < -30 ? -o.vz * .35 : 0; }
+    const taker = o.t > .6 && units.find(u => !u.down && Math.hypot(o.x - u.x, o.y - u.y) < 10); if (taker) { o.taken = true; hero = taker;
+      if (o.kind === 'heart') { hero.hearts = Math.min(hero.hmax, hero.hearts + 1); if (hero === units[lead]) heartPulse = .6; stats.heartsPicked++; } else { orbCount++; hudPulse = .5; }
+      for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; puff(o.x, o.y - 5, Math.cos(a) * 50, Math.sin(a) * 30 - 10, k % 2 ? 'rgba(255,250,220,A)' : `rgba(${o.col.join(',')},A)`, 0, 0, .7, 1); } } }
+  hero = BOY;
+}
+// ---- B · DREAM SLIP: the hero's own skill (works in any fight scene). Each party member can get an entry in SKILLS. ----
+// v0.9: while held the world runs at `world` speed AND every spirit counts as OPEN (its guard dissolves into the dream).
+// The meter lasts ~3s (drain per real second); it refills mainly by landing calm hits (gainHit each, gainOn while
+// slipping) plus a slow trickle (refill). Perfect slip (an attack passing within perfectPx while slipping) is a bonus:
+// freeze-frame, counterWindow seconds to throw a counter worth counterSteps [late, quick] pips, and a refund.
+const dreamSlip = {id: 'dreamSlip', name: 'Dream slip', keys: ['KeyQ', 'KeyC'], hold: true, world: .35, self: .85, drain: .34, refill: .03, refillDelay: .6,
+  minStart: .2, perfectPx: 6, freeze: .16, counterWindow: 1, quick: .5, counterSteps: [2, 3], refund: .25, gainHit: .2, gainOn: .04, allOpen: true};
+const SKILLS = {hero: {slip: dreamSlip}};
+const slip = {cfg: SKILLS.hero.slip, on: false, lock: false, meter: 1, k: 0, idle: 0, shimmer: 0, flash: 0, counterT: 0, perfCd: 0, ghosts: [], ghostT: 0, gain: 0, gainFrom: 0};
+let hitstop = 0;
+const fx = [], hints = {};
+function gainSlip() {                                                                    // a calm hit feeds the dream: the meter visibly fills
+  const from = slip.meter; slip.meter = Math.min(1, slip.meter + (slip.on ? slip.cfg.gainOn : slip.cfg.gainHit));
+  if (slip.meter > from + .001) { slip.gain = .7; slip.gainFrom = Math.min(slip.gainFrom && slip.gain > 0 ? slip.gainFrom : from, from); }
+}
+const slipOpen = () => slip.cfg.allOpen && slip.k > .5;                                   // every spirit counts as OPEN in the dream
+function slipStep(rdt) {
+  const c = slip.cfg, can = mode === 'play' && !BOY.down && units[lead] === BOY;
+  if (!keys.slip) slip.lock = false;
+  if (slip.on && (!keys.slip || slip.meter <= 0 || !can)) {                           // snap back with a short shimmer
+    slip.on = false; slip.shimmer = .35; slip.idle = 0; if (slip.meter <= 0) slip.lock = true;
+    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; fx.push({k: 'star', x: hero.x + Math.cos(a) * 9, y: hero.y - 12 + Math.sin(a) * 7, vx: Math.cos(a) * 10, vy: Math.sin(a) * 6 - 6, t: 0, max: .45, col: '214,196,255'}); } }
+  else if (!slip.on && keys.slip && !slip.lock && can && slip.meter >= c.minStart) { slip.on = true; slip.ghostT = 0; stats.slips = (stats.slips || 0) + 1; }
+  if (slip.on) slip.meter = Math.max(0, slip.meter - c.drain * rdt);
+  else if ((slip.idle += rdt) > c.refillDelay) slip.meter = Math.min(1, slip.meter + c.refill * rdt);
+  slip.k += ((slip.on ? 1 : 0) - slip.k) * Math.min(1, rdt * (slip.on ? 8 : 14)); if (!slip.on && slip.k < .02) slip.k = 0;
+  slip.shimmer = Math.max(0, slip.shimmer - rdt); slip.flash = Math.max(0, slip.flash - rdt); slip.ghostT -= rdt; slip.perfCd = Math.max(0, slip.perfCd - rdt);
+  slip.gain = Math.max(0, slip.gain - rdt); if (slip.gain <= 0) slip.gainFrom = 0; heartPulse = Math.max(0, heartPulse - rdt);
+  for (const gh of slip.ghosts) gh.a -= rdt * .9; slip.ghosts = slip.ghosts.filter(gh => gh.a > 0);
+  if (hitstop > 0) { hitstop -= rdt; return [0, 0]; }                                  // freeze-frame
+  slip.counterT = Math.max(0, slip.counterT - rdt);
+  return [1 - (1 - c.world) * slip.k, 1 - (1 - c.self) * slip.k];
+}
+// an attack slid past him: track its closest pass; a pass within perfectPx while slipping is a PERFECT SLIP
+function nearMiss(o, d, R, ending) {
+  if (o.perfDone) return;
+  if (d < R) { o.perfDone = true; return; }                                             // went through him without a dodge
+  if (o.minD === undefined || d < o.minD) { o.minD = d; o.minSlip = slip.on; if (!ending) return; }
+  if (o.minSlip && slip.on && o.minD < R + slip.cfg.perfectPx && (d > o.minD + 1.5 || ending)) { o.perfDone = true; perfectSlip(); }
+}
+function perfectSlip() {
+  if (hero !== BOY || slip.perfCd > 0) return; const c = slip.cfg; slip.perfCd = .5; stats.perfect++;
+  hitstop = c.freeze; slip.counterT = c.counterWindow; slip.flash = .1; slip.meter = Math.min(1, slip.meter + c.refund); hero.inv = Math.max(hero.inv, .5);
+  fx.push({k: 'ring', x: hero.x, y: hero.y - 12, r0: 4, r1: 44, t: 0, max: .5, col: '214,196,255', w: 2}, {k: 'ring', x: hero.x, y: hero.y - 12, r0: 2, r1: 24, t: -.08, max: .4, col: '255,255,255', w: 1});
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; fx.push({k: 'star', x: hero.x, y: hero.y - 12, vx: Math.cos(a) * 46, vy: Math.sin(a) * 30, t: 0, max: .6, col: i % 2 ? '255,255,255' : '200,170,255'}); }
+}
+function chime(x, y, rgb, n = 7) {                                                       // soft, chime-like sparkle: no flash, no shake
+  fx.push({k: 'ring', x, y, r0: 3, r1: 15, t: 0, max: .4, col: '210,240,255', w: 1});
+  for (let i = 0; i < n; i++) fx.push({k: 'star', x: x + (Math.random() - .5) * 14, y: y + (Math.random() - .5) * 8, vx: (Math.random() - .5) * 8, vy: -10 - Math.random() * 10, t: -i * .05, max: .7 + Math.random() * .3, col: i % 3 === 0 ? '255,240,190' : i % 3 === 1 ? '220,245,255' : rgb.join(',')});
+}
+// hit sparks in the spirit's own colour, flung away from him; streaks + a white core on the contact point
+function sparks(s, x, y, n) {
+  const [dx, dy] = DIRV[hero.dir], base = Math.atan2(dy, dx), col = s.K.glow.join(',');
+  if (hero.move === 'dash') fx.push({k: 'burst', x, y, rays: 5, rot: base, t: 0, max: .2});   // v0.9 r3: the dash lands as a 5-ray burst with a warm core (a thin ring read as a letter "C")
+  else fx.push({k: 'ring', x, y, r0: 1, r1: 6 + n * .5, t: 0, max: .16, col: '255,255,255', w: 1});
+  for (let i = 0; i < n; i++) { const a = base + (Math.random() - .5) * 2.2, v = 50 + Math.random() * 70;
+    fx.push({k: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .7, t: 0, max: .18 + Math.random() * .16, col: i % 3 ? col : '255,255,255'}); }
+}
+// GUARDED, cracked by the heavy: its pale shell flies off in chips
+function breakFx(s, y) {
+  fx.push({k: 'ring', x: s.x, y, r0: 4, r1: 22, t: 0, max: .3, col: '226,232,246', w: 1});
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; fx.push({k: 'spark', x: s.x + Math.cos(a) * 6, y: y + Math.sin(a) * 6, vx: Math.cos(a) * 60, vy: Math.sin(a) * 40, t: 0, max: .35, col: i % 2 ? '226,232,246' : '255,255,255'}); }
+}
+// v0.9.1 deflect: the blow glances off the shell - steel sparks fan back toward the hero, a small pale ring, the shell flashes
+function clinkFx(s, x, y) {
+  const a0 = Math.atan2(hero.y - 10 - y, hero.x - x);
+  fx.push({k: 'ring', x, y, r0: 1, r1: 7, t: 0, max: .18, col: '220,236,255', w: 1});
+  for (let i = 0; i < 7; i++) { const a = a0 + (i - 3) * .32 + (Math.random() - .5) * .2, v = 70 + Math.random() * 50;
+    fx.push({k: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * .7, t: 0, max: .2 + Math.random() * .12, col: i % 2 ? '200,220,255' : '255,255,255'}); }
+  fx.push({k: 'star', x, y, vx: 0, vy: 0, t: 0, max: .14, col: '255,255,255'});
+  s.dflash = .22;
+}
+// v0.9.1 combo grace: hero.grace = {s, t} while a string that opened on an OPEN spirit is still going
+function graceStep(dt) { const G = hero.grace; if (!G) return; G.t -= dt;
+  if (G.t <= 0 || (!hero.punch && hero.comboT <= 0 && hero.atkBuf <= 0 && hero.charge == null && !hero.dashQ && !hero.dodge) || G.s.state === 'calm') hero.grace = null; }
+// a hit lands on a spirit: counter > encounter rule (OPEN soothes; GUARDED per guardRule; the heavy breaks a guard) > plain hit
+function landOnSpirit(s, P) {
+  const [E, C] = calmCfg(s), K = s.K, [ddx, ddy] = DIRV[hero.dir], m = Math.hypot(ddx, ddy) || 1, cy_ = s.y - s.z - 6, mv = hero.move;
+  const push = pw => { pw *= s.boss ? .15 : s.elite ? .6 : 1; s.vx = ddx / m * pw; s.vy = ddy / m * pw * .7; };
+  const heavy = mv === 'heavy', fin = mv === 'kick', open0 = C && (s.openK > .4 || s.state === 'dazed' || slipOpen());
+  const graced = C && !open0 && hero.grace && hero.grace.s === s && hero.grace.t > 0, open = open0 || graced;
+  const rule = C ? guardRule(s) : null, bounce = C && !open && !heavy && hero.cp <= 0 && rule === 'bounce';
+  let rage = false; stats.hits++; const why = graced ? 'grace' : slipOpen() && s.openK <= .4 ? 'slip' : s.state === 'dazed' ? 'dazed' : s.state === 'recover' ? 'recover' : s.openK > .4 ? 'open' : 'guarded';
+  stats['by_' + why] = (stats['by_' + why] || 0) + 1;
+  if (graced) stats.graced++;
+  if (C && open0 && hero.cp <= 0 && (mv === 'jab1' || mv === 'dash' || mv === 'heavy' || (mv === 'jab2' && !hero.grace))) hero.grace = {s, t: E.graceT};   // arm (or re-arm) the grace
+  // feel: a hitstop on every connect, sparks in its colour, a small shake on the finisher / heavy
+  const hx_ = P ? (P.fx + s.x) / 2 : s.x, hy_ = P ? (P.fy + cy_) / 2 : cy_;
+  if (bounce) { hitstop = Math.max(hitstop, .05); clinkFx(s, hx_, hy_); sfx.clink(); }
+  else { hitstop = Math.max(hitstop, heavy || fin ? .075 : .04); sparks(s, hx_, hy_, heavy || fin ? 14 : 8); }
+  if (heavy || fin) shakeT = Math.max(shakeT, heavy ? .2 : .14);
+  if (hero.cp > 0) {                                                                      // DREAM COUNTER: 2-3 steps, whatever its mood
+    const c = slip.cfg, n = hero.cp > c.counterWindow - c.quick ? c.counterSteps[1] : c.counterSteps[0];
+    hero.cp = 0; slip.counterT = 0; hitstop = .09; shakeT = Math.max(shakeT, .26); push(170);
+    if (C) { s.steps = Math.max(0, s.steps - n * s.U); s.open = false; s.openK = .3; s.ph = C.guard; } else s.hp -= n;
+    s.soft = .8; s.lastDrop = n * (s.U || 1); stats.calmHits++; gainSlip();
+    fx.push({k: 'ring', x: s.x, y: cy_, r0: 4, r1: 34, t: 0, max: .45, col: '230,214,255', w: 2}, {k: 'ring', x: s.x, y: cy_, r0: 2, r1: 20, t: -.06, max: .4, col: '255,255,255', w: 1});
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; fx.push({k: 'star', x: s.x, y: cy_, vx: Math.cos(a) * 60, vy: Math.sin(a) * 36, t: 0, max: .7, col: i % 2 ? '255,255,255' : '196,160,255'}); }
+    chime(s.x, cy_, K.glow, 5);
+  } else if (!C) {                                                                        // no encounter rule: the old hit
+    s.hp--; s.flash = .14; shakeT = Math.max(shakeT, HEAVY() ? .16 : .09); push(HEAVY() ? 190 : 140);
+    for (let i = 0; i < 9; i++) puff(s.x, s.y - s.z - 5, (Math.random() - .5) * 80, (Math.random() - .5) * 50, `rgba(${K.glow.join(',')},A)`, 0, 0, .5, 1);
+  } else if (heavy) {                                                                     // HEAVY: OPEN -> 1 pip + daze; GUARDED -> a break (no rage)
+    if (open) { s.steps = Math.max(0, s.steps - E.calm.heavy); s.soft = .7; s.lastDrop = E.calm.heavy; chime(s.x, cy_, K.glow); stats.calmHits++; gainSlip(); }
+    else { breakFx(s, cy_); stats.breaks++; s.flash = .1; }
+    push(E.heavyPush); if (open) s.shake_ = true; if (s.steps > 0) daze(s, open ? E.heavyDaze : E.breakDaze);
+  } else if (open) {                                                                      // OPEN: it calms a step (the kick: two)
+    const n = E.calm[mv] || 1; s.steps = Math.max(0, s.steps - n); s.soft = .7; s.lastDrop = n; chime(s.x, cy_, K.glow, fin ? 9 : 6); stats.calmHits++; gainSlip();
+    if (fin) { push(E.kickPush); s.shake_ = true; if (s.state !== 'dazed') { s.open = false; s.ph = E.shaken * (.85 + Math.random() * .3); } }   // the finisher sends it reeling: it backs off and stays shut a while
+    else push(E.soothePush);
+  } else if (bounce) {                                                                    // GUARDED, 'bounce': deflected - nothing changes on it
+    rage = true; stats.deflects++; hero.grace = null;
+    const dx_ = hero.x - s.x, dy_ = hero.y - s.y, d_ = Math.hypot(dx_, dy_) || 1; hero.kx = dx_ / d_ * E.deflectPush; hero.ky = dy_ / d_ * E.deflectPush * .75;
+    hero.combo = 0; hero.comboT = 0; hero.atkBuf = 0; hero.broke = true;                  // the string is broken: the next press starts a fresh combo
+  } else if (rule === 'refill') {                                                         // GUARDED, 'refill': one lost pip comes back (never past its start)
+    rage = true; stats.refills++; const was = s.steps; s.steps = Math.min(s.start, s.steps + E.refillUnits); s.lastRage = s.steps - was; s.rflash = .32; push(30);
+    fx.push({k: 'ring', x: s.x, y: cy_, r0: 3, r1: 18, t: 0, max: .3, col: '255,60,90', w: 1});
+    for (let i = 0; i < 8; i++) puff(s.x, cy_, (Math.random() - .5) * 80, (Math.random() - .5) * 50, i % 2 ? 'rgba(255,70,100,A)' : 'rgba(255,170,120,A)', 0, 0, .45, 1);
+  } else {                                                                                // GUARDED, 'rage' (v0.9, reference): it RAGES
+    rage = true; stats.rages++; s.steps = Math.min(s.start, s.steps + E.rageUnits); s.lastRage = E.rageUnits; s.rflash = .32; s.rage = true; s.mood = Math.min(1, s.mood + .3); s.ph = Math.max(s.ph, .6);
+    shakeT = Math.max(shakeT, .12); push(30);
+    fx.push({k: 'ring', x: s.x, y: cy_, r0: 3, r1: 18, t: 0, max: .3, col: '255,60,90', w: 1});
+    for (let i = 0; i < 10; i++) puff(s.x, cy_, (Math.random() - .5) * 90, (Math.random() - .5) * 60, i % 2 ? 'rgba(255,70,100,A)' : 'rgba(255,170,120,A)', 0, 0, .45, 1);
+    if (s.state === 'idle' || s.state === 'notice' || s.state === 'hurt') { s.state = 'notice'; s.alert = 0; s.cd = Math.min(s.cd > 0 ? s.cd : 9, E.rageCd); }
+  }
+  if (C ? s.steps <= 0 : s.hp <= 0) { s.state = 'calm'; s.calmT = .7; shakeT = Math.max(shakeT, .22); stats.calmed++; toks.delete(s);
+    for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2; puff(s.x, s.y - s.z - 5, Math.cos(a) * 70, Math.sin(a) * 40, i % 2 ? 'rgba(255,236,200,A)' : 'rgba(255,190,210,A)', 0, 0, .9, 1); } }
+  else if (!rage && !heavy && s.state !== 'dazed') { s.state = 'hurt'; s.t = fin ? .4 : .5; s.backAfter = fin || mv === 'dash' ? .7 : .35; }
+}
+function fxStep(rdt) { for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; f.t += rdt; if (f.t >= f.max) { fx.splice(i, 1); continue; }
+  if ((f.k === 'star' || f.k === 'spark') && f.t > 0) { f.px = f.x; f.py = f.y; f.x += f.vx * rdt; f.y += f.vy * rdt; f.vx *= Math.pow(f.k === 'spark' ? .02 : .1, rdt); f.vy *= Math.pow(f.k === 'spark' ? .02 : .3, rdt); } } }
+function drawFx(gnd = false) {                                                                   // gnd: only the rings that lie on the ground (drawn under him)
+  for (const f of fx) { if (f.t < 0 || !!f.gnd !== gnd) continue; const q = f.t / f.max, al = 1 - q;
+    if (f.k === 'ring') { const r = f.r0 + (f.r1 - f.r0) * (1 - (1 - q) ** 3), n = Math.ceil(Math.PI * 2 * r);
+      g.fillStyle = `rgba(${f.col},${(al * .9).toFixed(2)})`;
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; g.fillRect(Math.round(f.x + Math.cos(a) * r), Math.round(f.y + Math.sin(a) * r * (f.sq || .72)), f.w, f.w); } }
+    else if (f.k === 'burst') {                                                                // impact burst: short thick rays round a warm core
+      const x = Math.round(f.x), y = Math.round(f.y), L = 3 + Math.round(3 * Math.min(1, q * 2.5));
+      for (let i = 0; i < f.rays; i++) { const an = f.rot + i / f.rays * Math.PI * 2, cx = Math.cos(an), cy = Math.sin(an) * .8;
+        for (let r = 2; r <= L; r++) { g.fillStyle = r === L ? `rgba(255,150,60,${(al * .9).toFixed(2)})` : `rgba(255,240,200,${al.toFixed(2)})`; g.fillRect(Math.round(x + cx * r), Math.round(y + cy * r), 1, 1); } }
+      g.fillStyle = `rgba(255,176,80,${al.toFixed(2)})`; g.fillRect(x - 1, y - 1, 3, 3);
+      g.fillStyle = `rgba(255,248,224,${al.toFixed(2)})`; g.fillRect(x, y - 1, 1, 3); g.fillRect(x - 1, y, 3, 1); }
+    else if (f.k === 'spark') {                                                                // a hit spark: a short streak along its flight, bright head
+      const n = Math.hypot(f.vx, f.vy) || 1, L = Math.min(4, 1 + n / 40), x = f.x, y = f.y;
+      g.fillStyle = `rgba(${f.col},${(al * .55).toFixed(2)})`; for (let q = 1; q <= L; q++) g.fillRect(Math.round(x - f.vx / n * q), Math.round(y - f.vy / n * q), 1, 1);
+      g.fillStyle = `rgba(${f.col},${al.toFixed(2)})`; g.fillRect(Math.round(x), Math.round(y), 1, 1); }
+    else if (f.k === 'arc') {                                                                  // a whiff: a thin pale crescent of air, from the shoulder past the blow
+      const cx = f.x, cy = f.y, r = Math.max(6, Math.hypot(f.ex - cx, f.ey - cy)), th = Math.atan2(f.ey - cy, f.ex - cx), n = Math.ceil(r * 2);
+      for (let i = 0; i <= n; i++) { const k = i / n, an = th + f.s * (k - .5) * (f.big ? 2.2 : 1.5), a2 = al * (1 - Math.abs(k - .6) * 1.3); if (a2 <= .02) continue;
+        g.fillStyle = `rgba(240,236,226,${(a2 * .75).toFixed(2)})`; g.fillRect(Math.round(cx + Math.cos(an) * (r + 1)), Math.round(cy + Math.sin(an) * (r + 1) * .8), 1, 1);
+        if (f.big && k > .3) g.fillRect(Math.round(cx + Math.cos(an) * r), Math.round(cy + Math.sin(an) * r * .8), 1, 1); } }
+    else { const x = Math.round(f.x), y = Math.round(f.y), tw = Math.sin(f.t * 22 + f.x) > -.2;
+      g.fillStyle = `rgba(${f.col},${al.toFixed(2)})`; g.fillRect(x, y, 1, 1);
+      if (tw && al > .3) { g.fillRect(x - 1, y, 1, 1); g.fillRect(x + 1, y, 1, 1); g.fillRect(x, y - 1, 1, 1); g.fillRect(x, y + 1, 1, 1); g.fillStyle = `rgba(255,255,255,${al.toFixed(2)})`; g.fillRect(x, y, 1, 1); } } }
+}
+// GUARDED: a pale hard shell round it: four corner brackets (dark-backed, pale face), snapping in 1px now and then
+// v0.9.1: mode 'warn' = the half-strength blink before it guards; s.dflash > 0 = a deflect: the shell pops out 1px, white
+function drawAura(s, bx, by, bw, bh, hot0, mode) {
+  if (hot0 <= .5 && mode !== 'warn') return;                                                     // same switch point as the pips' colour
+  const df = s.dflash > 0 && mode !== 'warn', p = df ? -1 : Math.sin(anim * 5 + s.i * 1.3) > .7 ? 1 : 0, x0 = bx - 3 + p, y0 = by - 3 + p, x1 = bx + bw + 2 - p, y1 = by + bh + 1 - p, L = 3;
+  const dk = slip.k, hot = hot0 * (1 - dk);                                                     // v0.9: in the dream the shell dissolves into violet motes
+  if (dk > .02) for (const [cx, cy, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) for (let k = 0; k <= L; k++) for (const [qx, qy] of [[cx + sx * k, cy], [cx, cy + sy * k]]) {
+    const r = Math.sin(qx * 12.9898 + qy * 78.233 + s.i) * 43758.5453, fr = r - Math.floor(r), lift = Math.round(dk * (2 + fr * 6)), dr = Math.round((fr - .5) * dk * 4);
+    g.fillStyle = `rgba(206,186,255,${(dk * (1 - dk * .6) * (fr > .3 ? .9 : .5)).toFixed(2)})`; g.fillRect(qx + dr, qy - lift, 1, 1); }
+  if (hot <= .05) return;
+  for (const [cx, cy, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) {
+    g.fillStyle = `rgba(14,16,30,${(.85 * hot).toFixed(2)})`;                                       // dark backing so it reads on any ground
+    g.fillRect(Math.min(cx, cx + sx * L) - (sx < 0 ? 0 : 0), cy - sy, L + 1, 1); g.fillRect(cx - sx, Math.min(cy, cy + sy * L), 1, L + 1);
+    g.fillStyle = df ? '#ffffff' : `rgba(226,232,246,${hot.toFixed(2)})`;
+    for (let k = 0; k <= L; k++) { g.fillRect(cx + sx * k, cy, 1, 1); g.fillRect(cx, cy + sy * k, 1, 1); }
+    g.fillStyle = `rgba(255,255,255,${hot.toFixed(2)})`; g.fillRect(cx, cy, 1, 1); }
+}
+// mood pips over its head (like the hearts HUD): filled = steps still to calm; cool when OPEN, hot when GUARDED, red past its start
+const openLook = s => Math.max(s.openK, s.state === 'dazed' ? 1 : 0, slip.cfg.allOpen ? slip.k : 0);   // how OPEN it reads (dazed and the dream count)
+// v0.9 r2: three proper 5px yellow five-point stars, dark-outlined, wheeling round above its head (the far ones dimmer)
+const DSTAR = ['..Y..', '..Y..', 'YYYYY', '.YYY.', '.Y.Y.'];
+function dazeStars(s, cx, y) {
+  const st = [];
+  for (let i = 0; i < 3; i++) { const a = anim * 4 + i * 2.094; st.push([Math.round(cx + Math.cos(a) * 8), Math.round(y + Math.sin(a) * 2), Math.sin(a)]); }
+  st.sort((p, q) => p[2] - q[2]);                                                                // far side first
+  for (const [x, yy, z] of st) { const x0 = x - 2, y0 = yy - 2, front = z > -.2;
+    g.fillStyle = '#2a1608';
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) if (DSTAR[r][c] === 'Y') for (const [u, v] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      const rr = r + v, cc = c + u; if (rr < 0 || rr > 4 || cc < 0 || cc > 4 || DSTAR[rr][cc] !== 'Y') g.fillRect(x0 + cc, y0 + rr, 1, 1); }
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) if (DSTAR[r][c] === 'Y') { g.fillStyle = front ? (r < 2 || (r === 2 && c === 2) ? '#fff6a8' : '#ffd23a') : (r < 3 ? '#d8b040' : '#a88024'); g.fillRect(x0 + c, y0 + r, 1, 1); } }
+}
+// v0.9 r2: each spirit's pips carry its own tint (o: OPEN fill, e: empty slot, g: glint) so three bars never read as one;
+// GUARDED stays the shared hot pink and rage the red, so the state still reads at a glance. Rows cap at 6 pips (the 7th+
+// wrap onto a 2nd row), and a bar that would sit over another spirit or bar stacks straight up (r3: never sideways).
+const PIPT = {boss: {o: '#d8c4ff', e: '#3a2c6e', g: '#ffffff'}, pip: {o: '#6ff0c4', e: '#1c4a44', g: '#eafff6'}, moss: {o: '#c6ec62', e: '#3a4a1e', g: '#f8ffe0'}, elder: {o: '#a4b0ff', e: '#30366e', g: '#f2f0ff'}};
+const PIP_ROW = 6, pipQ = [];                                                                  // pipQ: bars queued by drawSpirit, drawn over the world
+function spiritBox(t) { const G_ = t.K.grid, w = G_[0].length, h = G_.length, x = Math.round(t.x) - (w >> 1), y = Math.round(t.y - t.z) - h - 2; return [x, y, w, h + 3]; }
+function drawPips(s, cx, y, al, placed = []) {                                                                // v0.9: each pip is two halves (a jab chips one half)
+  const U = s.U || 1, pw = U > 1 ? 4 : 3, slots = Math.ceil(Math.max(s.start, s.steps) / U), op = openLook(s) > .5, st = Math.ceil(s.start / U);
+  const T = PIPT[s.kind] || PIPT.pip, per = Math.min(PIP_ROW, slots), rows = Math.ceil(slots / PIP_ROW), w = per * (pw + 1) + 1;
+  let top = y - (rows - 1) * 4, x0 = cx - (w >> 1);                                              // extra rows grow upward, away from its head
+  // v0.9 r3: the bar stays CENTRED on its own head, always (never side-stepped toward a neighbour). If it would sit on
+  // another spirit (its shell brackets included, 3px round the body) or on a bar already placed, it stacks straight UP.
+  const H = rows * 4 + 3, hitB = bt => spirits.some(t => { if (t === s || (t.state === 'calm' && t.calmK >= 1)) return false; const [bx, by, bw, bh] = spiritBox(t);
+      return x0 - 1 < bx + bw + 3 && x0 + w + 1 > bx - 3 && bt - 2 < by + bh + 2 && bt - 2 + H > by - 3; }),
+    hitP = bt => placed.some(([px, py, pw2, ph]) => x0 - 1 < px + pw2 && x0 + w + 1 > px && bt - 2 < py + ph && bt - 2 + H > py);
+  if (hitB(top) || hitP(top)) { let dy = 0; while (dy < 12 && (hitB(top - dy) || hitP(top - dy))) dy++;
+    if (dy >= 12) { dy = 0; while (dy < 14 && hitP(top - dy)) dy++; }                                // no spot clear of both: at least never on another bar
+    top -= dy; }
+  placed.push([x0, top - 2, w, H]);
+  g.globalAlpha = al; g.fillStyle = '#1a0f0a'; g.fillRect(x0, top - 1, w, rows * 4 + 1); g.fillRect(x0 + 1, top - 2, w - 2, rows * 4 + 3);
+  const body = rage => rage ? '#ff3048' : op ? T.o : '#ff5a80', glint = rage => rage ? '#ffb0b8' : op ? T.g : '#ffd0dc';
+  for (let i = 0; i < slots; i++) { const r = Math.floor(i / PIP_ROW), c = i % PIP_ROW, inRow = Math.min(PIP_ROW, slots - r * PIP_ROW);
+    const px = x0 + 1 + c * (pw + 1) + (((per - inRow) * (pw + 1)) >> 1), py = top + r * 4, rage = i >= st, have = Math.max(0, Math.min(U, s.steps - i * U));
+    g.fillStyle = T.e; g.fillRect(px, py, pw, 3);
+    if (have > 0) { const fw = have >= U ? pw : Math.round(pw * have / U); g.fillStyle = body(rage); g.fillRect(px, py, fw, 3); g.fillStyle = glint(rage); g.fillRect(px, py, 1, 1); }
+    if (s.soft > 0) { const lo = s.steps, hi = s.steps + (s.lastDrop || 1);                     // the part just calmed flashes white
+      for (let u = 0; u < U; u++) { const k = i * U + u; if (k >= lo && k < hi) { g.fillStyle = `rgba(255,255,255,${Math.min(1, s.soft * 2).toFixed(2)})`; g.fillRect(px + Math.round(u * pw / U), py, Math.round(pw / U), 3); } } } }
+  g.globalAlpha = 1;
+}
+// the slip meter: a violet bar on its own small keycap plate under the hearts, a crescent (dream) icon at its left
+const MOON = ['.oo.', 'oMo.', 'oM..', 'oMo.', '.oo.'];
+function drawSlipMeter(x, y) {
+  const pw = HMAX * 8 + 6 + 18, w = pw - 15, c = slip.cfg, f = Math.round(w * slip.meter), bx = x + 11, by = y + 3;
+  keyPlate(x, y, pw, 9);
+  const hot = slip.counterT > 0 || hero.cp > 0, blink = hot && Math.sin(performance.now() / 70) > 0;
+  MOON.forEach((r, j) => { for (let k = 0; k < 4; k++) { const ch = r[k]; if (ch === '.') continue;
+    g.fillStyle = ch === 'o' ? (blink ? '#ffffff' : '#c8b0ff') : (blink ? '#ffffff' : '#efe6ff'); g.fillRect(x + 4 + k, y + 2 + j, 1, 1); } });
+  g.fillStyle = '#080a14'; g.fillRect(bx - 1, by - 1, w + 2, 5); g.fillStyle = '#2c2a4a'; g.fillRect(bx, by, w, 3);
+  const live = slip.on ? .75 + .25 * Math.sin(performance.now() / 90) : 1;
+  g.fillStyle = slip.meter < c.minStart && !slip.on ? '#7a64a8' : `rgba(${slip.on ? '214,192,255' : '180,148,255'},${live.toFixed(2)})`; g.fillRect(bx, by, f, 3);
+  g.fillStyle = '#efe6ff'; g.fillRect(bx, by, f, 1);
+  if (slip.gain > 0) {                                                                             // v0.9: a calm hit just fed it: the new part flashes, a "+" pops
+    const g0 = Math.round(w * slip.gainFrom), bl = Math.floor(slip.gain * 14) % 2 === 0;
+    g.fillStyle = bl ? '#ffffff' : '#e6dcff'; g.fillRect(bx + g0, by - (bl ? 1 : 0), Math.max(1, f - g0), 3 + (bl ? 1 : 0));
+    const px = bx + f + 2, py = y - 1 - Math.round((.7 - slip.gain) * 6); g.fillStyle = '#080a14'; g.fillRect(px - 1, py, 5, 3); g.fillRect(px, py - 1, 3, 5);
+    g.fillStyle = '#ffffff'; g.fillRect(px, py + 1, 3, 1); g.fillRect(px + 1, py, 1, 3); }
+  if (hot) { g.fillStyle = '#ffffff'; g.fillRect(x + 9, y + 1, 1, 1); g.fillRect(x + 3, y + 7, 1, 1); }
+}
+// the dream layer: violet tint, soft vignette, drifting motes; shimmer on the way out; flash on a perfect slip
+const ghostPool = Array.from({length: 9}, () => { const c = document.createElement('canvas'); c.width = PCF.w; c.height = PCF.h; return c; }); let ghostI = 0;
+function snapGhost() {
+  if (!slip.on || slip.ghostT > 0 || hero.down) return; slip.ghostT = .07;
+  const c = ghostPool[ghostI++ % ghostPool.length], cg = c.getContext('2d');
+  const [sc, sox, soy] = heroSpr(); cg.globalCompositeOperation = 'source-over'; cg.clearRect(0, 0, c.width, c.height); cg.drawImage(sc, 0, 0);
+  cg.globalCompositeOperation = 'source-atop'; cg.fillStyle = 'rgba(176,140,255,.7)'; cg.fillRect(0, 0, c.width, c.height); cg.globalCompositeOperation = 'source-over';
+  slip.ghosts.push({c, ox: sox, oy: soy, x: Math.round(hero.x), y: Math.round(hero.y - (hero.z || 0)), a: .4}); if (slip.ghosts.length > 8) slip.ghosts.shift();
+}
+function drawGhosts() { for (const gh of slip.ghosts) { g.globalAlpha = Math.max(0, gh.a); g.drawImage(gh.c, gh.x - (gh.ox || 8), gh.y - (gh.oy || 27)); } g.globalAlpha = 1; }
+function counterGlow() { const p = performance.now() / 60;
+  stepGlow(hero.x, hero.y - 12, 16, 10, '190,150,255', .3 + .1 * Math.sin(p));
+  const [dx] = DIRV[hero.dir], fx_ = Math.round(hero.x + dx * 6), fy_ = Math.round(hero.y - 10);
+  g.fillStyle = Math.sin(p * 2) > 0 ? '#ffffff' : '#d4c0ff'; g.fillRect(fx_, fy_ - 1, 1, 3); g.fillRect(fx_ - 1, fy_, 3, 1); }
+
+// ---- drawing the spirits ------------------------------------------------------------------------------------------
+const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const mixc = (a, b, k) => { const A_ = hex(a), B_ = hex(b); return `rgb(${A_.map((v, i) => Math.round(v + (B_[i] - v) * k)).join(',')})`; };
+const spc = document.createElement('canvas'); spc.width = 64; spc.height = 64; const sg = spc.getContext('2d');
+function drawSpirit(s) {
+  const K = s.K, G_ = K.grid, w = G_[0].length, h = G_.length;
+  const wind = s.state === 'windup', shake = 0, leanDir = s.x >= hero.x ? 1 : -1;                  // wind-up: squash + lean back, away from him
+  const bob = Math.round(Math.sin(s.bob) * (s.state === 'calm' ? 2 : 1.5));
+  const lift = 0;
+  const ox = Math.round(s.x) - (w >> 1) + shake, oy = Math.round(s.y - s.z) - h + bob - lift;
+  // ground shadow: one flat tone, pixel ellipse, smaller and further below the higher it floats
+  const sk = Math.max(.45, 1 - (s.z + lift) / 40), srx = Math.round(3 * sk + K.r * .4), sry = Math.max(1, Math.round(2 * sk)), sx0 = Math.round(s.x) + (s.z > 6 ? 1 : 0), sy0 = Math.round(s.y) + 1;
+  g.fillStyle = 'rgba(4,8,10,.42)';
+  for (let j = -sry; j <= sry; j++) { const hw = Math.round(srx * Math.sqrt(Math.max(0, 1 - (j / (sry + .5)) ** 2))); g.fillRect(sx0 - hw, sy0 + j, hw * 2 + 1, 1); }
+  const [, C] = calmCfg(s), live = C && s.state !== 'calm', ol = openLook(s), ok = live ? ol : 1, hot = live ? 1 - ol : 0, hotShell = live ? 1 - Math.max(s.openK, s.state === 'dazed' ? 1 : 0) : 0;
+  let gc = s.calmK > 0 ? K.glow.map((v, i) => Math.round(v + ([255, 214, 196][i] - v) * s.calmK * .4)) : K.glow;
+  if (live) gc = gc.map((v, i) => Math.round(v + ([185, 225, 255][i] - v) * ok * .7 + ([150, 160, 190][i] - v) * hot * .5));   // OPEN: soft cool, GUARDED: cooled, shelled
+  stepGlow(s.x, s.y + 1, 6 + K.r * .8, 2, gc.join(','), .07 + (wind ? .05 : 0));                            // its light on the ground
+  stepGlow(s.x, oy + h / 2, 5 + K.r, 4 + K.r * .8, gc.join(','), (wind ? .11 : .06) + (live && ok > .5 ? .05 * ok : 0) + (Math.sin(anim * 3 + s.i) > .3 ? .02 : 0));   // 2-ring halo (OPEN: a touch brighter)
+  const fl = s.flash > 0, cK = s.calmK * .35;                                                  // calm: keep its own hue, only warmed a touch
+  const col = ch => { if (fl) return ch === 'e' ? K.col.e : '#ffffff'; if (live && s.rflash > 0 && Math.floor(s.rflash * 20) % 2 === 0) return ch === 'e' ? '#3a0a14' : ch === 'O' ? '#5a0a1a' : '#ff5a6a'; const base = K.col[ch] || K.col.L;
+    if (ch === 'e' && wind) return '#ff3a5a';
+    if (ch === 'c') return s.calmK > 0 ? mixc(K.col.L, CALM_COL.c, s.calmK) : K.col.L;
+    return s.calmK > 0 ? mixc(base, CALM_COL[ch] || CALM_COL.L, cK) : base; };
+  const sway = (r) => r > h - 5 ? Math.round(Math.sin(anim * 5 + s.i + r * .5) * (r - (h - 5)) * .5) : 0;
+  const has = (x, y) => y >= 0 && y < h && x >= 0 && x < w && G_[y][x] !== '.';
+  // drawn 1:1 into a small buffer (2px margin), then blitted (squashed on the wind-up) with nearest-neighbour scaling
+  const M = 2, c = sg; c.clearRect(0, 0, 64, 64);
+  const outline = live && s.rflash > 0 ? '#ff2a4a' : s.elite && s.calmK <= 0 ? '#f2b45a' : s.calmK > 0 ? mixc(K.col.O, CALM_COL.O, cK) : K.col.O;
+  c.fillStyle = outline;                                                                      // outline stays on a hit flash too
+  const isOut = (x, y) => !has(x, y) && (has(x - 1, y) || has(x + 1, y) || has(x, y - 1) || has(x, y + 1));
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (isOut(x, y)) { c.globalAlpha = y > h - 4 ? .35 : hot > .5 || fl ? .95 : .8; c.fillRect(M + x + sway(y), M + y, 1, 1); }
+  if (wind && Math.sin(anim * 22) > -.2) {                                                    // wind-up: a 1px red outline, pulsing
+    c.fillStyle = '#ff2a4a'; c.globalAlpha = .9;
+    for (let y = -1; y <= h; y++) for (let x = -1; x <= w; x++) if (!has(x, y) && !isOut(x, y) && (isOut(x - 1, y) || isOut(x + 1, y) || isOut(x, y - 1) || isOut(x, y + 1)) && y < h - 3) c.fillRect(M + x + sway(y), M + y, 1, 1); }
+  const armsUp = wind && s.kind === 'moss';
+  const eyes = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let ch = G_[y][x]; if (ch === '.') continue;
+    if (s.kind === 'moss' && (y === 8 || y === 9 || y === 10) && (x < 3 || x > w - 4) && armsUp) continue;
+    if (ch === 'e' && !(G_[y + 1] && G_[y + 1][x] === 'e')) eyes.push([x, y]);
+    if (ch === 'e' && s.calmK > .5 && !fl) {                                                  // happy eyes: ^ ^
+      if (G_[y - 1] && G_[y - 1][x] === 'e') ch = 'W'; else { c.globalAlpha = 1; c.fillStyle = col('e'); c.fillRect(M + x, M + y, 1, 1); c.fillRect(M + x - 1, M + y + 1, 1, 1); c.fillRect(M + x + 1, M + y + 1, 1, 1); continue; } }
+    if (ch === 'e' && live && ok > .5 && !wind && !fl && G_[y + 1] && G_[y + 1][x] === 'e') ch = 'W';   // OPEN: relaxed, half-lidded eyes
+    if (ch === 'c' && s.calmK < .3) ch = 'W';
+    if (ch === 'W' && (x > w * .64 || y > h * .74)) ch = 'L'; else if (ch === 'L' && x > w * .78 && y > 2) ch = 'M';
+    if (fl && ch === 'e') { c.globalAlpha = 1; c.fillStyle = col('e'); c.fillRect(M + x + sway(y), M + y, 1, 1); continue; }
+    c.globalAlpha = y > h - 3 ? .55 : y > h - 5 ? .8 : .96; c.fillStyle = col(ch); c.fillRect(M + x + sway(y), M + y, 1, 1); }
+  if (armsUp) { c.globalAlpha = 1; c.fillStyle = col('L'); for (const sx of [0, w - 1]) for (let y = 3; y < 8; y++) c.fillRect(M + sx, M + y, 1, 1); }
+  if (s.calmK > .3 && !fl) { c.globalAlpha = Math.min(1, (s.calmK - .3) * 2); c.fillStyle = '#ff8aa8';   // calm: a blush under each eye
+    for (const [x, y] of eyes) { const d = x < w / 2 ? -1 : 1; c.fillRect(M + x + d, M + y + 2, 1, 1); c.fillRect(M + x + d * 2, M + y + 2, 1, 1); } }
+  c.globalAlpha = 1;
+  const bw = w + 2 * M, bh = h + 2 * M;
+  if (wind) {                                                                                 // wind-up: squashed 2px (wider, feet kept), leaning back away from him
+    const dh = bh - 2, dw = bw + 2;
+    for (let j = 0; j < dh; j++) { const sr = Math.min(bh - 1, Math.floor(j * bh / dh)), lx = leanDir * Math.round(2.4 * (1 - j / dh));
+      g.drawImage(spc, 0, sr, bw, 1, ox - M - 1 + lx, oy - M + 2 + j, dw, 1); }
+  } else g.drawImage(spc, 0, 0, bw, bh, ox - M, oy - M, bw, bh);
+  if (live && (hotShell > .05 || s.dflash > 0)) drawAura(s, ox, oy + (wind ? 2 : 0), w, h - (wind ? 2 : 0), Math.max(hotShell, s.dflash > 0 ? 1 : 0));
+  else if (live && s.warn && slip.k < .02) { const wT = ENCOUNTERS[s.enc].warnT, q = 1 - Math.max(0, s.ph) / wT;   // v0.9.1: about to guard - blink in 3x at half strength
+    if (Math.floor(q * 6) % 2 === 0) drawAura(s, ox, oy, w, h, .5, 'warn'); }
+  if (live && s.state === 'dazed') dazeStars(s, Math.round(s.x), oy - 4);
+  const pipY = oy - 9 - (s.kind === 'elder' ? 1 : 0) - (live && s.state === 'dazed' ? 5 : 0);   // dazed: the bar lifts over the stars                                         // lifted clear of horns and leaves
+  if (C && !s.boss && (s.state !== 'calm' || s.calmK < 1)) pipQ.push([s, Math.round(s.x), pipY, s.state === 'calm' ? 1 - s.calmK : 1]);   // drawn over the world (and the dream tint) in draw()
+  if (s.alert > 0 && s.state === 'notice') {                                                 // "!" pops over its head when it notices you
+    const ax = Math.round(s.x), ay = pipY - 9 - Math.round((.55 - s.alert) * 6);
+    g.fillStyle = '#1a0f0a'; g.fillRect(ax - 1, ay - 1, 3, 7); g.fillStyle = '#fff3dc'; g.fillRect(ax, ay, 1, 3); g.fillRect(ax, ay + 4, 1, 1); }
+}
+// a heart dropped by a calmed spirit: bobbing, softly glowing, restores two hearts
+function drawHeartPickup(o) { const b = o.z > 0 ? 0 : Math.round(Math.sin(anim * 3.4 + o.x) * 1.5), x = Math.round(o.x), y = Math.round(o.y - o.z) - 6 + b;
+  g.fillStyle = 'rgba(4,8,10,.35)'; g.fillRect(x - 2, Math.round(o.y), 5, 1);
+  stepGlow(x, y, 6, 5, '255,120,110', .3 + (Math.sin(anim * 4) > 0 ? .08 : 0));
+  HEART.forEach((r, j) => { for (let k = 0; k < 7; k++) { const ch = r[k]; if (ch === '.') continue;
+    g.fillStyle = ch === 'o' ? '#1a0f0a' : ch === 'H' ? '#ffe8dc' : '#e0483e'; g.fillRect(x - 3 + k, y - 3 + j, 1, 1); } });
+  if (Math.sin(anim * 2 + o.x) > .7) { g.fillStyle = '#ffffff'; g.fillRect(x + 4, y - 4, 1, 1); } }
+function drawShot(o) { const x = Math.round(o.x), y = Math.round(o.y - o.z);
+  g.fillStyle = 'rgba(4,8,10,.3)'; g.fillRect(x - 2, Math.round(o.y), 5, 1);
+  stepGlow(x, y, 5, 4, o.col.join(','), .4);
+  g.fillStyle = `rgb(${o.col.join(',')})`; g.fillRect(x - 1, y - 1, 3, 3); g.fillStyle = '#ffffff'; g.fillRect(x, y, 1, 1); }
+function drawOrb(o) { if (o.taken) return; if (o.kind === 'heart') return drawHeartPickup(o); const b = o.z > 0 ? 0 : Math.round(Math.sin(anim * 3 + o.x) * 1.5), x = Math.round(o.x), y = Math.round(o.y - o.z) - 5 + b;
+  g.fillStyle = 'rgba(4,8,10,.35)'; g.fillRect(x - 2, Math.round(o.y), 5, 1);
+  stepGlow(x, y, 6, 5, o.col.join(','), .32 + (Math.sin(anim * 4) > 0 ? .08 : 0));
+  g.fillStyle = '#1a2a30'; g.fillRect(x - 2, y - 1, 5, 3); g.fillRect(x - 1, y - 2, 3, 5);
+  g.fillStyle = `rgb(${o.col.join(',')})`; g.fillRect(x - 1, y - 1, 3, 3); g.fillStyle = '#ffffff'; g.fillRect(x - 1, y - 1, 1, 1);
+  if (Math.sin(anim * 2 + o.x) > .7) { g.fillStyle = '#ffffff'; g.fillRect(x + 3, y - 4, 1, 1); } }
+const HEART = ['.oo.oo.', 'oRHoRRo', 'oHRRRRo', 'oRRRRRo', '.oRRRo.', '..oRo..', '...o...'];
+// a proper 3x5 pixel font: round 0 / 6 / 8 / 9, open 2 / 3 / 5, so a zero never reads as a hollow box
+const DIGITS = {0: ['.xxx.', 'xx.xx', 'xx.xx', 'xx.xx', '.xxx.'], 1: ['.x.', 'xx.', '.x.', '.x.', 'xxx'], 2: ['xx.', '..x', '.x.', 'x..', 'xxx'], 3: ['xx.', '..x', '.x.', '..x', 'xx.'],
+  4: ['x.x', 'x.x', 'xxx', '..x', '..x'], 5: ['xxx', 'x..', 'xx.', '..x', 'xx.'], 6: ['.xx', 'x..', 'xx.', 'x.x', '.x.'], 7: ['xxx', '..x', '.x.', '.x.', '.x.'], 8: ['.x.', 'x.x', '.x.', 'x.x', '.x.'], 9: ['.x.', 'x.x', '.xx', '..x', 'xx.']};
+function startDodge(ix0, iy0) {
+  if (hero.dodge || mode !== 'play' || hero.down || (hero.dodgeCd || 0) > 0 || hitstop > 0) return;
+  if (hero.punch || hero.charge != null) { hero.punch = 0; hero.charge = null; hero.charged = false; hero.hitDone = false; hero.combo = 0; hero.comboT = 0; }   // v0.9: a dodge cancels any attack
+  hero.atk = null; hero.chg = null;
+  let ix = ix0 != null ? ix0 : (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iy = ix0 != null ? iy0 : (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+  if (!ix && !iy) [ix, iy] = DIRV[hero.dir]; else hero.dir = DIRS[ix + ',' + iy];
+  const m = Math.hypot(ix, iy); hero.dodge = {t: 0, dur: .3, dx: ix / m, dy: iy / m}; hero.inv = Math.max(hero.inv || 0, .32); hero.trail = [];
+  for (let i = 0; i < 6; i++) puff(hero.x - ix * 3 + (Math.random() - .5) * 6, hero.y, -ix * 24 + (Math.random() - .5) * 24, -iy * 12 - Math.random() * 6, 'rgba(206,190,150,A)', 0, 0, .45, Math.random() < .4 ? 2 : 1);
+}
+function dodgeStep(dt) {
+  const D_ = hero.dodge; if (!D_) return false;
+  D_.t += dt; const k = Math.min(1, D_.t / D_.dur), v = (200 * (1 - k) ** 1.4 + 26) * (hero.dodgeK || 1);
+  const nx = hero.x + D_.dx * v * dt, ny = hero.y + D_.dy * v * dt;
+  if (free(nx, ny)) { hero.x = nx; hero.y = ny; } else if (free(nx, hero.y)) hero.x = nx; else if (free(hero.x, ny)) hero.y = ny;
+  hero.z = Math.sin(Math.PI * k) * 5; hero.trail.push([hero.x, hero.y - hero.z, .22]);
+  if (k >= 1) { hero.dodge = null; hero.z = 0; hero.dodgeCd = .2; hero.dashOk = DASH_WIN;
+    for (let i = 0; i < 5; i++) puff(hero.x + (Math.random() - .5) * 8, hero.y, (Math.random() - .5) * 40, Math.random() * 4, 'rgba(206,190,150,A)', 0, 0, .4, 1); }
+  return true;
+}
+function stepGlow(x, y, rx, ry, rgb, al) {
+  if (al <= 0) return; g.globalCompositeOperation = 'lighter';
+  for (const [k, a2] of [[1, al * .55], [.62, al]]) { const RX = rx * k, RY = Math.max(1, Math.round(ry * k)); g.fillStyle = `rgba(${rgb},${a2.toFixed(3)})`;
+    for (let j = -RY; j <= RY; j++) { const hw = Math.round(RX * Math.sqrt(Math.max(0, 1 - (j / (RY + .5)) ** 2))); if (hw > 0) g.fillRect(Math.round(x) - hw, Math.round(y) + j, hw * 2 + 1, 1); } }
+  g.globalCompositeOperation = 'source-over';
+}
