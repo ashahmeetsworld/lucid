@@ -36,3 +36,9 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 - 23 Dec 11:10am · took "Act 2 mission is next" as now (he meant next once we reach Act 2) · C9 · also: NAME the principle in plain words for every unit (anchors execution, stops drift)
 - 23 Dec 11:35am · valley 'learns' just restated parable + principle; cliff parable was a list of images, not a story · C12 definitions sharpened
 - 23 Dec 11:54am · valley learns too long/specific (episode facts, not world truth); cliff parable a long list-sentence; ignored the approved Kindlewick lines as the standard · C13
+
+## Essence method notes (his words via A·M·W OS, 22-23 Dec; live guide https://claude.ai/artifact/QwrhSbipKQ7jYEpZ3gpQfx, newer than forge/house topics 21/23)
+- Essence = purpose + core/heart/nature + what's essential: "the irreducible minimum ... the one thing left after you strip away every decoration ... without breaking what the thing actually is."
+- Two axes: purpose and purity; function and feeling. "function delivers value, feelings communicates value." Elegance = the form where function and feeling agree.
+- Tests: "What must something contain to remain what it is?" · "What can be removed without compromising what it is?"
+- Parable and principle are two different ways into one idea, NOT the parable as a story of the principle. Never reduce the world's parables to one theme.
