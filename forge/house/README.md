@@ -13,7 +13,7 @@ These files talk in A·M·W OS terms. Where one names an A·M·W OS path (`/mnt/
 | `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v1.14 | 22 Dec 2026 | standards/hard-rules-card-v1.0.md |
 | `worker-start-map.md` | How every job is briefed and started: the eight steps, which files, which crew, which checks | v1.26 | 22 Dec 2026 | standards/worker-start-map-v1.0.md |
 | `crew-deployment-map.md` | The crew pass and Quality gate: who reviews each kind of output, and how nothing reaches him until it passes | v1.11 | 24 Dec 2026 | standards/crew-deployment-map-v1.0.md |
-| `content-approval-standard.md` | The 8+ first-time bar for copy and design | v2.0 | 24 Dec 2026 | standards/content-approval-standard-v1.0.md |
+| `content-approval-standard.md` | The 8+ first-time bar for copy and design | v2.1 | 24 Dec 2026 | standards/content-approval-standard-v1.0.md |
 | `design-gates.md` | Start gate and end gate for every mock-up and visual build | v1.0 | 18 Dec 2026 | standards/design-v1.0/design-gates-v1.0.md |
 | `product-design-catalogue.md` | Why his product design works: read before the design start gate on any screen, app or UX | v1.0 | 17 Dec 2026 | standards/design-v1.0/product-design-catalogue-v1.0.md |
 | `slideshow-rules.md` | His source of truth for every slideshow, deck, dev log and slide-style carousel | v1.4 | 20 Dec 2026 | standards/slideshow-rules-v1.0.md |
@@ -27,6 +27,7 @@ The two `science/` files are generated, never edited by hand: `python3 /mnt/proj
 `science-library.md`, `science/` and `slideshow-rules.md` used to live in `forge/studio/`. They moved here on 19 Dec 2026 so there is one copy, not two.
 
 ## Change log
+- 24 Dec 2026 · content-approval-standard v2.1: opens with its own essence (what it is, what it's for, feeling, function, purpose, what exceptional looks like, what decides); each real use improves or removes a part, and additions must earn their place. Voice comes from the venture deck's voice pages and Zeitgeist's lexicon, never rebuilt from scratch. The pull is his chosen technique, a handful at a time, strongest in scripts then carousels. In a game project: write from the game deck's voice pages the same way. (A·M·W OS, Operations · Knowledge)
 - 24 Dec 2026 · content-approval-standard v2.0, crew-deployment-map v1.11: copy rules rebuilt (his ask). Essence first, then his voice (spoken, never manicured), then his own words refined for essence and context; offers go feeling, benefit, features; the pull mechanics become a light dose by format (more in content, a touch on pages); poster rules move to format notes; "every line a hook" and "fewest words" removed from the Copywriter rows. In a game project: player-facing words start from the team's and players' real phrases, refined, in the game's own voice. (A·M·W OS, Operations · Knowledge)
 - 23 Dec 2026 · content-approval-standard v1.4: section 7, Honour, never copy or steal (his 23 Dec): take an idol's questions, never their outputs; copying shows the source, stealing hides it, honouring names it and makes the work ours. (A·M·W OS, Operations · Knowledge)
 - 23 Dec 2026 · content-approval-standard v1.3: section 6, Essence first (his 23 Dec): distil each thing's essence before presenting it, so people feel the value. (A·M·W OS, Operations · Knowledge)

@@ -1,10 +1,14 @@
-# A·M·W content approval standard · v2.0 (24 Dec 2026; rebuilt on his ask. v1.4 backup: content-approval-standard-v1.4-backup-20261224.md)
+# A·M·W content approval standard · v2.1 (24 Dec 2026; v2.0 24 Dec, rebuilt on his ask. v1.4 backup: content-approval-standard-v1.4-backup-20261224.md)
 
-This is what gets Ashah's approval the first time, for every word that goes public: pages, offers, emails, posts, captions, decks and covers. Every seat that writes reads parts 1-5 first. Part 6 has the format notes for the piece in hand.
+## Essence
+**What it is:** the Copywriter's source of truth, for every word that goes public: pages, offers, emails, scripts, posts, captions, decks and covers.
+**What it's for:** words that make people feel the value and want to step in, in Ashah's voice, so he'd say every line out loud and stand behind it.
+**Feeling:** it sounds like him talking. **Function:** it moves the reader, feeling first, then what changes for them, then what they get. **Purpose:** the value is felt, not claimed.
+**Exceptional looks like:** he approves it first time, and the line is his words made sharper, never a stranger's.
+**What decides:** when two parts pull against each other, the one closer to this essence wins; his voice beats any technique.
+**Kept pure:** every part below serves this. After each real use, the Copywriter improves or removes a part here; it adds one only if it earns its place against this essence, and anything that loses its place goes.
 
-The order matters. Essence decides what to say. His voice decides how it sounds. His words are where the lines come from. Technique is a light touch on top, never the engine.
-
-## 1. Essence first
+## 1. Essence of the piece
 Before writing a single line, answer three questions. What is this piece? What one feeling does it move? What can go without breaking it?
 - One piece carries one feeling and does one job.
 - Less, but better: every line earns its place against that feeling, or it goes.
@@ -12,20 +16,13 @@ Before writing a single line, answer three questions. What is this piece? What o
 
 CHECK: say what it's for, why it matters and how it should feel, in one line each. If you can't, distil before you write.
 
-## 2. His voice
-He talks rather than writes. His voice is spoken, plain and physical: soul, authenticity, something prophetic, something poetic.
-- Feeling comes first, then the reason.
-- Certainty with warmth ("it can be done, I know it").
-- Passion, never aggression.
-- Playful and sincere in the same breath.
+## 2. His voice: read the decks, don't reinvent it
+His voice is already set down, the way the visual style is. A designer works from the deck's visual style pages; the Copywriter works from these:
+- **The venture deck it's writing for:** the Voice, Persona and Tone and language pages. For A·M·W: https://claude.ai/artifact/Rsd6ytUc6mA7vQ2WKByip9 (voice, tone and language for light, water, cosmos and dream; owned words; devices).
+- **Zeitgeist's lexicon** (chapter I of the vision deck): https://claude.ai/artifact/5rcZUMhbKYQhBZAAHaEDsW. These are the words any venture and any copywriter can draw on, and the ones that stay out.
 
-Never manicured: no polished phrases he'd never say, no corporate shine, no smooth "copywriter" lines. On offer pages he calls the thing to avoid "meme commerce":
-- three-beat hype lists ("Every brand... Every trend... Everyone...")
-- slogans that sound big and say nothing
-- stacked metaphors ("The light's on. Come up to the door.")
-- vague claims ("what you add")
-
-CHECK: read it out loud. Would he say this, in this way, to the person in front of him? If not, it isn't his.
+Understand them, take them in, and apply them faithfully. Never rebuild his voice from scratch.
+CHECK: read it out loud. Would he say this, in this way? Is it the deck's voice, not polished "copy" (no three-beat hype lists, no slogans that say nothing, no stacked metaphors, no vague claims)?
 
 ## 3. His words, refined
 Start from what he actually said, in the thread where the thing was worked out. Read the thread itself, not a summary. His phrases carry the truth and the voice.
@@ -57,25 +54,19 @@ Before he sees it, read it as a sceptical buyer would:
 - Do I know what I get and what I pay for?
 - Do I want to take the next step?
 
-His terms lead: value contribution and value essentiation (his two core constructs), worlds, essence, canon, era, taste, soul, alive, value dense. Internal words never go public ("cult classics", "cultural icons").
+His two core constructs lead: value contribution and value essentiation. Every other word comes from the lexicon. Internal words never go public ("cult classics"; "cultural icons" only where he has kept it, the home hero).
 
-## 5. The pull: how much, and where
-The long-form self-help writing he admires (books you can't put down) holds you through these mechanics. They are tools for keeping someone with you. Use them lightly, and only where they serve the feeling:
-- Open a loop, then pay it off. A payoff is a changed state or new meaning, not just an answer.
+## 5. The pull: his writing technique
+This is the writing he loves and stands behind (the long-form self-help standard, at its best in Tony Robbins). It's effective writing, not performance. Pick the handful that serve the piece:
+- Open a loop, then pay it off. The payoff is a changed state or new meaning, not just an answer.
 - Ask a question the reader answers in their head.
-- Tell the story, then the distinction it proves, then a move to make.
-- Give them a named idea they can carry (our owned words).
-- Raise the stakes: what staying the same costs, and what's on the other side.
+- Tell a story, then the distinction it proves, then a move to make.
+- Give them a named idea they can carry.
+- Raise the stakes.
 - Speak to one "you", with certainty and warmth.
-- Change the rhythm before it tires.
-- Give them something to do mid-read (picture it, decide it).
+- Change the rhythm, and give them something to do mid-read.
 
-How much depends on the format:
-- **Content** (posts, videos, letters) can carry more of it, because it competes for attention.
-- **Offer pages and the site** take a light touch: one loop and one stake at most.
-- **Decks and resources** barely use it.
-
-Never force one in to tick a box, and never at the cost of his voice.
+Where it's strongest: scripts most, then carousel copy. Pages and emails use a few. Decks barely use it. Never forced, never a checklist, never at the cost of his voice.
 
 ## 6. Format notes
 
@@ -136,6 +127,7 @@ CHECK: would anyone say "that's very [source]"? Then go back to the question beh
 - When he asks for a verdict, rate it honestly against this standard and give the fix for each.
 
 ## Change log
+- v2.1 · 24 Dec 2026 · Opens with its essence (his ask: every source of truth has one). Voice now points to the venture deck voice pages + Zeitgeist's lexicon instead of a cold read. The pull = his technique, a handful where they serve, strongest in scripts then carousels. Session lede example applied live (PR 199).
 - v2.0 · 24 Dec 2026 · Rebuilt on his ask ("make it all ready and new"):
   - Essence, his voice and his words (refined, not raw) now lead.
   - Feeling, then benefit, then features.
