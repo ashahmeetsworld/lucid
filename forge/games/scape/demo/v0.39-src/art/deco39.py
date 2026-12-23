@@ -5,7 +5,7 @@ from collections import deque
 import land39 as L, kit39 as KT
 from pal39 import show, PAL, js
 rng = np.random.default_rng(12); W, H = L.W, L.H; g = L.g4.copy(); D = []
-KEEP = [(880,1730,60),(400,1366,60),(640,990,64),(620,630,190),(344,600,50),(1172,1690,40),(306,1290,40),(306,1080,34),(1200,1000,40),(1200,800,34),(700,262,70),(860,262,60),(520,300,46),(1076,262,60),(440,215,30),(566,215,30),(704,215,30),(842,225,30),(972,225,30),(490,1770,44),(770,1640,60)]
+KEEP = [(880,1730,60),(400,1366,60),(1040,1000,64),(620,630,190),(344,600,50),(1172,1690,40),(306,1290,40),(306,1080,34),(1200,1000,40),(1200,800,34),(700,262,70),(860,262,60),(520,300,46),(1076,262,60),(440,215,30),(566,215,30),(704,215,30),(842,225,30),(972,225,30),(490,1770,44),(770,1640,60)]
 FOOT = {'pine0': 5, 'pine1': 6, 'pine2': 7, 'pine3': 7, 'oak0': 12, 'oak1': 13, 'rock0': 6, 'rock1': 11, 'rock2': 17, 'red0': 9, 'red1': 11, 'red2': 13}
 placed = []
 def ok(x, y, r): return all(np.hypot(x-a, (y-b)*1.4) > r + s for a, b, s in placed)
@@ -49,17 +49,19 @@ hb = lambda x: int(L.base[5][x])
 V = [('wash0', 1010, hb(1010)+44), ('wash1', 640, hb(640)+22), ('cart', 780, hb(780)+16), ('crate', 488, hb(488)+14), ('crate', 506, hb(506)+20), ('crane', 396, 262), ('lant', 418, hb(418)+16), ('lant', 742, hb(742)+12), ('lant', 940, hb(940)+16), ('pot', 640, 262), ('log', 700, 292), ('seat', 744, 268), ('cart', 1128, 330),
      ('mush1', 1062, 236), ('mush0', 1088, 240), ('mush2', 1118, 258), ('mush2', 1040, 252)]
 for n, x, y in V: put(n, x, y, True, {'wash0': 0, 'wash1': 0, 'cart': 14, 'crate': 10, 'crane': 5, 'lant': 3, 'pot': 9, 'log': 17, 'seat': 8}.get(n, 0))
-for n, x, y, r in [('log', 880, 1756, 17), ('log', 400, 1392, 17), ('seat', 600, 1000, 8), ('seat', 684, 1000, 8)]: put(n, x, y, True, r)
-for x, y in ((880,1730),(400,1366),(640,990),(700,262)): placed.append((x, y, 14)); g[(y-8)//4:(y+3)//4, (x-13)//4:(x+13)//4+1] = False
+for n, x, y, r in [('log', 880, 1756, 17), ('log', 400, 1392, 17), ("seat", 1002, 1010, 8), ("seat", 1080, 1010, 8)]: put(n, x, y, True, r)
+for x, y in ((880,1730),(400,1366),(1040,1000),(700,262),(904,268)): placed.append((x, y, 14)); g[(y-8)//4:(y+3)//4, (x-13)//4:(x+13)//4+1] = False
 seen = np.zeros_like(g); q = deque([(1950//4, 490//4)]); seen[q[0]] = True
 while q:
     j, i = q.popleft()
     for a, b in ((j+1,i),(j-1,i),(j,i+1),(j,i-1)):
         if 0 <= a < g.shape[0] and 0 <= b < g.shape[1] and g[a, b] and not seen[a, b]: seen[a, b] = True; q.append((a, b))
 g = seen; D = [d for d in D]
-for n, (x, y) in {'fire1': (880,1746), 'fire2': (400,1380), 'fire3': (640,1010), 'climb': (344,590), 'top': (520,290), 'vill': (860,290), 'mush': (1076,280), 'arena': (620,640), 'east4': (1200,790)}.items(): print(n, bool(g[max(0,y//4-1):y//4+2, x//4-1:x//4+2].any()), end='  ')
+for n, (x, y) in {'fire1': (880,1746), 'fire2': (400,1380), "fire3": (1040,1020), 'climb': (344,590), 'top': (520,290), 'vill': (860,290), 'mush': (1076,280), 'arena': (620,640), 'east4': (1200,790)}.items(): print(n, bool(g[max(0,y//4-1):y//4+2, x//4-1:x//4+2].any()), end='  ')
 rows = [''.join('1' if v else '0' for v in r) for r in g]; bits = np.packbits(g.astype(np.uint8), axis=1)
 m = json.load(open('land39.json')); m['walk'] = [int(g.shape[1]), int(g.shape[0]), base64.b64encode(bits.tobytes()).decode()]; m['deco'] = D
+try: import os; os.remove('land39.json')
+except OSError: pass
 json.dump(m, open('deco39.json', 'w'), separators=(',', ':')); print(len(D), int(g.sum()))
 def comp(m_):
     a = show(L.A, m_); s = show(KT.S_, m_)

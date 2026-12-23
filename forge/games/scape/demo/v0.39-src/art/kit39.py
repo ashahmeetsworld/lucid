@@ -181,5 +181,5 @@ for n in sorted(K, key=lambda n: -K[n][0].shape[0]):
 S_ = np.zeros((y + rowh, W), np.uint8); J = {}
 for n, (px, py) in pos.items(): a, f, g = K[n]; h, w = a.shape; S_[py:py+h, px:px+w] = a; J[n] = {'r': [int(px), int(py), w, h], 'a': f, **({'g': g} if g else {})}
 if __name__ == '__main__':
-    im = Image.fromarray(S_, 'P'); im.putpalette(PAL['day'].reshape(-1).tolist()); im.save('kit39.png', optimize=True); json.dump(J, open('kit39.json', 'w'), separators=(',', ':'))
+    Image.fromarray(S_, 'L').save('kit39.png', optimize=True); json.dump(J, open('kit39.json', 'w'), separators=(',', ':'))
     b = np.concatenate([show(S_, 'day', (150, 144, 40)), show(S_, 'night', (36, 48, 40))], 0); Image.fromarray(b).resize((b.shape[1]*2, b.shape[0]*2), 0).save('/tmp/w/kit.png'); print(S_.shape, len(J))

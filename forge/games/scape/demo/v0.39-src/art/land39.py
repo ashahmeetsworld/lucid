@@ -228,9 +228,8 @@ fade = np.zeros((H, W), bool); ex = 1600 + (n64[:, 0:1] - .5) * 60 + (n9[:, 5:6]
 south = Y > (base[0] + 14 + (n24 - .5) * 18 + (n4 - .5) * 8); fade |= south
 A[fade] = 0
 if __name__ == '__main__':
-    im = Image.fromarray(A, 'P'); pal = PAL['day'].copy(); im.putpalette(pal.reshape(-1).tolist()); im.save('land39.png', optimize=True)
-    Image.fromarray((g4 * 255).astype(np.uint8)).convert('1').save('walk39.png')
-    json.dump({'W': W, 'H': H, 'pal': js(), 'st': ST, 'homes': HOMES, 'mush': MUSH, 'fall': [fx, fl, fb], 'lip': [[int(v) for v in l[::8]] for l in lip], 'base': [[int(v) for v in b[::8]] for b in base]}, open('land39.json', 'w'), separators=(',', ':'))
+    Image.fromarray(A, 'L').save('land39.png', optimize=True)   # the pixels are palette numbers, coloured in the game
+    json.dump({'W': W, 'H': H, 'pal': js(), 'st': ST, 'homes': HOMES, 'mush': MUSH, 'wat': [O('water', i) for i in range(7)], 'fall': [fx, fl, fb], 'lip': [[int(v) for v in l[::8]] for l in lip], 'base': [[int(v) for v in b[::8]] for b in base]}, open('land39.json', 'w'), separators=(',', ':'))
     a = show(A); a[~np.kron(g4, np.ones((4,4), bool))[:H, :W]] = (a[~np.kron(g4, np.ones((4,4), bool))[:H, :W]] * .55).astype(np.uint8)
     Image.fromarray(a).resize((W*5//8, H*5//8)).save('/tmp/w/land_walk.png')
     Image.fromarray(np.concatenate([show(A)[1380:1780, 480:1080], show(A, 'night')[1380:1780, 480:1080]], 1)).save('/tmp/w/land_a.png')
