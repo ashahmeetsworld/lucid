@@ -32,3 +32,4 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 - 23 Dec 12:30am · said "only tell" for his head-turn example (he never said only) · C9: never narrow or upgrade his words
 - 23 Dec 1:30am · my episode splits often read as 1-2 episodes; no clear A/B + thread · C10
 - 23 Dec 3:43am · put the dam fight in ep 2 (it is ep 3: dam + dog dies; ep 2 = the stones break) · C7: check the booklet/build before citing a lock
+- 23 Dec 11:10am · took "Act 2 mission is next" as now (he meant next once we reach Act 2) · C9 · also: NAME the principle in plain words for every unit (anchors execution, stops drift)
