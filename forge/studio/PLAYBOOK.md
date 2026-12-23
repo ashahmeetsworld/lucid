@@ -281,6 +281,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Locks before pictures.** Line 1 of every brief = the person's locks for that place, read from memory with dates. Pictures set mood and craft; they never override a lock.
 - **Search before asking.** No question goes to the person until notes, memory and the ledger were searched for it.
 - **Reviewer stricter than the person** (their 9 = reviewer 7-8), with a calibration log: every first draft that misses writes why, and that becomes a reviewer question next time.
+- **Two scores for options, IDEA and FINISH** (24 Dec 2026, Ashah: "its really where the potential and the resonance is" / "intersting how ur ratings and my picks differ" / "take notes"). Ashah picked a 7 and a 6 over two 8s. Recommend from IDEA; FINISH only says how much lifting is left. Never bury an option for low finish.
 - **Learn inside the run:** after each piece, change the next piece's brief/board before starting it.
 - **Fewer, better:** priority order with a cut-off; finish and ship the current piece, never start one that can't finish.
 - **Sources of truth carry an "up to date as of" date** (24 Dec, his red flag, all games): a registry lists each source and its as_of; the start gate runs a script that fails if any is older than the newest lock. A lock goes into its source the same session. (Scape: forge/games/scape/build/SOURCES.json + check_fresh.py.)
