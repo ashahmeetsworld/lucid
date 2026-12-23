@@ -282,3 +282,4 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Reviewer stricter than the person** (their 9 = reviewer 7-8), with a calibration log: every first draft that misses writes why, and that becomes a reviewer question next time.
 - **Learn inside the run:** after each piece, change the next piece's brief/board before starting it.
 - **Fewer, better:** priority order with a cut-off; finish and ship the current piece, never start one that can't finish.
+- **Sources of truth carry an "up to date as of" date** (24 Dec, his red flag, all games): a registry lists each source and its as_of; the start gate runs a script that fails if any is older than the newest lock. A lock goes into its source the same session. (Scape: forge/games/scape/build/SOURCES.json + check_fresh.py.)

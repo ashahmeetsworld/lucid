@@ -11,7 +11,8 @@ The ONE file every build run reads in full before anything else. It replaces "re
 3. `forge/studio/FLAGS.md` (every open red flag = a check in this run).
 4. The milestone's row in section 3 below: open EVERY reference file it names and look at it as a picture before drawing.
 5. `CALIBRATION.md` (this folder): the reviewer's scale and every past first-draft miss.
-6. `PROGRESS.md` (this folder): where the last run stopped. Resume there; never redo a shipped piece.
+6. FRESHNESS CHECK (his red flag 24 Dec 2:50am): take the [updated: ...] date from memory_read of scape-notes-doc.md and run `python3 /mnt/project-files/scape/build/check_fresh.py <that date>`. FAIL = update the stale source (beats book, deck, style standard, monster sheet) BEFORE a build uses it. A source that is being updated in another thread is used only for the parts it has already updated; the rest comes from the locks.
+7. `PROGRESS.md` (this folder): where the last run stopped. Resume there; never redo a shipped piece.
 
 ## 2 · Sources map (what governs what)
 | Source | Path | Governs |
@@ -90,7 +91,8 @@ Older text these pieces must NOT follow (the later locks win):
 4. **Test with real keys** (entrance > every room built), glitch check (layering, jitter, walls), console 0 errors, zoom = outlands round(vh/270) outside, close view inside.
 5. **Reviewer** (separate agent, never the maker): gets the board + build screenshots at play zoom, scores the WHOLE picture vs the PLACE ref first, then parts. Uses CALIBRATION.md.
 6. **Ship** to Catalyst straight away when it passes real-key test: `python3 forge/platform/ship.py scape <ver> <file> "<note with honest score>"` + Dungeons list weld (forge/games/scape/dungeon/weld-dungeons.py). Never raise a score. Max 3 rounds per piece, then ship with its honest score and move on.
-7. **Learn now, not at the end:** after each piece, append to CALIBRATION.md (first-draft score vs final, why it missed) and change the NEXT piece's board/brief before it starts. A lesson = a changed check, never "be more careful". General lessons also go to forge/studio/PLAYBOOK.md.
+7. **Keep sources current:** a lock made during the run goes into the beats book (and the deck, if it changes a Product/World page) the same session, and its as_of in SOURCES.json is bumped.
+7b. **Learn now, not at the end:** after each piece, append to CALIBRATION.md (first-draft score vs final, why it missed) and change the NEXT piece's board/brief before it starts. A lesson = a changed check, never "be more careful". General lessons also go to forge/studio/PLAYBOOK.md.
 8. **Save progress:** update PROGRESS.md + commit to forge after every piece (and every 20 minutes). A cut-off run loses at most one step.
 
 ## 5 · Usage plan (fail gracefully)
