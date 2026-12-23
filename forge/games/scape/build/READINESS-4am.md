@@ -61,6 +61,7 @@ Every round:
 - Run check_fresh for that round's sections. A lock made in the run goes into the beats book (and the deck) the same session.
 - THE JUMP-TO-STORY-BEAT MENU is updated for every episode built, so he can jump past unbuilt or skipped parts (dungeons). Each entry is played to its beat. Save slots still load.
 - Refs per place: valley/Haven 1 = the existing first haven + qa/haven-refs + refs-all/valley-turning-autumn-caravan.png. Cliff = pins n71 (cliff bowls) + n4, fireflies. Kindlewick = refs-all/kindlewick-his-13dec/ + art/kindlewick-v4. Port = n02, n44, n55, n75, n53. Dungeons = section 3-old below. Open each as a picture before drawing.
+- LIVE TRACKER (his ask 24 Dec 4:05am): update https://claude.ai/artifact/9u6Pi9ZGWUwikiSPs5crV5 at every step start/finish and every ship (how: TRACKER.md in this folder). Check it against PROGRESS.md at each ship.
 - After the round: the reviewer score, CALIBRATION line, the next round's brief changed, PROGRESS.md, commit, ship.
 
 Dungeon pieces (R9), kept for reference:
