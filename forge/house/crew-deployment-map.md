@@ -1,4 +1,4 @@
-# A·M·W crew deployment map · v1.9 (first 24 Nov 2026, Melbourne; v1.9 22 Dec 2026)
+# A·M·W crew deployment map · v1.10 (first 24 Nov 2026, Melbourne; v1.10 23 Dec 2026)
 
 Owner: Operations · Quality desk (Quality Checker runs the gate, Standards Keeper keeps this file).
 Status: DRAFT v1.0, written overnight on Ashah's brief (crew-deployment-prompt-v1.0.md). Skill changes are proposals until he taps yes.
@@ -201,7 +201,8 @@ Maker: Outreach Writer (from the Prospector's research card).
 - Then the Quality gate. Outlook drafts only.
 
 ### 4.8 Landing page, site page, pop-up
-Maker: Web Builder.
+Makers: Copywriter writes every word (in his voice, from his own phrases in the source thread, feeling > benefit > features), then the Web Builder builds the page around those words. The builder never writes public copy.
+0. **Copywriter** (maker, its own worker, not the builder) · WORDS · Reads the thread where the offer/page was worked out, the voice read, the content approval standard and the lived-experience file; runs the thinking kit on every line; hands over the words before any build. **8+.**
 1. **Art Director** · PAGE · Scenes stay scenes ("change the scene" = draw a new one, never remove it); the house look holds at every width. **8+.**
 2. **Copywriter** · VOICE · One ask per page; CTA "Apply"; no eyebrow labels (the FREE bubble on the Session page is his kept exception); no softeners. **8+.**
 3. **Designer** · PAGE · Repeated items share one baseline; full-bleed bands fill past 1440; hero button inside the first ~800px. **8+.**
@@ -341,6 +342,7 @@ Each piece's `crew-notes.md` holds the crew scores (Art Director 9 · Storytelle
 - v1.7 (21 Dec 2026): his 21 Dec ask for one project-wide flag ledger and a fix for every repeat. Gate C gains four lines: flag ledger read and written, cumulative ask list (asks.md), scope check (no change without an ask line, live sections copied not mocked), readback-check. Built from the flag retrospective (547 cases; standards/flag-ledger-v1.0.md). Before copy: crew-deployment-map-v1.6-backup-20261221.md.
 - v1.6 (21 Dec 2026): his 21 Dec flag, "ur not checking for broken shit like the thumbnails, I already asked for the quality end gate to include a check for these things". Technical Checker (tool v1.2) now fails any picture that doesn't show (lazy, backgrounds, inside tabs) and any link that goes nowhere, on mock-ups and live pages (`--crawl`). Before copy: crew-deployment-map-v1.5-backup-20261221.md.
 - v1.5 (21 Dec 2026): his 21 Dec word, "ur quality checker needs to ensure legibility for sure" (footer venture names that didn't read). The Technical Checker now measures every text's legibility (tool v1.1). Before copy: crew-deployment-map-v1.4-backup-20261221.md.
+- v1.10 (23 Dec 2026): his RED FLAG 11:32pm (copy written by the page builder, not the Copywriter). 4.8 now: Copywriter writes, Web Builder builds.
 - v1.4 (21 Dec 2026): his 21 Dec ask ("make sure with the quality checkers that we have technical checkers for little glitches, bugs and stuff like that which you can catch straight away"). New Technical Checker station (4.8 step 4b) and gate line B; tool at standards/tech-check/. Before copy: crew-deployment-map-v1.3-backup-20261221.md.
 - v1.3 (20 Dec 2026): his 19 Dec word: the lead magnet is cold outreach only (an open slot for now); the content-side lead magnet and the weekly email channel are erased. 4.10 rewritten for the cold-outreach lead magnet; content rows lose their lead magnet CTA; 4.6 is welcome and Session flows only.
 - v1.2 (14 Dec 2026): his usage cut. Section 6 gains "stakes first": full crew for published or client-facing work; one reviewer plus the Quality gate for internal work; standards never drop. Before copy: usage-audit-v1.0/backups/crew-deployment-map-before-usage.md.
