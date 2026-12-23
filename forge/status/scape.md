@@ -557,3 +557,12 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - NOT folded in yet: the new Act 1 (four countries, episodes, ages), haven 1, Kindlewick, the port. The cover says so. They wait for tonight's episode talk to settle.
 - Deck v2.4, Product chapter, completion: "One rule per dungeon", the Hearing and Smell lines only. Live link updated (version 1798041483-2d70).
 - For the A·M·W OS: nothing to action; pull before editing deck.py.
+
+## 24 Dec 2026, 2:43am to 3:20am AEDT · Dungeon 2 Hearing, the mine: entrance + first room, v0.35.5 LIVE
+- Live 3:16am in Dungeon Mode as "Hearing dungeon · the mine: entrance + room 1 (test, 6.2/10)". Arena and Smell untouched and still open.
+- Separate reviewer, 3 rounds: entrance 6.4, 6.7, 6.6; room 5.7, 6.3, 6.2 (Smell: 5.5 and 6). Final = entrance 6.6, room 6.2. Fixes made after the last score are not rescored: health bars solid over the echoes, loose cracks silent, wall feet and enemies answer with their whole outline, smoke no longer eats his face.
+- Real-key play from outside to the way out: about 58 s, 9 cleared, 0 page errors. Each echo ring follows its sound by about 0.4 s. Judged from pictures and event timings; nobody has listened to the sound yet.
+- Still weak: the shadow at the door is flat; the boards read as broken open more than sealed; nothing tells you to protect the Ranger; long black stretches between echoes.
+- Open for him: how the sealed mine gets opened (this test uses a gap in the boards).
+- Learned: draw only shapes you can name in an echo; edge-detecting everything made scribble and hid the enemies. Changed: PLAYBOOK, build runs.
+- Source: games/scape/dungeon/d2-hearing/ (weld-hearing.py adds it to a live build). Clip and side-by-sides are in the project files, not here (they hold other artists' pictures).
