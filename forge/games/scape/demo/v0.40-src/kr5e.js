@@ -11,3 +11,10 @@
   // every index after the new entries has moved: find each list again by its own title
   for (const m of JG28) m[2].forEach(e => { if (e[0] !== 'old') e[2] = ix(s => s.startsWith('Ep ' + e[0] + ' ·')); else e[2] = ix(s => s === 'Older ep · ' + e[1] || new RegExp('^Older ep \\d+ · ' + e[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$').test(s) || (s.startsWith('Older ep') && s.endsWith('· ' + e[1]))); delete e.t40; });
   for (const m of JG28) { const i = m[2].findIndex(e => e[0] === 11); if (i >= 0) { m[2].splice(i + 1, 0, ...[12, 13, 14].map(k => [k, T[k], ix(s => s.startsWith('Ep ' + k + ' ·'))])); break; } } }
+
+// ---- the town at dusk: every person asked for the full list of lamps, and people far off screen were still drawn. One list a frame, only who's in view
+{ let fr40 = 0, nF = -1, nV = 0, lF = -1, lV = null;
+  { const d0 = draw; draw = function () { fr40++; return d0.apply(this, arguments); }; }
+  { const c0 = chNight; chNight = function () { if (nF !== fr40) { nV = c0(); nF = fr40; } return nV; }; }
+  { const l0 = n18Lights; n18Lights = function () { if (lF !== fr40) { lV = l0(); lF = fr40; } return lV.slice(); }; }
+  { const f0 = drawFolk; drawFolk = function (f, a) { if (scene === 'wild' && a !== 'in' && f && (f.x < cam.x - 60 || f.x > cam.x + W + 60 || f.y < cam.y - 40 || f.y > cam.y + H + 90)) return; return f0.apply(this, arguments); }; } }

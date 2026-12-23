@@ -28,6 +28,8 @@ swap("const SAFE39 = () => { const s", "const SAFE39 = () => { if (has5() && typ
 swap("say('You come to a little way back. The fireflies are still here.', 3);", "say(has5() ? 'You come to a little way back. The Ranger\\'s hand is on your collar.' : 'You come to a little way back. The fireflies are still here.', 3);")
 swap("if (near39(CL39.mush[0], CL39.mush[1], 60)) LT39.push(", "if (!X40.sky && near39(CL39.mush[0], CL39.mush[1], 60)) LT39.push(")
 swap("if (near39(CL39.mush[0], CL39.mush[1], 60)) glow(", "if (!X40.sky && near39(CL39.mush[0], CL39.mush[1], 60)) glow(")
+# the small fire goes out when the dark comes, so nothing but eyes shows in it
+swap("const fireSt39 = i => i >= 3 ? 'lit' :", "const fireSt39 = i => i === 4 && dark12() ? 'laid' : i >= 3 ? 'lit' :")
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'
 assert h.count(MARK) == 1 and 'kr5a.js' not in h; h = h.replace(MARK, '\n' + m + MARK)
 tag = re.findall(r'demo v[\d.]+</div>', h); assert len(tag) == 1, tag; h = h.replace(tag[0], f'demo v{ver}</div>')

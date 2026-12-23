@@ -31,6 +31,20 @@ for y in range(pt, pb):
         d_ = min(x - PX + wl[y], PX + wr[y] - x); A[y, x] = O('rock', 0) if d_ < 3 else O('grass', 0) if d_ < 5 else O('dirt', 1) if d_ < 8 or n9[y, x] < .3 else O('dirt') + 2 + int(np.digitize(n24[y, x]*.5 + n9[y, x]*.5, [.42, .62])); face[y, x] = -1
         if d_ > 7 and y > 60: walk[y, x] = True
     A[y, PX + wr[y] + 1:PX + wr[y] + 4] = O('rock', 6 if (y // 7) % 3 else 5); A[y, PX - wl[y] - 3:PX - wl[y]] = O('rock', 1)
+# the cheeks are cut rock with a face to them, and the road runs up into the cut instead of stopping at a line
+for y in range(pt, pb + 1):
+    for s, e in ((-1, PX - wl[min(y, pb-1)]), (1, PX + wr[min(y, pb-1)])):
+        for k in range(14):
+            x = e - s * k; seam = (y + int(6 * n9[y, x])) % 17 < 2 or k == 13 or k == (y // 17 * 5) % 9 + 2
+            A[y, x] = O('rock', 0 if seam else (3 if s < 0 else 4) - (k > 8) - (n24[y, x] < .42)); face[y, x] = -1
+            if k < 8: walk[y, x] = False
+for y in range(pb - 8, pb + 34):
+    t = max(0, (y - pb) / 34); xm = PX - 34 * t                              # it leans off to the west, the way the road goes
+    for x in range(PX - 110, PX + 70):
+        if y < pb + 1:
+            if abs(x - PX) > 21: continue
+        elif abs(x - xm) > 34 * (1 - t ** 1.6) + 10 + (n9[y, x] - .5) * 26 + (n24[y, x] - .5) * 24 - 14 * t or face[y, x] >= 0: continue
+        A[y, x] = O('dirt', 1) if n9[y, x] < .3 else O('dirt') + 2 + int(np.digitize(n24[y, x]*.5 + n9[y, x]*.5, [.42, .62]))
 # ---------- square holes where the light was dug out of the rock. Nothing shines in there now
 HOLES = []
 def hole(i, x, up, w, h):

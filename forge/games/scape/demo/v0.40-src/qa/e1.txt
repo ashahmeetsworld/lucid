@@ -1,0 +1,3 @@
+S.snapRes=async()=>{await p.keyboard.press('Enter');await wait(900);await E('loadGame();0');await wait(2500);await drain();};
+for (const [f,v,ex] of [['e13.json',1,''],['e13.json',2,''],['yard.json',4,''],['yard.json',5,''],['open.json',7,'']]) { await S.res('/tmp/r5/'+f); await E(`S17().r5.s13=${v};saveGame("bot");0`); await boot(true); await S.snapRes(); L(f,v, await st(), await E('JSON.stringify([S17().r5.s13,X40.pin&&[X40.pin.x|0,X40.pin.y|0],X39.busy,blackout])')); await shot('e_'+f.slice(0,3)+v); await p.keyboard.down('ArrowUp'); await wait(500); await p.keyboard.up('ArrowUp'); L(await st()); }
+return errs;

@@ -56,15 +56,17 @@ def helm(n, h, kept=False):
     put(n, a, [12, h - 2])
 helm('helm0', 26); helm('helm1', 22); helm('helmk', 30, True)
 # the grave: flat stones laid by somebody careful, short grass, three white flowers
-a = cv(46, 20); r = np.random.default_rng(4)
-for y in range(20):
-    for x in range(46):
-        d = np.hypot((x - 22.5) / 22, (y - 10) / 9)
-        if d < 1: a[y, x] = O('grass', 3 if d < .75 else 2) if r.random() < .8 else O('vine', 3)
-for i, (x, y) in enumerate([(5, 9), (8, 14), (15, 17), (23, 18), (31, 17), (38, 14), (41, 9), (8, 5), (38, 5)]):
-    w = 6 + i % 2; a[y-3:y+1, x-3:x-3+w] = O('slate', 4); a[y-3, x-3:x-3+w] = O('slate', 6); a[y, x-3:x-3+w] = O('slate', 2)
-for x, y in [(18, 11), (26, 9), (22, 14)]: a[y, x-1:x+2] = O('salt', 1); a[y-1, x] = a[y+1, x] = O('salt', 2); a[y, x] = O('fire', 2)
-put('grave', a, [23, 18])
+a = cv(26, 42); r = np.random.default_rng(4)                                 # as long as a man, and narrow
+for y in range(42):
+    for x in range(26):
+        d = max(abs(x - 12.5) / 8, abs(y - 21) / 17.5) * .7 + np.hypot((x - 12.5) / 10, (y - 21) / 20) * .3
+        if d < 1: a[y, x] = O('grass', (4 if x < 11 else 3) if d < .62 else 2) if r.random() < .86 else O('vine', 3)
+for y in range(5, 38, 6):                                                    # stones down both sides, one at the foot
+    for s, x in ((0, 3), (1, 22)):
+        w, q = 5 + (y // 6 + s) % 2, y + (s * 2); a[q-3:q+2, x-2:x-2+w] = O('slate', 4); a[q-3, x-2:x-2+w] = O('slate', 6); a[q+1, x-2:x-2+w] = O('slate', 1)
+for x in (8, 14): a[37:41, x:x+5] = O('slate', 4); a[37, x:x+5] = O('slate', 6); a[40, x:x+5] = O('slate', 1)
+for x, y in [(10, 20), (15, 25), (11, 30)]: a[y, x-1:x+2] = O('salt', 1); a[y-1, x] = a[y+1, x] = O('salt', 2); a[y, x] = O('fire', 2)
+put('grave', a, [12, 26])
 a = cv(34, 14); beam(a, 1, 4, 30, 8, 4, 3); beam(a, 6, 10, 31, 3, 3, 2); put('props', a)
 # ---- under kit39's sheet
 B = np.array(Image.open(os.path.join(P39, 'kit39.png'))); J = json.load(open(os.path.join(P39, 'kit39.json'))); W = B.shape[1]; x = 0; y = B.shape[0] + 1; rh = 0; pos = {}

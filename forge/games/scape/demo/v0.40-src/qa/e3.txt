@@ -1,0 +1,2 @@
+const fps=async n=>L('fps',n,await E('new Promise(r=>{let n=0,t=performance.now();const f=()=>{n++;performance.now()-t>2500?r((n/2.5).toFixed(0)):requestAnimationFrame(f)};f()})'));
+await S.jumpT('Older ep 14 · Lantern Night'); await fps('older town'); await E('hero.x=4462;hero.y=1656;hour=19.2;snapCam();0'); await wait(600); await fps('gate dusk'); await E('hour=12;0'); await fps('gate noon'); return errs;

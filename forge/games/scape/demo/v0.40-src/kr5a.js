@@ -70,5 +70,5 @@ function yfly40(f) { const t = anim * f.sp, x = Math.round(YD40[0] + f.x + Math.
     items_.push({x: hero.x, y: cy + H + 151, hw: 900, hh: 900, d: () => { spill40Draw(cx, cy); if (shapes40.length) eyes40Draw(cx, cy); if (typeof late40 === 'function') late40(a, b, t, n, cx, cy); }}); }; }
 // what the old valley keeps in those same places (a lamp post, the mound's pulse and its bowls) stays out of the picture while he's here
 { const LP = [], ix = ix13Items; let was = null; const lamps = () => { const at = at40(); if (at === was) return; was = at; if (at) { for (let i = WL_LAMPS.length - 1; i >= 0; i--) if (WL_LAMPS[i][0] > 1690 && WL_LAMPS[i][0] < 3400 && WL_LAMPS[i][1] < 1950) LP.push(...WL_LAMPS.splice(i, 1)); } else WL_LAMPS.push(...LP.splice(0)); };
-  ix13Items = function (items_) { lamps(); const n0 = items_.length; ix(items_); if (!at40()) return; for (let i = items_.length - 1; i >= n0; i--) if ((items_[i].hw || 0) < 60 && in39(items_[i].x, items_[i].y) && items_[i].y !== hero.y) items_.splice(i, 1); }; }
+  ix13Items = function (items_) { lamps(); const n0 = items_.length; ix(items_); if (!at40() || PK22.cur) return; for (let i = items_.length - 1; i >= n0; i--) if ((items_[i].hw || 0) < 60 && in39(items_[i].x, items_[i].y) && items_[i].y !== hero.y) items_.splice(i, 1); }; }
 window.__kr5 = {X40, tele40, shapes40, lamps40, ev: s => eval(s)};

@@ -21,7 +21,8 @@ def put(n, x, y, r=None, block=True):
 put('lpost', *POST)
 for n, x, y in [('barr0', 760, 552), ('barr1', 772, 690), ('barr2', 700, 700), ('barr2', 952, 540), ('barr0', 958, 706), ('barr1', 1040, 708), ('barr2', 760, 228), ('barr0', 930, 300)]: put(n, x, y)
 for n, x, y in [('helm0', 700, 548), ('helm1', 716, 556), ('helm0', 1010, 530), ('helm1', 1120, 562), ('helm0', 1134, 570), ('helm1', 1150, 560), ('helm0', 860, 236)]: put(n, x, y)
-put('grave', GRAVE[0], GRAVE[1], 0, False); put('helmk', GRAVE[0], GRAVE[1] - 12)
+for x, y in [(1130, 238), (1121, 246), (1238, 240)]: put('rock1' if x != 1121 else 'rock0', x, y)                  # what came down when they cut the pass
+put('grave', GRAVE[0], GRAVE[1], 0, False); put('helmk', GRAVE[0], GRAVE[1] - 22)
 for x, y in [(860, 580), (1070, 690), (540, 690), (1020, 296)]: put('props', x, y, 0, False)
 def free(x, y, k):
     if not (30 < x < W - 40 and 20 < y < H - 30) or L.p[int(y), int(x)] < 20 + k: return False
