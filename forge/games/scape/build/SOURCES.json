@@ -1,9 +1,9 @@
 {
   "_rule": "Ashah 24 Dec 2:50am: every source of truth stays up to date. Each SECTION's as_of = date+time (UTC ISO) of the newest lock folded into it. The start gate runs check_fresh.py for the piece's sections; stale sections are updated BEFORE a build uses them. Reviewer spot-checks one lock against the page.",
   "beats_book": {"path": "/mnt/project-files/scape/story/beats/", "sections": {
-    "d2": "2026-12-15T04:07", "d3": "2026-12-15T04:07", "enemies": "2026-12-15T04:07",
+    "d2": "2026-12-23T15:20", "d3": "2026-12-23T12:52", "enemies": "2026-12-23T15:20",
     "act1": "2026-12-15T04:07", "haven1": "2026-12-15T04:07", "kindlewick": "2026-12-15T04:07", "port": "2026-12-15T04:07"}},
-  "deck": {"path": "forge/decks/scape/deck.py", "sections": {"d2": "2026-12-21T00:00", "d3": "2026-12-21T00:00", "act1": "2026-12-21T00:00"}},
+  "deck": {"path": "forge/decks/scape/deck.py", "sections": {"d2": "2026-12-23T09:33", "d3": "2026-12-23T09:33", "act1": "2026-12-21T00:00"}},
   "style_standard": {"path": "/mnt/project-files/scape/art/style-standard/", "sections": {"all": "2026-12-23T12:00"}},
   "monster_master": {"path": "/mnt/project-files/scape/art/enemies/master/", "sections": {"d2": "2026-12-23T15:20", "d3": "2026-12-23T15:20"}}
 }

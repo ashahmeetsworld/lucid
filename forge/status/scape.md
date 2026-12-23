@@ -551,3 +551,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Separate reviewer: 7.5 / 8 / 7.5 / 8 / 7 / 8, given before the last fixes. Nothing reached 9.
 - Master sheet v0.6: adds masks, reek and trail (he liked them in round 3) and the round 4 pieces, marked "NEW, NOT APPROVED".
 - Time guard check: did not trigger in this thread (studio/FLAGS.md R1).
+
+## 24 Dec 2026, 3:00am AEDT · Story beats v0.18 + project deck v2.4 (his ask: keep the sources of truth current)
+- Book v0.18 (games/scape/story/beats/story-beats-v0.18.pdf, source src-v0.18/, new pages in new18.py): dungeon 2 = the mine, dungeon 3 = the golden shrine (two halves, her burn-clean loop, the king), one page per enemy family beside its dungeon. Episodes 8 and 17 marked "as built, replaced". The Ranger wears his kept bandaged look.
+- NOT folded in yet: the new Act 1 (four countries, episodes, ages), haven 1, Kindlewick, the port. The cover says so. They wait for tonight's episode talk to settle.
+- Deck v2.4, Product chapter, completion: "One rule per dungeon", the Hearing and Smell lines only. Live link updated (version 1798041483-2d70).
+- For the A·M·W OS: nothing to action; pull before editing deck.py.

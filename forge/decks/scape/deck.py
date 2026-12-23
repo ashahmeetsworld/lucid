@@ -1,6 +1,6 @@
 import sys; import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','tools'))
 from base import page
-V='v2.3'
+V='v2.4'
 MIDDLE='--middle' in sys.argv
 CH={'I':('Value','#ffd27a'),'II':('Product','#8fe0ff'),'III':('World','#ff9ad1'),'IV':('Strategy','#9aff5a')}
 CSS='''
@@ -123,7 +123,7 @@ P('The party',h('The party')+shot('cap-party.jpg',110,250,1000,600,'#8fe0ff','60
  '<div class="l" style="left:1180px;top:540px;width:630px">Switch to anyone mid-fight. <b>Every dungeon needs its newest member</b> to get through.</div>' '<div class="win dash" style="left:1180px;top:740px;width:630px;padding:18px 24px"><div class="l" style="font-size:28px;color:var(--mut)">How many go down at once is still open.</div></div>'
  '<div class="l" style="left:110px;top:910px;width:1700px">It starts with the main character and grows through the story.</div>','II')
 
-dg=[('Sight','Watch, then strike.',1),('Hearing','Find your way by sound in the dark.',0),('Smell','Follow clean air through the stench.',0),('Taste','Hesitation costs.',0),('Touch','Split apart. Reach each other through the walls.',0),('Thinking','You go in alone.',0),('Ego','Your perfect selves, beaten by your flaws.',0),('Memory','A desert that loops. Old lessons, tested.',0),('Awareness','The one below.',0)]
+dg=[('Sight','Watch, then strike.',1),('Hearing','A mine with no light left. Find your way by sound in the dark.',0),('Smell','Follow clean air in, then the stench to its source.',0),('Taste','Hesitation costs.',0),('Touch','Split apart. Reach each other through the walls.',0),('Thinking','You go in alone.',0),('Ego','Your perfect selves, beaten by your flaws.',0),('Memory','A desert that loops. Old lessons, tested.',0),('Awareness','The one below.',0)]
 dz=''.join(f'<div class="win{"" if b else " dash"}" style="left:{110+(i%3)*580}px;top:{240+(i//3)*210}px;width:540px;height:180px;padding:22px 30px{"" if b else ";background:#0d0b2a"}"><div class="pt" style="font-size:30px;color:var(--c)">{i+1} · {n}</div><div class="l" style="margin-top:12px;font-size:30px;color:#fff">{d}</div></div>' for i,(n,d,b) in enumerate(dg))
 P('One rule per dungeon',h('One rule per dungeon')+dz+'<div class="l" style="left:110px;top:900px;width:1700px">Each rule is taught once, then turns up in new places. <b>Nine dungeons, nine ways to see.</b></div>','II')
 
