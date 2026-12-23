@@ -1,5 +1,5 @@
 # Scape Style Standard v0.2 (draft, 23 Dec 2026)
-Built from his picks on ref-candidates-v0.1 (YES: p42, n28, n24, n20-shape · close: p44 · a little: p36, n60, n89, p43). Internal (his words 23 Dec): "eastward with an earthbound / stardew valley leaning palette" + the cartoon x spirit-film feel. Eastward = finish and light; Earthbound = palette, character weirdness and charm; Stardew = palette and readability; charm of a cartoon x spirit-film. Names never in game/brand text.
+Board: style-standard-v0.2.png (row E = his 23 Dec refs s01-s11, the bar for sprite style, art style and palette). Built from his picks on ref-candidates-v0.1 (YES: p42, n28, n24, n20-shape · close: p44 · a little: p36, n60, n89, p43). Internal (his words 23 Dec): "eastward with an earthbound / stardew valley leaning palette" + the cartoon x spirit-film feel. Eastward = finish and light; Earthbound = palette, character weirdness and charm; Stardew = palette and readability; charm of a cartoon x spirit-film. Names never in game/brand text.
 
 ## The line
 Warm, chunky, textured. Darkness is deep colour, never pure black. Every character has a face with attitude and detail inside the shape.
@@ -17,6 +17,13 @@ Warm, chunky, textured. Darkness is deep colour, never pure black. Every charact
 10. Palette: see PALETTE below (palette-v0.1.png).
 11. Scenes feel lived in: props, wear, plants, clutter (n24, n89, p43).
 12. Motion: idle has secondary motion (min 2 frames); a tell reads in one frame; effects can sparkle (flare-burst tell = keep).
+
+13. Characters are chibi: big head, 2-3 heads tall, simple readable face (s01, s06, s11, p42). Small at play scale; charm comes from the face, pose and silhouette, not detail count.
+14. Detail density contrast: floors and big surfaces stay CALM (few tones, sparse decoration like petals or cracks); props, edges and characters are BUSY (s04, s02, n24). Never noise everywhere.
+15. Clean clusters: shapes made of 3-4 tone clusters with crisp edges (s05, s08); no pillow shading, no random single pixels, dithering only for glows.
+16. Outlines on objects and characters in a darker coloured tone of the object (s02, s08); ground and floors mostly unoutlined.
+17. Light shapes the scene: a glow pool or halo is a designed shape (s01 fire, s04 lantern halo, p36), and it decides where the eye goes and where play happens.
+18. Spirit FX = glowing linework and eye motifs in spirit accents (s03, n28); everyday FX stay in the base palette.
 
 ## Bar
 Boy/party sprites 8-9 and Haven 1 square/houses 8-10 = in-house anchors. Haven 1 walls + gatehouse = below bar (first fix candidate).
