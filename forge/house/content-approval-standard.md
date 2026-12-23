@@ -54,7 +54,7 @@ Before he sees it, read it as a sceptical buyer would:
 - Do I know what I get and what I pay for?
 - Do I want to take the next step?
 
-His two core constructs lead: value contribution and value essentiation. Every other word comes from the lexicon. Internal words never go public ("cult classics"; "cultural icons" only where he has kept it, the home hero).
+His two core constructs lead: value contribution and value essentiation. Every other word comes from the lexicon. "Cult classics" and "cultural icons" are fine to say, but an offer never claims to make you one: no overreaching promises or dream outcomes with low likelihood, so the value stays tangible.
 
 ## 5. The pull: his writing technique
 This is the writing he loves and stands behind (the long-form self-help standard, at its best in Tony Robbins). It's effective writing, not performance. Pick the handful that serve the piece:
