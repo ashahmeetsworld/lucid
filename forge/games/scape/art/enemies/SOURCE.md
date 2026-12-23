@@ -48,3 +48,4 @@ Sheets: each creature appears once (frames + one in-game panel), no self-awarded
 - 24 Dec 2:19am (his, round 4): GATHERING A the wave "this with work could be relaly good" (WORK: keep the leaning arms with real hands).
 - 24 Dec 2:19am (his, round 4): GATHERING B the throat "this too" (= with work could be really good; WORK).
 - 24 Dec 2:19am (his, round 4): GREAT SKULL-FLAME = THE BELL ("THIS"). His mini-boss pick (overrules my choir pick).
+- 24 Dec 2:20am (his, round 4): THE CHOIR "AND THIS ARE SO PEAK" (bell + choir both LOVED; both great skull-flames kept).
