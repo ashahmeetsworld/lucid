@@ -46,3 +46,4 @@ Sheets: each creature appears once (frames + one in-game panel), no self-awarded
 
 - 24 Dec 2:19am (his, round 4): HOLLOW devilish tell "this is a pretty huge improvement. i like this" (LIKED). Why it worked: grin kept, star eye + waving arms removed, slanted brows only, shape lost in the black.
 - 24 Dec 2:19am (his, round 4): GATHERING A the wave "this with work could be relaly good" (WORK: keep the leaning arms with real hands).
+- 24 Dec 2:19am (his, round 4): GATHERING B the throat "this too" (= with work could be really good; WORK).
