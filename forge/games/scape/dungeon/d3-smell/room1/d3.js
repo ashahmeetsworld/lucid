@@ -804,7 +804,7 @@ function drawHUD() {
 }
 function fit() {   if (window.__zoom) { DPR = devicePixelRatio || 1; SC = window.__zoom; VW = Math.min(W, Math.ceil(innerWidth / SC)); VH = Math.min(H, Math.ceil(innerHeight / SC)); cv.width = Math.round(VW * SC * DPR); cv.height = Math.round(VH * SC * DPR); cv.style.width = Math.round(VW * SC) + 'px'; cv.style.height = Math.round(VH * SC) + 'px'; CAM.snap = true; return; }
   // the real game's scale (cap-dive: ~6x at 780px tall): about 144 world rows on screen
-  DPR = devicePixelRatio || 1; SC = Math.max(2, Math.round(innerHeight / 144));
+  DPR = devicePixelRatio || 1; SC = Math.max(2, Math.round(innerHeight / (window.__entOn ? 270 : 144)));   // outlands view at the entrance, close dungeon view inside
   VW = Math.min(W, Math.ceil(innerWidth / SC)); VH = Math.min(H, Math.ceil(innerHeight / SC));
   cv.width = Math.round(VW * SC * DPR); cv.height = Math.round(VH * SC * DPR); cv.style.width = Math.round(VW * SC) + 'px'; cv.style.height = Math.round(VH * SC) + 'px'; CAM.snap = true; }
 fit();

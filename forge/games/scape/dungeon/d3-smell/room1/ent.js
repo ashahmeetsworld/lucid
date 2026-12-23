@@ -236,7 +236,7 @@ function entColumn(ix, iy) { const X = Math.round(EI(ix)), Y = Math.round(EJ(iy)
 const ENTS = {on: false, fade: 0, fadeDir: 0, haze: [], paint: null, shafts: null};
 function entStart() {
   if (!ENTS.paint) { ENTS.paint = entPaint(); ENTS.shafts = entShafts(); ENTS.rails = entRails(); }
-  D3.room = ENT; ENTS.on = true; ENTS.fade = 1; ENTS.fadeDir = -1; ENTS.haze = [];
+  D3.room = ENT; ENTS.on = true; window.__entOn = true; ENTS.fade = 1; ENTS.fadeDir = -1; ENTS.haze = [];
   const [sx, sy] = ENT.start;
   Object.assign(BOY, {hearts: 8, hmax: 8, x: sx, y: sy, dir: 1, walk: 0, moving: false, punch: 0, z: 0, inv: 1, flash: 0, kx: 0, ky: 0, dodge: null, dodgeCd: 0, down: 0, trail: [],
     move: 'jab1', combo: 0, comboT: 0, atkBuf: 0, held: 0, charge: null, charged: false, dashOk: 0, dashQ: false, cp: 0, grace: null, expo: 0,
@@ -256,7 +256,7 @@ function entUpdate(rdt) {
   if (pressed.esc && mode === 'play') { mode = 'paused'; showScreen('pause'); for (const k in keys) keys[k] = false; PIN.punch = false; return; }
   rdt = Math.max(0, rdt); anim += rdt; fxStep(rdt); D3.t += rdt;
   if (ENTS.fadeDir) { ENTS.fade = clamp(ENTS.fade + ENTS.fadeDir * rdt / .55, 0, 1);
-    if (ENTS.fadeDir > 0 && ENTS.fade >= 1) { ENTS.on = false; d3Start(); ENTS.fade = 1; ENTS.fadeDir = -1; return; }
+    if (ENTS.fadeDir > 0 && ENTS.fade >= 1) { ENTS.on = false; window.__entOn = false; d3Start(); fit(); ENTS.fade = 1; ENTS.fadeDir = -1; return; }
     if (ENTS.fadeDir < 0 && ENTS.fade <= 0) ENTS.fadeDir = 0; }
   for (const u of units) { let ix = 0, iy = 0, run = false;
     if (u === BOY) { if (ENTS.fadeDir <= 0) { ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); iy = (keys.down ? 1 : 0) - (keys.up ? 1 : 0); run = !!keys.run; }
@@ -272,7 +272,7 @@ function update(rdt) { if (ENTS.on) return entUpdate(rdt);
   if (ENTS.fadeDir < 0) { ENTS.fade = Math.max(0, ENTS.fade - rdt / .55); if (!ENTS.fade) ENTS.fadeDir = 0; }
   d3Update(rdt); }
 function camStep(dt) { if (!ENTS.on) return d3Cam(dt); const U = units[lead];
-  const tx = clamp(U.x - VW / 2, ENT.x0, Math.max(ENT.x0, ENT.x1 - VW)), ty = clamp(U.y - 14 - VH / 2, ENT.y0, Math.max(ENT.y0, ENT.y1 - VH));
+  const tx = VW >= ENT.x1 - ENT.x0 ? (ENT.x0 + ENT.x1 - VW) / 2 : clamp(U.x - VW / 2, ENT.x0, ENT.x1 - VW), ty = clamp(U.y - 14 - VH / 2, ENT.y0, Math.max(ENT.y0, ENT.y1 - VH));
   if (CAM.snap) { CAM.x = tx; CAM.y = ty; CAM.snap = false; } else { const k = Math.min(1, dt * 7); CAM.x += (tx - CAM.x) * k; CAM.y += (ty - CAM.y) * k; } }
 function entDraw() {
   TEXTQ = []; camStep(1 / 60);
@@ -300,6 +300,6 @@ function draw() {
   if (ENTS.fade > 0) { hg.fillStyle = `rgba(4,7,6,${ENTS.fade.toFixed(3)})`; hg.fillRect(0, 0, cv.width, cv.height); }
 }
 addEventListener('keydown', e => { if (e.code === 'KeyE' && (mode === 'play' || mode === 'over' || mode === 'paused')) { e.preventDefault(); entStart(); } });
-addEventListener('keydown', e => { if (e.code === 'KeyR' && ENTS.on) { ENTS.on = false; ENTS.fade = 0; ENTS.fadeDir = 0; } }, true);   // R: Room 1 (d3.js's handler restarts it)
-document.getElementById('quit').onclick = () => { ENTS.on = false; ENTS.fade = 0; ENTS.fadeDir = 0; d3Start(); };
+addEventListener('keydown', e => { if (e.code === 'KeyR' && ENTS.on) { ENTS.on = false; window.__entOn = false; ENTS.fade = 0; ENTS.fadeDir = 0; } }, true);   // R: Room 1 (d3.js's handler restarts it)
+document.getElementById('quit').onclick = () => { ENTS.on = false; window.__entOn = false; ENTS.fade = 0; ENTS.fadeDir = 0; d3Start(); };
 window.__ent = {ENTS, ENT, start: entStart};
