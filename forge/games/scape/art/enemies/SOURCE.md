@@ -49,3 +49,5 @@ Sheets: each creature appears once (frames + one in-game panel), no self-awarded
 - 24 Dec 2:19am (his, round 4): GATHERING B the throat "this too" (= with work could be really good; WORK).
 - 24 Dec 2:19am (his, round 4): GREAT SKULL-FLAME = THE BELL ("THIS"). His mini-boss pick (overrules my choir pick).
 - 24 Dec 2:20am (his, round 4): THE CHOIR "AND THIS ARE SO PEAK" (bell + choir both LOVED; both great skull-flames kept).
+- 24 Dec 3:49am (relayed by the main thread): BOTH great skull-flames, the bell and the choir, are the Hearing mini-bosses (LOCKED).
+- 24 Dec 4:00am, round 5 (bosses-r5/), NOTHING APPROVED YET. Smell mini-boss 1 (reek grown big): gulp 7.5, thunderhead 7, ring 6.5. Smell mini-boss 2: keeper 8, censer 8, font 7. Hearing boss, the great shadow: seam 7.5, room 7, hanging 6, crowd 5.5 (reviewer; small fixes after). First Smell mini-boss + Hearing boss picks go into round 1 of the dungeon rooms.

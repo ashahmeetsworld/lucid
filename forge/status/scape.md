@@ -573,3 +573,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Deck v2.5, World chapter: new page "Act 1, the world gets bigger" (text only until each country is in the live build), ages on "Three acts", the Ranger's kept bandaged look on "The crew". Everything after page 23 moves down one. Live link updated (version 1798044498-818c).
 - check_fresh passes for ranch, valley, haven1, cliff, kindlewick, port, act1 at 2026-12-23T16:12.
 - For the A·M·W OS: pull before editing deck.py; page numbers after 23 changed.
+
+## 24 Dec 2026, 3:48am to 4:02am AEDT · Round 5: Smell mini-bosses + Hearing boss options (sprites only, nothing shipped)
+- games/scape/art/enemies/bosses-r5/: Smell mini-boss 1 = the reek grown big x3 (gulp, thunderhead, ring); mini-boss 2 = three new ideas (keeper, censer, font); Hearing boss = the great shadow x4 (seam, room, hanging one, crowd), each in the dark, in one flare, and lit for the designer. Board: board-r5.png. None approved by him yet.
+- Separate reviewer: 7.5 / 7 / 6.5, 8 / 8 / 7, and 7.5 / 7 / 6 / 5.5. Small fixes to the great shadow after the last score. Nothing reached 9.
+- Master sheet v0.7: bell + choir tagged as the locked Hearing mini-bosses, his other round 4 verdicts, round 5 marked "NEW, NOT APPROVED".
