@@ -165,6 +165,13 @@
           "size": 25406207,
           "sha256": "b0b223ee0952d810552be294975c38b52fb5fff26b878fc33795689d6026fab7",
           "notes": "Valley episodes 6 to 8: roots cut, refused at the gate, the hill slips. New jump starts. Reviewer finish 6.5, potential 8.5 (last small fixes not re-scored)."
+        },
+        {
+          "version": "0.39",
+          "path": "forge/platform/builds/scape/0.39/index.html",
+          "size": 26178687,
+          "sha256": "b2f65946dc7b60753338a96dcee64b171b5324f0ca21c7b46dc4133644b3ad7d",
+          "notes": "Act 1 pass 1, round 4: cliff country, episodes 9 to 11. The climb out of the valley, the rescue, the night by the fire. Reviewer 6.5, potential 8.5."
         }
       ],
       "release": "upcoming"
