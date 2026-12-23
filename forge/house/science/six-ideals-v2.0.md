@@ -1,5 +1,5 @@
-# The Science of the Six Ideals · v2.1 text twin
-Generated word for word from the lesson's content source (artifact version 1797983843-d754) so the game projects can read it here. The pictures and diagrams live in the lesson: https://claude.ai/artifact/QwrhSbipKQ7jYEpZ3gpQfx. Never edit this file by hand; regenerate it when the lesson changes.
+# The Science of the Six Ideals · v2.0 text twin
+Generated word for word from the lesson's content source (artifact version 1798018161-d823, v2.2) so the game projects can read it here. The pictures and diagrams live in the lesson: https://claude.ai/artifact/QwrhSbipKQ7jYEpZ3gpQfx. Never edit this file by hand; regenerate it when the lesson changes.
 
 ## I · Style, Allure and Sex Appeal
 *Allure pulls them in. It’s the magnetism.* Not sexual. A desire trigger: the pull that makes people want to get closer before they know why.
@@ -499,7 +499,7 @@ The irreducible minimum. Purpose and purity, function and feeling: what is left 
 **Unpack it: Simmering down.**
 - The full pot: Every idea, feature and reference you could include
 - Hours of simmering: Reduction: patient, deliberate, over time
-- A little, full of flavour: The essence: less of it, and stronger
+- A little, full of flavour: The essence: what’s left when nothing more can go
 
 **How it works: Two axes, four checks.** Purpose and purity, function and feeling. The essence holds all four.
 
@@ -510,8 +510,8 @@ The irreducible minimum. Purpose and purity, function and feeling: what is left 
 
 **Remember it: Essence first, then everything serves it.**
 - Say it in a line: If it won’t fit, it isn’t found.
-- One idea: Not three. One.
-- Test every part: Serve the essence, or go.
+- Essentiality: What it must keep to stay itself.
+- Purity: What can go without losing it.
 Ask: What must it contain to stay itself? · What can go without losing it? · What’s it for, and how should it feel?
 
 ### 22 · Subtraction as Craft
@@ -524,7 +524,7 @@ Cutting as a skill. Why people add by instinct, and how to make removing a delib
 - The chisel: Cutting, deliberately, piece by piece
 - The figure: What remains is the work
 
-**How it works: Carve, don’t pile.** Start from more, then remove until only the form is left.
+**How it works: One feeling, one job.** Name its one feeling and its one job. Every part earns its place against them, or it goes.
 
 **Why it works: We forget to subtract.** Behavioural science: asked to improve something, people add, and overlook taking away.
 - Asked to improve something, people add far more often than they remove, even when removing works better.
@@ -533,9 +533,9 @@ Cutting as a skill. Why people add by instinct, and how to make removing a delib
 
 **Remember it: Elegance is what survives the cut.**
 - Ask what to remove: Before what to add.
+- One feeling, one job: Every part earns its place.
 - Cut, then step back: Go until it breaks, then return.
-- Keep what carries: Protect what holds the weight.
-Ask: What can go? · What’s left if we cut half? · What carries the weight?
+Ask: What is its one feeling? · Does every part earn its place? · What can go?
 
 ### 23 · Form Follows Essence
 Beauty as fit. How form that serves the essence becomes elegant, and why clarity feels beautiful.
@@ -543,11 +543,11 @@ Beauty as fit. How form that serves the essence becomes elegant, and why clarity
 **Picture it.** A bird’s wing. Every feather sits where it does because of flight. It’s beautiful because nothing on it is there for show.
 
 **Unpack it: The wing.**
-- Flight: The essence: what the thing is for
-- Every feather in its place: Every element shaped by that one purpose
-- Beautiful, with nothing for show: Elegance: the form where function and feeling agree
+- Flight: Function: what the thing does
+- The beauty of it: Feeling: what it makes you feel
+- Nothing for show: Elegance: the form where function and feeling agree
 
-**How it works: Maximum effect, minimum means.** The most feeling from the fewest parts, held together as one.
+**How it works: Function and feeling.** Function delivers the value. Feeling communicates it, and makes it wanted.
 
 **Why it works: Clarity feels like beauty.** Empirical aesthetics: what’s easy to take in feels good, as long as it isn’t empty.
 - When form is clear, the mind takes it in easily, and ease is felt as pleasure. Symmetry, contrast and order all help.
@@ -556,8 +556,8 @@ Beauty as fit. How form that serves the essence becomes elegant, and why clarity
 
 **Remember it: Form is the essence made visible.**
 - Where both agree: Function and feeling, in one form.
-- Unity in variety: Many parts, one idea.
-- Make it clear: Clarity is felt as beauty.
+- Feeling communicates: Function delivers. Feeling makes it wanted.
+- Feeling transfers: Function changes. Feeling carries over.
 Ask: Does every element earn its place? · Where do function and feeling agree? · What ties it all together?
 
 ### 24 · Essence Governs the Rest
@@ -579,6 +579,6 @@ The discipline over all six. How the essence keeps allure, immersion, state, mea
 
 **Remember it: Essence keeps the other five honest.**
 - Check against the core: Does it serve the essence?
-- Cut the off note: One clash spoils the whole.
+- Name it, then layer: Layers on an unnamed core fall apart.
 - Pull, hold, move, reward: All five, in one key.
-Ask: Does each ideal serve the essence? · What’s out of tune? · Does it pull, hold, move and reward?
+Ask: Is the essence named before this layer? · Does each ideal serve the essence? · What’s out of tune?
