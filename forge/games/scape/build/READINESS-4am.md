@@ -46,7 +46,7 @@ PASS 1 (complete Act 1, in play order; ship after EACH round):
 - R9 · DUNGEONS LAST, KEY ROOMS ONLY in pass 1 (his 3:56am, overrides 3:52am). Order:
   (1) Hearing mini-boss: the BELL
   (2) Smell mini-boss: THE THUNDERHEAD (his pick 24 Dec 4am "for now"; keep the sprite SWAPPABLE: all 6 r5 options stay available; use the lifted frames from the sprites thread, bosses-r5/reek-thunderhead-*)
-  (3) Hearing final boss
+  (3) Hearing final boss = C THE HANGING ONE (his pick 24 Dec 4:02am). B (the room, inside its mouth) and maybe A (the seam) as phases = his idea, phase order DRAFT. Use the lifted frames from the sprites thread.
   (4) meeting the witch
   (5) Smell final boss (the king)
   (6) the Ranger's Q (Target mode) moment
