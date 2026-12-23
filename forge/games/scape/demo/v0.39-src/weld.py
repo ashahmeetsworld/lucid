@@ -11,7 +11,8 @@ MARK = '\n// ===================================================================
 assert h.count(MARK) == 1, h.count(MARK); assert 'kr4a.js' not in h
 h = h.replace(MARK, '\n' + m + MARK)
 # round 3's stopgap comes out: the Arrow Tree goes back where it stood, and no old arrows lead out of the valley
-for a, b in [('const TREE33 = {x: 1010, y: 1958};', 'const TREE33 = {x: 2440, y: 3780};'),
+for a, b in [('const PHASE = h =>', 'let PHASE = h =>'),
+             ('const TREE33 = {x: 1010, y: 1958};', 'const TREE33 = {x: 2440, y: 3780};'),
              ('MARKS32.splice(0, MARKS32.length, [516, 2050], [540, 2008], [590, 1986], [690, 1994], [800, 1990], [910, 1984]);', '')]:
     assert h.count(a) == 1, a; h = h.replace(a, b)
 tag = re.findall(r'demo v[\d.]+</div>', h); assert len(tag) == 1, tag

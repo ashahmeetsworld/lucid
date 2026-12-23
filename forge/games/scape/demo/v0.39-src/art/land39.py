@@ -128,7 +128,7 @@ def stairs(i, xc, w=46):
             if fine[(y//8)*8 % H, x] < .16 and (x < a+7 or x > a+w-8) and k < 5: A[y, x] = O('vine', 2 if k else 3)
         walk[y, a+1:a+w-1] = True
     return [xc, y0, y1]
-def holds(xc, y0, y1, w=22):
+def holds(xc, y0, y1, w=30):
     a = xc - w // 2
     for y in range(y0, y1):
         A[y, a-3:a+w+3] = O('rock', 2); A[y, a-3] = A[y, a+w+2] = O('rock', 0); A[y, a:a+w] = O('rock', 3 if (y//5) % 3 else 4); walk[y, a+2:a+w-2] = True
@@ -142,7 +142,7 @@ def shelf(x0, x1, y, dp=22):
 ST = {'s0': stairs(0, 490, 52), 's1': stairs(1, 1172), 's2': stairs(2, 306), 's3': stairs(3, 1200)}
 # the Ranger's way: two climbs with a shelf between, side shelves only goats use
 b4, l4 = int(base[4][344]), int(lip[4][520]); mid = (b4 + l4) // 2
-shelf(326, 540, mid, 30); holds(344, mid + 24, b4 + 3); holds(520, l4 - 14, mid + 6)
+shelf(326, 540, mid, 30); holds(344, mid + 24, int(base[4][326:364].max()) + 6); holds(520, l4 - 14, mid + 6)
 GL = [(424, 470, l4 + 34), (586, 626, mid + 34), (656, 694, mid - 22), (252, 288, mid - 6), (720, 752, mid + 52)]
 for a, b, y in GL: shelf(a, b, y, 11)
 for a, b, y in GL: walk[y-6:y+20, a:b] = False

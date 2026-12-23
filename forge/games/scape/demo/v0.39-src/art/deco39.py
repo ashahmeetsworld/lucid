@@ -6,6 +6,7 @@ import land39 as L, kit39 as KT
 from pal39 import show, PAL, js
 rng = np.random.default_rng(12); W, H = L.W, L.H; g = L.g4.copy(); D = []
 KEEP = [(880,1730,60),(400,1366,60),(1040,1000,64),(620,630,190),(344,600,50),(1172,1690,40),(306,1290,40),(306,1080,34),(1200,1000,40),(1200,800,34),(700,262,70),(860,262,60),(520,300,46),(1076,262,60),(440,215,30),(566,215,30),(704,215,30),(842,225,30),(972,225,30),(490,1770,44),(770,1640,60)]
+SEE = [(1112,1022),(1176,1056),(1212,782),(1020,716),(948,730),(866,690),(782,706),(905,1236),(640,1312),(800,945),(1150,1048),(1090,738),(810,676),(850,706),(780,300),(830,300),(400,1366),(880,1730),(1040,1000)]
 FOOT = {'pine0': 5, 'pine1': 6, 'pine2': 7, 'pine3': 7, 'oak0': 12, 'oak1': 13, 'rock0': 6, 'rock1': 11, 'rock2': 17, 'red0': 9, 'red1': 11, 'red2': 13}
 placed = []
 def ok(x, y, r): return all(np.hypot(x-a, (y-b)*1.4) > r + s for a, b, s in placed)
@@ -38,6 +39,7 @@ for _ in range(9000):                                                        # i
     edge = (L.face[max(0,y-34):y+1, x] >= 0).any() or (L.face[y:min(H,y+30), x] >= 0).any()
     n = (['pine0','pine1','red0','red1','rock1','rock2','rock0','pine3','red2','pine1'] if edge else ['rock0','red0','rock1','pine0'])[rng.integers(10 if edge else 4)]
     lipnear = (L.face[y:min(H,y+30), x] >= 0).any()
+    if n[:4] == 'pine' and any(abs(x-a) < 30 and b - 6 < y < b + 66 for a, b in SEE): continue          # nothing tall in front of what he has to see
     if ok(x, y, FOOT[n] + (16 if edge else 60)) and not (lipnear and n in ('pine3',)): put(n, x, y)
 for x, y, n in [(566,1560,'oak1'),(1000,1580,'oak0'),(520,1650,'red2'),(1030,1620,'red1'),(640,1628,'rock2')]:
     if (L.face[y-2:y+3, x-10:x+11] < 0).all(): put(n, x, y)
@@ -49,7 +51,7 @@ hb = lambda x: int(L.base[5][x])
 V = [('wash0', 1010, hb(1010)+44), ('wash1', 640, hb(640)+22), ('cart', 780, hb(780)+16), ('crate', 488, hb(488)+14), ('crate', 506, hb(506)+20), ('crane', 396, 262), ('lant', 418, hb(418)+16), ('lant', 742, hb(742)+12), ('lant', 940, hb(940)+16), ('pot', 640, 262), ('log', 700, 292), ('seat', 744, 268), ('cart', 1128, 330),
      ('mush1', 1062, 236), ('mush0', 1088, 240), ('mush2', 1118, 258), ('mush2', 1040, 252)]
 for n, x, y in V: put(n, x, y, True, {'wash0': 0, 'wash1': 0, 'cart': 14, 'crate': 10, 'crane': 5, 'lant': 3, 'pot': 9, 'log': 17, 'seat': 8}.get(n, 0))
-for n, x, y, r in [('log', 880, 1756, 17), ('log', 400, 1392, 17), ("seat", 1002, 1010, 8), ("seat", 1080, 1010, 8)]: put(n, x, y, True, r)
+for n, x, y, r in [('log', 836, 1740, 17), ('log', 446, 1376, 17), ("seat", 1002, 1010, 8), ("seat", 1080, 1010, 8)]: put(n, x, y, True, r)
 for x, y in ((880,1730),(400,1366),(1040,1000),(700,262),(904,268)): placed.append((x, y, 14)); g[(y-8)//4:(y+3)//4, (x-13)//4:(x+13)//4+1] = False
 seen = np.zeros_like(g); q = deque([(1950//4, 490//4)]); seen[q[0]] = True
 while q:

@@ -36,6 +36,7 @@ function gate39(x, y) { return x > 726 && x < 764 && y > 1930 && y < 2044 && on3
 // ---- the light: the rock is in the way. Everything after mid-morning comes hours early, and the morning a little late
 const early39 = h => h < 9 ? h - Math.min(1, Math.max(0, h - 3)) : h < 11.5 ? h - 1 + (h - 9) / 2.5 * 4.6 : Math.min(23.99, h + 3.6);
 { const mx = mixAt; mixAt = function (h) { if (scene !== 'wild' || !on39() || hero.y > 1965 || hero.x > 1660) return mx(h); const k = Math.max(0, Math.min(1, (1965 - hero.y) / 170)); return mx(h + (early39(h) - h) * k); }; }
+{ const p0 = PHASE; PHASE = h => p0(scene === 'wild' && on39() && in39(hero.x, hero.y) ? early39(h) : h); }                              // the clock says what the sky does
 const n39 = () => chNight();
 // ---- drawing a thing from the kit
 function k39Draw(name, x, y, a, b, t, al = 1, fl = false) { const I = K39.A[name]; if (!I || !K39.ready) return; const [sx, sy, w, h] = I.r, X = Math.round(x) - I.a[0], Y = Math.round(y) - I.a[1];
@@ -53,9 +54,9 @@ function lights39(n) { LT39.length = 0; if (lamp1St() === 'hand' && !hero.down) 
   for (const [x, y] of LAN39) if (near39(x, y, 60)) LT39.push([x, y + 10, 46, .7]); for (const [x, y] of WIN39) if (near39(x, y, 40)) LT39.push([x, y, 20, .4]); for (const [x, y] of DOOR39) if (near39(x, y, 40)) LT39.push([x, y + 4, 26, .3]);
   if (near39(CL39.mush[0], CL39.mush[1], 60)) LT39.push([CL39.mush[0], CL39.mush[1] + 6, 60, -1]); if (near39(752, 1500, 160)) LT39.push([760, 1520, 120, -2]);
   if (typeof more39 === 'function') more39(LT39); }
-function dark39(cx, cy, n) { if (n < .12) return; if (!DK39.c || DK39.c.width !== W || DK39.c.height !== H) { DK39.c = document.createElement('canvas'); DK39.c.width = W; DK39.c.height = H; }
+function dark39(cx, cy, n) { if (n < .12) return; if (!DK39.c || DK39.c.width !== W + 240 || DK39.c.height !== H + 240) { DK39.c = document.createElement('canvas'); DK39.c.width = W + 240; DK39.c.height = H + 240; } cx -= 120; cy -= 120;   // bigger than the screen: the camera can move on between here and the draw
   if (!DK39.s) { const s = DK39.s = document.createElement('canvas'); s.width = s.height = 128; const q = s.getContext('2d'), gr = q.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.45, 'rgba(0,0,0,.82)'); gr.addColorStop(.75, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = gr; q.fillRect(0, 0, 128, 128); }
-  const q = DK39.c.getContext('2d'); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H); q.fillStyle = `rgba(5,7,18,${(.62 * n + (DK39.k || 0)).toFixed(3)})`; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'destination-out';
+  const q = DK39.c.getContext('2d'); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W + 240, H + 240); q.fillStyle = `rgba(7,10,26,${(.4 * n + (DK39.k || 0)).toFixed(3)})`; q.fillRect(0, 0, W + 240, H + 240); q.globalCompositeOperation = 'destination-out';
   for (const [x, y, r] of LT39) q.drawImage(DK39.s, Math.round(x - cx - r * 1.25), Math.round(y - cy - r), r * 2.5, r * 2); g.drawImage(DK39.c, cx, cy); }
 { const nc0 = n18Camps; n18Camps = function () { const L = nc0(); if (scene === 'wild' && on39() && in39(hero.x, hero.y)) FIRE39.forEach(([x, y], i) => { if (fireSt39(i) === 'lit') L.push([x, y]); }); return L; }; }
 // ---- the fireflies: a few at first, and they stay with him. They don't lead him anywhere
@@ -73,7 +74,7 @@ function goatDraw39(G, a, b, t) { const q = (anim + G.t * 3) % 11, lick = !G.hom
 // ---- all of it, in the depth sort
 const LIVE39 = () => scene === 'wild' && K39.ready && on39() && hero.y < 2300 && hero.x < 1960;
 { const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { const n0 = items_.length; vw(items_, a, b, t, n); if (!LIVE39()) return; const [cx, cy] = camT(); K39.cam = [cx, cy];
-    for (let i = items_.length - 1; i >= n0; i--) { const q = items_[i]; if (q.x < 1610 && q.y < 1950 && !(q.hw > 400) && !q.keep39) items_.splice(i, 1); }
+    for (let i = items_.length - 1; i >= n0; i--) { const q = items_[i]; if (q.hw > 400) continue; const off = q.y < cy - 60 || q.y - (q.hh || 0) > cy + H + 60 || q.x + (q.hw || 0) < cx - 60 || q.x - (q.hw || 0) > cx + W + 60; if (off || (q.x < 1610 && q.y < 1950 && !q.keep39)) items_.splice(i, 1); }   // (what the valley leaves in the list off screen was costing most of a frame at night)
     for (const [s, x, y] of CL39.deco) { if (x < cx - 60 || x > cx + W + 60 || y < cy - 4 || y > cy + H + 112) continue; items_.push(k39Item(s, x, y, a, b, t, /^tuft/.test(s) ? {sh: 0} : {})); }
     GATE39.forEach(([x, y], i) => { if (near39(x, y)) items_.push(k39Item(i % 3 === 2 ? 'rock1' : 'rock2', x, y, a, b, t, {fl: !!(i % 2)})); });
     for (const G of GOAT39) if (near39(G.x, G.y)) items_.push({x: G.x, y: G.y, hw: 13, hh: 20, d: () => { SH39(G.x, G.y, 9); if (!G.home) k39Draw('salt', G.x + G.f * 17, G.y - 1, a, b, t); goatDraw39(G, a, b, t); }});
