@@ -14,33 +14,32 @@ const LAMP1 = {hook: [172, 86], spot: [172, 119], step: [187, 118], swing: 0, af
 // ---- where the lamp is: 'hook' | 'hand' | 'step' (on the boards, the morning after) ------------------------------------------------
 function lamp1St() { const s = S17();
   if (!s.lamp) s.lamp = story.dogGone ? (story.called && !s.keep ? 'step' : 'hand') : scene === 'out' || scene === 'house' || scene === 'barn' ? 'hook' : 'hand';   // older saves
-  if (story.dogGone && story.called && s.lamp === 'hook') s.lamp = 'step';                                      // never lost, even if he didn't take it that day
   return s.lamp; }
-{ const b0 = beat; beat = function (id) { const r = b0.apply(this, arguments); if (id === 'called') lamp1Set('step'); return r; }; }   // the night she isn't there he puts it down by the door and never hangs it
+{ const b0 = beat; beat = function (id) { const r = b0.apply(this, arguments); if (id === 'called' && lamp1St() === 'hand') lamp1Set('step'); return r; }; }   // the night she isn't there he puts it down by the door and never hangs it
 function lamp1Set(v) { S17().lamp = v; v === 'hand' ? items.add('lamp01') : items.delete('lamp01'); uiSync(); questSync(); }
 const lamp1Quiet = () => scene === 'ambush' || (typeof CARRY === 'object' && CARRY.on) || (!!story.dogGone && !story.called);   // the locked scenes
 const lamp1Bed = () => !story.dogGone && lamp1St() === 'hand' && ((story.day === 1 && !!story.glimmer) || (story.day === 2 && !!story.home2));
 const lamp1Sent = () => story.day === 1 ? !!story.jam && !story.glimmer : story.day === 2 ? !!story.eggs && !story.home2 : !!story.d3am;                       // she's told him where he's off to
 const lamp1Gran = () => granNear() && Math.hypot(hero.x - gran.x, hero.y - gran.y) < Math.hypot(hero.x - LAMP1.spot[0], hero.y - LAMP1.spot[1]);   // standing by her, Enter is for her
-const lamp1OnWall = () => lamp1St() === 'hook' && !story.dogGone;
+const lamp1OnWall = () => lamp1St() === 'hook';
 
-function lamp1Take() { const s = S17(), after = !!story.called; lamp1Set('hand'); v17Audio('lamp');
-  if (after) return say2([['boy', 'Grandma\'s lamp, on the boards where you put it down.'], ['boy', 'You look at the hook for a while. There\'s nobody in to tell.'],
+function lamp1Take() { const s = S17(), after = !!story.called; hung = lamp1St() === 'hook'; lamp1Set('hand'); v17Audio('lamp');
+  if (after) return say2([['boy', hung ? 'Grandma\'s lamp, still on its hook.' : 'Grandma\'s lamp, on the boards where you put it down.'], ['boy', 'You look at the hook for a while. There\'s nobody in to tell.'],
     ['boy', items.has('oil01') ? 'You fill it from the square tin. Then you take it with you.' : s.wick ? 'You trim the wick flat, the way she showed you. Then you take it with you.' : 'You take it with you.']], () => { s.lampMine = true; items.delete('oil01'); uiSync(); saveGame('lamp'); });
   if (!s.lampSaid) { s.lampSaid = true; say('Grandma\'s lamp. It\'s heavier than it looks.', 2.8); }
   saveGame('lamp'); }
 function lamp1Hang() { const s = S17(), bed = lamp1Bed(); lamp1Set('hook'); LAMP1.swing = 1; v17Audio('lamp');
   if (bed && !s.lampIn) { s.lampIn = true; LAMP1.after = 1.3; return; }   // the swing first, then her
-  say(bed ? 'It swings twice, then settles. You\'re in.' : 'Back on its hook.', 2.6); saveGame('lamp'); }
+  setTimeout(() => { if (scene === 'out' && !convo && !cut) say('It swings twice, then settles. You\'re in.', 2.6); }, 1100); saveGame('lamp'); }
 INTERACT.out.push({x: LAMP1.spot[0], y: LAMP1.spot[1], r: 19, badge: () => lamp1St() === 'step' ? [LAMP1.step[0], LAMP1.step[1] - 16] : [LAMP1.hook[0], LAMP1.hook[1] - 14],
   label: () => lamp1St() === 'hand' ? 'to hang the lamp' : 'to take the lamp',
-  when: () => !!story.talkedGran && (story.dogGone ? !!story.called && lamp1St() === 'step' : lamp1St() !== 'hand' ? lamp1Sent() : lamp1Bed()) && !lamp1Gran(),
+  when: () => !!story.talkedGran && (story.dogGone ? !!story.called && lamp1St() !== 'hand' : lamp1St() !== 'hand' ? lamp1Sent() : lamp1Bed()) && !lamp1Gran(),
   act: () => lamp1St() === 'hand' ? lamp1Hang() : lamp1Take()});
 
 // ---- the yard's gates: one nudge if it's still on the hook, then it's his choice; after she's gone he won't leave without it -----------
 { const og0 = outGate13; outGate13 = function (side) { const why = og0(side); if (why) return why;
     const S = story, st = lamp1St();
-    if (S.dogGone) { if (S.called && st === 'step') return 'Grandma\'s lamp is still by the door. Not without that.'; return null; }
+    if (S.dogGone) { if (S.called && st !== 'hand') return 'Grandma\'s lamp is still by the door. Not without that.'; return null; }
     if (st !== 'hook') return null;
     const k = S.day, now = performance.now();
     if (!LAMP1.nag[k]) LAMP1.nag[k] = now;
@@ -112,7 +111,7 @@ const loaf1Got = () => { S17().loaf = 2; items.add('loaf01'); uiSync(); questSyn
     if (lamp1Bed()) return 'Lamp on its hook. Then bed.';
     if (S.day === 2 && S.eggs && !S.haven1 && S.hasDog && s.eggIn) return 'Eggs for the counter inside. Don\'t let them keep the token.';
     if (S.day === 2 && s.loaf === 2 && S.haven1 && !S.chasing && !S.chased) return 'A loaf for him at the car. Then home.';
-    if (d3s31() === 1 && scene === 'wild' && !s.oil1) return 'Out west, wherever he says. Or up for her oil.';
+    if (d3s31() === 1 && scene === 'wild' && !s.oil1 && lamp1St() === 'hand') return 'Out west, wherever he says. Or up for her oil.';
     if (d3s31() === 1 && items.has('oil01')) return scene === 'wild' ? 'Her oil. Keep it upright.' : 'Her oil. Then out west, he\'s waiting.';
     return r; }; }
 
@@ -145,7 +144,7 @@ const LAMP1_SC = new Set(['out', 'wild', 'haven', 'circle', 'dungeon']);
     return p0(x, y, R, k, cool); }; }
 // keep the satchel and the flag together (loads, jumps, new games)
 { const ve0 = v17Every; v17Every = function (dt) { if (LAMP1.eggNext && !convo && !cut && !talk.on) { LAMP1.eggNext = false; if (S17().tomGiven && scene === 'wild') egg1Say(); }
-    if (LAMP1.after > 0 && (LAMP1.after -= dt) <= 0) say2([['gran', 'There. Now I know you\'re in.']], () => saveGame('lamp'));
+    if (LAMP1.after > 0 && !convo && !cut && !talk.on && (LAMP1.after -= dt) <= 0 && scene === 'out') say2([['gran', 'There. Now I know you\'re in.']], () => saveGame('lamp'));
     const h = lamp1St() === 'hand'; if (h !== items.has('lamp01')) { h ? items.add('lamp01') : items.delete('lamp01'); uiSync(); } return ve0(dt); }; }
 { const n0 = newGame13; newGame13 = function () { n0(); LAMP1.nag = {}; LAMP1.swing = 0; S17().lamp = 'hook'; }; }
 // ---- the top step: where a cliff stair's top edge steps up by a pixel or two, its handrail was drawn right across the way, so the

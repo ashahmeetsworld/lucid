@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()=='error'&&errs.push(m.text()));
+const E=s=>p.evaluate(s=>__slot.ev(s),s);await p.goto('file:///tmp/r1/final.html',{timeout:90000});await p.waitForFunction(()=>window.__scape&&__scape.wlReady&&window.__slot,null,{timeout:90000});await p.keyboard.press('Enter');await p.waitForTimeout(900);
+const D=async()=>{for(let i=0;i<14&&await E('!!convo');i++){await p.keyboard.press('Enter');await p.waitForTimeout(250);}};const ld=async(i,mod='')=>{await E(`(()=>{const d=JSON.parse(JUMP27[${i}][2]);${mod};localStorage.setItem(SAVE_KEY,JSON.stringify(d));loadGame();})();0`);await p.waitForTimeout(2600);await D();};const at=async()=>{await E('scene="out";hero.x=172;hero.y=121;hero.dir=1;snapCam();0');await p.waitForTimeout(400);};
+const ent=async()=>{for(let k=0;k<3;k++){const l=await E('S17().lamp');await p.keyboard.press('Enter');await p.waitForTimeout(500);if(l!==await E('S17().lamp'))return;}};
+// A: the lamp was left on the hook on day 3, then the loss and the night
+await ld(6,'d.story.s17.lamp="hook";d.items=d.items.filter(k=>k!=="lamp01")');await E('story.dogGone=true;story.granGone=true;story.sawEmpty=true;story.hasDog=false;beat("called");story.s17.keep="shawl17";0');await at();console.log('A',await E('JSON.stringify([S17().lamp,outGate13("n"),(interactNear()||{}).label&&interactNear().label()])'));await ent();await D();console.log('A2',await E('JSON.stringify([S17().lamp,items.has("lamp01"),outGate13("n"),questText()])'));
+// B: carried it: called puts it on the boards
+await ld(6);await E('story.dogGone=true;story.granGone=true;story.sawEmpty=true;story.hasDog=false;beat("called");story.s17.keep="shawl17";0');await at();console.log('B',await E('S17().lamp'),await E('interactNear().label()'));await ent();await D();console.log('B2',await E('S17().lamp'));
+// C: second bedtime hang, day 2
+await ld(5,'d.story.day=2;d.story.home2=true;d.story.s17.lamp="hand";d.items.push("lamp01")');await at();console.log('C',await E('questText()'),await E('interactNear().label()'));await ent();await p.waitForTimeout(1500);console.log('C2',await E('S17().lamp'),await E('!!convo'),await E('sleepOK13()'));await D();
+// D: an old v0.35.5 save mid ep 9, no lamp in it
+await ld(13);console.log('D',await E('JSON.stringify([scene,S17().lamp,items.has("lamp01")])'));console.log('fps',await p.evaluate(()=>new Promise(r=>{let n=0,t=performance.now();const f=()=>{n++;performance.now()-t>3000?r((n/3).toFixed(0)):requestAnimationFrame(f)};f()})));
+console.log('errs',errs);await b.close()})();
