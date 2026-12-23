@@ -26,7 +26,7 @@ h1{margin:0;font-weight:600;font-size:34px;letter-spacing:1px}
 </head>
 <body>
 <div id="wrap"><canvas id="c" width="448" height="304"></canvas></div>
-<div id="key"><b>R</b>restart room</div>
+<div id="key"><b>R</b>restart room &nbsp; <b>E</b>entrance</div>
 
 <div class="screen" id="pick"><div id="cards" class="hide"></div><button id="toLoad" class="hide"></button><button id="toTitle" class="hide"></button></div>
 
@@ -1783,15 +1783,30 @@ const D3SND = {
 function d3Snd(type, x, y, vol = 1) { const L = units[lead] || BOY, dx = x - L.x, d = hyp(dx, (y - L.y) * 1.2), pan = clamp(dx / 150, -1, 1), v = vol * clamp(1.15 - d / 340, .1, 1);
   const a = hrAC(); if (a && D3SND[type]) { try { D3SND[type](a, hrOut(a, pan, v)); } catch (e) {} } }
 
-// ---- the room: the shrine's first hall ------------------------------------------------------------------------------------------
-const D3ROOM = {id: 1, x0: 180, y0: 130, x1: 620, y1: 430, wallH: 44, start: [400, 412], exit: [400, 130], seed: 31,
+// ---- the room: the shrine's first hall, a cavern (his cave picture d3-002, drawn from by eye, painted here in code) ----------------
+// The hall is a union of rounded lobes with a wobbling rim: curving cliffs of stacked round stones, three stone-cluster islands,
+// navy-black beyond. walkable() reads a mask eroded from that shape, so nobody stands in a cliff or an island.
+const D3ROOM = {id: 1, x0: 170, y0: 130, x1: 630, y1: 440, wallH: 40, start: [400, 412], exit: [400, 130], seed: 31,
   trail: [[400, 432], [400, 398], [372, 370], [332, 352], [302, 324], [292, 294], [316, 264], [370, 248], [430, 242], [472, 224], [478, 194], [444, 168], [400, 154], [400, 128]],
   pockets: [[400, 400, 48, 30], [300, 298, 40, 28], [466, 214, 36, 26], [400, 158, 36, 20]],
   banks: [[522, 372, 104, 66], [250, 392, 92, 56], [218, 282, 74, 96], [424, 302, 84, 32], [566, 254, 84, 96], [268, 176, 104, 52], [566, 162, 74, 42], [338, 214, 34, 22]],
-  obs: [[352, 424, 5, 'lantern'], [448, 424, 5, 'lantern'], [250, 344, 7, 'stump'], [530, 306, 7, 'stump'], [292, 196, 6, 'stump'], [566, 404, 8, 'roots'], [206, 206, 7, 'roots'], [592, 214, 6, 'roots'], [362, 148, 6, 'brazier'], [438, 148, 6, 'brazier']]};
-function walkable(x, y) {
-  const R = D3.room; if (!R) return false;
-  if (x < R.x0 + 6 || x > R.x1 - 6 || y < R.y0 + 8 || y > R.y1 - 4) return false;
+  lobes: [[400, 285, 200, 128], [262, 202, 80, 58], [540, 198, 82, 62], [258, 372, 80, 50], [548, 372, 80, 48], [400, 420, 36, 26], [400, 160, 32, 36], [592, 290, 38, 56], [206, 300, 36, 50], [448, 176, 46, 26]],
+  obs: [[368, 404, 5, 'lantern'], [432, 404, 5, 'lantern'], [470, 300, 20, 'isle'], [338, 196, 18, 'isle'], [574, 332, 16, 'isle'], [566, 404, 8, 'roots'], [206, 210, 7, 'roots'], [592, 218, 6, 'roots'], [368, 166, 6, 'brazier'], [432, 166, 6, 'brazier']],
+  mush: [[214, 168, 3], [314, 152, 2], [486, 150, 3], [604, 186, 2], [624, 300, 3], [612, 392, 2], [520, 418, 3], [300, 420, 2], [186, 362, 3], [182, 258, 2], [446, 318, 2], [356, 214, 2], [588, 350, 2]]};
+const CAVE = {mask: null, walk: null, soft: null, gx: 130, gy: 80, gw: 540, gh: 400};
+function caveD(x, y) { const R = D3ROOM; let d = 9; for (const [cx, cy, rx, ry] of R.lobes) d = Math.min(d, Math.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2));
+  return d - (.045 * Math.sin(x * .07 + y * .031) + .035 * Math.sin(y * .113 - x * .052 + 1.3) + .02 * Math.sin(x * .21 + 2.1)); }
+function caveBuild() {
+  if (CAVE.mask) return; const {gx, gy, gw, gh} = CAVE, M = new Uint8Array(gw * gh), Wk = new Uint8Array(gw * gh), S = new Float32Array(gw * gh);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const d = caveD(gx + i, gy + j); M[j * gw + i] = d < 1 ? 1 : 0; S[j * gw + i] = clamp((1.03 - d) * 9, 0, 1); }
+  const inM = (x, y) => { const i = Math.round(x) - gx, j = Math.round(y) - gy; return i >= 0 && j >= 0 && i < gw && j < gh && M[j * gw + i] === 1; };
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const x = gx + i, y = gy + j;
+    Wk[j * gw + i] = inM(x, y) && inM(x - 8, y) && inM(x + 8, y) && inM(x, y - 7) && inM(x, y + 5) && inM(x - 6, y - 5) && inM(x + 6, y - 5) && inM(x - 6, y + 4) && inM(x + 6, y + 4) ? 1 : 0; }
+  CAVE.mask = M; CAVE.walk = Wk; CAVE.soft = S; CAVE.inM = inM; }
+function caveAt(arr, x, y) { const i = Math.round(x) - CAVE.gx, j = Math.round(y) - CAVE.gy; return i < 0 || j < 0 || i >= CAVE.gw || j >= CAVE.gh ? 0 : arr[j * CAVE.gw + i]; }
+function d3Walkable(x, y) {
+  const R = D3.room; if (!R) return false; caveBuild();
+  if (!caveAt(CAVE.walk, x, y)) return false;
   for (const [ox, oy, r] of R.obs) if (hyp(x - ox, (y - oy) * 1.4) < r + 2) return false;
   return true;
 }
@@ -1844,80 +1859,124 @@ function fumeStep(rdt, wdt) {
   for (const m of D3.motes) { m.t += rdt; m.y += m.vy * rdt; } D3.motes = D3.motes.filter(m => m.t < m.max);
 }
 
-// ---- painting the hall ---------------------------------------------------------------------------------------------------------
+// ---- painting the cavern ---------------------------------------------------------------------------------------------------------
+// Drawn from his cave picture (d3-002) by eye, every pixel placed here: a dark slate-teal floor, deep green clover-moss pools,
+// curving cliffs of stacked round stones with moss caps, navy-black beyond, pale-blue glowing mushrooms, little stone steps.
+// Palette hand-picked in that family (not eyedropped).
+const RS = {o: '#16182a', s0: '#2c2a3c', s1: '#363448', s2: '#3e3e50', s3: '#4c4c5e', s4: '#5a5a6a', s5: '#6c6c80', t0: '#1e383c', t1: '#365a5c', t2: '#5a9094', t3: '#86b4ac',
+  m0: '#1a2c14', m1: '#26401c', m2: '#4c6230', m3: '#74882c', m4: '#a2ae44', v0: '#03051a', v1: '#070c24', mu0: '#96aac4', mu1: '#d4f0fa', mu2: '#eefaff', mu3: '#b4e4cc'};
+function d3Stone(P, cx, cy, w, h, rng, teal, moss) {   // one rounded stone: dark outline, lit top-left, shaded base, maybe a mossy cap with drips
+  const rx = w / 2, ry = h / 2, B = teal ? [RS.t0, RS.t1, RS.t1, RS.t2, RS.t3] : [RS.s0, RS.s1, RS.s2, RS.s3, RS.s4];
+  for (let yy = -Math.ceil(ry) - 1; yy <= Math.ceil(ry) + 1; yy++) { const hw = rx * Math.sqrt(Math.max(0, 1 - (yy / (ry + 1)) ** 2)); if (hw <= 0) continue; P(RS.o, cx - hw - 1, cy + yy, hw * 2 + 2, 1); }
+  for (let yy = -Math.ceil(ry); yy <= Math.ceil(ry); yy++) { const hw = rx * Math.sqrt(Math.max(0, 1 - (yy / (ry + .5)) ** 2)); if (hw <= 0) continue; const t = (yy + ry) / (2 * ry);
+    for (let xx = -Math.floor(hw); xx < Math.ceil(hw); xx++) { const u = xx / (hw || 1); let l = 2 + (t < .3 ? 1 : 0) - (t > .72 ? 1 : 0) - (t > .9 ? 1 : 0) + (u < -.3 && t < .55 ? 1 : 0) - (u > .55 ? 1 : 0);
+      if (t < .22 && u < 0 && (xx + yy) % 2) l++; P(B[Math.max(0, Math.min(4, l))], cx + xx, cy + yy); } }
+  if (moss) { const mw = Math.round(w * (.4 + rng() * .4)), mx = cx - rx * .6 + rng() * rx * .4;
+    P(RS.m1, mx, cy - ry, mw, 2); P(RS.m2, mx + 1, cy - ry - 1, mw - 2, 2); P(RS.m3, mx + 1, cy - ry - 1, Math.max(1, mw * .5), 1);
+    for (let k = 0; k < 3; k++) if (rng() < .6) { const dx = mx + rng() * mw, L = 2 + rng() * h * .7; P(RS.m1, dx, cy - ry + 1, 1, L); P(RS.m2, dx, cy - ry + 1, 1, L * .5); } } }
+function d3Mush(P, x, y, s, rng) {   // a glowing pale-blue mushroom cluster: round white-blue caps, thin pale stalks
+  for (let k = 0; k < 3 + rng() * 3; k++) { const sx = x + (rng() - .5) * s * 3, h = 3 + rng() * 6; P('#6a7c90', sx, y - h, 1, h); P(RS.mu0, sx - 1, y - h - 1, 3, 1); P(RS.mu1, sx, y - h - 1, 1, 1); }
+  const r = s; for (let yy = -r; yy <= 0; yy++) { const hw = Math.round(r * 1.1 * Math.sqrt(1 - (yy / (r + .5)) ** 2)); P(RS.o, x - hw - 1, y - 2 + yy, hw * 2 + 2, 1); }
+  for (let yy = -r + 1; yy <= 0; yy++) { const hw = Math.round(r * 1.1 * Math.sqrt(1 - (yy / (r + .5)) ** 2)) - 1; P(yy < -r / 2 ? RS.mu2 : RS.mu1, x - hw, y - 2 + yy, hw * 2 + 1, 1); P(RS.mu0, x + hw - 1, y - 2 + yy, 1, 1); }
+  P('#fff', x - 1, y - r - 1, 2, 1); P(RS.mu3, x - r, y - 1, 2, 1); P('#6a7c90', x - 1, y - 1, 3, 2); }
+function d3Pipe(P, x, y, rng) {   // a lone thin stalk with a round pale head (the little ghost-pipes along his rims)
+  const h = 5 + Math.floor(rng() * 6), bend = rng() < .5 ? -1 : 1; P('#5c6c7c', x, y - h, 1, h); P('#8a9cb0', x + bend, y - h - 1, 1, 1); P(RS.mu0, x + bend, y - h - 2, 2, 2); P(RS.mu2, x + bend, y - h - 2, 1, 1); }
 function d3Paint(R) {
-  const c = hrCan(W, H), x = c.getContext('2d'), rng = mulberry(R.seed), P = (col, px, py, w = 1, h = 1) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), w, h); };
-  const {x0, y0, x1, y1} = R, TH = R.wallH;
-  x.fillStyle = '#040706'; x.fillRect(0, 0, W, H);
-  // floor: old shrine cobbles, cool teal-grey, moss in the joints
-  x.fillStyle = '#121a19'; x.fillRect(x0, y0, x1 - x0, y1 - y0);
-  for (let row = 0, yy = y0 - 2; yy < y1; row++, yy += 7) { let xx = x0 - (row % 2 ? 7 : 0) - Math.floor(rng() * 5);           // pillow cobbles, like the first dungeon's
-    while (xx < x1) { const w = 9 + Math.floor(rng() * 5), h = 6, v = rng(), body = v < .3 ? '#232d2c' : v < .6 ? '#27322f' : v < .85 ? '#2b3633' : '#2f3b37';
-      for (let j = 0; j < h; j++) { const inset = j === 0 || j === h - 1 ? 2 : j === 1 ? 1 : 0, L = Math.max(xx + inset, x0), Rr = Math.min(xx + w - 1 - inset, x1);
-        if (Rr <= L || yy + j < y0) continue; P(j === h - 1 ? '#1a2221' : j === 0 ? '#354340' : body, L, yy + j, Rr - L, 1); }
-      if (rng() < .35 && yy + 2 >= y0) P('#3a4844', Math.max(x0, xx + 2 + Math.floor(rng() * (w - 5))), yy + 2, 2, 1);
-      xx += w + 1; } }
-  // the shrine walk: flagstones down the middle (the old way in)
-  const wx0 = 376, wx1 = 424;
-  for (let yy = y0, row = 0; yy < y1; yy += 9, row++) for (let xx = wx0 - (row % 2 ? 8 : 0); xx < wx1; xx += 16) { const L = Math.max(xx, wx0), Rr = Math.min(xx + 15, wx1);
-    P('#151d1d', L, yy, Rr - L + 1, 9); P(rng() < .5 ? '#263233' : '#283536', L + 1, yy + 1, Rr - L - 1, 7); P('#303e3e', L + 1, yy + 1, Rr - L - 1, 1); P('#1e2828', L + 1, yy + 7, Rr - L - 1, 1); if (rng() < .3) P('#2f3d3c', L + 3 + Math.floor(rng() * 8), yy + 3 + Math.floor(rng() * 3), 2, 1); }
-  P('#0c1211', wx0 - 1, y0, 1, y1 - y0); P('#0c1211', wx1 + 1, y0, 1, y1 - y0); P('#4a5a50', wx0 - 2, y0, 1, y1 - y0); P('#4a5a50', wx1 + 2, y0, 1, y1 - y0);
-  // moss: soft clumps in the joints, more toward the walls
-  for (let i = 0; i < 170; i++) { let mx = x0 + rng() * (x1 - x0), my = y0 + rng() * (y1 - y0); if (rng() < .5) my = rng() < .5 ? y0 + rng() * 40 : my; if (rng() < .35) mx = rng() < .5 ? x0 + rng() * 30 : x1 - rng() * 30;
-    for (let k = 0; k < 10 + rng() * 14; k++) { P(rng() < .6 ? '#2a4428' : rng() < .7 ? '#35552f' : '#46703a', mx, my); mx += Math.round(rng() * 2 - 1); my += Math.round(rng() * 2 - 1); } }
-  // rot: where the stench sits the stone is stained and slick
-  for (let j = 0; j < FG.h; j++) for (let i = 0; i < FG.w; i++) { const k = j * FG.w + i, b = FG.base[k] * (1 - FG.clean[k]); if (b < .45) continue;
-    for (let q = 0; q < 3; q++) if (rng() < b * .55) P(rng() < .5 ? '#2c3a1c' : rng() < .6 ? '#34461f' : '#1c2614', FG.x0 + i * FG.cs + rng() * 4, FG.y0 + j * FG.cs + rng() * 4, rng() < .3 ? 2 : 1, 1); }
-  for (let i = 0; i < 26; i++) { const px = x0 + 20 + rng() * (x1 - x0 - 40), py = y0 + 20 + rng() * (y1 - y0 - 40); if (fumeAt(px, py) < .5) continue;   // slime puddles
-    const w = 5 + rng() * 8; P('#1d2a12', px - 1, py, w + 2, 3); P('#3c5a1e', px, py, w, 2); P('#6ea838', px + 1, py, Math.max(1, w * .4), 1); }
-  // the burned trail: her path through the rot, scorched clean. Faint blue char marks; the floor runs cooler along it.
+  caveBuild();
+  const c = hrCan(W, H), x = c.getContext('2d'), rng = mulberry(R.seed), P = (col, px, py, w = 1, h = 1) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))); };
+  const inM = CAVE.inM, nz = FG.noise, BY = (px, py) => BAYER[(py & 3) * 4 + (px & 3)];
+  const {gx, gy, gw, gh} = CAVE;
+  // the deep beyond: navy-black, a faint grain
+  x.fillStyle = RS.v0; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1400; i++) P(rng() < .6 ? RS.v1 : '#0a1030', rng() * W, rng() * H, rng() < .3 ? 2 : 1, 1);
+  // the floor: dark slate-teal, mottled in big soft patches (calm), dithered between four tones; darker where it meets the rim
+  const FT = ['#1a3135', '#1d3538', '#20393b', '#233d3e', '#274241'];
+  const near = (px, py, r) => !inM(px - r, py) || !inM(px + r, py) || !inM(px, py - r) || !inM(px, py + r);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const px = gx + i, py = gy + j; if (!inM(px, py)) continue;
+    let v = .4 + .3 * nz(px / 52, py / 40) + .18 * nz(px / 15 + 40, py / 12) + .12 * nz(px / 4, py / 4);
+    if (near(px, py, 3)) v -= .5; else if (near(px, py, 7)) v -= .25;
+    const l = Math.max(0, Math.min(4, Math.floor((v - .35) * 3.2 + BY(px, py) * 1.2)));
+    x.fillStyle = FT[l]; x.fillRect(px, py, 1, 1); }
+  // moss pools: deep green clover beds in a few big soft shapes (decor, you walk over them)
+  const pools = [[300, 372, 46, 26], [486, 402, 40, 18], [246, 236, 30, 22], [532, 262, 34, 30], [420, 226, 30, 14], [596, 240, 18, 26]];
+  const poolV = (px, py) => { let v = -9; for (const [cx, cy, rx, ry] of pools) v = Math.max(v, 1 - Math.hypot((px - cx) / rx, (py - cy) / ry)); return v < -.15 ? -1 : v + (nz(px / 7 + 13, py / 6 + 5) - .5) * .34; };
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const px = gx + i, py = gy + j; if (!inM(px, py) || near(px, py, 4)) continue; const v = poolV(px, py); if (v < .05) continue;
+    x.fillStyle = v < .12 ? (BY(px, py) < .5 ? RS.m0 : '#1a3028') : v < .3 ? RS.m0 : '#1f361a'; x.fillRect(px, py, 1, 1); }
+  for (let n = 0; n < 1500; n++) { const px = Math.round(gx + rng() * gw), py = Math.round(gy + rng() * gh); if (!inM(px, py) || poolV(px, py) < .14) continue;   // the clover: little trefoils, lit top-left
+    const r = rng(), cA = r < .4 ? '#2a4a22' : r < .75 ? '#335a28' : '#2c5236', cL = rng() < .3 ? '#4f7a34' : '#41682e';
+    P(RS.m0, px - 1, py + 1, 4, 1); P(cA, px - 1, py, 1, 1); P(cA, px + 1, py, 1, 1); P(cA, px, py - 1, 1, 1); P(cL, px, py - 1, 1, 1); if (rng() < .5) P(cL, px - 1, py, 1, 1); }
+  // tufts and pebbles on the bare floor (sparse: the floor stays calm)
+  for (let n = 0; n < 120; n++) { const px = Math.round(gx + rng() * gw), py = Math.round(gy + rng() * gh); if (!inM(px, py) || near(px, py, 6) || poolV(px, py) > 0) continue;
+    if (rng() < .55) { P('#12222a', px, py + 1, 3, 1); P(rng() < .5 ? '#3a5654' : '#34504e', px, py, 2, 1); P('#527472', px, py, 1, 1); }
+    else { P('#1e4030', px, py, 1, 2); P('#2a5a3a', px + 1, py - 1, 1, 2); P('#2a5a3a', px - 1, py, 1, 1); } }
+  // pale cyan light pools on the floor where the light falls through (his glowing patches)
+  for (const [lx, ly, lr] of [[488, 172, 26], [574, 214, 20], [356, 262, 18]]) for (let yy = -lr; yy <= lr; yy++) for (let xx = -lr * 1.3; xx <= lr * 1.3; xx++) { const px = Math.round(lx + xx), py = Math.round(ly + yy * .7); if (!inM(px, py)) continue;
+    const k = 1 - Math.hypot(xx / 1.3, yy) / lr; if (k <= 0) continue; if (k * .9 > BY(px, py) + .25) { x.fillStyle = k > .55 ? 'rgba(110,220,200,.32)' : 'rgba(80,190,180,.22)'; x.fillRect(px, py, 1, 1); } }
+  // the burned trail: faint blue scorch marks (her path through the rot), no band, just marks
   FG.scorch = [];
-  for (let j = 0; j < FG.h; j++) for (let i = 0; i < FG.w; i++) { const px = FG.x0 + i * FG.cs, py = FG.y0 + j * FG.cs; if (py < y0 || px < x0 || px >= x1 || py >= y1) continue;   // cool air: the floor runs bluer along her path
-    let c = 0; for (let q = 0; q < R.trail.length - 1; q++) { const [ax, ay] = R.trail[q], [bx, by] = R.trail[q + 1]; c = Math.max(c, clamp(1 - (d3Seg(px + 2, py + 2, ax, ay, bx, by) - 6) / 6, 0, 1)); }
-    if (c > 0) { x.fillStyle = `rgba(90,150,230,${(c * .1).toFixed(3)})`; x.fillRect(px, py, FG.cs, FG.cs); } }
-  let side = 1, acc = 0;                                                                     // scorch marks where she burned her way: a char ring, a blue ember heart
+  let side = 1, acc = 0;
   for (let q = 0; q < R.trail.length - 1; q++) { const [ax, ay] = R.trail[q], [bx, by] = R.trail[q + 1], L = hyp(bx - ax, by - ay), nx = -(by - ay) / L, ny = (bx - ax) / L;
-    for (let t = 0; t < L; t += 1) { acc += 1; if (acc < 8) continue; acc = 0; side = -side;
-      const px = Math.round(ax + (bx - ax) * t / L + nx * side * 4 + (rng() - .5) * 2), py = Math.round(ay + (by - ay) * t / L + ny * side * 3 + (rng() - .5) * 2); if (py < y0 + 4 || py > y1 - 3) continue;
-      P('#0e1418', px - 3, py, 7, 1); P('#0e1418', px - 2, py - 1, 5, 3); P('#0b1015', px - 2, py + 1, 5, 1);
-      P('#1d3552', px - 1, py, 3, 1); P(rng() < .5 ? '#3d6fb0' : '#4f86d0', px, py, 1, 1); if (rng() < .4) P('#7fb6ff', px + (rng() < .5 ? -1 : 1), py - 1, 1, 1);
-      for (let k = 0; k < 3; k++) P(rng() < .5 ? '#1c2a3a' : '#253a55', px + Math.round((rng() - .5) * 10), py + Math.round((rng() - .5) * 6));
+    for (let t = 0; t < L; t += 1) { acc += 1; if (acc < 7 + ((q * 5 + t) % 6)) continue; acc = 0; side = -side; if (rng() < .25) continue;
+      const px = Math.round(ax + (bx - ax) * t / L + nx * side * 4 + (rng() - .5) * 3), py = Math.round(ay + (by - ay) * t / L + ny * side * 3 + (rng() - .5) * 2); if (!inM(px, py) || !inM(px, py - 4)) continue;
+      x.fillStyle = 'rgba(4,8,20,.4)'; x.fillRect(px - 3, py, 7, 1); x.fillRect(px - 2, py - 1, 5, 3);                      // a soft char
+      x.fillStyle = 'rgba(80,140,230,.42)'; x.fillRect(px - 2, py, 4, 1); P(rng() < .5 ? '#3a6aae' : '#4a80cc', px, py, 1, 1);   // a faint blue burn
+      if (rng() < .6) { x.fillStyle = 'rgba(90,150,235,.3)'; x.fillRect(px + (rng() < .5 ? -3 : 2), py - 1, 1, 1); }
       FG.scorch.push([px, py - 1, rng() * 6.28]); } }
-  // walls: carved shrine stone, gold trim, vines; the stench seeps through the joints
-  const blk = (rx, ry, rw, rh, dark) => { x.fillStyle = dark ? '#0d1413' : '#172120'; x.fillRect(rx, ry, rw, rh);
-    for (let yy = ry, row = 0; yy < ry + rh - 1; yy += 8, row++) for (let xx = rx - (row % 2 ? 8 : 0); xx < rx + rw; xx += 16) { const L = Math.max(xx, rx), Rr = Math.min(xx + 15, rx + rw - 1), v = rng();
-      P(dark ? (v < .5 ? '#162120' : '#1a2625') : (v < .4 ? '#24312f' : v < .8 ? '#283634' : '#2d3c39'), L, yy + 1, Rr - L, 6); P(dark ? '#1f2c2a' : '#364743', L, yy + 1, Rr - L, 1); P('#0b100f', L, yy + 7, Rr - L + 1, 1); } };
-  blk(x0 - 16, y0 - TH, x1 - x0 + 32, TH, false); blk(x0 - 16, y0, 16, y1 - y0 + 12, true); blk(x1, y0, 16, y1 - y0 + 12, true); blk(x0 - 16, y1, x1 - x0 + 32, 12, true);
-  P('#06090a', x0, y0, x1 - x0, 2); P('#3b4a45', x0, y1, x1 - x0, 1); P('#25322f', x0 - 1, y0, 1, y1 - y0); P('#25322f', x1, y0, 1, y1 - y0);
-  P('#5a4418', x0 - 16, y0 - 6, x1 - x0 + 32, 3); P('#b08a3a', x0 - 16, y0 - 6, x1 - x0 + 32, 1); P('#7a5e28', x0 - 16, y0 - 4, x1 - x0 + 32, 1);         // gold trim (the old craft)
-  P('#5a4418', x0 - 16, y0 - TH + 2, x1 - x0 + 32, 2); P('#c9a044', x0 - 16, y0 - TH + 2, x1 - x0 + 32, 1);
-  for (let lx = x0 + 22; lx < x1 - 10; lx += 48) { if (Math.abs(lx - 400) < 34) continue;                                        // niches (their blue fire is drawn live)
-    P('#0a0f10', lx - 5, y0 - TH + 10, 10, 16); P('#0a0f10', lx - 4, y0 - TH + 9, 8, 1); P('#7a5e28', lx - 6, y0 - TH + 26, 12, 1); P('#b08a3a', lx - 6, y0 - TH + 25, 12, 1); P('#3a4844', lx - 6, y0 - TH + 10, 1, 15); P('#3a4844', lx + 5, y0 - TH + 10, 1, 15); }
-  // vines, and toxic drips out of the cracks
-  for (let i = 0; i < 26; i++) { let vx = x0 - 12 + rng() * (x1 - x0 + 24), vy = y0 - TH + 3; if (Math.abs(vx - 400) < 26) continue; const L = 8 + rng() * 30;
-    for (let k = 0; k < L; k++) { P(k % 5 === 0 ? '#3e6a30' : '#2a4a24', vx, vy + k); if (k % 4 === 2) P(rng() < .5 ? '#4f8a3a' : '#5e9c42', vx + (rng() < .5 ? -1 : 1), vy + k, 2, 1); vx += rng() < .2 ? (rng() < .5 ? -1 : 1) : 0; } }
-  for (let i = 0; i < 14; i++) { const dx = x0 + rng() * (x1 - x0), dy = y0 - TH + 8 + rng() * (TH - 14); if (Math.abs(dx - 400) < 26) continue; const L = 3 + rng() * 9;
-    P('#1c2a14', dx - 1, dy, 3, 2); for (let k = 0; k < L; k++) P(k > L - 2 ? '#9cf060' : '#5e9c32', dx, dy + k); }
-  // the way on: a gold-framed arch at the top (sealed until the hall is clean)
-  const [ex] = R.exit; P('#05080a', ex - 13, y0 - 30, 26, 30); P('#05080a', ex - 11, y0 - 33, 22, 3); P('#05080a', ex - 8, y0 - 35, 16, 2);
-  P('#7a5e28', ex - 15, y0 - 31, 2, 31); P('#7a5e28', ex + 13, y0 - 31, 2, 31); P('#c9a044', ex - 15, y0 - 31, 1, 31); P('#c9a044', ex + 13, y0 - 31, 1, 31);
-  P('#7a5e28', ex - 12, y0 - 35, 24, 2); P('#c9a044', ex - 10, y0 - 37, 20, 2); P('#c9a044', ex - 7, y0 - 39, 14, 2); P('#e8c866', ex - 2, y0 - 41, 4, 2);
+  // the rim: rounded stones heaped along every edge, stacked into cliffs where the edge faces you (the top and the upper sides)
+  const stones = [];
+  for (let py = gy + 2; py < gy + gh - 2; py += 3) for (let px = gx + 2; px < gx + gw - 2; px += 3) { if (inM(px, py)) continue;
+    let k = 0; for (const [dx, dy] of [[0, 4], [0, -4], [4, 0], [-4, 0], [0, 7], [0, -7], [7, 0], [-7, 0], [5, 5], [-5, 5], [5, -5], [-5, -5]]) if (inM(px + dx, py + dy)) k++;
+    if (!k || rng() > .42) continue;
+    const cliff = inM(px, py + 6) || inM(px, py + 9);                                                            // floor below it: a cliff face
+    const gap = (Math.abs(px - 400) < 22 && (py > 425 || py < 140));                                            // the steps in and out
+    if (gap) continue;
+    stones.push([px + (rng() - .5) * 3, py, 8 + rng() * 6, 6 + rng() * 3, rng() < .22, rng() < (cliff ? .35 : .2)]);
+    if (cliff) for (let t = 1; t <= 3; t++) if (rng() < .85 - t * .12) stones.push([px + (rng() - .5) * 5 + (t % 2) * 3, py - t * 7, 10 + rng() * 6 - t, 7 + rng() * 2, rng() < .25, t === 3 || rng() < .22]); }
+  stones.sort((a, b) => a[1] - b[1]);
+  for (const [sx, sy, w, h, teal, moss] of stones) d3Stone(P, sx, sy, w, h, rng, teal, moss);
+  // dark stones scattered out in the black, fading
+  for (let n = 0; n < 700; n++) { const px = Math.round(gx + rng() * gw), py = Math.round(gy + rng() * gh); if (inM(px, py)) continue; let dm = 99;
+    for (let r = 10; r <= 40 && dm === 99; r += 6) for (const [dx, dy] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (inM(px + dx, py + dy)) { dm = r; break; }
+    if (dm === 99 || rng() > (1 - dm / 44)) continue; x.globalAlpha = .35 + .4 * (1 - dm / 44); P(RS.o, px - 1, py - 1, 6, 4); P(rng() < .6 ? '#141a30' : '#16263a', px, py - 1, 4, 3); P('#1e2a44', px, py - 1, 2, 1); x.globalAlpha = 1; }
+  // pale mushrooms and ghost-pipes along the rims
+  for (const [mx, my, ms] of R.mush) d3Mush(P, mx, my, ms, rng);
+  for (let n = 0; n < 90; n++) { const px = Math.round(gx + rng() * gw), py = Math.round(gy + rng() * gh); if (!inM(px, py) || !near(px, py, 9) || near(px, py, 3)) continue; d3Pipe(P, px, py, rng); }
+  // little stone steps: in at the bottom, up and out at the top
+  for (let k = 0; k < 3; k++) { const yy = 436 + k * 4, w = 30 - k * 2; P(RS.o, 400 - w / 2 - 1, yy - 1, w + 2, 5); P(RS.s3, 400 - w / 2, yy, w, 2); P(RS.s4, 400 - w / 2, yy, w, 1); P(RS.s1, 400 - w / 2, yy + 2, w, 2); }
+  for (const sx of [-21, 21]) for (let k = 0; k < 2; k++) d3Stone(P, 400 + sx, 438 + k * 6, 10, 7, rng, k === 0, k === 0);
+  const [ex] = R.exit; P(RS.o, ex - 15, 96, 30, 34); P('#02040c', ex - 13, 98, 26, 32); P('#02040c', ex - 10, 94, 20, 4);
+  for (let k = 0; k < 3; k++) { const yy = 120 + k * 4, w = 22 + k * 3; P(RS.o, ex - w / 2 - 1, yy - 1, w + 2, 5); P(RS.s3, ex - w / 2, yy, w, 2); P(RS.s5, ex - w / 2, yy, w, 1); P(RS.s1, ex - w / 2, yy + 2, w, 2); }
+  for (const sx of [-18, 18]) for (let k = 0; k < 4; k++) d3Stone(P, ex + sx + (rng() - .5) * 3, 100 + k * 8, 10, 8, rng, k === 1, k === 0);
+  d3Stone(P, ex, 92, 30, 8, rng, false, true);
   return c;
 }
-// props (drawn sorted with everyone): stone lanterns, broken pillars, roots, blue-fire braziers
+// an island: a heap of round stones stacked in tiers, mossy caps and drips, a mushroom at its foot (rendered once, then reused)
+function d3Isle(o) {
+  const [X, Y, r] = o, w = Math.round(r * 2.6 + 16), h = Math.round(r * 2.4 + 20), c = hrCan(w, h), x = c.getContext('2d'), rr = mulberry(X * 31 + Y * 7);
+  const P = (col, px, py, ww = 1, hh = 1) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), Math.max(1, Math.round(ww)), Math.max(1, Math.round(hh))); };
+  const ox = w / 2, oy = h - 6, rx = r * 1.15, ry = r / 1.4;
+  x.fillStyle = 'rgba(2,4,10,.55)'; x.beginPath(); x.ellipse(ox, oy + 1, rx + 3, ry * .7 + 2, 0, 0, 6.3); x.fill();
+  const st = [];
+  for (let t = 0; t < 4; t++) { const k = 1 - t * .22, n = Math.max(2, Math.round(5 * k + 1));
+    for (let i = 0; i < n; i++) { const a = Math.PI + (i + .5) / n * Math.PI, bx = ox + Math.cos(a) * rx * k * .85, by = oy - t * 8 + Math.sin(a) * ry * k * .5;   // back half of the ring
+      st.push([bx + (rr() - .5) * 3, by, 11 + rr() * 5 - t, 7 + rr() * 2, rr() < .25, t === 3 || rr() < .25]); }
+    for (let i = 0; i < n; i++) { const a = (i + .5) / n * Math.PI, bx = ox + Math.cos(a) * rx * k * .85, by = oy - t * 8 + Math.sin(a) * ry * k * .6;           // front half
+      st.push([bx + (rr() - .5) * 3, by, 11 + rr() * 5 - t, 7 + rr() * 2, rr() < .25, t === 3 || rr() < .3]); } }
+  st.sort((a, b) => a[1] - b[1]); for (const [sx, sy, ww, hh, teal, moss] of st) d3Stone(P, sx, sy, ww, hh, rr, teal, moss);
+  P(RS.o, ox - 3, oy - 18, 5, 7); P('#0a0c18', ox - 2, oy - 17, 3, 5);                                         // a dark crevice
+  d3Mush(P, ox + rx * .55, oy + 2, 2, rr);
+  o._c = c; o._ox = X - ox; o._oy = Y - oy; }
+// props (drawn sorted with everyone): stone lanterns, islands, mushroom heaps, blue-fire braziers
 function d3Prop(o) { const [x, y, r, k] = o, X = Math.round(x), Y = Math.round(y), P = (col, px, py, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(px, py, w, h); };
   const fl = Math.floor(anim * 8 + X) % 3;
   if (k === 'lantern') { P('rgba(2,4,4,.5)', X - 6, Y, 13, 2); P('#1a2220', X - 5, Y - 3, 11, 4); P('#4e5a56', X - 4, Y - 3, 9, 2); P('#2c3634', X - 2, Y - 11, 5, 8); P('#55625e', X - 2, Y - 11, 1, 8);
     P('#1a2220', X - 5, Y - 18, 11, 7); P('#4e5a56', X - 4, Y - 17, 9, 5); P('#0a1214', X - 2, Y - 16, 5, 3); P(fl ? '#5aa0ff' : '#8cc8ff', X - 1, Y - 16 + (fl === 2 ? 1 : 0), 3, 2); P('#dff0ff', X, Y - 15, 1, 1);
     P('#1a2220', X - 7, Y - 21, 15, 3); P('#64716c', X - 6, Y - 21, 13, 1); P('#2f4a28', X - 6, Y - 21, 4, 1); P('#46703a', X + 3, Y - 22, 3, 1); P('#64716c', X - 1, Y - 23, 3, 2); }
-  else if (k === 'stump') { P('rgba(2,4,4,.5)', X - 9, Y, 19, 2);
-    P('#121918', X - 7, Y - 14, 15, 15); P('#3a4644', X - 6, Y - 13, 13, 14); P('#56645f', X - 5, Y - 13, 2, 14); P('#2a3432', X + 4, Y - 13, 2, 14); P('#46534f', X - 1, Y - 13, 1, 14); P('#46534f', X + 2, Y - 13, 1, 14);
-    P('#121918', X - 8, Y - 17, 17, 4); P('#4e5c58', X - 7, Y - 16, 15, 2); P('#66746f', X - 6, Y - 17, 6, 1); P('#2a3432', X + 1, Y - 17, 3, 1); P('#121918', X + 4, Y - 19, 4, 2); P('#56645f', X + 5, Y - 19, 2, 1);
-    P('#7a5e28', X - 6, Y - 4, 13, 1); P('#b08a3a', X - 6, Y - 5, 13, 1); P('#2f4a28', X - 7, Y - 2, 6, 2); P('#46703a', X + 2, Y - 1, 5, 1); P('#3e6a30', X - 6, Y - 16, 4, 1); P('#5e9c32', X + 3, Y - 12, 1, 5); P('#9cf060', X + 3, Y - 8, 1, 1); }
-  else if (k === 'roots') { const rr = mulberry(X * 7 + Y); P('rgba(2,4,4,.5)', X - r - 3, Y, r * 2 + 6, 2);
-    for (let i = 0; i < 6; i++) { let px = X + (rr() - .5) * r * 2, py = Y; const a = rr() * 3.14 + 3.14; for (let q = 0; q < 8; q++) { P('#24180f', px, py - 1, 2, 2); P('#4a3424', px, py - 1, 1, 1); px += Math.cos(a) * 1.3; py += Math.sin(a) * .9; } }
-    for (let i = 0; i < 10; i++) { const lx = X + (rr() - .5) * r * 2.4, ly = Y - 3 - rr() * r * 1.3; P('#1e3a1c', lx - 1, ly, 3, 2); P(rr() < .5 ? '#3e6a30' : '#4f8a3a', lx, ly, 2, 1); }
-    P('#c8c0a8', X + 2, Y - 6, 3, 2); P('#6a9a3a', X + 3, Y - 4, 1, 3); }
+  else if (k === 'isle') { if (!o._c) d3Isle(o); g.drawImage(o._c, Math.round(o._ox), Math.round(o._oy)); const k3 = .5 + .5 * Math.sin(anim * 2 + X); P(`rgba(235,253,254,${(.25 + .4 * k3).toFixed(2)})`, Math.round(X + r * .63) - 1, Y - 3, 3, 1); }
+  else if (k === 'roots') { const rr = mulberry(X * 7 + Y), Q = (col, px, py, w = 1, h = 1) => P(col, Math.round(px), Math.round(py), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));   // a mossy stone heap with glowing mushrooms
+    P('rgba(2,4,8,.55)', X - r - 3, Y - 1, r * 2 + 6, 3);
+    d3Stone(Q, X - 4, Y - 3, 11, 7, rr, true, true); d3Stone(Q, X + 5, Y - 2, 9, 6, rr, false, false);
+    const k3 = .5 + .5 * Math.sin(anim * 2 + X); d3Mush(Q, X + 1, Y - 4, 3, rr); P(`rgba(235,253,254,${(.3 + .4 * k3).toFixed(2)})`, X - 1, Y - 10, 3, 1); }
   else if (k === 'brazier') { P('rgba(2,4,4,.5)', X - 7, Y, 15, 2); P('#151d1c', X - 3, Y - 9, 7, 10); P('#4e5a56', X - 2, Y - 9, 5, 9); P('#7a5e28', X - 2, Y - 6, 5, 1);
     P('#151d1c', X - 7, Y - 14, 15, 5); P('#5a6662', X - 6, Y - 14, 13, 3); P('#c9a044', X - 6, Y - 14, 13, 1); P('#2c3634', X - 5, Y - 11, 11, 1);
     const h = 7 + fl; for (let i = 0; i < 9; i++) { const fx_ = X - 4 + i, hh = Math.max(1, h - Math.abs(i - 4) * 1.6 + ((i + fl) % 2)); P('#2a5ab8', fx_, Y - 15 - hh, 1, hh); if (hh > 3) P('#6aa8ff', fx_, Y - 15 - hh + 2, 1, hh - 3); if (hh > 5) P('#dff0ff', fx_, Y - 15 - hh + 4, 1, Math.max(1, hh - 6)); }
@@ -2069,7 +2128,7 @@ const d3ColonyK = () => ({speed: 0, range: 0});
 const d3TrailK = () => ({speed: 0, keep: 24, range: 54, wind: .72, recover: .95, cool: 1.8, attack: 'lunge', lunge: 185});
 
 // ---- the loop -------------------------------------------------------------------------------------------------------------------
-function update(rdt) {
+function d3Update(rdt) {
   rdt = Math.max(0, rdt);
   if (pressed.esc && mode === 'play') { mode = 'paused'; showScreen('pause'); for (const k in keys) keys[k] = false; PIN.punch = false; return; }
   hero = BOY;
@@ -2287,8 +2346,9 @@ const FCOL = [[0, 0, 0, 0], [70, 132, 58, 60], [90, 166, 68, 96], [126, 210, 82,
 function d3Lights() {
   const Ls = [], L = (x, y, r, a = 1, sq = .62, rgb = null) => Ls.push({x, y, r, a, sq, rgb});
   for (const u of units) if (!u.down) L(u.x, u.y - 10, u === BOY ? 40 : 26, u === BOY ? 1 : .8, .8, u === BOY ? '255,170,90' : null);
-  for (const o of D3.room.obs) { if (o[3] === 'brazier') L(o[0], o[1] - 16, 70 + (Math.floor(anim * 5 + o[0]) % 2) * 2, 1, .62, '90,150,255'); else if (o[3] === 'lantern') L(o[0], o[1] - 14, 34, .85, .62, '90,150,255'); }
-  for (let lx = D3.room.x0 + 22; lx < D3.room.x1 - 10; lx += 48) if (Math.abs(lx - 400) >= 34) L(lx, D3.room.y0 - D3.room.wallH + 18, 20, .7, .62, '90,150,255');
+  for (const o of D3.room.obs) { if (o[3] === 'brazier') L(o[0], o[1] - 16, 70 + (Math.floor(anim * 5 + o[0]) % 2) * 2, 1, .62, '90,150,255'); else if (o[3] === 'lantern') L(o[0], o[1] - 14, 34, .85, .62, '90,150,255'); else if (o[3] === 'roots') L(o[0], o[1] - 6, 26, .7, .62, '170,225,240'); }
+  for (const [mx, my, ms] of D3.room.mush) L(mx, my - 4, 14 + ms * 4, .75, .62, '170,225,240');
+  for (const o of D3.room.obs) if (o[3] === 'isle') L(o[0] + o[2] * .63, o[1] - 2, 16, .6, .62, '170,225,240');
   for (const s of spirits) if (s.rv) L(s.x, s.y - s.z - 14, 34 * Math.max(0, 1 - s.rv.t / 2.1), 1, .7, CLEAN);
   for (const o of arrows) L(o.x, o.y, 6, .8, .8);
   for (const o of orbs) if (!o.taken) L(o.x, o.y - 6, 9, .7, .8, '255,120,110');
@@ -2305,24 +2365,33 @@ function d3Dark(Ls) {
   for (const Lt of Ls) if (Lt.x + Lt.r > cx && Lt.x - Lt.r < cx + w && Lt.y + Lt.r > cy && Lt.y - Lt.r < cy + h) hrCut(Lt);
   dkx.globalCompositeOperation = 'source-over'; g.drawImage(HRdk, cx, cy, w, h, cx, cy, w, h);
 }
-// the stench: a dithered haze over the floor (never over anyone: everyone is drawn on top of it)
+// the stench: AIR. Two soft translucent haze layers (a slow low teal-green body, faster pale wisps over it) rendered at a third of
+// the resolution and smoothed up, so its edges are soft and the floor reads through; then the crisp breathing seam where blows
+// start to bounce, drawn on top. Never over anyone: everyone is drawn on top of it.
+let FL = null, FLX = null, FLD = null;
 function d3Fumes() {
-  const cx = Math.floor(CAM.x), cy = Math.floor(CAM.y), w = VW + 2, h = VH + 2;
-  if (!FC || FC.width !== w || FC.height !== h) { FC = hrCan(w, h); FCX = FC.getContext('2d'); FID = FCX.createImageData(w, h); }
-  const d = FID.data, t = anim, nz = FG.noise; d.fill(0);
-  for (let j = 0; j < h; j++) { const y = cy + j; if (y < FG.y0 || y >= FG.y0 + FG.h * FG.cs) continue;
-    for (let i = 0; i < w; i++) { const x = cx + i; let v = fumeLerp(x, y); if (v < .26) continue;
-      v += (nz(x / 9 + t * .35, y / 7 - t * .22) - .5) * .12;
-      const b = BAYER[(y & 3) * 4 + (x & 3)], sw = nz(x / 6 - t * .45, y / 4.5 + t * .28); let lv = 0;
-      if (v < FUME_T) { if (b < (v - .26) / (FUME_T - .26) * .22) lv = 1; }                         // thin haze: sparse
-      else { const vr = fumeLerp(x + 1, y), vd = fumeLerp(x, y + 1), vl = fumeLerp(x - 1, y), vu = fumeLerp(x, y - 1);
-        if (vr < FUME_T || vd < FUME_T || vl < FUME_T || vu < FUME_T) lv = (x + y + Math.floor(t * 6)) % 3 ? 4 : 3;   // the stench's edge: a bright rim (where blows start to bounce)
-        else { const cov = .24 + (v - FUME_T) * .5 + (sw - .5) * .6; if (b < cov) lv = sw > .66 ? 4 : v > .72 || sw > .5 ? 3 : 2; else if (b < cov + .2) lv = 1; } }
-      if (lv) { const C = FCOL[lv], k = (j * w + i) * 4; d[k] = C[0]; d[k + 1] = C[1]; d[k + 2] = C[2]; d[k + 3] = C[3]; } } }
-  FCX.putImageData(FID, 0, 0); g.drawImage(FC, cx, cy);
-  for (const m of D3.motes) { const q = m.t / m.max, al = Math.min(1, q * 4) * (1 - q);                                  // wisps of it curling up off the thick
+  const cx = Math.floor(CAM.x), cy = Math.floor(CAM.y), w = VW + 2, h = VH + 2, t = anim, nz = FG.noise, S = 3;
+  const ox = Math.floor(cx / S) * S - S, oy = Math.floor(cy / S) * S - S, lw = Math.ceil(w / S) + 3, lh = Math.ceil(h / S) + 3;
+  if (!FL || FL.width !== lw || FL.height !== lh) { FL = hrCan(lw, lh); FLX = FL.getContext('2d'); FLD = FLX.createImageData(lw, lh); }
+  const d = FLD.data; d.fill(0);
+  for (let j = 0; j < lh; j++) for (let i = 0; i < lw; i++) { const x = ox + i * S, y = oy + j * S, sf = caveAt(CAVE.soft, x, y); if (sf <= 0) continue;
+    const v = fumeLerp(x, y) * sf; if (v < .1) continue;
+    const k = clamp((v - .1) / .5, 0, 1), kk = k * k * (3 - 2 * k);
+    const n1 = nz(x / 30 + t * .2, y / 20 - t * .11), n2 = nz(x / 12 - t * .46, y / 9 + t * .24);
+    const aA = kk * (.3 + .7 * n1) * .15, aB = kk * Math.max(0, n2 - .45) * 1.8 * .2, a = aA + aB * (1 - aA);
+    if (a < .01) continue; const q = (j * lw + i) * 4, wb = aB / a;
+    d[q] = 104 + (206 - 104) * wb; d[q + 1] = 176 + (248 - 176) * wb; d[q + 2] = 128 + (140 - 128) * wb; d[q + 3] = Math.min(255, a * 255); }
+  FLX.putImageData(FLD, 0, 0);
+  g.imageSmoothingEnabled = true; g.drawImage(FL, 0, 0, lw, lh, ox - S / 2, oy - S / 2, lw * S, lh * S); g.imageSmoothingEnabled = false;
+  // the seam: where the air turns to fumes (and blows start to bounce), a bright dashed line that breathes
+  const br = .5 + .5 * Math.sin(t * 1.7), x0 = cx & ~1, y0 = cy & ~1, gw2 = (w >> 1) + 2, gh2 = (h >> 1) + 2, on = new Uint8Array(gw2 * gh2);
+  for (let j = 0; j < gh2; j++) for (let i = 0; i < gw2; i++) { const x = x0 + i * 2, y = y0 + j * 2; on[j * gw2 + i] = caveAt(CAVE.mask, x, y) && fumeLerp(x, y) >= FUME_T ? 1 : 0; }
+  for (let j = 0; j < gh2 - 1; j++) for (let i = 0; i < gw2 - 1; i++) { const a = on[j * gw2 + i]; if (a === on[j * gw2 + i + 1] && a === on[(j + 1) * gw2 + i]) continue;
+    const x = x0 + i * 2 + 1, y = y0 + j * 2 + 1, lit = (x + y + Math.floor(t * 8) * 2) % 8 < 5;
+    g.fillStyle = lit ? `rgba(214,255,150,${(.55 + .4 * br).toFixed(2)})` : 'rgba(170,236,120,.28)'; g.fillRect(x, y, 1, 1); }
+  for (const m of D3.motes) { const q = m.t / m.max, al = Math.min(1, q * 4) * (1 - q) * .8;                                  // wisps curling up off the thick
     if (m.up) { g.fillStyle = `rgba(200,230,255,${al.toFixed(2)})`; g.fillRect(Math.round(m.x + Math.sin(m.ph + m.t * 4)), Math.round(m.y), 1, 1); continue; }
-    for (let k = 0; k < (m.L || 1); k++) { g.fillStyle = `rgba(${k ? '150,226,100' : '200,255,150'},${(al * (k ? .55 : .85)).toFixed(2)})`; g.fillRect(Math.round(m.x + Math.sin(m.ph + m.t * 4 + k * .7) * 1.5), Math.round(m.y) + k, 1, 1); } }
+    for (let k = 0; k < (m.L || 1); k++) { g.fillStyle = `rgba(${k ? '150,226,100' : '200,255,150'},${(al * (k ? .4 : .7)).toFixed(2)})`; g.fillRect(Math.round(m.x + Math.sin(m.ph + m.t * 4 + k * .7) * 1.5), Math.round(m.y) + k, 1, 1); } }
   // the clean trail: cool, faint blue embers along her burned path
   for (const [x, y, ph] of FG.scorch) { if (x < cx || x > cx + w || y < cy || y > cy + h) continue; const k = Math.sin(anim * 1.7 + ph * 3);
     if (k > .55) { g.fillStyle = k > .9 ? 'rgba(200,230,255,.85)' : 'rgba(110,170,255,.6)'; g.fillRect(x, y - (k > .9 ? 1 : 0), 1, 1); } }
@@ -2378,20 +2447,19 @@ function d3Over_() {
   if (D3.exitOpen) { const [ex, ey] = D3.room.exit; for (let i = 0; i < 10; i++) { const a = anim * 1.5 + i; g.fillStyle = `rgba(170,215,255,${(.7 * D3.exitK).toFixed(2)})`; g.fillRect(Math.round(ex + Math.sin(a * 1.3) * 10), Math.round(ey + 6 - ((anim * 14 + i * 7) % 34)), 1, 1); }
     g.globalAlpha = D3.exitK * .8; g.fillStyle = '#5a9aff'; g.fillRect(ex - 11, ey - 30, 22, 30); g.fillStyle = '#a8d4ff'; g.fillRect(ex - 8, ey - 26, 16, 26); g.fillStyle = '#e8f6ff'; g.fillRect(ex - 4, ey - 20, 8, 20); g.globalAlpha = 1; }
 }
-function camStep(dt) { const U = units[lead], R = D3.room; if (!R) return;
+function d3Cam(dt) { const U = units[lead], R = D3.room; if (!R) return;
   const fitX = (lo, hi, v, span) => hi - lo + 60 <= span ? (lo + hi) / 2 - span / 2 : clamp(v, lo - 30, hi + 30 - span);
   const tx = fitX(R.x0, R.x1, U.x - VW / 2, VW), ty = fitX(R.y0 - R.wallH, R.y1 + 12, U.y - 14 - VH / 2 - 26 * D3.exitK, VH);   // once the arch opens the view leans up toward it
   if (CAM.snap) { CAM.x = tx; CAM.y = ty; CAM.snap = false; } else { const k = Math.min(1, dt * 7); CAM.x += (tx - CAM.x) * k; CAM.y += (ty - CAM.y) * k; } }
-function draw() {
+function d3Draw() {
   if (!D3.room) return;
   TEXTQ = []; camStep(1 / 60); const Ls = d3Lights();
   g.save();
   if (shakeT > 0) g.translate(Math.round(rnd(-2, 2) * Math.min(1, shakeT * 6)), Math.round(rnd(-2, 2) * Math.min(1, shakeT * 6)));
   g.drawImage(D3.room.floorC, 0, 0);
   for (const Lt of Ls) if (Lt.rgb && Lt.r > 6) stepGlow(Lt.x, Lt.y + 4, Lt.r * .8, Lt.r * .8 * Lt.sq, Lt.rgb, (Lt.r > 60 ? .07 : .1) * Lt.a);
-  // the niches' blue flames (the shrine's old fire, still clean up there)
-  for (let lx = D3.room.x0 + 22; lx < D3.room.x1 - 10; lx += 48) { if (Math.abs(lx - 400) < 34) continue; const fl = Math.floor(anim * 7 + lx) % 3, y = D3.room.y0 - D3.room.wallH + 24;
-    g.fillStyle = '#2a5ab8'; g.fillRect(lx - 2, y - 4 - fl, 4, 4 + fl); g.fillStyle = '#6aa8ff'; g.fillRect(lx - 1, y - 3 - fl, 2, 3 + fl); g.fillStyle = '#dff0ff'; g.fillRect(lx, y - 2, 1, 2); }
+  for (const [mx, my, ms] of D3.room.mush) { const k = .5 + .5 * Math.sin(anim * 1.6 + mx);   // the mushrooms breathe light
+    g.fillStyle = `rgba(221,247,254,${(.2 + .3 * k).toFixed(2)})`; g.fillRect(mx - ms, my - ms - 3, ms * 2 + 1, 1); }
   d3Dark(Ls);
   d3Fumes(); d3Ground();
   drawFx(true);
@@ -2425,6 +2493,311 @@ function fit() {   if (window.__zoom) { DPR = devicePixelRatio || 1; SC = window
 fit();
 window.__d3 = {D3, FG, get units() { return units; }, get spirits() { return spirits; }, get mode() { return mode; }, get shots() { return shots; }, BOY, start: d3Start, fumeAt, fumed: d3Fumed, slip, keys, stats,
   tail: d3TailPt, get cam() { return {x: CAM.x, y: CAM.y, w: VW, h: VH}; }};
+
+// =====================================================================================================================
+// Scape · Dungeon 3 · SMELL · the OUTSIDE ENTRANCE (23 Dec 2026). Rebuilt from the owner's entrance pick (refs n92 / d3-000):
+// a golden-domed white-stone shrine at the top of a long pale stair, inside a dense hedge-maze garden (green and blue-violet foliage,
+// small roses), amber twisted trees either side, hanging vines, light shafts from the top-left, small pillars at the foot.
+// Beautiful outside; only a faint green haze seeps from the doorway. No enemies, no text.
+// Layout is authored in the picture's own coordinates (720x720) and mapped to the world at half size: the picture's boy on the
+// stair is ~50px tall there = ~25 world px here, the same as our boy (28).
+// This file comes after d3.js: it takes over update / draw / walkable / camStep and hands Room 1 back its own (d3Update ...).
+// =====================================================================================================================
+const EO = [220, 100], EI = ix => EO[0] + ix / 2, EJ = iy => EO[1] + iy / 2;          // picture px -> world
+const ENT = {ent: true, x0: 220, y0: 100, x1: 580, y1: 460, wallH: 0, start: [400, 412], door: [400, 247], seed: 92, obs: []};
+const EP = {   // palette: sampled from the picture
+  soil: '#3c3c30', soil2: '#483830', soil3: '#3c3c3c', soilD: '#2e2c26',
+  g0: '#24543c', g1: '#246c3c', g2: '#287048', g3: '#3c6c3c', g4: '#688040', rim: '#a09848', rim2: '#c8c068', rimD: '#908838',
+  b0: '#3c3c6c', b1: '#3c3c84', b2: '#483880', b3: '#3c5484', b4: '#406890', b5: '#8078a8', v0: '#543c54',
+  t0: '#245454', t1: '#248484', t2: '#307888', t3: '#68c0c0', t4: '#78b8b8', t5: '#588888',
+  path: '#f0f0cc', path2: '#fcfcd8', path3: '#e4e4c0', mort: '#b4b490', edge: '#787854', edge2: '#848460',
+  dome: '#fcc000', dome2: '#f0c00c', domeL: '#fcfcb4', domeS: '#e4c03c', domeD: '#c09018', rib: '#8878b8', ribD: '#584880',
+  col: '#78789c', colL: '#c8c8e0', colD: '#54546c', ivory: '#f0f0cc', door: '#2a2024', door2: '#3c3030',
+  am: '#e89018', am2: '#e09028', amL: '#f8c050', amD: '#a86018', amDD: '#5c3818', fl: '#f0f8f8', flB: '#406890', pink: '#805860', pinkL: '#b08898', pinkD: '#543c54'};
+const ETREES = [[240, 432, 1], [480, 432, -1], [110, 488, 1], [612, 488, -1]];   // picture coords of each trunk's foot, facing
+const EPIL = [[279, 648], [441, 648]];                                            // the foot pillars (teal)
+const ECOL = [[278, 346], [442, 346]];                                            // the shrine's front columns
+function entWalk(x, y) {
+  const ix = (x - EO[0]) * 2, iy = (y - EO[1]) * 2;
+  let ok = (ix >= 306 && ix <= 414 && iy >= 300 && iy <= 650)                      // landing, stair, path
+    || (ix >= 334 && ix <= 386 && iy >= 270 && iy <= 300)                          // the doorway
+    || (ix >= 232 && ix <= 488 && iy >= 486 && iy <= 650)                          // the garden either side of the path (round the pillars)
+    || (ix >= 196 && ix <= 524 && iy >= 360 && iy <= 486 && !(ix > 268 && ix < 300) && !(ix > 420 && ix < 452));   // round the trees (not through the stair rails)
+  if (!ok) return false;
+  for (const [px, py] of EPIL) if (Math.hypot(ix - px, (iy - py) * 1.6) < 22) return false;
+  for (const [px, py] of ECOL) if (Math.hypot(ix - px, (iy - py) * 1.6) < 22) return false;
+  for (const [px, py] of ETREES) if (Math.hypot(ix - px, (iy - py) * 1.8) < 26) return false;
+  return true;
+}
+function walkable(x, y) { return D3.room && D3.room.ent ? entWalk(x, y) : d3Walkable(x, y); }
+
+// ---- painting ------------------------------------------------------------------------------------------------------------------
+function entPaint() {
+  const c = hrCan(W, H), x = c.getContext('2d'), rng = mulberry(ENT.seed), P = (col, px, py, w = 1, h = 1) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), w, h); };
+  const X0 = EO[0], Y0 = EO[1], S = 360, inn = (px, py) => px >= X0 && px < X0 + S && py >= Y0 && py < Y0 + S;
+  const clear = (px, py) => { const ix = (px - X0) * 2, iy = (py - Y0) * 2;                                 // the shrine, its stair and path stay open
+    return (ix > 252 && ix < 468 && iy > 84 && iy < 352) || (ix > 286 && ix < 434 && iy > 340 && iy < 476) || (ix > 298 && ix < 422 && iy > 460) || (iy > 652) || ETREES.some(([tx, ty]) => Math.abs(ix - tx) < 34 && iy > ty - 70 && iy < ty + 8) || EPIL.some(([tx, ty]) => Math.abs(ix - tx) < 16 && iy > ty - 74 && iy < ty + 6); };
+  // ---- the garden, painted here by hand in code (drawn from his picture by eye, never from its pixels): a dark soil ground,
+  // long horizontal hedge tiers with bright clipped tops (a maze read as terraces), a thick layered carpet of overlapping foliage
+  // clumps (deep green, blue-violet, teal) lit from the top-left, gathered into big groups with calmer soil between, roses in drifts.
+  const GP = {soil: ['#36312a', '#3e362c', '#2e2a24', '#443a2e'],
+    b: ['#24284a', '#2e3464', '#383f78', '#44508a', '#5a66a2', '#7e88ba'], t: ['#1a4246', '#225a62', '#2c7076', '#3e8c8e', '#66b2aa', '#92d0c2'],
+    g: ['#1a4430', '#225c36', '#2c7240', '#3e8a3e', '#86a640', '#c2c858'], rim: ['#cac65a', '#b0a846', '#7e7432', '#e2dc78']};
+  const XA = X0 - 40, YA = Y0 - 40, SA = S + 80;
+  const sn = (px, py, s) => { const a = Math.sin(px * .9 / s + Math.sin(py * .7 / s) * 1.7) * .5 + Math.sin(py * 1.1 / s - px * .37 / s + 2.3) * .5; return .5 + .5 * a; };
+  const dens = (px, py) => .55 * sn(px, py, 31) + .45 * sn(px + 77, py - 41, 13);                                    // where the carpet is thick
+  const famAt = (px, py) => { const n = sn(px + 300, py + 120, 26) * .7 + sn(px - 50, py + 9, 9) * .3; return n < .42 ? 'b' : n < .6 ? 't' : 'g'; };
+  x.fillStyle = GP.soil[0]; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 7000; i++) { const r = rng(); P(r < .4 ? GP.soil[1] : r < .75 ? GP.soil[2] : GP.soil[3], XA + rng() * SA, YA + rng() * SA, rng() < .3 ? 2 : 1, 1); }
+  // a clump: an overlapping mound of leaves, dark underside, mid body, leaf dabs, a lit crest on its top-left
+  const clump = (cx, cy, rx, ry, f) => { const C = GP[f], top = f === 'g' ? GP.g[4] : C[4], crest = f === 'g' ? GP.g[5] : rng() < .45 ? GP.g[4] : C[5];
+    for (let yy = -ry; yy <= ry; yy++) { const hw = Math.round(rx * Math.sqrt(Math.max(0, 1 - (yy / (ry + .5)) ** 2))); if (hw <= 0) continue; const t = (yy + ry) / (2 * ry);
+      P(t > .75 ? C[0] : C[1], cx - hw, cy + yy, hw * 2 + 1, 1); }
+    const n = Math.round(rx * ry * .55);
+    for (let k = 0; k < n; k++) { const a = rng() * 6.283, d = Math.sqrt(rng()), px = cx + Math.cos(a) * d * rx, py = cy + Math.sin(a) * d * ry, up = (cy - py) / ry - (px - cx) / rx * .5;
+      const c = up > .55 ? (rng() < .5 ? crest : top) : up > .1 ? (rng() < .6 ? C[3] : C[2]) : up > -.5 ? C[2] : C[0];
+      P(c, px, py, rng() < .6 ? 2 : 1, 1); if (up > .1 && rng() < .3) P(C[1], px + 1, py + 1, 1, 1); }
+    for (let k = 0; k < rx * .4; k++) { const sy = cy - ry * rng() * .8, sx = cx - rx * .7 + rng() * rx * 1.1; P(rng() < .5 ? C[3] : C[2], sx, sy, 3 + Math.floor(rng() * 3), 1); }   // leaf streaks
+    for (let k = 0; k < rx; k++) P(C[0], cx - rx * .8 + rng() * rx * 1.6, cy + ry * (.7 + rng() * .3), 2, 1); };
+  // the hedge tiers: long horizontal runs, gaps between, a few short drops joining them (the maze, read as terraces)
+  const tiers = [];
+  for (let k = 0, ty = Y0 - 22; ty < Y0 + S + 20; k++, ty += 24 + Math.round(rng() * 6)) { let tx = XA - rng() * 40;
+    while (tx < XA + SA) { const L = 46 + rng() * 120, gap = 10 + rng() * 22; tiers.push([tx, ty, L, rng() < .32 ? 18 + rng() * 6 : 0]); tx += L + gap; } }
+  const hedgeRun = (tx, ty, L) => {                                                         // one run: a band of green/teal mounds, a bright clipped top, its shadow
+    const segs = []; for (let xx = tx; xx < tx + L; xx += 2) if (!clear(xx, ty) && !clear(xx, ty - 6)) segs.push(xx);
+    if (segs.length < 4) return;
+    for (const xx of segs) { P('rgba(18,14,10,.6)', xx, ty + 7, 2, 3); P(GP.g[0], xx, ty - 3, 2, 10); }
+    for (let i = 0; i < segs.length; i += 3) { const xx = segs[i]; clump(xx + 1, ty + 2, 4 + rng() * 2, 4, rng() < .25 ? 't' : rng() < .2 ? 'b' : 'g'); }
+    for (const xx of segs) { if (rng() < .12) continue; P(rng() < .55 ? GP.rim[0] : GP.rim[1], xx, ty - 5 + (rng() < .25 ? 1 : 0), 2, 2); if (rng() < .35) P(GP.rim[3], xx, ty - 4, 1, 1); P(GP.rim[2], xx, ty - 3, 2, 1); } };
+  const hedgeDrop = (tx, ty, L) => { for (let yy = ty; yy < ty + L; yy += 2) { if (clear(tx, yy)) return; P('rgba(18,14,10,.5)', tx + 4, yy, 2, 2); P(GP.g[1], tx - 2, yy, 6, 2); if (rng() < .7) P(GP.rim[1], tx - 3, yy, 1, 2); if (rng() < .5) P(GP.g[3], tx, yy, 2, 1); } };
+  // the carpet: clumps sorted back to front, thick where dens() is high, sparse tufts in the calm soil between
+  const cl = [];
+  for (let i = 0; i < 3400; i++) { const px = XA + rng() * SA, py = YA + rng() * SA; if (clear(px, py)) continue; const d = dens(px, py);
+    if (d > .28 + rng() * .14) cl.push([px, py, 6 + Math.round(d * 9 * (.6 + rng() * .5)), 3 + Math.round(d * 3 * (.6 + rng() * .4)), famAt(px, py)]);
+    else if (rng() < .25) P(rng() < .5 ? GP.g[1] : GP.b[1], px, py, 2, 1); }
+  cl.sort((a, b) => a[1] - b[1]);
+  let ci = 0; const tierSorted = tiers.slice().sort((a, b) => a[1] - b[1]);
+  for (const [tx, ty, L, drop] of tierSorted) { while (ci < cl.length && cl[ci][1] < ty - 2) { const [a, b, c, d, f] = cl[ci++]; if (!clear(a + c, b) && !clear(a - c, b)) clump(a, b, c, d, f); } hedgeRun(tx, ty, L); if (drop) hedgeDrop(tx + L - 2, ty + 3, drop); }
+  while (ci < cl.length) { const [a, b, c, d, f] = cl[ci++]; if (!clear(a + c, b) && !clear(a - c, b)) clump(a, b, c, d, f); }
+  // roses: big white-blue blooms, in drifts on the thick carpet and along hedge tops (more of them up the garden, toward the shrine)
+  const rose = (px, py) => { px = Math.round(px); py = Math.round(py);
+    P('#22223e', px - 4, py + 3, 9, 2); P('#3a3c78', px - 4, py - 3, 9, 6); P('#3a3c78', px - 3, py - 4, 7, 9); P('#2e5274', px - 3, py - 3, 7, 7); P('#526488', px - 3, py - 3, 6, 5); P('#cad4e4', px - 2, py - 2, 5, 4); P('#8c90b0', px - 1, py - 1, 3, 2);
+    P('#8c90b0', px - 2, py - 4, 4, 1); P('#cad4e4', px - 2, py - 3, 3, 1); P('#cad4e4', px - 3, py - 2, 1, 2); P('#cad4e4', px - 1, py - 1, 3, 1); P('#cad4e4', px + 2, py - 2, 1, 2); P('#f6f8fc', px - 1, py - 2, 1, 1);
+    P('#cad4e4', px - 2, py + 1, 3, 1); P('#8c90b0', px + 1, py + 1, 2, 1); P('#3a3c78', px, py, 1, 1); P(GP.g[1], px + 4, py + 1, 3, 2); P(GP.g[3], px - 6, py + 2, 3, 1); };
+  for (let i = 0; i < 70; i++) { const cx = XA + rng() * SA, cy = YA + rng() * SA * (rng() < .6 ? .55 : 1); if (dens(cx, cy) < .5 || clear(cx, cy)) { i -= rng() < .8 ? 1 : 0; continue; }
+    const n = 2 + Math.floor(rng() * 4); for (let k = 0; k < n; k++) { const px = cx + (rng() - .5) * 22, py = cy + (rng() - .5) * 12; if (clear(px, py) || clear(px + 5, py + 4) || clear(px - 5, py - 4)) continue; rose(px, py); } }
+  for (let i = 0; i < 900; i++) { const px = XA + rng() * SA, py = YA + rng() * SA; if (clear(px, py) || clear(px, py + 6) || dens(px, py) < .3) continue;   // fern sprigs and tendrils catching the light
+    const L = 3 + Math.floor(rng() * 5), dx = rng() < .5 ? -1 : 1, warm = famAt(px, py) !== 'b' || rng() < .35;
+    for (let k = 0; k < L; k++) { const yy = py + k, xx = px + (k > 1 && rng() < .4 ? dx : 0); P(k === 0 ? (warm ? GP.g[5] : GP.t[5]) : warm ? (k % 2 ? GP.g[4] : GP.g[3]) : GP.t[4], xx, yy); if (k % 2 === 0 && warm) P(rng() < .5 ? GP.rim[0] : GP.g[4], xx + dx, yy); } }
+  for (let i = 0; i < 120; i++) { const px = X0 + rng() * S, py = Y0 + rng() * S; if (clear(px, py) || dens(px, py) < .45) continue; P(rng() < .5 ? GP.rim[3] : '#e8a040', px, py); }   // tiny yellow blossoms
+  for (let i = 0; i < 40; i++) { let vx = X0 + rng() * S, vy = Y0 + rng() * S; if (clear(vx, vy)) continue; const L = 6 + rng() * 12;   // vines trailing down the hedge faces
+    for (let k = 0; k < L; k++) { if (clear(vx, vy + k)) break; P(k % 4 ? GP.g[2] : GP.g[4], vx, vy + k); if (k % 3 === 1) P(rng() < .5 ? GP.rim[2] : GP.g[4], vx + (rng() < .5 ? -1 : 1), vy + k); vx += rng() < .25 ? (rng() < .5 ? -1 : 1) : 0; } }
+  // the courtyard ground round the shrine and stair: dark soil, grassy, a few flowers
+  // ---- the path (picture y 470..650): pale cobbles, darker worn edges, moss creeping in
+  const pL = EI(306), pR = EI(414);
+  const cobble = (L, T, R, B, keep) => {   // his path: a pale cream crazy-paving, small irregular stones with grey-green gaps
+    for (let yy = T; yy < B; yy++) for (let xx = L; xx < R; xx++) if (!keep || keep(xx, yy)) P((xx + yy) % 3 ? '#9e9e7d' : '#7e8370', xx, yy);
+    for (let n = 0; n < (R - L) * (B - T) * .5; n++) { const xx = L + rng() * (R - L), yy = T + rng() * (B - T); if (keep && !keep(xx, yy)) continue; const r = rng(), w = rng() < .5 ? 3 : 2;
+      P(r < .3 ? '#f8f7cd' : r < .55 ? '#e3e1bc' : r < .8 ? '#fdfcdb' : '#c7c59f', Math.min(xx, R - w), yy, w, rng() < .6 ? 2 : 1); } };
+  cobble(pL, EJ(470), pR, EJ(652));
+  for (let yy = EJ(470); yy < EJ(652); yy++) { P(EP.edge, pL - 2, yy, 2, 1); P(EP.edge, pR, yy, 2, 1); if (rng() < .5) P(EP.edge2, pL, yy); if (rng() < .5) P(EP.edge2, pR - 1, yy); }
+  for (let i = 0; i < 70; i++) { const side = rng() < .5, px = side ? pL + rng() * 7 : pR - rng() * 7, py = EJ(470) + rng() * 90; P(rng() < .5 ? EP.g3 : EP.g4, px, py, rng() < .5 ? 2 : 1, 1); if (rng() < .2) P(EP.rim, px, py - 1); }
+  for (let i = 0; i < 18; i++) { let vx = rng() < .5 ? pL - 2 : pR + 2, vy = EJ(350) + rng() * 140; const sgn = vx < 400 ? 1 : -1, L = 5 + rng() * 14;   // creepers reaching onto the stone
+    for (let k = 0; k < L; k++) { P(k % 3 ? EP.g1 : EP.rimD, vx, vy); if (k % 3 === 0) P(rng() < .5 ? EP.g4 : EP.rim, vx, vy - 1, 2, 1); vx += sgn; vy += Math.sin(k * .8 + i) > .5 ? 1 : Math.sin(k * .8 + i) < -.5 ? -1 : 0; } }
+  for (let i = 0; i < 14; i++) { const px = pL + 4 + rng() * (pR - pL - 8), py = EJ(480) + rng() * 80; P(EP.mort, px, py, 2, 1); }   // worn stones
+  // ---- the stair (picture y 340..470): wide pale steps, a shadow line under each nose; ivory balustrades curving out at the foot
+  const sL = EI(300), sR = EI(420);
+  for (let yy = EJ(340), n = 0; yy < EJ(470); yy += 4, n++) { P(EP.path2, sL, yy, sR - sL, 2); P(EP.path3, sL, yy + 2, sR - sL, 1); P(EP.edge, sL, yy + 3, sR - sL, 1);
+    for (let k = 0; k < 4; k++) if (rng() < .5) P(EP.mort, sL + rng() * (sR - sL), yy + 1); }
+  cobble(sL + 2, EJ(398), sR - 2, EJ(410));   // his mid-flight landing
+  for (let i = 0; i < 26; i++) { const side = rng() < .5, px = side ? sL + rng() * 8 : sR - rng() * 8, py = EJ(345) + rng() * 62; P(rng() < .6 ? EP.g3 : EP.rimD, px, py, rng() < .5 ? 2 : 1, 1); }   // moss in the corners
+  // ---- the landing and the shrine's round plinth (picture y 290..345)
+  for (let yy = EJ(296); yy < EJ(342); yy++) { const t = (yy - EJ(296)) / (EJ(342) - EJ(296)), hw = 34 + 20 * Math.sqrt(Math.max(0, 1 - ((t - .5) * 2) ** 2)); P(t > .85 ? EP.edge : t > .7 ? EP.mort : EP.path3, 400 - hw, yy, hw * 2, 1);
+    if (t < .12) P(EP.mort, 400 - hw, yy, hw * 2, 1); }
+  cobble(400 - 54, EJ(298), 400 + 54, EJ(336), (xx, yy) => { const t = (yy - EJ(296)) / (EJ(342) - EJ(296)); return Math.abs(xx - 400) < 34 + 20 * Math.sqrt(Math.max(0, 1 - ((t - .5) * 2) ** 2)) - 1; });
+  // ---- the shrine (his picture x 262..458, y 100..300): a round mauve plinth, an OPEN arcade under a squat gold dome, vines choking it
+  const DK = '#2a2024', MV = '#775250', MV2 = '#896767', MVD = '#5d4036', LAV = '#877986', LAVL = '#a8a0c0';
+  for (let yy = EJ(214); yy < EJ(300); yy++) { const t = (yy - EJ(214)) / (EJ(300) - EJ(214)), hw = 50 * Math.sqrt(Math.max(0, 1 - ((t - .55) * 1.8) ** 2)) + 6;   // the round plinth behind
+    P(t > .8 ? MVD : MV, 400 - hw, yy, hw * 2, 1); P(MV2, 400 - hw, yy, 3, 1); P(MVD, 400 + hw - 3, yy, 3, 1); }
+  const ax0 = EI(292), ax1 = EI(428), ay0 = EJ(222), ay1 = EJ(298);
+  P(DK, ax0, ay0, ax1 - ax0, ay1 - ay0);                                                           // the dark inside of the arcade
+  for (let i = 0; i < 60; i++) P(rng() < .5 ? '#3c3030' : '#342a2c', ax0 + rng() * (ax1 - ax0), ay0 + 4 + rng() * (ay1 - ay0 - 4), 2, 1);
+  const slim = (cxp) => { const X = Math.round(EI(cxp)); P('#54546c', X - 3, ay0 + 5, 6, ay1 - ay0 - 7); P(LAV, X - 2, ay0 + 5, 4, ay1 - ay0 - 7); P(LAVL, X - 1, ay0 + 5, 1, ay1 - ay0 - 7); P('#dcdcec', X, ay0 + 5, 1, ay1 - ay0 - 7);
+    P(EP.ivory, X - 4, ay0 + 3, 8, 3); P(EP.mort, X - 4, ay0 + 5, 8, 1); P(EP.ivory, X - 4, ay1 - 3, 8, 3); P(EP.edge, X - 4, ay1, 8, 1); };
+  for (const c0 of [302, 324, 396, 418]) slim(c0);
+  // the doorway arch (x 334..386): the trigger; a pale seated figure in its niche, half in the dark
+  const dx0 = EI(338), dx1 = EI(382), dy0 = EJ(248), dy1 = EJ(298);
+  for (let yy = dy0 - 5; yy < dy1; yy++) { const t = yy - (dy0 - 5), hw = t < 6 ? Math.round((dx1 - dx0) / 2 * Math.sqrt(t / 6)) + 1 : (dx1 - dx0) / 2 + 1; P(EP.ivory, 400 - hw - 2, yy, 2, 1); P(EP.ivory, 400 + hw, yy, 2, 1); P('#1c1618', 400 - hw, yy, hw * 2, 1); }
+  { const fx = 400, fy = dy0 + 4; P('#c8c098', fx - 3, fy, 6, 6); P('#f0ecc8', fx - 2, fy, 4, 5); P('#e1d68d', fx - 1, fy - 1, 2, 1); P('#56668a', fx - 5, fy + 6, 10, 6); P('#8f93ae', fx - 4, fy + 6, 3, 5); P('#f0ecc8', fx - 3, fy + 6, 1, 1); P('#3e417e', fx + 2, fy + 7, 3, 5); P('#c0bd6e', fx - 1, fy + 8, 2, 2); P('#f7c11d', fx - 6, fy + 11, 12, 1); P('#7a672e', fx - 6, fy + 12, 12, 1); }
+  // the entablature over the arcade: lavender with a gold cornice
+  P('#54546c', ax0 - 4, ay0 - 2, ax1 - ax0 + 8, 7); P(LAV, ax0 - 4, ay0 - 2, ax1 - ax0 + 8, 5); P(LAVL, ax0 - 4, ay0 - 2, ax1 - ax0 + 8, 1); P(EP.domeD, ax0 - 4, ay0 + 3, ax1 - ax0 + 8, 1); P(EP.dome, ax0 - 4, ay0 + 4, ax1 - ax0 + 8, 1);
+  for (let xx = ax0 - 2; xx < ax1 + 2; xx += 4) P('#c0bd6e', xx, ay0, 2, 1);
+  // ---- the back columns (picture x 266..292 / 430..456, y 165..272): lavender fluted shafts, cream capitals
+  const column = (cx, top, bot) => { const X = EI(cx), T = EJ(top), B = EJ(bot);
+    P(EP.colD, X - 6, T + 4, 12, B - T - 4); P(EP.col, X - 5, T + 4, 9, B - T - 4); P(EP.colL, X - 3, T + 4, 3, B - T - 4); P('#dcdcec', X - 2, T + 4, 1, B - T - 4); P(EP.colD, X + 3, T + 4, 2, B - T - 4); P('#3e417e', X - 5, T + 4, 1, B - T - 4);
+    P(EP.ivory, X - 8, T, 16, 5); P(EP.path2, X - 7, T, 14, 1); P(EP.mort, X - 8, T + 4, 16, 1); P(EP.ivory, X - 8, B - 3, 16, 4); P(EP.edge, X - 8, B, 16, 1); };
+  column(278, 170, 290); column(442, 170, 290);
+  // ---- the squat dome (picture x 288..432, y 118..222): gold panels, cream checker glare upper-left, mauve ribs, a pink-lavender shade right
+  const cx = 400, cy = EJ(222), rx = 37, ry = 41;
+  for (let yy = cy - ry; yy <= cy; yy++) { const t = (cy - yy) / ry, hw = Math.round(rx * Math.sqrt(1 - t * t)); for (let xx = cx - hw; xx <= cx + hw; xx++) { const u = (xx - cx) / (hw || 1);
+      let col = u < -.55 ? ((xx + yy) % 2 ? EP.domeL : '#f5d85d') : u < -.05 ? ((xx + yy) % 2 ? EP.dome : EP.domeL) : u < .45 ? EP.dome : u < .75 ? ((xx + yy) % 2 ? EP.dome2 : '#dfbe58') : ((xx + yy) % 2 ? MV2 : '#9b7f76');
+      if (t > .8 && u < .3) col = (xx + yy) % 2 ? EP.domeL : '#fcfbab'; if (Math.abs(u) > .93) col = LAV; P(col, xx, yy); } }
+  for (const ru of [-.72, -.36, 0, .36, .72]) for (let yy = cy - ry + 2; yy <= cy; yy++) { const t = (cy - yy) / ry, hw = rx * Math.sqrt(1 - t * t); P(ru > .5 ? MV : LAV, Math.round(cx + ru * hw), yy); if (Math.abs(ru) < .1) P(LAVL, cx - 1, yy); }   // ribs
+  for (const tt of [.28, .6]) { const yy = Math.round(cy - tt * ry), hw = Math.round(rx * Math.sqrt(1 - tt * tt)); P(LAV, cx - hw, yy, hw * 2 + 1, 1); }
+  P(LAV, cx - rx - 3, cy - 1, rx * 2 + 7, 4); P(LAVL, cx - rx - 3, cy - 1, rx * 2 + 7, 1); P(EP.domeD, cx - rx - 3, cy + 3, rx * 2 + 7, 1);
+  P(EP.domeD, cx - 2, cy - ry - 6, 5, 6); P(EP.dome, cx - 1, cy - ry - 6, 2, 5); P(EP.domeL, cx - 1, cy - ry - 9, 2, 3); P(EP.dome, cx, cy - ry - 11, 1, 2);
+  // gold-and-green vines choking the arcade and the entablature (his: thick gold stems with green leaves curling over the openings)
+  for (let i = 0; i < 34; i++) { let vx = ax0 - 4 + rng() * (ax1 - ax0 + 8), vy = ay0 - 2 + rng() * 4; const L = 10 + rng() * 30; if (Math.abs(vx - 400) < 12 && rng() < .7) continue;
+    for (let k = 0; k < L; k++) { P(k % 4 ? '#c0bd6e' : '#7a672e', vx, vy); if (rng() < .6) P(k % 2 ? '#dfbe58' : '#7a672e', vx + 1, vy); if (k % 3 === 0) P(rng() < .5 ? '#1e6b44' : '#39641e', vx + (rng() < .5 ? -2 : 1), vy, 2, 2); if (k % 7 === 3) P('#608142', vx - 1, vy + 1, 3, 1);
+      vx += Math.sin(k * .5 + i * 1.7) > .3 ? 1 : Math.sin(k * .5 + i * 1.7) < -.3 ? -1 : 0; vy += rng() < .8 ? 1 : 0; if (vy > ay1) break; } }
+  for (const c0 of [278, 442]) for (let k = 0; k < 56; k++) { const yy = EJ(150) + k * 1.2, xx = EI(c0) + Math.round(Math.sin(k * .45) * 6); P(k % 4 ? '#c0bd6e' : '#1e6b44', xx, yy); if (k % 4 === 0) P(rng() < .5 ? '#39641e' : '#608142', xx + 1, yy, 2, 2); if (k % 5 === 0) P('#dfbe58', xx - 1, yy); }
+  for (let i = 0; i < 40; i++) { const a = rng() * 3.14, px = cx + Math.cos(a) * (rx + 2) * (rng() < .5 ? 1 : -1), py = cy - Math.sin(a) * 8 - 2; P(rng() < .5 ? '#1e6b44' : '#366242', px, py, 2, 2); if (rng() < .4) P('#c0bd6e', px, py - 1); }
+  // ---- the bottom railing (picture y 652..700): mauve posts and a fretwork rail, a gilt boss in the middle
+  for (let xx = EI(200); xx < EI(520); xx++) { const u = xx - EI(200); P(EP.pinkD, xx, EJ(660), 1, 2); P(u % 6 < 3 ? EP.pink : EP.pinkL, xx, EJ(662), 1, 1); P(EP.pinkD, xx, EJ(676), 1, 2); if (u % 6 === 0) P(EP.pink, xx, EJ(664), 1, 6); if (u % 6 === 3) P(EP.pinkL, xx, EJ(666), 1, 3); }
+  for (const px of [EI(204), EI(516), EI(300), EI(420)]) { P(EP.pinkD, px - 2, EJ(650), 5, 14); P(EP.pinkL, px - 1, EJ(650), 2, 12); P(EP.am2, px - 1, EJ(648), 3, 2); }
+  P(EP.amD, 396, EJ(658), 9, 8); P(EP.am, 397, EJ(658), 7, 6); P(EP.amL, 399, EJ(659), 3, 2); P(EP.g3, 392, EJ(664), 4, 2); P(EP.g3, 405, EJ(664), 4, 2);
+  x.fillStyle = 'rgba(0,0,0,0)';
+  return c;
+}
+// the stair's balustrades on their own layer, sorted with the trees (his rails sit in front of the inner trees)
+function entRails() {
+  const c = hrCan(W, H), x = c.getContext('2d'), rng = mulberry(31), P = (col, px, py, w = 1, h = 1) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), w, h); };
+  const sL = EI(300), sR = EI(420);
+  const rail = (sx) => {   // his: a chunky ivory balustrade, stacked blocks with a lavender shadow side, that sweeps out in an S to a scroll at the foot
+    for (let t = 0; t <= 1; t += .008) { const yy = EJ(366) + t * 52, xx = sx * (3 + Math.sin(t * 3.4 - .3) * 9 + t * t * 12); const bx = sx < 0 ? sL + xx : sR + xx, band = Math.floor(t * 9) % 2;
+      P('#877986', bx - 3, yy, 7, 2); P(band ? EP.ivory : '#e1d68d', bx - 3 + (sx < 0 ? 0 : 1), yy, 5, 2); P('#fcfbab', bx - 2 + (sx < 0 ? 0 : 1), yy, 2, 1); P(sx < 0 ? '#54546c' : '#877986', sx < 0 ? bx - 3 : bx + 3, yy, 1, 2); if (Math.floor(t * 18) % 4 === 0) P('#9b8e52', bx - 3, yy, 7, 1); }
+    const fx = sx < 0 ? sL - 22 : sR + 22, fy = EJ(470);
+    for (let a = 0; a < 6.6; a += .12) { const r = 5 - a * .6; P(a > 3 ? '#e1d68d' : EP.ivory, fx + Math.cos(a) * r * sx - 1, fy - 8 + Math.sin(a) * r, 2, 2); }   // the scroll
+    P('#877986', fx - 5, fy - 3, 10, 5); P(EP.ivory, fx - 5, fy - 4, 10, 3); P(EP.edge, fx - 5, fy + 1, 10, 1); P(EP.domeS, fx - 5, fy - 4, 10, 1);
+    for (let k = 0; k < 14; k++) { const yy = EJ(380) + k * 3, xx = (sx < 0 ? sL - 4 : sR + 4) + sx * Math.sin(k * .6) * 3; P(k % 2 ? '#c0bd6e' : '#39641e', xx, yy, 2, 2); if (k % 3 === 0) P('#7a672e', xx + sx * 2, yy + 1); } };
+  rail(-1); rail(1);
+  return c;
+}
+// light shafts from the top-left, drawn over the garden (translucent teal bands, pale motes), like the picture's
+function entShafts() {
+  const c = hrCan(W, H), x = c.getContext('2d'), rng = mulberry(7);
+  const bands = [[20, 36, .42], [70, 18, .34], [100, 40, .46], [150, 14, .3], [196, 22, .26]];   // picture x at the top, width, strength
+  for (const [bx, bw, a] of bands) for (let iy = 0; iy < 300; iy++) { const k = Math.min(1, (1 - iy / 300) * 1.4), xs = bx + iy * .62, w = bw * (1 + iy / 600);
+    for (let ix = xs; ix < xs + w; ix += 2) { const px = Math.round(EI(ix)), py = Math.round(EJ(iy)); if ((px + py) % 2 && rng() > .5) continue;
+      x.fillStyle = `rgba(${(ix + iy) % 7 < 2 ? '200,200,72' : '108,192,180'},${(a * k * (rng() < .15 ? 1.8 : 1)).toFixed(3)})`; x.fillRect(px, py, 1, 1); } }
+  for (let i = 0; i < 90; i++) { const iy = rng() * 240, bx = bands[Math.floor(rng() * bands.length)], ix = bx[0] + iy * .62 + rng() * bx[1]; x.fillStyle = rng() < .5 ? 'rgba(232,240,180,.7)' : 'rgba(200,200,72,.6)'; x.fillRect(Math.round(EI(ix)), Math.round(EJ(iy)), 1, 1); }
+  return c;
+}
+// props drawn sorted with the boy and the Ranger: the amber trees, the foot pillars, the shrine's front columns
+function entTree(ix, iy, f) {   // his trees, drawn our way: an upright gnarled amber trunk, limbs climbing and curling up and out, splayed roots, leafy bushes at its feet
+  const X = Math.round(EI(ix)), Y = Math.round(EJ(iy)), key = ix + ',' + iy;
+  if (!ENTS.trees) ENTS.trees = {};
+  if (!ENTS.trees[key]) { const CW = 96, CH = 96, c = hrCan(CW, CH), x = c.getContext('2d'), rr = mulberry(ix * 13 + iy), ox = CW / 2, oy = CH - 10;
+    const P = (col, px, py, w = 1, h = 1) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), w, h); };
+    const A = ['#663a14', '#b4641a', '#ea9822', '#f8c44a', '#fde49a'];
+    const bush = (bx, by, r) => { for (let i = 0; i < r * r * 2.2; i++) { const a = rr() * 6.28, d = Math.sqrt(rr()) * r, px = bx + Math.cos(a) * d * 1.3, py = by + Math.sin(a) * d * .75, up = (by - py) / r - (px - bx) / r * .4, q = rr();
+      P(up > .5 ? (q < .5 ? '#c2c858' : '#86a640') : up > 0 ? (q < .5 ? '#3e8a3e' : '#2c7240') : (q < .5 ? '#225c36' : '#1a4430'), px, py, q < .6 ? 2 : 1, 1); } };
+    P('rgba(10,8,6,.45)', ox - 18, oy - 1, 36, 4);
+    bush(ox - 12 * f, oy - 9, 11); bush(ox + 10 * f, oy - 5, 8);                                               // the bushes behind its feet
+    const limb = (px, py, a, len, w0, curl) => { for (let q = 0; q < len; q++) { const w = Math.max(1, w0 * (1 - q / len) + .6);
+      P(A[0], px - 1, py, w + 2, 2); P(A[1], px, py, w + 1, 1); P(q % 3 ? A[2] : A[3], px, py, Math.max(1, w - 1), 1);
+      a += Math.sin(q * .55 + curl) * .16 + curl * .02; px += Math.cos(a) * 1.1; py += Math.sin(a) * 1.1;
+      if (q > 4 && q % 5 === 0 && w0 > 1.5) { let tx = px, ty = py; const a2 = a + (rr() < .5 ? -.8 : .8); for (let k = 0; k < 6; k++) { P(A[1], tx, ty + 1); P(A[2], tx, ty); tx += Math.cos(a2) * 1.2; ty += Math.sin(a2) * 1.1; } } }
+      return [px, py]; };
+    for (let r = 0; r < 9; r++) { const sg = r % 2 ? -1 : 1; let px = ox + (rr() - .5) * 8, py = oy - 4;              // roots: splayed, gripping
+      for (let q = 0; q < 10 + rr() * 10; q++) { const w = Math.max(1, 4 - q * .2); P(A[0], px, py + 1, w + 1, 2); P(A[1], px, py, w + 1, 1); P(A[2], px, py, w, 1); px += sg * (1 + rr() * .4); py += .25 + (rr() - .5) * .6; } }
+    let tx = ox, ty = oy - 2; const tw = [];                                                                  // the trunk: upright, twisting, thinning
+    for (let k = 0; k < 30; k++) { const w = 12 - k * .2; tw.push([tx, ty, w]); tx += Math.sin(k * .32 + ix * .1) * .55 * f; ty -= 1; }
+    for (const [px, py, w] of tw) { const L = Math.round(px - w / 2); P(A[0], L - 1, py, Math.round(w) + 2, 1); P(A[1], L, py, Math.round(w), 1); P(A[2], L, py, Math.max(1, Math.round(w * .55)), 1); P(A[3], L + 1, py, 1, 1);
+      const gv = (Math.floor(py / 2) + Math.round(px)) % 5; if (gv === 0) P(A[1], L + 2 + ((py >> 2) % 3), py, 1, 1); if (gv === 2) P(A[4], L + 1, py, 1, 1); }
+    P('#2a1e1c', ox - 2 + f, oy - 15, 4, 5); P('#3c2c26', ox - 1 + f, oy - 16, 2, 1);                        // the hollow
+    const [hx, hy] = tw[tw.length - 1], tips = [];
+    for (let b = 0; b < 5; b++) { const a = -Math.PI / 2 + (b - 2) * .62 + (rr() - .5) * .25; tips.push(limb(hx + (b - 2) * 2, hy + 3 + Math.abs(b - 2) * 3, a, 16 + rr() * 12, 4.6 - Math.abs(b - 2) * .7, (b - 2) * .9 + f * .3)); }
+    for (const [px, py] of tips) for (let i = 0; i < 16; i++) { const a = rr() * 6.28, d = Math.sqrt(rr()) * 6, q = rr();   // little leaf tufts at the tips: amber and green
+      P(q < .3 ? '#2c7240' : q < .5 ? '#86a640' : q < .8 ? '#de8e2a' : '#f4bc56', px + Math.cos(a) * d * 1.2, py + Math.sin(a) * d * .8, q < .5 ? 2 : 1, 1); }
+    bush(ox + 6 * f, oy + 1, 4); bush(ox - 7 * f, oy + 2, 3);                                                // low leaves in front of its feet
+    ENTS.trees[key] = {c, ox, oy, tips}; }
+  const T = ENTS.trees[key]; g.drawImage(T.c, X - T.ox, Y - T.oy);
+  for (let i = 0; i < 3; i++) { const [px, py] = T.tips[i * 2 % T.tips.length], L = 5 + i * 3, sway = Math.sin(anim * 1.3 + i + ix) * .6;   // hanging vines, a slow sway
+    for (let k = 0; k < L; k++) { g.fillStyle = k % 3 ? '#2c7240' : '#c2c858'; g.fillRect(Math.round(X - T.ox + px + sway * k / L), Math.round(Y - T.oy + py + 2 + k), 1, 1); } }
+}
+function entPillar(ix, iy) { const X = Math.round(EI(ix)), Y = Math.round(EJ(iy)), P = (col, px, py, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(px, py, w, h); };
+  P('rgba(10,8,6,.45)', X - 8, Y, 16, 2); P(EP.t5, X - 6, Y - 4, 12, 4); P(EP.t4, X - 6, Y - 4, 12, 1);
+  P(EP.t0, X - 4, Y - 30, 9, 26); P(EP.t5, X - 4, Y - 30, 8, 26); P(EP.t3, X - 2, Y - 30, 2, 26); P(EP.t4, X - 3, Y - 30, 1, 26); P(EP.t2, X + 2, Y - 30, 2, 26);
+  P(EP.t5, X - 6, Y - 35, 12, 5); P(EP.t3, X - 5, Y - 35, 10, 1); P(EP.t0, X - 6, Y - 31, 12, 1); P(EP.am2, X - 1, Y - 37, 3, 2); P(EP.amL, X, Y - 38, 1, 1);
+  P(EP.g3, X - 6, Y - 6, 3, 2); P(EP.rimD, X + 3, Y - 12, 1, 6); }
+function entColumn(ix, iy) { const X = Math.round(EI(ix)), Y = Math.round(EJ(iy)), T = Y - 30, P = (col, px, py, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(px, py, w, h); };
+  P('rgba(10,8,6,.4)', X - 9, Y, 18, 2); P(EP.ivory, X - 8, Y - 4, 16, 4); P(EP.edge, X - 8, Y - 1, 16, 1);
+  P(EP.colD, X - 6, T + 4, 12, Y - T - 8); P(EP.col, X - 5, T + 4, 9, Y - T - 8); P(EP.colL, X - 3, T + 4, 3, Y - T - 8); P('#dcdcec', X - 2, T + 4, 1, Y - T - 8); P(EP.colD, X + 3, T + 4, 2, Y - T - 8);
+  P(EP.ivory, X - 8, T, 16, 5); P(EP.path2, X - 7, T, 14, 1); P(EP.mort, X - 8, T + 4, 16, 1);
+  for (let k = 0; k < 24; k++) { const yy = T + 4 + k, xx = X + Math.round(Math.sin(k * .55 + ix) * 5); P(k % 4 ? EP.rimD : EP.g1, xx, yy); if (k % 5 === 0) P(EP.rim2, xx + 1, yy); } }
+
+// ---- the entrance's loop -------------------------------------------------------------------------------------------------------
+const ENTS = {on: false, fade: 0, fadeDir: 0, haze: [], paint: null, shafts: null};
+function entStart() {
+  if (!ENTS.paint) { ENTS.paint = entPaint(); ENTS.shafts = entShafts(); ENTS.rails = entRails(); }
+  D3.room = ENT; ENTS.on = true; ENTS.fade = 1; ENTS.fadeDir = -1; ENTS.haze = [];
+  const [sx, sy] = ENT.start;
+  Object.assign(BOY, {hearts: 8, hmax: 8, x: sx, y: sy, dir: 1, walk: 0, moving: false, punch: 0, z: 0, inv: 1, flash: 0, kx: 0, ky: 0, dodge: null, dodgeCd: 0, down: 0, trail: [],
+    move: 'jab1', combo: 0, comboT: 0, atkBuf: 0, held: 0, charge: null, charged: false, dashOk: 0, dashQ: false, cp: 0, grace: null, expo: 0,
+    ain: {punch: false, tap: false, was: false}, ai: {t: 0, cd: 0, cd2: 2, hold: 0, mv: false, wd: 1, wt: 0}});
+  units = [BOY]; lead = 0; hero = BOY;
+  const Rg = makeCrew('ranger', sx + 18, sy + 2); Rg.dir = 1; Rg.expo = 0; units.push(Rg);
+  spirits = []; shots.length = 0; orbs.length = 0; arrows.length = 0; fx.length = 0; parts.length = 0; timers = []; toks.clear();
+  slip.on = false; slip.meter = 1; slip.k = 0; slip.ghosts = []; hitstop = 0; PIN.punch = PIN.tap = PIN.was = false;
+  mode = 'play'; showScreen(null); anim = 0; shakeT = 0; CAM.snap = true; fit();
+}
+function buildPick() { entStart(); }
+function entFollow(u, dt) {   // the Ranger walks a step behind and beside the boy
+  const tx = BOY.x + (u.x < BOY.x ? -14 : 14), ty = BOY.y + 16, dx = tx - u.x, dy = ty - u.y, d = Math.hypot(dx, dy * 1.2);
+  if (d < 9) return [0, 0]; return [Math.abs(dx) > 4 ? Math.sign(dx) : 0, Math.abs(dy) > 4 ? Math.sign(dy) : 0];   // whole steps (the engine's facing table is keyed by -1/0/1)
+}
+function entUpdate(rdt) {
+  if (pressed.esc && mode === 'play') { mode = 'paused'; showScreen('pause'); for (const k in keys) keys[k] = false; PIN.punch = false; return; }
+  rdt = Math.max(0, rdt); anim += rdt; fxStep(rdt); D3.t += rdt;
+  if (ENTS.fadeDir) { ENTS.fade = clamp(ENTS.fade + ENTS.fadeDir * rdt / .55, 0, 1);
+    if (ENTS.fadeDir > 0 && ENTS.fade >= 1) { ENTS.on = false; d3Start(); ENTS.fade = 1; ENTS.fadeDir = -1; return; }
+    if (ENTS.fadeDir < 0 && ENTS.fade <= 0) ENTS.fadeDir = 0; }
+  for (const u of units) { let ix = 0, iy = 0, run = false;
+    if (u === BOY) { if (ENTS.fadeDir <= 0) { ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); iy = (keys.down ? 1 : 0) - (keys.up ? 1 : 0); run = !!keys.run; }
+      hero = u; IN = PIN; attackStep(rdt, rdt, ix, iy); graceStep(rdt); }
+    else [ix, iy] = entFollow(u, rdt);
+    hero = u; bodyStep(u, rdt, ix, iy, run); }
+  hero = BOY; partsStep(rdt);
+  const [ex, ey] = ENT.door; if (ENTS.fadeDir === 0 && BOY.y < ey + 2 && Math.abs(BOY.x - ex) < 14) ENTS.fadeDir = 1;   // into the doorway: fade into Room 1
+  if (Math.random() < rdt * 9) ENTS.haze.push({x: ex + (Math.random() - .5) * 20, y: ey + 2 - Math.random() * 6, t: 0, max: 1.8 + Math.random() * 1.6, ph: Math.random() * 6});   // a faint green breath out of the dark
+  for (const m of ENTS.haze) { m.t += rdt; m.y += rdt * 3; m.x += Math.sin(m.ph + m.t * 2) * rdt * 3; } ENTS.haze = ENTS.haze.filter(m => m.t < m.max);
+}
+function update(rdt) { if (ENTS.on) return entUpdate(rdt);
+  if (ENTS.fadeDir < 0) { ENTS.fade = Math.max(0, ENTS.fade - rdt / .55); if (!ENTS.fade) ENTS.fadeDir = 0; }
+  d3Update(rdt); }
+function camStep(dt) { if (!ENTS.on) return d3Cam(dt); const U = units[lead];
+  const tx = clamp(U.x - VW / 2, ENT.x0, Math.max(ENT.x0, ENT.x1 - VW)), ty = clamp(U.y - 14 - VH / 2, ENT.y0, Math.max(ENT.y0, ENT.y1 - VH));
+  if (CAM.snap) { CAM.x = tx; CAM.y = ty; CAM.snap = false; } else { const k = Math.min(1, dt * 7); CAM.x += (tx - CAM.x) * k; CAM.y += (ty - CAM.y) * k; } }
+function entDraw() {
+  TEXTQ = []; camStep(1 / 60);
+  g.save(); g.drawImage(ENTS.paint, 0, 0);
+  // the doorway's faint green breath (the only hint of the rot inside)
+  const [ex, ey] = ENT.door;
+  for (const m of ENTS.haze) { const q = m.t / m.max, al = Math.min(1, q * 3) * (1 - q) * .45; g.fillStyle = `rgba(140,240,90,${al.toFixed(3)})`; g.fillRect(Math.round(m.x), Math.round(m.y), 1, 1);
+    if ((Math.round(m.x) + Math.round(m.y)) % 2) { g.fillStyle = `rgba(110,190,80,${(al * .5).toFixed(3)})`; g.fillRect(Math.round(m.x) + 1, Math.round(m.y), 1, 1); } }
+  drawFx(true);
+  const items = units.map(u => ({y: u.y, d: () => u === BOY ? drawHeroItem() : drawCrew(u)}));
+  for (const t of ETREES) items.push({y: EJ(t[1]), d: () => entTree(t[0], t[1], t[2])});
+  for (const p of EPIL) items.push({y: EJ(p[1]), d: () => entPillar(p[0], p[1])});
+  for (const p of ECOL) items.push({y: EJ(p[1]), d: () => entColumn(p[0], p[1])});
+  items.push({y: EJ(446), d: () => g.drawImage(ENTS.rails, 0, 0)});
+  items.sort((a, b) => a.y - b.y); for (const it of items) it.d();
+  drawParts(); drawFx(false);
+  g.drawImage(ENTS.shafts, 0, 0);
+  g.restore();
+  g = gh; g.clearRect(0, 0, VW, VH); g = gw;     // the entrance has no HUD
+  present();
+}
+function draw() {
+  if (!D3.room) return;
+  if (ENTS.on) entDraw(); else d3Draw();
+  if (ENTS.fade > 0) { hg.fillStyle = `rgba(4,7,6,${ENTS.fade.toFixed(3)})`; hg.fillRect(0, 0, cv.width, cv.height); }
+}
+addEventListener('keydown', e => { if (e.code === 'KeyE' && (mode === 'play' || mode === 'over' || mode === 'paused')) { e.preventDefault(); entStart(); } });
+addEventListener('keydown', e => { if (e.code === 'KeyR' && ENTS.on) { ENTS.on = false; ENTS.fade = 0; ENTS.fadeDir = 0; } }, true);   // R: Room 1 (d3.js's handler restarts it)
+document.getElementById('quit').onclick = () => { ENTS.on = false; ENTS.fade = 0; ENTS.fadeDir = 0; d3Start(); };
+window.__ent = {ENTS, ENT, start: entStart};
 
 </script>
 </body>

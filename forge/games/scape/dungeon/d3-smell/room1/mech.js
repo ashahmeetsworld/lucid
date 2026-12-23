@@ -3,6 +3,7 @@ const {chromium} = require('playwright');
 (async () => { const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1280, height: 720}}); const errs = [];
   p.on('pageerror', e => errs.push(e.message));
   await p.goto('file:///tmp/d3rooms/OUT-smell.html'); await p.waitForTimeout(600);
+  await p.evaluate(() => { if (window.__ent && __ent.ENTS.on) { __ent.ENTS.on = false; __ent.ENTS.fade = 0; __ent.ENTS.fadeDir = 0; d3Start(); } }); await p.waitForTimeout(300);
   const out = {};
   // 1. tail: a trail in clean air, the boy behind it at its tail, facing it; tap Space
   await p.evaluate(() => { const D = __d3.D3; D.s.step = 9; __d3.spirits.length = 0; const B = __d3.BOY; B.x = 400; B.y = 400; B.dir = 3;

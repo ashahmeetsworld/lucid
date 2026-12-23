@@ -9,7 +9,9 @@ d3 = {}
 for k in ['mourner', 'bloom', 'pufflings', 'trail']:
     for f in sorted(glob.glob(os.path.join(D, 'art', 'd3-' + k + '-*.png'))):
         d3[os.path.basename(f)[3:-4]] = 'data:image/png;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
-js = ''.join(open(os.path.join(D, f + '.js')).read() for f in ['base', 'pre2', 'act2', 'crew', 'team', 'post2', 'd3'])
+for f in sorted(glob.glob(os.path.join(D, 'art', 'ent-*.png')) + glob.glob(os.path.join(D, 'art', 'r1-*.png'))):
+    d3[os.path.basename(f)[:-4]] = 'data:image/png;base64,' + base64.b64encode(open(f, 'rb').read()).decode()
+js = ''.join(open(os.path.join(D, f + '.js')).read() for f in ['base', 'pre2', 'act2', 'crew', 'team', 'post2', 'd3', 'ent'])
 html = open(os.path.join(D, 'page_smell.html')).read()
 out = html.replace('/*__GAME__*/', base + 'const D3A = ' + json.dumps(d3) + ';\n' + js)
 open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(D, 'OUT-smell.html'), 'w').write(out)

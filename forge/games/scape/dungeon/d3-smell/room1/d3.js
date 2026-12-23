@@ -100,15 +100,30 @@ const D3SND = {
 function d3Snd(type, x, y, vol = 1) { const L = units[lead] || BOY, dx = x - L.x, d = hyp(dx, (y - L.y) * 1.2), pan = clamp(dx / 150, -1, 1), v = vol * clamp(1.15 - d / 340, .1, 1);
   const a = hrAC(); if (a && D3SND[type]) { try { D3SND[type](a, hrOut(a, pan, v)); } catch (e) {} } }
 
-// ---- the room: the shrine's first hall ------------------------------------------------------------------------------------------
-const D3ROOM = {id: 1, x0: 180, y0: 130, x1: 620, y1: 430, wallH: 44, start: [400, 412], exit: [400, 130], seed: 31,
+// ---- the room: the shrine's first hall, a cavern (his cave picture d3-002, drawn from by eye, painted here in code) ----------------
+// The hall is a union of rounded lobes with a wobbling rim: curving cliffs of stacked round stones, three stone-cluster islands,
+// navy-black beyond. walkable() reads a mask eroded from that shape, so nobody stands in a cliff or an island.
+const D3ROOM = {id: 1, x0: 170, y0: 130, x1: 630, y1: 440, wallH: 40, start: [400, 412], exit: [400, 130], seed: 31,
   trail: [[400, 432], [400, 398], [372, 370], [332, 352], [302, 324], [292, 294], [316, 264], [370, 248], [430, 242], [472, 224], [478, 194], [444, 168], [400, 154], [400, 128]],
   pockets: [[400, 400, 48, 30], [300, 298, 40, 28], [466, 214, 36, 26], [400, 158, 36, 20]],
   banks: [[522, 372, 104, 66], [250, 392, 92, 56], [218, 282, 74, 96], [424, 302, 84, 32], [566, 254, 84, 96], [268, 176, 104, 52], [566, 162, 74, 42], [338, 214, 34, 22]],
-  obs: [[352, 424, 5, 'lantern'], [448, 424, 5, 'lantern'], [250, 344, 7, 'stump'], [530, 306, 7, 'stump'], [292, 196, 6, 'stump'], [566, 404, 8, 'roots'], [206, 206, 7, 'roots'], [592, 214, 6, 'roots'], [362, 148, 6, 'brazier'], [438, 148, 6, 'brazier']]};
-function walkable(x, y) {
-  const R = D3.room; if (!R) return false;
-  if (x < R.x0 + 6 || x > R.x1 - 6 || y < R.y0 + 8 || y > R.y1 - 4) return false;
+  lobes: [[400, 285, 200, 128], [262, 202, 80, 58], [540, 198, 82, 62], [258, 372, 80, 50], [548, 372, 80, 48], [400, 420, 36, 26], [400, 160, 32, 36], [592, 290, 38, 56], [206, 300, 36, 50], [448, 176, 46, 26]],
+  obs: [[368, 404, 5, 'lantern'], [432, 404, 5, 'lantern'], [470, 300, 20, 'isle'], [338, 196, 18, 'isle'], [574, 332, 16, 'isle'], [566, 404, 8, 'roots'], [206, 210, 7, 'roots'], [592, 218, 6, 'roots'], [368, 166, 6, 'brazier'], [432, 166, 6, 'brazier']],
+  mush: [[214, 168, 3], [314, 152, 2], [486, 150, 3], [604, 186, 2], [624, 300, 3], [612, 392, 2], [520, 418, 3], [300, 420, 2], [186, 362, 3], [182, 258, 2], [446, 318, 2], [356, 214, 2], [588, 350, 2]]};
+const CAVE = {mask: null, walk: null, soft: null, gx: 130, gy: 80, gw: 540, gh: 400};
+function caveD(x, y) { const R = D3ROOM; let d = 9; for (const [cx, cy, rx, ry] of R.lobes) d = Math.min(d, Math.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2));
+  return d - (.045 * Math.sin(x * .07 + y * .031) + .035 * Math.sin(y * .113 - x * .052 + 1.3) + .02 * Math.sin(x * .21 + 2.1)); }
+function caveBuild() {
+  if (CAVE.mask) return; const {gx, gy, gw, gh} = CAVE, M = new Uint8Array(gw * gh), Wk = new Uint8Array(gw * gh), S = new Float32Array(gw * gh);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const d = caveD(gx + i, gy + j); M[j * gw + i] = d < 1 ? 1 : 0; S[j * gw + i] = clamp((1.03 - d) * 9, 0, 1); }
+  const inM = (x, y) => { const i = Math.round(x) - gx, j = Math.round(y) - gy; return i >= 0 && j >= 0 && i < gw && j < gh && M[j * gw + i] === 1; };
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const x = gx + i, y = gy + j;
+    Wk[j * gw + i] = inM(x, y) && inM(x - 8, y) && inM(x + 8, y) && inM(x, y - 7) && inM(x, y + 5) && inM(x - 6, y - 5) && inM(x + 6, y - 5) && inM(x - 6, y + 4) && inM(x + 6, y + 4) ? 1 : 0; }
+  CAVE.mask = M; CAVE.walk = Wk; CAVE.soft = S; CAVE.inM = inM; }
+function caveAt(arr, x, y) { const i = Math.round(x) - CAVE.gx, j = Math.round(y) - CAVE.gy; return i < 0 || j < 0 || i >= CAVE.gw || j >= CAVE.gh ? 0 : arr[j * CAVE.gw + i]; }
+function d3Walkable(x, y) {
+  const R = D3.room; if (!R) return false; caveBuild();
+  if (!caveAt(CAVE.walk, x, y)) return false;
   for (const [ox, oy, r] of R.obs) if (hyp(x - ox, (y - oy) * 1.4) < r + 2) return false;
   return true;
 }
@@ -161,80 +176,124 @@ function fumeStep(rdt, wdt) {
   for (const m of D3.motes) { m.t += rdt; m.y += m.vy * rdt; } D3.motes = D3.motes.filter(m => m.t < m.max);
 }
 
-// ---- painting the hall ---------------------------------------------------------------------------------------------------------
+// ---- painting the cavern ---------------------------------------------------------------------------------------------------------
+// Drawn from his cave picture (d3-002) by eye, every pixel placed here: a dark slate-teal floor, deep green clover-moss pools,
+// curving cliffs of stacked round stones with moss caps, navy-black beyond, pale-blue glowing mushrooms, little stone steps.
+// Palette hand-picked in that family (not eyedropped).
+const RS = {o: '#16182a', s0: '#2c2a3c', s1: '#363448', s2: '#3e3e50', s3: '#4c4c5e', s4: '#5a5a6a', s5: '#6c6c80', t0: '#1e383c', t1: '#365a5c', t2: '#5a9094', t3: '#86b4ac',
+  m0: '#1a2c14', m1: '#26401c', m2: '#4c6230', m3: '#74882c', m4: '#a2ae44', v0: '#03051a', v1: '#070c24', mu0: '#96aac4', mu1: '#d4f0fa', mu2: '#eefaff', mu3: '#b4e4cc'};
+function d3Stone(P, cx, cy, w, h, rng, teal, moss) {   // one rounded stone: dark outline, lit top-left, shaded base, maybe a mossy cap with drips
+  const rx = w / 2, ry = h / 2, B = teal ? [RS.t0, RS.t1, RS.t1, RS.t2, RS.t3] : [RS.s0, RS.s1, RS.s2, RS.s3, RS.s4];
+  for (let yy = -Math.ceil(ry) - 1; yy <= Math.ceil(ry) + 1; yy++) { const hw = rx * Math.sqrt(Math.max(0, 1 - (yy / (ry + 1)) ** 2)); if (hw <= 0) continue; P(RS.o, cx - hw - 1, cy + yy, hw * 2 + 2, 1); }
+  for (let yy = -Math.ceil(ry); yy <= Math.ceil(ry); yy++) { const hw = rx * Math.sqrt(Math.max(0, 1 - (yy / (ry + .5)) ** 2)); if (hw <= 0) continue; const t = (yy + ry) / (2 * ry);
+    for (let xx = -Math.floor(hw); xx < Math.ceil(hw); xx++) { const u = xx / (hw || 1); let l = 2 + (t < .3 ? 1 : 0) - (t > .72 ? 1 : 0) - (t > .9 ? 1 : 0) + (u < -.3 && t < .55 ? 1 : 0) - (u > .55 ? 1 : 0);
+      if (t < .22 && u < 0 && (xx + yy) % 2) l++; P(B[Math.max(0, Math.min(4, l))], cx + xx, cy + yy); } }
+  if (moss) { const mw = Math.round(w * (.4 + rng() * .4)), mx = cx - rx * .6 + rng() * rx * .4;
+    P(RS.m1, mx, cy - ry, mw, 2); P(RS.m2, mx + 1, cy - ry - 1, mw - 2, 2); P(RS.m3, mx + 1, cy - ry - 1, Math.max(1, mw * .5), 1);
+    for (let k = 0; k < 3; k++) if (rng() < .6) { const dx = mx + rng() * mw, L = 2 + rng() * h * .7; P(RS.m1, dx, cy - ry + 1, 1, L); P(RS.m2, dx, cy - ry + 1, 1, L * .5); } } }
+function d3Mush(P, x, y, s, rng) {   // a glowing pale-blue mushroom cluster: round white-blue caps, thin pale stalks
+  for (let k = 0; k < 3 + rng() * 3; k++) { const sx = x + (rng() - .5) * s * 3, h = 3 + rng() * 6; P('#6a7c90', sx, y - h, 1, h); P(RS.mu0, sx - 1, y - h - 1, 3, 1); P(RS.mu1, sx, y - h - 1, 1, 1); }
+  const r = s; for (let yy = -r; yy <= 0; yy++) { const hw = Math.round(r * 1.1 * Math.sqrt(1 - (yy / (r + .5)) ** 2)); P(RS.o, x - hw - 1, y - 2 + yy, hw * 2 + 2, 1); }
+  for (let yy = -r + 1; yy <= 0; yy++) { const hw = Math.round(r * 1.1 * Math.sqrt(1 - (yy / (r + .5)) ** 2)) - 1; P(yy < -r / 2 ? RS.mu2 : RS.mu1, x - hw, y - 2 + yy, hw * 2 + 1, 1); P(RS.mu0, x + hw - 1, y - 2 + yy, 1, 1); }
+  P('#fff', x - 1, y - r - 1, 2, 1); P(RS.mu3, x - r, y - 1, 2, 1); P('#6a7c90', x - 1, y - 1, 3, 2); }
+function d3Pipe(P, x, y, rng) {   // a lone thin stalk with a round pale head (the little ghost-pipes along his rims)
+  const h = 5 + Math.floor(rng() * 6), bend = rng() < .5 ? -1 : 1; P('#5c6c7c', x, y - h, 1, h); P('#8a9cb0', x + bend, y - h - 1, 1, 1); P(RS.mu0, x + bend, y - h - 2, 2, 2); P(RS.mu2, x + bend, y - h - 2, 1, 1); }
 function d3Paint(R) {
-  const c = hrCan(W, H), x = c.getContext('2d'), rng = mulberry(R.seed), P = (col, px, py, w = 1, h = 1) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), w, h); };
-  const {x0, y0, x1, y1} = R, TH = R.wallH;
-  x.fillStyle = '#040706'; x.fillRect(0, 0, W, H);
-  // floor: old shrine cobbles, cool teal-grey, moss in the joints
-  x.fillStyle = '#121a19'; x.fillRect(x0, y0, x1 - x0, y1 - y0);
-  for (let row = 0, yy = y0 - 2; yy < y1; row++, yy += 7) { let xx = x0 - (row % 2 ? 7 : 0) - Math.floor(rng() * 5);           // pillow cobbles, like the first dungeon's
-    while (xx < x1) { const w = 9 + Math.floor(rng() * 5), h = 6, v = rng(), body = v < .3 ? '#232d2c' : v < .6 ? '#27322f' : v < .85 ? '#2b3633' : '#2f3b37';
-      for (let j = 0; j < h; j++) { const inset = j === 0 || j === h - 1 ? 2 : j === 1 ? 1 : 0, L = Math.max(xx + inset, x0), Rr = Math.min(xx + w - 1 - inset, x1);
-        if (Rr <= L || yy + j < y0) continue; P(j === h - 1 ? '#1a2221' : j === 0 ? '#354340' : body, L, yy + j, Rr - L, 1); }
-      if (rng() < .35 && yy + 2 >= y0) P('#3a4844', Math.max(x0, xx + 2 + Math.floor(rng() * (w - 5))), yy + 2, 2, 1);
-      xx += w + 1; } }
-  // the shrine walk: flagstones down the middle (the old way in)
-  const wx0 = 376, wx1 = 424;
-  for (let yy = y0, row = 0; yy < y1; yy += 9, row++) for (let xx = wx0 - (row % 2 ? 8 : 0); xx < wx1; xx += 16) { const L = Math.max(xx, wx0), Rr = Math.min(xx + 15, wx1);
-    P('#151d1d', L, yy, Rr - L + 1, 9); P(rng() < .5 ? '#263233' : '#283536', L + 1, yy + 1, Rr - L - 1, 7); P('#303e3e', L + 1, yy + 1, Rr - L - 1, 1); P('#1e2828', L + 1, yy + 7, Rr - L - 1, 1); if (rng() < .3) P('#2f3d3c', L + 3 + Math.floor(rng() * 8), yy + 3 + Math.floor(rng() * 3), 2, 1); }
-  P('#0c1211', wx0 - 1, y0, 1, y1 - y0); P('#0c1211', wx1 + 1, y0, 1, y1 - y0); P('#4a5a50', wx0 - 2, y0, 1, y1 - y0); P('#4a5a50', wx1 + 2, y0, 1, y1 - y0);
-  // moss: soft clumps in the joints, more toward the walls
-  for (let i = 0; i < 170; i++) { let mx = x0 + rng() * (x1 - x0), my = y0 + rng() * (y1 - y0); if (rng() < .5) my = rng() < .5 ? y0 + rng() * 40 : my; if (rng() < .35) mx = rng() < .5 ? x0 + rng() * 30 : x1 - rng() * 30;
-    for (let k = 0; k < 10 + rng() * 14; k++) { P(rng() < .6 ? '#2a4428' : rng() < .7 ? '#35552f' : '#46703a', mx, my); mx += Math.round(rng() * 2 - 1); my += Math.round(rng() * 2 - 1); } }
-  // rot: where the stench sits the stone is stained and slick
-  for (let j = 0; j < FG.h; j++) for (let i = 0; i < FG.w; i++) { const k = j * FG.w + i, b = FG.base[k] * (1 - FG.clean[k]); if (b < .45) continue;
-    for (let q = 0; q < 3; q++) if (rng() < b * .55) P(rng() < .5 ? '#2c3a1c' : rng() < .6 ? '#34461f' : '#1c2614', FG.x0 + i * FG.cs + rng() * 4, FG.y0 + j * FG.cs + rng() * 4, rng() < .3 ? 2 : 1, 1); }
-  for (let i = 0; i < 26; i++) { const px = x0 + 20 + rng() * (x1 - x0 - 40), py = y0 + 20 + rng() * (y1 - y0 - 40); if (fumeAt(px, py) < .5) continue;   // slime puddles
-    const w = 5 + rng() * 8; P('#1d2a12', px - 1, py, w + 2, 3); P('#3c5a1e', px, py, w, 2); P('#6ea838', px + 1, py, Math.max(1, w * .4), 1); }
-  // the burned trail: her path through the rot, scorched clean. Faint blue char marks; the floor runs cooler along it.
+  caveBuild();
+  const c = hrCan(W, H), x = c.getContext('2d'), rng = mulberry(R.seed), P = (col, px, py, w = 1, h = 1) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))); };
+  const inM = CAVE.inM, nz = FG.noise, BY = (px, py) => BAYER[(py & 3) * 4 + (px & 3)];
+  const {gx, gy, gw, gh} = CAVE;
+  // the deep beyond: navy-black, a faint grain
+  x.fillStyle = RS.v0; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1400; i++) P(rng() < .6 ? RS.v1 : '#0a1030', rng() * W, rng() * H, rng() < .3 ? 2 : 1, 1);
+  // the floor: dark slate-teal, mottled in big soft patches (calm), dithered between four tones; darker where it meets the rim
+  const FT = ['#1a3135', '#1d3538', '#20393b', '#233d3e', '#274241'];
+  const near = (px, py, r) => !inM(px - r, py) || !inM(px + r, py) || !inM(px, py - r) || !inM(px, py + r);
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const px = gx + i, py = gy + j; if (!inM(px, py)) continue;
+    let v = .4 + .3 * nz(px / 52, py / 40) + .18 * nz(px / 15 + 40, py / 12) + .12 * nz(px / 4, py / 4);
+    if (near(px, py, 3)) v -= .5; else if (near(px, py, 7)) v -= .25;
+    const l = Math.max(0, Math.min(4, Math.floor((v - .35) * 3.2 + BY(px, py) * 1.2)));
+    x.fillStyle = FT[l]; x.fillRect(px, py, 1, 1); }
+  // moss pools: deep green clover beds in a few big soft shapes (decor, you walk over them)
+  const pools = [[300, 372, 46, 26], [486, 402, 40, 18], [246, 236, 30, 22], [532, 262, 34, 30], [420, 226, 30, 14], [596, 240, 18, 26]];
+  const poolV = (px, py) => { let v = -9; for (const [cx, cy, rx, ry] of pools) v = Math.max(v, 1 - Math.hypot((px - cx) / rx, (py - cy) / ry)); return v < -.15 ? -1 : v + (nz(px / 7 + 13, py / 6 + 5) - .5) * .34; };
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const px = gx + i, py = gy + j; if (!inM(px, py) || near(px, py, 4)) continue; const v = poolV(px, py); if (v < .05) continue;
+    x.fillStyle = v < .12 ? (BY(px, py) < .5 ? RS.m0 : '#1a3028') : v < .3 ? RS.m0 : '#1f361a'; x.fillRect(px, py, 1, 1); }
+  for (let n = 0; n < 1500; n++) { const px = Math.round(gx + rng() * gw), py = Math.round(gy + rng() * gh); if (!inM(px, py) || poolV(px, py) < .14) continue;   // the clover: little trefoils, lit top-left
+    const r = rng(), cA = r < .4 ? '#2a4a22' : r < .75 ? '#335a28' : '#2c5236', cL = rng() < .3 ? '#4f7a34' : '#41682e';
+    P(RS.m0, px - 1, py + 1, 4, 1); P(cA, px - 1, py, 1, 1); P(cA, px + 1, py, 1, 1); P(cA, px, py - 1, 1, 1); P(cL, px, py - 1, 1, 1); if (rng() < .5) P(cL, px - 1, py, 1, 1); }
+  // tufts and pebbles on the bare floor (sparse: the floor stays calm)
+  for (let n = 0; n < 120; n++) { const px = Math.round(gx + rng() * gw), py = Math.round(gy + rng() * gh); if (!inM(px, py) || near(px, py, 6) || poolV(px, py) > 0) continue;
+    if (rng() < .55) { P('#12222a', px, py + 1, 3, 1); P(rng() < .5 ? '#3a5654' : '#34504e', px, py, 2, 1); P('#527472', px, py, 1, 1); }
+    else { P('#1e4030', px, py, 1, 2); P('#2a5a3a', px + 1, py - 1, 1, 2); P('#2a5a3a', px - 1, py, 1, 1); } }
+  // pale cyan light pools on the floor where the light falls through (his glowing patches)
+  for (const [lx, ly, lr] of [[488, 172, 26], [574, 214, 20], [356, 262, 18]]) for (let yy = -lr; yy <= lr; yy++) for (let xx = -lr * 1.3; xx <= lr * 1.3; xx++) { const px = Math.round(lx + xx), py = Math.round(ly + yy * .7); if (!inM(px, py)) continue;
+    const k = 1 - Math.hypot(xx / 1.3, yy) / lr; if (k <= 0) continue; if (k * .9 > BY(px, py) + .25) { x.fillStyle = k > .55 ? 'rgba(110,220,200,.32)' : 'rgba(80,190,180,.22)'; x.fillRect(px, py, 1, 1); } }
+  // the burned trail: faint blue scorch marks (her path through the rot), no band, just marks
   FG.scorch = [];
-  for (let j = 0; j < FG.h; j++) for (let i = 0; i < FG.w; i++) { const px = FG.x0 + i * FG.cs, py = FG.y0 + j * FG.cs; if (py < y0 || px < x0 || px >= x1 || py >= y1) continue;   // cool air: the floor runs bluer along her path
-    let c = 0; for (let q = 0; q < R.trail.length - 1; q++) { const [ax, ay] = R.trail[q], [bx, by] = R.trail[q + 1]; c = Math.max(c, clamp(1 - (d3Seg(px + 2, py + 2, ax, ay, bx, by) - 6) / 6, 0, 1)); }
-    if (c > 0) { x.fillStyle = `rgba(90,150,230,${(c * .1).toFixed(3)})`; x.fillRect(px, py, FG.cs, FG.cs); } }
-  let side = 1, acc = 0;                                                                     // scorch marks where she burned her way: a char ring, a blue ember heart
+  let side = 1, acc = 0;
   for (let q = 0; q < R.trail.length - 1; q++) { const [ax, ay] = R.trail[q], [bx, by] = R.trail[q + 1], L = hyp(bx - ax, by - ay), nx = -(by - ay) / L, ny = (bx - ax) / L;
-    for (let t = 0; t < L; t += 1) { acc += 1; if (acc < 8) continue; acc = 0; side = -side;
-      const px = Math.round(ax + (bx - ax) * t / L + nx * side * 4 + (rng() - .5) * 2), py = Math.round(ay + (by - ay) * t / L + ny * side * 3 + (rng() - .5) * 2); if (py < y0 + 4 || py > y1 - 3) continue;
-      P('#0e1418', px - 3, py, 7, 1); P('#0e1418', px - 2, py - 1, 5, 3); P('#0b1015', px - 2, py + 1, 5, 1);
-      P('#1d3552', px - 1, py, 3, 1); P(rng() < .5 ? '#3d6fb0' : '#4f86d0', px, py, 1, 1); if (rng() < .4) P('#7fb6ff', px + (rng() < .5 ? -1 : 1), py - 1, 1, 1);
-      for (let k = 0; k < 3; k++) P(rng() < .5 ? '#1c2a3a' : '#253a55', px + Math.round((rng() - .5) * 10), py + Math.round((rng() - .5) * 6));
+    for (let t = 0; t < L; t += 1) { acc += 1; if (acc < 7 + ((q * 5 + t) % 6)) continue; acc = 0; side = -side; if (rng() < .25) continue;
+      const px = Math.round(ax + (bx - ax) * t / L + nx * side * 4 + (rng() - .5) * 3), py = Math.round(ay + (by - ay) * t / L + ny * side * 3 + (rng() - .5) * 2); if (!inM(px, py) || !inM(px, py - 4)) continue;
+      x.fillStyle = 'rgba(4,8,20,.4)'; x.fillRect(px - 3, py, 7, 1); x.fillRect(px - 2, py - 1, 5, 3);                      // a soft char
+      x.fillStyle = 'rgba(80,140,230,.42)'; x.fillRect(px - 2, py, 4, 1); P(rng() < .5 ? '#3a6aae' : '#4a80cc', px, py, 1, 1);   // a faint blue burn
+      if (rng() < .6) { x.fillStyle = 'rgba(90,150,235,.3)'; x.fillRect(px + (rng() < .5 ? -3 : 2), py - 1, 1, 1); }
       FG.scorch.push([px, py - 1, rng() * 6.28]); } }
-  // walls: carved shrine stone, gold trim, vines; the stench seeps through the joints
-  const blk = (rx, ry, rw, rh, dark) => { x.fillStyle = dark ? '#0d1413' : '#172120'; x.fillRect(rx, ry, rw, rh);
-    for (let yy = ry, row = 0; yy < ry + rh - 1; yy += 8, row++) for (let xx = rx - (row % 2 ? 8 : 0); xx < rx + rw; xx += 16) { const L = Math.max(xx, rx), Rr = Math.min(xx + 15, rx + rw - 1), v = rng();
-      P(dark ? (v < .5 ? '#162120' : '#1a2625') : (v < .4 ? '#24312f' : v < .8 ? '#283634' : '#2d3c39'), L, yy + 1, Rr - L, 6); P(dark ? '#1f2c2a' : '#364743', L, yy + 1, Rr - L, 1); P('#0b100f', L, yy + 7, Rr - L + 1, 1); } };
-  blk(x0 - 16, y0 - TH, x1 - x0 + 32, TH, false); blk(x0 - 16, y0, 16, y1 - y0 + 12, true); blk(x1, y0, 16, y1 - y0 + 12, true); blk(x0 - 16, y1, x1 - x0 + 32, 12, true);
-  P('#06090a', x0, y0, x1 - x0, 2); P('#3b4a45', x0, y1, x1 - x0, 1); P('#25322f', x0 - 1, y0, 1, y1 - y0); P('#25322f', x1, y0, 1, y1 - y0);
-  P('#5a4418', x0 - 16, y0 - 6, x1 - x0 + 32, 3); P('#b08a3a', x0 - 16, y0 - 6, x1 - x0 + 32, 1); P('#7a5e28', x0 - 16, y0 - 4, x1 - x0 + 32, 1);         // gold trim (the old craft)
-  P('#5a4418', x0 - 16, y0 - TH + 2, x1 - x0 + 32, 2); P('#c9a044', x0 - 16, y0 - TH + 2, x1 - x0 + 32, 1);
-  for (let lx = x0 + 22; lx < x1 - 10; lx += 48) { if (Math.abs(lx - 400) < 34) continue;                                        // niches (their blue fire is drawn live)
-    P('#0a0f10', lx - 5, y0 - TH + 10, 10, 16); P('#0a0f10', lx - 4, y0 - TH + 9, 8, 1); P('#7a5e28', lx - 6, y0 - TH + 26, 12, 1); P('#b08a3a', lx - 6, y0 - TH + 25, 12, 1); P('#3a4844', lx - 6, y0 - TH + 10, 1, 15); P('#3a4844', lx + 5, y0 - TH + 10, 1, 15); }
-  // vines, and toxic drips out of the cracks
-  for (let i = 0; i < 26; i++) { let vx = x0 - 12 + rng() * (x1 - x0 + 24), vy = y0 - TH + 3; if (Math.abs(vx - 400) < 26) continue; const L = 8 + rng() * 30;
-    for (let k = 0; k < L; k++) { P(k % 5 === 0 ? '#3e6a30' : '#2a4a24', vx, vy + k); if (k % 4 === 2) P(rng() < .5 ? '#4f8a3a' : '#5e9c42', vx + (rng() < .5 ? -1 : 1), vy + k, 2, 1); vx += rng() < .2 ? (rng() < .5 ? -1 : 1) : 0; } }
-  for (let i = 0; i < 14; i++) { const dx = x0 + rng() * (x1 - x0), dy = y0 - TH + 8 + rng() * (TH - 14); if (Math.abs(dx - 400) < 26) continue; const L = 3 + rng() * 9;
-    P('#1c2a14', dx - 1, dy, 3, 2); for (let k = 0; k < L; k++) P(k > L - 2 ? '#9cf060' : '#5e9c32', dx, dy + k); }
-  // the way on: a gold-framed arch at the top (sealed until the hall is clean)
-  const [ex] = R.exit; P('#05080a', ex - 13, y0 - 30, 26, 30); P('#05080a', ex - 11, y0 - 33, 22, 3); P('#05080a', ex - 8, y0 - 35, 16, 2);
-  P('#7a5e28', ex - 15, y0 - 31, 2, 31); P('#7a5e28', ex + 13, y0 - 31, 2, 31); P('#c9a044', ex - 15, y0 - 31, 1, 31); P('#c9a044', ex + 13, y0 - 31, 1, 31);
-  P('#7a5e28', ex - 12, y0 - 35, 24, 2); P('#c9a044', ex - 10, y0 - 37, 20, 2); P('#c9a044', ex - 7, y0 - 39, 14, 2); P('#e8c866', ex - 2, y0 - 41, 4, 2);
+  // the rim: rounded stones heaped along every edge, stacked into cliffs where the edge faces you (the top and the upper sides)
+  const stones = [];
+  for (let py = gy + 2; py < gy + gh - 2; py += 3) for (let px = gx + 2; px < gx + gw - 2; px += 3) { if (inM(px, py)) continue;
+    let k = 0; for (const [dx, dy] of [[0, 4], [0, -4], [4, 0], [-4, 0], [0, 7], [0, -7], [7, 0], [-7, 0], [5, 5], [-5, 5], [5, -5], [-5, -5]]) if (inM(px + dx, py + dy)) k++;
+    if (!k || rng() > .42) continue;
+    const cliff = inM(px, py + 6) || inM(px, py + 9);                                                            // floor below it: a cliff face
+    const gap = (Math.abs(px - 400) < 22 && (py > 425 || py < 140));                                            // the steps in and out
+    if (gap) continue;
+    stones.push([px + (rng() - .5) * 3, py, 8 + rng() * 6, 6 + rng() * 3, rng() < .22, rng() < (cliff ? .35 : .2)]);
+    if (cliff) for (let t = 1; t <= 3; t++) if (rng() < .85 - t * .12) stones.push([px + (rng() - .5) * 5 + (t % 2) * 3, py - t * 7, 10 + rng() * 6 - t, 7 + rng() * 2, rng() < .25, t === 3 || rng() < .22]); }
+  stones.sort((a, b) => a[1] - b[1]);
+  for (const [sx, sy, w, h, teal, moss] of stones) d3Stone(P, sx, sy, w, h, rng, teal, moss);
+  // dark stones scattered out in the black, fading
+  for (let n = 0; n < 700; n++) { const px = Math.round(gx + rng() * gw), py = Math.round(gy + rng() * gh); if (inM(px, py)) continue; let dm = 99;
+    for (let r = 10; r <= 40 && dm === 99; r += 6) for (const [dx, dy] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (inM(px + dx, py + dy)) { dm = r; break; }
+    if (dm === 99 || rng() > (1 - dm / 44)) continue; x.globalAlpha = .35 + .4 * (1 - dm / 44); P(RS.o, px - 1, py - 1, 6, 4); P(rng() < .6 ? '#141a30' : '#16263a', px, py - 1, 4, 3); P('#1e2a44', px, py - 1, 2, 1); x.globalAlpha = 1; }
+  // pale mushrooms and ghost-pipes along the rims
+  for (const [mx, my, ms] of R.mush) d3Mush(P, mx, my, ms, rng);
+  for (let n = 0; n < 90; n++) { const px = Math.round(gx + rng() * gw), py = Math.round(gy + rng() * gh); if (!inM(px, py) || !near(px, py, 9) || near(px, py, 3)) continue; d3Pipe(P, px, py, rng); }
+  // little stone steps: in at the bottom, up and out at the top
+  for (let k = 0; k < 3; k++) { const yy = 436 + k * 4, w = 30 - k * 2; P(RS.o, 400 - w / 2 - 1, yy - 1, w + 2, 5); P(RS.s3, 400 - w / 2, yy, w, 2); P(RS.s4, 400 - w / 2, yy, w, 1); P(RS.s1, 400 - w / 2, yy + 2, w, 2); }
+  for (const sx of [-21, 21]) for (let k = 0; k < 2; k++) d3Stone(P, 400 + sx, 438 + k * 6, 10, 7, rng, k === 0, k === 0);
+  const [ex] = R.exit; P(RS.o, ex - 15, 96, 30, 34); P('#02040c', ex - 13, 98, 26, 32); P('#02040c', ex - 10, 94, 20, 4);
+  for (let k = 0; k < 3; k++) { const yy = 120 + k * 4, w = 22 + k * 3; P(RS.o, ex - w / 2 - 1, yy - 1, w + 2, 5); P(RS.s3, ex - w / 2, yy, w, 2); P(RS.s5, ex - w / 2, yy, w, 1); P(RS.s1, ex - w / 2, yy + 2, w, 2); }
+  for (const sx of [-18, 18]) for (let k = 0; k < 4; k++) d3Stone(P, ex + sx + (rng() - .5) * 3, 100 + k * 8, 10, 8, rng, k === 1, k === 0);
+  d3Stone(P, ex, 92, 30, 8, rng, false, true);
   return c;
 }
-// props (drawn sorted with everyone): stone lanterns, broken pillars, roots, blue-fire braziers
+// an island: a heap of round stones stacked in tiers, mossy caps and drips, a mushroom at its foot (rendered once, then reused)
+function d3Isle(o) {
+  const [X, Y, r] = o, w = Math.round(r * 2.6 + 16), h = Math.round(r * 2.4 + 20), c = hrCan(w, h), x = c.getContext('2d'), rr = mulberry(X * 31 + Y * 7);
+  const P = (col, px, py, ww = 1, hh = 1) => { x.fillStyle = col; x.fillRect(Math.round(px), Math.round(py), Math.max(1, Math.round(ww)), Math.max(1, Math.round(hh))); };
+  const ox = w / 2, oy = h - 6, rx = r * 1.15, ry = r / 1.4;
+  x.fillStyle = 'rgba(2,4,10,.55)'; x.beginPath(); x.ellipse(ox, oy + 1, rx + 3, ry * .7 + 2, 0, 0, 6.3); x.fill();
+  const st = [];
+  for (let t = 0; t < 4; t++) { const k = 1 - t * .22, n = Math.max(2, Math.round(5 * k + 1));
+    for (let i = 0; i < n; i++) { const a = Math.PI + (i + .5) / n * Math.PI, bx = ox + Math.cos(a) * rx * k * .85, by = oy - t * 8 + Math.sin(a) * ry * k * .5;   // back half of the ring
+      st.push([bx + (rr() - .5) * 3, by, 11 + rr() * 5 - t, 7 + rr() * 2, rr() < .25, t === 3 || rr() < .25]); }
+    for (let i = 0; i < n; i++) { const a = (i + .5) / n * Math.PI, bx = ox + Math.cos(a) * rx * k * .85, by = oy - t * 8 + Math.sin(a) * ry * k * .6;           // front half
+      st.push([bx + (rr() - .5) * 3, by, 11 + rr() * 5 - t, 7 + rr() * 2, rr() < .25, t === 3 || rr() < .3]); } }
+  st.sort((a, b) => a[1] - b[1]); for (const [sx, sy, ww, hh, teal, moss] of st) d3Stone(P, sx, sy, ww, hh, rr, teal, moss);
+  P(RS.o, ox - 3, oy - 18, 5, 7); P('#0a0c18', ox - 2, oy - 17, 3, 5);                                         // a dark crevice
+  d3Mush(P, ox + rx * .55, oy + 2, 2, rr);
+  o._c = c; o._ox = X - ox; o._oy = Y - oy; }
+// props (drawn sorted with everyone): stone lanterns, islands, mushroom heaps, blue-fire braziers
 function d3Prop(o) { const [x, y, r, k] = o, X = Math.round(x), Y = Math.round(y), P = (col, px, py, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(px, py, w, h); };
   const fl = Math.floor(anim * 8 + X) % 3;
   if (k === 'lantern') { P('rgba(2,4,4,.5)', X - 6, Y, 13, 2); P('#1a2220', X - 5, Y - 3, 11, 4); P('#4e5a56', X - 4, Y - 3, 9, 2); P('#2c3634', X - 2, Y - 11, 5, 8); P('#55625e', X - 2, Y - 11, 1, 8);
     P('#1a2220', X - 5, Y - 18, 11, 7); P('#4e5a56', X - 4, Y - 17, 9, 5); P('#0a1214', X - 2, Y - 16, 5, 3); P(fl ? '#5aa0ff' : '#8cc8ff', X - 1, Y - 16 + (fl === 2 ? 1 : 0), 3, 2); P('#dff0ff', X, Y - 15, 1, 1);
     P('#1a2220', X - 7, Y - 21, 15, 3); P('#64716c', X - 6, Y - 21, 13, 1); P('#2f4a28', X - 6, Y - 21, 4, 1); P('#46703a', X + 3, Y - 22, 3, 1); P('#64716c', X - 1, Y - 23, 3, 2); }
-  else if (k === 'stump') { P('rgba(2,4,4,.5)', X - 9, Y, 19, 2);
-    P('#121918', X - 7, Y - 14, 15, 15); P('#3a4644', X - 6, Y - 13, 13, 14); P('#56645f', X - 5, Y - 13, 2, 14); P('#2a3432', X + 4, Y - 13, 2, 14); P('#46534f', X - 1, Y - 13, 1, 14); P('#46534f', X + 2, Y - 13, 1, 14);
-    P('#121918', X - 8, Y - 17, 17, 4); P('#4e5c58', X - 7, Y - 16, 15, 2); P('#66746f', X - 6, Y - 17, 6, 1); P('#2a3432', X + 1, Y - 17, 3, 1); P('#121918', X + 4, Y - 19, 4, 2); P('#56645f', X + 5, Y - 19, 2, 1);
-    P('#7a5e28', X - 6, Y - 4, 13, 1); P('#b08a3a', X - 6, Y - 5, 13, 1); P('#2f4a28', X - 7, Y - 2, 6, 2); P('#46703a', X + 2, Y - 1, 5, 1); P('#3e6a30', X - 6, Y - 16, 4, 1); P('#5e9c32', X + 3, Y - 12, 1, 5); P('#9cf060', X + 3, Y - 8, 1, 1); }
-  else if (k === 'roots') { const rr = mulberry(X * 7 + Y); P('rgba(2,4,4,.5)', X - r - 3, Y, r * 2 + 6, 2);
-    for (let i = 0; i < 6; i++) { let px = X + (rr() - .5) * r * 2, py = Y; const a = rr() * 3.14 + 3.14; for (let q = 0; q < 8; q++) { P('#24180f', px, py - 1, 2, 2); P('#4a3424', px, py - 1, 1, 1); px += Math.cos(a) * 1.3; py += Math.sin(a) * .9; } }
-    for (let i = 0; i < 10; i++) { const lx = X + (rr() - .5) * r * 2.4, ly = Y - 3 - rr() * r * 1.3; P('#1e3a1c', lx - 1, ly, 3, 2); P(rr() < .5 ? '#3e6a30' : '#4f8a3a', lx, ly, 2, 1); }
-    P('#c8c0a8', X + 2, Y - 6, 3, 2); P('#6a9a3a', X + 3, Y - 4, 1, 3); }
+  else if (k === 'isle') { if (!o._c) d3Isle(o); g.drawImage(o._c, Math.round(o._ox), Math.round(o._oy)); const k3 = .5 + .5 * Math.sin(anim * 2 + X); P(`rgba(235,253,254,${(.25 + .4 * k3).toFixed(2)})`, Math.round(X + r * .63) - 1, Y - 3, 3, 1); }
+  else if (k === 'roots') { const rr = mulberry(X * 7 + Y), Q = (col, px, py, w = 1, h = 1) => P(col, Math.round(px), Math.round(py), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));   // a mossy stone heap with glowing mushrooms
+    P('rgba(2,4,8,.55)', X - r - 3, Y - 1, r * 2 + 6, 3);
+    d3Stone(Q, X - 4, Y - 3, 11, 7, rr, true, true); d3Stone(Q, X + 5, Y - 2, 9, 6, rr, false, false);
+    const k3 = .5 + .5 * Math.sin(anim * 2 + X); d3Mush(Q, X + 1, Y - 4, 3, rr); P(`rgba(235,253,254,${(.3 + .4 * k3).toFixed(2)})`, X - 1, Y - 10, 3, 1); }
   else if (k === 'brazier') { P('rgba(2,4,4,.5)', X - 7, Y, 15, 2); P('#151d1c', X - 3, Y - 9, 7, 10); P('#4e5a56', X - 2, Y - 9, 5, 9); P('#7a5e28', X - 2, Y - 6, 5, 1);
     P('#151d1c', X - 7, Y - 14, 15, 5); P('#5a6662', X - 6, Y - 14, 13, 3); P('#c9a044', X - 6, Y - 14, 13, 1); P('#2c3634', X - 5, Y - 11, 11, 1);
     const h = 7 + fl; for (let i = 0; i < 9; i++) { const fx_ = X - 4 + i, hh = Math.max(1, h - Math.abs(i - 4) * 1.6 + ((i + fl) % 2)); P('#2a5ab8', fx_, Y - 15 - hh, 1, hh); if (hh > 3) P('#6aa8ff', fx_, Y - 15 - hh + 2, 1, hh - 3); if (hh > 5) P('#dff0ff', fx_, Y - 15 - hh + 4, 1, Math.max(1, hh - 6)); }
@@ -386,7 +445,7 @@ const d3ColonyK = () => ({speed: 0, range: 0});
 const d3TrailK = () => ({speed: 0, keep: 24, range: 54, wind: .72, recover: .95, cool: 1.8, attack: 'lunge', lunge: 185});
 
 // ---- the loop -------------------------------------------------------------------------------------------------------------------
-function update(rdt) {
+function d3Update(rdt) {
   rdt = Math.max(0, rdt);
   if (pressed.esc && mode === 'play') { mode = 'paused'; showScreen('pause'); for (const k in keys) keys[k] = false; PIN.punch = false; return; }
   hero = BOY;
@@ -604,8 +663,9 @@ const FCOL = [[0, 0, 0, 0], [70, 132, 58, 60], [90, 166, 68, 96], [126, 210, 82,
 function d3Lights() {
   const Ls = [], L = (x, y, r, a = 1, sq = .62, rgb = null) => Ls.push({x, y, r, a, sq, rgb});
   for (const u of units) if (!u.down) L(u.x, u.y - 10, u === BOY ? 40 : 26, u === BOY ? 1 : .8, .8, u === BOY ? '255,170,90' : null);
-  for (const o of D3.room.obs) { if (o[3] === 'brazier') L(o[0], o[1] - 16, 70 + (Math.floor(anim * 5 + o[0]) % 2) * 2, 1, .62, '90,150,255'); else if (o[3] === 'lantern') L(o[0], o[1] - 14, 34, .85, .62, '90,150,255'); }
-  for (let lx = D3.room.x0 + 22; lx < D3.room.x1 - 10; lx += 48) if (Math.abs(lx - 400) >= 34) L(lx, D3.room.y0 - D3.room.wallH + 18, 20, .7, .62, '90,150,255');
+  for (const o of D3.room.obs) { if (o[3] === 'brazier') L(o[0], o[1] - 16, 70 + (Math.floor(anim * 5 + o[0]) % 2) * 2, 1, .62, '90,150,255'); else if (o[3] === 'lantern') L(o[0], o[1] - 14, 34, .85, .62, '90,150,255'); else if (o[3] === 'roots') L(o[0], o[1] - 6, 26, .7, .62, '170,225,240'); }
+  for (const [mx, my, ms] of D3.room.mush) L(mx, my - 4, 14 + ms * 4, .75, .62, '170,225,240');
+  for (const o of D3.room.obs) if (o[3] === 'isle') L(o[0] + o[2] * .63, o[1] - 2, 16, .6, .62, '170,225,240');
   for (const s of spirits) if (s.rv) L(s.x, s.y - s.z - 14, 34 * Math.max(0, 1 - s.rv.t / 2.1), 1, .7, CLEAN);
   for (const o of arrows) L(o.x, o.y, 6, .8, .8);
   for (const o of orbs) if (!o.taken) L(o.x, o.y - 6, 9, .7, .8, '255,120,110');
@@ -622,24 +682,33 @@ function d3Dark(Ls) {
   for (const Lt of Ls) if (Lt.x + Lt.r > cx && Lt.x - Lt.r < cx + w && Lt.y + Lt.r > cy && Lt.y - Lt.r < cy + h) hrCut(Lt);
   dkx.globalCompositeOperation = 'source-over'; g.drawImage(HRdk, cx, cy, w, h, cx, cy, w, h);
 }
-// the stench: a dithered haze over the floor (never over anyone: everyone is drawn on top of it)
+// the stench: AIR. Two soft translucent haze layers (a slow low teal-green body, faster pale wisps over it) rendered at a third of
+// the resolution and smoothed up, so its edges are soft and the floor reads through; then the crisp breathing seam where blows
+// start to bounce, drawn on top. Never over anyone: everyone is drawn on top of it.
+let FL = null, FLX = null, FLD = null;
 function d3Fumes() {
-  const cx = Math.floor(CAM.x), cy = Math.floor(CAM.y), w = VW + 2, h = VH + 2;
-  if (!FC || FC.width !== w || FC.height !== h) { FC = hrCan(w, h); FCX = FC.getContext('2d'); FID = FCX.createImageData(w, h); }
-  const d = FID.data, t = anim, nz = FG.noise; d.fill(0);
-  for (let j = 0; j < h; j++) { const y = cy + j; if (y < FG.y0 || y >= FG.y0 + FG.h * FG.cs) continue;
-    for (let i = 0; i < w; i++) { const x = cx + i; let v = fumeLerp(x, y); if (v < .26) continue;
-      v += (nz(x / 9 + t * .35, y / 7 - t * .22) - .5) * .12;
-      const b = BAYER[(y & 3) * 4 + (x & 3)], sw = nz(x / 6 - t * .45, y / 4.5 + t * .28); let lv = 0;
-      if (v < FUME_T) { if (b < (v - .26) / (FUME_T - .26) * .22) lv = 1; }                         // thin haze: sparse
-      else { const vr = fumeLerp(x + 1, y), vd = fumeLerp(x, y + 1), vl = fumeLerp(x - 1, y), vu = fumeLerp(x, y - 1);
-        if (vr < FUME_T || vd < FUME_T || vl < FUME_T || vu < FUME_T) lv = (x + y + Math.floor(t * 6)) % 3 ? 4 : 3;   // the stench's edge: a bright rim (where blows start to bounce)
-        else { const cov = .24 + (v - FUME_T) * .5 + (sw - .5) * .6; if (b < cov) lv = sw > .66 ? 4 : v > .72 || sw > .5 ? 3 : 2; else if (b < cov + .2) lv = 1; } }
-      if (lv) { const C = FCOL[lv], k = (j * w + i) * 4; d[k] = C[0]; d[k + 1] = C[1]; d[k + 2] = C[2]; d[k + 3] = C[3]; } } }
-  FCX.putImageData(FID, 0, 0); g.drawImage(FC, cx, cy);
-  for (const m of D3.motes) { const q = m.t / m.max, al = Math.min(1, q * 4) * (1 - q);                                  // wisps of it curling up off the thick
+  const cx = Math.floor(CAM.x), cy = Math.floor(CAM.y), w = VW + 2, h = VH + 2, t = anim, nz = FG.noise, S = 3;
+  const ox = Math.floor(cx / S) * S - S, oy = Math.floor(cy / S) * S - S, lw = Math.ceil(w / S) + 3, lh = Math.ceil(h / S) + 3;
+  if (!FL || FL.width !== lw || FL.height !== lh) { FL = hrCan(lw, lh); FLX = FL.getContext('2d'); FLD = FLX.createImageData(lw, lh); }
+  const d = FLD.data; d.fill(0);
+  for (let j = 0; j < lh; j++) for (let i = 0; i < lw; i++) { const x = ox + i * S, y = oy + j * S, sf = caveAt(CAVE.soft, x, y); if (sf <= 0) continue;
+    const v = fumeLerp(x, y) * sf; if (v < .1) continue;
+    const k = clamp((v - .1) / .5, 0, 1), kk = k * k * (3 - 2 * k);
+    const n1 = nz(x / 30 + t * .2, y / 20 - t * .11), n2 = nz(x / 12 - t * .46, y / 9 + t * .24);
+    const aA = kk * (.3 + .7 * n1) * .15, aB = kk * Math.max(0, n2 - .45) * 1.8 * .2, a = aA + aB * (1 - aA);
+    if (a < .01) continue; const q = (j * lw + i) * 4, wb = aB / a;
+    d[q] = 104 + (206 - 104) * wb; d[q + 1] = 176 + (248 - 176) * wb; d[q + 2] = 128 + (140 - 128) * wb; d[q + 3] = Math.min(255, a * 255); }
+  FLX.putImageData(FLD, 0, 0);
+  g.imageSmoothingEnabled = true; g.drawImage(FL, 0, 0, lw, lh, ox - S / 2, oy - S / 2, lw * S, lh * S); g.imageSmoothingEnabled = false;
+  // the seam: where the air turns to fumes (and blows start to bounce), a bright dashed line that breathes
+  const br = .5 + .5 * Math.sin(t * 1.7), x0 = cx & ~1, y0 = cy & ~1, gw2 = (w >> 1) + 2, gh2 = (h >> 1) + 2, on = new Uint8Array(gw2 * gh2);
+  for (let j = 0; j < gh2; j++) for (let i = 0; i < gw2; i++) { const x = x0 + i * 2, y = y0 + j * 2; on[j * gw2 + i] = caveAt(CAVE.mask, x, y) && fumeLerp(x, y) >= FUME_T ? 1 : 0; }
+  for (let j = 0; j < gh2 - 1; j++) for (let i = 0; i < gw2 - 1; i++) { const a = on[j * gw2 + i]; if (a === on[j * gw2 + i + 1] && a === on[(j + 1) * gw2 + i]) continue;
+    const x = x0 + i * 2 + 1, y = y0 + j * 2 + 1, lit = (x + y + Math.floor(t * 8) * 2) % 8 < 5;
+    g.fillStyle = lit ? `rgba(214,255,150,${(.55 + .4 * br).toFixed(2)})` : 'rgba(170,236,120,.28)'; g.fillRect(x, y, 1, 1); }
+  for (const m of D3.motes) { const q = m.t / m.max, al = Math.min(1, q * 4) * (1 - q) * .8;                                  // wisps curling up off the thick
     if (m.up) { g.fillStyle = `rgba(200,230,255,${al.toFixed(2)})`; g.fillRect(Math.round(m.x + Math.sin(m.ph + m.t * 4)), Math.round(m.y), 1, 1); continue; }
-    for (let k = 0; k < (m.L || 1); k++) { g.fillStyle = `rgba(${k ? '150,226,100' : '200,255,150'},${(al * (k ? .55 : .85)).toFixed(2)})`; g.fillRect(Math.round(m.x + Math.sin(m.ph + m.t * 4 + k * .7) * 1.5), Math.round(m.y) + k, 1, 1); } }
+    for (let k = 0; k < (m.L || 1); k++) { g.fillStyle = `rgba(${k ? '150,226,100' : '200,255,150'},${(al * (k ? .4 : .7)).toFixed(2)})`; g.fillRect(Math.round(m.x + Math.sin(m.ph + m.t * 4 + k * .7) * 1.5), Math.round(m.y) + k, 1, 1); } }
   // the clean trail: cool, faint blue embers along her burned path
   for (const [x, y, ph] of FG.scorch) { if (x < cx || x > cx + w || y < cy || y > cy + h) continue; const k = Math.sin(anim * 1.7 + ph * 3);
     if (k > .55) { g.fillStyle = k > .9 ? 'rgba(200,230,255,.85)' : 'rgba(110,170,255,.6)'; g.fillRect(x, y - (k > .9 ? 1 : 0), 1, 1); } }
@@ -695,20 +764,19 @@ function d3Over_() {
   if (D3.exitOpen) { const [ex, ey] = D3.room.exit; for (let i = 0; i < 10; i++) { const a = anim * 1.5 + i; g.fillStyle = `rgba(170,215,255,${(.7 * D3.exitK).toFixed(2)})`; g.fillRect(Math.round(ex + Math.sin(a * 1.3) * 10), Math.round(ey + 6 - ((anim * 14 + i * 7) % 34)), 1, 1); }
     g.globalAlpha = D3.exitK * .8; g.fillStyle = '#5a9aff'; g.fillRect(ex - 11, ey - 30, 22, 30); g.fillStyle = '#a8d4ff'; g.fillRect(ex - 8, ey - 26, 16, 26); g.fillStyle = '#e8f6ff'; g.fillRect(ex - 4, ey - 20, 8, 20); g.globalAlpha = 1; }
 }
-function camStep(dt) { const U = units[lead], R = D3.room; if (!R) return;
+function d3Cam(dt) { const U = units[lead], R = D3.room; if (!R) return;
   const fitX = (lo, hi, v, span) => hi - lo + 60 <= span ? (lo + hi) / 2 - span / 2 : clamp(v, lo - 30, hi + 30 - span);
   const tx = fitX(R.x0, R.x1, U.x - VW / 2, VW), ty = fitX(R.y0 - R.wallH, R.y1 + 12, U.y - 14 - VH / 2 - 26 * D3.exitK, VH);   // once the arch opens the view leans up toward it
   if (CAM.snap) { CAM.x = tx; CAM.y = ty; CAM.snap = false; } else { const k = Math.min(1, dt * 7); CAM.x += (tx - CAM.x) * k; CAM.y += (ty - CAM.y) * k; } }
-function draw() {
+function d3Draw() {
   if (!D3.room) return;
   TEXTQ = []; camStep(1 / 60); const Ls = d3Lights();
   g.save();
   if (shakeT > 0) g.translate(Math.round(rnd(-2, 2) * Math.min(1, shakeT * 6)), Math.round(rnd(-2, 2) * Math.min(1, shakeT * 6)));
   g.drawImage(D3.room.floorC, 0, 0);
   for (const Lt of Ls) if (Lt.rgb && Lt.r > 6) stepGlow(Lt.x, Lt.y + 4, Lt.r * .8, Lt.r * .8 * Lt.sq, Lt.rgb, (Lt.r > 60 ? .07 : .1) * Lt.a);
-  // the niches' blue flames (the shrine's old fire, still clean up there)
-  for (let lx = D3.room.x0 + 22; lx < D3.room.x1 - 10; lx += 48) { if (Math.abs(lx - 400) < 34) continue; const fl = Math.floor(anim * 7 + lx) % 3, y = D3.room.y0 - D3.room.wallH + 24;
-    g.fillStyle = '#2a5ab8'; g.fillRect(lx - 2, y - 4 - fl, 4, 4 + fl); g.fillStyle = '#6aa8ff'; g.fillRect(lx - 1, y - 3 - fl, 2, 3 + fl); g.fillStyle = '#dff0ff'; g.fillRect(lx, y - 2, 1, 2); }
+  for (const [mx, my, ms] of D3.room.mush) { const k = .5 + .5 * Math.sin(anim * 1.6 + mx);   // the mushrooms breathe light
+    g.fillStyle = `rgba(221,247,254,${(.2 + .3 * k).toFixed(2)})`; g.fillRect(mx - ms, my - ms - 3, ms * 2 + 1, 1); }
   d3Dark(Ls);
   d3Fumes(); d3Ground();
   drawFx(true);
