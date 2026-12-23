@@ -9,8 +9,10 @@ const HOUSES37 = [['h37_grey', 1290, 2262, 62, 22], ['h37_dust', 1370, 2260, 68,
 // the families' boards on the houses that were already there: the old hill's four homes and two on the south row
 const SIGNS37 = [['sun', 597 + 36, 2198 + 144], ['fish', 597 + 448, 2198 + 142], ['bell', 597 + 178, 2198 + 146], ['moon', 597 + 552, 2198 + 142]];
 const GAP37 = {x: 1609, y: 2858, hw: 17};
-const LAMPS37 = [[1442, 2388], [1652, 2388], [1332, 2288], [1700, 2496]];
-const gap37Open = () => { const s = S17(); return !!(s.e37 && s.e37.crack >= 5) || !!(E32().paid) || !!s.vouched; };
+const LAMPS37 = [[1442, 2388], [1652, 2388], [1250, 2292], [1700, 2496]];
+// the wall over the roots: down from the end of ep 4 (seen), a way through while ep 5 runs (open), planked over by the town after that
+const gap37Seen = () => { const s = S17(); return !!(s.e37 && s.e37.crack >= 5) || !!(E32().paid) || !!s.vouched; };
+const gap37Open = () => { const s = S17(); return !!(s.e37 && s.e37.crack >= 5) && !s.e37.done5 && !E32().paid && !s.vouched; };
 function e37() { const s = S17(); return s.e37 || (s.e37 = {}); }
 
 function k37Init() {
@@ -22,7 +24,8 @@ function k37Init() {
   // clear the old field: tufts and boulders under the paths, the houses and the tree
   const paved = (x, y) => { const i = x - HILL37.x, j = y - HILL37.y; return i >= 0 && j >= 0 && i < G[2] && j < G[3] && K37.G.data[(j * G[2] + i) * 4 + 3] > 0; };
   const inHouse = (x, y) => HOUSES37.some(([, hx, hy, w, d]) => x > hx - w / 2 - 8 && x < hx + w / 2 + d + 6 && y > hy - d - 14 && y < hy + 8);
-  const drop = o => { if (o.x < HILL37.x || o.x > 1757 || o.y < 2160 || o.y > 2520) return false; if (/^(shedx17|sack|pots|hw|htower|wall|lamppost|bench)/.test(o.s) && o.y < 2210) return false;
+  const camp = o => o.x > 1390 && o.x < 1690 && o.y > 2862 && o.y < 2965 && /^(boulder|rock|grass|bloom|bush|fern)/.test(o.s);
+  const drop = o => { if (camp(o)) return true; if (o.x < HILL37.x || o.x > 1757 || o.y < 2160 || o.y > 2520) return false; if (/^(shedx17|sack|pots|hw|htower|wall|lamppost|bench)/.test(o.s) && o.y < 2210) return false;
     if (/^boulder|^rock/.test(o.s)) return o.y > 2205; return o.y < 2492 && (paved(o.x, o.y) || paved(o.x, o.y - 3) || inHouse(o.x, o.y) || Math.hypot((o.x - HILL37.tree[0]) / 130, (o.y - HILL37.tree[1]) / 46) < 1 || (o.y > 2388 && o.y < 2414)); };
   const swap = o => (o.s === 'gatearch' && Math.abs(o.x - 919) < 4 && Math.abs(o.y - 2858) < 6) || (/^(banner|torch)$/.test(o.s) && Math.abs(o.x - 919) < 60 && Math.abs(o.y - 2858) < 8);
   for (const [k, b] of WL_BUCK) for (let i = b.length - 1; i >= 0; i--) { const o = b[i];
@@ -45,7 +48,7 @@ function k37Init() {
     for (let j = Math.max(0, HILL37.y - y0); j < Math.min(256, HILL37.y + G.height - y0); j++) for (let i = Math.max(0, HILL37.x - x0); i < Math.min(256, HILL37.x + G.width - x0); i++) {
       const q = ((j + y0 - HILL37.y) * G.width + (i + x0 - HILL37.x)) * 4; if (!G.data[q + 3]) continue; const p = (j * 256 + i) * 4; if (!id.data[p + 3]) continue; for (let c = 0; c < 4; c++) id.data[p + c] = G.data[q + c]; }
     return id; }; }
-{ const v0 = wlVisible; wlVisible = function (cx, cy) { const L = v0(cx, cy); if (!K37.ready || !gap37Open()) return L; return L.filter(o => !o.gap37); }; }
+{ const v0 = wlVisible; wlVisible = function (cx, cy) { const L = v0(cx, cy); if (!K37.ready || !gap37Seen()) return L; return L.filter(o => !o.gap37); }; }
 
 function k37Draw(name, x, y, a, b, t, al = 1) { const I = K37.A[name]; if (!I || !K37.ready) return; const [sx, sy, w, h] = I.r, X = Math.round(x) - I.a[0], Y = Math.round(y) - I.a[1];
   const D = k => K37.C[k] || K37.C.day; g.globalAlpha = al; g.drawImage(D(a), sx, sy, w, h, X, Y, w, h); if (t > 0) { g.globalAlpha = al * t; g.drawImage(D(b), sx, sy, w, h, X, Y, w, h); }
@@ -62,8 +65,11 @@ let seventh37 = () => 0;                                                      //
     items_.push(k37Item('gate37', 919, 2858, a, b, t));
     for (const [x, y] of BUTT37) items_.push(k37Item('buttress37', x, y, a, b, t, {sort: y + .5}));
     for (const [f, x, y] of BAN37) items_.push(k37Item('banner_' + f, x, y, a, b, t, {sort: y + .4}));
-    if (gap37Open()) items_.push(k37Item('rootgap37', GAP37.x, GAP37.y, a, b, t, {sort: GAP37.y - 2}));
+    if (gap37Seen()) items_.push(k37Item('rootgap37', GAP37.x, GAP37.y, a, b, t, {sort: GAP37.y - 2}));
+    if (gap37Seen() && !gap37Open()) items_.push({x: GAP37.x, y: GAP37.y + 1, hw: 24, hh: 40, d: () => planks37(n)});
     items_.push(k37Item('rootmark37', 1530, 2874, a, b, t)); }; }
+function planks37(n) { const c = n > .5 ? ['#2a2638', '#4a4258', '#5c526a'] : ['#4a2e1c', '#9a6c40', '#c08a54'], X = GAP37.x, Y = GAP37.y;   // new boards nailed over a hole, in a hurry
+  for (const [dx, dy, w, s] of [[-20, -24, 40, -1], [-22, -15, 43, 1], [-19, -7, 39, 0]]) for (let i = 0; i < w; i++) { const y = Y + dy + Math.round(s * i / 14); g.fillStyle = c[0]; g.fillRect(X + dx + i, y - 1, 1, 7); g.fillStyle = i === 3 || i === w - 4 ? c[0] : c[1]; g.fillRect(X + dx + i, y, 1, 5); g.fillStyle = c[2]; g.fillRect(X + dx + i, y, 1, 1); } }
 // the boards on the old hill's homes are drawn in the haven's own scene (and through its window, from outside)
 { const dh = drawHaven; drawHaven = function (a, b, t, n, cx, cy) { const r = dh.apply(this, arguments); if (!K37.ready) return r; g.save(); g.setTransform(1, 0, 0, 1, -cx, -cy);
     for (const [f, x, y] of SIGNS37) { const X = x - 597, Y = y - 2198; if (hero.y - (scene === 'haven' ? 0 : 2198) < Y + 20 && Math.abs(hero.x - (scene === 'haven' ? 0 : 597) - X) < 14) continue; k37Draw('sign_' + f, X, Y, a, b, t); }
@@ -80,6 +86,7 @@ function hill37Block(x, y) {
   return false; }
 { const wb = wlBlock; wlBlock = function (x, y) { if (scene === 'wild' && x > 1200 && x < 1770 && y > 2130 && y < 2900) {
       if (gap37Open() && Math.abs(x - GAP37.x) < GAP37.hw && y > 2836 && y < 2866) return false;
+      if (x > 1222 && x < 1252 && y > 2371 && y < 2393) return false;                      // the way through to the old hill's path
       if (hill37Block(x, y)) return true;
       if (x > HILL37.stair[0] && x < HILL37.stair[1] && y > 2380 && y < 2500) return false; }
     return wb.apply(this, arguments); }; }
