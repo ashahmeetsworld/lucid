@@ -1,4 +1,4 @@
-# A·M·W crew deployment map · v1.10 (first 24 Nov 2026, Melbourne; v1.10 23 Dec 2026)
+# A·M·W crew deployment map · v1.11 (first 24 Nov 2026, Melbourne; v1.11 24 Dec 2026)
 
 Owner: Operations · Quality desk (Quality Checker runs the gate, Standards Keeper keeps this file).
 Status: DRAFT v1.0, written overnight on Ashah's brief (crew-deployment-prompt-v1.0.md). Skill changes are proposals until he taps yes.
@@ -83,7 +83,7 @@ The seat head decides when a piece fails 3 loops at its desks. Development's Tra
 |---|---|
 | **Art Director** (Creative · Idea and Look) | Is it in the right world? Does the picture alone tell the story, at phone size, in the house look? |
 | **Storyteller** (Creative · Idea and Look) | Does the whole sequence carry ONE story that goes deeper each step? |
-| **Copywriter** (Creative · Production) | Does every line hook, move forward, and say the true thing in the fewest words? |
+| **Copywriter** (Creative · Production) | Does every line sound like Ashah talking, carry the essence, and earn its place against the one feeling? |
 | **Designer** (Creative · Production) | Is it on the grid, balanced, aligned, legible on a small phone? |
 | **Motion Graphics Artist** (Creative · Production) | One hero motion, clean loop, safe zones, hook from frame 1? |
 | **Video Editor** (Creative · Production) | Does the cut hold attention beat by beat (YouTube, reels with footage)? |
@@ -133,7 +133,7 @@ The workers in each row build the piece together in one room (section 1); the nu
 Maker: Content Producer (with Designer).
 1. **Art Director** · IG + POSTER · Every inside slide lives in its cover's own place and texture (pixel stays pixel, drawn stays drawn, same night, same colour wash). One small faceless figure, one light that travels, colour fills the frame, one surprise per slide. Teaching = stars joined by light; flat icons and close-up objects (cup, tee, bottle, can) are out. The "swap test": if this picture could sit on another post, it's wrong. Top-right corner empty. Built in layers (picture, light, words) with one thing that moves, so it can animate. Sits in the checkerboard (pixel and drawn alternate down the grid). **Pass 8+** and every IG "Never" ticked.
 2. **Storyteller** · IG + VOICE · Reads the 7 slides as one walk. Cover = the promise. Slides 2-5 each go one layer deeper (hidden truth > why > real proof > the move), never 4 parallel tips. The figure and the light move forward slide to slide, so a swipe feels like walking further in. Each slide leaves a reason to keep going (never a "swipe" prompt). The Session CTA reads as the next door. No idea repeats. **Pass 8+.**
-3. **Copywriter** · POSTER + VOICE · Each line is a claim, never a label. Hook stack across the first 3 slides. No word repeats across the whole carousel. Real brands in their own words. Assumptive voice. Fewest words that still read. **Pass 8+.**
+3. **Copywriter** · POSTER + VOICE · Content approval standard v2.0 parts 1-5 first (essence, his voice, his words refined). Each line says something real, never a label; the cover earns the swipe and each slide goes one layer deeper. No word repeats across the whole carousel. Real brands in their own words. Assumptive voice. Every word earns its place (less, but better). **Pass 8+.**
 4. **Market Researcher** · VOICE · Every fact and quote checked against a real source, noted per slide (example caught in the December copy pass: Patagonia's line dates from 2018, so the slide uses its 1% for the planet since 1985). **Pass = every claim sourced** (checklist).
 5. **Designer** · POSTER + IG · Hook in the cover's hook position and size (pixel: x92, y108-130, 150-180px; drawn: per skill). Hooks 130px+, small lines 22px+ (the locked 20px frame text on drawn posts is exempt). All inside slides share baselines and 84px margins. Picture centred by eye and by ruler, with equal gaps above and below. Checked at phone size beside the locked feed. **Pass 8+ with a ruler overlay per slide.**
 6. **Analyst** · CTA · The Session CTA is in place and tracked. **Pass** (checklist).
@@ -152,7 +152,7 @@ Maker: Motion Graphics Artist.
 Maker: Content Producer (with Designer).
 1. **Creative Strategist** · LI · Right angle for the week (see the problem / fix the gap / see it differently / plan 2027). Never about A·M·W. A lesson worth printing for the wall. **8+.**
 2. **Art Director** · LI + POSTER · "Picture tells it": the picture makes sense with no headline; light with structure (glowing points joined by lines); symmetric about the centre line; few big marks; one brightest point; reads from a distance. No object illustrations. One signature move, not shared with its neighbours. **8+.**
-3. **Copywriter** · POSTER · The 4-beat stack: headline hook > picture > line 1 (what the picture can't show) > line 2 italic twist. No repeated word or idea between beats. Reads as 3 building hooks out of context. **8+.**
+3. **Copywriter** · POSTER · The 4-beat stack: headline hook > picture > line 1 (what the picture can't show) > line 2 italic twist. No repeated word or idea between beats. Each beat goes one layer deeper, in his voice. **8+.**
 3b. **Storyteller** (separate agent) · LI · The poster and Session CTA read as one walk. The week's 6 posters build that week's angle. No two neighbours share a signature move (6 different moves a week, one 1-second poster and one keep-forever sheet a week, 2-3 "I" posts a month). **8+.**
 4. **Market Researcher** · Famous brand lines are the brand's own words; numbers sourced. **Checklist.**
 5. **Designer** · POSTER · Headline 92-259; picture centred between 259 and the first bottom text (1062, or 1104/1156) to within 2px; A·M·W centred footer only. **8+ with ruler overlay.**
@@ -168,7 +168,7 @@ Maker: Designer.
 ### 4.4 Cover (IG cover, deck cover, YouTube thumbnail)
 Maker: Designer.
 1. **Art Director** · IG or DECK · Pixel cover: hook top-left x92 y108-130, 150-180px, "Place · time" pill, one word glowing. Drawn cover: title is the picture, 240-300px centred, one subject in front, one colour wash. Top-right empty; passes the swap test; keeps the checkerboard with its neighbours. YouTube: the **Trend Scout** checks the thumbnail shape is fresh. **8+.**
-2. **Copywriter** · POSTER · The title is a hook, not a label; it promises what the inside delivers. **8+.**
+2. **Copywriter** · POSTER · The title is never a label; it promises what the inside delivers, said the way he'd say it. **8+.**
 3. **Designer** (review) · POSTER · IG: legible as a 130px tile beside the locked feed. Deck: grid proof. YouTube: legible at phone size. **8+.**
 4. **Quality gate.**
 
@@ -182,7 +182,7 @@ Maker: Copywriter.
 ### 4.6 Email (welcome and Session flows)
 Maker: Email Builder.
 1. **Storyteller** · EMAIL · The flow is one story in order: each email is a different place in one world and hands off to the next; no two emails do the same job. Read the whole flow, not one email. **8+.**
-2. **Copywriter** · VOICE + EMAIL · Subject line hooks; one ask per email; assumptive (softener grep returns nothing); conversational, personal (his 23 Nov note: short reminders felt "weirdly ominous"). **8+.**
+2. **Copywriter** · VOICE + EMAIL · Subject line gives a real reason to open, in his voice; one ask per email; assumptive (softener grep returns nothing); conversational, personal (his 23 Nov note: short reminders felt "weirdly ominous"). **8+.**
 3. **Email Builder** (review) · EMAIL · Renders in Gmail and Outlook on phone and desktop; every link clicks; first names fill in; sender, unsubscribe, Spam Act. **Checklist.**
 4. **Ecosystem Designer** · EMAIL · Right list in, right list out; tags fire; matches the journey map. Session emails say Google Meet. **Checklist.**
 5. **Quality gate.** Nothing switches on or sends without Ashah's OK.
@@ -343,6 +343,7 @@ Each piece's `crew-notes.md` holds the crew scores (Art Director 9 · Storytelle
 - v1.6 (21 Dec 2026): his 21 Dec flag, "ur not checking for broken shit like the thumbnails, I already asked for the quality end gate to include a check for these things". Technical Checker (tool v1.2) now fails any picture that doesn't show (lazy, backgrounds, inside tabs) and any link that goes nowhere, on mock-ups and live pages (`--crawl`). Before copy: crew-deployment-map-v1.5-backup-20261221.md.
 - v1.5 (21 Dec 2026): his 21 Dec word, "ur quality checker needs to ensure legibility for sure" (footer venture names that didn't read). The Technical Checker now measures every text's legibility (tool v1.1). Before copy: crew-deployment-map-v1.4-backup-20261221.md.
 - v1.10 (23 Dec 2026): his RED FLAG 11:32pm (copy written by the page builder, not the Copywriter). 4.8 now: Copywriter writes, Web Builder builds.
+- v1.11 (24 Dec 2026): Copywriter rows rebuilt with content approval standard v2.0 (his ask: essence + his voice + his words refined). "Every line hook", "each line is a claim", "3 building hooks" and "fewest words" removed.
 - v1.4 (21 Dec 2026): his 21 Dec ask ("make sure with the quality checkers that we have technical checkers for little glitches, bugs and stuff like that which you can catch straight away"). New Technical Checker station (4.8 step 4b) and gate line B; tool at standards/tech-check/. Before copy: crew-deployment-map-v1.3-backup-20261221.md.
 - v1.3 (20 Dec 2026): his 19 Dec word: the lead magnet is cold outreach only (an open slot for now); the content-side lead magnet and the weekly email channel are erased. 4.10 rewritten for the cold-outreach lead magnet; content rows lose their lead magnet CTA; 4.6 is welcome and Session flows only.
 - v1.2 (14 Dec 2026): his usage cut. Section 6 gains "stakes first": full crew for published or client-facing work; one reviewer plus the Quality gate for internal work; standards never drop. Before copy: usage-audit-v1.0/backups/crew-deployment-map-before-usage.md.
