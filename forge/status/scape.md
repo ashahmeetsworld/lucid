@@ -566,3 +566,10 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Open for him: how the sealed mine gets opened (this test uses a gap in the boards).
 - Learned: draw only shapes you can name in an echo; edge-detecting everything made scribble and hid the enemies. Changed: PLAYBOOK, build runs.
 - Source: games/scape/dungeon/d2-hearing/ (weld-hearing.py adds it to a live build). Clip and side-by-sides are in the project files, not here (they hold other artists' pictures).
+
+## 24 Dec 2026, 3:50am AEDT · Story beats v0.18 complete for Act 1 + project deck v2.5
+- Book v0.18, now 100 pages: the new Act 1 is folded in from every lock to 24 Dec 3:12am. Four countries, 21 episodes (ranch 1-3, valley 4-8, cliff 9-13, Kindlewick 14-19, port 20-21), haven 1 layout and tree, first sleep, three fires, war notice, the lamp. Every parable / learns / principle line is tagged LOCKED or DRAFT; open items sit in STILL OPEN boxes. Content lives in src-v0.18/act1_data.py, which feeds both the PDF and the .md.
+- Old episodes 4 to 21 are at the back, marked never to build from.
+- Deck v2.5, World chapter: new page "Act 1, the world gets bigger" (text only until each country is in the live build), ages on "Three acts", the Ranger's kept bandaged look on "The crew". Everything after page 23 moves down one. Live link updated (version 1798044498-818c).
+- check_fresh passes for ranch, valley, haven1, cliff, kindlewick, port, act1 at 2026-12-23T16:12.
+- For the A·M·W OS: pull before editing deck.py; page numbers after 23 changed.
