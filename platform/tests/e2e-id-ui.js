@@ -34,7 +34,7 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   const uid0 = JSON.parse(await w.evaluate(() => localStorage.getItem('lucid.user'))).id;
   check('Verified player: Community and Store show locked', !!(await w.$('.rail .nav.locked[data-go="community"]')) && !!(await w.$('.rail .nav.locked[data-go="store"]')));
   await w.click('.rail [data-go="community"]'); await w.waitForSelector('.lockpage'); await sleep(400);
-  check('locked Community says when it opens', (await w.textContent('.lockpage')).includes('15 January'));
+  check('locked Community says it opens soon (no date)', (await w.textContent('.lockpage')).includes('Opening soon'));
   await w.screenshot({ path: OUT + '/ui-0-locked.png' });
   d1(`INSERT OR IGNORE INTO app_roles (user_id,app,role,granted_by,created_at) VALUES ('${uid0}','catalyst','vip','setup',0)`);
   await w.reload(); await w.waitForSelector('.tiles'); await sleep(1500);

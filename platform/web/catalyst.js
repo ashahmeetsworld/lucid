@@ -17,7 +17,7 @@
   };
   const roles = () => (S.user && S.user.roles) || [];
   // ranks (his 21 Dec): the server decides; the menu shows locked tabs as "coming soon"
-  const acc = () => (S.user && S.user.access) || { rank: 'verified', community: false, store: false, room: false, community_opens: Date.parse('2027-01-15T00:00:00+11:00') };
+  const acc = () => (S.user && S.user.access) || { rank: 'verified', community: false, store: false, room: false, community_opens: null };
   const ownerOn = () => acc().room;
   const storeOn = () => acc().store;
   const communityOn = () => acc().community;
@@ -179,9 +179,8 @@
   // locked tabs (his 21 Dec): Community opens 15 Jan for verified players; Store + Arcade stay "coming soon" below VIP; unverified never get either
   function renderLocked(which) {
     const a = acc(), unv = a.rank === 'unverified';
-    const opens = new Date(a.community_opens), d = opens.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', timeZone: 'Australia/Melbourne' });
     const t = which === 'store' ? { title: 'Store', no: 'S—000', when: 'Coming soon', line: 'Collector pieces, and the Arcade where points earned from play turn into prizes.' }
-      : { title: 'Community', no: 'C—000', when: `Opens ${d}`, line: 'Top players, events, tournaments and every player\'s trophy case.' };
+      : { title: 'Community', no: 'C—000', when: 'Opening soon', line: 'Top players, events, tournaments and every player\'s trophy case.' };
     shell(`<div class="page lockpage fade-in"><h1 class="page-title">${esc(t.title)}</h1>
       <div class="lk-banner"><div class="lk-in"><div class="lk-when">${unv ? 'Verify your Lucid ID to unlock' : esc(t.when)}</div><p>${esc(t.line)}</p></div></div></div>`);
   }
@@ -272,7 +271,7 @@
     const door = (p, label) => { const l = d.links.find(x => x.provider === p); return `<div class="list-row"><span class="door">${icon[p]} ${label}${l ? ` <span class="mono dim">${esc(l.email || l.name)}</span>` : ''}</span>
       ${l ? `<button class="btn btn-quiet" data-unlink="${p}">Remove</button>` : d.available[p] ? `<button class="btn btn-quiet" data-link="${p}">Connect</button>` : '<span class="mono dim">Coming soon</span>'}</div>`; };
     const u = S.user || {};
-    const RANK = { moderator: ['Moderator', 'Everything, including the Players room.'], vip: ['VIP', 'Early access: Community, Store and the Arcade.'], verified: ['Verified', 'Play every world. Community opens 15 January.'], unverified: ['Unverified', 'Play every world. Verify your Lucid ID to unlock Community and the Store.'] }[acc().rank] || ['Player', ''];
+    const RANK = { moderator: ['Moderator', 'Everything, including the Players room.'], vip: ['VIP', 'Early access: Community, Store and the Arcade.'], verified: ['Verified', 'Play every world. Community opens soon.'], unverified: ['Unverified', 'Play every world. Verify your Lucid ID to unlock Community and the Store.'] }[acc().rank] || ['Player', ''];
     let html = `<div class="panel"><h3>Your rank</h3><div class="list-row"><span><span class="rank-chip r-${esc(acc().rank)}">${RANK[0]}</span></span><span class="dim">${RANK[1]}</span></div></div>
       <div class="panel"><h3>Sign-in options</h3>
         <div class="list-row"><span class="door">✉ Email and password <span class="mono dim">${esc(d.email)}</span></span><span class="mono dim">${d.password ? 'On' : 'Not set'}</span></div>

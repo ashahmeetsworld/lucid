@@ -268,3 +268,7 @@ html[data-platform="web"] .drag { display: none; }
 
 /* art loops as video (23 Dec): fills its frame like the still under it */
 .art-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; pointer-events: none; }
+
+/* sign-up paused (23 Dec): the Create button shows locked */
+.a2-go.a2-locked { opacity: .55; cursor: not-allowed; filter: saturate(.4); display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.a2-go.a2-locked svg { fill: none; stroke: currentColor; stroke-width: 1.4; }

@@ -155,6 +155,7 @@ async function oauthCallback(req, env, provider, recoveryCode, normCode) {
     const byEmail = who.email && who.verified ? await env.DB.prepare('SELECT id FROM users WHERE email=?').bind(who.email).first() : null;
     if (byEmail) userId = byEmail.id; // same verified email = same person: the new door opens their existing account
     else {
+      if (env.SIGNUP_OPEN !== '1') return back({ oauth_error: 'New Lucid IDs open soon. Already have one? Sign in.' });
       if (!who.email) return back({ oauth_error: 'Your ' + provider + ' account has no email. Use email sign-up instead.' });
       let handle = cleanHandle(who.name || who.email.split('@')[0]);
       for (let i = 0; i < 5 && await env.DB.prepare('SELECT 1 FROM users WHERE lower(handle)=lower(?)').bind(handle).first(); i++) handle = handle.slice(0, 18) + String(rand(2)[0] * 7 % 1000);
@@ -293,7 +294,8 @@ async function gameAward(req, env, s, gameId, slug) {
 // ---------- ranks + locks (his 21 Dec): Moderator (him: everything + Players room), VIP (beta testers: Community + Store/Arcade early),
 // Verified (basic: play; Community opens 15 Jan 2027; Store + Arcade "coming soon"), Unverified (play only, never Community or Store).
 // Verification is not switched on yet (needs the sender domain): until VERIFY_ON=1, every account counts as verified.
-const COMMUNITY_OPENS = Date.parse('2027-01-15T00:00:00+11:00');
+// No set date any more (his 23 Dec: Lucid opens in February, date can move): Community opens for Verified players only when COMMUNITY_OPEN=1
+const communityOpen = env => env.COMMUNITY_OPEN === '1';
 // one rule for every place a rank is shown: the Moderator's hand-set spot wins, otherwise verification decides
 const isVerified = (env, u) => u.verified_set === 0 || u.verified_set === 1 ? u.verified_set === 1 : (env.VERIFY_ON !== '1' || !!u.email_verified);
 const rankOf = (env, roles, u) => roles.includes('owner') ? 'moderator' : roles.some(r => r === 'vip' || r === 'admin') ? 'vip' : isVerified(env, u) ? 'verified' : 'unverified';
@@ -302,7 +304,7 @@ export async function accessOf(env, userId, roles) {
   const u = await env.DB.prepare('SELECT email_verified, verified_set FROM users WHERE id=?').bind(userId).first();
   const rank = rankOf(env, roles, u || {});
   const vipUp = rank === 'moderator' || rank === 'vip';
-  return { rank, community: vipUp || (rank === 'verified' && now() >= COMMUNITY_OPENS), store: vipUp, room: rank === 'moderator', community_opens: COMMUNITY_OPENS };
+  return { rank, community: vipUp || (rank === 'verified' && communityOpen(env)), store: vipUp, room: rank === 'moderator', community_opens: null };
 }
 const locked = a => fail(403, 'locked', a.rank === 'unverified' ? 'Verify your Lucid ID to unlock this.' : 'Coming soon.');
 

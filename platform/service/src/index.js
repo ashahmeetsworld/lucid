@@ -85,7 +85,10 @@ async function auth(req, env) {
 const profile = u => ({ id: u.user_id || u.id, email: u.email, handle: u.handle, display_name: u.display_name, settings: JSON.parse(u.settings || '{}'), created_at: u.user_created || u.created_at, profile_public: !!u.profile_public, has_password: u.pw_hash === undefined ? undefined : !!u.pw_hash });
 
 // ---------- Platform Core ----------
+// New Lucid IDs are paused until launch (his 23 Dec: legal + security first). SIGNUP_OPEN=1 opens them again; signing in is unaffected.
+const signupOpen = env => env.SIGNUP_OPEN === '1';
 async function register(req, env) {
+  if (!signupOpen(env)) return fail(403, 'signup_closed', 'New Lucid IDs open soon. Already have one? Sign in.');
   const b = await body(req);
   const email = String(b.email || '').trim().toLowerCase();
   const handle = String(b.handle || '').trim();
@@ -449,7 +452,7 @@ export default {
     const p = url.pathname.replace(/\/+$/, '') || '/';
     const m = req.method;
     try {
-      if (p === '/' || p === '/health') return json({ service: 'lucid-platform', version: env.SERVICE_VERSION || '0.1.0', ok: true });
+      if (p === '/' || p === '/health') return json({ service: 'lucid-platform', version: env.SERVICE_VERSION || '0.1.0', ok: true, signup: signupOpen(env) });
       if (m === 'POST' && p === '/v1/auth/register') return register(req, env);
       if (m === 'POST' && p === '/v1/auth/login') return login(req, env);
       if (m === 'POST' && p === '/v1/auth/recover') return recover(req, env);

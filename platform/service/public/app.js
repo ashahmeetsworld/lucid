@@ -96,6 +96,9 @@ function authShell() {
     <div class="a2-grain"></div><div class="a2-roll"></div><div class="a2-scan"></div><div class="a2-vig"></div></div>`;
   return $('#a2');
 }
+// Sign-up is paused until launch (his 23 Dec): the server says whether it's open; until it answers, it counts as closed
+S.signup = false;
+if (WEB) fetch('/health').then(r => r.json()).then(j => { S.signup = j.signup === true; if (S.signup && S.authTab === 'create' && !S.user) renderAuth('create'); }).catch(() => {});
 function renderAuth(mode = S.authTab, msg = '') {
   S.authTab = mode; lastShell = { key: null, html: null };
   const lockLine = `<div class="a2-lock"><svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.5"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6"/></svg><span><b>Your password never leaves this device.</b> It is scrambled here before anything is sent.</span></div>`;
@@ -106,7 +109,10 @@ function renderAuth(mode = S.authTab, msg = '') {
       <label class="a2-f"><span class="mono">Password</span><input id="f-pass" type="password" autocomplete="current-password"></label>
       <div class="err" id="err">${esc(msg)}</div>
       <button class="a2-go" id="go">Sign in</button>${lockLine}
-      <p class="a2-new"><button class="link" data-tab="recover">Forgot password?</button> · New here? <button class="link a2-cy" data-tab="create">Create your Lucid ID</button></p>`,
+      <p class="a2-new"><button class="link" data-tab="recover">Forgot password?</button> · New here? <button class="link a2-cy" data-tab="create">${S.signup ? 'Create your Lucid ID' : 'Lucid IDs coming soon'}</button></p>`,
+    closed: `<h1>Lucid IDs open soon</h1><p class="a2-sub">New sign-ups are paused while we get everything ready for you. Already have a Lucid ID? Sign in as usual.</p>
+      <button class="a2-go a2-locked" disabled><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.5"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6"/></svg> Coming soon</button>
+      <p class="a2-new">Have a Lucid ID? <button class="link a2-cy" data-tab="signin">Sign in</button></p>`,
     create: `<h1>Create your Lucid ID</h1><p class="a2-sub">One account for Catalyst and every world. Your library, saves and trophies follow you anywhere.</p>${doors}
       <label class="a2-f"><span class="mono">Email</span><input id="f-email" type="email" autocomplete="email" autofocus></label>
       <label class="a2-f"><span class="mono">Player name</span><input id="f-handle" autocomplete="nickname" maxlength="24"></label>
@@ -124,7 +130,7 @@ function renderAuth(mode = S.authTab, msg = '') {
   };
   const shell = authShell();
   shell.classList.toggle('split', mode === 'create');
-  const v = $('#a2v'); v.innerHTML = forms[mode]; v.classList.remove('swap'); void v.offsetWidth; v.classList.add('swap');
+  const v = $('#a2v'); v.innerHTML = forms[mode === 'create' && !S.signup ? 'closed' : mode]; v.classList.remove('swap'); void v.offsetWidth; v.classList.add('swap');
   const f = v.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 30);
   if (window.CATALYST) window.CATALYST.wireDoors();
   v.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => renderAuth(b.dataset.tab));
