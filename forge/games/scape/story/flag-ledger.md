@@ -43,3 +43,4 @@ Works like the A·M·W OS ledger (hard-rules-card, "After he reviews"): each of 
 - Tests: "What must something contain to remain what it is?" · "What can be removed without compromising what it is?"
 - Parable and principle are two different ways into one idea, NOT the parable as a story of the principle. Never reduce the world's parables to one theme.
 - Form model (his, A·M·W deck 23 Dec 11:57am): a line is a STATEMENT, not a list, e.g. "An inner world colliding with reality." "Function delivers value, feeling communicates value" = background thinking only, never written into lines.
+- 23 Dec 12:22pm · offered a port parable though he had already named it ("a cove where nobody's from here and nobody asks for papers"); "a borrowed name" = an EPISODE parable, not a zone one · C7/C9: re-read his last verdicts before proposing; keep zone vs episode scale apart (C12)
