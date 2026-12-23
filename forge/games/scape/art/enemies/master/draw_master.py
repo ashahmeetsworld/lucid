@@ -62,10 +62,12 @@ D2=[('shadow grunt',[r3(f) for f in ('idle0','idle1','tell')],'CORRECTED','r2 de
  ('gathering A: the wave',r(H4,'gathering-wave'),'NEEDS WORK','round 4: "with work could be really good"',WORK),
  ('gathering B: the throat',r(H4,'gathering-throat'),'NEEDS WORK','round 4: "this too"',WORK),
  # v0.7: round 5, the boss. drawn as the shape it takes in its hall; never seen whole in the game
- ('great shadow (boss) A: the seam',[L(B5+'great-shadow-seam.png')],'NEW, NOT APPROVED','round 5, boss idea 1 of 4. never seen whole in the game',NEWC),
- ('great shadow (boss) B: the room',[L(B5+'great-shadow-room.png')],'NEW, NOT APPROVED','round 5, boss idea 2 of 4. never seen whole in the game',NEWC),
- ('great shadow (boss) C: the hanging one',[L(B5+'great-shadow-hanging.png')],'NEW, NOT APPROVED','round 5, boss idea 3 of 4. never seen whole in the game',NEWC),
- ('great shadow (boss) D: the crowd',[L(B5+'great-shadow-crowd.png')],'NEW, NOT APPROVED','round 5, boss idea 4 of 4. never seen whole in the game',NEWC)]
+ ('THE HANGING ONE (boss), lifted',[L(B5+f'hanging-{f}.png') for f in ('hang0','heard','bite')],'YOUR PICK','the Hearing boss: hanging, it heard you, the bite. only ever seen in pieces',KEEP),
+ ('the hanging one, phase 2',[L(B5+f'hanging-{f}.png') for f in ('in1','end')],'YOUR PICK','the room idea as its second phase: inside its mouth, then the eye',KEEP),
+ ('great shadow (boss) A: the seam',[L(B5+'great-shadow-seam.png')],'KEPT, MAY SWAP','round 5, boss idea 1 of 4. never seen whole in the game',MAYBE),
+ ('great shadow (boss) B: the room',[L(B5+'great-shadow-room.png')],'KEPT, MAY SWAP','round 5, boss idea 2 of 4. never seen whole in the game',MAYBE),
+ ('great shadow (boss) C: the hanging one',[L(B5+'great-shadow-hanging.png')],'KEPT, MAY SWAP','round 5, boss idea 3 of 4. never seen whole in the game',MAYBE),
+ ('great shadow (boss) D: the crowd',[L(B5+'great-shadow-crowd.png')],'KEPT, MAY SWAP','round 5, boss idea 4 of 4. never seen whole in the game',MAYBE)]
 D3=[('grinning',[v2('d3-grinning',f) for f in ('idle0','idle1','tell')],'7.5+','idle1 "i actually fw it"',KEEP),
  ('floating-eye',[v2('d3-floating-eye',f) for f in ('idle0','idle1','tell')],'7.5+','"i fw it"',KEEP),
  ('half-reverted',[v2('d3-half-reverted',f) for f in ('half','clean')],'7.5+','clean ghost "i fw it"',KEEP),
@@ -76,12 +78,13 @@ D3=[('grinning',[v2('d3-grinning',f) for f in ('idle0','idle1','tell')],'7.5+','
  ('reek',r(S3,'reek','idle0','idle1','tell','clean0'),'YOU LIKED','round 3 (+ clean state)',KEEP),
  ('trail',r(S3,'trail','idle0','idle1','tell','clean0'),'YOU LIKED','round 3 (+ clean state)',KEEP),
  # v0.7: round 5, the two mini-bosses
- ('mini-boss 1 A: the gulp',r(B5,'reek-gulp','idle0','tell','clean0'),'NEW, NOT APPROVED','round 5, idea 1 of 3',NEWC),
- ('mini-boss 1 B: the thunderhead',r(B5,'reek-thunderhead','idle0','tell','clean0'),'NEW, NOT APPROVED','round 5, idea 2 of 3',NEWC),
- ('mini-boss 1 C: the ring',r(B5,'reek-ring','idle0','tell','clean0'),'NEW, NOT APPROVED','round 5, idea 3 of 3',NEWC),
- ('mini-boss 2 A: the keeper',r(B5,'keeper','idle0','tell','clean0'),'NEW, NOT APPROVED','round 5, idea 1 of 3',NEWC),
- ('mini-boss 2 B: the censer',r(B5,'censer','idle0','tell','clean0'),'NEW, NOT APPROVED','round 5, idea 2 of 3',NEWC),
- ('mini-boss 2 C: the font',r(B5,'font','idle0','tell','clean0'),'NEW, NOT APPROVED','round 5, idea 3 of 3',NEWC),
+ ('THE THUNDERHEAD (first mini-boss), lifted',r(B5,'thunderhead','idle0','tell1','rain0','empty0','clean0'),'YOUR PICK, FOR NOW','drifting, full, raining, empty, healed',KEEP),
+ ('mini-boss 1 A: the gulp',r(B5,'reek-gulp','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 1 of 3',MAYBE),
+ ('mini-boss 1 B: the thunderhead',r(B5,'reek-thunderhead','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 2 of 3',MAYBE),
+ ('mini-boss 1 C: the ring',r(B5,'reek-ring','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 3 of 3',MAYBE),
+ ('mini-boss 2 A: the keeper',r(B5,'keeper','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 1 of 3',MAYBE),
+ ('mini-boss 2 B: the censer',r(B5,'censer','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 2 of 3',MAYBE),
+ ('mini-boss 2 C: the font',r(B5,'font','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 3 of 3',MAYBE),
  ('skeleton king (boss)',[v2('d3-skeleton-king',f) for f in ('idle0','idle1','tell','fade')],'7.5+','"pretty good"',KEEP)]
 REJECTED=[
  'skulker, lurker, swarm, brute, great shadow (v0.2): blob + dot eyes = "South Park" cardboard cut-outs. Need n20 gesture: ragged limbs, stretched pose.',
@@ -122,11 +125,11 @@ for ri,r in enumerate(rows):
     for im,tg,x in r:
         rej.paste(im,(x,y0+rh-60-im.height),im); dr.line((x,y0,x+im.width,y0+rh-60),fill=(220,60,60),width=2); dr.text((x,y0+rh-50),tg,font=F(14),fill=(235,200,200))
 head=Image.new('RGBA',(a.width,96),(16,16,26,255)); d=ImageDraw.Draw(head)
-d.text((12,10),'SCAPE  MONSTER MASTER SHEET  v0.7   your picks, plus round 5 waiting for you',font=F(28),fill=(253,233,184))
-d.text((12,52),'All at 4x beside the boy + Ranger (full colour). Green = you commented 7.5+. Blue = your pick, corrected to your note. Yellow = needs work. Pink = unsure or not picked. Orange = new, not approved by you yet. D1 = the real in-game sprites.',font=F2(16),fill=(200,200,215))
+d.text((12,10),'SCAPE  MONSTER MASTER SHEET  v0.8   your picks, with the round 5 options kept',font=F(28),fill=(253,233,184))
+d.text((12,52),'All at 4x beside the boy + Ranger (full colour). Green = you commented 7.5+. Blue = your pick, corrected to your note. Yellow = needs work. Pink = unsure, not picked, or kept as an option. Orange = new, not approved by you yet. D1 = the real in-game sprites.',font=F2(16),fill=(200,200,215))
 out=Image.new('RGBA',(a.width,head.height+c.height+a.height+b.height+rej.height),(16,16,26,255)); y=0
 for part in (head,c,a,b,rej): out.paste(part,(0,y)); y+=part.height
-out.save(OUT+'monster-master-v0.7.png'); RANGER.save(OUT+'ranger-full-colour-native.png'); BOY.save(OUT+'boy-native.png')
+out.save(OUT+'monster-master-v0.8.png'); RANGER.save(OUT+'ranger-full-colour-native.png'); BOY.save(OUT+'boy-native.png')
 for n,fr in (('shadow-grunt',('idle0','idle1','tell')),): [r3(f).save(OUT+f'd2-{n}-{f}.png') for f in fr]
 for f in ('idle0','idle1','tell'): r1(f).save(OUT+f'd2-spindly-shadow-{f}.png')
 print(out.size, RANGER.size, BOY.size)

@@ -578,3 +578,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - games/scape/art/enemies/bosses-r5/: Smell mini-boss 1 = the reek grown big x3 (gulp, thunderhead, ring); mini-boss 2 = three new ideas (keeper, censer, font); Hearing boss = the great shadow x4 (seam, room, hanging one, crowd), each in the dark, in one flare, and lit for the designer. Board: board-r5.png. None approved by him yet.
 - Separate reviewer: 7.5 / 7 / 6.5, 8 / 8 / 7, and 7.5 / 7 / 6 / 5.5. Small fixes to the great shadow after the last score. Nothing reached 9.
 - Master sheet v0.7: bell + choir tagged as the locked Hearing mini-bosses, his other round 4 verdicts, round 5 marked "NEW, NOT APPROVED".
+
+## 24 Dec 2026, 4:00am to 4:12am AEDT · Ashah's round 5 picks, lifted (sprites only, nothing shipped)
+- Picks: first Smell mini-boss = THE THUNDERHEAD "for now", the other five options stay available. Hearing boss = C THE HANGING ONE, with B (inside its mouth) as phase 2 and A as its arrival.
+- Lifted frames in games/scape/art/enemies/bosses-r5/: thunderhead-*.png (10 frames, adds an "empty, hit it now" beat) and hanging-*.png. Boards: thunderhead-lift.png, hanging-one-lift.png. Reviewer: thunderhead idea 7.5 / finish 7.5; hanging one idea 8.5 / finish 7; fixes after that not re-scored. Master sheet v0.8.
+- Learned: the reviewer's score has not predicted Ashah's picks. Changed: options are scored for IDEA and FINISH separately, and recommended from IDEA (scape/build/CALIBRATION.md in the project files).
