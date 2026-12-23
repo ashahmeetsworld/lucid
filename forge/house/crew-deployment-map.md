@@ -1,4 +1,4 @@
-# A·M·W crew deployment map · v1.3 (first 24 Nov 2026, Melbourne; v1.3 20 Dec 2026)
+# A·M·W crew deployment map · v1.9 (first 24 Nov 2026, Melbourne; v1.9 22 Dec 2026)
 
 Owner: Operations · Quality desk (Quality Checker runs the gate, Standards Keeper keeps this file).
 Status: DRAFT v1.0, written overnight on Ashah's brief (crew-deployment-prompt-v1.0.md). Skill changes are proposals until he taps yes.
@@ -206,6 +206,7 @@ Maker: Web Builder.
 2. **Copywriter** · VOICE · One ask per page; CTA "Apply"; no eyebrow labels (the FREE bubble on the Session page is his kept exception); no softeners. **8+.**
 3. **Designer** · PAGE · Repeated items share one baseline; full-bleed bands fill past 1440; hero button inside the first ~800px. **8+.**
 4. **Web Builder** (review instance) · PAGE · Screens at 390 phone, 1440, 1920, 2560; nothing cut off; pop-ups scroll and fit; every button and form clicked; sign-up lands in the right Brevo list. **Checklist.**
+4b. **Technical Checker** (Quality desk, a script plus the worker who reads it) · TECH · Runs `standards/tech-check/tech-check.js` on every site, page or interactive output before he sees it: console and page errors, failed loads, a real user scroll that must move the page (phone and desktop), glows or auroras cut off into a hard edge by a box (and harsh full-width hairlines as warnings), scroll and idle animation and hover frame times (no jumps or stutter), layout shift, sideways overflow, every picture showing (lazy ones, CSS backgrounds, video posters and pictures inside closed tabs, each tab opened), every link going somewhere (no empty or "#" links, no missing sections, no 404 pages or files), page ends at the footer, legibility (every piece of text's contrast measured from real pixels over gradients, glows and moving streams at four moments, WCAG AA 4.5:1 body and 3:1 large; no text under 12px), risky motion code (fixed full-screen canvas, big animated blurs, animated glows). Pass bar in `standards/tech-check/README.md`. Any FAIL goes back to the Web Builder before any other station scores. **TECH-CHECK PASS.**
 5. **Ecosystem Designer** · The page connects to the step before and after it in the journey. **Checklist.**
 6. **Analyst** · Tracking on the page (link tags, form tag). **Checklist.**
 7. **Quality gate.** Merge only on his "merge".
@@ -282,9 +283,14 @@ Runs last, as a fresh agent that did not make or review the piece. It checks the
 - [ ] Nothing cut off; pop-ups and floating windows scroll and fit the screen.
 - [ ] Every button and link clicked (click log attached); forms submit to the right place.
 - [ ] Both copies match where there are two (Claude artifact + cloud Worker; desktop + phone).
+- [ ] Technical checker: `node /mnt/project-files/standards/tech-check/tech-check.js <page or url> --out <folder>` says TECH-CHECK PASS at phone, 1440, 1920 and 2560, legibility included (no text failing contrast or size), no picture failing to show and no link going nowhere; run on the mock-up or viewer he opens and, once live, on the live URL with `--crawl` so every linked page is checked too; report (tech-check-report.md) attached; every warning read, and wide-screen paint warnings checked on his screen. Applies to every site, page, Hub screen, viewer, game page or other interactive output.
 - [ ] Viewer or Hub build: `node /mnt/project-files/december-batch-v1.0/viewer/qa-viewer-rules.js <viewer.html>` returns no FAIL (his viewer rules locked as checks; any new viewer rule he sets is added there the same day).
 
 **C. Delivery (every hand-over)**
+- [ ] Any flag he made this round is logged in `standards/flag-ledger-v1.0.md`; a repeat has its loop row (cause found, cause changed or deleted).
+- [ ] Cumulative ask list (`asks.md` beside the piece): every ask he has made on this piece, every round and every thread, ticked with where it shows. A revision that drops one is a RETURN.
+- [ ] Scope check: every change maps to an ask-list line; any change with no line is removed. A section that exists live is copied from live, never mocked or filled with placeholders.
+- [ ] Read-backs and discussion replies: `node /mnt/project-files/standards/lint/readback-check.js <his message> <reply>` says READBACK PASS (his words handed back is a RETURN).
 - [ ] It's in the place and tab he asked for (Hub stage, viewer tab, Drive folder).
 - [ ] Every viewer note read before and after the round (db "notes"), plus "approvals" (LinkedIn, CTAs) and "holds" (Instagram); each note actioned or answered; actioned notes cleared.
 - [ ] Nothing he approved or held changed (before/after compare on held pictures and words).
@@ -330,6 +336,12 @@ Each piece's `crew-notes.md` holds the crew scores (Art Director 9 · Storytelle
 | Zeitgeist Hub | any page, window or stage | 4.11 |
 
 ## Change log
+- v1.9 (22 Dec 2026): his 22 Dec flag loop. Gate C no longer asks for the ledger to be read; it asks that his flags are logged and repeats run the loop. Before copy: archive/crew-deployment-map-v1.8-backup-20261222.md.
+- v1.8 (21 Dec 2026): his 21 Dec flag on the work page ("the scroll just doesn't work, and there's two harsh lines"). Technical Checker (tool v1.3) adds a real-scroll check and a hard-edge check; tested to fail the broken work page (PR 183) and pass the fix (PR 184). Before copy: crew-deployment-map-v1.7-backup-20261221.md.
+- v1.7 (21 Dec 2026): his 21 Dec ask for one project-wide flag ledger and a fix for every repeat. Gate C gains four lines: flag ledger read and written, cumulative ask list (asks.md), scope check (no change without an ask line, live sections copied not mocked), readback-check. Built from the flag retrospective (547 cases; standards/flag-ledger-v1.0.md). Before copy: crew-deployment-map-v1.6-backup-20261221.md.
+- v1.6 (21 Dec 2026): his 21 Dec flag, "ur not checking for broken shit like the thumbnails, I already asked for the quality end gate to include a check for these things". Technical Checker (tool v1.2) now fails any picture that doesn't show (lazy, backgrounds, inside tabs) and any link that goes nowhere, on mock-ups and live pages (`--crawl`). Before copy: crew-deployment-map-v1.5-backup-20261221.md.
+- v1.5 (21 Dec 2026): his 21 Dec word, "ur quality checker needs to ensure legibility for sure" (footer venture names that didn't read). The Technical Checker now measures every text's legibility (tool v1.1). Before copy: crew-deployment-map-v1.4-backup-20261221.md.
+- v1.4 (21 Dec 2026): his 21 Dec ask ("make sure with the quality checkers that we have technical checkers for little glitches, bugs and stuff like that which you can catch straight away"). New Technical Checker station (4.8 step 4b) and gate line B; tool at standards/tech-check/. Before copy: crew-deployment-map-v1.3-backup-20261221.md.
 - v1.3 (20 Dec 2026): his 19 Dec word: the lead magnet is cold outreach only (an open slot for now); the content-side lead magnet and the weekly email channel are erased. 4.10 rewritten for the cold-outreach lead magnet; content rows lose their lead magnet CTA; 4.6 is welcome and Session flows only.
 - v1.2 (14 Dec 2026): his usage cut. Section 6 gains "stakes first": full crew for published or client-facing work; one reviewer plus the Quality gate for internal work; standards never drop. Before copy: usage-audit-v1.0/backups/crew-deployment-map-before-usage.md.
 - v1.1 (12 Dec 2026): old Control Room retired; its rows now point to the Zeitgeist Hub (4.11, section 7, section 8).
