@@ -68,6 +68,14 @@ for x, y, r, k in sorted(OBS, key=lambda o: o[1]): s = Image.open(D + ('r1-prop.
 for o_ in OBS: Pen(im).shade(o_[0] - 4, o_[1] - 1, 22, 5, .6)
 save(im, D + 'r1-base.png'); full.alpha_composite(Image.open(D + 'r1-tunnel.png'), (424, 126)); a = np.asarray(full.convert('L')).astype(float); gx = np.abs(np.roll(a, -1, 1) - a); gy = np.abs(np.roll(a, -1, 0) - a); e = np.maximum(gx, gy)
 base = np.where(FL, 44, 30); on = (e > base) & (near | (dist < 8)); nb = sum(np.roll(np.roll(on, i, 0), j, 1).astype(int) for i in (-1, 0, 1) for j in (-1, 0, 1)); nb2 = sum(np.roll(np.roll(on & (nb > 2), i, 0), j, 1).astype(int) for i in range(-2, 3) for j in range(-2, 3)); on &= (nb > 2) & (nb2 > 5); on |= FL & ~np.roll(FL, 1, 0) | FL & ~np.roll(FL, -1, 0) | FL & ~np.roll(FL, 1, 1) | FL & ~np.roll(FL, -1, 1)
+# keep only shapes you can name: loose cracks and crumbs on the ground stay silent
+lb = np.where(on, np.arange(1, on.size + 1).reshape(on.shape), 0)
+while True:
+    n_ = np.max([np.roll(np.roll(lb, i, 0), j, 1) for i in (-1, 0, 1) for j in (-1, 0, 1)], 0) * on
+    if (n_ == lb).all(): break
+    lb = n_
+sz = np.bincount(lb.ravel()); fl_ = np.bincount(lb.ravel(), FL.ravel()) / np.maximum(sz, 1); on &= (sz >= np.where(fl_ > .5, 60, 14))[lb]
+in_ = FL & np.roll(FL, 2, 0) & np.roll(FL, -2, 0) & np.roll(FL, 2, 1) & np.roll(FL, -2, 1); rim_ = FL & ~in_; on |= rim_; e = np.where(rim_, 60, e)   # the foot of every wall, so the room has a shape
 for x, y, r, k in OBS + [[436, 184, 0, 'tunnel']]:   # props answer with their whole outline
     a_ = np.asarray(Image.open(D + f'r1-{k}.png'))[..., 3] > 0; ax, ay = {'prop': (x - 12, y - 58), 'cart': (x - 32, y - 43), 'tunnel': (424, 126)}[k]; pad = np.pad(a_, 1); ed = pad & ~(np.roll(pad, 1, 0) & np.roll(pad, -1, 0) & np.roll(pad, 1, 1) & np.roll(pad, -1, 1)); ed = ed[1:-1, 1:-1]; on[ay:ay + a_.shape[0], ax:ax + a_.shape[1]] |= ed
 o = np.zeros((H, W, 4), np.uint8); s = np.clip(e / 60, .5, 1); o[..., 0] = 60 + 90 * s; o[..., 1] = 120 + 90 * s; o[..., 2] = 220 + 30 * s; o[..., 3] = np.where(on, 110 + 145 * s, 0); save(o, D + 'r1-echo.png')

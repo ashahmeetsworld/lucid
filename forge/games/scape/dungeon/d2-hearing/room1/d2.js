@@ -18,7 +18,7 @@ function loadAll(done) {
   const ks = Object.keys(all); let n = ks.length;
   for (const k of ks) { const im = new Image(); im.onload = () => { IMG[k] = im; if (--n === 0) { tintCrew(); d2Prep(); done(); } }; im.src = all[k]; }
 }
-function d2Prep() { for (const k of ['masks', 'hollow', 'gathering']) { const F = n => d3Frame(IMG['d2:sh-' + k + '-' + n]), a = k === 'hollow' ? [F('idle1'), F('idle1')] : [F('idle0'), F('idle1')]; a[1].ax = a[0].ax; const t = F('tell'); for (const q of [...a, t]) { q.rim = d2Rim(q.n, q); q.rimf = hrFlip(q.rim); q.hot = d2Edge(q.n, '#b9d2ff', false); q.hotf = hrFlip(q.hot); } if (t.W === a[0].W) t.ax = a[0].ax; D2SPR[k] = {idle: a, tell: t}; } }
+function d2Prep() { for (const k of ['masks', 'hollow', 'gathering']) { const F = n => d3Frame(IMG['d2:sh-' + k + '-' + n]), a = k === 'hollow' ? [F('idle1'), F('idle1')] : [F('idle0'), F('idle1')]; a[1].ax = a[0].ax; const t = F('tell'); for (const q of [...a, t]) { q.rim = d2Rim(q.n, q); q.rimf = hrFlip(q.rim); q.hot = d2Edge(q.n, '#b9d2ff', false); q.hotf = hrFlip(q.hot); q.ech = d2Edge(q.n, '#8fbcf4', false); q.echf = hrFlip(q.ech); } if (t.W === a[0].W) t.ax = a[0].ax; D2SPR[k] = {idle: a, tell: t}; } }
 function d2Edge(im, col, br) { const o = d3Tint(d3Outline(im), col), x = o.getContext('2d'), w = o.width, h = o.height, c = hrCan(w, h), y = c.getContext('2d'); y.drawImage(im, 1, 1); const p = y.getImageData(0, 0, w, h).data, A = (i, j) => i >= 0 && j >= 0 && i < w && j < h && p[(j * w + i) * 4 + 3] > 140 ? 1 : 0;   // a clean outer edge: holes in its smoke don't count
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (A(i - 1, j) + A(i + 1, j) + A(i, j - 1) + A(i, j + 1) > 1 && A(i - 1, j - 1) + A(i + 1, j - 1) + A(i - 1, j + 1) + A(i + 1, j + 1) < 3 || (br && D2N(i * .23, j * .23) > .56)) x.clearRect(i, j, 1, 1); return o; }
 const d2Rim = im => d2Edge(im, '#2b3a5e', true);   // thin, broken, cold: only while it comes for you
@@ -59,7 +59,7 @@ function d3Start() {
     move: 'jab1', combo: 0, comboT: 0, atkBuf: 0, held: 0, charge: null, charged: false, dashOk: 0, dashQ: false, cp: 0, grace: null, expo: 0,
     ain: {punch: false, tap: false, was: false}, ai: {t: 0, cd: 0, cd2: 2, hold: 0, mv: false, wd: 1, wt: 0}});
   units = [BOY]; lead = 0; hero = BOY;
-  const Rg = makeCrew('ranger', sx + 14, sy + 10); Rg.dir = 1; units.push(Rg);
+  const Rg = makeCrew('ranger', sx + 21, sy + 8); Rg.dir = 1; units.push(Rg);
   spirits = []; shots.length = 0; orbs.length = 0; arrows.length = 0; fx.length = 0; parts.length = 0; timers = []; toks.clear(); tokCd = 0; spawnN = 0;
   slip.on = false; slip.meter = 1; slip.k = 0; slip.counterT = 0; slip.ghosts = []; hitstop = 0; pass = null; focusS = null; chain.n = 0; chain.used.clear(); PIN.punch = PIN.tap = PIN.was = false;
   for (const k in stats) stats[k] = 0;
@@ -173,11 +173,16 @@ function d3DrawSpirit(s) { const S = D2SPR[s.kind]; if (!S) return; const tell =
   let x = Math.round(s.x - (flip ? F.W - 1 - F.ax : F.ax)), y = Math.round(s.y - (F.H - 1)); if (s.state === 'windup' || s.gs === 'tell') x += Math.floor(anim * 18) % 2;
   if (s.rv) { const t = s.rv.t; if (t > .7) return; g.globalAlpha = (1 - t / .7) * .9; if (t < .1) { g.drawImage(flip ? F.wf : F.w, x, y); } else { const h = Math.max(1, Math.round(F.H * (1 - t / .7))); g.drawImage(flip ? F.f : F.n, 0, 0, F.W, h, x, y, F.W, h); } g.globalAlpha = 1; return; }
   if (tell) g.drawImage(flip ? F.rimf : F.rim, x - 1, y - 1); g.drawImage(flip ? F.f : F.n, x, y); if (s.hitT > 0) { g.globalAlpha = Math.min(1, s.hitT / .1) * .8; g.drawImage(flip ? F.hotf : F.hot, x - 1, y - 1); g.globalAlpha = 1; } }
+function d2Echo(s) {   // a ring that reaches one of them shows its whole shape for a moment, then takes it back
+  let k = 0; for (const r of D2.rings) { const R_ = 4 + (r.r - 4) * Math.min(1, r.t / r.max); if (hyp(s.x - r.x, (s.y - r.y) / .72) < R_ + 4) k = Math.max(k, 1 - r.t / (r.max + .75)); } if (k <= .02) return;
+  const S = D2SPR[s.kind], tell = s.state === 'windup' || s.gs === 'tell', F = tell ? S.tell : S.idle[Math.abs(Math.floor(anim * 2.4 + s.i * .7)) % 2], flip = s.H.faceL ? s.face > 0 : s.face < 0;
+  g.globalAlpha = Math.min(1, k * 1.25); g.drawImage(flip ? F.echf : F.ech, Math.round(s.x - (flip ? F.W - 1 - F.ax : F.ax)) - 1, Math.round(s.y - (F.H - 1)) - 1); g.globalAlpha = 1; }
+const d2SY = s => s.kind === 'gathering' ? s.y : s.y - 14;   // its smoke never eats his face; only the hands come up in front of him
 function d2Unit(u) { g.filter = 'brightness(1.32) saturate(1.12)'; u === BOY ? drawHeroItem() : drawCrew(u); g.filter = 'none'; }   // full colour: never the darkened pair
 const OVC = hrCan(96, 96), OVX = OVC.getContext('2d');
 function d2Over(u) { const ox = Math.round(u.x) - 48, oy = Math.round(u.y) - 64, G = g; OVX.setTransform(1, 0, 0, 1, 0, 0); OVX.globalCompositeOperation = 'source-over'; OVX.globalAlpha = 1; OVX.clearRect(0, 0, 96, 96); OVX.setTransform(1, 0, 0, 1, -ox, -oy); g = OVX; d2Unit(u);
   OVX.globalAlpha = 1; OVX.globalCompositeOperation = 'destination-out'; for (const o of D2ROOM.obs) if (o[1] > u.y && Math.abs(o[0] - u.x) < 60 && o[1] - u.y < 62) d2Prop(o); if (u.y < 186) OVX.drawImage(IMG['d2:r1-tunnel'], 424, 126);
-  for (const s of spirits) if (!s.rv && s.y > u.y && s.y - u.y < 60 && Math.abs(s.x - u.x) < 60) d3DrawSpirit(s); OVX.globalCompositeOperation = 'source-over'; g = G; g.drawImage(OVC, ox, oy); }
+  for (const s of spirits) if (!s.rv && d2SY(s) > u.y && s.y - u.y < 60 && Math.abs(s.x - u.x) < 60) d3DrawSpirit(s); OVX.globalCompositeOperation = 'source-over'; g = G; g.drawImage(OVC, ox, oy); }
 function d2Prop(o) { const [x, y, , k] = o, im = IMG[k === 'cart' ? 'd2:r1-cart' : 'd2:r1-prop']; g.drawImage(im, x - (k === 'cart' ? 32 : 12), y - (k === 'cart' ? 43 : 58)); }
 function d2Clot() {   // the dark standing in the way on, until the room is quiet: a wall of it, folding over itself
   const k = 1 - clamp((D3.quiet - .9) / 1.6, 0, 1); if (!D3.won || k > 0) { g.fillStyle = '#050509'; for (let i = 0; i < 30; i++) { const x = 445 + i * 1.75, h = (50 + D2N(i * .4, anim * .7) * 22) * k; g.fillRect(Math.round(x), Math.round(196 - h), 2, Math.round(h + D2N(i * .5 + 9, anim * .5) * 9 * k)); } } }
@@ -197,7 +202,8 @@ function d3Draw() {
   d2Dark(); d2Rings();
   // over the dark: the two of them (you never lose yourselves), and a shadow's face the moment it comes for you
   const it2 = units.map(u => ({y: u.down ? u.y - 20 : u.y, d: () => d2Over(u)}));
-  for (const s of spirits) if (!s.rv && (s.state === 'windup' || s.state === 'attack' || s.gs === 'tell' || (s.gs === 'shut' && s.gt > 1.35) || s.hitT > 0)) it2.push({y: s.y, d: () => d3DrawSpirit(s)});
+  for (const s of spirits) if (!s.rv && (s.state === 'windup' || s.state === 'attack' || s.gs === 'tell' || (s.gs === 'shut' && s.gt > 1.35) || s.hitT > 0)) it2.push({y: d2SY(s), d: () => d3DrawSpirit(s)});
+  for (const s of spirits) if (!s.rv && !(s.kind === 'gathering' && s.gs === 'wait')) it2.push({y: d2SY(s) + .1, d: () => d2Echo(s)});
   for (const s of spirits) if (s.kind === 'gathering' && s.gs === 'tell') { const k = 1 - s.gt / .8; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + s.i, L = (9 + D2N(i * 3, s.i) * 12) * Math.min(1, k * 1.8); for (let q = 4; q < L + 4; q++) { g.fillStyle = q > L ? '#3c4a6c' : '#8fa2c8'; g.fillRect(Math.round(s.x + Math.cos(a + Math.sin(q * .7 + i) * .1) * q), Math.round(s.y + Math.sin(a) * q * .6), 1, 1); } } }   // the floor cracks under your feet first
   for (const o of orbs) it2.push({y: o.y, d: () => { g.globalAlpha = hyp(o.x - BOY.x, o.y - BOY.y) < D2.lamp ? 1 : .4; drawOrb(o); g.globalAlpha = 1; }}); it2.sort((a, b) => a.y - b.y); for (const i of it2) i.d();
   drawParts(); for (const o of arrows) drawArrow(o); drawFx(false);
@@ -205,6 +211,6 @@ function d3Draw() {
   dreamOverlay(); altOverlay(); g.restore(); d2Hud(); present();
 }
 let HUK = '', HUT = 0;   // the hearts sink back into the dark when nothing is happening to them
-function d2Hud() { g = gh; const k = units.map(u => u.hearts).join() + (slip.on ? 1 : 0) + Math.floor(slip.meter * 6); if (k !== HUK) { HUK = k; HUT = D3.t; } if (D3.t < HUT) HUT = D3.t; drawHUD();
-  const a = clamp(1.6 - (D3.t - HUT) * .4, .5, 1); if (a < 1) { g.globalCompositeOperation = 'destination-in'; g.fillStyle = `rgba(0,0,0,${a.toFixed(2)})`; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'source-over'; } g = gw; }
+function d2Hud() { g = gh; const k = units.map(u => u.hearts).join() + (slip.on ? 1 : 0) + Math.floor(slip.meter * 6); if (k !== HUK) { HUK = k; HUT = D3.t; } if (D3.t < HUT) HUT = D3.t; drawHUD(); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(g.canvas, 0, 0); g.restore();   // solid: echoes never show through it
+  const a = clamp(1.6 - (D3.t - HUT) * .4, .5, 1); if (a < 1) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(2,2,5,${(1 - a).toFixed(2)})`; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'source-over'; } g = gw; }
 window.__d2 = {D2, get units() { return units; }, get spirits() { return spirits; }, get mode() { return mode; }};
