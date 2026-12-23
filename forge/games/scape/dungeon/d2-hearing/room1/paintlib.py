@@ -42,6 +42,9 @@ class Pen:   # small hand-placed marks on an RGB(A) array
         if x1 > x0 and y1 > y0: s.a[y0:y1, x0:x1, :3] = c; s.a[y0:y1, x0:x1, 3:] = 255
     def shade(s, x, y, w, h, k):   # darken what's there
         x0, y0, x1, y1 = max(0, int(x)), max(0, int(y)), min(s.w, int(x + w)), min(s.h, int(y + h)); s.a[y0:y1, x0:x1, :3] = (s.a[y0:y1, x0:x1, :3] * k).astype(np.uint8)
+def sideface(p, x, y0, y1, d=4):   # the right-hand side face of an upright, and the shadow it throws
+    for i in range(d): p.r(WOOD[1 if i < d - 1 else 0], x + i, y0 - (i + 1) // 2, 1, y1 - y0 - (i + 1) // 2 + 1)
+    for y in range(y0 + 6, y1 - 4, 9): p.r(WOOD[2], x, y, 1, 4)
 def post(p, rng, x, y0, y1, w, lit=1):   # an upright timber: lit left, grain, knots, dark right side, chipped top
     L = [WOOD[5], WOOD[4], WOOD[3], WOOD[3], WOOD[2]] if lit else [WOOD[3], WOOD[3], WOOD[2], WOOD[2], WOOD[1]]
     p.r(WOOD[0], x - 1, y0 - 1, w + 2, y1 - y0 + 2)
