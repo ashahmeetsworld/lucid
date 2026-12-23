@@ -32,24 +32,28 @@ The ONE file every build run reads in full before anything else. It replaces "re
 ## 3 · Milestones, in priority order (stop wherever usage ends; each is shippable alone)
 Rule: FEWER, BETTER. A finished, 7.5+ room beats three 6s. If usage is short, do M1 only.
 
-**M1 · Smell room 2 (the reek / follow the stench)**
+**M1 · Smell room 2 = the MINI-BOSS ROOM (the reek, a mini-boss fight with a health bar)**
+- His key rooms (23 Dec 7:39pm): first room, mini-boss room, boss room, each playable on its own. D3 has two mini-bosses (his 19 Dec); this is the first. Mini-boss = health bar, 2-3 attacks, teaches one piece of the dungeon's rule, can be brute-forced.
 - Locks: the map flips at the midpoint: first follow CLEAN air to her, then only she can navigate the stench, follow it to its source (the king). Fumes hurt and seal rooms; she burns a room clean after the fight; deep in she can only HOLD the stench, not erase it. Repulsion opens immune mutants. Blue = pure fire, green = toxic fire. Golden shrine, rotten from the first step.
 - PLACE refs: d3-notes-2-shrine-room.png, d3-notes-4-overgrown-ruin.png (the INSIDE is shrine/ruin, NOT a natural cave: R7). Craft: d3-notes-1-golden-dome-ENTRANCE.png. Not the build: d3-notes-3-cave.png.
 - Built so far: room 1 + entrance (scape/dungeon/d3-smell/room1, his honest 5.5 / 6, DON'T CHANGE them).
 - Enemies: reek ("hahah i like it"), trail clean/in stench, mourner, bloom, pufflings (all liked).
 - Questions: vision Q2, Q6, Q10 + narrative "does each room teach one thing", world memory test.
-- Done = a first-time player knows which way the stench flows without a pointer; one new idea vs room 1; walls have dimension (3/4 depth like the anchor); 0 console errors; real-key run entrance > r1 > r2.
+- Done = the reek reads as a mini-boss (bigger, health bar, 2-3 readable attacks); a first-time player knows which way the stench flows without a pointer; one new idea vs room 1; walls have dimension (3/4 depth like the anchor); 0 console errors; real-key run entrance > r1 > r2.
 
 **M2 · Smell room 3 (the skeleton king, boss)**
 - Locks: king = an old master of her craft whose blue fire rotted green; source of the stench; beating him clears the dungeon's air (restorative); payoff = his flame turns blue again as he fades (NO crown). She can't burn and fight at once.
 - PLACE refs: d3-notes-2-shrine-room.png (heart of the shrine), d3-notes-1 (gold). Enemies: king from master sheet if present, else draw from the D3 v0.2 set (his 8-9).
 - Done = the air visibly clears after the win; the blue-flame turn reads without words; boss pattern readable in 2 tries.
 
-**M3 · Hearing (the MINE) room 2 or polish of room 1** (only if tonight's entrance + room 1 shipped; read its thread's lessons first)
-- Locks: see BRIEF-entrance-room1.md v1.1 (scape/dungeon/d2-hearing/). Skull-flames enter from room 2 (they light the scene but pull you toward the shadows). Bell + choir = mini-boss pieces (his "THIS" / "SO PEAK"), not room 2.
+**M3 · Hearing (the MINE) MINI-BOSS ROOM** (only if tonight's entrance + room 1 shipped; read its thread's lessons first)
+- Mini-boss = the great skull-flame (his "sounds cool" 23 Dec); draw from the bell + choir pieces he loved; its fall snuffs the last light.
+- Locks: see BRIEF-entrance-room1.md v1.1 (scape/dungeon/d2-hearing/). Skull-flames light the scene but pull you toward the shadows.
 - PLACE refs: d2-notes-3-walkway-CLOSEST-TO-MINE.png, pins n52 + n71. Craft only: d2-notes-1-crypt.
 
-NOT tonight (cut on purpose; each needs its own co-design first): port + tunnels, Haven 1, Kindlewick, episode gaps.
+WAITING FOR ASHAH (size card sent 24 Dec ~3am): port + tunnels, Haven 1, Kindlewick, episode gaps.
+- If he picked "Keep all of Act 1": after M3, continue in this order with the same loop, each piece needing its PLACE refs named on its board before it starts.
+- If he picked "Smaller" OR HAS NOT ANSWERED: run M1-M3 only and record these as WAITING FOR ASHAH in PROGRESS.md. Silence is NOT a yes to dropping them; it only means they wait for his word.
 
 ## 4 · How every piece runs (the loop)
 1. **Start gate (before drawing):** one image board = his PLACE refs + CRAFT refs + liked enemies + the 7 checks (camera, map logic, dimension, draw-from, locks, gameplay, judge whole). Every check YES or it doesn't start. The board IS the maker's brief (never image > words > generation).
@@ -64,7 +68,8 @@ NOT tonight (cut on purpose; each needs its own co-design first): port + tunnels
 ## 5 · Usage plan (fail gracefully)
 - Priority = M1 > M2 > M3. Never start a piece that can't finish in the usage left: if under ~25% of the 5-hour window remains, finish/ship the current piece and stop.
 - Cheapest checks first (screenshot at play zoom vs ref) before any long run. One reviewer pass per round, not several.
-- If usage cuts out mid-piece: PROGRESS.md says what's shipped and the next step; the next run resumes there.
+- HARD STOP (his words, 23 Dec 5:55pm): "fail gracefully until u hit the 5 hour limit. if the limit resets do not continue aftrewards". When the limit is hit, stop. Nothing restarts automatically after a reset.
+- If usage cuts out mid-piece: PROGRESS.md says what's shipped and the next step. "Resume" means the next run ASHAH starts, never an automatic one.
 
 ## 6 · Reviewer calibration (summary; full log in CALIBRATION.md)
 - Stricter than him: his 9 = reviewer 7-8. Reviewer 7.5-8 ≈ his "so good" (skull-flames r4). Reviewer 6 ≈ his "honest level" (Smell entrance 5.5 / room 6).
