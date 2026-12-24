@@ -249,6 +249,13 @@
           "size": 29980129,
           "sha256": "d44fbf8e3f2254be770ddb0ccf7966ea80e721a80844641dbb3f295ad7290ef2",
           "notes": "Pass 2, the ranch (episodes 1-3): two shut roads open on day 2, one on day 3; the violet light seen on screen; the lamp has sound, a wick to trim, and a last night he can't hang it up; your own bed heals you. Reviewer finish 6.5, potential 8."
+        },
+        {
+          "version": "0.51",
+          "path": "forge/platform/builds/scape/0.51/index.html",
+          "size": 30206814,
+          "sha256": "18e7d362ab2bde5054a63054c82f37b9c62bfbbaf04d59ced412300a066152b1",
+          "notes": "Act 1 demo v0.51: valley episodes 4 and 5 and the first haven's hill, pass 2. Reviewer finish 6, potential 8.5 (finish did not rise from pass 1's 6.5; last small fixes not re-scored)."
         }
       ],
       "release": "upcoming",
