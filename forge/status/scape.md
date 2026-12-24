@@ -650,3 +650,12 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - DRAFT for him: the carvings and the gap, the blue moth and the wiped hand, the cart that turns its back, half a bun, the burnt hand on the door, who has the cellar hatch (built as her mother), the FULL sign and the snuffed lamps, the leaning flame, the bowls that light themselves, the lamp maker's crooked line, the warmed hands; ep 17 lesson, ep 19 lesson and principle.
 - Learned: any act smaller than a whole body needs a close-up, planned before building; a new story spot can quietly remove a house. Changed: CALIBRATION, the round 8 brief.
 - Source: games/scape/demo/v0.42-src/. Next = round 8 (games/scape/build/BRIEF-R8-port-ferry.md).
+
+## 2026-12-24 3:08pm AEDT · Scape · Act 1 demo v0.43 LIVE (round 8: the port and the ferry, episodes 20 and 21, the end of Act 1)
+
+- On Catalyst: every library. Act 1 can now be played from the ranch to its end card.
+- Reviewer, two rounds: finish 6.5, potential 8.5 (ep 20 6.5/8.5, ep 21 7/9). Small fixes after the last one not re-scored.
+- Tested with real keys: end of ep 19 to the end card in one unbroken run on the shipped file (5 min 21 s, no script errors), every new start, save and reload mid-line and mid-channel, 60 frames a second. Pier at night went from 15 to 60. Sound, phone size and a run from New Game not tested.
+- DRAFT for him: the line of people with a gap, the memories they invent, the dog moment and the empty crate, three marks, names on a washing line, supper on the pier, the bed over the shed, the little one taking the gap, steering by his lamp, the leaflet round the egg (the one hint), the witch not stepping away, the held look back, the final boat picture.
+- Learned: carried things sit at chest height so faces show; a gathering is an open ring with space round the hero; never relight a sprite every frame. Changed: CALIBRATION, the round 9 brief.
+- Source: games/scape/demo/v0.43-src/. Next = round 9 (games/scape/build/BRIEF-R9-dungeon-keys.md).
