@@ -1,0 +1,10 @@
+#### g1
+await S.jumpT('Ep 14 · The glow'); S.err(); await S.fps('gate'); L(await E('JSON.stringify(S17().r6)'));
+await shot('g1a'); await walk(4461,1590,{r:6,max:9000,until:'!!cut',onConvo:'stop'}); const k=await S.film('g1f',{max:50000}); L('film',k, await st(), await E('JSON.stringify([S17().r6,X6t.taper])')); await shot('g1z'); S.err(); await S.snap('/tmp/beatshots/sv_taper.json');
+#### g2
+await S.res('/tmp/beatshots/sv_taper.json'); await shot('g2a');
+const R=[[4434,1360],[4490,1240],[4434,1120],[4492,990],[4434,880],[4580,806]];
+for(let i=0;i<6;i++){const [x,y]=R[i]; L(i,await walk(x+(x<4460?14:x>4550?-12:-14),y+10,{r:5,max:14000})); await shot('g2l'+i); L(await S.st0()); await press('Enter',900); if(i===4){await S.film('g2m',{every:900,max:20000}); L(await S.st0()); await press('Enter',500); await S.film('g2n',{every:900,max:20000}); await shot('g2pile'); await press('Enter',900);} await wait(700); await shot('g2b'+i); await S.film('g2x',{every:9000,max:6000});}
+L(await E('JSON.stringify(S17().r6)')); await S.fps('main street, lit'); S.err(); await S.snap('/tmp/beatshots/sv_sq.json');
+#### h1
+await S.jumpT('Ep 14 · The show'); S.err(); L('walk',await walk(4478,790,{r:6,max:15000,until:'!!cut',onConvo:'stop'})); L(await S.film('h1f',{every:2200,max:75000}), await st()); await shot('h1z'); await S.fps('sq'); S.err(); await S.snap('/tmp/beatshots/sv_bed.json');

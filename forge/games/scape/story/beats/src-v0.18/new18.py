@@ -65,6 +65,12 @@ trio18("Act 1 · the hanging one, as built", "THE HANGING ONE · AS BUILT IN v0.
     (pic18("r9_dawn"), "Daylight", "The first swing that ever lands is the last one. Fireflies come in, fill the empty sockets, and stay.")],
     "Its own bites and the Ranger's bolts wear it down.", ["Ashah hasn't judged how it plays yet. The order of the phases is locked."])
 
+trio18("Act 1 · the broken crossing, as built", "THE BROKEN CROSSING · AS BUILT IN v0.49 · DRAFT", [
+    (pic18("r9_heart"), "Stay by him", "The Ranger hears them, lifts his bow, and can't. His heartbeat rings out ragged and loud. Stand by him and fight, and it settles."),
+    (pic18("r9_hears"), "He hears it", "His wrapped eye, and the good one shut. A knock crosses his face, and the eye opens on it."),
+    (pic18("r9_him"), "Then you are him", "Stand still and he plants. A sound, a ring, a bolt. Planted, he can't look after himself, so the boy covers him.")],
+    "You can't get past without it. It comes after the first room, before the bell.", ["Ashah hasn't judged how it plays yet. What he can do, and that the boy covers him, is locked."])
+
 # ---- dungeon 3: the shrine
 hero("Act 1 · dungeon 3, the shrine", "DUNGEON 3 · KINDLEWICK'S OUTSKIRTS", "The golden shrine", "A famous dome, built by the old masters of fire. Beautiful from outside, rotten from the first step.",
      ["The lamp's mark and the town's legend of the dome lead them here. They expect a wonder.", "It's in the outskirts, not under the town. In, then back out."],
@@ -74,8 +80,7 @@ trio18("Act 1 · dungeon 3, two halves", "THE SHRINE · IT TURNS HALFWAY", [
     (pic18("d3_clear"), "First, follow clean air", "Clean trails and scorch marks are her work. They lead to the witch, deep inside and stuck."),
     (pic18("d3_fumes"), "Then, follow the stench", "Now it's the map. Only she can cross it, so she leads toward the thing that disgusts her most."),
     (stage18(["m_king0"], "f3", 3), "The skeleton king", "An old master of her craft whose blue fire rotted green. He is the source of the stench.")],
-    "Beat him and the air clears. His flame turns blue again as he fades.",
-    ["His attacks and phases."])
+    "Beat him and the air clears. His flame turns blue again as he fades.")
 trio18("Act 1 · meeting the witch, as built", "MEETING THE WITCH · AS BUILT IN v0.47 · DRAFT", [
     (pic18("r9_wall"), "You meet her by what she does", "A spirit blocks her clean trail, and your fists do nothing. From behind her blue wall she knocks the stench off it."),
     (pic18("r9_burn"), "Letting you in costs her", "The stench follows you in. She shoves, you strike. Then she burns, and can't look after herself. Keep the small ones off her."),
@@ -99,4 +104,9 @@ trio18("Act 1 · the thunderhead, as built", "THE THUNDERHEAD · AS BUILT IN v0.
     (pic18("r9_calm"), "It goes to sleep", "It turns back into a small cloud, rains the room clean, and lifts away.")],
     "The blue flames hint at the witch's fire before you meet her.", ["Ashah hasn't judged any of this yet."])
 page(f'''<div class="fam18 f3 king">{_spr("m_king0", 4)}<div class="kar">▸</div>{_spr("m_king1", 4)}</div><div class="ztxt"><div class="zk">BOSS · THE SHRINE</div><h2 class="zt zt18">The skeleton king</h2>
-<p class="zl">What's left of an old fire master, still on his seat.</p>{_beats(["His green fire makes the stench. Everything in here breathes it.", "Once, his fire was the same pure blue as hers.", "What you win is his flame, blue again, as he goes."])}{_open(["His attacks and phases."])}</div>''', "Enemies · the skeleton king", cls="z z18")
+<p class="zl">What's left of an old fire master, still on his seat.</p>{_beats(["His green fire makes the stench. Everything in here breathes it.", "Once, his fire was the same pure blue as hers.", "What you win is his flame, blue again, as he goes."])}{_open(["Ashah hasn't judged how the fight runs. Next page."])}</div>''', "Enemies · the skeleton king", cls="z z18")
+trio18("Act 1 · the skeleton king, as built", "THE SKELETON KING · AS BUILT IN v0.48 · DRAFT", [
+    (pic18("r9_seat"), "Walk her to him", "She holds a circle of clean air. Stay in it, and knock his green flames back at him. Off his seat he comes after the boy: lead him into her circle."),
+    (pic18("r9_blaze"), "The last breath", "He drags all the stench back in. She has to burn, so keep everything off her until she lights the whole room."),
+    (pic18("r9_blue"), "His flame turns blue", "He walks back to his seat and sits. His fire goes blue, then the four bowls. He holds the flame out, and she takes it.")],
+    "Then the seat is empty, and the air is clear.", ["Ashah hasn't judged any of this yet. Only who he is, and his flame turning blue, are locked."])

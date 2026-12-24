@@ -701,3 +701,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
   - Light is a house-wide theme across the Zeitgeist, A·M·W, the Lucid light artefact and enlightenment.
   - Scape and Fatal Frenzy are mirrors. In Fatal Frenzy, light is power (a dark city with psychic neon). In Scape, light is comfort you eventually let go of. Same house theme, opposite meaning, so the games are siblings, not copies.
   - Please carry this into Lucid/IP thinking and let the Fatal Frenzy project know.
+
+## 24 Dec 2026, 6:25pm AEDT · Scape · story beats book v0.19: the live game, episode by episode
+- His ask (5:19pm): key-moment screenshots for every episode before pass 2, all in one layout, and only the changed ones swapped each round. Done from the live build: all 21 episodes, both dungeons. 127 pages.
+- New pages: the skeleton king and the Ranger's Q as built (DRAFT), and the light theme (p7; Mender and Trickster lights DRAFT). v0.18.3 earlier today added the bell, thunderhead, hanging one and witch meeting as built.
+- After every round: games/scape/story/beats/shots/README.md (READINESS section 4, step 7a). Tested by replaying episodes 4 and 14.
+- Deck checked against the light theme: nothing conflicts, not edited. It has no light page yet.

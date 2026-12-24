@@ -1,0 +1,142 @@
+# The book's pictures of the live game, in play order. episode | place in the page | frame | caption
+# place: 1-6 = the six pictures on the episode's page, L = the tall picture beside its story
+# frame: <chain>~<step>~<count> or <chain>-<step>-<name> from run.js · mine/... and shrine/... from dungeons.sh
+# last column, only if needed: centre x, centre y, width of the part of the 1280x720 frame to show (tall pictures use centre x only)
+1 | 1 | ep01~start~004 | Day 1. Grandma in the yard.
+1 | 2 | ep01~d1d~003 | The rooster. Shift to dodge. | 640,350,860
+1 | 3 | ep01~d1g~024 | The bus woman. | 640,360,900
+1 | 4 | ep01~hang~009 | Something on the wind.
+1 | 5 | ep01~d2b~007 | Day 2. Eggs to the haven.
+1 | 6 | ep01~d2b~030 | Inside the wall.
+2 | 1 | ep02~wood~002 | After the dog.
+2 | 2 | ep02~wood~005 | The forgotten stones.
+2 | 3 | ep02~wood~013 | The mark breaks.
+2 | 4 | ep02~wood~022 | The spirit wood.
+2 | 5 | ep02~wood~045 | Read it, then hit it.
+2 | 6 | ep02~won~006 | Home late.
+3 | 1 | ep03~am~110 | No errands today.
+3 | 2 | ep03~n3b~049 | A magpie in the wreck. | 640,360,900
+3 | 3 | ep03~n3b~031 | Her bucket, and a dead thing. | 640,360,800
+3 | 4 | ep03~n3d~078 | Too many.
+3 | 5 | ep03~n3e~000 | He didn't slow down. | 640,360,900
+3 | 6 | ep03-n3e-n3grave | A mound by the kennel. | 400,340,800
+4 | L | ep04~haven~033 | The haven's square, in the game now
+4 | 1 | ep04~haven~006 | Up to the haven to find Grandma.
+4 | 2 | ep04~f4~006 | The koi pond cracks and drains.
+4 | 3 | ep04~f4~018 | He carries the koi to a tub. | 660,380,800
+4 | 4 | ep04~f4~047 | The crack runs through the street.
+4 | 5 | ep04~f4~062 | It stops at an empty house by the tree. | 560,400,900
+4 | 6 | ep04-y1-y-f2 | The outer wall comes down over the roots.
+5 | L | ep05-e5d-e5kind2 | The guard who looks away, in the game now | 440,0,0
+5 | 1 | ep05~gate~006 | By day a guard turns him back.
+5 | 2 | ep05~gate~024 | His neighbours wait by the gap in the wall. | 640,360,900
+5 | 3 | ep05~e5c~007 | After dark, in through the gap. | 500,480,860
+5 | 4 | ep05~e5c~019 | Past the lantern guards.
+5 | 5 | ep05~e5d~042 | Down the cracked street, goods in hand.
+5 | 6 | ep05~e5e~013 | Morning at the gap. | 620,330,900
+6 | L | ep06-e6d-g_3 | The row loses its tree, in the game now | 600,0,0
+6 | 1 | ep06-e6b-e6_4 | The first cut. | 600,380,900
+6 | 2 | ep06-e6b-e6_7 | He carries the hives clear. | 640,360,900
+6 | 3 | ep06-e6c-f_1 | Autumn spreads from the cut. | 640,360,900
+6 | 4 | ep06-e6c-f_21 | The second cut runs under the row. | 640,380,900
+6 | 5 | ep06-e6e-h_2 | He stands on the last one. | 580,400,860
+6 | 6 | ep06-e6e-h_9 | They lift him off it, and cut. | 600,360,900
+7 | L | ep06~e7f~046 | He turns the cart round, in the game now
+7 | 1 | ep06~e6f~022 | The valley starts to turn.
+7 | 2 | ep06~e7b~014 | Tracking the drover's sheep. | 640,360,800
+7 | 3 | ep06~e7b~059 | Back to the drover, one by one. | 780,380,900
+7 | 4 | ep06~e7e~000 | A cart of the neighbours' front doors. | 640,360,900
+7 | 5 | ep06~e7e~034 | A fight on the road up. | 640,360,900
+7 | 6 | ep06~e7f~028 | The gate. They'd let in only him. | 640,360,900
+8 | L | ep08~e8b~025 | Holding the hill, in the game now | 560,0,0
+8 | 1 | ep08~start~004 | The rain sets in. | 640,360,900
+8 | 2 | ep08~e8a~012 | Front doors go up against the mud. | 640,350,860
+8 | 3 | ep08~e8b~055 | Door by door, along the wall.
+8 | 4 | ep08~e8d~012 | All of them together at the gap. | 640,350,860
+8 | 5 | ep08~e8d~021 | Morning. Asleep against the doors.
+8 | 6 | ep08-e8e-r_1 | The founders nail up a notice. | 700,300,960
+9 | L | ep09~t20~102 | The figure on the cliff, in the game now
+9 | 1 | ep09~t20~006 | Up the stair, out of the valley.
+9 | 2 | ep09~t20~022 | The first fire he lays. | 640,360,900
+9 | 3 | ep09~t20~041 | Kicked apart. | 640,360,900
+9 | 4 | ep09~t20~076 | Arrows left where danger was.
+9 | 5 | ep09~t20~094 | The second fire. Shadows come for it. | 640,360,900
+9 | 6 | ep09~t20~163 | A third fire, with two seats. | 640,360,900
+10 | L | ep10~b~018 | Back to back, in the game now
+10 | 1 | ep10~b~004 | A trail of arrows, and signs of a struggle. | 640,360,800
+10 | 2 | ep10~b~008 | Something has somebody surrounded. | 500,300,860
+10 | 3 | ep10~b~015 | He runs in. | 640,360,800
+10 | 4 | ep10-b-D5 | Arrows, pushed back into his hand. | 640,360,800
+10 | 5 | ep10~b~026 | Bigger than any night fight so far. | 640,360,800
+10 | 6 | ep10~b~034 | They both live. | 640,360,800
+11 | L | ep10~c~052 | The cliff village, in the game now
+11 | 1 | ep10~c~018 | Up the miners' hand-holds, together. | 640,360,900
+11 | 2 | ep10~c~031 | Goats in impossible places. | 560,400,960
+11 | 3 | ep10~c~040 | The cliff village.
+11 | 4 | ep10~c~056 | They shift along the log to make room.
+11 | 5 | ep10~c~080 | His first sleep since Grandma. | 640,360,900
+11 | 6 | ep10~c~087 | Morning. The Ranger's still up.
+12 | L | ep12~a5~007 | The old war road, in the game now
+12 | 1 | ep12~a1~014 | Morning on the cliffs.
+12 | 2 | ep12~a3~016 | Into the black, door by door.
+12 | 3 | ep12~a4~026 | He leads people out by lamplight. | 640,360,900
+12 | 4 | ep12~a5~045 | A grave with fireflies round it. | 640,360,900
+12 | 5 | ep12~a6~011 | The fight at the pass. | 640,360,900
+12 | 6 | ep12~a6~026 | Sealed. The fireflies go out. | 640,360,900
+13 | 1 | ep13~b1~061 | The other way in, by lamplight. | 640,360,900
+13 | 2 | ep13~b2~043 | They pull the boards off together.
+13 | 3 | mine/plant/35-aim-4 | You are the Ranger: fire at what you hear.
+13 | 4 | mine/bell-18-with-masks | The great bell. Its toll draws the hall.
+13 | 5 | mine/boss/22-heard-late | The hanging one hears you.
+13 | 6 | mine/boss/40-scene-72 | Daylight, and the fireflies come back.
+14 | 1 | ep14~g1~009 | The gate, all lit.
+14 | 2 | ep14~g1~024 | The town welcomes travellers.
+14 | 3 | ep14~g2~022 | He's handed the taper, lamp by lamp.
+14 | 4 | ep14-g2-g2n01 | One lamp is packed solid with moths.
+14 | 5 | ep14~h1~009 | The show in the square.
+14 | 6 | ep14-h1-h1f03 | The legend of the old fire masters. | 600,290,960
+15 | 1 | ep15~h2~018 | The town by day.
+15 | 2 | ep15~h2~030 | The Ranger stops at the old notice.
+15 | 3 | ep15~k3~051 | The square, before the wind.
+15 | 4 | ep15-k3-m304 | A gust puts out every lamp.
+15 | 5 | ep15~wind~007 | Relighting between gusts. | 640,360,800
+15 | 6 | ep15~wind~047 | Each lamp sends somebody home. | 640,360,900
+16 | L | ep16-h3-h3h02 | Festival night, in the game now
+16 | 1 | ep16~h3~010 | Festival night, the stalls out.
+16 | 2 | ep16~i1~007 | Everyone round the great lamp.
+16 | 3 | ep16~i1~028 | It lights with a bang. The Ranger's gone.
+16 | 4 | ep16~i2~011 | Looking for him in the dark. | 640,360,800
+16 | 5 | ep16~i2~025 | Away from the lights. | 640,360,800
+16 | 6 | ep16-i2-i2z | He turns his own lamp down, and sits. | 560,400,800
+17 | 1 | ep17~t1~054 | Three carvings behind the ivy.
+17 | 2 | ep17~t1b~011 | The lamp's mark over the star on the far roof.
+17 | 3 | shrine/thunder-10-rain | The thunderhead rains.
+17 | 4 | shrine/witch-23-burn-2 | The witch burns a room clean.
+17 | 5 | shrine/veil-13-push | Only she can cross.
+17 | 6 | shrine/king-44-scene-28 | The king's flame turns blue again.
+18 | L | ep18~t2~007 | The three of them, in the game now
+18 | 1 | ep18~t2~023 | She walks back into town.
+18 | 2 | ep18-t2b-d1_09 | The bun cart turns its back.
+18 | 3 | ep18~t2c~016 | A small burnt hand on one door.
+18 | 4 | ep18~t2c~035 | Two heads together as she goes by.
+18 | 5 | ep18~t2d~024 | The travellers' room is suddenly full. | 640,380,960
+18 | 6 | ep18~t2d~042 | The street's lamps go out, one by one. | 640,360,900
+19 | L | ep19~t3b~046 | The road underneath, in the game now
+19 | 1 | ep19-t3a-h2_00 | The hatch at her mother's house. | 640,360,900
+19 | 2 | ep19~t3b~027 | Down in the cellar. | 520,360,900
+19 | 3 | ep19~t3c~033 | Bowls light as he passes.
+19 | 4 | ep19~t3d~022 | The smugglers' market.
+19 | 5 | ep19-t3d-k1_19 | The maker finds their own line on the lamp.
+19 | 6 | ep19~t3d~062 | Somebody warms the witch's hands.
+20 | 1 | ep20~name~013 | A name off the washing line.
+20 | 2 | ep20~a1~007 | A gap in the line.
+20 | 3 | ep20~a1~026 | Passing crates along.
+20 | 4 | ep20-a2-p_101 | The whole pier, before supper.
+20 | 5 | ep20-a2-p_103 | Supper. A bowl is put in his hands.
+20 | 6 | ep20-a2-p_123 | Lamps at dusk.
+21 | 1 | ep21~rocks~015 | He leans at the front with his lamp.
+21 | 2 | ep21~rocks~028 | People on the rocks light the way out.
+21 | 3 | ep21~rocks~054 | The boat goes where the light goes.
+21 | 4 | ep21~rocks~071 | The last of them, then open water.
+21 | 5 | ep21-a5-e_106 | The leaflet: over there, they know about this.
+21 | 6 | ep21~a6~009 | Three backs at the rail. One light stays on.

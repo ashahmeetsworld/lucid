@@ -1,0 +1,18 @@
+#### t2
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 18 · Back in town (past the shrine)'); await wait(800); await shot('b0');
+await walk(4392,300,{r:8,max:20000}); await walk(4410,700,{r:8,max:30000,until:'s18_()>0',onConvo:'drain'}); await S.film('b3_',{every:1500,max:45000,until:'s18_()===1&&!cut'}); await T('kid');
+S.err();
+#### t2b
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 18 · The bun cart'); await shot('d0'); L(await use('['+[4446,764]+']','to buy three buns')); await S.film('d1_',{every:1300,max:30000,until:'s18_()===2&&!cut'}); await T('cart');
+for(let i=0;i<2;i++){L(await use('(()=>{const w=W7();return [w.x-14,w.y+8]})()','to give her yours')); if(!i){await wait(300);await shot('d2');} await S.film('d3_'+i,{every:1700,max:30000,until:'s18_()===3&&!cut'}); await T('offer'+i);}
+S.err();
+#### t2c
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 18 · The house on Main Street'); await walk(4462,940,{r:8,max:15000}); await wait(1500); await shot('e1'); await T('x'); L(await use('[4562,992]','to look')); await S.film('e2_',{every:1500,max:52000,until:'s18_()===4&&!cut'}); await T('door');
+S.err();
+#### t2d
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 18 · No room'); await walk(4050,1118,{r:8,max:20000,until:'!!cut'}); await S.film('g1_',{every:1500,max:52000,until:'s19_()===0&&!!r7done&&!cut'.replace('r7done','S17().r7.done18')}); await T('inn');
+S.err();

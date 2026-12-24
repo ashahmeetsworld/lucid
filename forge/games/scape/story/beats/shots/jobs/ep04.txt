@@ -1,0 +1,15 @@
+#### start
+await S.jumpT('Ep 4 · The cracks'); await wait(800);
+#### haven
+L('gate', await walk(919,2905,{r:8,max:12000}), await st()); await drain(); L(await walk(919,2795,{r:4,max:12000})); await hold('ArrowUp',1200); await wait(900);
+for (const [n,x,y] of [['sitter',146,316],['sweeper',362,296],['vendor',518,340]]) { L(n, await walk(x,y,{r:3,max:25000}), await E('JSON.stringify(havenNear()&&havenNear().n&&havenNear().n.id)')); await press('Enter',400); await wait(300); await drain(); await wait(1200); await drain(); }
+await wait(1500); await drain(); L(await st(), await E('JSON.stringify(e37())'), await E('CAT.x|0')); await S.snap('/tmp/beatshots/f3.json'); L(S.T(), errs.join('|'));
+#### f4
+await S.res('/tmp/beatshots/f3.json');
+for (let k=0;k<9 && +(await E('e37().koi'))<3;k++) { const i=k%3; if (+(await E('e37().fish['+i+']'))) continue; await walk([284,358,322][i],[326,322,356][i],{r:5,max:9000}); await press('Enter',300); await walk(384,370,{r:5,max:9000}); await press('Enter',300); await drain(); L(await E('e37().koi')); }
+if (+(await E('e37().koi'))<3) L('STOPPED: koi missing');
+await walk(622,336,{r:6,max:15000}); await hold('ArrowRight',900); await wait(700); L(await st());
+await walk(1720,2500,{r:8,max:25000}); await walk(1731,2388,{r:6,max:12000}); await walk(1625,2380,{r:6,max:12000}); await walk(1690,2358,{r:6,max:12000}); L(await st()); await press('Enter',400); await drain(); await wait(400); await drain(); L(await st()); await S.snap('/tmp/beatshots/f4z.json'); L(S.T(), errs.join('|'));
+#### y1
+await S.res('/tmp/beatshots/f4z.json'); await E('__scape.setScene("haven",430,350,0);0'); await wait(500); await shot('y-sq.jpg'); await E('__scape.setScene("haven",320,560,0);0'); await wait(300); await hold('ArrowDown',900); await wait(900);
+await walk(900,2905,{r:6,max:15000,until:'!!cut'}); await wait(1700); await shot('y-f0.jpg'); await wait(700); await shot('y-f1.jpg'); await wait(700); await shot('y-f2.jpg'); await wait(1700); await shot('y-f3.jpg'); await wait(1500); await drain(); await wait(500); await drain(); L(await st(), await E('e37().done4')); await S.snap('/tmp/beatshots/s5z.json'); L(S.T(), errs.join('|'));
