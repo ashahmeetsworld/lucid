@@ -694,3 +694,10 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - In Dungeon Mode and in the mine in the story, after room 1. The Ranger now has his wrapped eye and full colour in every dungeon room. Reviewer finish 6, potential 8.5 on both reviews; the last fixes are not re-scored.
 - Real keys: each dungeon played in one run from its entrance to the way out, no script errors, 60 frames a second. Every room opened again in both places. Sound not checked by ear.
 - DRAFT for him: how the Ranger's Q plays, start to finish.
+
+## 24 Dec 2026, 6:08pm AEDT · Scape · LIGHT THEME captured (his "ALL OF THIS SPOT ON")
+- Light is Scape's spine: the lamp, the runes, the country of darkness, and hanging the lamp up to go into the dark. Each crew member has a light: boy = lamp, Ranger = none/fireflies, witch = fire, hustler = city lights, Breaker = car lights (his). Mender = ember and Trickster = wisp are DRAFT. File: forge/games/scape/vision/light-theme-v1.0.md.
+- For the A·M·W OS (his words, 24 Dec 2026: "ALL OF THIS SPOT ON...PLEASE CAPTURE IT AND KEEP AMW OS IN THE LOOP"):
+  - Light is a house-wide theme across the Zeitgeist, A·M·W, the Lucid light artefact and enlightenment.
+  - Scape and Fatal Frenzy are mirrors. In Fatal Frenzy, light is power (a dark city with psychic neon). In Scape, light is comfort you eventually let go of. Same house theme, opposite meaning, so the games are siblings, not copies.
+  - Please carry this into Lucid/IP thinking and let the Fatal Frenzy project know.
