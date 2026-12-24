@@ -8,16 +8,17 @@
 # Keep the hidden layer OUT of titles, lines and webs. It lives only in HIDDEN_OVERVIEW (overview page, marked internal).
 
 TITLE = "Scape · Story beats"
-VERSION = "v0.18.3"
+VERSION = "v0.19"
 DATE = "24 Dec 2026"
-BUILT_NOTE = "Act 1 is built as a season in 8 milestones, and all 8 are playable. The final playthrough pass is done, and the whole season now plays in demo v0.32. Episode pages show the build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31."
+BUILT_NOTE = "All 21 episodes of Act 1 play through in the live game, v0.49. The pictures on their pages come from that build. The old build at the back shows v0.29 to v0.32."
 
-AS_OF = "Current to 24 Dec, 4:03am, and with the live build to v0.47: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
+AS_OF = "Current to 24 Dec, 6:08pm, and with the live build to v0.49: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
 
 CHANGES = [
-    ("Two bosses picked", "The hanging one is the mine's boss. The thunderhead is the shrine's first mini-boss, for now. Each has its own page."),
-    ("Four dungeon rooms, as built", "The great bell, the thunderhead, the hanging one and meeting the witch, with pictures from the live game. All draft."),
-    ("Episodes 4 to 21, as built", "What the live build did where a page was open. All draft, for Ashah to judge in play."),
+    ("Every episode, in the live game", "All 21 episodes of Act 1 now have a page of six pictures in play order, all from the live game, v0.49. After each round, only the ones that changed get swapped."),
+    ("Each with their own light", "A new page on light, the spine of the whole game, and each of the crew's own light."),
+    ("The skeleton king, as built", "How the shrine ends, with pictures from the live game. Draft."),
+    ("The broken crossing, as built", "The Ranger's moment in the mine, and the first time you play as him. Draft."),
     ("Act 1, re-shaped", "Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back."),
     ("Dungeon 2 is the mine", "The old dark is gone. New pages: the place, its three key rooms, why it matters."),
     ("Dungeon 3 is the golden shrine", "Two halves, her burn-clean loop, and the king who makes the stench."),
@@ -509,6 +510,14 @@ SEASON = [
     (21, "Across Anyway", "finale", 8, "A ferry hand steered by a light inland. Her lamp, lit on the bow. The land goes under the horizon. End of Act 1."),
 ]
 # (n, name, what arrives, state)  state: playable / next / waiting
+# the live game's pictures: shots/picks.txt is the one list (episode, place, frame, caption); shots/place.py makes the files
+import os as _os
+LIVE_BUILD = "v0.49"
+LIVE = {}
+for _l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "shots", "picks.txt")):
+    if _l.strip() and _l[0] != "#":
+        _r = [x.strip() for x in _l.split("|")]; LIVE.setdefault(int(_r[0]), {})[_r[1]] = (f"lv_e{int(_r[0]):02d}_{_r[1]}", _r[3])
+def live6(n): return [LIVE[n][str(i)] for i in range(1, 7)]
 MILESTONES = [
     (1, "The ranch", "day 3 with the dog, the slip at the dam, the fence", "playable"),
     (2, "Alone", "Visiting Hour, the Tree on the Line, the Night Bus", "playable"),
@@ -522,25 +531,20 @@ MILESTONES = [
 SEASON_NOTE = "The whole Act 1 season is built and has had its final pass: all 21 episodes play in demo v0.32."
 # episodes in depth, as played in the build. shots: (image key, caption)
 EP_DEEP = [
-  dict(n=1, title="Three days at the ranch", sub="Days 1 and 2 of the three · pilot", kind="pilot", demo="v0.27",
-       shots=[("e1_chores", "Day 1. Grandma's already out in the yard."), ("e1_rooster", "He puffs up. Everything slows. Shift, to dodge."),
-              ("e1_bus", "The bus woman and her town names."), ("e1_dusk", "Late in the day. Something on the wind."),
-              ("e1_gate", "Day 2. Eggs to the haven."), ("e1_grocer", "Inside the wall: the baker.")],
+  dict(n=1, title="Three days at the ranch", sub="Days 1 and 2 of the three · pilot", kind="pilot", demo=LIVE_BUILD,
+       shots=live6(1),
        beats=["He wakes; Grandma's in the yard. The gate waits till he's seen her.", "Chores: hens, the crate lid (three quick hits), the stump (a held hit). Grandma names what's left, with a small glint on it.",
               "The rooster won't eat. He puffs up and scrapes the dirt; the world slows, Shift shows: dodge in time. Miss, and he'll come again.",
               "The jam next door, past the empty farm. The bus woman stops hard on the bridge.", "Walking home the dog goes stiff. A violet light. Then supper.",
               "Day 2: eggs down the stair to the haven. On the way home the light again. The dog bolts after it."],
        plants="The light, the empty farm, the bus woman's towns, the haven's wall: all come back."),
-  dict(n=2, title="The spirit wood", sub="Day 2, late · dungeon", kind="dungeon", demo="v0.27",
-       shots=[("e2_chase", "After the dog, up the cliff path."), ("e2_stone", "The stones. He finds the dog there."),
-              ("e2_wood", "Below: the spirit wood. Read it, then hit it."), ("e2_home", "Home late. Grandma by the fire.")],
+  dict(n=2, title="The spirit wood", sub="Day 2, late · dungeon", kind="dungeon", demo=LIVE_BUILD,
+       shots=live6(2),
        beats=["He chases the dog to a ring of forgotten stones. Nobody warned him; nobody talks about them.", "A hand on the big stone, held. The mark breaks, almost by accident.",
               "Down into the spirit wood. The dog is too scared to follow him in. Spirits swing at him and he learns to wait for the opening.", "Spirits guard, then open: read it, then hit it. It goes quiet. Home late, the dog to the fire."],
        plants="Something got out. Down there the dog was too scared to fight."),
-  dict(n=3, title="When things get crazy", sub="Day 3 · home", kind="home", demo="v0.28",
-       shots=[("e3_morning", "No errands today. But there's her bucket."), ("e3_magpie", "On the way west he stops at the wreck. A magpie in the steering wheel."),
-              ("e3_roll", "Her bucket. And he's found something dead to roll in."), ("e3_q", "Too many. The water goes flat. Q."),
-              ("e3_down", "He went straight at it. He didn't slow down."), ("e3_yard", "A small mound by the kennel.")],
+  dict(n=3, title="When things get crazy", sub="Day 3 · home", kind="home", demo=LIVE_BUILD,
+       shots=live6(3),
        beats=["No errands today. Take him out. And her good bucket's in the empty farm's shed: their girl borrowed it nineteen years ago.", "He sits at the low gate till you come, then leads you west. At the first wreck he stops: a magpie has built in the steering wheel, lined with bus tickets.",
               "The shed: dust, a calendar nobody wrote on, her bucket. Behind you he rolls in something dead, delighted. Home: the stink of him, your grandfather's dog at shearing, the porch all afternoon.", "Light's going gold. A swim at the dam before tea. The light holds at the edge of dusk until you get there.",
               "The pack in the reeds, the alert, the waves. Too many. The water goes flat and something under it comes up. Q: the dream slip, forced on, won't let go. When it runs dry the big one is there. The dog gets there first.", "You finish alone. You go to him. You carry him home. The house is empty. He takes one thing from home."],
@@ -644,7 +648,7 @@ EP_DEEP = [
 
 # v0.10: pages the final pass changed say v0.32. Episodes 1-3 are Milestone 1 (demo v0.28), 4-12 Milestones 2-4 (demo v0.29), 13-16 Milestones 5-6 (demo v0.30), 17-21 Milestones 7-8 (demo v0.31)
 for _e in EP_DEEP:
-    if _e["n"] <= 3: _e["demo"] = "v0.28"
+    if _e["n"] <= 3: _e["demo"] = LIVE_BUILD
 
 # ---------------------------------------------------------------- v0.10: the final pass (qa/final-v0.31: season-run, season-story, world-sweep, m1-regression; fix-r1, fix-r2)
 FINAL_CHECKS = [

@@ -69,7 +69,7 @@ EP17 = {
 for d in EP_DEEP:
     if d["n"] in EP17:
         caps, beats, plants = EP17[d["n"]]
-        d["shots"] = [(k, caps[i]) for i, (k, _) in enumerate(d["shots"])]
+        if d["n"] > 3: d["shots"] = [(k, caps[i]) for i, (k, _) in enumerate(d["shots"])]
         d["beats"] = beats; d["plants"] = plants
 # season table: one short line per episode
 TURN17 = {1: "Three slow days. A light at dusk.", 2: "The stones break. Something gets out.", 3: "The dam. The dog dies. The house is empty.",

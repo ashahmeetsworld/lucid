@@ -6,8 +6,12 @@ def tri18(t, small=False):
     return f'<div class="zmean tri18"><span>WHAT IT MEANS · NEVER SAID IN THE GAME</span>{rows}</div>'
 def _what(xs): return '<div class="wh18">' + "".join(f'<div class="zb{"" if v else " dft"}">{E(x)}{"" if v else _st(v)}</div>' for x, v in xs) + '</div>'
 ZN = {z["id"]: z for z in ZONES}
+def live18(n, t):   # six moments from the live game, in play order, in the same boxes as episodes 1 to 3
+    b = "".join(f'<div class="shotw fr-cream"><img src="{_im(k)}"/><div class="cap">{E(c)}</div></div>' for k, c in live6(n))
+    page(f'''<div class="eph"><span class="rn">E{n:02d}</span><div><div class="rnm">{E(t.upper())}</div><div class="rw">In play order · {bchip("yes")} live game {LIVE_BUILD}</div></div></div><div class="epg lv18">{b}</div>''', f"Act 1 · E{n:02d} · {t}, in the game", cls="epp")
 def ep18(e):
     n, z, t, line, pic, cap, tri, what, op = e
+    if "L" in LIVE[n]: pic, cap = LIVE[n]["L"]
     page(f'<div class="zimg ep18i"><img src="{_im(pic)}"/><div class="zcap">{E(cap)}</div></div><div class="ztxt ep18t"><div class="zk">EPISODE {n} · {E(ZN[z]["n"].upper())}</div><h2 class="zt zt18">{E(t)}</h2><p class="zl">{E(line)}</p>{tri18(tri)}{_what(what)}{_open(op)}</div>', f"Act 1 · E{n:02d} · {t}", cls="z z18")
 def zone18(zid, pics, beats, op=()):
     z = ZN[zid]
@@ -17,6 +21,11 @@ def zone18(zid, pics, beats, op=()):
 # the season
 cards = "".join(f'<div class="zc zc18"><img src="{_im(z["pic"])}"/><div class="zch">{E(z["n"])}</div><div class="zcl"><b>Episodes {z["eps"]}</b><br>{E(z["feel"])}</div></div>' for z in ZONES)
 page(f'<h2 class="pt">ACT 1 · THE WORLD GETTING BIGGER</h2><div class="z3 z5">{cards}</div><p class="zf18">Low valley, dark cliffs, a town of light, then the sea.</p><p class="zf18 sub">Twenty-one episodes. Each is its own small story, and every country gets a few.</p>', "Act 1 · the season", cls="z z18")
+# the light theme (Ashah, 24 Dec 6:08pm): forge/games/scape/vision/light-theme-v1.0.md
+def _lt(p, who, light, k): return f'<div class="lt18">{p}<b>{E(who)}</b><span>{E(light)}</span>{_st(k)}</div>'
+_pt = lambda k: f'<img class="pxl" src="img/{CREWIMG[k]}"/>'
+page(f'''<h2 class="pt">EACH WITH THEIR OWN LIGHT</h2><div class="lt18w">{_lt('<img class="pxl" src="img/m_boy0.png"/>', "The boy", "Lamp light", 1)}{_lt(_pt("ranger"), "The Ranger", "No light, or fireflies", 1)}{_lt(_pt("witch"), "The witch", "Fire light", 1)}{_lt(_pt("hustler"), "The hustler", "City lights", 1)}{_lt(_pt("mender"), "The Mender", "An ember", 0)}{_lt(_pt("breaker"), "The Breaker", "Car lights", 1)}{_lt(_pt("trickster"), "The Trickster", "A will-o'-wisp", 0)}</div>
+<div class="lt18b">{_beats(["He takes the lamp, follows its light to the runes, and crosses the country of darkness.", "Each of the crew shows him another way to handle the dark.", "Then he has to hang the lamp up to go into the dark. He goes in with none of them."])}</div><p class="zf18">Light is a comfort you eventually let go of.</p>''', "Whole game · the light", cls="z z18")
 def _c(z):
     if z["id"] == "ranch": r = [(1, "Three days at the ranch"), (2, "The spirit wood"), (3, "When things get crazy")]
     else: r = [(e[0], e[2]) for e in EPS if e[1] == z["id"]]
@@ -55,9 +64,9 @@ page(f'''<h2 class="pt">HAVEN 1 · DRAFTS TO JUDGE IN PLAY</h2><div class="se18w
 # cliff country
 zone18("cliff", [], ["For the boy it's grief. He's down and out. Nothing here is a bummer for its own sake.", "Arrows, a figure on a cliff, and more and more fireflies: he's less alone the higher he goes.", "Two dangers out here: the spirits he let loose, and what spills from the mine.", "The mine runs from this shadow side to the sunset side. Kindlewick is the light at its end.", "Goats and jokes only come once the Ranger's with him."])
 trio18("Act 1 · the first sleep", "HIS FIRST SLEEP SINCE GRANDMA", [
-    (pic18("c_fire"), "A spot by the fire", "The cliff folk give him a place outside. Press Enter and he lies down."),
+    (pic18("lv_e11_5"), "A spot by the fire", "The cliff folk give him a place outside. Press Enter and he lies down."),
     (stage18(["m_ranger0"], "f2", 8), "The Ranger stays up", "He sits. He keeps looking round, the way he always does. Fade to black."),
-    (pic18("poplar"), "Morning", "The Ranger is still up. He never slept. That's the whole scene.")],
+    (pic18("lv_e11_6"), "Morning", "The Ranger is still up. He never slept. That's the whole scene.")],
     "Three nights asleep at the ranch, then none, then this. Much later, the Ranger finally sleeps.")
 # Kindlewick
 zone18("kindlewick", [], ["Fireflies on the cliffs, moths here. You're one of them.", "It welcomes you. The opposite of the first haven, and it stays that way.", "Devoted, not villains. They love the light so much they emptied the mountain for it.", "Keep the town as it's built. Reorganise it, don't redraw it.", "The Ranger and the witch bond over Kindlewick, and make it light for each other. The boy sits in the middle."])
@@ -79,6 +88,6 @@ trio18("Act 1 · the lamp", "THE LAMP · START TO FINISH", [
 # the port
 zone18("port", ["p_cove"], ["Nobody's from here, so there are no old wounds for the rot to pour into.", "Salt of the earth: humble people helping each other. Salt in the air is a quiet extra. Nobody mentions it.", "Only this port is safe. Others aren't.", "The boy is pulled both ways. What he let out is what tips him onto the boat."])
 for e in EPS:
-    if e[1] in DONE18: ep18(e)
+    if e[1] in DONE18: ep18(e); live18(e[0], e[2])
 page(f'''<img class="cov-bg" src="img/map_v21.jpg"/><div class="cov-shade"></div><div class="zopen"><div class="zk">THE OLD BUILD · EPISODES 4 TO 21</div><h1 class="zh1">What the new<br>Act 1 replaces</h1>
 <p class="zl">These still play in the live game until the new ones ship. Kept so anything worth saving can come across. Never build from these pages.</p></div>''', "Old build", cls="z")

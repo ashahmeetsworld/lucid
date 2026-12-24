@@ -12,5 +12,5 @@ python3 make_md.py
 python3 check_words.py
 NODE_PATH="${NODE_PATH:-$(npm root -g)}" node render.js all
 python3 contact.py
-# publish next to src-v0.17 (the beats folder)
+# publish next to src-v0.18 (the beats folder). Pictures of the live game: ../shots/README.md
 echo built

@@ -1,0 +1,20 @@
+#### t3a
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · The way under'); await walk(4330,1118,{r:8,max:15000}); await shot('h0'); await walk(4453,1010,{r:8,max:15000}); await walk(4500,966,{r:6,max:12000}); await shot('h1'); L(await use('[4508,966]','to try it')); await S.film('h2_',{every:1500,max:34000,until:'s19_()===2&&!cut&&!convo'}); await T('hatch'); L(await use('[4508,966]','to go down')); await wait(1500); await S.film('h3_',{every:1500,max:6000}); await T('down');
+S.err();
+#### t3b
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · The cellar'); L(await use('[226,176]','to look')); await S.film('i1_',{every:2000,max:9000}); L(await use('[166,126]','to look')); await S.film('i2_',{every:2000,max:9000}); L(await use('[300,128]','to knock')); await wait(600); await walk(340,130,{r:6}); await shot('i3'); L(await use('[354,126]','to try it')); await S.film('i4_',{every:1200,max:25000}); await T('cask'); L(await use('[354,126]','to go through')); await wait(1600); await shot('i5'); await T('thru');
+S.err();
+#### t3c
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · The road underneath'); for (const x of [240,500,760]) { await walk(x,160,{r:8,max:15000}); await shot('j'+x); await drain(); } await walk(1000,168,{r:8,max:15000,until:'!!cut'}); await S.film('j2_',{every:1300,max:12000}); await T('lit'); await walk(1064,168,{r:4,max:9000,until:'scene==="hollow7"'}); await wait(1500); await shot('j3'); await T('to');
+S.err();
+#### t3d
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · Who made it'); await walk(268,186,{r:4,max:15000,until:'!!cut'}); await S.film('k1_',{every:1700,max:80000,until:'s19_()===7&&!cut&&!convo'}); await T('maker');
+S.err();
+#### t3e
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · The way to the sea'); await walk(700,190,{r:4,max:15000,until:'!!cut'}); await S.film('l1_',{every:1700,max:25000}); await T('sea'); for (const id of ['maker7','nan7','tea7','oar7','rope7','net7','kid7b']) { const r = await use('[F6.'+id+'.x,F6.'+id+'.y+'+(id==='maker7'?44:14)+']','to talk'); await drain(); L(id, r); } await walk(20,178,{r:4,max:25000,until:'scene==="road7"'}); await wait(900); await T('road'); await walk(90,128,{r:6,max:20000}); L(await use('[90,126]','to go back up')); await wait(1500); await T('cellar'); L(await use('[140,126]','to go up')); await wait(1800); await shot('l2'); await T('up');
+S.err();

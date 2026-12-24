@@ -1,0 +1,28 @@
+#### start
+await S.jumpT('Ep 3 · Day 3 · morning'); await wait(800);
+#### am
+L(await S.door("d.to===\"out\"")); L('gran am', await S.gran('story.d3am')); await drain(); L(await st());
+L('lamp', await use('LAMP1.spot', 'to take the lamp')); L(S.T(), await S.door('d.side==="n"')); L(S.T(), await st());
+await walk(817, 2950, {r: 14, until: '(interactNear()||{}).label==="to talk" && Math.hypot(hero.x-grocer.x,hero.y-grocer.y)<24'}); await press('Enter', 500); await shot('n3groc.jpg'); await drain(); L(S.T(), await st(), await E('JSON.stringify([...items])'));
+L('home', await S.door('d.to==="out" && d.side==="s"')); L(S.T(), await st()); L('gran wick', await S.gran('S17().wick')); L(S.T(), await st());
+#### n3b
+if (await E("scene")==="out") L(S.T(), await S.door("d.side===\"w\"")); L(await st());
+await walk(874, 3690, {r: 12, until: 'Math.hypot(hero.x-889,(hero.y-3653)*1.25)<28'}); await walk(886, 3672, {r: 5, max: 8000}); await press('Enter', 600); await drain(); L('magpie', await E('D3C.magpie'));
+for (let k = 0; k < 4 && await E('story.d3s31') === 1; k++) { await walk(338, 3640, {r: 8}); await press('Enter', 500); await drain(); } L(S.T(), 'shed', await E('story.d3s31')); await wait(3000);
+L(S.T(), await S.door('d.side==="e" && d.to==="out"')); L('gran', await S.gran('story.d3talk||cut')); await wait(9000); await drain(); L(S.T(), await st());
+#### dam
+await S.jumpT('Ep 3 · Day 3 · the dam'); await wait(800);
+#### n3c
+L(S.T(), await S.door('d.side==="n"')); await walk(1715, 3373, {r: 14, until: 'DAM27.ready'}); L(S.T(), 'dam', await st()); await walk(1700, 3390, {r: 10, max: 9000});
+for (let i = 0; i < 160 && await E('scene') !== 'ambush'; i++) { await wait(400); await drain(); if (i % 40 === 30) { L('waiting', await st(), await E('ambArena(hero.x,hero.y)')); await walk(await E('AMB.x|0'), await E('AMB.y|0'), {r: 20, max: 5000}); } } L(S.T(), 'fight', await st()); await shot('n3fight.jpg');
+#### n3d
+for (let i = 0; i < 480 && await E('SLIP30.dam') !== 1 && !(await E('amb.alone')); i++) { await p.keyboard.press('Space'); await wait(260); await drain(); } L(S.T(), 'slip prompt', await E('SLIP30.dam')); await press('q', 600);
+for (let i = 0; i < 80 && !(await E('amb.alone && !cut')); i++) await wait(500); L(S.T(), 'alone', await st()); await shot('n3alone.jpg');
+#### n3e
+for (let i = 0; i < 200 && await E('scene') === 'ambush'; i++) { await p.keyboard.press('Space'); await wait(300); await drain(); if (i > 12 && i % 8 === 0) { await E('for (const q of spirits) { q.state = \"calm\"; q.calmT = .7; q.steps = 0; }0'); } if (i % 40 === 39) L('   alone', await E('JSON.stringify([amb.alone,amb.at|0,hearts,spirits.length])')); } await wait(2500); L('to him', await use('[dogC.x+14,dogC.y]', 'to go to him')); await drain(); await wait(5000); await shot('n3carry0.jpg'); await drain(); L(S.T(), 'carry', await st(), await E('CARRY.on')); await shot('n3carry.jpg');
+L(S.T(), await S.door('d.to==="out" && d.side==="s"')); await wait(9000); await drain(); L(S.T(), await st()); await shot('n3grave.jpg');
+#### n3f
+L(S.T(), await S.door('d.to==="house"')); await wait(1500); await drain(); L(S.T(), await st()); L('bed', await use('[262,128]', 'to rest')); await wait(15000); await drain(); L(S.T(), await st());
+L('keep', await use('[196,150]', 'to take one thing')); await wait(500); await press('Enter', 600); await drain(); await shot('n3keep.jpg'); L(S.T(), await st(), await E('S17().keep'));
+L(S.T(), await S.door('d.to==="out"')); await shot('n3step.jpg'); L('lamp state', await E('S17().lamp')); L('gate', await S.door0('d.side==="n"'), await S.say(), await E('scene')); L('take', await use('LAMP1.spot', 'to take the lamp')); await wait(700); await shot('n3take.jpg'); await drain(); L(await E('JSON.stringify([S17().lamp,S17().wick,[...items]])'));
+L(S.T(), await S.door('d.side==="n"')); L(S.T(), await st());

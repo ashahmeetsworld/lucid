@@ -1,0 +1,49 @@
+#### e6a
+await S.jumpT('Ep 5 · After dark'); await E('Object.assign(e37(),{run:3,looked:2,dawn:1});hour=6.6;0'); await wait(500);
+L('at gap', await S.door === undefined, await walk(1609,2888,{r:8,max:15000}), await st()); await press('Enter',300); await drain(); await wait(400); L('done5', await E('!!e37().done5'), await st()); await shot('e6_0.jpg');
+await S.snap('/tmp/beatshots/s_ep6.json');
+await p.keyboard.down('ShiftLeft'); L(await walk(1230,2900,{r:10,max:30000,until:'!!X38.ph'}), await st(), await E('X38.ph'));
+await wait(300); await shot('e6_1.jpg'); L(errs);
+#### e6b
+await S.start; const grab = async n => shot(n);
+await drain; for (let i=0;i<6 && await E('!!convo');i++) await press('Enter',250);
+await wait(1800); await shot('e6_2.jpg'); await wait(1900); await shot('e6_3.jpg');
+for (let i=0;i<8 && !(await E('X38.ph==="A"&&!convo'));i++) { await wait(900); if(await E('!!convo')) await press('Enter',300); if(i==3) await shot('e6_4.jpg'); }
+for (let i=0;i<12 && !(await E('X38.ph==="A"&&!convo&&!cut'));i++) { await wait(400); if(await E('!!convo')) await press('Enter',300);}
+L('race', await st(), await E('JSON.stringify([FR38.f,FR38.L,hiveL38])')); await shot('e6_5.jpg');
+await p.keyboard.down('ShiftLeft'); const t0=Date.now();
+for (let k=0;k<3;k++){ L(await walk(...JSON.parse(await E(`JSON.stringify((()=>{const i=[0,1,2].find(i=>!X38.put.includes(i)&&!X38.lost.includes(i)); return i==null?[700,3080]:[HIVE38[i][0],HIVE38[i][1]+8]})())`)),{r:8,max:20000,until:'(()=>{const q=interactNear();return q&&q.label==="to lift it"})()'})); await press('Enter',150); if(k==0) await shot('e6_6.jpg'); L(await E('X38.carry'), await walk(712,3094,{r:8,max:9000,until:'X38.carry<0'}), await E('JSON.stringify([X38.put,X38.lost,FR38.f|0])'), (Date.now()-t0)/1000); }
+await shot('e6_7.jpg'); L(await st());
+#### e6c
+await p.keyboard.up('ShiftLeft'); const adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',220); else await wait(300); if(fn) await fn(i);} return 'NO';};
+L('A end', await adv('r3().s6===1&&!convo',60), await st(), await E('JSON.stringify([r3(),X38.ph])')); await shot('f_1.jpg');
+L('B start', await adv('X38.ph==="B0"',60), await st()); let n=0; L(await adv('X38.ph==="B"&&!convo&&!cut',60, async i=>{ if(i%6==0&&n<3){await shot('f_2'+(n++)+'.jpg');} }), await E('FR38.f'));
+await p.keyboard.down('ShiftLeft'); L(await walk(486,3006,{r:6,max:12000,until:'(()=>{const q=interactNear();return q&&q.label==="to knock"})()'})); for(let k=0;k<3;k++) await press('Enter',400); await shot('f_3.jpg'); L(await adv('!convo',10), await E('JSON.stringify([X38.knock,HEN38,FR38.f])'));
+for(let k=0;k<14 && await E('HEN38.st==="run"');k++){ const [x,y]=JSON.parse(await E('JSON.stringify([HEN38.x,HEN38.y])')); await walk(x,y,{r:5,max:900,until:'(()=>{const q=interactNear();return q&&q.label==="to grab her"})()'}); await press('Enter',60);} L('hen', await E('JSON.stringify([HEN38.st,FR38.f,X38.ph])')); await shot('f_4.jpg'); await p.keyboard.up('ShiftLeft'); L(errs);
+#### e6d
+const adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',220); else await wait(300); if(fn) await fn(i);} return 'NO';};
+let n=0; L(await adv('r3().s6===2&&!convo&&!cut',70, async i=>{ if(await E('X38.tree>0') && n<5 && i%4==0) await shot('g_'+(n++)+'.jpg'); }), await st(), await E('JSON.stringify(r3())')); await shot('g_5.jpg'); L(errs);
+#### e6e
+const adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',220); else await wait(300); if(fn) await fn(i);} return 'NO';};
+await p.keyboard.down('ShiftLeft'); L(await walk(1640,2912,{r:10,max:45000,until:'(()=>{const q=interactNear();return q&&q.label==="to stand on it"})()'}), await st()); await p.keyboard.up('ShiftLeft'); await shot('h_0.jpg');
+for(let i=0;i<20&&(await st()).near!=='to stand on it';i++) await wait(400); L(await st()); await press('Enter',1200); await shot('h_1.jpg'); let n=2;
+L(await adv('X38.ph==="C"',90, async i=>{ if(i%9==5&&n<8) await shot('h_'+(n++)+'.jpg'); }), await st()); await wait(500); await shot('h_8.jpg'); L(await walk(1712,3018,{r:8,max:20000,until:'(()=>{const q=interactNear();return q&&q.label==="to look"})()'}), await st(), await E('JSON.stringify([r3(),X38.ph,FR38.f])')); await shot('h_9.jpg'); L(errs);
+#### e6f
+await p.keyboard.down('ShiftLeft'); await press('Enter',300); L('shoot', await S.adv('!!r3().shoot&&!convo&&!cut',40), await st()); await shot('F_1.jpg'); L(await walk(1528,2940,{r:5,max:12000,until:S.near('to sit a while')}), await st()); await press('Enter',400); L('done6', await S.adv('!!r3().done6&&!cut&&!convo',60), await st()); await wait(3500);
+L(await walk(1486,2968,{r:8,max:9000,until:S.near('to talk')}), await st()); await press('Enter',300); L('s7', await S.adv('r3().s7===1&&!convo',30), await st());
+L(await walk(1640,3352,{r:8,max:40000,until:S.near('to call it')}), await st()); await press('Enter',300); L(await S.adv('!convo',20), await st(), await E('JSON.stringify(r3().sh)')); L(errs);
+#### e7b
+const adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',200); else await wait(300); if(fn) await fn(i);} return 'NO';};
+await p.keyboard.down('ShiftLeft'); const near=l=>`(()=>{const q=interactNear();return q&&(typeof q.label==="function"?q.label():q.label)==="${l}"})()`;
+L(await walk(1990,3616,{r:6,max:30000,until:near('to look')}), await st()); await shot('q_1.jpg'); await press('Enter',300); await adv('!convo',20);
+L(await walk(2024,3640,{r:6,max:30000,until:near('to call it')}), await st()); await press('Enter',300); await adv('!convo',20); L(await st(), await E('JSON.stringify(flock38.map(s=>[s.x|0,s.y|0]))'));
+L(await walk(1052,3362,{r:8,max:60000,until:near('to call it')}), await st()); await shot('q_2.jpg'); await press('Enter',300); await adv('!convo',20);
+L(await walk(1330,3410,{r:8,max:40000,until:'r3().s7===2'}), await st()); await adv('!convo',20); await wait(300); await shot('q_3.jpg'); L(await st(), await E('JSON.stringify(r3())')); await S.snap('/tmp/beatshots/s_ep7c.json'); L(errs);
+#### e7e
+L(await walk(1340,3402,{r:4,max:8000,until:S.near('to push')}), await st()); await press('Enter',300); L(await walk(1180,3260,{r:6,max:20000,until:'!!PK22.cur'}), await st()); await wait(500); await shot('q_4.jpg'); L('fight', await S.fight(25)); await wait(600); L(await st(), await E('JSON.stringify([r3(),cart38()])')); await shot('q_5.jpg');
+const go=async(x,y,u)=>{ if(!(await E('cart38().on'))){ L('cart', await walk(...JSON.parse(await E('JSON.stringify([cart38().x-cart38().face*18,cart38().y+4])')),{r:5,max:12000,until:S.near('to push')})); await press('Enter',250);} return walk(x,y,{r:8,max:40000,until:u}); };
+L(await go(919,2930,'!!PK22.cur||X7.gate'), await st()); await wait(500); await shot('q_6.jpg'); if(await E('!!PK22.cur')) L('fight2', await S.fight(25)); await wait(600); L(await st()); 
+#### e7f
+const go=async(x,y,u)=>{ if(!(await E('cart38().on'))){ L('cart', await walk(...JSON.parse(await E('JSON.stringify([cart38().x-cart38().face*18,cart38().y+4])')),{r:5,max:12000,until:S.near('to push')})); await press('Enter',250);} return walk(x,y,{r:8,max:40000,until:u,onConvo:'stop'}); };
+L(await go(919,2930,'!!X7.gate'), await st()); await shot('q_7.jpg'); L(await S.adv('X7.gate===3&&!convo&&!cut',60)); await shot('q_8.jpg'); L(await walk(919,2882,{r:4,max:9000,until:S.near('to go in')})); await press('Enter',900); await shot('q_9.jpg'); await S.adv('!convo&&!cut',30); L(await st());
+L(await walk(930,2950,{r:4,max:9000,until:S.near('to turn it round')})); await press('Enter',300); await S.adv('X7.gate===0&&!cut&&!convo',30); L(await st(), await E('JSON.stringify([ep7s(),cart38()])')); L(await go(1490,2950,'!!X7.camp'), await st()); await S.adv('ep7s()===4&&!cut&&!convo',40); await wait(500); await shot('q_a.jpg'); L(await st()); await S.snap('/tmp/beatshots/s_ep7d.json'); L(errs.slice(1));

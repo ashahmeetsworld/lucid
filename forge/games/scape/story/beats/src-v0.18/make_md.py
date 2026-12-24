@@ -24,7 +24,7 @@ def web(wb):
     w("")
 
 w(f"# {TITLE} {VERSION}\n\n{DATE} · the text companion to story-beats-{VERSION}.pdf. Both are built from src-v0.18/data.py.\n")
-w("Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call · DRAFT = a proposal, bin it freely · OPEN = his question, with a lean. The whole season plays in demo v0.32 (the final pass). Episode pages say which build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31.\n")
+w("Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call · DRAFT = a proposal, bin it freely · OPEN = his question, with a lean. Act 1 plays through in the live game, v0.49 (the final pass). Episode pages say which build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31.\n")
 w(f"## What's new in {VERSION}\n")
 for a, b in CHANGES: w(f"- **{a}.** {b}")
 w("\n## The whole game\n\n" + SPINE + "\n")
@@ -57,7 +57,10 @@ for z in ZONES:
         if e[1] != z["id"]: continue
         w(f"\n#### E{e[0]:02d} · {e[2]}\n{e[3]}\n"); tri_md(e[6])
         for x, v in e[7]: w(f"- {'' if v else 'DRAFT: '}{x}")
+        w("- In the live game " + LIVE_BUILD + ", in pictures: " + " · ".join(c for _, c in live6(e[0])))
         if e[8]: w("- STILL OPEN: " + " ".join(e[8]))
+w("\n### Light, the spine of the whole game (Ashah, 24 Dec 6:08pm)\nHe takes the lamp, follows its light to the runes, crosses the country of darkness, then has to hang it up to go into the dark. Each of the crew shows him another way to handle the dark, and he goes in with none of them.\n")
+for a_, b_, k_ in (("The boy", "lamp light", 1), ("The Ranger", "no light, or fireflies", 1), ("The witch", "fire light", 1), ("The hustler", "city lights", 1), ("The Breaker", "car lights", 1), ("The Mender", "an ember", 0), ("The Trickster", "a will-o'-wisp", 0)): w(f"- {a_}: {b_} ({'LOCKED' if k_ else 'DRAFT'})")
 w("\n# The old Act 1 build (episodes 4 to 21 are replaced by the section above; never build from these)\n")
 w("\n## Act 1 as a season (21 episodes, 8 milestones)")
 w(SEASON_NOTE + "\n")

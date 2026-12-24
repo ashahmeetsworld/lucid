@@ -11,7 +11,7 @@ def S(x): return [i for i, r in enumerate(RAW) if r[1] == x]
 def ep(n): return S(f"Episode {n} in depth")
 cover = [i for i, r in enumerate(RAW) if r[2] == 'cover']
 order = [cover[0]] + S("Contents") + S("How to read") + S("What's new")
-order += S("Whole game · opener") + S("Whole game · the spine") + S("Whole game · the rot") + S("Whole game · the map") + S("Whole game · every dive") + S("Whole game · every episode")
+order += S("Whole game · opener") + S("Whole game · the spine") + S("Whole game · the light") + S("Whole game · the rot") + S("Whole game · the map") + S("Whole game · every dive") + S("Whole game · every episode")
 NEW_SEASON = S("Act 1 · the season")[-2:]  # v0.18: the re-shaped season; the old season pages are dropped
 order += S("Act 1") + NEW_SEASON + S("Act 1 · who they are")
 def new(n): return [i for i, r in enumerate(RAW) if r[1].startswith(f"Act 1 · E{n:02d} · ")]
@@ -22,12 +22,12 @@ for n in range(4, 9): order += new(n)
 order += S("Act 1 · Cliff country, the country")
 for n in (9, 10): order += new(n)
 order += S("Character · The Ranger") + new(11) + S("Act 1 · the first sleep") + new(12) + new(13)
-order += S("Act 1 · dungeon 2, the mine") + S("Act 1 · dungeon 2, room by room") + S("Act 1 · dungeon 2, what it means") + S("Enemies · the mine's shadows") + S("Enemies · the skull-flames") + S("Act 1 · the great bell, as built") + S("Enemies · the hanging one") + S("Act 1 · the hanging one, as built")
+order += S("Act 1 · dungeon 2, the mine") + S("Act 1 · dungeon 2, room by room") + S("Act 1 · dungeon 2, what it means") + S("Enemies · the mine's shadows") + S("Enemies · the skull-flames") + S("Act 1 · the broken crossing, as built") + S("Act 1 · the great bell, as built") + S("Enemies · the hanging one") + S("Act 1 · the hanging one, as built")
 order += S("Act 1 · Kindlewick country, the country") + S("Act 1 · Kindlewick, three fires")
 for n in (14, 15): order += new(n)
 order += S("Act 1 · Kindlewick, the war notice")
 for n in (16, 17): order += new(n)
-order += S("Character · The witch") + S("Act 1 · dungeon 3, the shrine") + S("Act 1 · dungeon 3, two halves") + S("Act 1 · meeting the witch, as built") + S("Act 1 · dungeon 3, how a room goes") + S("Enemies · the shrine's spirits") + S("Enemies · the thunderhead") + S("Act 1 · the thunderhead, as built") + S("Enemies · the skeleton king")
+order += S("Character · The witch") + S("Act 1 · dungeon 3, the shrine") + S("Act 1 · dungeon 3, two halves") + S("Act 1 · meeting the witch, as built") + S("Act 1 · dungeon 3, how a room goes") + S("Enemies · the shrine's spirits") + S("Enemies · the thunderhead") + S("Act 1 · the thunderhead, as built") + S("Enemies · the skeleton king") + S("Act 1 · the skeleton king, as built")
 for n in (18, 19): order += new(n)
 order += S("Act 1 · the lamp") + S("Act 1 · The port, the country")
 for n in (20, 21): order += new(n)

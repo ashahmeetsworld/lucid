@@ -3,16 +3,16 @@
  "beats_book": {
   "path": "/mnt/project-files/scape/story/beats/",
   "sections": {
-   "d2": "2026-12-24T05:45",
-   "d3": "2026-12-24T05:45",
-   "enemies": "2026-12-24T05:45",
-   "act1": "2026-12-23T17:06",
-   "haven1": "2026-12-23T17:06",
-   "kindlewick": "2026-12-23T17:06",
-   "port": "2026-12-23T17:06",
-   "ranch": "2026-12-23T17:06",
-   "valley": "2026-12-23T17:06",
-   "cliff": "2026-12-23T17:06"
+   "d2": "2026-12-24T07:10",
+   "d3": "2026-12-24T07:10",
+   "enemies": "2026-12-24T07:10",
+   "act1": "2026-12-24T07:10",
+   "haven1": "2026-12-24T07:10",
+   "kindlewick": "2026-12-24T07:10",
+   "port": "2026-12-24T07:10",
+   "ranch": "2026-12-24T07:10",
+   "valley": "2026-12-24T07:10",
+   "cliff": "2026-12-24T07:10"
   }
  },
  "deck": {
@@ -38,7 +38,7 @@
   }
  },
  "_deck_ranch_note": "24 Dec 3:41am AEDT: deck checked for eps 1-3. It only has 'Three acts' and 'Loss: the dog, then Grandma'; no lock since 21 Dec changes them. Verified, not edited.",
- "_beats_book_note": "2026-12-24T05:45 = the live build to v0.47, plus every lock in scape-notes-doc.md up to its 17:02 UTC save, plus the 4:03am yes to the boss phases, has been read against that section and folded in.",
+ "_beats_book_note": "2026-12-24T07:10 = the live build to v0.49, plus the light theme (24 Dec, 6:08pm AEDT), plus every lock in scape-notes-doc.md up to its 17:02 UTC save, plus the 4:03am yes to the boss phases, has been read against that section and folded in.",
  "_r2_note": "valley + haven1 bumped 24 Dec: the newer locks were only the 4:00/4:02am boss picks, nothing for these sections. Eps 4-5 as-built DRAFT lines added to the book data.",
  "_r3_note": "24 Dec 8:06am AEDT: eps 6-8 built from the valley locks to 24 Dec 3:16am. As-built DRAFT lines added to the book data (act1_data.py); the rendered book pages still show v0.18.1.",
  "_beats_cliff_note": "24 Dec AEDT: cliff eps 9-11 as built in beats/as-built-eps-9-11-v0.39.md (DRAFT fills marked); the book pages were current for R4, no newer cliff lock found.",
