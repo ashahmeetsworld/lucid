@@ -339,6 +339,7 @@ def sil(n, step=0, blow=0):                                                   # 
     a[m] = K; a[22:28, 17:25] = K1; a[10:13, 18:27] = K1
     a[19:33, 14:28][m[19:33, 14:28]] = O('slate', 0); a[21:32, 14:18][m[21:32, 14:18]] = O('slate', 1); a[28:30, 14:28][m[28:30, 14:28]] = O('wood', 0); a[31:33, 14:28][m[31:33, 14:28]] = O('slate', 1); a[23:32, 21] = K     # a coat with a belt, open down the front
     a[4:10, 14:28][m[4:10, 14:28]] = O('wood', 1); a[9, 14:28] = O('wood', 0); a[6, 15:24] = O('wood', 2)                                                                                     # the wrap
+    a[10:14, 17:27] = O('dirt', 1); a[13, 17:27] = O('dirt', 0); a[11, 20] = a[11, 24] = K                                                                                                  # a face, in shadow
     a[33:38, 14:28][m[33:38, 14:28]] = O('dirt', 0)
     for i in range(8): y = 18 + int(1.5 * math.sin(i * .8 + blow * 1.9)) + (i > 5); a[y, 14 - i] = O('red', 1); a[y + 1, 14 - i] = O('red', 0)              # scarf ends
     a[17, 15:27] = O('red', 1); a[18, 16:26] = O('red', 0)
