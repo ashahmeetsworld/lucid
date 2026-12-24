@@ -143,18 +143,17 @@ def spears():                                                                 # 
     ell(a, 27, 52, 5.5, 6.5, lambda u, v, x, y: O('iron', 3 if u * u + v * v > .62 else 2) if abs(u) > .22 else O('cloth', 1)); put('spears', a, (16, 57), O('void', 0))
 spears()
 # ---- the way over the mountain: a great stair, cut by hand, worn in the middle, going up until you can't see it. (x 0 = its middle, foot at the bottom)
-def climb():
-    W_, H_ = 214, 246; a = cv(W_, H_); r = np.random.default_rng(12); cx = W_ // 2; mid = lambda y: cx + math.sin((H_ - y) * .016) * 13 * min(1, (H_ - y) / 90)
-    hw = lambda y: 37 + (y / H_) * 13
+def climb(name='climb', W_=214, H_=246, amp=13, hw=lambda y: 37 + (y / 246) * 13, ck=24, tr0=9, ri0=8, gr=5, sd=12, crop=0):
+    a = cv(W_, H_); r = np.random.default_rng(sd); cx = W_ // 2; mid = lambda y: cx + math.sin((H_ - y) * .016 + (sd - 12)) * amp * min(1, (H_ - y) / 90)
     src = open(os.path.join(HERE, '../../v0.39-src/art/land39.py'), encoding='utf-8').read(); ns = {}
     exec('import numpy as np\nfrom pal39 import IDX, show, js, PAL\nW, H = %d, %d\nrng = np.random.default_rng(53)\nX = np.arange(W)\nO = lambda k, n=0: IDX[k] + n\n' % (W_, H_) + src[src.index('def noise'):src.index('X = np.arange(W)')] + '\n' + src[src.index('def boulders'):src.index('\n', src.index('    return', src.index('def boulders')))], ns)
-    d1, gap, U, V, B = ns['boulders'](21, 30, 77); n9 = ns['noise'](W_, H_, 9, 3); n4 = ns['noise'](W_, H_, 4, 5)
+    d1, gap, U, V, B = ns['boulders'](21 if ck > 15 else 15, 30 if ck > 15 else 21, 65 + sd); n9 = ns['noise'](W_, H_, 9, 3); n4 = ns['noise'](W_, H_, 4, 5)
     for y in range(H_ - 5): a[y, int(mid(y) - hw(y)) - 7:int(mid(y) + hw(y)) + 8] = O('rock', 0)
     for y in range(H_ - 6):                                                    # the cheeks: cut rock leaning over the stair, lit on the right-hand side, black on the left
-        m, w = mid(y), hw(y); e = int(24 + n9[y, 0] * 10)
+        m, w = mid(y), hw(y); e = int(ck + n9[y, 0] * 10 * ck / 24)
         for x in range(W_):
             d = abs(x - m) - w
-            if d < 0 or d > e + (n9[y, x] - .5) * 16: continue
+            if d < 0 or d > e + (n9[y, x] - .5) * 16 * ck / 24: continue
             s = -1 if x < m else 1; sh = .5 - V[y, x] * .34 - U[y, x] * .3 + (B[y, x] - .5) * .3 + (n9[y, x] - .5) * .3 + (.16 if s > 0 else -.12) - (.34 if d < 9 else 0); q = int(np.clip(np.digitize(sh, [.16, .34, .54, .76, .98]) + 1, 1, 6))
             if gap[y, x] < .08: q = 0 if gap[y, x] < .04 else 1
             if d < 2: q = 0 if s < 0 else 6 if (y // 5) % 3 else 5
@@ -162,9 +161,9 @@ def climb():
     for q in range(H_ - 5): a[q, int(mid(q) - hw(q)):int(mid(q) + hw(q)) + 1] = O('rock', 1)
     y = H_ - 5; k = 0                                                         # the steps: each is a tread you could stand on, a lit lip, a face, a shadow
     while y > -20:
-        t = max(0, y / H_); tr = int(9 + 5 * t); ri = int(8 + 5 * t); m, w = mid(y), hw(y); j0 = r.integers(-9, 10); joints = sorted(int(m - w + (i + r.random() * .6) * 2 * w / 4) for i in range(5)); br = r.random() < .45; bx = int(m + (r.random() - .5) * w * 1.3)
+        t = max(0, y / H_); tr = int(tr0 + gr * t); ri = int(ri0 + gr * t); m, w = mid(y), hw(y); j0 = r.integers(-9, 10); joints = sorted(int(m - w + (i + r.random() * .6) * 2 * w / 4) for i in range(5)); br = r.random() < .45; bx = int(m + (r.random() - .5) * w * 1.3)
         for x in range(int(m - w), int(m + w) + 1):
-            u = (x - m) / w; dip = int(3.2 * math.exp(-(u / .34) ** 2) + (n9[max(0, min(H_-1, y)), x] - .5) * 2); chip = 4 if br and abs(x - bx) < 5 else 0
+            u = (x - m) / w; dip = int((3.2 if tr0 > 7 else 1.7) * math.exp(-(u / .34) ** 2) + (n9[max(0, min(H_-1, y)), x] - .5) * 2); chip = 4 if br and abs(x - bx) < 5 else 0
             for q in range(ri + tr):
                 Y = y - q + (dip if q >= ri - 1 else 0) + (chip if q >= ri - 1 else 0)
                 if not 0 <= Y < H_: continue
@@ -174,16 +173,81 @@ def climb():
                 elif q == ri: c = O('rock', 6 if abs(u) < .8 else 5)          # the lip
                 elif q == ri + 1: c = O('rock', 5)
                 else:
-                    c = O('rock', 4 if n9[Y, x] > .5 else 3); 
+                    c = O('rock', (4 if n9[Y, x] > .5 else 3) + (tr0 < 8)); 
                     if abs(u) < .42 + (n4[Y, x] - .5) * .3: c = O('dirt', 3 if n4[Y, x] > .5 else 2)                    # where feet went
-                    if q >= ri + tr - 3: c = O('rock', 1)                     # shadow of the step behind
+                    if q >= ri + tr - (3 if tr0 > 8 else 1): c = O('rock', 1)                     # shadow of the step behind
                     if x in joints and q < ri + tr - 2: c = O('rock', 2)
                     if abs(u) > .84 and n4[Y, x] > .45: c = O('grass', 2 if n9[Y, x] > .5 else 3)
                 if abs(u) > .93: c = O('rock', 0) if u < 0 or q < ri else O('rock', 2)
                 a[Y, x] = c
         y -= ri + tr; k += 1
-    a[H_-6:H_, :] = np.where((a[H_-6:H_, :] > 0) & (n4[H_-6:H_, :] > .5), O('grass', 1), a[H_-6:H_, :]); T['climb'] = (a, [cx, H_ - 1])
+    a[H_-6:H_, :] = np.where((a[H_-6:H_, :] > 0) & (n4[H_-6:H_, :] > .5), O('grass', 1), a[H_-6:H_, :]); T[name] = (a, [cx, H_ - 1])
 climb()
+# the stairs between the ledges, cut the same way and just as worn: [name, walking width, height]
+for n, w, h, sd in (('st0', 52, 158, 21), ('st1', 46, 166, 24), ('st2', 46, 178, 29), ('st3', 46, 163, 33), ('st4', 50, 164, 38)): climb(n, w + 56, h, 1.2, (lambda y, w=w: w / 2 + 1), 11, 7, 5, 1, sd)
+def cuts(name, h, sd):                                                        # hand-holds: notches cut into the wall's own rock, rubbed pale and round by eighty years of hands
+    W_ = 58; a = cv(W_, h); ns = {}; src = open(os.path.join(HERE, '../../v0.39-src/art/land39.py'), encoding='utf-8').read()
+    exec('import numpy as np\nW, H = %d, %d\nX = np.arange(W)\n' % (W_, h) + src[src.index('def noise'):src.index('def curve')] + '\n' + src[src.index('def boulders'):src.index('\n', src.index('    return', src.index('def boulders')))], ns)
+    d1, gap, U, V, B = ns['boulders'](19, 30, sd); n9 = ns['noise'](W_, h, 9, sd); n4 = ns['noise'](W_, h, 4, sd + 1); cx = W_ // 2
+    for y in range(h):
+        for x in range(W_):
+            d = abs(x - cx); 
+            if d > 19 + (n9[y, x] - .5) * 16: continue
+            sh = .56 - V[y, x] * .4 - U[y, x] * .32 + (B[y, x] - .5) * .28 + (n9[y, x] - .5) * .34 - (x - cx) * .006; q = int(np.clip(np.digitize(sh, [.18, .36, .56, .78, .98]) + 1, 1, 6))
+            if gap[y, x] < .075: q = 0 if gap[y, x] < .035 else 1
+            if d < 8 + (n4[y, x] - .5) * 5 and q > 1: q = min(6, q + 1)        # the way bodies have gone
+            a[y, x] = O('rock', q)
+    for k, y in enumerate(range(5, h - 8, 13)):
+        s = -1 if k % 2 else 1; hx = cx + s * 9; w = 6 + k * 3 % 2
+        for j in range(9):
+            for i in range(-w - 2, w + 3):
+                e = (i / (w + .5)) ** 2 + ((j - 3) / 4.2) ** 2; X, Y = hx + i, y + j
+                if not 0 <= Y < h: continue
+                if e < 1: a[Y, X] = O('void', 0 if j < 4 else 1) if j < 5 else O('rock', 1)
+                elif e < 1.75: a[Y, X] = O('rock', 6 if j >= 6 else 0 if j < 2 else 1 if i > 0 else 4)
+    for y in range(h - 5, h): a[y] = np.where((a[y] > 0) & (n4[y] > .5), O('grass', 2), a[y])
+    T[name] = (a, [cx, h - 1])
+cuts('cut0', 142, 3); cuts('cut1', 146, 9); cuts('cut2', 92, 14)
+def ledge(name, w, sd):                                                       # a goat's ledge: a lip of turf on a broken shelf of rock
+    r = np.random.default_rng(sd); a = cv(w, 26); jag = np.convolve(r.integers(-3, 4, w + 6), np.ones(5) / 5, 'valid')
+    for x in range(w):
+        u = abs(x / (w - 1) * 2 - 1); t = int(4 + jag[x] + max(0, u - .7) * 12); f = int(9 + jag[(x + 7) % w] * 1.4 - max(0, u - .75) * 8); b = int(24 - u * u * 12 + r.integers(-2, 3))
+        for y in range(t, max(t + 2, b)): a[y, x] = O('grass', 5) if y == t else O('grass', 3 if (x * 3 + y) % 7 else 2) if y < f else O('grass', 6) if y == f else O('grass', 1) if y == f + 1 + (x % 5 < 2) else O('rock', 0 if (x + y // 6 * 5) % 11 == 0 or y >= b - 2 else 4 if y < f + 5 and x < w * .6 else 3 if y < f + 8 else 2)
+    T[name] = (a, [w // 2, 8])
+ledge('led0', 46, 2); ledge('led1', 42, 6)
+def rails():                                                                  # the mine's rails: a dug bed, sleepers with ends to them, iron standing up off the wood
+    import json; P = json.load(open(os.path.join(HERE, '../../v0.40-src/art/deco40.json')))['r40']['rail']; r = np.random.default_rng(4); pts = []
+    for (x0, y0), (x1, y1) in zip(P, P[1:]):
+        n = int(max(math.hypot(x1 - x0, y1 - y0), 1)); pts += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n)]
+    x0, y0 = min(p[0] for p in pts) - 26, min(p[1] for p in pts) - 26; a = cv(int(max(p[0] for p in pts) - x0 + 30), int(max(p[1] for p in pts) - y0 + 30)); N = len(pts)
+    pts = [(np.mean([q[0] for q in pts[max(0, i-9):i+10]]) - x0, np.mean([q[1] for q in pts[max(0, i-9):i+10]]) - y0) for i in range(N)]
+    nrm = lambda i: (lambda dx, dy: (-dy / math.hypot(dx, dy), dx / math.hypot(dx, dy)))(pts[min(N-1, i+6)][0] - pts[max(0, i-6)][0], pts[min(N-1, i+6)][1] - pts[max(0, i-6)][1])
+    brk = lambda i: (i > N * .55 and (i // 5) % 29 in (3, 4, 5, 6)) or i > N - 26
+    for i in range(N):                                                         # the bed
+        nx, ny = nrm(i)
+        for k in range(-14, 15):
+            x, y = pts[i][0] + nx * k, pts[i][1] + ny * k * .8
+            if abs(k) < 12 + r.integers(0, 3): px(a, x, y, O('dirt', 0) if (int(x * 3) ^ int(y * 5)) % 7 else O('rock', 2)); px(a, x + 1, y, O('dirt', 0) if (int(x) + int(y)) % 5 else O('dirt', 1))
+    for i in range(3, N, 11):                                                  # sleepers: a light top, a dark front
+        if (i * 7) % 43 == 0: continue
+        nx, ny = nrm(i); j = r.integers(-1, 2)
+        for k in np.arange(-11 + j, 12 + j, .4):
+            x, y = pts[i][0] + nx * k, pts[i][1] + ny * k * .8
+            for t in range(-2, 3): px(a, x + ny * t * -.9, y + nx * t * .9 if abs(nx) > .7 else y, O('wood', 4 if t < 0 else 3))
+            if abs(ny) > .5: px(a, x, y + 2, O('wood', 1)); px(a, x, y + 3, O('void', 0)); px(a, x + 3, y, O('wood', 1))
+            else: px(a, x, y + 3, O('wood', 1)); px(a, x, y + 4, O('void', 0))
+    for s in (-1, 1):
+        for i in range(N):
+            if brk(i + (11 if s > 0 else 0)): continue
+            nx, ny = nrm(i); x, y = pts[i][0] + nx * 7 * s, pts[i][1] + ny * 7 * .8 * s
+            px(a, x, y + 2, O('void', 0)); px(a, x + 1, y + 2, O('void', 0)); px(a, x, y + 1, O('iron', 0)); px(a, x + 1, y + 1, O('iron', 0))
+    for s in (-1, 1):
+        for i in range(N):
+            if brk(i + (11 if s > 0 else 0)): continue
+            nx, ny = nrm(i); x, y = pts[i][0] + nx * 7 * s, pts[i][1] + ny * 7 * .8 * s; steep = abs(nx) > .7
+            px(a, x, y, O('iron', 2)); px(a, x + (1 if steep else 0), y - (0 if steep else 0), O('iron', 1)); px(a, x, y - 1, O('slate', 5) if (i // 9) % 5 else O('slate', 3))
+    T['rails'] = (a, [0, 0]); T['rails_at'] = [int(round(x0)), int(round(y0))]
+rails(); RAILS_AT = T.pop('rails_at')
 def waypost(n, lean, seed):                                                   # the lamps that used to go all the way up. This one's been let go out
     a = cv(30, 66); x0 = 14; beam(a, x0 + lean, 10, x0, 62, 4, 2); a[58:64, 9:23] = O('slate', 2); a[58, 9:23] = O('slate', 4); a[62:64, 8:24] = O('slate', 1)
     X = x0 + lean; 
@@ -194,7 +258,7 @@ waypost('way0', 0, 1); waypost('way1', 5, 2)
 if __name__ == '__main__':
     from PIL import Image
     from pal39 import show
-    S = np.zeros((520, 640), np.uint8); x = y = rh = 0
+    S = np.zeros((1000, 640), np.uint8); x = y = rh = 0
     for a, f in T.values():
         if x + a.shape[1] > 640: x, y, rh = 0, y + rh + 3, 0
         S[y:y+a.shape[0], x:x+a.shape[1]] = a; x += a.shape[1] + 4; rh = max(rh, a.shape[0])
