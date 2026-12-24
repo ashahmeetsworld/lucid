@@ -640,3 +640,13 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - DRAFT for him: the taper run, the lamp full of moths, the welcome that repeats, the travellers' room, the gale and the cupped flame, the throwing stall, the great lamp and the applause, the lamp turned down and the one firefly.
 - Learned: cover the words and look at the picture before the review; change of room must refit the view. Changed: CALIBRATION, the round 7 brief.
 - Source: games/scape/demo/v0.41-src/. Next = round 7 (games/scape/build/BRIEF-R7-kindlewick-2.md).
+
+## 24 Dec 2026, 12:19pm to 1:48pm AEDT · Act 1 pass 1, round 7: Kindlewick, eps 17-19, v0.42 LIVE
+- New: episode 17 "The shrine" (three carvings behind the ivy, a gap in the wall, matching the lamp's mark to the gold roof, then the shrine's door), episode 18 "Back in town" (the witch walks back in and the town turns away) and episode 19 "The tunnels" (the hatch, the leaning flame, the old road, the lamp maker). The shrine's entrance and first room are untouched; meeting the witch is a short stand-in card until round 9.
+- Townsfolk now have side and back views. The town's buildings are the same as v0.41, checked object by object.
+- Story-beat menu: twelve new starts, including past the shrine; the old eps 17-19 are gone.
+- Reviewer, three rounds: finish 6, potential 8.5 (ep 17 6.5/8.5, ep 18 6/9, ep 19 6/8.5). Small fixes after the last one not re-scored.
+- Tested with real keys: end of ep 16 to the end of ep 19 in one unbroken run (10 min 22 s, no script errors), every new start, 60 frames a second. One standing spot for the Ranger was moved after that run and checked on its own. Sound, phone size and a run from New Game not tested.
+- DRAFT for him: the carvings and the gap, the blue moth and the wiped hand, the cart that turns its back, half a bun, the burnt hand on the door, who has the cellar hatch (built as her mother), the FULL sign and the snuffed lamps, the leaning flame, the bowls that light themselves, the lamp maker's crooked line, the warmed hands; ep 17 lesson, ep 19 lesson and principle.
+- Learned: any act smaller than a whole body needs a close-up, planned before building; a new story spot can quietly remove a house. Changed: CALIBRATION, the round 8 brief.
+- Source: games/scape/demo/v0.42-src/. Next = round 8 (games/scape/build/BRIEF-R8-port-ferry.md).

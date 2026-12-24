@@ -1,14 +1,14 @@
 {
- "updated": "24 Dec 12:19pm Melbourne time",
- "now": "Round 6 is live. Round 7 (Kindlewick, episodes 17 to 19) starts in its own thread",
+ "updated": "24 Dec 1:48pm Melbourne time",
+ "now": "Round 7 is live. Round 8 (the port and the ferry, episodes 20 and 21) is next",
  "now_steps": [
   [
    "done",
-   "Round 6 shipped to Catalyst v0.41"
+   "Round 7 shipped to Catalyst v0.42"
   ],
   [
    "todo",
-   "Round 7: the shrine, back in town, the tunnels"
+   "Round 8: the cove, the crossing, the end of Act 1"
   ]
  ],
  "done": [
@@ -66,10 +66,14 @@
    "R6 · Kindlewick, episodes 14-16: the glow, the wind, festival night",
    "0.41",
    "review 5.5, potential 8.5"
+  ],
+  [
+   "R7 · Kindlewick, episodes 17-19: the shrine's door, back in town, the tunnels",
+   "0.42",
+   "review 6, potential 8.5"
   ]
  ],
  "next": [
-  "R7 · Kindlewick eps 17-19",
   "R8 · Port + ferry eps 20-21",
   "R9 · Dungeon key rooms: bell, thunderhead, hanging one, meeting the witch, the king, the Ranger's Q",
   "Pass 2 · back to the start, lift everything toward 9 (with personal playthroughs)"
