@@ -291,6 +291,13 @@
           "size": 32903534,
           "sha256": "a86d48a5765f945901e8a917f4085276041d341ac72311edcfbcb363032a6a37",
           "notes": "Valley lift: castle wall at full height, one real hillside and full-size front doors at the ep 8 camp, a deep koi pond with a real crack (ep 4), the kind guard's own look and a darker night (ep 5). Reviewer before the last fixes: camp 6.5, pond 7.5, guard 7."
+        },
+        {
+          "version": "0.57",
+          "path": "forge/platform/builds/scape/0.57/index.html",
+          "size": 33256010,
+          "sha256": "a1ded997636b1df5fffe2c47ada0c8952b0bf4ed83e330b8bc15984acc7fe245",
+          "notes": "Cliff country lifted (eps 9 to 13): the Ranger glimpsed on the rocks as you climb, the rescue against the wall, a warmer cliff village, the old war road and the great stair"
         }
       ],
       "release": "upcoming",
