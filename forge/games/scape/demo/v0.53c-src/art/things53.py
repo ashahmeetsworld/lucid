@@ -324,6 +324,129 @@ def well():                                                                   # 
             elif f: e = y - 11 - math.sqrt(1 - ((x - cx) / 21) ** 2) * 9.5; row = int(e // 5); k = (x + row * 4) % 9; a[y, x] = O('slate', 0 if k == 0 or e % 5 < 1 else (4 if x < cx - 6 else 3 if x < cx + 9 else 2) + (e % 5 < 2))
     put('well', a, (23, 30), O('slate', 0))
 well()
+
+
+# ===== him, against the light: an archer you'd know from his outline ================================================================
+def sil(n, step=0, blow=0):                                                   # near black, a line of last light down the left. Hair tied up in a wrap, the ends of a scarf going out behind, arrows over the shoulder, a long bow
+    a = cv(44, 42); K = O('void', 0); K1 = O('void', 1); fy = 39; m = np.zeros((42, 44), bool)
+    def b(x0, y0, x1, y1): m[y0:y1+1, x0:x1+1] = True
+    b(14, 7, 27, 16); b(15, 6, 26, 17); b(17, 5, 25, 5); b(22, 3, 26, 5); b(23, 2, 25, 2); b(18, 18, 24, 18)   # head as wide as everybody's, the knot of the wrap at the back of it
+    b(15, 19, 26, 20); b(14, 21, 27, 28); b(15, 29, 26, 30); b(14, 31, 27, 32)                                  # shoulders, waist, the hem of the coat
+    if step == 0: b(15, 33, 18, 38); b(23, 33, 26, 38); b(14, 38, 18, 39); b(23, 38, 27, 39)                    # two legs, light between them
+    elif step == 1: b(13, 33, 16, 37); b(24, 33, 27, 36); b(12, 37, 16, 38); b(25, 36, 29, 37)
+    else: b(18, 33, 21, 38); b(21, 33, 24, 36); b(18, 38, 23, 39)
+    for x, y in [(28, 21), (29, 22), (30, 22), (31, 22)]: m[y:y+3, x] = True                                    # the arm out to the bow
+    a[m] = K; a[22:28, 17:25] = K1; a[10:13, 18:27] = K1
+    for i in range(8): y = 18 + int(1.5 * math.sin(i * .8 + blow * 1.9)) + (i > 5); a[y, 14 - i] = O('red', 1); a[y + 1, 14 - i] = O('red', 0)              # scarf ends
+    a[17, 15:27] = O('red', 1); a[18, 16:26] = O('red', 0)
+    for x0, y0 in ((8, 10), (11, 8)):                                         # feathers over the shoulder
+        line(a, x0 + 1, y0 + 3, 15, 24, K); a[y0:y0+4, x0:x0+2] = O('goat', 2); a[y0 + 3, x0 + 1] = O('goat', 1)
+    a[m & (a == O('goat', 2))] = K
+    for y in range(5, 40):                                                    # the bow, and the string
+        x = 31 + 4.4 * math.sin((y - 5) / 34 * 3.14); px(a, x, y, O('wood', 0)); px(a, x + 1, y, O('wood', 2)); px(a, 31, y, O('goat', 1))
+    B = a.copy()
+    for y in range(42):                                                       # the light down one side
+        for x in range(1, 44):
+            if m[y, x] and not m[y, x - 1] and B[y, x] in (K, K1) and y < 37: a[y, x] = O('goat', 3 if y < 18 else 2)
+            elif m[y, x] and not m[y - 1, x] and x < 25 and y < 22: a[y, x] = O('goat', 3)
+    T[n] = (a, [21, fy])
+sil('sil0'); sil('sil1', 0, 1); sil('silw0', 1, 0); sil('silw1', 2, 1)
+def bundle():                                                                 # five arrows held together, side by side, no two the same length; pale feathers, steel heads
+    a = cv(12, 24)
+    for i, (x, t) in enumerate([(1, 3), (3, 0), (5, 2), (7, 1), (9, 4)]):
+        for y in range(t + 1, t + 19): a[y, x] = O('wood', 5 if i % 2 else 4); a[y, x + 1] = O('wood', 0)
+        a[t+18, x] = O('salt', 1); a[t+19, x] = O('salt', 2)
+        for y in range(t, t + 6): a[y, x] = O('cloth', 8 if y % 2 else 7); a[y, x + 1] = O('cloth', 6 if y < t + 5 else 7)
+    a[12, 1:11] = O('wood', 2); a[13, 1:11] = O('wood', 1)
+    a = ink(np.pad(a, 1), O('wood', 0)); T['bundle5'] = (a, [6, 14])
+bundle()
+b_ = cv(40, 30)                                                               # two split logs from the path across to where he stands
+for k in range(2):
+    for i in range(38):
+        x, y = 1 + i, 23 - i * .52 + k * 5
+        for j, c in enumerate((5, 4, 3, 1)): px(b_, x, y + j, O('wood', c if i % 13 else 2))
+for i in (7, 29): line(b_, 1 + i, 20 - i * .52, 2 + i, 31 - i * .52, O('goat', 1), 2)
+put('logs', b_, (20, 18), O('wood', 0))
+# ===== the homes in the wall: each a front built out from the rock ============================================================
+def porch(n, sd, roof='slab', side='wood', pipe=True):                        # foot = the middle of the doorstep's back edge. The door itself (24 wide, 38 high) is on the ground sheet; it shows through
+    W_, H_ = 92, 104; a = cv(W_, H_); r = np.random.default_rng(sd); cx, fy = 46, 92
+    if pipe:                                                                  # a stovepipe up the rock, with a hat on
+        X = cx + 13
+        for y in range(fy - 88, fy - 50):
+            for i, c in enumerate((4, 3, 2, 1)): px(a, X + i, y, O('iron', min(c, 3)))
+            if (y - fy) % 13 == 0:
+                for i in range(-1, 5): px(a, X + i, y, O('iron', 0))
+        for i in range(-3, 7): px(a, X + i, fy - 90, O('iron', 3)); px(a, X + i, fy - 89, O('iron', 1))
+    def stone(x0, y0, w, h, t):                                              # one dressed block: lit top and left, dark foot
+        for y in range(h):
+            for x in range(w): px(a, x0 + x, y0 + y, O('rock', 0 if y == h - 1 or x == w - 1 else min(7, t + 1) if y == 0 or x == 0 else t))
+    for sx in (-1, 1):                                                        # the jambs, built out in blocks, long and short
+        y = fy - 46; k = 0
+        while y < fy:
+            h = min(int(r.integers(6, 10)), fy - y); w = 10 if k % 2 else 7; x0 = cx - 14 - w if sx < 0 else cx + 14; stone(x0, y, w, h, 5 if sx < 0 else 4)
+            if sx < 0: 
+                for j in range(h): px(a, cx - 14, y + j, O('rock', 1)); px(a, cx - 13, y + j, O('rock', 2))
+            else:
+                for j in range(h): px(a, x0 + w, y + j, O('rock', 1)); px(a, x0 + w + 1, y + j + 1, O('rock', 0))
+            y += h; k += 1
+    beam(a, cx - 23, fy - 48, cx + 23, fy - 48, 6, 3)
+    for x in range(cx - 13, cx + 14):                                         # what the roof keeps dark
+        for y in range(fy - 42, fy - 37 - (x % 3 == 0)): px(a, x, y, O('wood', 0))
+    if roof == 'slab':                                                        # split shingles in three courses, turf along the ridge
+        for c in range(3):
+            y0 = fy - 62 + c * 5; hw = 18 + c * 3; x = cx - hw
+            while x < cx + hw:
+                w = int(r.integers(5, 9)); t = int(r.integers(0, 2)); d = int(r.integers(0, 3))
+                for i in range(min(w, cx + hw - x)):
+                    for y in range(7 + d): px(a, x + i, y0 + y, O('slate', 0) if i == w - 1 or y == 6 + d else O('slate', 5 if y == 0 else 3 + t if x < cx + 8 else 2 + t))
+                x += w
+        for x in range(cx - 19, cx + 19):
+            for y in range(2 + int(r.integers(0, 3)) + (x * 7 % 5 == 0)): px(a, x, fy - 64 + y, O('grass', 5 if y == 0 else 3 if y < 3 else 1))
+        for x in range(cx - 21, cx + 22): px(a, x, fy - 43 + 1, O('wood', 0)) if abs(x - cx) > 13 else None
+    elif roof == 'cloth':                                                     # a bit of sail on two poles
+        for x in range(cx - 22, cx + 23):
+            sag = int(2.5 * math.sin((x - cx + 28) / 57 * 3.14 * 3) ** 2)
+            for y in range(15): px(a, x, fy - 62 + y + sag, O('cloth', (8 if y < 4 else 7 if y < 11 else 6) if (x - cx + 28) // 7 % 2 else (2 if y < 11 else 1)))
+            px(a, x, fy - 47 + sag, O('cloth', 0 if (x // 3) % 2 else 6)); px(a, x, fy - 63 + sag // 2, O('wood', 4))
+    for x in range(-18, 19):                                                  # the step, hollowed in the middle by feet
+        dip = 1 if abs(x) < 7 else 0; e = 1 if abs(x) > 16 else 0
+        for y in range(e, 5 - e): px(a, cx + x, fy + y + dip, O('slate', 6 if y < 2 else 5 if y < 4 else 4)) 
+        px(a, cx + x, fy + 5 - e + dip, O('slate', 2)); px(a, cx + x, fy + 6 - e + dip, O('slate', 1)); px(a, cx + x, fy + 7 - e + dip, O('slate', 0))
+    sx = cx - 34
+    if side == 'wood':                                                        # split logs, ends out
+        for j in range(4):
+            for i in range(4 - (j == 3)):
+                X, Y = sx - 6 + i * 6 + (j % 2) * 3, fy + 1 - j * 5
+                for dx in range(-3, 4):
+                    for dy in range(-3, 4):
+                        q = dx * dx + dy * dy
+                        if q < 11: px(a, X + dx, Y + dy, O('wood', 0) if q > 7 else O('wood', 5 if q < 2 else 4 if dx + dy < 1 else 3))
+    elif side == 'pot':
+        for X, h, k in ((sx, 9, 0), (sx + 11, 7, 1)):
+            for y in range(h):
+                for x in range(-4 + (y > h - 3), 5 - (y > h - 3)): px(a, X + x, fy + 2 - h + y, O('red', 3 if x < -1 and y > 1 else 2 if y > 1 else 3) if x < 3 else O('red', 1))
+            for _ in range(26): x, y = int(r.integers(-5, 6)), int(r.integers(1, 9)); px(a, X + x, fy + 1 - h - y, O('pine', 5 if y > 5 else 3) if r.random() < .75 else O('pink', 1 + k))
+    elif side == 'barrel':
+        for y in range(18):
+            hw = 6 + int(1.6 * math.sin(y / 17 * 3.14)); 
+            for x in range(-hw, hw + 1): px(a, sx + 2 + x, fy - 14 + y, O('iron', 3 if x < 0 else 1) if y in (4, 13) else O('wood', 0 if (x + 20) % 4 == 0 else 4 if x < -1 else 3 if x < 4 else 2))
+        for x in range(-5, 6): px(a, sx + 2 + x, fy - 14, O('water', 3 if x < 0 else 2)); px(a, sx + 2 + x, fy - 15, O('wood', 4))
+    a = ink(np.pad(a, 1), O('rock', 0)); T[n] = (a, [cx + 1, fy + 1])
+porch('porch0', 1, 'slab', 'pot'); porch('porch1', 2, 'slab', 'wood', False); porch('porch2', 3, 'cloth', 'pot', False); porch('porch3', 4, 'none', 'barrel', True); porch('porch4', 5, 'slab', 'wood')
+def leanto():                                                                 # four poles and a hide, open to the fire: where you put somebody who's come in off the mountain
+    a = cv(84, 62); r = np.random.default_rng(9); cx = 42
+    for x in (12, 70): line(a, x, 8, x, 40, O('wood', 3), 1); line(a, x + 1, 8, x + 1, 40, O('wood', 2))
+    for x in range(12, 72):                                                   # the back: woven hurdle
+        for y in range(16, 38): px(a, x, y, O('wood', (3 if (x // 5 + y // 3) % 2 else 2) if y % 3 else 1))
+    for x in range(5, 80):
+        sag = 2 * math.sin((x - 5) / 75 * 3.14) ** 2; u = (x - 5) / 75
+        for y in range(18): 
+            t = 7 if y < 3 else 6; px(a, x + (17 - y) * .0, 3 + y + sag, O('cloth', 0 if (20 < x < 31 and 6 < y < 14 and (x in (21, 30) or y in (7, 13))) else 5 if (20 < x < 31 and 6 < y < 14) else t) if (x + y // 2) % 17 else O('goat', 2))
+        px(a, x, 21 + sag, O('goat', 1)); 
+        if x % 6 == 0: line(a, x, 21 + sag, x, 23 + sag, O('goat', 2))
+    for x in (6, 77): line(a, x, 20, x, 58, O('wood', 5), 1); line(a, x + 1, 20, x + 1, 58, O('wood', 3)); line(a, x + 2, 20, x + 2, 58, O('wood', 1))
+    a = ink(np.pad(a, 1), O('wood', 0)); T['leanto'] = (a, [cx + 1, 59])
+leanto()
 if __name__ == '__main__':
     from PIL import Image
     from pal39 import show

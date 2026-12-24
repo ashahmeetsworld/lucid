@@ -118,3 +118,5 @@ Version · what's new · screenshot at play zoom next to the PLACE ref · honest
 - CALIBRATION v2 (25 Dec 12:37am, Ashah's board): see top of CALIBRATION.md. Reviewer applies all 7 rules; fix order: camp, pond, cliff, guard, fireflies/blob, mine rails, port water.
 
 - SHIP CHECK (25 Dec 2:20am, valley lane): before every ship also run build/qa/chunks.js (last live vs new) at a jump point in your area; any ground square changed that you did not mean to change = no ship. v0.56 shipped the caravan lake as brown stripes. Used on the final Act 1 run too.
+
+- ROUND CYCLE (Ashah, 25 Dec 2026 2:26am; 2:29am: potential to 10 is the PRIORITY before finish to 9; reviewer potential notched down, old 9s = 7.5-8): rounds alternate. A POTENTIAL round raises the ceiling (the idea, staging, set piece, what the moment could be), then a FINISH round brings the execution up to meet it. Milestone = potential 10 across the board, even with finishes around 7-8. Each round says which kind it is, and the reviewer scores both. Tonight (deadline 12pm): round 2 = potential, round 3 = finish, because he plays at noon.
