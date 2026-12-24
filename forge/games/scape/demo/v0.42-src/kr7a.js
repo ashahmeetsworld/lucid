@@ -4,7 +4,8 @@
 // children. The pictures (art/props7.py, rooms7.py), and three rooms under the town.
 // State for the round: S17().r7 {s17, s18, s19, p17{}, out{}, done17, done18, done19, bright}. It starts the morning after the festival.
 // ===============================================================================================================================
-const r7 = () => { const s = S17(); return s.r7 || (s.r7 = {}); }, has7 = () => !!(story && story.s17 && story.s17.r7 && has6() && r6().done16);
+const N0_7 = INTERACT.wild.length;   // ours from here on: the houses mustn't move out of the way of them (kr7e marks them, weld.py teaches the town builder)
+const rr7 = () => { const s = S17(); return s.r7 || (s.r7 = {}); }, has7 = () => !!(story && story.s17 && story.s17.r7 && has6() && r6().done16);
 const s17_ = () => rr7().s17 || 0, s18_ = () => rr7().s18 || 0, s19_ = () => rr7().s19 || 0;
 const ep17On = () => has7() && !rr7().done17, ep18On = () => has7() && !!rr7().done17 && !rr7().done18, ep19On = () => has7() && !!rr7().done18 && !rr7().done19;
 const Xt7 = {}; const reset7 = () => { for (const k of Object.keys(Xt7)) delete Xt7[k]; Object.assign(Xt7, {pin: {}, folk: [], pools: [], out: null, pan: null, said: {}, dark: 0, darkTo: 0, sml: null, bm: null, fly: 0}); };
@@ -24,7 +25,7 @@ function dv7(I, sx, sy, f, a, b, t, flip) { const x = Math.round(f.x), y = Math.
 Object.assign(ROLES, {kid7: 'Little one', kid7b: 'Little one', maker7: 'Lamp maker', nan7: 'Smuggler', oar7: 'Smuggler', rope7: 'Smuggler', tea7: 'Smuggler', net7: 'Smuggler'});
 SPKR6('kid7', 4, false).kid = 0; SPKR6('kid7b', 2, true).kid = 1;
 const W7 = () => party.find(p => p.id === 'witch');
-{ const t0 = talk6; talk6 = function (id, f) { if (!has7()) return t0(id, f); if (f.av7) { f.hop = .1; return say(['They\'re very interested in that wall.', 'They haven\'t seen you. They\'re working quite hard at it.', 'You could be a lamp post.'][(Xt7.ig = (Xt7.ig || 0) + 1) % 3], 2.6); } const L = talk7(id, f); if (!L) return; f.hop = .2; f.face = hero.x > f.x ? 1 : -1; say2(Array.isArray(L[0]) ? L : [[id, L]]); }; }
+{ const t0 = talk6; talk6 = function (id, f) { if (!has7()) return t0(id, f); if (f.av7) { f.hop = .1; return say(['They\'re very interested in that wall.', 'They haven\'t seen you. They\'re working quite hard at it.', 'You could be a lamp post.'][(Xt7.ig = (Xt7.ig || 0) + 1) % 3], 2.6); } const L = talk7(id, f); if (!L) return; f.hop = .2; f.face = hero.x > f.x ? 1 : -1; say2(Array.isArray(L[0]) ? L : Array.isArray(L) ? [L] : [[id, L]]); }; }
 function crowd7(L) { crowd6(L); for (const f of X6t.crowd) { f.hx = f.x; f.hy = f.y; f.hf = f.face; } }
 const home7 = (id, x, y, face) => { const f = at6(id, x, y, face); f.hx = x; f.hy = y; f.hf = f.face; f.v7 = null; f.av7 = 0; return f; };
 // ---- they step off her path. Nobody runs. Everybody's just remembered something, over there, facing the other way
@@ -67,3 +68,5 @@ function step7(dt) { if (!cut && !convo && !X39.busy) place7(); if (scene === 'w
 { const q0 = questText; questText = function () { if (!has7()) return q0(); if (scene !== 'wild' && !RM7[scene]) return q0(); return ep17On() ? quest17() : ep18On() ? quest18() : quest19(); }; }
 // ---- a big picture held up close, drawn once and shown a while: {k, d}
 function big7(P) { const k = E3(Math.max(0, Math.min(1, P.k))); if (k <= 0) return; g.fillStyle = `rgba(6,8,18,${.72 * k})`; g.fillRect(cam.x - 20, cam.y - 20, W + 40, H + 40); P.d(Math.round(cam.x + W / 2), Math.round(cam.y + H / 2 + (1 - k) * 60), k); }
+// when a picture's up close, the words go along the bottom of it, never over the thing he's looking at
+{ const p0 = placeTalk; placeTalk = function (cx, cy) { p0(cx, cy); if (!talk.on || !(Xt7.big || Xt7.v17 || Xt7.lk > .5)) return; const r = cv.getBoundingClientRect(), bh = talkEl.offsetHeight; talkEl.style.left = Math.round(r.left + r.width / 2 - talkEl.offsetWidth / 2) + 'px'; talkEl.style.top = Math.round(r.bottom - bh - r.height * .035) + 'px'; talkEl.classList.add('notail'); talkEl.classList.remove('below'); }; }

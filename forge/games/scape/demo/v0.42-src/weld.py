@@ -10,6 +10,8 @@ def swap(a, b):
     global h
     assert h.count(a) == 1, (a[:90], h.count(a)); h = h.replace(a, b)
 swap("cottage: 'inside, a room for travellers'", "cottage: 'inside, a room for travellers', cellar7: 'a cellar in Kindlewick', road7: 'the old road, under Kindlewick', hollow7: 'the hollow, under Kindlewick'")
+HOLD = "for (const e of INTERACT.wild) { const x = typeof e.x === 'function' ? e.x() : e.x, y = typeof e.y === 'function' ? e.y() : e.y; if (kwvIn(x, y)) pts.push([x, y]); }"
+assert h.count(HOLD) == 3; h = h.replace(HOLD, HOLD.replace('{ const x', '{ if (e.seven) continue; const x'))   # the town builder leaves gaps round old spots, not round ours
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'
 assert h.count(MARK) == 1 and 'kr7a.js' not in h; h = h.replace(MARK, '\n' + m + MARK)
 tag = re.findall(r'demo v[\d.]+</div>', h); assert len(tag) == 1, tag; h = h.replace(tag[0], f'demo v{ver}</div>')
