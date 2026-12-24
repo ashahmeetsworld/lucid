@@ -11,4 +11,6 @@ while lo<hi:
     else: hi=m-1
 blk=b[lo:lo+len(b)-len(a)]
 assert a[:lo]+blk+a[lo:]==b,'not one block'
+k=0
+while l.count(blk)!=1 and k<4000 and blk[-1]==a[lo-1-k]: blk=blk[-1]+blk[:-1]; k+=1   # the same block can start a few characters earlier
 assert l.count(blk)==1,('found',l.count(blk)); open(sys.argv[4],'w',encoding='utf-8').write(l.replace(blk,'')); print('stripped',len(blk))
