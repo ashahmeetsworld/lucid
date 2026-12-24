@@ -491,9 +491,9 @@
         {
           "version": "0.85",
           "path": "forge/platform/builds/scape/0.85/index.html",
-          "size": 38866260,
-          "sha256": "10261c3fafa59ee0f6bbd38af912860c856ae0c19f2b2a498b3e9080be443ad4",
-          "notes": "Act 1 demo v0.85"
+          "size": 38865572,
+          "sha256": "c640072d2037b93973e57d26f83c33df855c8ec452807a74aae6798ee4f018d0",
+          "notes": "Act 1 demo v0.85: supper on the pier gets its golden hour (looked at beside v0.83, not scored by a reviewer)"
         }
       ],
       "release": "upcoming",
