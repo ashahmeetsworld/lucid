@@ -487,6 +487,13 @@
           "size": 38863416,
           "sha256": "8429cd3f063e40ad5fe46d934655113ec816709146c8d7e442200bd2650c5e82",
           "notes": "Act 1 demo v0.84: the tree in the valley's broken wall redrawn as a real old tree in flower, with the town's spring and light coming through the gap. Reviewer before the redraw: finish 6, potential 7; the redrawn tree is not scored"
+        },
+        {
+          "version": "0.85",
+          "path": "forge/platform/builds/scape/0.85/index.html",
+          "size": 38866260,
+          "sha256": "10261c3fafa59ee0f6bbd38af912860c856ae0c19f2b2a498b3e9080be443ad4",
+          "notes": "Act 1 demo v0.85"
         }
       ],
       "release": "upcoming",
