@@ -1,6 +1,6 @@
 # As built · every moment back in the game's own view (v0.51, 24 Dec 2026). Add to the next beats book.
 Locked and spoken lines are unchanged, word for word. How each moment now plays is a DRAFT for Ashah, all of it. Module: demo/v0.51-src/kv1.js (parts A shared, B ranch, C Kindlewick, D port and crossing) + the mine's plant.js.
-- **Ep 3, the wick.** The lamp sits on the chopping block and he trims it in two goes. The crooked cut makes the light lean, stutter and smoke; the flat one stands up and warms that end of the yard.
+- **Ep 3, the wick.** She waits on the open grass by the stepping stones, the lamp goes down between them, and he trims it in two goes. The crooked cut makes the light lean, stutter and smoke; the flat one stands up and warms that end of the yard.
 - **Ep 3, the night after.** He lifts the lamp to its hook, can't, and it goes down on the boards. It stays there, lit, low.
 - **Ep 14, the packed lamp.** Its glass is full of moths. Three pours into a growing heap, a bit more clear glass each time, then it lights and the swarm comes straight back.
 - **Ep 15, the noticeboard.** Four festival bills peeled off the real board, one press each, down to the old brown notice. Then a new bill goes over it.
