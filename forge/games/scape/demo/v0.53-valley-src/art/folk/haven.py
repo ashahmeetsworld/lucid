@@ -17,7 +17,10 @@ HAVEN = [
   P('raincoat', skin='#8c5c42', hair='#2a2024', style='curls' if 'curls' in open(F.__file__).read() else 'tufts', hat='hood' if "'hood'" in open(F.__file__).read() else 'beanie', hatc='#ecc044', hw=11, hh=10, sw=11, bw=11, th=6, lh=2, depth=7, coat='#ecc044', trim='#c08a2c', legs='#3a4a6a', boots='#c24a3c', wear='coat', blush=True),
   P('baker', skin='#a9704e', hair='#33241f', style='short', hat='beanie', hatc='#f2ece0', beard='full', hw=11, hh=11, sw=15, bw=13, th=10, lh=4, depth=9, belly=2, coat='#e6ddcc', apron='#f4eee2', sleeve='#e6ddcc', legs='#7a7484', boots='#4a3a34', wear='tunic'),
   P('neighbour', skin='#f0caa8', hair='#c8642e', style='long', hw=9, hh=11, sw=9, bw=11, th=11, lh=4, depth=6, coat='#6aa0a8', under='#f0e6d0', trim='#e8d49a', legs='#8a6a6a', boots='#b86a5a', wear='robe', lash=True),
+  # the second lamp on the night round: hood, red cape, wide
+  P('second_lamp', skin='#c98f68', hair='#4a4048', style='short', hat='hood', hatc='#8e3a38', beard='full', beardc='#4a4048', hw=11, hh=11, sw=15, bw=13, th=10, lh=4, depth=9, belly=1, coat='#7a3434', trim='#d8a24c', cape='#8e3a38', legs='#3f3a3c', boots='#2a2024', wear='tunic', badge='#e8cf86'),
 ]
+F.COLS = F.COLS + ['lantern', 'lantern_a', 'lantern_b', 'lantern_away', 'lantern_brim']
 if __name__ == '__main__':
     im = Image.new('RGBA', (F.W * len(F.COLS), F.H * len(HAVEN)), (0, 0, 0, 0))
     for r, p in enumerate(HAVEN):

@@ -115,7 +115,7 @@ def bank():
             j = y - int(lip); up = int(t) - y
             v = vn(x, y * 2.2, 22, 47) * .7 + vn(x, y * 1.6, 6, 48) * .3; c = EF[2] if v > .5 else EF[1]
             if v > .74: c = EF[3]
-            if j < drip + 4: c = mix(c, '#24161c', .5)                                # shade under the overhang
+            if j < drip + 7: c = mix(c, '#24161c', .58 if j < drip + 4 else .3)                                # shade under the overhang
             if j < drip: c = GR[2] if j < drip - 2 else GR[1]
             if j == drip: c = '#33301c'
             if j == 0: c = GR[3]
@@ -134,11 +134,11 @@ def bank():
         x += L + 1
     for x0, up in ((66, 24), (134, 30), (222, 22), (300, 28), (404, 26), (436, 20), (330, 18)):   # a few stones showing in the face, no more
         stone(s, x0, toe(x0) - up, 3.2, 2.2)
-    for _ in range(38):                                                               # tufts on the top, small daisies
+    for _ in range(150):                                                               # tufts on the top, small daisies
         x = random.randint(24, w - 26); lip = toe(x) - F; y = int(24 + random.random() * (lip - 28)) if lip > 30 else 0
         if not y: continue
         for d, L in ((-1, 2), (0, 4), (1, 3)): [s.px(x + d, y - j, GR[0] if j == 0 else GR[3] if j == L - 1 else GR[2]) for j in range(L)]
-        if H(x, y, 51) < .3: s.r(x + 3, y - 1, 2, 2, '#f4ecd2'); s.px(x + 3, y, '#e8b848')
+        if H(x, y, 51) < .1: s.r(x + 3, y - 1, 2, 2, '#f4ecd2'); s.px(x + 3, y, '#e8b848')
     for y in range(h):                                                                # outline
         for x in range(w):
             if s.on(x, y) and y > 20 and (not s.on(x - 1, y) or not s.on(x + 1, y)): s.px(x, y, OUT)
