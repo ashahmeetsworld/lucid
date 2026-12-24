@@ -2,7 +2,7 @@ S.start = async () => { await press('Enter', 700); if (await E('TITLE')) await p
 S.t0 = Date.now(); S.T = () => ((Date.now() - S.t0) / 1000).toFixed(0) + 's';
 S.say = async () => E('sayEl && sayEl.classList.contains("on") ? sayEl.textContent : ""');
 // talk to Grandma with Enter until a condition holds
-S.gran = async (cond) => { for (let k = 0; k < 10; k++) { const [x, y] = JSON.parse(await E('JSON.stringify([gran.x, gran.y])')); await walk(x, y + 12, {r: 8, max: 12000, until: 'Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 18'}); if (await E('Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 24')) { await press('Enter', 400); await drain(); if (await E('!!(talk.on)')) await press('Enter', 300); if (await E(cond)) return 'ok ' + k; } } return 'NO GRAN: ' + cond; };
+S.gran = async (cond) => { for (let k = 0; k < 10; k++) { const [x, y] = JSON.parse(await E('JSON.stringify([gran.x, gran.y])')); await walk(x, y + 12, {r: 8, max: 12000, until: 'Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 18'}); if (await E('Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 24')) { await press('Enter', 400); await drain(); for (let i = 0; i < 60 && await E('!!V51.wick||!!V51.q'); i++) { if (await S.now()) await press('Enter', 350); else { await drain(); await wait(300); } } if (await E('!!(talk.on)')) await press('Enter', 300); if (await E(cond)) return 'ok ' + k; } } return 'NO GRAN: ' + cond; };
 
 S.exit = async (sc, side, i) => {}; 
 S.door0 = async (pred) => { const d = JSON.parse(await E(`JSON.stringify(SCENES[scene].doors.find(d => ${pred}))`)); const sc0 = await E('scene'); const cx = (d.x0 + d.x1) / 2, cy = (d.y0 + d.y1) / 2; const s = d.side; 
@@ -32,7 +32,8 @@ S.room = async (max = 170000) => { const K = {up: 'KeyW', down: 'KeyS', left: 'K
   await dir(0, 0); return [((Date.now() - t0) / 1000) | 0, s && s.hp, await E('X40.mine')]; };
 S.fps=async n=>L("fps",n,(await E("(()=>{const t=performance.now();let i=0;return new Promise(r=>{const f=()=>{if(++i>=60)r(60000/(performance.now()-t));else requestAnimationFrame(f)};requestAnimationFrame(f)})})()"))|0);
 // play a scene through with Enter, taking a picture every so often
-S.film=async(name,o={})=>{const t0=Date.now();let k=0,last=0,cap='';S.idle=0;const every=o.every||1500,max=o.max||60000;while(Date.now()-t0<max){const s=JSON.parse(await E('JSON.stringify([!!convo,!!cut,X39.busy])'));if(Date.now()-last>every){last=Date.now();await shot(name+(k<10?'0':'')+k);k++;}if(o.until&&await E(o.until))break;if(!s[0]&&!s[1]&&!s[2]){if(++S.idle>4)break;}else S.idle=0;if(s[0]){await wait(o.read||650);await p.keyboard.press('Enter');}else await wait(200);}return k;};
+S.now=()=>E('!!(window.V51||(typeof V51!=="undefined"&&V51))&&!!V51.q&&!!now51()'); // a moment he plays himself (pouring, wiping, passing on): press when its prompt shows
+S.film=async(name,o={})=>{const t0=Date.now();let k=0,last=0,cap='';S.idle=0;const every=o.every||1500,max=o.max||60000;while(Date.now()-t0<max){const s=JSON.parse(await E('JSON.stringify([!!convo,!!cut,X39.busy])'));if(Date.now()-last>every){last=Date.now();await shot(name+(k<10?'0':'')+k);k++;}if(o.until&&await E(o.until))break;if(!s[0]&&!s[1]&&!s[2]){if(++S.idle>4)break;}else S.idle=0;if(s[0]){await wait(o.read||650);await p.keyboard.press('Enter');}else if(!s[1]&&await S.now()){await wait(400);await p.keyboard.press('Enter');await wait(300);}else await wait(200);}return k;};
 S.err=()=>L('errs',errs.slice(-6));
 S.st0=()=>E("(()=>{const q=interactNear();return [hero.x|0,hero.y|0,+hour.toFixed(2),questText(),q&&(typeof q.label===\"function\"?q.label():q.label)].join(\" | \")})()");
 // the shrine page: real keys through the entrance and first room, with the room's own keyboard bot

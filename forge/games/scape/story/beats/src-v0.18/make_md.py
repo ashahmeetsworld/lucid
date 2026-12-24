@@ -101,7 +101,7 @@ def clean(t):  # keep the hidden frame out of plain text; meaning lines go in th
     for x, y in (("Smell dungeon", "shrine"), ("a Hearing mini-boss", "one of the mine's mini-bosses"), ("Their fear is real", "They really are afraid"), ("the smell of the sea", "the sea on the air"), (" Add to the next beats book.", "")): t = t.replace(x, y)
     for x in ("fear faced together gets smaller", "disgust is learned, not born"): t = t.replace(x, f'<i class="zmm">{x}</i>')
     return t
-for f in sorted(glob.glob(os.path.join(HERE, 'as-built', '*.md')), key=lambda p: ('R9' in p, int((re.findall(r'eps-(\d+)', p) or [0])[0]))):
+for f in sorted(glob.glob(os.path.join(HERE, 'as-built', '*.md')), key=lambda p: ('R9' in p, int((re.findall(r'eps-(\d+)', p) or [99])[0]))):
     w(re.sub(r'(?m)^(#+) ', r'#\1 ', clean(open(f).read().strip())) + "\n")
 w("# Threads and payoffs\n\n★ = full circle.\n")
 w("| | Set up | Where | Pays off | Where |\n|---|---|---|---|---|")

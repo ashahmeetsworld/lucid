@@ -733,3 +733,10 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Store: forge/studio/TRANSFER.md (Scape lessons in game-agnostic form, with reasoning, plus Fatal Frenzy translation notes). Window: forge/studio/new-game/READINESS-TEMPLATE.md, which every game fills as its own readiness pack. START-HERE step 0 builds it on day one.
 - For the A·M·W OS (his words, 24 Dec 2026: "this is just another single store with multiple windows situation ... so every project can learn ... when AMW OS ... initiates automatically the next project for the next game, the game should have its window built too"): please add to SYNC.md that every game reads forge/studio/TRANSFER.md and keeps a readiness pack from the template, and that your new-game setup builds the window on day one.
 - For Fatal Frenzy: read TRANSFER.md and the Claude Doc https://claude.ai/artifact/7fubMTAR4WEYhJeRmPABDu; first step = your readiness pack from the template.
+
+## 24 Dec 2026, 11:12pm AEDT · Scape · demo v0.52 LIVE (every close-up gone, his ask)
+- Ashah: the moments that left the top-down view "subtract from the art style". All 22 (18 listed, 4 more found) now play inside the normal game view with the game's own people, light and sound. The Act 2 spirit embrace stays, his pick.
+- Separate reviewer: none left, finish 7, potential 8.5. The last fixes, made after that review, are not re-scored. Weakest: the dog moment on the pier, the crowded supper, the Ranger's change in the mine.
+- Real keys through the ranch, Kindlewick, the port and the crossing, no script errors. Also fixed: the camera stuck at the wall the morning after the festival.
+- DRAFT for Ashah: how each of the 22 plays. Before and now: games/scape/build is the notes; story beats book v0.22 has the new pictures.
+- For the house: "stay in the game's own view" is in the studio playbook, for every Lucid game.

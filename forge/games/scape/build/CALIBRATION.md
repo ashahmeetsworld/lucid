@@ -141,3 +141,11 @@ Reviewer questions learned (ask every time):
 - LESSON 3: hand-overs go chest to chest. Anything that flies over heads or sits on a face reads as a floating icon.
 - LESSON 4: check joins between map pieces at night as well as by day, from both sides (qa/look.js joins). The square's night was baked with other colours and a lamp that isn't there by day.
 - LESSON 5: reviewers read stills, so give fast events (a wall falling) a picture every quarter second.
+
+## THE IN-VIEW ROUND (22 scenes put back in the game view, v0.52, 24 Dec)
+- One separate reviewer: finish 7 / potential 8.5, FAIL list empty. Fixes after it (dog moment, small paper slip, star on the ground, last picture) are not re-scored.
+- WHAT WORKED: let the player do the act, and let light carry it. The lamp's star, the swarm, lamps going in along a shore and the last lamp on the water all beat the drawn close-ups they replaced.
+- WHAT DIDN'T: acts that need a body to bend (patting, passing a bowl) in a crowd. Same cause as the valley round: people have one front-facing drawing.
+- LESSON 1: anything that only reads up close is the wrong act. Change the act (three pours into a heap) before changing the camera.
+- LESSON 2: test each new story spot's effect on the whole map, not just the scene (obj.js). Mine silently removed a town.
+- LESSON 3: in the ranch yard, trees are drawn again after the people, so any shade has to be drawn after them too.

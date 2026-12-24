@@ -305,6 +305,7 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - Never cut out of the game camera to show a moment. That means no close-up panels, full-screen paintings or first-person shots, unless he asks for one (Scape: only the Act 2 spirit embrace).
 - If something is too small to read, solve it in play: the player does the act, the world reacts, or use light, sound, a pause, camera drift or other people's sprites.
 - Settle how each story point plays in the game view while the BRIEF is written, before anything is built.
+- A new story spot can break the map somewhere else without an error (Scape v0.52 lost a town's houses for a while). Compare the whole map's object list, last live build against the new one, before every ship.
 - Reviewers fail any off-view scene, however readable it is. This replaces the old "plan close-ups for small acts" lesson.
 - The brief gets one line per story point: **what the player does, what the world does back, what's left on screen when the words are covered.** If the third part is "a picture of it", it isn't solved yet.
 - Seven ways that worked (Scape v0.51, 22 scenes), in the order to try them:

@@ -19,7 +19,7 @@
 3 | 3 | ep03~n3d~078 | Too many.
 3 | 4 | ep03~n3e~000 | He didn't slow down. | 640,360,900
 3 | 5 | ep03-n3e-n3grave | A mound by the kennel. | 400,340,800
-3 | 6 | ep03~n3f~017 | Not on its hook. Not tonight. | 640,300,800
+3 | 6 | ep03~n3f~020 | Not on its hook. Not tonight. | 600,330,720
 4 | L | ep04~haven~034 | The haven's square, in the game now
 4 | 1 | ep04~haven~006 | Up to the haven to find Grandma.
 4 | 2 | ep04~f4~006 | The koi pond cracks and drains.
@@ -92,11 +92,11 @@
 14 | 1 | ep14~g1~009 | The gate, all lit.
 14 | 2 | ep14~g1~024 | The town welcomes travellers.
 14 | 3 | ep14~g2~022 | He's handed the taper, lamp by lamp.
-14 | 4 | ep14-g2-g2n01 | One lamp is packed solid with moths.
+14 | 4 | ep14~g2~051 | One lamp is packed solid with moths. | 660,300,640
 14 | 5 | ep14~h1~009 | The show in the square.
 14 | 6 | ep14-h1-h1f03 | The legend of the old fire masters. | 600,290,960
 15 | 1 | ep15~h2~018 | The town by day.
-15 | 2 | ep15~h2~030 | The Ranger stops at the old notice.
+15 | 2 | ep15-h2-h2f05 | The Ranger stops at the old notice. | 700,380,900
 15 | 3 | ep15~k3~051 | The square, before the wind.
 15 | 4 | ep15-k3-m304 | A gust puts out every lamp.
 15 | 5 | ep15~wind~007 | Relighting between gusts. | 640,360,800
@@ -108,8 +108,8 @@
 16 | 4 | ep16~i2~011 | Looking for him in the dark. | 640,360,800
 16 | 5 | ep16~i2~025 | Away from the lights. | 640,360,800
 16 | 6 | ep16-i2-i2z | He turns his own lamp down, and sits. | 560,400,800
-17 | 1 | ep17~t1~054 | Three carvings behind the ivy.
-17 | 2 | ep17~t1b~011 | The lamp's mark over the star on the far roof.
+17 | 1 | ep17-t1-a6_100 | His lamp picks out the carvings behind the ivy. | 600,380,900
+17 | 2 | ep17~t1b~028 | Over the wall, the gold dome.
 17 | 3 | shrine/thunder-10-rain | The thunderhead rains.
 17 | 4 | shrine/witch-23-burn-2 | The witch burns a room clean.
 17 | 5 | shrine/veil-13-push | Only she can cross.
@@ -117,26 +117,26 @@
 18 | L | ep18~t2~007 | The three of them, in the game now
 18 | 1 | ep18~t2~023 | She walks back into town.
 18 | 2 | ep18-t2b-d1_09 | The bun cart turns its back.
-18 | 3 | ep18~t2c~016 | A small burnt hand on one door.
-18 | 4 | ep18~t2c~035 | Two heads together as she goes by.
+18 | 3 | ep18~t2c~022 | A small burnt hand on one door. | 640,300,800
+18 | 4 | ep18~t2c~038 | Two heads together as she goes by. | 660,340,640
 18 | 5 | ep18~t2d~024 | The travellers' room is suddenly full. | 640,380,960
-18 | 6 | ep18~t2d~042 | The street's lamps go out, one by one. | 640,360,900
+18 | 6 | ep18~t2d~033 | The street's lamps go out, one by one. | 640,360,900
 19 | L | ep19~t3b~046 | The road underneath, in the game now
 19 | 1 | ep19-t3a-h2_00 | The hatch at her mother's house. | 640,360,900
 19 | 2 | ep19~t3b~027 | Down in the cellar. | 520,360,900
 19 | 3 | ep19~t3c~033 | Bowls light as he passes.
 19 | 4 | ep19~t3d~022 | The smugglers' market.
-19 | 5 | ep19-t3d-k1_19 | The maker finds their own line on the lamp.
-19 | 6 | ep19~t3d~062 | Somebody warms the witch's hands.
+19 | 5 | ep19~t3d~047 | The maker finds their own line on the lamp. | 640,340,860
+19 | 6 | ep19~t3d~063 | Somebody warms the witch's hands. | 640,440,640
 20 | 1 | ep20~name~013 | A name off the washing line.
 20 | 2 | ep20~a1~007 | A gap in the line.
-20 | 3 | ep20~a1~026 | Passing crates along.
+20 | 3 | ep20~a1~028 | Passing crates along. | 600,340,800
 20 | 4 | ep20-a2-p_101 | The whole pier, before supper.
-20 | 5 | ep20-a2-p_103 | Supper. A bowl is put in his hands.
-20 | 6 | ep20-a2-p_123 | Lamps at dusk.
+20 | 5 | ep20~a2~017 | Supper. The bowls come round. | 560,390,700
+20 | 6 | ep20~a2~030 | Lamps at dusk.
 21 | 1 | ep21~rocks~015 | He leans at the front with his lamp.
 21 | 2 | ep21~rocks~028 | People on the rocks light the way out.
 21 | 3 | ep21~rocks~054 | The boat goes where the light goes.
 21 | 4 | ep21~rocks~071 | The last of them, then open water.
-21 | 5 | ep21-a5-e_106 | The leaflet: over there, they know about this.
-21 | 6 | ep21~a6~009 | Three backs at the rail. One light stays on.
+21 | 5 | ep21-a5-e_106 | Held up to his lamp: over there, they know about this. | 640,370,860
+21 | 6 | ep21~a6~042 | The shore goes dark. One light stays on.

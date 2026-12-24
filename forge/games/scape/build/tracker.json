@@ -1,16 +1,7 @@
 {
- "updated": "24 Dec 10:28pm Melbourne time",
- "now": "Replace all 18 close-ups and full-screen pictures with in-game moments (must be live before pass 2 carries on)",
- "now_steps": [
-  [
-   "done",
-   "Episodes 4 and 5: nothing leaves the game view (live in v0.51)"
-  ],
-  [
-   "doing",
-   "The other scenes: ranch, Kindlewick, port, mine (next live version)"
-  ]
- ],
+ "updated": "24 Dec 11:12pm Melbourne time",
+ "now": "Pass 2 · R3 valley eps 6-8 is next",
+ "now_steps": [],
  "done": [
   [
    "Smell entrance + room 1",
@@ -129,6 +120,16 @@
   ],
   [
    "Beats book v0.21: new pictures for episodes 4 and 5 (pages 30 to 33)",
+   "",
+   ""
+  ],
+  [
+   "Every close-up and full-screen picture replaced with in-game moments (22 scenes)",
+   "0.52",
+   "7 / potential 8.5"
+  ],
+  [
+   "Beats book v0.22: 15 new pictures (episodes 3, 14, 15, 17 to 21)",
    "",
    ""
   ]
