@@ -631,3 +631,12 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - DRAFT for him: how the mine opens, the goats' warning, the three doors, the ring of lamps, the road and its holes, the arrow that never lands, the sleeve, the goat that follows, the dusk arrival.
 - Learned: a won fight in the log can still be invisible on screen; look at a picture of every fight. Changed: CALIBRATION, the round 6 brief.
 - Source: games/scape/demo/v0.40-src/. Next = round 6 (games/scape/build/BRIEF-R6-kindlewick-1.md).
+
+## 24 Dec 2026, 10:40am to 12:19pm AEDT · Act 1 pass 1, round 6: Kindlewick, eps 14-16, v0.41 LIVE
+- New: episode 14 "The glow" (the welcome, lighting Main Street, the show, the travellers' room), episode 15 "Their side" (the war notice under the festival bills, the night the wind puts every lamp out) and episode 16 "The turn" (festival night, the great lamp, finding the Ranger). The town's buildings and streets are unchanged; the old story inside the walls is switched off.
+- Story-beat menu: nine new starts; four old ones that clashed are gone. The gate at dusk went from 22 to 60 frames a second in the test browser.
+- Reviewer, three rounds: finish 5.5, potential 8.5 (the lowest finish of the six rounds; the townsfolk's drawing is what holds it back).
+- Tested with real keys: end of ep 13 to the morning after ep 16 in one unbroken run on the final build, twice (12 min 30 s each, no script errors); reloading mid-episode, every new jump start, Dungeon Mode still there. Sound, phone size and a run from New Game not tested.
+- DRAFT for him: the taper run, the lamp full of moths, the welcome that repeats, the travellers' room, the gale and the cupped flame, the throwing stall, the great lamp and the applause, the lamp turned down and the one firefly.
+- Learned: cover the words and look at the picture before the review; change of room must refit the view. Changed: CALIBRATION, the round 7 brief.
+- Source: games/scape/demo/v0.41-src/. Next = round 7 (games/scape/build/BRIEF-R7-kindlewick-2.md).

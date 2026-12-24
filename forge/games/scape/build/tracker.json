@@ -1,42 +1,14 @@
 {
- "updated": "24 Dec 10:37am Melbourne time",
- "now": "Round 5 is live as v0.40. Next: round 6, Kindlewick episodes 14 to 16.",
+ "updated": "24 Dec 12:19pm Melbourne time",
+ "now": "Round 6 is live. Round 7 (Kindlewick, episodes 17 to 19) starts in its own thread",
  "now_steps": [
   [
    "done",
-   "Locks, lessons and the live build read"
+   "Round 6 shipped to Catalyst v0.41"
   ],
   [
-   "done",
-   "Reference pictures opened, two episodes planned"
-  ],
-  [
-   "done",
-   "Drawing the old war road, the pass and the mine yard"
-  ],
-  [
-   "done",
-   "Episode 12, The spill"
-  ],
-  [
-   "done",
-   "Episode 13, The mine: walking him in, opening it, first room joined on"
-  ],
-  [
-   "done",
-   "Jump-to-story-beat menu and saves, with a start past the mine at Kindlewick"
-  ],
-  [
-   "done",
-   "Played with real keys from the end of episode 11"
-  ],
-  [
-   "done",
-   "Separate review, fixes"
-  ],
-  [
-   "done",
-   "Ship to Catalyst"
+   "todo",
+   "Round 7: the shrine, back in town, the tunnels"
   ]
  ],
  "done": [
@@ -89,10 +61,14 @@
    "R5 · Cliff ending, episodes 12-13: the spill, into the mine",
    "0.40",
    "review 6.5, potential 8.5"
+  ],
+  [
+   "R6 · Kindlewick, episodes 14-16: the glow, the wind, festival night",
+   "0.41",
+   "review 5.5, potential 8.5"
   ]
  ],
  "next": [
-  "R6 · Kindlewick eps 14-16",
   "R7 · Kindlewick eps 17-19",
   "R8 · Port + ferry eps 20-21",
   "R9 · Dungeon key rooms: bell, thunderhead, hanging one, meeting the witch, the king, the Ranger's Q",

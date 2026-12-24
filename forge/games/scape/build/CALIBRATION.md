@@ -50,3 +50,13 @@ Reviewer questions learned (ask every time):
 - LESSON 3: a count that means loss (fireflies) only ever goes one way. Write the numbers down in order before building.
 - LESSON 4: test scripts must check that a fight was won before taking the next picture.
 - LESSON 5: measure frame rate where the round ENDS too. Kindlewick at dusk ran at 13 to 27 in the test browser because every person asked for the whole list of lamps.
+
+## R6 (Kindlewick eps 14-16, v0.41, 24 Dec)
+- Reviewer finish 5.5 in all three rounds (last: ep 14 6, ep 15 5, ep 16 6) / potential 8.5. Each round fixed its list; the number didn't move, because what is left is the people, not the staging.
+- WHY NOT 6.5: the townsfolk (one big-headed body in bright recolours, front view only, always smiling) can't act fear or turn their backs, and these three episodes are about exactly that. Also at first the key moments were staged but didn't read as pictures: the blackout still had lit windows and stalls, the Ranger stood up instead of going down, and a house hid the middle of the square.
+- LESSON 1: before the review, look at each key moment with the words covered. If the picture doesn't say it, stage it again.
+- LESSON 2: check what stands IN FRONT of the stage. A building at the front edge of a square has to thin out when somebody is behind it.
+- LESSON 3: "every light goes out" means finding every light: lamp list, window glow, stall bulbs, string lights, and a late glow pass drawn over the top.
+- LESSON 4: the unbroken run caught a camera zoom that stuck after the bedroom; every jump start missed it. Any code that changes room must refit the view.
+- LESSON 5: when an episode's meaning sits in how a crowd behaves, draw that behaviour first (backs, shoulders up, heads down). Staging can't rescue a smiling sprite.
+- LESSON 6: a close-up drawn in code (the notice, the moth lamp, the lamp's underside) reads better than any caption and costs little.
