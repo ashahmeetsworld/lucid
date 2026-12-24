@@ -238,7 +238,7 @@ RK8.forEach((q, i) => { if (!q.who) return; const W = RK8.filter(o => o.who), mk
 const dawn8 = () => port8() && s20_() <= 1 ? Math.max(0, Math.min(1, (7.6 - hour) / .8, (hour - 4) / .6)) : 0;
 const DGL8 = Array.from({length: 170}, (_, i) => ({x: 5202 + hx47(i, 1, 90) * 214, y: 3710 + Math.pow(hx47(i, 2, 90), .7) * 270, w: 3 + Math.round(hx47(i, 3, 90) * 9), p: i * 1.7}));
 function dawnDraw8() { const k = dawn8(); if (k <= .02) return; const y0 = Math.round(cam.y), x0 = Math.round(cam.x), up = V51.sea ? .35 + .65 * (V51.sea.sun || 0) : 1, fade = (g0, m) => { const c = y => Math.max(0, Math.min(1, (3972 - y) / 130)); for (let i = 0; i <= 6; i++) g0.addColorStop(i / 6, m(c(y0 + H * i / 6), y0 + H * i / 6)); return g0; };
-  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = fade(g.createLinearGradient(0, y0, 0, y0 + H), c => { const q = c * k * .62; return `rgb(${255 - Math.round(38 * q)},${255 - Math.round(92 * q)},${255 - Math.round(78 * q)})`; }); g.fillRect(x0 - 2, y0 - 2, W + 4, H + 4);
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = fade(g.createLinearGradient(0, y0, 0, y0 + H), c => { const q = c * k * .4; return `rgb(${255 - Math.round(38 * q)},${255 - Math.round(92 * q)},${255 - Math.round(78 * q)})`; }); g.fillRect(x0 - 2, y0 - 2, W + 4, H + 4);
   g.globalCompositeOperation = 'lighter'; g.fillStyle = fade(g.createLinearGradient(0, y0, 0, y0 + H), (c, y) => `rgba(255,140,70,${(.25 * c * k * up * Math.max(.25, Math.min(1, (y - 3380) / 560))).toFixed(3)})`); g.fillRect(x0 - 2, y0 - 2, W + 4, H + 4);
   g.restore(); }
 // gold on the harbour water, thicker towards the mouth
