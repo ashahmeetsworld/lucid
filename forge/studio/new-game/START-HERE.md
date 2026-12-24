@@ -1,5 +1,8 @@
 # New Lucid game · start here · v0.2 (6 Dec 2026)
 
+## Step 0 · Build your window (24 Dec 2026, Ashah: "the game should have its window built too")
+Before anything else: copy new-game/READINESS-TEMPLATE.md to forge/games/<game>/build/READINESS.md and fill sections 1-3. Read forge/studio/TRANSFER.md (lessons from every game so far). Copy Scape's check_fresh.py, SOURCES.json shape and tracker (forge/games/scape/build/). Then start.
+
 For L—003 and every game after. A new game project starts from what Scape and Fatal Frenzy already learned.
 
 ## 1. Paste this into the new project's instructions

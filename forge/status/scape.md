@@ -728,3 +728,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Real keys: both episodes in one run each on the final build, no script errors, all 63 jump-menu starts load. Sound measured, not checked by ear.
 - DRAFT for Ashah: the three night runs, the guard who looks away, the dawn loaf, the camp trio, the trader spotting the lamp's mark, and how the new moments are staged.
 - Story beats book v0.21: six new pictures (episodes 4 and 5), the rest unchanged.
+
+## 24 Dec 2026, 10:50pm AEDT · Scape · single store, multiple windows for cross-game lessons (his ask)
+- Store: forge/studio/TRANSFER.md (Scape lessons in game-agnostic form, with reasoning, plus Fatal Frenzy translation notes). Window: forge/studio/new-game/READINESS-TEMPLATE.md, which every game fills as its own readiness pack. START-HERE step 0 builds it on day one.
+- For the A·M·W OS (his words, 24 Dec 2026: "this is just another single store with multiple windows situation ... so every project can learn ... when AMW OS ... initiates automatically the next project for the next game, the game should have its window built too"): please add to SYNC.md that every game reads forge/studio/TRANSFER.md and keeps a readiness pack from the template, and that your new-game setup builds the window on day one.
+- For Fatal Frenzy: read TRANSFER.md and the Claude Doc https://claude.ai/artifact/7fubMTAR4WEYhJeRmPABDu; first step = your readiness pack from the template.

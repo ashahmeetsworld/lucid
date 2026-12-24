@@ -1,0 +1,39 @@
+# Lucid Studio Book · cross-game transfer of knowledge (living file; started 24 Dec 2026 from Scape)
+Every game writes its hard-won lessons here in game-agnostic form, with the reasoning. Every game reads it at start. The person-facing version for each handover is a Claude Doc. Scape to Fatal Frenzy v1.0: https://claude.ai/artifact/7fubMTAR4WEYhJeRmPABDu
+Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multiple windows situation ... so every project can learn ... when AMW OS ... initiates automatically the next project for the next game, the game should have its window built too."
+
+## How the store works
+- One store: forge/studio/ (this file + PLAYBOOK, QUALITY-GATES, FLAGS, CAPTURE).
+- Windows: each game reads the store through its own readiness pack (forge/games/<game>/build/READINESS.md), built from new-game/READINESS-TEMPLATE.md. A new game gets its window on day one (new-game/START-HERE.md step 0).
+- A game adds a lesson here when it would change how ANOTHER game is built. Game facts stay in the game's folder.
+
+## Core principles (Scape, 3-24 Dec 2026; reasoning in the Claude Doc)
+1. Decide quality BEFORE building: locks, his reference pictures, and how each moment plays IN the game's own view, all in the brief. Why: almost every costly miss in Scape came from building before these were settled.
+2. Essence first: one line per character, place and system. Every later choice is tested against it. Why: a feature list can't test anything; an essence can.
+3. Mechanics come from who the character is. Why: the character then teaches the rule and no tutorial is needed.
+4. Knots over ingredients: one element carrying several meanings beats several good ideas side by side.
+5. Fewer, better: an exceptional core before breadth ("I'd rather have a smaller, exceptionally executed build").
+6. Stay in the game's view: no close-ups, full-screen paintings or first-person inserts unless he asks (they break the art style). Too small to read = solve it in play.
+7. One living source he actually reads, kept current, checked by script. No version copies; git keeps history.
+8. Honest scores: finish and potential separately, never raised to ship. He picks on potential and resonance.
+
+## Proven practices
+- A readiness pack read first by every run; a calibration log that changes the next brief DURING the run; a resume record.
+- Small rounds, each shipped to Catalyst (forge/platform/ship.py) with its honest score and one short report: version, score, lesson, the thing attached.
+- Boards of real options judged in a real game frame; his pick is the go.
+- A separate reviewer briefed with his refs and the rules; off-view or style-breaking work fails.
+- Build in separate threads with 12-minute timeboxed steps; the main thread stays free to talk; STOP means stop; a hard stop at the usage limit.
+- A live tracker page (tracker.json > tracker.py > one artifact) and a living book of real in-game captures.
+- A freshness check (SOURCES.json + check_fresh.py) that fails a build when a source is older than the newest lock.
+- Real sound by ear (real recordings + the ear harness), never code-made.
+
+## Pitfalls
+- Briefing in words when he has pictures. Restyling approved work. Tweaking more than he flagged.
+- Re-asking anything he settled: search the locks first.
+- Trusting a bot's perfect inputs: add mash, idle and break-it runs, plus one unbroken run on the final build.
+- A lift round spent on bugs, shipped at the same score: cap bug-fixing at a third of the round and re-score after fixes.
+- Silence during builds; replying to every message of a burst; times not in his zone; referring to things without attaching them.
+- Standalone .md files for things he should read (he never reads them).
+
+## Per-game translation notes
+- Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud).

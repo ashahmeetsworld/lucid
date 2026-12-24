@@ -4,6 +4,8 @@ How Lucid makes games, learned from the games themselves. Every Lucid game proje
 
 | File | What it holds |
 |---|---|
+| `TRANSFER.md` | Cross-game transfer of knowledge: principles, practices and pitfalls each game learned, with reasoning, plus per-game translation notes. One store; each game reads it through its readiness pack (its window). |
+| `new-game/READINESS-TEMPLATE.md` | The window every game builds on day one: its readiness pack, read first by every build run. |
 | `QUALITY-GATES.md` | Start, middle and end gates for every job: the job card, checks while building, the honest end score, usage rules. |
 | `PLAYBOOK.md` | Part 1: how Ashah works. Part 2: how we build. Each entry is a recipe any project can copy. |
 | `CAPTURE.md` | How a project spots a lesson and writes it in. Read it before you write. |
