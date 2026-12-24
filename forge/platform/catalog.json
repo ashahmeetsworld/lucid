@@ -365,9 +365,9 @@
         {
           "version": "0.67",
           "path": "forge/platform/builds/scape/0.67/index.html",
-          "size": 36425678,
-          "sha256": "3e77a67d8eb326e23efc59c12b1e130aedb34aac42a058037c41abcc00a10c7c",
-          "notes": "Act 1 demo v0.67"
+          "size": 36447698,
+          "sha256": "1a2b8d8100596569c9ef0d993197aa5556490d305072e8c09ce6661283144d66",
+          "notes": "Act 1 valley, episodes 4 to 8, potential round. Reviewer before the last fixes: potential 7.5 / 8 / 7 / 8 / 8, finish 6.5 / 6 / 5 / 6 / 6.5; the fixes after it are not re-scored."
         }
       ],
       "release": "upcoming",
