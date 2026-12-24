@@ -490,3 +490,31 @@ if __name__ == '__main__':
         if x + a.shape[1] > 640: x, y, rh = 0, y + rh + 3, 0
         S[y:y+a.shape[0], x:x+a.shape[1]] = a; x += a.shape[1] + 4; rh = max(rh, a.shape[0])
     Image.fromarray(np.concatenate([show(S, 'day', (150, 144, 40)), show(S, 'night', (36, 48, 40))])).resize((S.shape[1]*2, S.shape[0]*4), 0).save('/tmp/c/out/things.png')
+
+# ===== lift 6: the wall reads at a glance ======================================================================================
+def warrow(n, w, h, x0, y0, x1, y1):                                          # an arrow in the rock: a long thin shaft, two pale vanes at the far end, a chip knocked out where it went in, its shadow on the stone under it
+    a = cv(w, h); d = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / d, (y1 - y0) / d
+    line(a, x0, y0 + 4, x1 + 1, y1 + 2, O('rock', 0))
+    line(a, x0, y0, x1, y1, O('wood', 5)); line(a, x0, y0 + 1, x1, y1 + 1, O('wood', 2))
+    for k in range(6):
+        X, Y = x0 + ux * (k + 1), y0 + uy * (k + 1); px(a, X + k * .3 * (1 if ux < 0 else -1), Y - 2 + (k > 4), O('goat', 5)); px(a, X, Y - 1, O('goat', 4)); px(a, X, Y + 2 - (k > 4), O('red', 2))
+    for i, j in ((0, -1), (0, 0), (0, 1), (-1, 0), (0, 2), (1, 2), (-1, 1)): px(a, x1 + i, y1 + j, O('rock', 0))
+    px(a, x1 - 1, y1 - 1, O('rock', 5)); px(a, x1 + 1, y1 + 3, O('rock', 5)); T[n] = (a, [int(x1), int(y1)])
+warrow('arrowW0', 24, 12, 20, 4, 3, 5); warrow('arrowW1', 22, 15, 19, 3, 3, 9)
+def ledge6(n, w, sd):                                                         # a shelf with a top you could stand on: turf seen from above, lit along the front, and a broken face of rock holding it up, in the same angle as every other step up here
+    r = np.random.default_rng(sd); h = 42; a = cv(w + 6, h); cx = (w + 6) / 2; ty = 11
+    jag = np.repeat(r.integers(-2, 3, w), 5)[:w + 6]
+    for x in range(3, w + 3):
+        u = (x - cx) / (w / 2); e = max(0, 1 - abs(u) ** 2.6) ** .5; b0 = int(ty - 8 * e + jag[x] * .4); f0 = int(ty + 7 * e + jag[x] * .5); bot = int(f0 + 4 + 17 * max(0, 1 - abs(u + .15) * 1.15) + jag[(x * 3) % w])
+        for y in range(f0, bot): c = 4 - int((y - f0) / 4) - (u > .25) - (u > .7); px(a, x, y, O('rock', int(np.clip(c, 1, 5))))
+        if x % 9 == sd % 9: [px(a, x + (y % 3 == 0), y, O('rock', 0)) for y in range(f0 + 2, bot)]
+        px(a, x, f0 + 7, O('rock', 1)) if e > .7 and x % 5 else None; px(a, x, bot, O('rock', 0))
+        for y in range(b0, f0): px(a, x, y, O('grass', 2 if y < b0 + 2 else 4 if r.random() < .12 else 3))
+        px(a, x, f0 - 1, O('grass', 6)); px(a, x, f0, O('grass', 4)); [px(a, x, f0 + 1 + k, O('grass', 2)) for k in range(int(r.integers(0, 4)))]
+    b = ink(a.copy(), O('rock', 0)); b[:ty - 1][(a[:ty - 1] == 0)] = 0                                                 # no line round the back: it's part of the wall
+    for x in range(8, w - 2):
+        ys = np.nonzero(a[:, x])[0]
+        if len(ys): [px(b, x + 4, y, O('rock', 1)) for y in range(ys[-1] + 2, min(h, ys[-1] + 5)) if (x + y) % 2 and b[y, min(w + 5, x + 4)] == 0]
+    old = T[n]; T[n] = (b, None); return old
+for n, w, sd in (('led0', 50, 2), ('led1', 46, 6)):
+    o = ledge6(n, w, sd); T[n] = (T[n][0], [T[n][0].shape[1] // 2, 12])
