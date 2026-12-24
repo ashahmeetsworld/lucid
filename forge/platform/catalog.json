@@ -389,6 +389,13 @@
           "size": 37665100,
           "sha256": "78df7d2e16954b01973f9cb9eccf11bfe50c35df43121d586a581b5b2df062ec",
           "notes": "Cliff country eps 9-13: the Ranger watches from the trees, a lookout over the valley, the last arrow lights the way up, the war road full of fireflies. Finish 7.5 to 8.5, potential 9 to 10 beside Ashah's scored pictures (eps 9, 10, 12)"
+        },
+        {
+          "version": "0.71",
+          "path": "forge/platform/builds/scape/0.71/index.html",
+          "size": 37680053,
+          "sha256": "cdfdbd5f5c2907081004437c58a87a538d00d8d209deb39f42138f67bd9c8342",
+          "notes": "Act 1 demo v0.71: port and crossing. Pale boardwalk, painted green ship; lanterns light outward from the supper table; dawn over the harbour; pairs on the rocks (blind against v0.64: finish 8.2 from 7.4, potential 9.65 from 9.35)"
         }
       ],
       "release": "upcoming",
