@@ -1,1 +1,1 @@
-await S.jumpT('Ep 20 · A borrowed name'); for(const [x,y] of [[5110,3530],[5150,3500],[5200,3500],[5430,3500],[5490,3540],[5300,3410]]){ await walk(x,y,{r:5,max:9000}); L(x,y,'->',await S.st0()); await shot('w_'+x); } S.err();
+await S.jumpT('Ep 20 · Supper on the pier'); await walk(5270,3680,{r:5,max:20000}); await press('Enter',300); await S.film('p_1',{every:900,max:60000,until:'rr8().s20===5&&!cut&&!convo'}); S.err();

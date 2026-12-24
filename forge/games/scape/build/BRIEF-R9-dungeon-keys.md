@@ -1,5 +1,14 @@
 [TIMEBOX 12m] applies to EACH helper or step: run `date` at the start of each step; before 12 minutes pass, stop, save files, and return what is done + what is left. The build thread carries on step by step, shipping after EACH piece.
 
+## R8 NOTES (24 Dec, read first)
+- WELD BASE = 0.43, source forge/games/scape/demo/v0.43-src/. Copy its qa/ folder: w.sh (weld + restart test browsers), par.sh (snippets side by side), u.txt (unbroken run).
+- Sources to fix BEFORE building: the d2 and d3 pages (SOURCES.json _r5_note, _r7_note) still predate the boss picks.
+- Speed: never put a canvas filter on a sprite drawn every frame. Bake the lit version (see the two "speed" swaps in weld.py). Dark rooms with many lights: measure frame rate where the fight happens.
+- Close-ups: big7({k, d}) for a held object, Xt8.view-style full pictures for vistas. Plan one per key beat (the Ranger's Q, meeting the witch, the king's flame turning blue).
+- Boss and hero must both be readable: keep props off faces, open space round him, lamp glow low when he stands still.
+- The short card that stands in for meeting the witch (ep 17 to 18) is still there: this round replaces it.
+- Known, for pass 2: heroes turn pink or black-haired near many lamps at night. It will show in dungeons too, so check it early.
+
 # R9 · Dungeon key rooms (pass 1, last round). His order, 24 Dec 3:56am. Ship EACH piece to BOTH Dungeon Mode (Dungeons list) and the Act 1 game.
 Read first:
 - READINESS-4am.md (sections 3 and 3b), CALIBRATION.md (every lesson, esp. "dark rooms: only shapes a player can name", "look at a picture of every fight", "finish + potential")

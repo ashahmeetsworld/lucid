@@ -61,3 +61,12 @@ Reviewer questions learned (ask every time):
 - LESSON 4: the unbroken run caught a camera zoom that stuck after the bedroom; every jump start missed it. Any code that changes room must refit the view.
 - LESSON 5: when an episode's meaning sits in how a crowd behaves, draw that behaviour first (backs, shoulders up, heads down). Staging can't rescue a smiling sprite.
 - LESSON 6: a close-up drawn in code (the notice, the moth lamp, the lamp's underside) reads better than any caption and costs little.
+
+## R8 (port + ferry eps 20-21, v0.43, 24 Dec)
+- Reviewer finish 6.5 twice (last: ep 20 6.5, ep 21 7) / potential 8.5 (ep 21 9). Best ending so far.
+- WHAT WORKED: close-ups and full-view pictures planned before building. The look back and the hand going out to where the dog's head would be both read with no words.
+- WHY NOT 7: ep 20 plays its two warmest moments (the line, supper) in the wide view with a dozen small people. A crate sat over every face until the second review.
+- LESSON 1: anything somebody carries sits at chest height. Check the face is visible in every frame of a repeated action.
+- LESSON 2: a gathering is an open ring of 6 with clear space round the hero; everybody else goes to the edges.
+- LESSON 3: speed. A live canvas filter on each sprite, or relighting each person every frame, cost three quarters of the frame rate. Make the lit picture once per step of light and keep it.
+- LESSON 4: captions, clock and buttons come off for every full-view picture, and any caption is cleared before the last one.
