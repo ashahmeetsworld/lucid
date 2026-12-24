@@ -333,6 +333,13 @@
           "size": 35773841,
           "sha256": "a6f35f9e9850dc2ae63ee8c755de923cda238e9f87fd6f3c96bb270ddc99ae4c",
           "notes": "Act 1 demo v0.62"
+        },
+        {
+          "version": "0.63",
+          "path": "forge/platform/builds/scape/0.63/index.html",
+          "size": 35796734,
+          "sha256": "c3428d8dd5a2ffb4f09651c60b70857a356178be086d151387b79971000758c6",
+          "notes": "Cliff country lift 2, eps 9-13: his shadow crosses the path first, firefly arrows, the village goes dark to one fire. Reviewer potential 8, finish 6 on the stricter scale; last fixes not re-scored"
         }
       ],
       "release": "upcoming",
