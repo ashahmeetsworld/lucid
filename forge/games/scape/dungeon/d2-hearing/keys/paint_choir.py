@@ -67,4 +67,4 @@ def extra(p, rng, info):
 an = np.random.default_rng(5); DOME = (np.abs(XX - 400) / 152) ** 2.4 + (np.clip(236 - YY, 0, 999) / (204 + (noise(an, 14, 9) - .5) * 26)) ** 2.4 < 1; DOME &= YY < 240
 PW = [(262, 340, 32, 17), (548, 338, 26, 14)]
 def deco2(*a): a[2]['pw'] = PW; deco(*a)
-i = room('choir', 211, RECTS, [[(400, 520), (400, 470), (397, 440)]], [[322, 404, 6, 'prop'], [512, 388, 6, 'prop'], [474, 414, 15, 'cart']], tun=[508, 202], WH=64, holes=[*PW, (400, 238, 92, 26)], deco=deco2, extra=extra, dome=DOME)
+i = room('choir', 211, RECTS, [[(400, 520), (400, 440)]], [[322, 404, 6, 'prop'], [512, 388, 6, 'prop'], [474, 414, 15, 'cart']], tun=[508, 202], WH=64, holes=[*PW, (400, 238, 92, 26)], deco=deco2, extra=extra, dome=DOME)
