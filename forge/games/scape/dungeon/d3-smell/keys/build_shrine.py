@@ -27,6 +27,7 @@ d3 = sub(d3, "const d3Fumed = s => s.state !== 'calm' && fumeAt(", "const d3Fume
 d3 = sub(d3, "  if (s.rv) return [S, S.clean", "  if (s.rv || s.clr > 0) return [S, S.clean")
 d3 = sub(d3, "if (mode === 'ending' && D3.lost) d3Start(); }", "if (mode === 'ending' && D3.lost) K.id === 'r1' ? d3Start() : gameOver(); }")
 d3 = sub(d3, "mode === 'over' || mode === 'paused')) { e.preventDefault(); d3Start(); }", "mode === 'over' || mode === 'paused')) { e.preventDefault(); kAgain(); }")
+d3 = sub(d3, "  if (D3.exitOpen) { const [ex, ey] = D3.room.exit; for (let i = 0; i < 10; i++)", "  if (D3.exitOpen && !kDoor()) { const [ex, ey] = D3.room.exit; for (let i = 0; i < 10; i++)")
 js = 'const PLACE = ' + rd(D + '/art/place.json') + ';\n' + ''.join(crew if f == 'crew' else rd(f'{S}/{f}.js') for f in ['base', 'pre2', 'act2', 'crew', 'team']) + post + d3 + ent + rd(D + '/../../keys/kcore.js') + ''.join(rd(f'{D}/{f}.js') for f in ['keys3', 'place3', 'thunder', 'witch', 'king'] if os.path.exists(f'{D}/{f}.js'))
 # the recorded sounds: only the ones this page's cues name are packed in
 SF = rd(D + '/../../keys/ksnd.js') + rd(D + '/snd3.js'); SN = D + '/../../keys/snd/'

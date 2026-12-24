@@ -116,7 +116,7 @@ def build(name, seed, plan):
     im[vis] = f[vis]; water(im, rng, w2, seed, plan.__name__ == 'witch')
     ms = (m2 == 4) & (kind == 0) & mask
     for y, x in np.argwhere(ms & (rng.random((H, W)) < .1)): p.r('#26402a', x - 1, y); p.r('#4b7036', x, y - 1); p.r('#33562e', x + 1, y); (rng.random() < .16) and p.r('#8fae52', x, y - 1)
-    extra(p, rng, w2, lv, m2); q = w2.copy(); [q.__iand__(np.roll(np.roll(w2, a, 1), b, 0)) for a, b in ((-9, 0), (9, 0), (-5, 0), (5, 0), (0, -4), (0, 4))]; q &= inside > 6; pts = np.argwhere(q); pts = pts[np.random.default_rng(1).permutation(len(pts))[:130]]; L.setdefault('water', {})[name] = [[int(b), int(a)] for a, b in pts]
+    extra(p, rng, w2, lv, m2); q = w2.copy(); [q.__iand__(np.roll(np.roll(w2, a, 1), b, 0)) for a, b in ((-9, 0), (9, 0), (-5, 0), (5, 0), (0, -4), (0, 4))]; q &= inside > 6; pts = np.argwhere(q); pts = pts[np.random.default_rng(1).permutation(len(pts))[:130]]; L.setdefault('wet', {})[name] = [[[int(a), int(b)] for a, b in zip(*[np.flatnonzero(np.diff(np.concatenate([[0], r.astype(int), [0]])) == k) for k in (1, -1)])] for r in w2[130:450:2, :]]; L.setdefault('water', {})[name] = [[int(b), int(a)] for a, b in pts]
     # the rim, room 1's own stones, back on top
     oi = o.astype(int); key = oi[..., 0] * 65536 + oi[..., 1] * 256 + oi[..., 2]; st = np.isin(key, [a * 65536 + b * 256 + c for a, b, c in STONES]); keep = (~mask & near) | (mask & st & ((inside <= 10) | (Y > 424) | (Y < 156)))
     foot = np.zeros_like(mask); [foot.__ior__(np.roll(np.roll(keep, k, 0), k // 2, 1)) for k in range(1, 6)]; q = foot & mask & ~keep; im[q] = (im[q] * .62).astype(np.uint8); im[keep] = o[keep]
@@ -129,7 +129,7 @@ def joints(rng, z, m, size, seed, k=1): s, idn, j = slabs(H, W, seed, size, (0, 
 # =====================================================================================================================
 # THE KING'S HALL: a round stone floor standing in black water, a stair of four steps up to the seat, gold let into it
 def king(rng, mask, ins):
-    e = ell(400, 300, 164, 99) + (noise(H, W, 9, 5) - .5) * .05; plat = e < 1; walk = (abs(X - 400) < 21) & (Y > 380) & (Y < 436); top = ell(400, 196, 74, 40)
+    e = ell(400, 300, 164, 99) + (noise(H, W, 9, 5) - .5) * .05; plat = e < 1; walk = (abs(X - 400) + (noise(H, W, 8, 27) - .5) * 9 < 22) & (Y > 380) & (Y < 436); top = ell(400, 196, 74, 40)
     z = np.full((H, W), -5); s, j = joints(rng, z, None, (24, 14), 31); z[plat | walk] = 0; mat = np.zeros((H, W), int); wt = ~(plat | walk)
     a = np.arctan2((Y - 300) / .6, X - 400); r = np.hypot(X - 400, (Y - 300) / .6); ring = np.floor((r - 46) / 23).clip(-1, 5).astype(int); seg = np.floor((a + 3.1416) / 6.2832 * np.where(ring < 0, 6, 12 + ring * 5)).astype(int); u = (a + 3.1416) / 6.2832 * np.where(ring < 0, 6, 12 + ring * 5) - seg
     h = np.random.default_rng(4).random((8, 60)); z = np.where((plat) & (h[ring + 1, seg % 60] > .74) & (r > 54), -1, z)
@@ -141,10 +141,10 @@ def king(rng, mask, ins):
     brk = plat & (ell(300, 366, 30, 15) + (noise(H, W, 7, 9) - .5) * .7 < 1) | plat & (ell(541, 262, 20, 22) + (noise(H, W, 7, 12) - .5) * .7 < 1); z[brk] = -5; wt = wt | brk; mat[brk] = 0    # corners of the floor that have gone in
     for k, (rx, ry) in enumerate([(88, 46), (76, 38), (64, 30), (52, 23)]):                                              # the stair, three pixels a step
         q = ell(400, 200, rx, ry) < 1; z[q] = 3 * (k + 1); mat[q] = 0; wt[q] = False; rim = q & (ell(400, 200, rx - 5, ry - 3.4) > 1); mat[rim & (k in (0, 3))] = 1
-    run = (abs(X - 400) < 10) & (Y > 214) & (Y < 392 + (np.sin(X * 1.9) * 2)); mat = np.where(run & (plat | walk), 2, mat); z = np.where(run & (z < 0), 0, z); mat = np.where(run & (abs(X - 400) > 7), 1, mat)
-    mos = plat & (lumps(26, 91) > .73) & (e > .52) & (z > -3) & ~run; mat[mos] = 4; king.z = z
+    fray = (noise(H, W, 5, 21) - .5) * 5 * (noise(H, W, 14, 22) > .45); run = (abs(X - 400) < 10 + fray.clip(-3, 1)) & (Y > 214) & (Y < 392 + (np.sin(X * 1.9) * 2)); mat = np.where(run & (plat | walk), 2, mat); z = np.where(run & (z < 0), 0, z); mat = np.where(run & (abs(X - 400) > 7) & (noise(H, W, 10, 23) > .3), 1, mat)
+    mos = plat & (lumps(26, 91) > .73) & (e > .52) & (z > -3) | run & (lumps(15, 24) > .74); mat[mos] = 4; king.z = z
     def extra(p, rng, w2, lv, m2):
-        im = p.im; run2 = m2 == 2; hem = run2 & ((Y % 13 == 0) | (abs(X - 400) == 4) & (Y % 4 < 2)); im[hem] = hx('#a5474c'); fade = run2 & (noise(H, W, 8, 40) > .68); im[fade] = hx('#54202c')
+        im = p.im; run2 = m2 == 2; hem = run2 & ((Y % 13 == 0) | (abs(X - 400) == 4) & (Y % 4 < 2)); im[hem] = hx('#a5474c'); wetrun = run2 & (Y > 360); im[wetrun] = (im[wetrun] * .72).astype(np.uint8); st = run2 & (Y < 252) & np.isin((Y - 1) % 8, (0, 1)) & False; im[st] = hx('#2c0f18'); fade = run2 & (noise(H, W, 8, 40) > .68); im[fade] = hx('#54202c')
         root(p, rng, [(236, 214), (258, 236), (276, 262), (300, 268), (318, 292), (312, 306)], 6, 1); root(p, rng, [(556, 338), (520, 356), (500, 380), (470, 384), (452, 396)], 6, 1); root(p, rng, [(276, 262), (270, 292), (286, 306)], 3, 1)
         side = w2 & ((ell(400, 300, 172, 105) > 1)); reeds(p, rng, side & (ins > 5) & (ins < 18) & (abs(X - 400) > 60), 26)
         for x, y in ((246, 262), (238, 318), (566, 268), (558, 344), (304, 372), (544, 262), (452, 396), (338, 396)):
