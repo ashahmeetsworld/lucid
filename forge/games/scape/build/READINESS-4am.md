@@ -22,7 +22,7 @@ The ONE file every build run reads in full before anything else. It replaces "re
 | Pinterest pins | /mnt/project-files/scape/art/refs-all/ + pinterest-read-v1.1/read-v1.1.md | Look, palette, density, depth. |
 | Style standard | /mnt/project-files/scape/art/style-standard/ | Palette + rendering ("eastward with an earthbound / stardew leaning palette"). |
 | Monster master sheet | /mnt/project-files/scape/art/enemies/master/ + enemies/SOURCE.md | Which enemies are liked (keep), work, rejected. |
-| Story beats book | /mnt/project-files/scape/story/beats/story-beats-v0.18.pdf | v0.18 (24 Dec): CURRENT for d2 (mine pp29-31, enemies 32-33), d3 (shrine pp44-46, enemies 47-48). act1/haven1/kindlewick/port still the 15 Dec plan (check_fresh fails them on purpose): for those use the notes locks. STILL OPEN in the book (not his yes yet): mine boss look + phase 3, mini-boss attacks + light effect, bell/choir, shadow fighting, witch meeting play, king attacks, reek attacks, shrine 2nd mini-boss = DRAFT when built. |
+| Story beats book | /mnt/project-files/scape/story/beats/story-beats-v0.18.2.pdf | v0.18.2 (24 Dec 3:15pm): CURRENT for all of Act 1 (pp12-41, 48-55, 62-67), mine pp42-47, shrine pp56-61. Every line tagged LOCKED or DRAFT. STILL OPEN: bell/choir order and attacks, thunderhead fight steps, second shrine mini-boss, witch meeting play, king attacks = DRAFT when built. |
 | Cult Classic Vision + Guide | forge/games/scape/vision/cult-classic-vision-v1.0.md (section 10 = 10 questions) + /mnt/project-files/scape/Cult Classic Guide v1.0.pdf | The bar: "the player should leave feeling like they've lived a little life". Quality lens only, never changes plot. |
 | The 100 questions | /mnt/project-files/scape/qa/narrative-qa-v0.1.md (10 dimensions + world memory test + his 5 Scape-ness checks) + scape/notes/playtest-review-prompt-v1.md | Pick the 5-8 that fit each piece; never run all 100. |
 | Project deck | forge/decks/scape/deck.py (live https://claude.ai/artifact/2zJWTGw5WxWGBCC5QVRqLB) | Product/World pages: "One rule per dungeon", "How it plays". If a build changes them, update the deck the same session. |
@@ -61,6 +61,7 @@ Every round:
 - Run check_fresh for that round's sections. A lock made in the run goes into the beats book (and the deck) the same session.
 - THE JUMP-TO-STORY-BEAT MENU is updated for every episode built, so he can jump past unbuilt or skipped parts (dungeons). Each entry is played to its beat. Save slots still load.
 - Refs per place: valley/Haven 1 = the existing first haven + qa/haven-refs + refs-all/valley-turning-autumn-caravan.png. Cliff = pins n71 (cliff bowls) + n4, fireflies. Kindlewick = refs-all/kindlewick-his-13dec/ + art/kindlewick-v4. Port = n02, n44, n55, n75, n53. Dungeons = section 3-old below. Open each as a picture before drawing.
+- BEATS BOOK EDITS (24 Dec): rounds write their as-built notes to /mnt/project-files/scape/story/beats/as-built-<round>.md and NEVER hand-edit the book's .md (a rebuild wipes it); the book thread folds them in.
 - LIVE TRACKER (his ask 24 Dec 4:05am): update https://claude.ai/artifact/9u6Pi9ZGWUwikiSPs5crV5 at every step start/finish and every ship (how: TRACKER.md in this folder). Check it against PROGRESS.md at each ship.
 - After the round: the reviewer score, CALIBRATION line, the next round's brief changed, PROGRESS.md, commit, ship.
 
