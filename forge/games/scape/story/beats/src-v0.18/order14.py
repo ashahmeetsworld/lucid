@@ -1,6 +1,6 @@
 # v0.12: storybook order (his ask 14 Dec): front > the world > Act 1 (episodes, character pages cut in) > Act 2 > Act 3 > appendix
 REN = {"Enemies · dungeon 1": "Act 1 · enemies, the wood", "Enemies · the mine's shadows": "Act 1 · enemies, the shadows", "Enemies · the skull-flames": "Act 1 · enemies, the skull-flames",
-       "Enemies · the shrine's spirits": "Act 1 · enemies, the mutated spirits", "Enemies · the skeleton king": "Act 1 · enemies, the skeleton king",
+       "Enemies · the shrine's spirits": "Act 1 · enemies, the mutated spirits", "Enemies · the skeleton king": "Act 1 · enemies, the skeleton king", "Enemies · the hanging one": "Act 1 · enemies, the hanging one", "Enemies · the thunderhead": "Act 1 · enemies, the thunderhead",
        "Whole game · haven 3": "Act 2 · haven 3, the big city", "Whole game · dungeon 4": "Act 2 · dungeon 4", "Whole game · haven 4": "Act 2 · haven 4, the refuge",
        "Whole game · dungeon 5": "Act 2 · dungeon 5", "Whole game · haven 5": "Act 2 · haven 5, the gorge",
        "Whole game · dungeon 7": "Act 3 · dungeon 7", "Whole game · dungeon 8": "Act 3 · dungeon 8, Memory", "Whole game · still open": "Act 3 · still open",
@@ -22,12 +22,12 @@ for n in range(4, 9): order += new(n)
 order += S("Act 1 · Cliff country, the country")
 for n in (9, 10): order += new(n)
 order += S("Character · The Ranger") + new(11) + S("Act 1 · the first sleep") + new(12) + new(13)
-order += S("Act 1 · dungeon 2, the mine") + S("Act 1 · dungeon 2, room by room") + S("Act 1 · dungeon 2, what it means") + S("Enemies · the mine's shadows") + S("Enemies · the skull-flames")
+order += S("Act 1 · dungeon 2, the mine") + S("Act 1 · dungeon 2, room by room") + S("Act 1 · dungeon 2, what it means") + S("Enemies · the mine's shadows") + S("Enemies · the skull-flames") + S("Enemies · the hanging one")
 order += S("Act 1 · Kindlewick country, the country") + S("Act 1 · Kindlewick, three fires")
 for n in (14, 15): order += new(n)
 order += S("Act 1 · Kindlewick, the war notice")
 for n in (16, 17): order += new(n)
-order += S("Character · The witch") + S("Act 1 · dungeon 3, the shrine") + S("Act 1 · dungeon 3, two halves") + S("Act 1 · dungeon 3, how a room goes") + S("Enemies · the shrine's spirits") + S("Enemies · the skeleton king")
+order += S("Character · The witch") + S("Act 1 · dungeon 3, the shrine") + S("Act 1 · dungeon 3, two halves") + S("Act 1 · dungeon 3, how a room goes") + S("Enemies · the shrine's spirits") + S("Enemies · the thunderhead") + S("Enemies · the skeleton king")
 for n in (18, 19): order += new(n)
 order += S("Act 1 · the lamp") + S("Act 1 · The port, the country")
 for n in (20, 21): order += new(n)

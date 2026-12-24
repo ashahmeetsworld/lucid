@@ -1,16 +1,18 @@
-# Scape · Story beats v0.18
+# Scape · Story beats v0.18.2
 
-24 Dec 2026 · the text companion to story-beats-v0.18.pdf. Both are built from src-v0.18/data.py.
+24 Dec 2026 · the text companion to story-beats-v0.18.2.pdf. Both are built from src-v0.18/data.py.
 
 Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call · DRAFT = a proposal, bin it freely · OPEN = his question, with a lean. The whole season plays in demo v0.32 (the final pass). Episode pages say which build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31.
 
-## What's new in v0.18
+## What's new in v0.18.2
 
+- **Two bosses picked.** The hanging one is the mine's boss. The thunderhead is the shrine's first mini-boss, for now. Each has its own page.
+- **Episodes 4 to 21, as built.** What the live build did where a page was open. All draft, for Ashah to judge in play.
 - **Act 1, re-shaped.** Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back.
 - **Dungeon 2 is the mine.** The old dark is gone. New pages: the place, its three key rooms, why it matters.
 - **Dungeon 3 is the golden shrine.** Two halves, her burn-clean loop, and the king who makes the stench.
 - **Enemy families.** One page per family, sitting with its dungeon.
-- **How current is this book?.** Current to 24 Dec, 3:49am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft.
+- **How current is this book?.** Current to 24 Dec, 4:03am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft.
 
 ## The whole game
 
@@ -40,8 +42,8 @@ Road of the game: haven: the first haven → dungeon: spirit wood → turn: dog 
 ## Nine dungeons, nine lessons
 
 - **D1 · the spirit wood** (Act 1) · *Read it, then hit it* · HIS. Every spirit breathes open and guarded. Watch the tell, strike while it's open. Enemies: wisps, sprouts, antlered sheets: upset, not evil.
-- **D2 · the mine** (Act 1) · *Fight by ear* · HIS. An old mine sealed off in cliff country, eaten by shadow; the way through the mountain. Sound first, then its ripple. The Ranger plants and fires at what he hears while the boy covers him. The boss's false sounds have no ripple. Enemies: true-black shadows; skull-flames whose light isn't safe; two mini-bosses, the great bell and the great choir (order is a draft: bell earlier, choir deeper).
-- **D3 · the golden shrine** (Act 1) · *Follow the clean air, then the stench* · HIS. A golden dome in Kindlewick's outskirts. Clean trails lead to the witch; then only she can follow the stench to its source, the skeleton king. She shoves spirits out of the fumes, the crew strikes, she burns the room clean. Enemies: mutated spirits that turn back to clean blue; the skeleton king. First mini-boss: the thunderhead (his pick 24 Dec 4:00am, 'for now'; all six stay swappable).
+- **D2 · the mine** (Act 1) · *Fight by ear* · HIS. An old mine sealed off in cliff country, eaten by shadow; the way through the mountain. Sound first, then its ripple. The Ranger plants and fires at what he hears while the boy covers him. The boss is the hanging one: it arrives at the seam, hangs and swings, then you're inside its mouth, where false sounds have no ripple; its eye opens and the first swing ever lands. Draft in between: it stops dead when it hears you, and bites where the last sound was. Enemies: true-black shadows; skull-flames whose light isn't safe; two mini-bosses, the great bell and the great choir (order is a draft: bell earlier, choir deeper); boss, the hanging one (locked).
+- **D3 · the golden shrine** (Act 1) · *Follow the clean air, then the stench* · HIS. A golden dome in Kindlewick's outskirts. Clean trails lead to the witch; then only she can follow the stench to its source, the skeleton king. She shoves spirits out of the fumes, the crew strikes, she burns the room clean. Enemies: mutated spirits that turn back to clean blue; first mini-boss, the thunderhead (Ashah's pick for now; all six options stay swappable), second not chosen; the skeleton king.
 - **D4 · the market below** (Act 2) · *Know the price* · DRAFT. Power-ups on offer mid-fight. Take them now and pay later. Spend well or run dry. Enemies: first dream beasts: hungry, bargaining.
 - **D5 · the heavy rooms** (Act 2) · *Brace and hold* · DRAFT. Weight and contact. Some hits must be taken and held, not dodged. The Mender keeps you up. Enemies: beasts that cling and press.
 - **D6 · alone** (Act 2) · *Trust your own read* · DRAFT. Rooms rearrange and talk back. Cues lie. Only what you've learned holds. Enemies: beasts that wear the crew's faces.
@@ -104,6 +106,7 @@ He goes up to the haven to find Grandma. Something is coming up through the town
 - A · Has anyone seen her? Everyone is kind. Nobody has. Her plum jar is still set aside.
 - B · A crack spreads while he's in town. The koi pond drains, a step splits. It runs past the tree's sawn-off limb to an empty house with a painted-over sign.
 - Moment · The founders board the house up and say it's nothing.
+- DRAFT: As built in v0.37: he carries the koi to a tub. As he leaves, the outer wall comes down over the tree's roots.
 - STILL OPEN: Whose house it is stays open on purpose. It isn't the boy's family.
 
 #### E05 · Shut out
@@ -115,7 +118,10 @@ The market closes to outlanders. That's everyone he ran errands for.
 - A · By day a guard turns him back. By night he sneaks goods past the ban to his valley neighbours.
 - He meets the market trader, who helps off the books.
 - It's a stealth mission. Never a waiting game, never an unclear switch from day to night.
-- STILL OPEN: B and the moment.
+- DRAFT: B, as built in v0.37: three night runs through the gap in the wall, past lantern guards. Being caught costs time, never the goods.
+- DRAFT: The trader looks twice at the mark on his lamp. Pays off in ep 8.
+- DRAFT: Moment, as built: one guard turns his lantern away. By morning a loaf has come through the gap that he didn't carry, and the gap is boarded up.
+- STILL OPEN: Ashah hasn't judged B or the moment yet.
 
 #### E06 · Roots cut
 The rot is in the great tree. The town cuts off the sick part.
@@ -125,7 +131,9 @@ The rot is in the great tree. The town cuts off the sick part.
 - Principle (DRAFT): <i class="zmm">fear cuts deeper than the thing it fears</i>
 - The founders cut the sick roots outside the wall. It's the sawn-off limb all over again.
 - The damage runs downhill into the outlanders' land. Their homesteads are hit hard.
-- STILL OPEN: What the player does here. B and the moment. It has to stand apart from the next episode.
+- DRAFT: A and B, as built in v0.38: three roots are sawn. He carries the hives clear, wakes the night man and catches his hen, then stands on the last one until he's lifted off it.
+- DRAFT: Moment, as built: the bus woman's row dies in front of her. One shoot is saved in her cup.
+- STILL OPEN: Ashah hasn't judged A, B or the moment yet.
 
 #### E07 · Refused at the gate
 The rot reaches the homesteads. The neighbours go to the haven for help.
@@ -136,7 +144,9 @@ The rot reaches the homesteads. The neighbours go to the haven for help.
 - Neighbours he knows are turned away. They camp where the roots break through the wall.
 - The valley starts to turn: green to autumn.
 - Side quests feed in: animals lost at night, tracks that lead back to the homesteads.
-- STILL OPEN: What the player does here. B and the moment.
+- DRAFT: A and B, as built in v0.38: he finds the drover's three sheep, then pushes a cart of the neighbours' front doors to the gate through two fights.
+- DRAFT: Moment, as built: the guard would let him in, only him. He turns the cart round.
+- STILL OPEN: Ashah hasn't judged A, B or the moment yet.
 
 #### E08 · The hill slips
 One night the hill gives way. The town takes shelter. The ones outside hold it up.
@@ -148,6 +158,7 @@ One night the hill gives way. The town takes shelter. The ones outside hold it u
 - The tree lives, but it isn't cured. The source is somewhere else.
 - The town still shuts its gates at dusk. For good.
 - Push: no haven will have him. Pull: the market trader knows the lamp's mark. It's from over the mountain.
+- DRAFT: As built in v0.38: they hold the mud with their own front doors, then all together at the gap. By morning they're asleep against the doors. The founders say it settled by itself and nail up a notice.
 - STILL OPEN: B and the moment.
 
 ### Cliff country · episodes 9 to 13
@@ -167,7 +178,9 @@ Alone, climbing, with a danger that doesn't let up.
 - Where danger was, only arrows are left. Mostly you stumble on them.
 - A few scattered outlanders, wary of anyone from the valley.
 - Fireflies, a few at first. More the higher he climbs.
-- STILL OPEN: Its A, B and moment. The first cliff split failed for being only walking and arrows.
+- DRAFT: As built in v0.39: two fires he lights get kicked apart in the dark. The second time, arrows come down.
+- DRAFT: Moment, as built: a third fire with two seats, one still warm. Nothing comes.
+- STILL OPEN: Ashah hasn't judged the build's version yet.
 
 #### E10 · The arrows run out
 The trail ends at a night fight someone is losing.
@@ -179,7 +192,8 @@ The trail ends at a night fight someone is losing.
 - The spill from the mine has overwhelmed the Ranger. The boy runs in, the way the dog ran in for him.
 - Bigger than a normal night fight. You beat it together, and both live. No passing the swing yet.
 - They talk. He joins, and follows from here on.
-- STILL OPEN: B.
+- DRAFT: As built in v0.39: he pulls the good arrows out as he goes, then pushes them into the Ranger's hand mid-fight.
+- STILL OPEN: Ashah hasn't judged the build's B yet.
 
 #### E11 · His country
 With the Ranger beside him, the cliffs open up. Wonder comes back.
@@ -190,7 +204,8 @@ With the Ranger beside him, the cliffs open up. Wonder comes back.
 - The cliff folk take the boy in. Old mining people who live on the cliffs and grow mushrooms in the dark.
 - First sleep since Grandma. Next page.
 - Goats in impossible places, licking salt off the rock. The first laugh in a while.
-- STILL OPEN: A and B.
+- DRAFT: As built in v0.39: a climb up the old miners' hand-holds. The village goes quiet, then shifts along a log to make room.
+- STILL OPEN: Ashah hasn't judged A and B yet.
 
 #### E12 · The spill
 The dark pours out of the sealed mine, and the fireflies go out.
@@ -201,7 +216,9 @@ The dark pours out of the sealed mine, and the fireflies go out.
 - The cliff folk's homes are under threat. The Ranger can't hide any more.
 - Old war places. A grave with fireflies round it. Nobody says whose.
 - The pass is sealed by the spill. The mine is the only way through.
-- STILL OPEN: Its A, B and moment. How the sealed mine gets opened.
+- DRAFT: As built in v0.40: he goes into the black with his lamp, door by door, and leads three people out. Then the old war road.
+- DRAFT: Moment, as built: at the pass the fireflies go out one by one, then the lamp dims. An arrow is never heard to land.
+- STILL OPEN: Ashah hasn't judged the build's version yet.
 
 #### E13 · The mine
 Dungeon 2. In through the dark, out into the light.
@@ -211,6 +228,8 @@ Dungeon 2. In through the dark, out into the light.
 - Principle (LOCKED): <i class="zmm">fear faced together gets smaller</i>
 - The dungeon has its own pages, next.
 - After it: warm light at the tunnel's end, and fireflies start to come back.
+- DRAFT: As built in v0.40: the bottom boards are nailed crooked at a child's height. They pull all four off together. Nobody says why.
+- STILL OPEN: How the sealed mine opens. The build's version is a draft.
 
 ### Kindlewick country · episodes 14 to 19
 The sunset side of the mountain. A town of light and wax, and its outskirts. Finally arrived. Then the cost.
@@ -229,6 +248,7 @@ Out of the dark into a town of light. Finally arrived.
 - B · The town's pride: the legend of the old fire masters and their dome. One small hint, heard in passing.
 - DRAFT: Moment · Their first night inside the glow of the lantern festival.
 - Nothing important is found on arrival. Things happen first.
+- DRAFT: As built in v0.41: they hand him the taper to light Main Street. One lamp is packed solid with dead moths.
 
 #### E15 · Their side
 You see why they love the light, and come to like them.
@@ -239,7 +259,8 @@ You see why they love the light, and come to like them.
 - B · The war notice. The Ranger stops at it, and his bitterness shows.
 - Late on: the lamp's mark is not one of theirs.
 - They're devoted, not villains.
-- STILL OPEN: A: a real event that shows their side. No errands, no tour.
+- DRAFT: A, as built in v0.41: a gale puts out every lamp. He relights eight between gusts, and each one sends somebody home.
+- STILL OPEN: Ashah hasn't judged the build's A yet.
 
 #### E16 · The turn
 Festival night. The people who took his country's light are kind to him.
@@ -250,7 +271,8 @@ Festival night. The people who took his country's light are kind to him.
 - A · The festival, everyone at the Lantern Stage.
 - The confrontation is inside him. They welcome him and don't know what they did.
 - Nobody gets kicked out. That's the first haven's story.
-- STILL OPEN: B and the moment. Matching the lamp's star to the dome was turned down as this episode's B.
+- DRAFT: Moment, as built in v0.41: the great lamp lights with a bang and the Ranger drops. They clap. The boy finds him, turns his own lamp down and sits. One firefly comes.
+- STILL OPEN: B. Ashah hasn't judged the moment yet.
 
 #### E17 · The shrine
 Dungeon 3. They go looking for where the lamp's light came from.
@@ -261,7 +283,8 @@ Dungeon 3. They go looking for where the lamp's light came from.
 - The lamp's mark isn't Kindlewick's. The legend of the dome carries the same star. The player spots it; nobody points.
 - They expect a wonder, and find a wound.
 - They meet the witch, and she joins partway.
-- STILL OPEN: How meeting her plays. The dungeon has its own pages, next.
+- DRAFT: As built in v0.42: three carvings behind the ivy. He holds the lamp's mark up until it sits over the star on the far gold roof.
+- STILL OPEN: How meeting her plays. A card stands in until the dungeon round.
 
 #### E18 · Back in town
 She walks back into the town that avoids her.
@@ -273,7 +296,9 @@ She walks back into the town that avoids her.
 - She keeps her distance as she walks. The two are the same thing.
 - She warms to the Ranger first, in gossip and jokes. She's cold to the boy.
 - She knows someone in town with a cellar hatch.
-- STILL OPEN: Who that person is, and where. B and the moment.
+- DRAFT: As built in v0.42: the bun cart turns its back. A small burnt hand on one door; every coat of paint goes round it.
+- DRAFT: Moment, as built: the travellers' room is suddenly full, and the street's lamps go out one by one.
+- STILL OPEN: Who has the hatch. Ashah hasn't judged the moment yet.
 
 #### E19 · The tunnels
 The old fire masters' roads, from the shrine to the sea.
@@ -285,7 +310,9 @@ The old fire masters' roads, from the shrine to the sea.
 - The lamp's maker is one of them. Grandma's merchant was never the town's.
 - The witch becomes an outlander too.
 - The roads lead to the port.
-- STILL OPEN: Who else has the fire. A, B and the moment.
+- DRAFT: As built in v0.42: the hatch is at her mother's house. The lamp's flame leans toward the old road, and bowls light as he passes.
+- DRAFT: Moment, as built: the maker finds their own crooked line on the lamp. Somebody takes the witch's hands and warms them.
+- STILL OPEN: Who else has the fire. Ashah hasn't judged the build's version yet.
 
 ### The port · episodes 20 to 21
 An outlaw cove, hard to reach on purpose. The rot can't take hold here. A threshold. Push and pull.
@@ -303,7 +330,9 @@ Nobody's from here. Nobody asks for papers.
 - Humble, ordinary outlanders who help each other.
 - Forged papers give him a false name, for the crossing only. Nobody calls him by it.
 - He's found people who look after their own, and he has to leave them.
-- STILL OPEN: Its A, B and moment.
+- DRAFT: As built in v0.43: he picks a name off a washing line, then fills a gap in a line passing crates. The people beside him start remembering things he never did.
+- DRAFT: Moment, as built: an old sailor remembers the dog. His hand goes out to where a head would be.
+- STILL OPEN: Ashah hasn't judged the build's version yet.
 
 #### E21 · The crossing
 A night ferry. The end of Act 1.
@@ -315,7 +344,9 @@ A night ferry. The end of Act 1.
 - One hint on board: over the water, they know about this.
 - The boat sails off. That's the season's last image.
 - The crossing is long. He's 15 when Act 2 opens.
-- STILL OPEN: Its A story. Without one it's only a boat trip.
+- DRAFT: As built in v0.43: he leans at the front with his lamp, and the boat goes where the light goes. The hint is a leaflet round an egg.
+- DRAFT: Moment, as built: three backs at the rail while the shore's lamps go out, and one doesn't.
+- STILL OPEN: Ashah hasn't judged the build's version yet.
 
 # The old Act 1 build (episodes 4 to 21 are replaced by the section above; never build from these)
 

@@ -29,9 +29,9 @@ hero("Act 1 · dungeon 2, the mine", "DUNGEON 2 · CLIFF COUNTRY", "The mine", "
 trio18("Act 1 · dungeon 2, room by room", "THE MINE · THREE KEY ROOMS", [
     (pic18("sn003_004"), "The first room", "You can't see the floor. The lamp reaches arm's length. A sound comes first, from its own side; its ripple follows a beat later. Shadows only."),
     (stage18(["m_bell0", "m_choir0"], "f2", 2), "Two mini-bosses", "The great bell and the great choir. Both are great skull-flames: they light the room, and their light pulls you toward the shadows."),
-    (pic18("d2_rock"), "The boss", "A great shadow in the seam that once glowed brightest. Then it throws false sounds: the ones with no ripple are lies.")],
+    (pic18("ho_heard"), "The boss: the hanging one", "A great shadow where the light seam once glowed brightest. It swings from the roof, and then you're inside its mouth.")],
     "The final blow is the first swing they ever pass. Either one can finish it.",
-    ["What the boss looks like. Its third phase needs a play test.", "Draft: the bell comes earlier, the choir deeper.", "How each one fights, and what its fall does to the light."])
+    ["Draft: the bell comes earlier, the choir deeper.", "How each one fights, and what its fall does to the light."])
 trio18("Act 1 · dungeon 2, what it means", "WHY IT HAS TO BE THE MINE", [
     (stage18(["m_ranger0"], "f2", 8), "It's his wound", "The war's grave, tied to his dad. The Ranger faces it here. The spill threatens his country, so he has no choice."),
     (pic18("d2_rock"), "People made this dark", "Kindlewick and the cliff folk took the light out of the mountain. Shadows moved in."),
@@ -48,6 +48,11 @@ family("Enemies · the skull-flames", "ENEMY FAMILY · THE MINE", "The skull-fla
        [[("Flare-burst", ["m_flare0", "m_flare1"], "k"), ("Wisp", ["m_wisp0", "m_wisp1"], "k"), ("Lantern", ["m_lantern0", "m_lantern1"], "k"), ("Trio", ["m_trio0", "m_trio1"], "k")],
         [("Mini-boss: the great bell", ["m_bell0"], "k"), ("Mini-boss: the great choir", ["m_choir0"], "k")]], "f2",
        ["Where they sit. Draft: the bell earlier, the choir deeper.", "How each one attacks."], px=3)
+
+def bstep(imgs, w): return '<div class="bst">' + "".join(f'<div class="bs" style="width:{w}px">{pic}<b>{i}. {E(h)}</b><i class="{"lk1" if k else "dr1"}">{"LOCKED" if k else "DRAFT"}</i><span>{E(t)}</span></div>' for i, (pic, h, t, k) in enumerate(imgs, 1)) + '</div>'
+page(f'''<div class="fam18 bosp f2">{bstep([(pic18("ho_seam"), "It arrives", "A flare catches a split in the wall, and one eye. Then it's gone.", 1), (pic18("ho_hang"), "It hangs", "It swings from the roof. You follow it by sound.", 1), (pic18("ho_heard"), "It heard you", "It stops dead and opens its eyes. Move.", 0),
+ (pic18("ho_bite"), "It bites", "It lands where the last sound was.", 0), (pic18("ho_in"), "Inside its mouth", "It lets go of the roof. Sound comes from everywhere.", 1), (pic18("ho_end"), "The eye opens", "The first swing they ever pass lands here.", 1)], 226)}</div><div class="ztxt"><div class="zk">BOSS · THE MINE</div><h2 class="zt zt18">The hanging one</h2>
+<p class="zl">The great shadow, head down from the roof, where the richest light was dug out.</p>{_beats(["You only ever get it in pieces, when a flare goes off.", "Inside its mouth it throws false sounds. The ones with no ripple are lies.", "The Ranger or the boy can land the last blow: play one, pass to the other.", "Then light shows at the tunnel's end, and fireflies come back."])}{_open(["Its timing. Only still pictures so far.", "Steps 3 and 4 were added after Ashah said yes to the rest."])}</div>''', "Enemies · the hanging one", cls="z z18")
 
 # ---- dungeon 3: the shrine
 hero("Act 1 · dungeon 3, the shrine", "DUNGEON 3 · KINDLEWICK'S OUTSKIRTS", "The golden shrine", "A famous dome, built by the old masters of fire. Beautiful from outside, rotten from the first step.",
@@ -68,6 +73,9 @@ family("Enemies · the shrine's spirits", "ENEMY FAMILY · THE SHRINE", "The mut
        [[("Grinner", ["m_grin0", "m_grin1"], "k"), ("Floating eye", ["m_eye0", "m_eye1"], "k"), ("Turning back", ["m_half0", "m_half1"], "k"), ("Bloom", ["m_bloom0", "m_bloom1"], "k")],
         [("Mourner", ["m_mourner0", "m_mourner1"], "k"), ("Pufflings", ["m_pufflings0", "m_pufflings1"], "k")],
         [("Trail", ["m_trail0", "m_trail1"], "k"), ("Reek", ["m_reek0", "m_reek1"], "k")]], "f3",
-       ["Two mini-bosses. The reek is lined up as the first; its attacks are a draft, and the second isn't chosen."], px=3)
+       ["The second mini-boss isn't chosen. The first is the thunderhead, next page."], px=3)
+page(f'''<div class="fam18 bosp f3">{bstep([(_spr("m_th_idle", 2), "It drifts", "A reek grown big, floating over you.", 1), (_spr("m_th_tell", 2), "It fills", "The floor lights up where it will rain. Step off the ring.", 0), (_spr("m_th_rain", 2), "It rains stench", "Wait it out.", 1),
+ (_spr("m_th_empty", 2), "It's empty", "It hangs low. Hit it now.", 0), (_spr("m_th_clean", 2), "It heals", "Back to its clean blue self.", 1)], 226)}</div><div class="ztxt"><div class="zk">FIRST MINI-BOSS · THE SHRINE</div><h2 class="zt zt18">The thunderhead</h2>
+<p class="zl">The reek, grown into a storm.</p>{_beats(["Ashah's pick for now. It has to stay easy to swap.", "The other five are kept: the gulp, the ring, the keeper, the censer, the font.", "Like the others here, it can't be hurt inside the fumes until she shoves it clear."])}{_open(["How the fight runs. The steps marked draft are a proposal.", "The second mini-boss."])}</div>''', "Enemies · the thunderhead", cls="z z18")
 page(f'''<div class="fam18 f3 king">{_spr("m_king0", 4)}<div class="kar">▸</div>{_spr("m_king1", 4)}</div><div class="ztxt"><div class="zk">BOSS · THE SHRINE</div><h2 class="zt zt18">The skeleton king</h2>
 <p class="zl">What's left of an old fire master, still on his seat.</p>{_beats(["His green fire makes the stench. Everything in here breathes it.", "Once, his fire was the same pure blue as hers.", "What you win is his flame, blue again, as he goes."])}{_open(["His attacks and phases."])}</div>''', "Enemies · the skeleton king", cls="z z18")
