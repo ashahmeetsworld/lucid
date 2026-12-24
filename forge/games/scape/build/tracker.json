@@ -1,6 +1,6 @@
 {
- "updated": "24 Dec 5:21pm Melbourne time",
- "now": "Round 9, piece 6: the Ranger’s Q",
+ "updated": "24 Dec 5:51pm Melbourne time",
+ "now": "Round 9 is done: every key room is in. Next: pass 2",
  "now_steps": [
   [
    "done",
@@ -23,8 +23,8 @@
    "The skeleton king, live in v0.48"
   ],
   [
-   "doing",
-   "The Ranger’s Q"
+   "done",
+   "The Ranger’s Q, live in v0.49"
   ]
  ],
  "done": [
@@ -117,6 +117,11 @@
    "Smell boss: the skeleton king",
    "0.48",
    "5.5 / potential 8.5"
+  ],
+  [
+   "The Ranger’s Q",
+   "0.49",
+   "6 / potential 8.5"
   ]
  ],
  "next": [

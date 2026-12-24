@@ -49,3 +49,13 @@
 - DRAFT, the ending: he walks back to his seat on his own and sits. His fire goes blue, then the four bowls, one by one. He holds the flame out. She steps back, then goes and stands in front of him and looks at him, and takes it. He goes. The seat's empty.
 - Three openings at least; the ranger's help is capped. Fall and you start that part again; R does the same.
 - The stand-in card after the shrine is gone from the story.
+
+## 6 · The broken crossing: the Ranger's Q (v0.49, two reviews: finish 6 / potential 8.5 both times; the trap that held the second score down is fixed, not re-scored)
+- LOCKED (Ashah): he plants and fires at what he hears; planted he can't look after himself; the boy covers him; you can't pass without it. After room 1, before the bell.
+- Place: the tram road ran straight over the deep working and the middle is gone. Hands knock on the rock stumps out in the drop, where no fist reaches, and every knock brings shadows over the edge. More hands hold the way on.
+- DRAFT 1, HIS HEART: he hears them, lifts the bow, and can't. He backs to the wall. His heartbeat makes rings like everything else in the mine: ragged, wide, loud. Stand by him and keep them off and the rings slow and stop. Standing there without fighting doesn't work.
+- DRAFT 2, THE CLOSE-UP: his wrapped eye and the good one, shut. A knock crosses his face and the eye opens on it.
+- DRAFT 3, YOU ARE HIM: he shows it once, then it's you. Stand still or hold Q and he plants; sound, ring, bolt. They go quiet and come up somewhere else. The boy covers you. A bolt loosed at nothing is heard.
+- DRAFT 4, THE END: the boy's heartbeat, his, then the two as one ring. He goes first and waits.
+- FIXED ON THE WAY: both dungeons were still using the old dark Ranger with no wrap. He now has his locked look in every dungeon room, the first rooms included. Nothing else in the first rooms changed.
+- Fall or R after the close-up brings you back to being him.

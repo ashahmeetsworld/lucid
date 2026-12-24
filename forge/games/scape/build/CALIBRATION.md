@@ -108,3 +108,10 @@ Reviewer questions learned (ask every time):
 - LESSON 2: one picture can't do every job. Cut poses from the approved drawing before the first review: rest, wind-up, hurt.
 - LESSON 3: put the camera where the boss's head and the player's feet both fit, then place the fight inside that.
 - LESSON 4: an ending over 10 seconds needs to hand control back.
+
+## R9.6 (the Ranger's Q, v0.49, 24 Dec)
+- Review 1: finish 6 / potential 8.5, ten notes. Review 2: finish 6 / potential 8.5 (about 7.5 on the normal route, held down by a trap). The trap and its other notes were fixed after and not re-scored.
+- WHAT WORKED: the dungeon's own rule turned on the character (his heart makes the rings). The close-up. Both best-liked by the reviewer.
+- MISS, why 6: the rule didn't enforce the idea (you could stand there and win). LESSON 1: play every room breaking its idea on purpose: don't help, don't listen, just mash.
+- LESSON 2: any scene that moves people must check the floor from every place the fight can end. qa/trap.js does it.
+- LESSON 3: check the character's locked look in every page, not only the one you're in.

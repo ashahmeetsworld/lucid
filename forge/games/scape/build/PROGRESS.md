@@ -16,6 +16,7 @@ Update after every shipped piece and every 20 minutes. A new run starts at "NEXT
 - SHIPPED: R9.3 the hanging one = Catalyst v0.46 (reviewer finish 6.5 / potential 9). The mine plays to its end; its stand-in card is gone. Before every ship run demo/v0.44-src/qa/allrooms.sh (every room, Dungeon Mode + story).
 - SHIPPED: R9.4 meeting the witch = Catalyst v0.47 (reviewer finish 5.5 / potential 8 before fixes). Rooms `witch` + `veil`. Next: the king; remove the rest-of-the-shrine card with him (weld_shrine.py, N >= 5).
 - SHIPPED: R9.5 the skeleton king = Catalyst v0.48 (reviewer finish 5.5 / potential 8.5 before fixes). The shrine plays to its end; no stand-in card left in either dungeon. Next: the Ranger's Q (plant.js in the mine, after room 1).
+- SHIPPED: R9.6 the Ranger's Q = Catalyst v0.49 (reviewer finish 6 / potential 8.5, twice; last fixes not re-scored). PASS 1 OF ACT 1 IS DONE: all six dungeon pieces are in Dungeon Mode and the story. Next: PASS 2 notes in build/PASS2-dungeon-notes.md.
 - NEXT: PASS 1 R9 = BRIEF-R9-dungeon-keys.md (dungeon key rooms). R8 notes are at the top of that brief. Still true from R1:
   - The lamp he carries is teal enamel (item lamp01, S17().lamp: hook / hand / step). The brass lamp34 in the old later episodes is a second lamp: decide per episode as they are rebuilt.
   - The jump menu starts for eps 6+ still hold the old episodes under old names; rename as each round replaces them.

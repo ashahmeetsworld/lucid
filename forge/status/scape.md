@@ -689,3 +689,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - In Dungeon Mode and at the end of the shrine; the shrine's stand-in card is gone. Reviewer finish 5.5, potential 8.5 before fixes; not re-scored.
 - Real keys: the whole shrine in one run, entrance to the way out, no script errors, 60 frames a second. Standing still, falling in each part and restarting all tested. Every earlier room opened again in both places. Sound not checked by ear.
 - DRAFT for him: the three parts of the fight and the whole ending.
+
+## 24 Dec 2026, 5:51pm AEDT · Scape · demo v0.49 LIVE (round 9, piece 6: the Ranger's Q). Pass 1 of Act 1 is done
+- In Dungeon Mode and in the mine in the story, after room 1. The Ranger now has his wrapped eye and full colour in every dungeon room. Reviewer finish 6, potential 8.5 on both reviews; the last fixes are not re-scored.
+- Real keys: each dungeon played in one run from its entrance to the way out, no script errors, 60 frames a second. Every room opened again in both places. Sound not checked by ear.
+- DRAFT for him: how the Ranger's Q plays, start to finish.
