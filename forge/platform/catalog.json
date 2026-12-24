@@ -382,6 +382,13 @@
           "size": 37442998,
           "sha256": "205f1ebf7909d8f7ec9a02071e0ebec8d784ea4ce056a9d5319437eefab717f8",
           "notes": "Act 1 demo v0.69"
+        },
+        {
+          "version": "0.70",
+          "path": "forge/platform/builds/scape/0.70/index.html",
+          "size": 37665100,
+          "sha256": "78df7d2e16954b01973f9cb9eccf11bfe50c35df43121d586a581b5b2df062ec",
+          "notes": "Cliff country eps 9-13: the Ranger watches from the trees, a lookout over the valley, the last arrow lights the way up, the war road full of fireflies. Finish 7.5 to 8.5, potential 9 to 10 beside Ashah's scored pictures (eps 9, 10, 12)"
         }
       ],
       "release": "upcoming",
