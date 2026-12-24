@@ -28,3 +28,8 @@ Left: the path below the gate at dusk still has stepped edges (wild ground); the
 ## v0.79, 25 Dec. All DRAFT for Ashah to judge
 - **The top wall (eps 14 to 19).** About four people tall instead of two (Part G in kk1.js): buttresses, arrow slits, lanterns, a taller tower, broken stone stepping down to the gap. The view climbs up to 74 px past the top of the map there. The canal has straight stone kerbs and one cobbled lane follows the wall.
 - **Ep 18 arrival.** They come back at 17:24 instead of 16:24. The wall's shadow lies across the canal and field, the lanterns and windows burn in it, and the last sun comes through the gap. Rich colours kept; the water is left plain (reflections are for a later round).
+
+## v0.81, 25 Dec. All DRAFT for Ashah to judge
+- **The canal.** A stone footbridge with four lamps (4372,126) and the chandlers' boat tied up by a small landing, from ep 17 on. In ep 18 until they reach the lane: five townspeople at the water with their backs to us, who look round if you come close, and small candles in cups floating down from under the wall. No new lines or story steps.
+- Coming back through the gap, the view leans a little toward the water. The dark band across the top of the gap is gone. Each candle has a faint streak of light under it; the rest of the water is plain.
+- The bridge and boat don't block anything: the canal can still be waded, as before.
