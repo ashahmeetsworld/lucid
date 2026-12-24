@@ -1,5 +1,5 @@
 {
- "updated": "25 Dec 1:48am AEDT",
+ "updated": "25 Dec 2:23am AEDT",
  "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
  "now_steps": [
   [
@@ -15,7 +15,7 @@
    "All 7 lanes running since 1:25am: A valley, B mine, C cliff, D Kindlewick, E port, F depth method, G people kit"
   ],
   [
-   "todo",
+   "doing",
    "Round 1 (to ~4am): fix the lowest scores first: camp wall and texture, koi pond depth, the Ranger on the cliff, the guard's own look, fireflies + the black blob, mine rails and floor, port water"
   ],
   [
@@ -57,6 +57,36 @@
    "Dungeons: recorded sound and echo in the mine and the shrine",
    "v0.54",
    "checked with the listening tool, not scored by a reviewer"
+  ],
+  [
+   "Kindlewick eps 14-19: new travellers' room, townsfolk with their own looks, the bun cart, smooth burnt-hand street",
+   "v0.55",
+   "finish 6.8, potential 9"
+  ],
+  [
+   "Valley eps 4, 5, 8: castle wall at full height, one real hillside at the camp, a deep koi pond, the guard's own look and night",
+   "v0.56",
+   "camp 6.5, pond 7.5, guard 7, potential 9 each, before its last fixes"
+  ],
+  [
+   "Cliff country eps 9-13: the Ranger as dark glimpses on real rock, the rescue against the wall, a warmer village, the war road and great stair, broken-up ground",
+   "v0.57",
+   "finish 6, potential 8.5, before its last fixes"
+  ],
+  [
+   "Valley 1b: the caravan lake repaired (v0.56 drew it as brown stripes), koi pond second depth pass",
+   "v0.58",
+   "scores stand"
+  ],
+  [
+   "New check before every ship: every ground square compared with the last build, so nothing breaks silently",
+   "",
+   ""
+  ],
+  [
+   "Dungeons: shrine key rooms repainted as places (thunderhead, witch, barrier walk, skeleton king)",
+   "v0.59",
+   "place 7.5 / 8 / 6 / 8, finish 6.5; potential 8.5 to 9; last fixes not re-scored"
   ]
  ],
  "next": [],
