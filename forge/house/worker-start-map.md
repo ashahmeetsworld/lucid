@@ -121,7 +121,7 @@ It grows with the OS. A map that falls behind is the old problem again.
 ## Where this map lives
 
 - The crew's copy: `/mnt/project-files/standards/worker-start-map-v1.0.md`.
-- His copy: https://claude.ai/artifact/27kk77GfjbuzKJSuJw1ELA (layout A), the twin of this .md. Source: /mnt/project-files/worker-start-map-v1.0/source/artifact.py (publish artifact/worker-start-map.html).
+- His copy: https://claude.ai/artifact/27kk77GfjbuzKJSuJw1ELA (layout A), the twin of this .md. The page itself is the living copy: change it in place (edit_version on the live page), never from an old local file.
 - Every skill and every thread brief opens with one line: "Before your first move, read the Worker start map: /mnt/project-files/standards/worker-start-map-v1.0.md". He approves each skill change on a card with a before-and-after note.
 
 ## Change log
