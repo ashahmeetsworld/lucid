@@ -337,6 +337,9 @@ def sil(n, step=0, blow=0):                                                   # 
     else: b(18, 33, 21, 38); b(21, 33, 24, 36); b(18, 38, 23, 39)
     for x, y in [(28, 21), (29, 22), (30, 22), (31, 22)]: m[y:y+3, x] = True                                    # the arm out to the bow
     a[m] = K; a[22:28, 17:25] = K1; a[10:13, 18:27] = K1
+    a[19:33, 14:28][m[19:33, 14:28]] = O('slate', 0); a[21:32, 14:18][m[21:32, 14:18]] = O('slate', 1); a[28:30, 14:28][m[28:30, 14:28]] = O('wood', 0); a[31:33, 14:28][m[31:33, 14:28]] = O('slate', 1); a[23:32, 21] = K     # a coat with a belt, open down the front
+    a[4:10, 14:28][m[4:10, 14:28]] = O('wood', 1); a[9, 14:28] = O('wood', 0); a[6, 15:24] = O('wood', 2)                                                                                     # the wrap
+    a[33:38, 14:28][m[33:38, 14:28]] = O('dirt', 0)
     for i in range(8): y = 18 + int(1.5 * math.sin(i * .8 + blow * 1.9)) + (i > 5); a[y, 14 - i] = O('red', 1); a[y + 1, 14 - i] = O('red', 0)              # scarf ends
     a[17, 15:27] = O('red', 1); a[18, 16:26] = O('red', 0)
     for x0, y0 in ((8, 10), (11, 8)):                                         # feathers over the shoulder
@@ -347,7 +350,7 @@ def sil(n, step=0, blow=0):                                                   # 
     B = a.copy()
     for y in range(42):                                                       # the light down one side
         for x in range(1, 44):
-            if m[y, x] and not m[y, x - 1] and B[y, x] in (K, K1) and y < 37: a[y, x] = O('goat', 3 if y < 18 else 2)
+            if m[y, x] and not m[y, x - 1] and B[y, x] != O('red', 1) and y < 37: a[y, x] = O('goat', 3 if y < 18 else 2)
             elif m[y, x] and not m[y - 1, x] and x < 25 and y < 22: a[y, x] = O('goat', 3)
     T[n] = (a, [21, fy])
 sil('sil0'); sil('sil1', 0, 1); sil('silw0', 1, 0); sil('silw1', 2, 1)
@@ -359,6 +362,38 @@ def bundle():                                                                 # 
         for y in range(t, t + 5): a[y, x] = O('cloth', 8); a[y, x - 1] = O('cloth', 7 if y % 2 else 6) if a[y, x - 1] == 0 else a[y, x - 1]
     a[9, 1:8] = O('wood', 2); a = ink(np.pad(a, 1), O('wood', 0)); T['bundle5'] = (a, [5, 11])
 bundle()
+def bundle():                                                                 # a sheaf: four shafts tied once at the waist, spread at both ends so there's air between them; pale feathers up, steel down. Never outlined: an outline fills the gaps
+    a = cv(15, 21)
+    for i in range(4):
+        for y in range(1, 20):
+            x = 7 + (i - 1.5) * (.9 + abs(y - 11) * .31); c = O('wood', 5 if i % 2 else 4)
+            px(a, x, y, c)
+            if y < 6: px(a, x, y, O('goat', 5)); px(a, x + (1 if i > 1 else -1), y, O('goat', 3 if y % 2 else 4))
+            if y > 17: px(a, x, y, O('salt', 2))
+            if y == 17: px(a, x, y, O('slate', 4))
+    a[11, 5:10] = O('red', 2); a[12, 5:10] = O('red', 0); T['bundle5'] = (a, [7, 13])
+bundle()
+def fallen(n, sd, tilt):                                                      # somebody's sword stood in the ground, and their round shield propped on it: planks, an iron rim, a boss, one split. No helmets: a dome on a stick is a mushroom, however it's drawn
+    a = cv(30, 38); cx = 17; lean = tilt * .06
+    X = lambda y: cx + (33 - y) * lean
+    for y in range(9, 34):
+        for k, c in enumerate((4, 3, 1)): px(a, X(y) - 1 + k, y, O('slate' if y > 11 else 'iron', c))
+    for y in range(2, 9): px(a, X(y), y, O('wood', 3 if y % 2 else 1)); px(a, X(y) + 1, y, O('wood', 1))                  # grip
+    for k in range(-1, 3): px(a, X(1) + k, 1, O('iron', 4)); px(a, X(1) + k, 0, O('iron', 3))                              # pommel
+    for k in range(-6, 8): px(a, X(9) + k, 9 + k * lean, O('iron', 4)); px(a, X(9) + k, 10 + k * lean, O('iron', 1))       # crossguard
+    sx, sy = cx - 6, 26
+    for y in range(38):
+        for x in range(30):
+            u, v = (x - sx) / 8.4, (y - sy) / 9.2; d = u * u + v * v
+            if d >= 1: continue
+            if abs((x - sx) - 3 - (y - sy) * .3) < .8 and y < sy - 1: continue                                             # the split
+            if d > .74: c = O('iron', 4 if u + v < -.5 else 2 if u + v < .6 else 1)
+            elif d < .09: c = O('iron', 4 if u + v < 0 else 2)
+            else: c = O(('red', 'slate', 'red')[sd % 3], (2 if (x - sx) % 4 else 0) + (1 if u + v < -.4 else 0))
+            px(a, x, y, c)
+    for k in range(-9, 8): px(a, sx + 4 + k, 35 + (k % 3 == 0), O('vine', 1 + k % 2))
+    put(n, a, [cx - 2, 35])
+fallen('fall0', 1, 2); fallen('fall1', 5, -3); fallen('fall2', 9, 4)
 b_ = cv(40, 30)                                                               # two split logs from the path across to where he stands
 for k in range(2):
     for i in range(38):

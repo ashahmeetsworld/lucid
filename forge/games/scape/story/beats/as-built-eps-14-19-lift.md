@@ -12,3 +12,9 @@ Source: demo/v0.53-kw/ (kk1.js, inn.py = travellers' room, under.py = rooms unde
 All of the new acts above are DRAFT for Ashah to judge.
 
 Left: the path below the gate at dusk still has stepped edges (wild ground); the see-through house at the foot of the square reads as a smear when people stand behind it; string lights hang at ankle height where the street passes under them; seen through the gap (ep 17), the white stair and terraces are noisy.
+
+## The potential round (v0.66, 25 Dec). All DRAFT for Ashah to judge
+- **Ep 15.** The gale takes the windows as well as the lamps. Light a lamp and the person by it walks home, stands in the light of their door, looks back, and shuts it. Then their house lights, downstairs first, and the houses round it follow.
+- **Ep 16.** The two of them sit at the edge of rain lying in the grass (the seat moved from the corner to the wall's inside edge, 3931,1503). The stars come out in the water, pool by pool, with their two reflections in it. The firefly comes over the pools, touches the water once and comes to them. It used to be a strip of night sky painted over the grass.
+- **Ep 18 into 19.** As the lamps go out, the windows go too. One house keeps its light on: the one with the burnt hand. The view drifts up the street to it, then home. Nothing is said about it.
+- **Ep 19.** The lamp maker comes round the bench and hands the lamp back. The shelf answers from the middle outwards, then the rest of the hollow. Everybody turns to look, then turns to him. One space on the shelf is empty, and the wood there is paler.
