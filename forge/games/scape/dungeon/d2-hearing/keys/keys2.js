@@ -39,7 +39,8 @@ function kCast(lx, ly, r, a, skip) { if (a <= .02) return; const cx = Math.floor
 function kUnder() { const LU = lampU(); kPool(LU.x, LU.y - 4, D2.lamp * 1.15, '255,196,128', .85); if (K.R.under) K.R.under(); for (const s of spirits) if (KB[s.kind] && KB[s.kind].under) KB[s.kind].under(s); }
 function kItems2(it2) { for (const s of spirits) if (KB[s.kind]) { it2.push({y: s.y, d: () => KB[s.kind].draw(s)}); for (const o of D2ROOM.obs) if (o[1] > s.y && Math.abs(o[0] - s.x) < 46 && o[1] - s.y < 60 && s.kind !== 'voice' && KB[s.kind].light && KB[s.kind].light(s)) it2.push({y: o[1], d: () => d2Prop(o)}); } if (K.R.items) K.R.items(it2); }
 function kTop() { kWaves(); if (K.R.top) K.R.top(); }
-function kHud() { if (K.bar) kBarDraw(); if (K.R.hud) K.R.hud(); }
+// the bar steps back whenever one of them is standing behind it
+function kHud() { if (K.bar) { const B = K.bar, w = (B.w || 132) / 2 + 12, on = units.some(u => !u.down && Math.abs(u.x - CAM.x - VW / 2) < w && u.y - CAM.y > VH - 34 && u.y - CAM.y < VH + 26); B.cov = clamp((B.cov || 0) + (on ? .07 : -.05), 0, 1); kBarDraw(); } if (K.R.hud) K.R.hud(); }
 // ---- a wave you can feel coming: the sound, then a beat later the ring, and this one hurts. Roll through it --------------------------
 function kWave(x, y, R, sp, o = {}) { K.waves.push(Object.assign({x, y, r: 6, R, sp, hit: new Set()}, o)); D2.rings.push({x, y, t: 0, max: R / sp, r: R}); D2.stat.rings++; }
 function kWaveStep(dt) { for (const w of K.waves) { w.r += w.sp * dt; if (w.soft) continue; for (const u of units) { if (u.down || w.hit.has(u)) continue; const d = hyp(u.x - w.x, (u.y - w.y) / .72);

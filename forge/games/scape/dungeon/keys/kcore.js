@@ -18,7 +18,7 @@ function kSceneStep(rdt) { const S = K.sc; if (!S) return; S.t += rdt; let left 
   if (!left && K.sc === S) { K.sc = null; if (mode === 'ending') mode = 'play'; if (S.end) S.end(); } }
 // ---- the bar: a mini-boss's or a boss's health, along the bottom, in the same plate as the hearts
 function kBarDraw() { const B = K.bar; if (!B) return; const s = B.s, k = clamp(s.steps / s.start, 0, 1); B.a = Math.min(1, (B.a || 0) + .03); if (B.out) { B.o = (B.o == null ? 1 : B.o) - .03; if (B.o <= 0) { K.bar = null; return; } } B.lag = B.lag == null ? k : B.lag > k ? Math.max(k, B.lag - .006) : k;
-  const a = B.a * (B.o == null ? 1 : B.o), w = B.w || 132, x = Math.round((VW - w) / 2), y = VH - 15; g.globalAlpha = a; keyPlate(x - 3, y - 3, w + 6, 11);
+  const a = B.a * (B.o == null ? 1 : B.o) * (1 - .8 * (B.cov || 0)), w = B.w || 132, x = Math.round((VW - w) / 2), y = VH - 15; g.globalAlpha = a; keyPlate(x - 3, y - 3, w + 6, 11);
   g.fillStyle = '#0b0b14'; g.fillRect(x, y, w, 5); g.fillStyle = B.lagc || '#e8efff'; g.fillRect(x, y, Math.round(w * B.lag * B.a), 5); const f = Math.round(w * k * B.a); g.fillStyle = B.c2; g.fillRect(x, y, f, 5); g.fillStyle = B.c1; g.fillRect(x, y, f, 2); g.fillStyle = B.c0; if (f > 2) g.fillRect(x + f - 1, y, 1, 5);
   for (const m of B.marks || []) { g.fillStyle = '#0b0b14'; g.fillRect(x + Math.round(w * m), y, 1, 5); }
   if (B.locked && B.locked()) { g.fillStyle = 'rgba(8,8,16,.62)'; for (let i = 0; i < w; i += 3) g.fillRect(x + i, y, 2, 5); }   // it can't be hurt yet: the bar is hatched over
