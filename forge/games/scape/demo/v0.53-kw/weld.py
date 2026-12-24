@@ -14,7 +14,7 @@ PATCH = [   # the bun seller was behind the cart and the third bun behind the gr
  ("send7('witch', [[C.x + 40, C.y + 44], [C.x + 38, C.y + 24]], 46, 2)}, {at: 2.1, fn: () => { Xt7.third", "send7('witch', [[C.x - 6, C.y + 46], [C.x - 17, C.y + 13]], 60, 2)}, {at: 2.1, fn: () => { Xt7.third"),
  ("away6('bun6'); pin7('witch', C.x + 38, C.y + 24, 3);", "away6('bun6'); pin7('witch', C.x - 17, C.y + 13, 2);"),
  ("g.fillStyle = `rgba(240,255,180,${(.35 + .65 * p).toFixed(2)})`; g.fillRect(x, y, 2, 2); glow(x + 1, y + 1, 15, 'rgba(200,255,130,A)', .18 + .3 * p);", "fflyK(x, y, p);"),
- ("glow(R.x, R.y - 12, 40, 'rgba(255,230,180,A)', .14 * k); g.globalAlpha = k; drawMember(R, 'dusk', 'dusk', 0);", "glow(R.x, R.y - 4, 34, 'rgba(255,214,150,A)', .2 * k); g.globalAlpha = k * .5; drawMember(R, 'dusk', 'dusk', 0);"),
+ ("glow(R.x, R.y - 12, 40, 'rgba(255,230,180,A)', .14 * k); g.globalAlpha = k; drawMember(R, 'dusk', 'dusk', 0);", "glow(R.x, R.y - 4, 34, 'rgba(255,214,150,A)', .2 * k); emberK(k); g.globalAlpha = k * .5; drawMember(R, 'dusk', 'dusk', 0);"),
  ("i > 4 ? 748 : 764 + Math.abs(i - 2) * 2]], 34)", "i > 4 ? 748 : 760 - Math.abs(i - 2) * 3]], 34)"),
  ("pic6('bun', C.x + 26, C.y - 42 + 0 * Xt7.third.k);", "0;"),
 ]
