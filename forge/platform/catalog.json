@@ -417,6 +417,13 @@
           "size": 38283441,
           "sha256": "810f49951fdbf6e655c6973c071a5106951b04f1586f9a55de71987649dbe343",
           "notes": "Act 1 demo v0.74: valley round 4 (potential). Ep 8 camp is a street of little hill homes, ep 5 beam back on the boy, ep 4 square has its own people, one sun, cloth koi. Reviewer finish/potential: pond 8.5/10, guard 8/10, camp 7/9; fixes after it not re-scored"
+        },
+        {
+          "version": "0.75",
+          "path": "forge/platform/builds/scape/0.75/index.html",
+          "size": 38286974,
+          "sha256": "5cc3934d85a69f0beefe4d522bcdc6fe1ff146e0c5ac7d3aea4f0df97a96b553",
+          "notes": "Act 1 demo v0.75: port and crossing. Rock lamps always held; dawn travels up the harbour; his lamp on the empty planks; the leaflet shadow leans up the sail (blind against v0.71: finish 7.8 from 7.4, potential 9.4 from 9.1, before its last fixes)"
         }
       ],
       "release": "upcoming",
