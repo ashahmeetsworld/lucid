@@ -167,3 +167,4 @@ Reviewer questions learned (ask every time):
 - MISS, why not 8: sleeping eyes drawn like open ones; hands over the head read as surrender, not pushing; dark beards swallowed the eyes; white glasses read as teeth.
 - LESSON 1: when a comment names one sprite, check whether the whole set shares its cause before fixing the one.
 - LESSON 2: judge an acting pose with its neighbours hidden. Clap and carry, step back and sleeve-to-nose looked the same until the whole body changed.
+- P2-R9 v0.53 · the mine: rails, floor and light · place 7, finish 6.5, potential 9 before its fixes. LESSON: a flat floor is mostly a light problem: light that multiplies the ground (kPool) and long cast shadows (kCast) show depth that a flat tint hides. Rails need height, a front face and a shadow, and an echo outline has to be drawn as the object, never edge-detected.

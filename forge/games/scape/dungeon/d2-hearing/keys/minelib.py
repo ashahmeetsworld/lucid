@@ -18,7 +18,7 @@ def tool(p, x, y):
     for q_ in range(17): p.r(WOOD[1], x + q_, y - q_ * .4 + 2); p.r(WOOD[5], x + q_, y - q_ * .4, 1, 2)
     p.r(IRON[0], x + 14, y - 11, 4, 9); p.r(IRON[3], x + 15, y - 11, 2, 8); p.r(IRON[4], x + 15, y - 11, 1, 3)
 def helmet(p, x, y): p.r(IRON[0], x - 4, y - 7, 9, 8); p.r(IRON[2], x - 3, y - 6, 7, 6); p.r(IRON[2], x - 4, y - 3, 9, 3); p.r(IRON[3], x - 2, y - 6, 4, 3); p.r(IRON[4], x - 2, y - 5, 2, 1); p.r(IRON[1], x - 6, y, 13, 2)
-def room(name, seed, rects, rl, obs, tun=None, WH=46, holes=(), deco=None, front=None, extra=None):
+def room(name, seed, rects, rl, obs, tun=None, WH=46, holes=(), deco=None, front=None, extra=None, pools=2, flat=None, join=False):
     rng = np.random.default_rng(seed); im = np.zeros((H, W, 3), np.uint8); im[:] = (3, 3, 7); FL = np.zeros((H, W), bool)
     jx = np.round((noise(rng, 26, 11) - .5) * 9).astype(int); jy = np.round((noise(rng, 15, 26) - .5) * 7).astype(int)
     for x0, y0, x1, y1 in rects: FL |= (XX + jx >= x0) & (XX + jx < x1) & (YY + jy >= y0) & (YY + jy < y1)
@@ -31,8 +31,7 @@ def room(name, seed, rects, rl, obs, tun=None, WH=46, holes=(), deco=None, front
         edgeD[FL & m & (edgeD > r)] = r
     lev = 2.0 + n1 * 1.3 + n2 * 1.5 + n3 * 1.3 - np.clip((9 - edgeD) / 9, 0, 1) * 1.7; back = np.zeros((H, W))
     for k in range(1, 13): m = np.zeros((H, W), bool); m[k:] = wall[:-k]; back[FL & m & (back == 0)] = 13 - k
-    put(im, FL, DIRT, lev - back / 13 * 2.0)
-    d1, d2, idn, ox, oy = cells(rng, 15, 10, 4); q = rng.random(idn.max() + 1); crack = FL & ((d2 - d1) < .07) & (q[idn] < .75); im[crack] = (im[crack] * .45).astype(np.uint8); hl = FL & ((d2 - d1) > .07) & ((d2 - d1) < .15) & (oy < 0) & (q[idn] < .4); im[hl] = np.minimum(255, im[hl] * 1.35).astype(np.uint8)
+    slabfloor(im, np.random.default_rng(seed + 900), FL, DIRT, rl, edgeD, back, pools, flat(XX, YY) if flat else None)
     f = rockface(rng, 21, 15, .5); pick = ((XX * .8 + YY * 1.6 + n2 * 9) % 7 < 1.1) & (n1 + n3 * .5 > .72); f = f - pick * 1.5 + np.roll(pick, 1, 1) * .9
     f = f - np.clip((12 - dep) / 12, 0, 1) * 1.6 + np.clip((dep - WH + 4) / 4, 0, 1) * 2.4; put(im, wall, ROCK, f); p = Pen(im)
     near = FL | wall; dist = np.full((H, W), 99.0)
@@ -45,7 +44,7 @@ def room(name, seed, rects, rl, obs, tun=None, WH=46, holes=(), deco=None, front
     info = {'sock': []}
     if deco: deco(p, rng, info, n2, n3, FL)
     RP = np.array([[-99, -99]])
-    for L in rl: RP = np.concatenate([RP, rails(p, rng, L)])
+    if rl: RP = yard(p, rng, rl) if join else np.concatenate([rails(p, rng, L) for L in rl])
     hole = np.zeros((H, W), bool)
     for hx_, hy_, rx, ry in holes: hole |= ((XX - hx_) / rx) ** 2 + ((YY - hy_) / ry) ** 2 < 1
     xs = np.where(FL.any(0))[0]; ys = np.where(FL.any(1))[0]
@@ -73,8 +72,9 @@ def room(name, seed, rects, rl, obs, tun=None, WH=46, holes=(), deco=None, front
     in_ = FL.copy()
     for dy, dx in ((2, 0), (-2, 0), (0, 2), (0, -2)): in_ &= np.roll(FL, (dy, dx), (0, 1))
     rim_ = FL & ~in_; on |= rim_; e = np.where(rim_, 60, e)
+    echotrack(on, e)
     for nm, ax, ay in P_:
         a_ = np.asarray(Image.open(R1 + nm + '.png'))[..., 3] > 0; pad = np.pad(a_, 1); ed = pad & ~(np.roll(pad, 1, 0) & np.roll(pad, -1, 0) & np.roll(pad, 1, 1) & np.roll(pad, -1, 1)); ed = ed[1:-1, 1:-1]; on[ay:ay + a_.shape[0], ax:ax + a_.shape[1]] |= ed
-    o = np.zeros((H, W, 4), np.uint8); s = np.clip(e / 60, .5, 1); o[..., 0] = 60 + 90 * s; o[..., 1] = 120 + 90 * s; o[..., 2] = 220 + 30 * s; o[..., 3] = np.where(on, 110 + 145 * s, 0); save(o, D + name + '-echo.png')
+    o = np.zeros((H, W, 4), np.uint8); s = np.clip(e / 60, .12, 1); o[..., 0] = 60 + 90 * s; o[..., 1] = 120 + 90 * s; o[..., 2] = 220 + 30 * s; o[..., 3] = np.where(on, 70 + 185 * s, 0); save(o, D + name + '-echo.png')
     info.update(rects=rects, obs=obs, tun=tun, holes=[list(h) for h in holes]); json.dump(info, open(D + name + '.json', 'w'))
     full.convert('RGB').save(f'/tmp/r9/{name}-full.png'); return info

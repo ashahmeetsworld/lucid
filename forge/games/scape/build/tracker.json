@@ -1,21 +1,68 @@
 {
- "updated": "25 Dec 1:10am AEDT",
- "now": "Deadline build · lift Act 1 towards 9 before you and your mum play at 12pm",
+ "updated": "25 Dec 1:34am AEDT",
+ "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
  "now_steps": [
-  ["done","Calibration: you scored 10 moments, the reviewer was retuned (calibration v2)"],
-  ["done","New rules in every brief: place first, no fake objects, ranch + Kindlewick + port benchmarks, depth, natural staging, own NPC looks"],
-  ["doing","Start 5 build threads at once (A valley, B mine, C cliff, D Kindlewick, E port)"],
-  ["todo","Round 1 (to ~4am): fix the lowest scores first: camp wall and texture, koi pond depth, the Ranger on the cliff, the guard's own look, fireflies + the black blob, mine rails and floor, port water"],
-  ["todo","~4am checkpoint: new board, re-scored with calibration v2, lessons fed into round 2"],
-  ["todo","Round 2 (~4:30-8am): lift every episode's 2-3 weakest moments to 8+, add depth to flat ground everywhere"],
-  ["todo","Round 3 (~8-10:30am): polish and glitch sweep, beats book pictures swapped"],
-  ["todo","10:30am last ship · 10:30-11:30 one unbroken run of all of Act 1 with real keys"],
-  ["todo","11:30 freeze (nothing ships after this) · one-page 'how to play' for you and your mum"],
-  ["todo","12:00pm STOP"]
+  [
+   "done",
+   "Calibration: you scored 10 moments, the reviewer was retuned (calibration v2)"
+  ],
+  [
+   "done",
+   "New rules in every brief: place first, no fake objects, ranch + Kindlewick + port benchmarks, depth, natural staging, own NPC looks"
+  ],
+  [
+   "done",
+   "All 7 lanes running since 1:25am: A valley, B mine, C cliff, D Kindlewick, E port, F depth method, G people kit"
+  ],
+  [
+   "todo",
+   "Round 1 (to ~4am): fix the lowest scores first: camp wall and texture, koi pond depth, the Ranger on the cliff, the guard's own look, fireflies + the black blob, mine rails and floor, port water"
+  ],
+  [
+   "todo",
+   "~4am checkpoint: new board, re-scored with calibration v2, lessons fed into round 2"
+  ],
+  [
+   "todo",
+   "9:00am: ten new pictures for you to score (final calibration)"
+  ],
+  [
+   "todo",
+   "Round 2 (~4:30-8am): lift every episode's 2-3 weakest moments to 8+, add depth to flat ground everywhere"
+  ],
+  [
+   "todo",
+   "Round 3 (~8-10:30am): polish and glitch sweep, beats book pictures swapped"
+  ],
+  [
+   "todo",
+   "10:30am last ship \u00b7 10:30-11:30 one unbroken run of all of Act 1 with real keys"
+  ],
+  [
+   "todo",
+   "11:30 freeze (nothing ships after this) \u00b7 one-page 'how to play' for you and your mum"
+  ],
+  [
+   "todo",
+   "12:00pm STOP"
+  ]
  ],
- "done": [],
+ "done": [
+  [
+   "Dungeons: the mine: rails, floor and light",
+   "v0.53",
+   "place 7, finish 6.5, potential 9 before its fixes"
+  ]
+ ],
  "next": [],
  "also_now": [
-  ["doing","Ships go to Catalyst one at a time, each with its honest score"]
+  [
+   "doing",
+   "Budget: about 15% of weekly usage by 12pm, so 2-3x a normal run"
+  ],
+  [
+   "doing",
+   "Every ship goes to Catalyst, one at a time, each with its honest score, until 11:30am"
+  ]
  ]
 }

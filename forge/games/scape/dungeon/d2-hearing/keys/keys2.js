@@ -22,7 +22,18 @@ function d3Cam(dt) { if (K.id === 'r1') return r1_d3Cam(dt); const U = units[lea
   if (CAM.snap) { CAM.x = tx; CAM.y = ty; CAM.snap = false; } else { const k = Math.min(1, dt * (K.cam ? K.camK : 6)); CAM.x += (tx - CAM.x) * k; CAM.y += (ty - CAM.y) * k; } }
 function d3Script(rdt) { K.R.script ? K.R.script(rdt) : r1_d3Script(rdt); }
 function kLights() { const L = []; for (const s of spirits) if (KB[s.kind] && KB[s.kind].light) { const l = KB[s.kind].light(s); if (l) L.push(l); } if (K.R.lights) K.R.lights(L); return L; }
-function kUnder() { if (K.R.under) K.R.under(); for (const s of spirits) if (KB[s.kind] && KB[s.kind].under) KB[s.kind].under(s); }
+// ---- light that behaves like light: it multiplies what the stone already has (so ledges, iron and timber catch it) instead of tinting it flat
+const LITB = {}, SCR = {c: null, x: null};
+function kScr(w, h) { if (!SCR.c || SCR.c.width < w || SCR.c.height < h) { SCR.c = hrCan(Math.max(w, 400), Math.max(h, 320)); SCR.x = SCR.c.getContext('2d'); SCR.x.imageSmoothingEnabled = false; } SCR.x.globalCompositeOperation = 'source-over'; SCR.x.globalAlpha = 1; SCR.x.clearRect(0, 0, w, h); return SCR.x; }
+function kPool(x, y, r, rgb, a) { if (!(r > 4) || a <= .01) return; const key = K.id + rgb; let b = LITB[key]; if (!b) { const im = IMG['d2:room-base']; b = LITB[key] = hrCan(im.width, im.height); const q = b.getContext('2d'); q.drawImage(im, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = `rgb(${rgb})`; q.fillRect(0, 0, b.width, b.height); }
+  const R_ = Math.round(r / 4) * 4, w = R_ * 2 + 4, h = Math.round(R_ * .76) * 2 + 4, X = Math.round(x - w / 2), Y = Math.round(y - h / 2), q = kScr(w, h), g0 = g; g = q; kGlow(w / 2, h / 2, R_, R_ * .76, '255,255,255', 1); g = g0; q.globalCompositeOperation = 'source-in'; q.drawImage(b, X, Y, w, h, 0, 0, w, h);
+  g.globalCompositeOperation = 'lighter'; g.globalAlpha = clamp(a, 0, 1); g.drawImage(SCR.c, 0, 0, w, h, X, Y, w, h); if (a > 1) { g.globalAlpha = Math.min(1, a - 1); g.drawImage(SCR.c, 0, 0, w, h, X, Y, w, h); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+// everything that stands in a big light throws a long shadow away from it
+function kCast(lx, ly, r, a, skip) { if (a <= .02) return; const cx = Math.floor(CAM.x) - 3, cy = Math.floor(CAM.y) - 3, w = VW + 6, h = VH + 6, q = kScr(w, h); q.fillStyle = '#020306';
+  const one = (x, y, w0, H_) => { const dx = x - lx, dy = (y - ly) / .76, d = hyp(dx, dy); if (d < 14 || d > r * 1.25) return; const L = Math.min(64, H_ * d / 52), ux = dx / d, uy = dy / d * .76; for (let i = 0; i < L; i += 1) { const ww = w0 * (1 + i / 70), e = i > L * .7 ? 2 : 1; if (e === 2 && i % 2) continue; q.fillRect(Math.round(x + ux * i - ww / 2 - cx), Math.round(y + uy * i - 1 - cy), Math.round(ww), 3); } };
+  for (const o of D2ROOM.obs) o[3] === 'cart' ? one(o[0], o[1] - 4, 30, 34) : o[3] === 'prop' && one(o[0], o[1] - 1, 9, 56); for (const u of units) if (!u.down && !(K.hideR && u !== BOY)) one(u.x, u.y - 1, 10, 25); for (const s of spirits) if (s !== skip && !KB[s.kind] && s.state !== 'calm') one(s.x, s.y - 1, 18, 30);
+  g.globalAlpha = clamp(a, 0, 1); g.drawImage(SCR.c, 0, 0, w, h, cx, cy, w, h); g.globalAlpha = 1; }
+function kUnder() { const LU = lampU(); kPool(LU.x, LU.y - 4, D2.lamp * 1.15, '255,196,128', .85); if (K.R.under) K.R.under(); for (const s of spirits) if (KB[s.kind] && KB[s.kind].under) KB[s.kind].under(s); }
 function kItems2(it2) { for (const s of spirits) if (KB[s.kind]) { it2.push({y: s.y, d: () => KB[s.kind].draw(s)}); for (const o of D2ROOM.obs) if (o[1] > s.y && Math.abs(o[0] - s.x) < 46 && o[1] - s.y < 60 && KB[s.kind].light && KB[s.kind].light(s)) it2.push({y: o[1], d: () => d2Prop(o)}); } if (K.R.items) K.R.items(it2); }
 function kTop() { kWaves(); if (K.R.top) K.R.top(); }
 function kHud() { if (K.bar) kBarDraw(); if (K.R.hud) K.R.hud(); }

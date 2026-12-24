@@ -263,6 +263,13 @@
           "size": 30363124,
           "sha256": "9a5f85770ee2455229d9efe177586aab0f222d2ad8dc98046b5d838d1d80fc4f",
           "notes": "Every close-up and full-screen picture is gone: all 22 moments now play inside the normal game view. Reviewer finish 7, potential 8.5 (last fixes not re-scored)."
+        },
+        {
+          "version": "0.53",
+          "path": "forge/platform/builds/scape/0.53/index.html",
+          "size": 31025212,
+          "sha256": "04716c1dd80dc008d29ae0fa5abb225c2cd0576b2bb3f542c75662a5f49dff14",
+          "notes": "The mine: raised iron rails on real sleepers, a floor cut into ledges with water in the low spots, and light that casts long shadows. Reviewer: place 7, finish 6.5, potential 9, before its fixes (not re-scored)."
         }
       ],
       "release": "upcoming",
