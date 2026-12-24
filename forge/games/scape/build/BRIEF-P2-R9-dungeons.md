@@ -13,3 +13,4 @@
 10. HARD STOP: at the 5-hour usage limit, fail gracefully. If the limit resets, do NOT continue.
 
 11. LIFT RULE (after ranch P2 shipped at 6.5/8, unchanged from pass 1): cap bug-fixing at about a third of the round. Before building, name the 2-3 weakest MOMENTS per episode from the pass 1 reviews and lift each to 7.5+ finish. RE-SCORE after the fixes. Ship only if finish rose, or say plainly why it didn't.
+12. WEAKEST MOMENTS from the pass 1 reviews (lift these first): meeting the witch (5.5/8) and the skeleton king (5.5/8.5) are the weakest; Ranger's Q (6/8.5) button-mashing is nearly as fast as listening (28 s against 30 s) and the drop reads as black more than a hole; the bell, thunderhead and hanging one sit at 6.5.

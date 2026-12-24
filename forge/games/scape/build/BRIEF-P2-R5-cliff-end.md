@@ -13,3 +13,4 @@
 10. HARD STOP: at the 5-hour usage limit, fail gracefully. If the limit resets, do NOT continue.
 
 11. LIFT RULE (after ranch P2 shipped at 6.5/8, unchanged from pass 1): cap bug-fixing at about a third of the round. Before building, name the 2-3 weakest MOMENTS per episode from the pass 1 reviews and lift each to 7.5+ finish. RE-SCORE after the fixes. Ship only if finish rose, or say plainly why it didn't.
+12. WEAKEST MOMENTS from the pass 1 reviews (lift these first): ep 12 the pass is the weakest art (a smeared grey slab), so redraw it as a climb being swallowed; the spill on the war road is flat black shapes, so use the yard's tendrils; the war road props are evenly sprinkled, so group them and add height; ep 13 key poses don't show the words (lamp at the edge alone, hand on the sleeve, crossbow away from the boy).

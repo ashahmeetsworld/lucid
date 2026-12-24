@@ -13,3 +13,4 @@
 10. HARD STOP: at the 5-hour usage limit, fail gracefully. If the limit resets, do NOT continue.
 
 11. LIFT RULE (after ranch P2 shipped at 6.5/8, unchanged from pass 1): cap bug-fixing at about a third of the round. Before building, name the 2-3 weakest MOMENTS per episode from the pass 1 reviews and lift each to 7.5+ finish. RE-SCORE after the fixes. Ship only if finish rose, or say plainly why it didn't.
+12. WEAKEST MOMENTS from the pass 1 reviews (lift these first): ep 18 (6/9) and ep 19 (6/8.5): townsfolk and witch faces and body language, helmet-like hair, hands without fingers or warmth; the rejection moments are small in a busy square; the burnt hand's rings look like a heat map; carved figures are blocks; the dome's hill is a striped pyramid; the hollow's floor and wall share one brick.

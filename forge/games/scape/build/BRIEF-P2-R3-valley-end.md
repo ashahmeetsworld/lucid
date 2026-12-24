@@ -13,3 +13,4 @@
 10. HARD STOP: at the 5-hour usage limit, fail gracefully. If the limit resets, do NOT continue.
 
 11. LIFT RULE (after ranch P2 shipped at 6.5/8, unchanged from pass 1): cap bug-fixing at about a third of the round. Before building, name the 2-3 weakest MOMENTS per episode from the pass 1 reviews and lift each to 7.5+ finish. RE-SCORE after the fixes. Ship only if finish rose, or say plainly why it didn't.
+12. WEAKEST MOMENTS from the pass 1 reviews (lift these first): ep 6 (6.5/8) opening saw can't be heard and the first mudslide is a small lump, not a hill coming down; ep 7 (6.5/8.5) sleepers must read as asleep and the well sits on the gate moment; ep 8 (6.5/9) the hill slip needs weight, the light pole stands in front of the mud, cliffs cut into thin strips west of the north lane.

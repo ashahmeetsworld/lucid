@@ -13,3 +13,4 @@
 10. HARD STOP: at the 5-hour usage limit, fail gracefully. If the limit resets, do NOT continue.
 
 11. LIFT RULE (after ranch P2 shipped at 6.5/8, unchanged from pass 1): cap bug-fixing at about a third of the round. Before building, name the 2-3 weakest MOMENTS per episode from the pass 1 reviews and lift each to 7.5+ finish. RE-SCORE after the fixes. Ship only if finish rose, or say plainly why it didn't.
+12. WEAKEST MOMENTS from the pass 1 reviews (lift these first): ep 10 (6/8.5) the rescue is too punishing (8 hearts to 2 in 18 s) and the arrow hand-over stacks the boy, Ranger and spirit so it doesn't read without a caption; ep 9 (6.5/8.5) the first fire ends as a tidy ring, so scatter stones, sticks and embers; ep 11 (6.5/9) the goats look like cows (add horns and a beard), the Ranger teleports round the bed, captions linger over fights and the sleep scene.
