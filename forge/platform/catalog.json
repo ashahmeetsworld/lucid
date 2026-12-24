@@ -244,7 +244,16 @@
           "notes": "Act 1 demo v0.49: the Ranger's Q (Target mode), in Dungeon Mode and the story; the Ranger wears his wrapped eye in both dungeons (reviewer finish 6 / potential 8.5, fixes went in after)"
         }
       ],
-      "release": "upcoming"
+      "release": "upcoming",
+      "achievements": [
+        {
+          "id": "finished",
+          "title": "Finished Scape",
+          "description": "Played Scape to its end.",
+          "tier": "epic",
+          "secret": false
+        }
+      ]
     },
     {
       "id": "fatal-frenzy",
