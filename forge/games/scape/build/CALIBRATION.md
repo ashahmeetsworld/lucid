@@ -2,6 +2,14 @@
 
 **LASTING TREASURES (Ashah, A·M·W OS, 25 Dec 2026, project-wide; full text in the shared store on forge, use beside the cult classic standard):** nothing that is only good enough; elegance and essence; nothing we do not need to be doing; nothing missed that we should be. Tonight: a change that does not earn its place does not ship.
 
+**CALIBRATION v4 (board 3, raw v0.70, Ashah 25 Dec 4:26-4:52am; notes in calibration/his-comments-v0.70-raw.txt):**
+- AMBIENCE ANCHOR: ep 14 Kindlewick night street (lamp pools, lit stalls, dark trees) = "the level of light ambience... carry this across the game". ~9.5.
+- SCALE is part of perspective: castle/town walls many people tall (never two), doors about 1.3x a person, never bigger than a wall reads. Ep 18 canal wall ~4/6.5, cliff village doors oversized (~7/9).
+- READ IN ONE SECOND, again: ep 6 tree-arch by the castle ~4/7, "would be so confused what is happening".
+- My hidden read overrated plain day scenes by ~2 and underrated night ambience: weight place + light over tidiness.
+- Goats: none seen yet in cliff country. Rain: one real rain moment wanted (bus-stop-in-rain feel). Reflective water wanted, done to complement the style.
+- Film picks (calibration/his-film-picks-25dec/ + film-refs-v1.0.jpg): one small figure in a big place, foreground framing, one committed colour per time of day, light points as the emotion. Internal only.
+
 **CONTINUOUS CALIBRATION (Ashah, 25 Dec 3:57am): a 10-picture board for him every round (or every few hours in a long run), until the reviewer's taste matches his or everything is a 10. Each board's scores become new anchors.**
 
 **CALIBRATION v3 (Ashah's board 2, 25 Dec 2026 3:40am, live v0.61; adds to v2):**
@@ -218,4 +226,3 @@ Reviewer questions learned (ask every time):
 - Port lift 4 (v0.75): when a shadow or drawing has to be recognised, build it from the creature's real sprite shape; a new monster outline nobody has met only reads as 'a ghost'. Light should arrive in the order it would in life (sea first, then the harbour).
 
 - P2-R9 v0.76 · The skeleton king: his breath pours from his jaw and bends round the witch's light, she burns it away, and his hall comes clean and flowers · finish 7.5, potential 9 beside Ashah's scored pictures (old version 7 and 8 on the same sheet); six faults worked on after, not re-scored. LESSON: Give the danger a source you can see, then let the ending undo that same thing
-| 25 Dec | Cliff lift 6 (v0.77), beside Ashah's scored pictures | ep 11 7.5/10 (was 6.5/7.5), ep 13 7/9 (was 5/7.5) | not scored by Ashah yet | first review of ep 13's ring was wrong-headed spikes that read as an error | draw an unseen force by what it moves (dust, grass, birds), not by a shape of its own |
