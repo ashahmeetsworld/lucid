@@ -277,6 +277,34 @@
           "size": 32043480,
           "sha256": "377a8f3d091c58070ca8b1e916f63f3251eda3f61013a697cf3fbd09c6863d12",
           "notes": "Act 1 demo v0.54"
+        },
+        {
+          "version": "0.55",
+          "path": "forge/platform/builds/scape/0.55/index.html",
+          "size": 32394095,
+          "sha256": "617b673bd6a125e77251f180d45d9c11c659f044fd567ce4efa075c96e6dfcda",
+          "notes": "Kindlewick lift, eps 14-19: new travellers' room, 30 townsfolk with their own looks, bun cart restaged, burnt-hand street runs smoothly. Reviewer finish 6.8 / potential 9."
+        },
+        {
+          "version": "0.56",
+          "path": "forge/platform/builds/scape/0.56/index.html",
+          "size": 32903534,
+          "sha256": "a86d48a5765f945901e8a917f4085276041d341ac72311edcfbcb363032a6a37",
+          "notes": "Valley lift: castle wall at full height, one real hillside and full-size front doors at the ep 8 camp, a deep koi pond with a real crack (ep 4), the kind guard's own look and a darker night (ep 5). Reviewer before the last fixes: camp 6.5, pond 7.5, guard 7."
+        },
+        {
+          "version": "0.57",
+          "path": "forge/platform/builds/scape/0.57/index.html",
+          "size": 33256010,
+          "sha256": "a1ded997636b1df5fffe2c47ada0c8952b0bf4ed83e330b8bc15984acc7fe245",
+          "notes": "Cliff country lifted (eps 9 to 13): the Ranger glimpsed on the rocks as you climb, the rescue against the wall, a warmer cliff village, the old war road and the great stair"
+        },
+        {
+          "version": "0.58",
+          "path": "forge/platform/builds/scape/0.58/index.html",
+          "size": 33260001,
+          "sha256": "a27bd9a2e5ddaeead028624a2194ed3cd52bfd0436d22c96152a62b99a162641",
+          "notes": "Valley repair: the lake by the caravan is water again (v0.56 drew it brown), deeper koi pond, tree lines where the cliffs were chopped. Scores stand: camp 6.5, pond 7.5, guard 7."
         }
       ],
       "release": "upcoming",

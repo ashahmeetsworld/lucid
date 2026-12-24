@@ -10,9 +10,9 @@ These files talk in A·M·W OS terms. Where one names an A·M·W OS path (`/mnt/
 
 | File | What it governs | Version | Date | A·M·W OS original |
 |---|---|---|---|---|
-| `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v2.3 | 25 Dec 2026 | standards/hard-rules-card-v1.0.md |
+| `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v2.4 | 25 Dec 2026 | standards/hard-rules-card-v1.0.md |
 | `worker-start-map.md` | How every job is briefed and started: the eight steps, which files, which crew, which checks | v1.29 | 24 Dec 2026 | standards/worker-start-map-v1.0.md |
-| `crew-deployment-map.md` | The crew pass and Quality gate: who reviews each kind of output, and how nothing reaches him until it passes | v1.12 | 24 Dec 2026 | standards/crew-deployment-map-v1.0.md |
+| `crew-deployment-map.md` | The crew pass and Quality gate: who reviews each kind of output, and how nothing reaches him until it passes | v1.13 | 25 Dec 2026 | standards/crew-deployment-map-v1.0.md |
 | `content-approval-standard.md` | The 8+ first-time bar for copy and design | v2.5 | 25 Dec 2026 | standards/content-approval-standard-v1.0.md |
 | `fresh-reader.md` | The fresh reader: the check that runs before anything reaches him (the hard rules card, rule 1) | v1.0 | 23 Dec 2026 | standards/fresh-reader-v1.0.md |
 | `design-gates.md` | Start gate and end gate for every mock-up and visual build | v1.0 | 18 Dec 2026 | standards/design-v1.0/design-gates-v1.0.md |
@@ -28,6 +28,7 @@ The two `science/` files are generated, never edited by hand: `python3 /mnt/proj
 `science-library.md`, `science/` and `slideshow-rules.md` used to live in `forge/studio/`. They moved here on 19 Dec 2026 so there is one copy, not two.
 
 ## Change log
+- 25 Dec 2026 · hard-rules-card v2.4 + crew-deployment-map v1.13: lasting treasures becomes a mark, scored beside the cult classic one (his words: "its the same when we use tnhe cult classic standard to mark fatal frenzy and scape against"). (A·M·W OS, Operations · Knowledge)
 - 25 Dec 2026 · hard-rules-card v2.3: the bar is lasting treasures, for everything in Zeitgeist, every project and game, chat replies included (his words: "this goes into the store for sure where all windows can see"); worker-start-map v1.29 (v1.28 and v2.2 had not reached this copy) brought in step. (A·M·W OS, Operations · Knowledge)
 - 25 Dec 2026 · content-approval-standard v2.5: his phrasebook (his idiolect) is its own living file, read next to the deck voice pages and the lexicon; every scan of the chats banks his phrases that land, even ones that don't fit the piece in hand. In a game project: keep the team's and players' best phrases the same way. (A·M·W OS, Operations · Knowledge)
 - 24 Dec 2026 · hard-rules-card v2.1 (rule 4 sharpened: one store, many windows; every project learns through its own window, built on day one), worker-start-map v1.28, crew-deployment-map v1.12, content-approval-standard v2.4 brought in step; fresh-reader v1.0 added (the card's rule 1 names it). (A·M·W OS, Operations · Knowledge)

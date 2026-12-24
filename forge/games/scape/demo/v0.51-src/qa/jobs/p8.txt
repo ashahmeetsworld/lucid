@@ -1,0 +1,34 @@
+#### start
+S.adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',200); else await wait(300); if(fn) await fn(i);} return 'NO';};
+S.near=l=>`(()=>{const q=interactNear();return q&&(typeof q.label==="function"?q.label():q.label)===${JSON.stringify(l)}})()`;
+S.fight=async(max=30)=>{const t0=Date.now(); await p.keyboard.up('ShiftLeft'); while(Date.now()-t0<max*1000&&await E('!!PK22.cur')){ const s=JSON.parse(await E(`JSON.stringify((()=>{const L=spirits.filter(s=>s.state!=='calm').sort((a,b)=>Math.hypot(a.x-hero.x,a.y-hero.y)-Math.hypot(b.x-hero.x,b.y-hero.y))[0];return L?[L.x-hero.x,L.y-hero.y]:null})())`)); if(!s){await wait(200);continue;} const ks=[]; if(Math.abs(s[0])>7)ks.push(s[0]>0?'ArrowRight':'ArrowLeft'); if(Math.abs(s[1])>7)ks.push(s[1]>0?'ArrowDown':'ArrowUp'); for(const k of ks)await p.keyboard.down(k); await wait(Math.hypot(...s)>26?160:50); for(const k of ks)await p.keyboard.up(k); if(Math.hypot(...s)<34){await p.keyboard.press('Space');await wait(120);} } return [(Date.now()-t0)/1000, await E('hearts')];};
+
+
+await S.jumpT('Ep 8 · The hill slips'); await wait(500);
+#### sit
+L('at', await st()); await walk(1528,2938,{r:4,max:6000,until:S.near('to sit a while')}); await press('Enter',500); await S.adv('ep8On()&&!cut&&!convo',90); L('ep8', await st(), await E('JSON.stringify(r3())')); await shot('r_1.jpg');
+S.i=0; L(await S.adv('s8()===1&&X8.on&&!cut&&!convo',60,async i=>{ if(i===8) await shot('r_2.jpg'); })); await wait(400); await shot('r_3.jpg'); L(await st(), await E('JSON.stringify(X8)').catch(()=>'')); await S.snap('/tmp/beatshots/s_ep8a.json'); L(errs.slice(1));
+
+#### doors
+await p.keyboard.up('ShiftLeft');
+S.push=async(x,ms)=>{ await walk(x,2905,{r:5,max:6000}); await p.keyboard.down('ArrowUp'); await wait(ms); await p.keyboard.up('ArrowUp'); };
+S.sl=async()=>JSON.parse(await E('JSON.stringify({n:k8().length,k:k8(),c:X8.carry,f:X8.fin&&X8.fin.p,j:X8.fin&&X8.fin.j,b:X8.bursts,s:(X8.sl||[]).map((s,i)=>[i,SL38[i],s.on?+s.p.toFixed(2):-1])})'));
+let T0=Date.now(), pics=0; while(Date.now()-T0<200000){ const s=await S.sl(); if(s.f!=null) break; const o=s.s.filter(q=>q[2]>=0&&!s.k.includes(q[0])).sort((a,b)=>b[2]-a[2]); if(!o.length){await wait(300);continue;}
+ if(s.c<0&&o[0][2]<.45){ await walk(1424,2996,{r:8,max:6000,until:S.near('to take a door')}); await press('Enter',150); if(!pics++) await shot('r_4.jpg'); continue; }
+ await S.push(o[0][1], 900); if(pics===1){pics++; await shot('r_5.jpg');} if(await E(S.near('to jam it in'))){ await press('Enter',300); L(((Date.now()-T0)/1000).toFixed(0)+'s', JSON.stringify(await S.sl())); await shot('r_6.jpg'); } }
+L(JSON.stringify(await S.sl()), await st()); await S.snap('/tmp/beatshots/s_ep8b.json'); L(errs.slice(1));
+
+#### gap
+await p.keyboard.up('ShiftLeft'); L(await E('JSON.stringify(r3())')); await shot('r_1.jpg');
+L(await S.adv('!!X8.fin&&!cut&&!convo',40)); await walk(1609,2912,{r:5,max:12000}); await p.keyboard.down('ArrowUp'); let q=0; for(let i=0;i<70;i++){ await wait(300); const f=JSON.parse(await E('JSON.stringify(X8.fin)')); if(!f||f.done)break; if(i%8===0)L(JSON.stringify(f)); if(f.j===2&&q<1){q=1;await shot('r_2.jpg');} if(f.j===5&&q<2){q=2;await wait(900);await shot('r_3.jpg');} } await p.keyboard.up('ArrowUp');
+L(await st());
+
+#### dawn
+await shot('F_2.jpg'); L('dawn', await S.adv('!!r3().dawn8&&!cut',90)); L('note', await S.adv('!!r3().note&&!cut&&!convo&&!X8.busy',90)); L(await st()); L(errs);
+
+#### notice
+await p.keyboard.down('ShiftLeft'); L(await walk(966,2888,{r:5,max:20000,until:S.near('to read it')}), await st()); await wait(300); await shot('r_1.jpg'); await press('Enter',300); L(await S.adv('s8()===4&&!convo&&!cut',30), await st());
+L(await walk(1612,3312,{r:5,max:40000,until:S.near('to talk')}), await st()); await shot('r_2.jpg'); await press('Enter',300); await wait(300); L(await S.adv('s8()===5&&!convo&&!cut',40), await st());  L(errs);
+
+#### north
+await p.keyboard.down('ShiftLeft'); let n=0; L(await walk(1237,3180,{r:50,max:30000}), await walk(960,2920,{r:40,max:30000}), await walk(496,2900,{r:60,max:30000}), await st()); await shot('F_3.jpg'); L(await walk(498,2400,{r:40,max:30000}), await st()); await shot('F_4.jpg'); L(await walk(512,2020,{r:10,max:30000,until:'!!cut||X8.busy'}), await st()); L('done8', await S.adv('!!r3().done8&&!cut&&!convo',60), await st()); L(await walk(985,1985,{r:12,max:30000,until:'!!cut||!!convo||!!E33().saw33'}), await st()); L(await S.adv('!cut&&!convo',30), await st()); L(errs);
