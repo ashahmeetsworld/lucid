@@ -292,3 +292,10 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - Story, world and theme locks go into the story beats book (its source: act1_data.py / act1_18.py / new18.py), which he reads. Never make a standalone .md for a lock.
 - An .md is only for build-side notes that agents read: briefs, as-built notes, PROGRESS. It is never what he is sent.
 - When reporting a capture, attach the book (the PDF) and name the page.
+
+## Always: living files, not version copies (Ashah, 24 Dec 2026 7:03pm AEDT)
+"i prefer lviing files over verison histories in this respect"
+- Keep one living file per thing, with a stable name (e.g. story-beats.pdf). Put the version number inside the file, not in its name. Each update overwrites the file, and git keeps the history.
+- Snapshot only at milestones (e.g. the end of an act), into archive/<milestone>/.
+- Move old versioned copies to archive/ and never delete them. Nobody builds from archive/.
+- For Scape, the switch happens between pass 2 rounds, so running builds keep their paths.
