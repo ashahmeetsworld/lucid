@@ -1,4 +1,4 @@
-# Read this first · Worker start map · v1.28
+# Read this first · Worker start map · v1.29
 
 24 Nov 2026, Melbourne (v1.3, 25 Nov 3am Syd) · Owner: Operations (Systems desk) · Status: LIVE (his pick: A · The directory, 24 Nov 2026). Home: /mnt/project-files/standards/worker-start-map-v1.0.md · his picture: https://claude.ai/artifact/27kk77GfjbuzKJSuJw1ELA
 
@@ -29,7 +29,7 @@
 - Authority levels (his directive, 12 Dec 2026). Level 1, just do it: indexes, integrity checks, change detection, status checks, reports, logs, context capture, approved doc updates. Level 2, reversible and inside what already exists: update instructions, sync settled facts, fix confirmed clashes, improve maintenance; record it and check it worked. Level 3, his OK first: delete, merge or restructure docs, change project architecture or the Zeitgeist Hub interface, change workflows, remove functions, rewrite strategy, anything irreversible, anything new he sees. Unsure? Keep things as they are.
 - His OK comes first for: send, post, schedule, publish, spend, delete, merge, or change a live system (site, Brevo, Notion, hub, Zeitgeist Hub, analytics). His "go" on the job is that OK. Skill changes need his tap on a card.
 - The VOICE pack applies to every word: plain words, Australian spelling, assumptive voice, roles not names, no emoji in brand work.
-- Every deliverable carries a version number.
+- Every deliverable carries its version number inside it, never in a new file or folder name. One living file per thing, changed in place; no backup or older copy beside it (card rule 4).
 - Tweak = only the flagged change. Keep approved words and held pieces exactly.
 - Pages and rooms fill wide screens (check 1920 and 2560).
 - Viewer or Zeitgeist Hub change: run the pre-ship check `node /mnt/project-files/december-batch-v1.0/viewer/qa-viewer-rules.js <viewer.html>` before every publish. Any FAIL means don't publish. It locks his viewer rules: green outline on every approved slide or card in every view; carousel CTA green never on reels; reel covers carry no A·M·W, December, place or time labels; a tweak changes only what he names. Each new viewer rule he sets gets a new check in that file the same day.
@@ -126,6 +126,7 @@ It grows with the OS. A map that falls behind is the old problem again.
 
 ## Change log
 
+- v1.29 (24 Dec 2026): his ask for one living version of everything. Always: the version number lives inside the file, never in a new file or folder name; no copy beside a living file (card v2.2 rule 4). 1,036 old copies moved to /mnt/project-files/archive/ (MANIFEST.md, manifest.tsv), waiting for his OK to erase.
 - v1.28 (24 Dec 2026): his 24 Dec RED FLAG ("linkedin belongs to the gary vbee side of the content fountain"): the LinkedIn poster row and the LI pack are erased. v1.27 kept as archive/worker-start-map-v1.27-before-20261224-linkedin.md.
 - v1.27 (23 Dec 2026, his "fix it" 15:47 UTC): step 5 runs the fresh reader before the gate; hard rules card v2.0 (26 rules to 9).
 - v1.26 (22 Dec 2026): his 22 Dec flags ("flags get noted but dont get root solutions, so the ledger is just a filter"). Step 1 no longer reads the flag ledger; it reads the piece's ask list in his exact words (decks: deck-asks/). Flags run as a loop (card v1.14 rules 19, 24, 25). v1.25 kept as archive/worker-start-map-v1.25-backup-20261222.md.

@@ -10,8 +10,8 @@ These files talk in A·M·W OS terms. Where one names an A·M·W OS path (`/mnt/
 
 | File | What it governs | Version | Date | A·M·W OS original |
 |---|---|---|---|---|
-| `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v2.1 | 24 Dec 2026 | standards/hard-rules-card-v1.0.md |
-| `worker-start-map.md` | How every job is briefed and started: the eight steps, which files, which crew, which checks | v1.28 | 24 Dec 2026 | standards/worker-start-map-v1.0.md |
+| `hard-rules-card.md` | Read first, every job: mode call, ask list, the rules broken most often | v2.2 | 24 Dec 2026 | standards/hard-rules-card-v1.0.md |
+| `worker-start-map.md` | How every job is briefed and started: the eight steps, which files, which crew, which checks | v1.29 | 24 Dec 2026 | standards/worker-start-map-v1.0.md |
 | `crew-deployment-map.md` | The crew pass and Quality gate: who reviews each kind of output, and how nothing reaches him until it passes | v1.12 | 24 Dec 2026 | standards/crew-deployment-map-v1.0.md |
 | `content-approval-standard.md` | The 8+ first-time bar for copy and design | v2.4 | 24 Dec 2026 | standards/content-approval-standard-v1.0.md |
 | `fresh-reader.md` | The fresh reader: the check that runs before anything reaches him (the hard rules card, rule 1) | v1.0 | 23 Dec 2026 | standards/fresh-reader-v1.0.md |
@@ -28,6 +28,7 @@ The two `science/` files are generated, never edited by hand: `python3 /mnt/proj
 `science-library.md`, `science/` and `slideshow-rules.md` used to live in `forge/studio/`. They moved here on 19 Dec 2026 so there is one copy, not two.
 
 ## Change log
+- 24 Dec 2026 · hard-rules-card v2.2, worker-start-map v1.29: one living version of everything (his ask: "any time we have a bunch of versions of something... its just one version, the latest... as a living document"). Change a file in place, keep its version number inside it, never in a new file or folder name, and leave no backup or older copy beside it. In a game project: one living file per doc and per build note in forge/; old builds live in git history, not beside the live file. (A·M·W OS, Operations · Knowledge)
 - 24 Dec 2026 · hard-rules-card v2.1 (rule 4 sharpened: one store, many windows; every project learns through its own window, built on day one), worker-start-map v1.28, crew-deployment-map v1.12, content-approval-standard v2.4 brought in step; fresh-reader v1.0 added (the card's rule 1 names it). (A·M·W OS, Operations · Knowledge)
 - 24 Dec 2026 · content-approval-standard v2.1: opens with its own essence (what it is, what it's for, feeling, function, purpose, what exceptional looks like, what decides); each real use improves or removes a part, and additions must earn their place. Voice comes from the venture deck's voice pages and Zeitgeist's lexicon, never rebuilt from scratch. The pull is his chosen technique, a handful at a time, strongest in scripts then carousels. In a game project: write from the game deck's voice pages the same way. (A·M·W OS, Operations · Knowledge)
 - 24 Dec 2026 · content-approval-standard v2.0, crew-deployment-map v1.11: copy rules rebuilt (his ask). Essence first, then his voice (spoken, never manicured), then his own words refined for essence and context; offers go feeling, benefit, features; the pull mechanics become a light dose by format (more in content, a touch on pages); poster rules move to format notes; "every line a hook" and "fewest words" removed from the Copywriter rows. In a game project: player-facing words start from the team's and players' real phrases, refined, in the game's own voice. (A·M·W OS, Operations · Knowledge)
