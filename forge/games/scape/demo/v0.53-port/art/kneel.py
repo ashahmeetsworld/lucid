@@ -21,6 +21,10 @@ b = hero.crop((0, 2 * 28, 16, 3 * 28)); K, N, S, D = '#241618', '#2b3241', '#556
 # legs: the far knee up in front, the near leg folded back along the ground with its boot behind him
 legs = [(14, 21, 7, 6, K), (15, 22, 5, 4, D), (15, 22, 2, 4, S), (13, 25, 5, 3, K), (14, 26, 3, 1, '#3c231b'), (19, 23, 12, 5, K), (20, 24, 7, 3, D), (20, 24, 7, 1, S), (27, 24, 3, 3, '#3c231b')]
 O, R, H, HD = '#d27e4d', '#b75f39', '#edc196', '#c78d6d'
-out_ = lambda d, e: [(11, 17, 7, 6, K), (5 + d, 18 + e, 9, 6, K), (12, 18, 5, 4, R), (12, 18, 5, 2, O), (6 + d, 19 + e, 7, 4, R), (6 + d, 19 + e, 7, 2, O), (1 + d, 20 + e, 6, 5, K), (2 + d, 21 + e, 4, 3, H), (2 + d, 23 + e, 4, 1, HD), (6 + d, 20 + e, 1, 3, R)]
-arm = [[(9, 20, 9, 5, K), (11, 21, 6, 3, R), (11, 21, 6, 1, O), (9, 21, 3, 3, H)], out_(0, 2), out_(4, 3)]
+def reach(hx_, hy):      # shoulder (17,19) to a palm flat on the boards: outline first, then sleeve, cuff and hand
+    L = []; n = 14; P = [(round(17 + (hx_ + 3 - 17) * i / n), round(19 + (hy - 1 - 19) * (i / n) ** 1.25)) for i in range(n + 1)]
+    L += [(x - 2, y - 2, 4, 5, K) for x, y in P] + [(hx_ - 1, hy - 1, 6, 4, K)]
+    L += [(x - 1, y - 1, 2, 3, R) for x, y in P] + [(x - 1, y - 1, 2, 1, O) for x, y in P]
+    return L + [(hx_, hy, 4, 2, H), (hx_, hy + 1, 4, 1, HD)]
+arm = [[(9, 20, 9, 5, K), (11, 21, 6, 3, R), (11, 21, 6, 1, O), (9, 21, 3, 3, H)], reach(2, 24), reach(5, 24)]
 kneel(b, 16, 3, 1, legs, arm).save(f'{out}/kneelboy.png')
