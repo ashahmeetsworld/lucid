@@ -2,6 +2,8 @@
 
 **LASTING TREASURES (Ashah, A·M·W OS, 25 Dec 2026, project-wide; full text in the shared store on forge, use beside the cult classic standard):** nothing that is only good enough; elegance and essence; nothing we do not need to be doing; nothing missed that we should be. Tonight: a change that does not earn its place does not ship.
 
+**SCENIC (Ashah, 25 Dec 10:33am): the whole point of the film references is ONE thing: key moments feel truly SCENIC, picturesque, a still worth framing, not just a good-looking map. Mood + ambience + picturesque quality. Check every key moment: "would this be a still you would frame?"**
+
 **CALIBRATION v4 (board 3, raw v0.70, Ashah 25 Dec 4:26-4:52am; notes in calibration/his-comments-v0.70-raw.txt):**
 - AMBIENCE ANCHOR: ep 14 Kindlewick night street (lamp pools, lit stalls, dark trees) = "the level of light ambience... carry this across the game". ~9.5.
 - SCALE is part of perspective: castle/town walls many people tall (never two), doors about 1.3x a person, never bigger than a wall reads. Ep 18 canal wall ~4/6.5, cliff village doors oversized (~7/9).
