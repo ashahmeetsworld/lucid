@@ -9,6 +9,21 @@
    "room": "r1"
   },
   {
+   "piece": 6,
+   "list": [
+    "Hearing · the broken crossing: the Ranger's Q (test, 6/10)",
+    "heaSrc",
+    "plant"
+   ],
+   "room": "plant",
+   "jump": [
+    "ep13e",
+    "Ep 13 · The broken crossing",
+    "Ep 13 · The sealed mine",
+    "Ep 13 · The sealed mine"
+   ]
+  },
+  {
    "piece": 1,
    "list": [
     "Hearing · mini-boss: the great bell (test, 6.5/10)",
@@ -19,7 +34,7 @@
    "jump": [
     "ep13c",
     "Ep 13 · The great bell",
-    "Ep 13 · The sealed mine",
+    "Ep 13 · The broken crossing",
     "Ep 13 · The sealed mine"
    ]
   },
