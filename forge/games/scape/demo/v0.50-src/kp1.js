@@ -166,4 +166,6 @@ const STAIR50 = [1308, 3088, 1334, 3176];
 for (const F of WL_FENCES) if (F.pts.length === 2 && F.pts[0][0] === 450 && F.pts[1][0] === 450 && F.gaps) F.gaps.push([450, 3529, 15]);
 // a night in his own bed heals him, like every other bed in the game (he used to walk into day 3 on whatever the wood left him)
 { const b0 = beat; beat = function (id) { const r = b0.apply(this, arguments); if (id === 'day2' || id === 'day3') { hearts = HMAX; uiSync(); } return r; }; }
+// quit just inside the door on the last night, come back: the empty house only spoke when he walked in, so the night never moved on
+{ const lg0 = loadGame; loadGame = function () { const r = lg0.apply(this, arguments); if (scene === 'house' && story.granGone && !story.sawEmpty) setTimeout(() => { if (scene === 'house' && !story.sawEmpty && !convo && !cut) emptyBeat(); }, 1200); return r; }; }
 window.__kp1 = {P50, down50, ev: s => eval(s)};

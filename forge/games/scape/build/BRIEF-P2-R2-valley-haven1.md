@@ -19,4 +19,4 @@ FROM THE RANCH ROUND (v0.50):
 - List every sound cue the code calls against the ones that exist. Outlands by day are close to silent; the wild at night is the slowest place.
 - Any new act for a character needs its own drawing, not a bent old one.
 
-11. LIFT RULE (after ranch P2 shipped at 6.5/8, unchanged from pass 1): cap bug-fixing at about a third of the round. Before building, name the 2-3 weakest MOMENTS per episode from the pass 1 reviews and lift each to 7.5+ finish. RE-SCORE after the fixes. Ship only if finish rose, or say plainly why it didn't.
+11. LIFT RULE (after ranch P2 shipped at 6.5/8, unchanged from pass 1): cap bug-fixing at about a third of the round. Before building, name the 2-3 weakest MOMENTS per episode from the pass 1 reviews and lift each to 7.5+ finish. RE-SCORE after the fixes. Ship only if finish rose, or say plainly why it did not.
