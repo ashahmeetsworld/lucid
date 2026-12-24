@@ -37,6 +37,11 @@ PATCH = [   # the bun seller was behind the cart and the third bun behind the gr
  ("SPOT16 = [3902, 1546], SEAT16 = [3919, 1548];", "SPOT16 = [3931, 1503], SEAT16 = [3949, 1504];"),
  ("X6t.cover = true; X6t.darkTo = .62;", "X6t.cover = true; X6t.darkTo = .52;"),
 
+ # eps 14 and 17: one moth goes free, he looks back down the street he lit, the flowers open ahead of him
+ ("() => { X6t.full = 2; r.pile = 1; X39.busy = false; questSync(); }); }}]); };", "() => { X6t.full = 2; r.pile = 1; alive14(() => { X39.busy = false; questSync(); }); }); }}]); };"),
+ ("crowdGo14(); say('Every lamp in the street. The whole town\\'s going in to the square.', 3.4); }", "crowdGo14(); X39.busy = true; road14(() => { X39.busy = false; say('Every lamp in the street. The whole town\\'s going in to the square.', 3.4); questSync(); rest6('r6-lamp'); }); return; }"),
+ ("for (const [x, y, k] of HYD17) put('hyd' + k, x, y, 34, 22, 3);", "hydK(put, items_, in_);"),
+
 ]
 for a, b in PATCH:
     if h.count(b) == 1 and h.count(a) == 0 and b not in ('0;',): continue
