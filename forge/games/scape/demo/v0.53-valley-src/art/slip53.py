@@ -4,7 +4,7 @@ doors jammed into it at a door's real size, and what is lying about the camp in 
 import math, random
 from px import *
 O = {}; OUT = '#22140f'
-E = ['#33211c', '#4b3227', '#684733', '#86623f', '#a47f52']; WET = ['#2a1c22', '#40303a', '#6a5a62']; GR = ['#6a5626', '#a07f34', '#cfae52', '#ecd48a']
+E = ['#33211c', '#4b3227', '#684733', '#86623f', '#a47f52']; WET = ['#2a1c22', '#40303a', '#6a5a62']; GR = ['#5c6230', '#7f8840', '#9ea44e', '#c6c46a']
 RT = ['#4a2c1c', '#7a4f30', '#a87848', '#d8ac74']; STN = ['#5a5048', '#877a66', '#a99a7f', '#d8caa8']
 def stone(s, x, y, rx, ry, seed=0):
     s.ell(x, y, rx + 1, ry + 1, OUT); s.ell(x, y, rx, ry, STN[1]); s.ell(x - .6, y - ry * .3, rx * .86, ry * .66, STN[2]); s.ell(x - rx * .3, y - ry * .5, rx * .45, ry * .32, STN[3])
@@ -78,19 +78,72 @@ def tongue(seed, w=112, h=76, big=False, hill=False):
         x = random.randint(8, w - 9); y = int(top(x) + random.random() * 7)
         for d, L in ((-2, 3), (-1, 5), (0, 6), (1, 4), (2, 3)): [s.px(x + d + (1 if d > 0 and j > 2 else -1 if d < 0 and j > 2 else 0), y - j, GR[0] if j < 1 else GR[2] if j < L - 1 else GR[3]) for j in range(L)]
     R = random.random
-    for _ in range(15 if hill else 3 if not big else 6):
+    for _ in range(1 if not big else 3):
         x = c + (R() - .5) * w * (.9 if hill else .62); y0 = brk(x) + 5; dx = (R() - .5) * 26; root(s, [(x, y0), (x + dx * .4, y0 + 7), (x + dx, y0 + 13 + R() * 6)], 2.6, .6)
-    for _ in range(6 if hill else 2 if not big else 3):
+    for _ in range(0):
         x = c + (R() - .5) * w * (.9 if hill else .6); cutend(s, x, brk(x) + 11 + R() * 5, 4.4 + R() * 1.8)
     for _ in range(26 if hill else 5 if not big else 9):
         x = c + (R() - .5) * w * .8; f = foot(x); stone(s, x, f - 3 - R() * 10, 2 + R() * 2.4, 1.6 + R() * 1.4)
-    for _ in range(7 if hill else 1 if not big else 4):
+    for _ in range(0):
         x = int(c + (R() - .5) * w * .7); block(s, x - 6, int(foot(x)) - 9 + int(R() * 6), 11 + int(R() * 4), 4, (R() - .5) * .35)
     for _ in range(120 if hill else 26):
         x = random.randint(4, w - 5); f = foot(x); y = int(f + 1 + R() * 7); s.px(x, y, E[2]); s.px(x + 1, y, E[1]); s.px(x, y - 1, E[3])
     return s
 for i in range(5): O[f'tongue{i}'] = (tongue(i), 56, 64)
-O['hill'] = (tongue(11, 524, 118, False, True), 369, 106)
+def bank():
+    """the hill once it has stopped: one grassy step along the foot of the wall. Its top is seen from above, 37 deep; its face is upright, 48 high, a door and its lintel;
+    both edges follow one curve, so the angle is the same everywhere. Behind the breach the lawn simply runs down onto it."""
+    w, h = 524, 118; s = S(w, h); F = 48; random.seed(8)
+    def toe(x):
+        d = 0
+        if x < 40: d = 36 * (1 - math.sqrt(max(0, 1 - ((40 - x) / 40) ** 2)))
+        if x > w - 46: d = 36 * (1 - math.sqrt(max(0, 1 - ((x - w + 46) / 46) ** 2)))
+        return 105 - d + (vn(x, 0, 60, 41) - .5) * 3
+    EF = ['#4e3527', '#6b4a33', '#7d5a3d', '#8d6a49']; ST = ['#5b5148', '#80766a', '#a0947f', '#bdb096']
+    ramp = lambda x: math.exp(-((x - 369) / 40) ** 4) * 21                       # where it came through, the grass goes on up to the lawn
+    for x in range(1, w - 1):
+        t = toe(x); lip = t - F; back = max(0, 21 - ramp(x)); e = min(x, w - 1 - x)
+        if e < 40: back = min(lip - 1, back + (0 if e > 26 else (26 - e) * .5))
+        for y in range(int(back), int(lip)):
+            v = vn(x, y * 1.7, 15, 42) * .72 + vn(x, y * 1.4, 5, 43) * .28; c = GR[1] if v < .6 else GR[2]
+            if v < .27: c = mix(GR[0], GR[1], .55)
+            if y < back + 5 and ramp(x) < 8: c = mix(c, '#2c2a30', .34)              # in the wall's own shadow
+            if ramp(x) > 3 and y < 24: c = mix('#4e8a36', c, min(1, max(0, (y - 4) / 20 + (H(x // 2, y // 2, 44) - .5) * .5)))
+            s.px(x, y, c)
+        drip = 3 + int(5 * vn(x, 0, 9, 45) + 2 * H(x // 2, 1, 46))
+        for y in range(int(lip), int(t) + 1):
+            j = y - int(lip); up = int(t) - y
+            v = vn(x, y * 2.2, 22, 47) * .7 + vn(x, y * 1.6, 6, 48) * .3; c = EF[2] if v > .5 else EF[1]
+            if v > .74: c = EF[3]
+            if j < drip + 4: c = mix(c, '#24161c', .5)                                # shade under the overhang
+            if j < drip: c = GR[2] if j < drip - 2 else GR[1]
+            if j == drip: c = '#33301c'
+            if j == 0: c = GR[3]
+            s.px(x, y, c)
+        s.px(x, int(t) + 1, OUT)
+        for j in range(2, 7): s.px(x, int(t) + j, None)
+    # a dry-stone course along the foot, the same stones all the way
+    x = 6
+    while x < w - 14:
+        L = 8 + int(H(x, 3, 49) * 7); hh = 6 + int(H(x, 4, 50) * 3)
+        for i in range(L):
+            y1 = int(toe(x + i))
+            for j in range(hh + (0 if 0 < i < L - 1 else -1)): s.px(x + i, y1 - j, ST[3] if j == hh - 1 else ST[2] if j > hh - 4 and i < L - 1 else ST[1])
+            s.px(x + i, y1 - hh, OUT) if 0 < i < L - 1 else None
+        for j in range(hh): s.px(x + L, int(toe(x + L)) - j, '#3a2a24')
+        x += L + 1
+    for x0, up in ((66, 24), (134, 30), (222, 22), (300, 28), (404, 26), (436, 20), (330, 18)):   # a few stones showing in the face, no more
+        stone(s, x0, toe(x0) - up, 3.2, 2.2)
+    for _ in range(38):                                                               # tufts on the top, small daisies
+        x = random.randint(24, w - 26); lip = toe(x) - F; y = int(24 + random.random() * (lip - 28)) if lip > 30 else 0
+        if not y: continue
+        for d, L in ((-1, 2), (0, 4), (1, 3)): [s.px(x + d, y - j, GR[0] if j == 0 else GR[3] if j == L - 1 else GR[2]) for j in range(L)]
+        if H(x, y, 51) < .3: s.r(x + 3, y - 1, 2, 2, '#f4ecd2'); s.px(x + 3, y, '#e8b848')
+    for y in range(h):                                                                # outline
+        for x in range(w):
+            if s.on(x, y) and y > 20 and (not s.on(x - 1, y) or not s.on(x + 1, y)): s.px(x, y, OUT)
+    return s
+O['hill'] = (bank(), 369, 106)
 O['tongueB'] = (tongue(7, 168, 84, True), 84, 72)
 def scar():
     """where it came from: the lawn behind the broken wall torn open down to the clay, blocks of the wall gone down it"""
@@ -110,7 +163,21 @@ def scar():
     for _ in range(10): y = random.randint(24, 114); stone(s, mid(y) + (random.random() - .5) * hw(y) * 1.5, y, 2 + random.random() * 2, 1.8)
     for y in (58, 84, 100): block(s, int(mid(y) + (random.random() - .5) * 26) - 6, y, 11, 4, .2)
     return s
-O['scar'] = (scar(), 75, 121)
+def hollow():
+    """where it came down: the lawn dips toward the gap, grass all the way, one side in shade and one catching the light"""
+    w, h = 150, 122; s = S(w, h); random.seed(4)
+    mid = lambda y: 75 + math.sin(y * .03) * 5; hw = lambda y: 10 + 34 * (y / h) ** .7
+    for y in range(4, h):
+        m, r = mid(y), hw(y)
+        for x in range(int(m - r), int(m + r)):
+            u = (x - m) / r; v = vn(x, y * 1.6, 12, 71); e = min(1, (1 - abs(u)) * 3, y / 30)
+            if H(x, y, 72) > e * 1.4: continue
+            s.px(x, y, '#478434' if u < -.6 + v * .2 else '#6fb04a' if u > .62 - v * .2 else '#4e8a36' if v < .62 else '#58983c')
+    for _ in range(16):
+        y = random.randint(24, h - 8); x = int(mid(y) + (random.random() - .5) * hw(y) * 1.5)
+        for d, L in ((-1, 3), (0, 5), (1, 3)): [s.px(x + d, y - j, '#356a2a' if j == 0 else '#8ac85a' if j == L - 1 else '#5c9e40') for j in range(L)]
+    return s
+O['scar'] = (hollow(), 75, 121)
 def rack():
     """what the spare doors lean on"""
     s = S(76, 56)
@@ -118,7 +185,7 @@ def rack():
     s.r(0, 10, 76, 5, OUT); s.r(1, 11, 74, 3, RT[2]); s.r(1, 11, 74, 1, RT[3]); return s
 O['rack'] = (rack(), 38, 53)
 # ---- front doors, off their hinges, jammed in at a lean: 24 x 46, so a grown man could walk through them. Lit panel edges, real furniture, mud at the foot
-def door(kind, up=False):
+def door(kind, up=False, home=False):
     w, h = 46, 64; s = S(w, h); C = {'bee': '#d2a238', 'drover': '#aa3e2e', 'bus': '#4a7aa0', 'night': '#3a6a4c', 'car': '#b4babc'}[kind]; L, D, DD = mix(C, '#fff2cc', .4), mix(C, '#1c1030', .32), mix(C, '#1c1030', .55)
     P = S(25, 46); P.r(0, 0, 25, 46, C); P.r(0, 0, 25, 1, L); P.r(0, 0, 1, 46, L); P.r(23, 0, 2, 46, D); P.r(0, 45, 25, 1, D)
     def panel(x, y, ww, hh, c=None):
@@ -160,26 +227,31 @@ def door(kind, up=False):
                 if c[3]: s.p[X, 3 + y] = c
                 if c[3] and P.get(x + 1, y)[3] == 0 or x == 24 and c[3]: s.px(X + 1, 3 + y, D); s.px(X + 2, 3 + y, DD)
         s.outline(OUT); return s
-    # leaned back: it narrows a touch as it goes away from us, its edge shows down one side, the foot is in the mud
-    x0, y0 = 7, 4
+    x0, y0 = 10, 5
+    if home:                                                            # posts, a lintel with a lit top and its own shadow, a worn step
+        s.r(5, 3, 35, 50, '#2a1a1c')
+        for X in (6, 36): s.r(X, 5, 3, 47, RT[1]); s.r(X, 5, 1, 47, RT[3]); s.r(X + 2, 5, 1, 47, RT[0])
+        s.r(2, 0, 41, 6, OUT); s.r(3, 1, 39, 4, RT[2]); s.r(3, 1, 39, 1, RT[3]); s.r(3, 4, 39, 1, RT[0]); [s.px(q, 2, RT[1]) for q in range(6, 40, 5)]
+        s.r(3, 51, 39, 7, OUT); s.r(4, 52, 37, 3, STN[3]); s.r(4, 55, 37, 2, STN[1]); s.r(8, 52, 6, 1, '#efe4c8'); s.px(22, 53, STN[1]); s.px(23, 54, STN[1])
     for y in range(46):
-        lean = round((45 - y) * .13)
         for x in range(25):
             c = P.get(x, y)
-            if c[3]:
-                X = x0 + lean + x; s.p[X, y0 + y] = c
-                if x == 0 or P.get(x - 1, y)[3] == 0: s.px(X - 1, y0 + y, D); s.px(X - 2, y0 + y, DD)
+            if c[3]: s.p[x0 + x, y0 + y] = c
+            elif home: s.px(x0 + x, y0 + y, '#5a3d2b')
+    if home:
+        for x in range(25): s.mul(x0 + x, y0, .55); s.mul(x0 + x, y0 + 1, .75)
+        for y in range(46): s.mul(x0, y0 + y, .7)
+        return s
+    for y in range(46):
+        if P.get(24, y)[3]: s.px(x0 + 25, y0 + y, D); s.px(x0 + 26, y0 + y, DD)
     s.outline(OUT)
-    # the beam holding it: from its middle down to a peg in the ground
-    for i in range(30):
-        x, y = 35 + i * .22, 24 + i
+    for i in range(24):                                                 # one beam across it, from the frame down to a peg
+        x, y = 37 + i * .3, 29 + i
         for d, c in ((-2, OUT), (-1, RT[3]), (0, RT[2]), (1, RT[1]), (2, OUT)): s.px(x + d, y, c)
-    s.r(38, 53, 5, 5, OUT); s.r(39, 53, 3, 4, RT[2]); s.r(39, 53, 3, 1, RT[3])
-    for x in range(4, 38):                                           # mud up its foot
-        t = int(3 + 3 * vn(x, 0, 6, ord(kind[0])) * (1.4 if x < 12 else 1)); [s.px(x, 51 - j + (1 if x % 5 else 0), E[2] if j == t - 1 else E[1]) for j in range(t)]
-    for x, y in ((6, 51), (29, 52), (20, 53)): stone(s, x, y, 2.6, 1.8)
+    for x in range(6, 40):
+        t = int(2 + 3 * vn(x, 0, 6, ord(kind[0]))); [s.px(x, 52 - j, E[2] if j == t - 1 else E[1]) for j in range(t)]
     return s
-for k in ('bee', 'night', 'drover', 'bus', 'car'): O['wedge_' + k] = (door(k), 19, 52); O['stand_' + k] = (door(k, True), 15, 49); O['carry_' + k] = (door(k, 'carry'), 26, 28)
+for k in ('bee', 'night', 'drover', 'bus', 'car'): O['wedge_' + k] = (door(k), 19, 52); O['home_' + k] = (door(k, home=True), 19, 52); O['stand_' + k] = (door(k, True), 15, 49); O['carry_' + k] = (door(k, 'carry'), 26, 28)
 # ---- the camp, the morning after
 def boards():
     """planks laid edge to edge over the mud: a way to walk"""
@@ -214,7 +286,21 @@ def wreck():
     s.line(6, 6, 97, 44, OUT, 5); s.line(6, 6, 97, 44, RT[2], 3); s.line(6, 5, 97, 43, RT[3], 1)
     for i in range(3): s.r(10, 8 + i * 2, 4, 1, '#e8d8a8')
     s.line(10, 6, 0, 30, '#c8b078', 1); return s
-O['wreck'] = (wreck(), 48, 54)
+def line():
+    """the patchwork shelter, washed and hung out"""
+    s = S(98, 50); Q = ['#7c8a5c', '#b8844a', '#a04a3c', '#5a6e8c', '#d0b068', '#7a5a7c']
+    for x in (4, 90): s.r(x, 5, 4, 44, OUT); s.r(x + 1, 6, 2, 42, RT[1]); s.r(x + 1, 6, 1, 42, RT[3]); s.r(x - 2, 8, 8, 3, OUT); s.r(x - 1, 9, 6, 1, RT[2])
+    sag = lambda x: 9 + 4 * (1 - ((x - 49) / 44) ** 2)
+    for x in range(6, 92): s.px(x, sag(x), '#d8c898')
+    for x0, W_, L, sd in ((13, 32, 25, 1), (52, 18, 19, 2), (76, 11, 14, 3)):
+        for i in range(W_):
+            fold = math.sin(i * .62 + sd)
+            for j in range(L + (1 if fold > .3 else 0)):
+                c = Q[int(H(i // 7, j // 7, 60 + sd) * 6)] if sd < 3 else '#e4d8bc'
+                if sd == 2: c = '#a9b8b0' if (j // 4) % 2 else '#dcd6c0'
+                s.px(x0 + i, sag(x0 + i) + 1 + j, mix(c, '#fff2cc', .3) if j < 2 else mix(c, '#1c1030', .28) if fold < -.45 else mix(c, '#fff2cc', .12) if fold > .6 else c)
+    s.outline(OUT); return s
+O['line'] = (line(), 49, 47)
 def lamp():
     s = S(18, 44); s.r(8, 6, 3, 37, OUT); s.r(9, 6, 1, 36, RT[2]); s.r(4, 5, 12, 2, OUT); s.r(5, 5, 10, 1, RT[2]); s.r(3, 9, 7, 10, OUT); s.r(4, 10, 5, 7, '#f0a840'); s.r(5, 11, 3, 5, '#ffe6a0'); s.r(4, 8, 5, 1, '#4a4a56'); s.px(6, 7, '#4a4a56')
     for j in range(10, 17):
@@ -241,13 +327,13 @@ def rubble(sd):
     return s
 O['rubble0'] = (rubble(3), 30, 22)
 # LAMPLIT: once a door is holding, its glass lights up at night as if there were a room behind it
-for k in ('bee', 'night', 'drover', 'bus', 'car'):
-    s = O['wedge_' + k][0]
+for k, st_ in [(k, st_) for k in ('bee', 'night', 'drover', 'bus', 'car') for st_ in ('wedge_', 'home_')]:
+    s = O[st_ + k][0]
     for y in range(s.h):
         for x in range(s.w):
             r, g_, b, a = s.get(x, y)
-            if a and ((b > 160 and b > r + 14 and g_ > 140 and (k != 'car' or 12 < y < 29) and (k != 'bus' or y < 36)) or (k == 'drover' and 13 <= y <= 18 and 17 <= x <= 25 and r > 200 and g_ > 150)): s.gl(x, y, '#fff0b4' if r + g_ + b > 640 else '#ffc864')
-            if a == 0 and 40 <= y <= 50 and 6 <= x <= 32 and s.on(x, y - 1) and s.on(x, y + 1): s.gl(x, y, '#ffb050')
+            if a and ((b > 160 and b > r + 14 and g_ > 140 and (k != 'car' or 12 < y < 29) and (k != 'bus' or y < 36)) or (k == 'drover' and 13 <= y <= 24 and 19 <= x <= 26 and r > 200 and g_ > 150)): s.gl(x, y, '#fff0b4' if r + g_ + b > 640 else '#ffc864')
+            if False and 40 <= y <= 50 and 6 <= x <= 32 and s.on(x, y - 1) and s.on(x, y + 1): s.gl(x, y, '#ffb050')
 if __name__ == '__main__':
     from pack import pack
     pack(O, 'slip53', 640)
