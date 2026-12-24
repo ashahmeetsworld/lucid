@@ -11,7 +11,7 @@ def ren(s, *names):
     return s
 def sub(s, a, b, n=1): assert s.count(a) == n, (s.count(a), a); return s.replace(a, b)
 d3, ent, post = rd(S + '/d3.js'), rd(S + '/ent.js'), rd(S + '/post2.js')
-d3 = ren(d3, 'd3Start', 'd3Paint', 'd3Script', 'd3Cam', 'd3Walkable', 'd3Prop', 'allyAI'); ent = ren(ent, 'entStart', 'update', 'draw'); post = ren(post, 'gameOver'); crew = ren(rd(S + '/crew.js'), 'drawCrew')
+d3 = ren(d3, 'd3Start', 'd3Paint', 'd3Script', 'd3Cam', 'd3Walkable', 'd3Prop', 'allyAI', 'd3Fumes'); ent = ren(ent, 'entStart', 'update', 'draw'); post = ren(post, 'gameOver'); crew = ren(rd(S + '/crew.js'), 'drawCrew')
 d3 = sub(d3, "later(1.0, d3Over); }", "kLeave(); later(1.0, kNext); }")
 d3 = sub(d3, "function landOnSpirit(s, P) {", "function landOnSpirit(s, P) { if (KB[s.kind]) return KB[s.kind].hit(s, hero, P);")
 d3 = sub(d3, "  if (s.state === 'calm' || s.state === 'rise') return false;\n  if (s.kind === 'bloom'", "  if (s.state === 'calm' || s.state === 'rise') return false; if (KB[s.kind]) { KB[s.kind].hit(s, u, null); return true; }\n  if (s.kind === 'bloom'")
@@ -27,7 +27,7 @@ d3 = sub(d3, "const d3Fumed = s => s.state !== 'calm' && fumeAt(", "const d3Fume
 d3 = sub(d3, "  if (s.rv) return [S, S.clean", "  if (s.rv || s.clr > 0) return [S, S.clean")
 d3 = sub(d3, "if (mode === 'ending' && D3.lost) d3Start(); }", "if (mode === 'ending' && D3.lost) K.id === 'r1' ? d3Start() : gameOver(); }")
 d3 = sub(d3, "mode === 'over' || mode === 'paused')) { e.preventDefault(); d3Start(); }", "mode === 'over' || mode === 'paused')) { e.preventDefault(); kAgain(); }")
-js = ''.join(crew if f == 'crew' else rd(f'{S}/{f}.js') for f in ['base', 'pre2', 'act2', 'crew', 'team']) + post + d3 + ent + rd(D + '/../../keys/kcore.js') + ''.join(rd(f'{D}/{f}.js') for f in ['keys3', 'thunder', 'witch', 'king'] if os.path.exists(f'{D}/{f}.js'))
+js = 'const PLACE = ' + rd(D + '/art/place.json') + ';\n' + ''.join(crew if f == 'crew' else rd(f'{S}/{f}.js') for f in ['base', 'pre2', 'act2', 'crew', 'team']) + post + d3 + ent + rd(D + '/../../keys/kcore.js') + ''.join(rd(f'{D}/{f}.js') for f in ['keys3', 'place3', 'thunder', 'witch', 'king'] if os.path.exists(f'{D}/{f}.js'))
 # the recorded sounds: only the ones this page's cues name are packed in
 SF = rd(D + '/../../keys/ksnd.js') + rd(D + '/snd3.js'); SN = D + '/../../keys/snd/'
 js += 'const KROOMTONE = [\'bed-shrine\', .8, 1.2, .5, 1900], KSB = ' + json.dumps({k[:-4]: base64.b64encode(open(SN + k, 'rb').read()).decode() for k in sorted(os.listdir(SN)) if k.endswith('.mp3') and ("'" + k[:-4] + "'" in SF or k == 'bed-shrine.mp3')}) + ';\n' + SF
