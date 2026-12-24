@@ -1,0 +1,3 @@
+await S.res('/tmp/r6/sv_sq.json'); await E('hero.x=4460;hero.y=1130;X6t.dark=0;X6t.darkTo=0;0'); await wait(900); await E('X6t.dark=0;0'); await shot('g3a'); await E('hero.y=900;0'); await wait(1200); await shot('g3b');
+L(await E(`JSON.stringify(KWNT.posts.filter(p=>p[0]>4400&&p[0]<4520))`));
+L(await E(`(()=>{const it=[];v17WildItems(it,'dusk','night',.5,.8);return JSON.stringify(it.filter(o=>o.x>4420&&o.x<4500&&o.y>860&&o.y<1000).map(o=>[o.x,o.y,o.hw,o.hh,String(o.d).slice(0,60)]))})()`));

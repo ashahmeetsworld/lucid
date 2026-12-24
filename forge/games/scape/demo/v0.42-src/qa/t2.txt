@@ -1,0 +1,4 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 18 · Back in town (past the shrine)'); await wait(800); await shot('b0');
+await walk(4392,300,{r:8,max:20000}); await walk(4410,700,{r:8,max:30000,until:'s18_()>0',onConvo:'drain'}); await S.film('b3_',{every:1500,max:45000,until:'s18_()===1&&!cut'}); await T('kid');
+S.err();

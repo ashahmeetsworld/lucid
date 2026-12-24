@@ -1,0 +1,2 @@
+const adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',220); else await wait(300); if(fn) await fn(i);} return 'NO';};
+let n=0; L(await adv('r3().s6===2&&!convo&&!cut',70, async i=>{ if(await E('X38.tree>0') && n<5 && i%4==0) await shot('g_'+(n++)+'.jpg'); }), await st(), await E('JSON.stringify(r3())')); await shot('g_5.jpg'); L(errs);

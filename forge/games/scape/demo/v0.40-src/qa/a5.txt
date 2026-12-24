@@ -1,0 +1,6 @@
+await S.res('/tmp/r5/road.json'); await wait(300);
+await p.keyboard.down('ArrowRight'); await wait(900); await p.keyboard.up('ArrowRight'); L(await st()); await wait(200); await shot('r0'); await wait(500); await shot('r1');
+L(await walk(2476,566,{r:10,max:15000})); await shot('r2'); L((await st()).near); await press('Enter',400); await drain();
+L(await walk(2600,630,{r:8,max:20000,until:'!!PK22.cur'})); await wait(500); await shot('r3'); L(await S.fight(70)); await wait(800); L(await E('ffN39()'), await E('hearts'));
+L(await walk(2400,300,{r:8,max:25000})); await shot('r4'); L(await walk(2150,330,{r:14,max:20000})); await wait(1500); await shot('r5'); L(await st()); await press('Enter',3500); await shot('r6'); await wait(4500); 
+return [await st(), errs];

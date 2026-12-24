@@ -1,0 +1,3 @@
+for (const t of ['Ep 17 · Whose mark is it','Ep 18 · The bun cart','Ep 19 · The way under','Ep 19 · The road underneath','Ep 19 · The way to the sea']) { await S.jumpT(t); await wait(1200); L(t, await S.fps(t)||''); }
+await S.jumpT('Ep 19 · The way to the sea'); await E(`(()=>{room7('cellar7',156,140,0,()=>{});return 1})()`); await wait(3500); L('free?', await E('JSON.stringify([scene,!!cut,X39.busy])')); await walk(300,150,{r:8,max:9000}); L(await S.st0());
+S.err();

@@ -1,0 +1,46 @@
+# Recorded sounds in the mine and the shrine
+All CC0 (public domain), from freesound.org, found with its CC0 filter on 25 Dec 2026. Made by ../make_snd.py. wood*.mp3 and rock*.mp3 are made in code.
+
+- drag: https://freesound.org/s/558254/
+- stone: https://freesound.org/s/530354/
+- stone2: https://freesound.org/s/567858/
+- inhale2: https://freesound.org/s/240365/
+- bow: https://freesound.org/s/384918/
+- drip1: https://freesound.org/s/395258/
+- drip2: https://freesound.org/s/395259/
+- creak1: https://freesound.org/s/618085/
+- creak2: https://freesound.org/s/456814/
+- groan: https://freesound.org/s/547466/
+- bell: https://freesound.org/s/378799/
+- bellhi: https://freesound.org/s/120833/
+- tink1: https://freesound.org/s/452379/
+- tink2: https://freesound.org/s/337873/
+- slam: https://freesound.org/s/850040/
+- crash: https://freesound.org/s/703248/
+- thud: https://freesound.org/s/693582/
+- ignite: https://freesound.org/s/386385/
+- whoomp: https://freesound.org/s/739487/
+- sweep: https://freesound.org/s/475135/
+- clang: https://freesound.org/s/841804/
+- gulp: https://freesound.org/s/368711/
+- heart: https://freesound.org/s/22440/
+- rumble: https://freesound.org/s/486558/
+- thunder: https://freesound.org/s/188767/
+- crack: https://freesound.org/s/545748/
+- rain: https://freesound.org/s/382582/
+- pour: https://freesound.org/s/530975/
+- puff: https://freesound.org/s/9257/
+- snuff: https://freesound.org/s/9257/
+- shove: https://freesound.org/s/739487/
+- jaw: https://freesound.org/s/703248/
+- torch: https://freesound.org/s/872959/
+- bubble: https://freesound.org/s/16738/
+- pop: https://freesound.org/s/253956/
+- gurgle: https://freesound.org/s/80932/
+- beast: https://freesound.org/s/169318/
+- roar: https://freesound.org/s/389617/
+- fireball: https://freesound.org/s/683179/
+- cough: https://freesound.org/s/540362/
+- thunder2: https://freesound.org/s/712914/
+- bed-mine: https://freesound.org/s/636124/
+- bed-shrine: https://freesound.org/s/411887/

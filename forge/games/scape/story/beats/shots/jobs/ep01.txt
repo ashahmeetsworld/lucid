@@ -1,0 +1,36 @@
+#### start
+await S.jumpT('Ep 1 · Day 1 · the chores'); await wait(800);
+#### d1c
+for (let k = 0; k < 8 && !(await E('crate.broken')); k++) { const cr = JSON.parse(await E('JSON.stringify([crate.x,crate.y])')); const r = await walk(cr[0] + [0,16,-16,0][k % 4], cr[1] + [16,6,6,16][k % 4], {r: 6, max: 8000}); for (let i = 0; i < 4 && !(await E('crate.broken')); i++) await press('Space', 350); await wait(700); if (await E('crate.broken')) L('crate in try', k); }
+L(S.T(), 'crate', await E('crate.broken')); await wait(500);
+L('feed', await use('[feedDrop.x,feedDrop.y+4]', 'to pick up the feed')); await wait(400); await press('KeyI', 600); await press('KeyI', 500); await drain(); L(await st());
+#### d1d
+const t1 = Date.now(); for (let i = 0; Date.now() - t1 < 60000 && !(await E('!!story.rooster')); i++) { if (await E('QTE27.on')) { await p.keyboard.down('ArrowDown'); await press('ShiftLeft', 300); await p.keyboard.up('ArrowDown'); } else { if (i % 25 === 0) await walk(255, 178, {r: 8, max: 4000}); await wait(100); } } L(S.T(), 'rooster', await E('!!story.rooster')); await drain();
+for (let k = 0; k < 4 && !(await E('!!story.hens')); k++) { L('hens', await use('CHORE.hens', 'to feed the hens')); await drain(); }
+#### d1e
+for (let k = 0; k < 4 && !(await E('!!story.wood')); k++) { const R = JSON.parse(await E('JSON.stringify([ROUND.x,ROUND.y])')); await walk(R[0] - 14, R[1] + 1, {r: 5, max: 9000}); await hold('ArrowRight', 60); if (!k) await press('Space', 500); await hold('Space', 1100); await wait(900); await drain(); } L(S.T(), 'wood', await E('!!story.wood'));
+L('water', await use('CHORE.water', 'to work the pump')); await drain();
+L(S.T(), await st()); L(await S.gran('story.jam')); L(S.T(), await st());
+#### d1f
+L('gran jam', await S.gran('story.jam')); L(S.T(), await st());
+L('dog', await use('[dogS.x+10,dogS.y+6]', 'to call the dog')); await drain();
+L(S.T(), await S.door('d.side==="w"')); await drain(); L(S.T(), await st()); await shot('d1w.jpg');
+#### d1g
+L('bus', await use('[BUS.x+18,BUS.y+6]', 'to talk')); await wait(300); await drain(); L(S.T(), await st()); await shot('d1bus.jpg');
+L(S.T(), await S.door('d.side==="e" && d.to==="out"')); await wait(5000); await drain(); await wait(1500); L(S.T(), await st()); await shot('d1dusk.jpg');
+#### hang
+L('hang', await use('LAMP1.spot', 'to hang the lamp')); await wait(500); await shot('n1hang.jpg'); await drain(); L(await st(), await E('S17().lamp'));
+#### day2
+await S.jumpT('Ep 1 · Day 2 · eggs for the haven'); await wait(800); await S.door('d.to==="out"');
+#### d2a
+L('gran eggs', await S.gran('story.eggs')); L(S.T(), await st());
+L('dog', await use('[dogS.x+10,dogS.y+6]', 'to call the dog')); await drain();
+L(S.T(), await S.door('d.side==="n"')); await drain(); L(S.T(), await st()); await shot('d2n.jpg');
+await walk(1034, 3060, {r: 30, until: 'SCAV.on'}); await drain(); L(S.T(), 'scav', await st()); await shot('scav.jpg');
+const t1 = Date.now(); while (Date.now() - t1 < 60000 && await E('SCAV.on')) { await walk(await E('SCAV.x') | 0, await E('SCAV.y') | 0, {r: 16, max: 900}); await press('Space', 160); await press('Space', 160); } await drain(); L(S.T(), 'scav done', await E('S17().scavDone'));
+#### d2b
+L(S.T(), await S.door('d.to==="haven" && d.side==="n"')); await drain(); L(S.T(), await st()); await shot('hv.jpg');
+L('vendor', JSON.parse(await E('JSON.stringify(NPCS.map(n=>[n.id,n.x|0,n.y|0]))')));
+for (let k = 0; k < 5 && !(await E('story.haven1')); k++) { const [x, y] = JSON.parse(await E('(() => { const n = NPCS.find(n=>n.id==="vendor"); return JSON.stringify([n.x,n.y]); })()')); await walk(x, y + 12, {r: 10, until: '(havenNear()||{}).n && havenNear().n.id==="vendor"'}); await press('Enter', 700); if (!k) await shot('baker.jpg'); await drain(); } L(S.T(), await st());
+L(S.T(), await S.door('d.to==="wild" && !d.side')); await drain(); L(S.T(), await st());
+await walk(1080, 3130, {r: 20, until: 'story.chasing'}); await drain(); L(S.T(), await st()); await shot('chase.jpg');

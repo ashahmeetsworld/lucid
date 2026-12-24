@@ -1,0 +1,313 @@
+// Kindlewick round 2 · square, stage, market (helper B). Loads after k48.
+// =====================================================================================================================================
+// CANDLE SQUARE, the open interior (x 4330-4630, y 618-792). Refs: kw4 + n89 (mossy plank-roofed stalls, hanging lanterns, trays of
+// wares, barrels and stools, grass between the stones), n90 (striped awnings, a brazier, a lit tree), kw2 + p09 (calm fan cobbles
+// in the middle, a square-paver border), p22 (the stage under a bulb-lit marquee). Review r1 fixes 1, 3 and 7.
+//   Ground: painted over k40's ground canvas (day + night copies), inside the interior only.
+//   The Lantern Stage: one proscenium (wings, curtains, marquee with bulbs, footlights, steps), drawn in two layers so the troupe
+//   and the boy stand ON the boards in ep 14 (back layer sorts at the boards' back, front skirt + footlights at the lip).
+//   Stalls: the candle seller's stall stays where st40 stands (k40 KW40.stalls[0], day only, as the story says); one more day stall;
+//   two stalls that stay up at night with their lanterns lit. The other three old stall spots go.
+//   The candle trade: a dipping vat and a drying rack of hung tapers. A poster wall, bunting from the marquee, planters and
+//   topiary, a brazier (set out at night) and a lit tree.
+//   K41's hook-posts are nudged to stand at stall corners (they are props; k41 reads them live).
+// =====================================================================================================================================
+const SQB = {x0: 4330, y0: 618, x1: 4630, y1: 792,
+  stage: [4480, 684],
+  poster: [4370, 650], tree: [4622, 628],
+  w1: [4362, 708], e1: [4600, 768], d2: [4552, 790],
+  vat: [4352, 748], rack: [4352, 792], brazier: [4386, 744],
+  topi: [[4384, 792], [4500, 792]], planters: [],
+  barrels: []};
+const STALL0B = KW40.stalls[0].slice();
+// ---- the painter (same rules as kwprops: 3/4, light top-left, coloured outlines, a lit top lip, dark ground line) --------------
+const SQB_ART = (() => { const out = {}, GLOW = new Set(KW_GLOW);
+  const mk = (name, w, h, ax, ay, fn, opt = {}) => {
+    const buf = new Array(w * h).fill(null);
+    const S = {w, h,
+      px(x, y, c) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < w && y < h) buf[y * w + x] = c || null; },
+      get(x, y) { return x >= 0 && y >= 0 && x < w && y < h ? buf[y * w + x] : null; },
+      rect(x, y, ww, hh, c) { for (let j = 0; j < hh; j++) for (let i = 0; i < ww; i++) S.px(x + i, y + j, typeof c === 'function' ? c(i, j) : c); },
+      poly(pts, c) { let a = 1e9, b = 1e9, e = -1e9, f = -1e9; for (const [x, y] of pts) { a = Math.min(a, x); b = Math.min(b, y); e = Math.max(e, x); f = Math.max(f, y); }
+        for (let y = Math.floor(b); y <= f; y++) for (let x = Math.floor(a); x <= e; x++) if (inPoly(x + .5, y + .5, pts)) S.px(x, y, typeof c === 'function' ? c(x, y) : c); },
+      ell(ex, ey, rx, ry, c) { for (let y = Math.floor(ey - ry); y <= ey + ry; y++) for (let x = Math.floor(ex - rx); x <= ex + rx; x++) if (((x + .5 - ex) / rx) ** 2 + ((y + .5 - ey) / ry) ** 2 <= 1) S.px(x, y, typeof c === 'function' ? c(x, y) : c); },
+      line(x0, y0, x1, y1, c) { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) S.px(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, c); }};
+    fn(S);
+    if (opt.outline !== false) { const oc = opt.o || '#2e1e18', add = [];
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!buf[y * w + x] && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const q = S.get(x + dx, y + dy); return q && q !== '#000001'; })) add.push(y * w + x);
+      for (const i of add) buf[i] = oc; }
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c1 = cv.getContext('2d');
+    const gv = document.createElement('canvas'); gv.width = w; gv.height = h; const c2 = gv.getContext('2d'); let ng = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = buf[y * w + x]; if (!c || c === '#000001') continue; c1.fillStyle = c; c1.fillRect(x, y, 1, 1); if (GLOW.has(c)) { c2.fillStyle = c; c2.fillRect(x, y, 1, 1); ng++; } }
+    out[name] = ART40[name] = {cv, gv: ng ? gv : null, ax, ay, w, h, sh: opt.s}; };
+  let seed = 1; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed & 0xffff) / 65536; };
+  const GL = KW_GLOW;
+  const WD = ['#d4b07a', '#b08a5e', '#8e6844', '#6e4a2e', '#4e3424'];
+  const OLD = ['#cbbba0', '#ab9a7e', '#8c7b62', '#6c5c48', '#4a3e32'];
+  const TEAL = ['#8aa6a0', '#6a8884', '#4e6a68', '#38504e', '#283a3a'];
+  const MOSS = ['#a8c858', '#7aa23e', '#56822e', '#3a6024'];
+  const CR = ['#fbf2d8', '#eedcae', '#d0b884'], RD = ['#e85a48', '#c03a30', '#8a2a24'], WX = ['#fff0b0', '#f4d878', '#e0b448', '#b8862e'];
+  const FE = ['#7a7a8a', '#5a5a68', '#3e3e4a', '#2a2a34'], BS = ['#f4d070', '#d8a040', '#a87428'], CU = ['#f4b080', '#d47a48', '#a85a34', '#7a3e26'];
+  const ST = ['#d8ccb0', '#b4a68c', '#8e8068', '#6a5c48'];
+  const flame = (S, x, y) => { S.px(x, y, GL[0]); S.px(x, y - 1, GL[1]); S.px(x, y + 1, GL[2]); };
+  const post = (S, x, y, w, h, R = WD) => S.rect(x, y, w, h, (i, j) => j === 0 ? R[0] : i === 0 ? R[1] : i === w - 1 ? R[4] : R[2]);
+  const lantern = (S, x, y, big) => { S.px(x, y, FE[2]); S.px(x, y + 1, FE[1]); const w = big ? 5 : 3, hh = big ? 6 : 4, x0 = x - (w >> 1);
+    S.rect(x0 - 1, y + 2, w + 2, 1, FE[1]); S.rect(x0, y + 3, w, hh, (i, j) => (i === 0 || i === w - 1) && big ? FE[2] : j === 0 ? GL[1] : j === hh - 1 ? GL[3] : GL[i === (w >> 1) ? 0 : 1]); S.rect(x0, y + 3 + hh, w, 1, FE[2]); };
+  const barrel = (S, x, y) => { S.rect(x, y - 9, 8, 9, (i, j) => (j === 2 || j === 6) ? FE[2] : i === 0 ? WD[1] : i === 7 ? WD[4] : i < 3 ? WD[2] : WD[3]);
+    S.ell(x + 4, y - 9, 4, 2, (xx, yy) => yy < y - 9 ? WD[1] : WD[2]); S.px(x + 2, y - 10, MOSS[2]); };
+  const stool = (S, x, y) => { S.rect(x, y - 6, 7, 2, (i, j) => j ? WD[2] : WD[0]); S.rect(x + 1, y - 4, 1, 4, WD[3]); S.rect(x + 5, y - 4, 1, 4, WD[3]); S.rect(x + 1, y - 2, 5, 1, WD[4]); };
+  const tray = (S, x, y, w, kind) => { S.rect(x, y, w, 4, (i, j) => (i === 0 || i === w - 1 || j === 3) ? WD[3] : j === 0 ? WD[0] : null);
+    for (let i = 1; i < w - 1; i++) for (let j = 0; j < 3; j++) { let c;
+      if (kind === 'taper') c = j === 0 ? (i % 2 ? CR[0] : RD[0]) : (i % 2 ? CR[1] : RD[1]);
+      else if (kind === 'pillar') c = (i % 3 === 2) ? WD[3] : j === 0 ? WX[0] : WX[2];
+      else if (kind === 'soap') c = ['#f4b8c8', '#b8e0c8', '#f4e0a0', '#c8c0f0'][(i >> 1) % 4];
+      else if (kind === 'fruit') c = ['#e85a48', '#f4a040', '#8ac050', '#e85a48'][(i + j) % 4];
+      else if (kind === 'bread') c = j === 0 ? '#f0c890' : '#c88a50';
+      else if (kind === 'jar') c = (i % 3 === 0) ? '#3a2a24' : j === 0 ? '#e8f0f0' : ['#f4a040', '#c03a30', '#e0b448'][(i / 3 | 0) % 3];
+      else if (kind === 'mask') c = (i % 4 === 0) ? '#3a2a24' : ['#fbf2d8', '#c03a30', '#3a6a8a', '#e0b448'][(i >> 2) % 4];
+      else c = ['#e8506a', '#f4d070', '#7ac0e0', '#8ac050'][(i + j * 2) % 4];
+      S.px(x + i, y + j, c); } };
+  // ---- a market stall (kw4 / n89): plank roof with moss and rust, or a striped awning (n90); a dark back with hung things,
+  // a counter with trays, posts lit on the left, a hanging lantern at the eave, a barrel and a stool
+  const STALL = (S, o) => { seed = o.seed; const base = 58, L = 6, R = 52;
+    S.rect(L + 2, 20, R - L - 4, 22, (i, j) => i % 5 === 0 ? '#22181a' : j < 3 ? '#1e1618' : '#33262a');
+    if (o.wreath) { S.ell(L + 9, 28, 4, 4, (x, y) => Math.hypot(x - L - 9 + .5, y - 28 + .5) < 2.2 ? null : (x + y) % 3 ? MOSS[1] : MOSS[2]); S.px(L + 9, 31, RD[0]); S.px(L + 8, 30, RD[0]); }
+    for (let k = 0; k < (o.hang || 0); k++) { const hx = L + 16 + k * 6; S.px(hx, 21, FE[2]); S.rect(hx - 1, 22, 3, 4, (i, j) => o.hangKind === 'taper' ? (i === 1 ? CR[1] : CR[0]) : ['#e8506a', '#f4d070', '#7ac0e0', '#c03a30', '#8ac050'][(k + j) % 5]); if (o.hangKind === 'taper') { S.rect(hx - 1, 26, 3, 3, CR[1]); S.px(hx, 29, CR[2]); } }
+    if (o.shelf) { S.rect(L + 4, 33, R - L - 8, 1, WD[3]); for (let x = L + 5; x < R - 5; x += 3) S.rect(x, 29, 2, 4, (i, j) => [CR, WX, RD][((x / 3) | 0) % 3][i ? 1 : 0]); }
+    S.rect(L - 1, 40, R - L + 2, 3, (i, j) => j === 0 ? WD[0] : WD[1]);
+    S.rect(L - 1, 43, R - L + 2, base - 44, (i, j) => i % 6 === 0 ? WD[4] : i % 6 === 1 ? WD[2] : j > 9 ? WD[4] : WD[3]);
+    S.rect(L - 1, base - 1, R - L + 2, 1, WD[4]);
+    for (let i = 0; i < R - L; i += 3) if (rnd() < .35) S.px(L + i, base - 2 - (rnd() * 3 | 0), MOSS[(rnd() * 3 | 0) + 1]);
+    let tx = L + 2; for (const k of o.wares) { const tw = k === 'pillar' ? 9 : 8; tray(S, tx, 37, tw, k); tx += tw + 1; }
+    if (o.lit) { S.rect(tx + 1, 34, 2, 5, (i) => i ? CR[1] : CR[0]); flame(S, tx + 1, 32); }
+    post(S, L - 1, 14, 3, base - 14); post(S, R - 2, 14, 3, base - 14);
+    if (o.awn) { const A_ = o.awn; S.poly([[L - 5, 16], [R + 5, 16], [R + 1, 2], [L - 1, 2]], (x, y) => { const b = ((x - L + 40) >> 2) % 2; return y < 4 ? (b ? A_[1] : '#fff4e0') : (b ? (y > 12 ? A_[2] : A_[0]) : (y > 12 ? '#d8c8b0' : '#f4ead8')); });
+      for (let x = L - 5; x <= R + 4; x++) { const b = ((x - L + 40) >> 2) % 2, sc = (x - L + 40) % 4; if (sc === 1 || sc === 2) S.px(x, 17, b ? A_[2] : '#d8c8b0'); S.px(x, 16, b ? A_[1] : '#e8dcc4'); } }
+    else { const P = o.roof; S.poly([[L - 6, 18], [R + 6, 18], [R + 3, 1], [L - 3, 1]], (x, y) => { const pl = (x + 40) % 5; let c = pl === 0 ? P[3] : pl === 1 ? P[0] : y > 14 ? P[2] : P[pl === 3 ? 0 : 1]; if (y === 1) c = P[0]; return c; });
+      S.rect(L - 6, 18, R - L + 12, 2, (i, j) => j ? P[4] : P[3]);
+      for (let k = 0; k < o.moss; k++) { const mx = L - 2 + rnd() * (R - L + 4), my = 3 + rnd() * 13, r = 1.5 + rnd() * 2.6;
+        S.ell(mx, my, r * 1.4, r, (x, y) => (rnd() < .2) ? null : y < my - r * .3 ? MOSS[0] : (x + y) % 4 === 0 ? MOSS[3] : MOSS[1 + ((x + y) & 1)]); }
+      for (let k = 0; k < 6; k++) { const rx = Math.round(L + rnd() * (R - L)), ry = Math.round(4 + rnd() * 10); S.px(rx, ry, '#8a5a3a'); S.px(rx, ry + 1, '#7a4a2c'); }
+      for (let k = 0; k < 5; k++) { const vx = Math.round(L - 4 + rnd() * (R - L + 8)); for (let j = 0; j < 2 + (rnd() * 3 | 0); j++) S.px(vx, 20 + j, MOSS[2 + (j & 1)]); } }
+    lantern(S, o.lx || (R - 2), 20, true);
+    if (o.str) for (let x = L + 2; x < R - 6; x += 6) { const sy = 21 + Math.round(Math.sin((x - L) / (R - L) * Math.PI) * 3); S.px(x, sy - 1, FE[2]); S.rect(x - 1, sy, 2, 3, [GL[1], '#e8506a', GL[0], '#7ac0e0', GL[2]][((x - L) / 6 | 0) % 5]); }
+    if (o.barrel !== undefined) barrel(S, o.barrel, base);
+    if (o.stool !== undefined) stool(S, o.stool, base);
+    if (o.crate !== undefined) { S.rect(o.crate, base - 7, 9, 7, (i, j) => (i === 0 || j === 0) ? WD[1] : (i === 8 || j === 6) ? WD[4] : (j === 3) ? WD[3] : WD[2]); S.rect(o.crate + 2, base - 9, 5, 2, (i) => [CR[0], RD[0], WX[1]][i % 3]); }
+  };
+  const STALLS = {
+    sqbStall0: {seed: 11, awn: ['#e86a8a', '#b04a6a', '#8a3454'], wares: ['taper', 'pillar', 'taper', 'pillar', 'jar'], lit: 1, shelf: 1, hang: 4, hangKind: 'taper', lx: 48},
+    sqbW1: {seed: 23, roof: OLD, moss: 9, wares: ['pillar', 'taper', 'soap', 'jar', 'taper'], wreath: 1, hang: 3, barrel: 0, stool: 54, lx: 50},
+    sqbE1: {seed: 37, roof: TEAL, moss: 7, wares: ['mask', 'charm', 'mask', 'charm', 'taper'], hang: 5, str: 1, barrel: 54, lx: 8},
+    sqbD2: {seed: 51, awn: ['#5a9ad8', '#3a6aa8', '#2a4a7a'], wares: ['bread', 'fruit', 'bread', 'fruit', 'jar'], crate: 54, stool: 0, lx: 10}};
+  for (const k in STALLS) mk(k, 64, 60, 30, 58, S => STALL(S, STALLS[k]), {o: '#24181a', s: ['blob', 0, 0, 30, 3]});
+  for (const k of ['sqbW1', 'sqbE1']) { const o = Object.assign({}, STALLS[k], {wares: [], lit: 0, shelf: 0});
+    mk(k + 'N', 64, 60, 30, 58, S => { STALL(S, o); S.rect(7, 36, 44, 5, (i, j) => j === 0 ? '#a89070' : (i + j) % 5 === 0 ? '#6a5442' : '#8a7258'); }, {o: '#24181a', s: ['blob', 0, 0, 30, 3]}); }
+
+  // ---- THE LANTERN STAGE. Sprite origin = world (4392, 544); anchor (88, 140) = world (4480, 684), the front foot of the skirt.
+  // boards (world y 640-670), skirt 670-684, proscenium up to y 570, marquee 550-572, crest 544.
+  const FB = {A: [2, 5, 7, 5, 5], N: [6, 5, 5, 5, 5], T: [7, 2, 2, 2, 2], E: [7, 4, 6, 4, 7], R: [6, 5, 6, 5, 5], L: [4, 4, 4, 4, 7], S: [3, 4, 2, 1, 6], G: [3, 4, 5, 5, 3]};
+  const text = (S, str, x, y, c, sh) => { let cx = x; for (const ch of str) { if (ch === ' ') { cx += 3; continue; } const b = FB[ch]; if (b) for (let j = 0; j < 5; j++) for (let i = 0; i < 3; i++) if (b[j] & (4 >> i)) { if (sh) S.px(cx + i + 1, y + j + 1, sh); S.px(cx + i, y + j, c); } cx += 4; } };
+  const VEL = ['#d8424e', '#a82a3a', '#7a1e2e', '#561424'];
+  const stageBack = S => {
+    const flat = (x0, kind) => { S.rect(x0, 60, 14, 50, (i, j) => (i === 0 || i === 13) ? WD[3] : j === 0 ? WD[1] : '#5a7a8a');
+      if (kind === 'tree') { S.ell(x0 + 7, 76, 6, 9, (x, y) => (x + y) % 5 === 0 ? '#2e5a36' : y < 72 ? '#7aa050' : '#4e7e44'); S.rect(x0 + 6, 84, 2, 24, WD[3]); S.rect(x0 + 1, 104, 12, 6, '#6a8a4a'); }
+      else { S.poly([[x0 + 1, 76], [x0 + 7, 68], [x0 + 13, 76]], '#8a3a3a'); S.rect(x0 + 2, 76, 10, 28, '#d8c4a0'); S.rect(x0 + 4, 80, 3, 4, GL[1]); S.rect(x0 + 8, 88, 3, 4, GL[1]); S.rect(x0 + 5, 96, 4, 8, WD[3]); S.rect(x0 + 1, 104, 12, 6, '#6a8a4a'); } };
+    const pillar = x0 => { S.rect(x0, 26, 12, 72, (i, j) => i === 0 ? '#fff4e0' : i === 11 ? '#8a7a62' : i < 4 ? '#f0e2c4' : i > 8 ? '#b8a688' : '#e0d0b0');
+      for (let j = 30; j < 96; j += 12) S.rect(x0 + 1, j, 10, 1, '#c8b494'); S.rect(x0 - 1, 92, 14, 6, (i, j) => j === 0 ? BS[0] : j < 3 ? BS[1] : BS[2]); S.rect(x0 - 1, 26, 14, 4, (i, j) => j === 0 ? BS[0] : BS[1]);
+      S.rect(x0 + 4, 44, 4, 4, RD[1]); S.px(x0 + 5, 44, RD[0]); for (const yy of [60, 76]) { S.px(x0 + 5, yy, GL[1]); S.px(x0 + 6, yy, GL[1]); S.px(x0 + 5, yy + 1, GL[2]); S.px(x0 + 6, yy + 1, GL[2]); } };
+    S.rect(28, 36, 120, 62, (i, j) => j > 46 ? '#3a3858' : j > 30 ? '#2e2c4e' : j > 14 ? '#28264a' : '#222042');
+    S.ell(112, 50, 6, 6, (x, y) => x < 111 ? '#fff4d8' : '#e8d8b0'); S.ell(114, 49, 2, 2, '#d8c8a0');
+    for (const [x, y] of [[40, 42], [56, 40], [78, 46], [94, 40], [132, 46], [64, 54], [140, 58], [36, 58], [86, 56]]) S.px(x, y, '#c8c0e8');
+    S.poly([[28, 84], [40, 78], [46, 80], [52, 72], [58, 72], [60, 78], [72, 76], [80, 68], [86, 68], [88, 76], [100, 74], [108, 80], [120, 76], [130, 70], [136, 72], [148, 80], [148, 98], [28, 98]], '#3e3a5a');
+    for (const [x, y] of [[44, 84], [54, 78], [56, 82], [74, 80], [82, 74], [84, 80], [98, 80], [112, 84], [124, 80], [132, 76], [140, 86]]) { S.px(x, y, GL[1]); S.px(x + 1, y, GL[2]); }
+    S.poly([[16, 126], [160, 126], [160, 96], [16, 96]], (x, y) => (y - 96) % 5 === 4 ? '#8a6844' : ((x + (y / 5 | 0) * 13) % 31 === 0) ? '#8a6844' : y < 100 ? '#a8845c' : (y % 5 === 0 ? '#d4b07a' : '#c09868'));
+    for (let x = 74; x < 102; x += 1) S.px(x, 106, '#8a6844'); S.rect(74, 106, 1, 9, '#8a6844'); S.rect(101, 106, 1, 9, '#8a6844');
+    const drape = (x0, w, dir) => S.rect(x0, 36, w, 62, (i, j) => { const k = dir > 0 ? i : w - 1 - i; const tie = j > 30 && j < 34;
+      const sweep = j > 33 ? Math.min(w - 4, 5 + ((j - 34) >> 2)) : j > 22 ? w - ((j - 22) * 1.4 | 0) : w;
+      if (k >= sweep) return null; if (tie) return BS[(i + j) % 2]; return k % 5 === 0 ? VEL[0] : k % 5 === 4 ? VEL[3] : k % 5 === 3 ? VEL[2] : VEL[1]; });
+    drape(28, 22, 1); drape(126, 22, -1);
+    S.rect(26, 30, 124, 10, (i, j) => j === 9 ? (i % 3 === 1 ? BS[0] : null) : j === 8 ? BS[1] : (i % 10 < 5 ? (j < 4 ? VEL[0] : VEL[1]) : (j < 4 ? VEL[1] : VEL[2])));
+    for (let i = 0; i < 124; i += 10) { S.ell(26 + i + 5, 40, 5, 3, (x, y) => y < 40 ? null : VEL[2]); S.px(26 + i + 5, 43, BS[0]); }
+    pillar(16); pillar(148);
+    flat(2, 'tree'); flat(160, 'house');
+    S.rect(30, 6, 116, 22, (i, j) => (i < 2 || i > 113 || j < 2 || j > 19) ? (j === 0 || i === 0 ? BS[0] : BS[2]) : j < 6 ? '#7a2230' : '#5a1824');
+    for (let i = 3; i < 113; i += 4) { S.px(30 + i, 4, (i >> 2) % 2 ? GL[1] : GL[0]); S.px(30 + i, 28, (i >> 2) % 2 ? GL[0] : GL[1]); }
+    for (let j = 7; j < 26; j += 4) { S.px(28, j, GL[1]); S.px(147, j, GL[1]); }
+    S.rect(30, 3, 116, 1, BS[2]); S.rect(30, 29, 116, 1, BS[2]);
+    text(S, 'LANTERN STAGE', 63, 13, '#ffe6a0', '#2a0e14');
+    for (const cx of [42, 134]) { S.rect(cx - 1, 15, 3, 7, (i) => i ? CR[1] : CR[0]); S.px(cx, 14, '#3a2418'); flame(S, cx, 12); }
+    S.poly([[78, 6], [88, 0], [98, 6]], (x, y) => y < 3 ? BS[0] : BS[1]); S.rect(86, 1, 4, 4, GL[1]); S.px(87, 2, GL[0]);
+    S.rect(36, 28, 2, 4, WD[3]); S.rect(138, 28, 2, 4, WD[3]);
+  };
+  const stageFront = S => {
+    S.rect(14, 126, 148, 3, (i, j) => j === 0 ? WD[0] : WD[1]);
+    S.rect(14, 129, 148, 12, (i, j) => j > 9 ? VEL[3] : (i % 6 === 0) ? VEL[2] : j < 2 ? VEL[0] : VEL[1]);
+    for (const rx of [30, 60, 88, 116, 146]) { S.rect(rx, 135, 3, 3, BS[1]); S.px(rx, 135, BS[0]); }
+    for (let i = 0; i < 148; i++) { const sw = Math.round(Math.sin((i % 37) / 37 * Math.PI) * 3); S.px(14 + i, 130 + sw, BS[0]); if (i % 6 === 2) { S.px(14 + i, 131 + sw, ['#e8506a', '#f4d070', '#7ac0e0', '#8ac050'][(i / 6 | 0) % 4]); S.px(14 + i, 132 + sw, ['#c03a30', '#d8a040', '#3a6aa8', '#4e7e44'][(i / 6 | 0) % 4]); } }
+    for (let x = 22; x < 158; x += 9) { S.rect(x - 2, 124, 5, 3, (i, j) => j === 2 ? CU[3] : i === 0 ? CU[0] : i === 4 ? CU[3] : CU[1]); S.rect(x, 121, 1, 3, CR[0]); flame(S, x, 119); }
+    for (let k = 0; k < 4; k++) S.rect(2, 128 + k * 5, 14, 5, (i, j) => j === 0 ? ST[0] : i === 0 ? ST[1] : j === 4 ? ST[3] : ST[2]);
+    S.rect(0, 126, 2, 24, WD[3]); S.rect(16, 126, 1, 22, WD[3]);
+  };
+  mk('sqbStageB', 176, 152, 88, 140, stageBack, {o: '#22121a'});
+  mk('sqbStageF', 176, 152, 88, 140, stageFront, {o: '#22121a', s: ['blob', 0, 0, 76, 3]});
+  mk('sqbPoster', 64, 52, 32, 50, S => {
+    S.poly([[0, 10], [64, 10], [60, 2], [4, 2]], (x, y) => y < 4 ? '#7a7290' : (x % 4 === 0) ? '#3a3448' : '#5c5470'); S.rect(0, 10, 64, 2, '#2e2838');
+    S.rect(2, 12, 60, 36, (i, j) => i % 6 === 0 ? WD[3] : i % 6 === 1 ? WD[1] : WD[2]);
+    const bill = (x, y, w, h, bg, draw) => { S.rect(x, y, w, h, (i, j) => (i === 0 || j === 0) ? '#fffaf0' : j === h - 1 ? '#b8a888' : bg); draw && draw(x, y); };
+    bill(5, 15, 12, 16, '#f4e6c4', (x, y) => { S.ell(x + 6, y + 6, 3, 3, '#e0b448'); S.rect(x + 5, y + 9, 3, 5, RD[1]); S.rect(x + 2, y + 2, 8, 1, RD[0]); });
+    bill(19, 13, 13, 18, '#2e2c4e', (x, y) => { S.ell(x + 8, y + 5, 3, 3, '#fff4d8'); S.rect(x + 2, y + 11, 9, 1, '#e0b448'); S.rect(x + 3, y + 13, 7, 1, '#e0b448'); S.rect(x + 2, y + 15, 3, 1, '#fbf2d8'); });
+    bill(34, 16, 12, 15, '#c03a30', (x, y) => { S.rect(x + 3, y + 3, 6, 4, '#f4d070'); S.px(x + 3, y + 2, '#f4d070'); S.px(x + 6, y + 2, '#f4d070'); S.px(x + 8, y + 2, '#f4d070'); S.rect(x + 2, y + 10, 8, 1, '#fbf2d8'); });
+    bill(48, 14, 12, 17, '#f0e2c4', (x, y) => { S.ell(x + 6, y + 6, 4, 4, '#fbf2d8'); S.px(x + 4, y + 5, '#2a1e1c'); S.px(x + 7, y + 5, '#2a1e1c'); S.rect(x + 4, y + 8, 4, 1, RD[1]); S.rect(x + 2, y + 13, 8, 1, '#5a1824'); });
+    bill(8, 33, 18, 11, '#e8d8a8', (x, y) => { for (let i = 0; i < 4; i++) S.rect(x + 2 + i * 4, y + 3, 2, 6, ['#3a3448', '#5a1824', '#3a3448', '#5a1824'][i]); });
+    bill(30, 33, 14, 12, '#7ac0e0', (x, y) => { S.rect(x + 2, y + 2, 10, 2, '#fbf2d8'); S.ell(x + 7, y + 8, 3, 2, '#e8506a'); });
+    bill(47, 34, 12, 10, '#f4e6c4', (x, y) => { S.rect(x + 2, y + 2, 8, 1, '#2a1e1c'); S.rect(x + 2, y + 4, 6, 1, '#2a1e1c'); S.rect(x + 2, y + 6, 7, 1, '#2a1e1c'); });
+    S.px(16, 30, '#fbf2d8'); S.px(45, 31, '#d8c8a8'); S.px(25, 44, '#fbf2d8');
+    S.rect(2, 47, 60, 1, WD[4]);
+    for (let k = 0; k < 9; k++) S.px(3 + k * 7, 46 - (k % 3), MOSS[1 + (k & 1)]);
+    S.rect(30, 6, 4, 4, FE[2]); lantern(S, 32, 10, true);
+    for (const [x, y] of [[0, 14], [1, 18], [0, 22], [2, 26], [62, 20], [63, 24], [61, 28]]) S.px(x, y, MOSS[(x + y) % 3 + 1]);
+  }, {o: '#24181a', s: ['blob', 0, 0, 32, 2]});
+  mk('sqbVat', 28, 36, 14, 34, S => {
+    S.rect(5, 27, 18, 6, (i, j) => j === 0 ? ST[0] : (i + j) % 4 === 0 ? ST[3] : ST[2]); S.rect(10, 29, 8, 3, GL[3]); S.px(13, 29, GL[1]); S.px(14, 30, GL[0]); S.px(12, 30, GL[2]);
+    S.ell(14, 21, 10, 7, (x, y) => y < 17 ? null : x < 8 ? CU[0] : x < 12 ? CU[1] : x > 20 ? CU[3] : CU[2]);
+    S.ell(14, 17, 10, 3, (x, y) => y < 16 ? CU[0] : CU[1]); S.ell(14, 17, 8, 2, (x, y) => (x + y) % 5 === 0 ? WX[1] : WX[0]);
+    S.rect(2, 1, 2, 26, (i) => i ? WD[3] : WD[1]); S.rect(24, 1, 2, 26, (i) => i ? WD[3] : WD[1]); S.rect(2, 1, 24, 2, (i, j) => j ? WD[3] : WD[1]);
+    for (let x = 7; x < 22; x += 3) { S.px(x, 3, '#e8e4dc'); S.px(x, 4, '#e8e4dc'); S.rect(x, 5, 2, 8, (i, j) => j > 5 ? WX[1] : i ? CR[1] : CR[0]); }
+    S.px(5, 34, WX[1]); S.px(22, 33, WX[2]); S.px(17, 34, WX[1]); S.px(9, 33, WX[0]);
+  }, {o: '#2a1a14', s: ['blob', 0, 0, 12, 2]});
+  mk('sqbRack', 34, 42, 17, 40, S => {
+    S.rect(1, 3, 2, 37, (i) => i ? WD[3] : WD[1]); S.rect(31, 3, 2, 37, (i) => i ? WD[3] : WD[1]); S.rect(0, 39, 34, 2, (i, j) => j ? WD[4] : WD[2]);
+    S.rect(0, 2, 34, 1, WD[4]); S.rect(1, 3, 1, 37, '#2a1a14'); S.rect(32, 3, 1, 37, '#2a1a14');
+    for (const [y, R] of [[3, CR], [16, RD], [28, CR]]) { S.rect(1, y, 32, 2, (i, j) => j ? WD[3] : WD[1]);
+      for (let x = 5; x < 30; x += 4) { S.px(x, y + 2, '#e8e4dc'); S.rect(x - 1, y + 3, 1, 8, R[0]); S.rect(x, y + 3, 1, 8, R[1]); S.px(x - 1, y + 11, R[2]); S.px(x, y + 11, R[2]); } }
+    S.px(8, 40, WX[1]); S.px(21, 40, WX[1]); S.px(14, 39, WX[0]);
+  }, {outline: false, s: ['blob', 0, 0, 16, 2]});
+  mk('sqbBrazier', 16, 22, 8, 20, S => {
+    S.rect(3, 14, 1, 6, FE[1]); S.rect(12, 14, 1, 6, FE[2]); S.rect(7, 15, 2, 5, FE[2]);
+    S.ell(8, 12, 7, 3, (x, y) => y > 12 ? FE[2] : FE[1]); S.ell(8, 10, 6, 2, GL[3]);
+    for (const [x, y] of [[5, 10], [8, 9], [11, 10], [7, 10]]) S.px(x, y, GL[2]);
+    S.rect(6, 4, 4, 5, (i, j) => j < 2 ? GL[1] : GL[2]); S.rect(7, 2, 2, 3, GL[0]); S.px(4, 7, GL[2]); S.px(11, 6, GL[2]); S.px(8, 1, GL[1]);
+  }, {o: '#1e1418', s: ['blob', 0, 0, 8, 2]});
+  mk('sqbTree', 44, 64, 22, 62, S => { seed = 77;
+    S.rect(20, 40, 5, 22, (i) => i === 0 ? WD[1] : i === 4 ? WD[4] : WD[3]); S.rect(16, 58, 12, 4, (i, j) => j === 0 ? ST[0] : ST[2]);
+    for (const [cx, cy, r] of [[22, 22, 18], [12, 30, 11], [32, 30, 11], [22, 12, 12]]) S.ell(cx, cy, r, r * .85, (x, y) => { const v = rnd(); return y < cy - r * .3 ? (v < .5 ? '#5a9a52' : '#4e8a48') : v < .15 ? '#1e3e2a' : v < .6 ? '#2e5a36' : '#3e7a44'; });
+    for (let k = 0; k < 22; k++) { const a = rnd() * 6.28, r = rnd() * 15, x = 22 + Math.cos(a) * r * 1.1, y = 24 + Math.sin(a) * r * .8; S.px(x, y, [GL[1], GL[0], GL[4], '#e8506a'][k % 4]); }
+  }, {o: '#1a2a1e', s: ['blob', 0, 0, 14, 3]});
+  mk('sqbTopi', 16, 34, 8, 32, S => {
+    S.rect(2, 24, 12, 8, (i, j) => j === 0 ? ST[0] : i === 0 ? ST[1] : i === 11 ? ST[3] : ST[2]);
+    for (let k = 0; k < 4; k++) S.ell(8, 20 - k * 5, 5 - k, 3.4, (x, y) => (x + y) % 4 === 0 ? '#1e4a2a' : x < 8 ? '#4e8a48' : '#2e6a36');
+    S.px(8, 1, '#4e8a48');
+  }, {o: '#1a2a1e', s: ['blob', 0, 0, 7, 2]});
+  mk('sqbPlanter', 28, 22, 14, 20, S => {
+    S.rect(1, 12, 26, 8, (i, j) => j === 0 ? WD[0] : i % 6 === 0 ? WD[4] : WD[2]);
+    S.ell(14, 10, 13, 5, (x, y) => { const v = (x * 7 + y * 3) % 11; return v < 2 ? '#e8506a' : v === 3 ? '#f4d070' : v === 6 ? '#fbf2d8' : v < 6 ? '#3e7a44' : '#5a9a52'; });
+  }, {o: '#1e2a1e', s: ['blob', 0, 0, 13, 2]});
+  mk('sqbBarrel', 12, 14, 6, 12, S => { barrel(S, 2, 12); }, {o: '#24181a', s: ['blob', 0, 0, 5, 1]});
+  mk('sqbMast', 6, 64, 3, 62, S => { S.rect(2, 2, 2, 60, (i) => i ? WD[3] : WD[1]); S.rect(1, 0, 4, 3, BS[1]); S.rect(0, 58, 6, 4, ST[2]); }, {o: '#24181a'});
+  return out; })();
+// ---- placement + rules ---------------------------------------------------------------------------------------------------------
+const sqbOn = () => scene === 'wild' && !!story.s17 && kw40();
+const sqbNight = () => night40();
+const sqbLit = () => chNight() > .45;
+const sqbStageLit = () => chNight() > .45 || !!E40().dusk;
+// what stands where: [name, x, y, block [hw, top, bottom], when]. Day-only things pack away at the bell, like the old stalls did.
+const SQB_PROPS = [
+  ['sqbPoster', SQB.poster[0], SQB.poster[1], [30, 8, 0], () => true],
+  ['sqbTree', SQB.tree[0], SQB.tree[1], [4, 6, 0], () => true],
+  ['sqbW1', SQB.w1[0], SQB.w1[1], [26, 12, 0], () => true],
+  ['sqbE1', SQB.e1[0], SQB.e1[1], [26, 12, 0], () => true],
+  ['sqbStall0', STALL0B[0], STALL0B[1], null, () => !sqbNight()],
+  ['sqbD2', SQB.d2[0], SQB.d2[1], [24, 10, 0], () => !sqbNight()],
+  ['sqbVat', SQB.vat[0], SQB.vat[1], [10, 8, 0], () => true],
+  ['sqbRack', SQB.rack[0], SQB.rack[1], [14, 4, 0], () => true],
+  ['sqbBrazier', SQB.brazier[0], SQB.brazier[1], [6, 4, 0], () => sqbNight()],
+  ...SQB.topi.map(([x, y]) => ['sqbTopi', x, y, [6, 5, 0], () => true]),
+  ...SQB.planters.map(([x, y]) => ['sqbPlanter', x, y, [13, 6, 0], () => true]),
+  ...SQB.barrels.map(([x, y]) => ['sqbBarrel', x, y, [5, 4, 0], () => true])];
+const SQB_STAGE = {x0: 4408, x1: 4552, y0: 630, y1: 684};
+// FOOT40 (k40's collision): the old stage box and the three old stall spots go; the candle seller's spot stays
+for (let i = FOOT40.length - 1; i >= 0; i--) { const r = FOOT40[i];
+  if (!r.stall && Math.abs((r[0] + r[2]) / 2 - KW40.stage[0]) < 2 && Math.abs(r[3] - KW40.stage[1]) < 2) FOOT40.splice(i, 1);
+  else if (r.stall && !(Math.abs((r[0] + r[2]) / 2 - STALL0B[0]) < 2 && Math.abs(r[3] - STALL0B[1]) < 2)) FOOT40.splice(i, 1); }
+// k41's hook-posts stand at the stalls' and the stage's corners, out of the new props; its low candles leave the square's inside
+if (typeof K41 !== 'undefined') {
+  const MOVE = [[[4418, 684], [4330, 688]], [[4542, 684], [4558, 712]], [[4360, 720], [4326, 732]], [[4360, 790], [4328, 772]], [[4590, 730], [4572, 744]], [[4610, 790], [4628, 792]]];
+  for (const [a, b] of MOVE) { const h = K41.hooks.find(q => q[0] === a[0] && q[1] === a[1]); if (h) { h[0] = b[0]; h[1] = b[1]; } }
+  for (let i = K41.candles.length - 1; i >= 0; i--) { const [x, y] = K41.candles[i]; if (x > SQB.x0 - 4 && x < SQB.x1 + 4 && y > SQB.y0 && y < SQB.y1 + 4) K41.candles.splice(i, 1); } }
+// k40's own stage and candle stall step aside (its draw calls find no sprite and return)
+delete ART40.kwStage; delete ART40.kwCandleStall;
+{ const wb = wlBlock; wlBlock = function (x, y) {
+    if (scene === 'wild' && story.s17 && x > SQB.x0 - 40 && x < SQB.x1 + 40 && y > SQB.y0 - 40 && y < SQB.y1 + 20) {
+      if (x > SQB_STAGE.x0 && x < SQB_STAGE.x1 && y > SQB_STAGE.y0 && y < SQB_STAGE.y1) return true;
+      for (const [k, px, py, b, when] of SQB_PROPS) if (b && Math.abs(x - px) < b[0] && y > py - b[1] && y < py - b[2] + 1 && when()) return true; }
+    return wb(x, y); }; }
+// ---- bunting: from the marquee's ends out to the corner posts (the mast, the poster wall's lamp, the two south hook-posts), overhead
+const SQB_BUNT = [[[4420, 556], [4340, 602]], [[4540, 556], [4616, 590]], [[4426, 560], [4334, 726]], [[4534, 560], [4634, 746]]];
+const SQB_FLAG = ['#e8506a', '#f4d070', '#7ac0e0', '#8ac050', '#fbf2d8', '#c03a30'];
+function sqbBunting() { const n = chNight(), dk = c => n > .2 ? nDim25(c, n) : c;
+  for (const [[x0, y0], [x1, y1]] of SQB_BUNT) { const L = Math.hypot(x1 - x0, y1 - y0), N = Math.round(L), sag = Math.min(18, L * .12);
+    for (let i = 0; i <= N; i++) { const t = i / N, x = Math.round(x0 + (x1 - x0) * t), y = Math.round(y0 + (y1 - y0) * t + Math.sin(t * Math.PI) * sag);
+      g.fillStyle = dk('#3a2a24'); g.fillRect(x, y, 1, 1);
+      if (i % 7 === 3 && i > 3 && i < N - 3) { g.fillStyle = dk(SQB_FLAG[(i / 7 | 0) % SQB_FLAG.length]); g.fillRect(x - 1, y + 1, 3, 2); g.fillRect(x, y + 3, 1, 1); } } } }
+// ---- drawing ------------------------------------------------------------------------------------------------------------------
+{ const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { vw(items_, a, b, t, n); if (!sqbOn()) return;
+    if (Math.abs(hero.x - 4480) > 700 || Math.abs(hero.y - 705) > 500) return;
+    const lit = sqbLit(), night = sqbNight();
+    const [sx, sy] = SQB.stage, sl = sqbStageLit();
+    items_.push({x: sx, y: SQB_STAGE.y0 + 2, hw: 88, hh: 140, d: () => spr40('sqbStageB', sx, sy, sl)});
+    items_.push({x: sx, y: sy, hw: 88, hh: 20, d: () => spr40('sqbStageF', sx, sy, sl)});
+    for (const [k, x, y, bk, when] of SQB_PROPS) { if (!when()) continue; let nm = k;
+      if ((k === 'sqbW1' || k === 'sqbE1') && night) nm = k + 'N';
+      const A_ = ART40[nm]; const l = k === 'sqbBrazier' || k === 'sqbVat' ? true : lit;
+      items_.push({x, y, hw: A_.ax, hh: A_.ay, d: () => spr40(nm, x, y, l)}); }
+    items_.push({x: 4480, y: SQB.y1 + 1, hw: 160, hh: 250, d: sqbBunting}); }; }
+// ---- the ground: calm fan cobbles in the middle (kw2 / p09), a two-tile border of square pavers, grass in the joints near the
+// edges (kw4), wax drips by the vat and the rack. Painted once, over k40's ground canvas, day and night copies.
+function sqbGround() { if (!KWV_GCV) return; const X0 = SQB.x0, Y0 = SQB.y0, w = SQB.x1 - X0, h = SQB.y1 - Y0;
+  const c = KWV_GCV.getContext('2d'), im = c.getImageData(X0 - KWV.x0, Y0 - KWV.y0, w, h), D = im.data;
+  const H = (x, y, s) => kwvH(x, y, s), rgb = kwvRgb;
+  const FAN = ['#c6b498', '#bfad90', '#cbb99d', '#c2b094'].map(rgb), FL = rgb('#a8957a'), FH = rgb('#d6c6aa');
+  const PAV = ['#cfc0a2', '#c6b698', '#d6c8ac', '#bcac8e'].map(rgb), PG = rgb('#968670'), PH = rgb('#e2d6bc');
+  const GR = ['#7aa23e', '#56822e', '#3a6024', '#8ab24a'].map(rgb), WAXC = ['#f4e6b8', '#ecd898'].map(rgb), WEAR = rgb('#b4a286');
+  const B = 14;
+  for (let py = 0; py < h; py++) for (let pxx = 0; pxx < w; pxx++) { const x = X0 + pxx, y = Y0 + py, i = (py * w + pxx) * 4; let col;
+    const e = Math.min(x - X0, SQB.x1 - 1 - x, y - Y0, SQB.y1 - 1 - y);
+    if (e < B) { const lx = (x - X0) % 7, ly = (y - Y0) % 7, k = Math.floor((x - X0) / 7) * 7 + Math.floor((y - Y0) / 7) * 3, joint = lx === 6 || ly === 6;
+      col = joint ? PG : (ly === 0 || lx === 0) ? PH : PAV[k % 4];
+      if (e === B - 1) col = PG;
+      if (joint && H(x >> 1, y >> 1, 31) < .32) col = GR[(x + y) % 3];
+      if (!joint && H(x >> 2, y >> 2, 33) < .05 && H(x, y, 34) < .55) col = GR[(x * 3 + y) % 4]; }
+    else { const TW = 24, TH = 12, row = Math.floor((y - Y0) / TH), cy_ = (y - Y0) % TH, sx = (x - X0) + (row % 2) * (TW >> 1), cl = Math.floor(sx / TW), cx_ = sx % TW - (TW >> 1) + .5, d = Math.hypot(cx_, (TH - cy_ - .5) * 1.6);
+      if (d < 12.6) { const ring = Math.floor(d / 4.2); col = Math.abs(d - 12) < .7 ? FL : (Math.abs(d % 4.2 - 4.1) < .55 ? FL : (Math.abs(d % 4.2 - .5) < .5 && ring > 0) ? FH : FAN[(cl * 3 + row * 5 + ring) % 4]); }
+      else { const pc = Math.floor(((x - X0) + ((row + 1) % 2) * (TW >> 1)) / TW); col = FAN[(pc * 3 + (row - 1) * 5 + 40) % 4]; }
+      if ((col === FL) && e < 30 && H(x >> 1, y >> 1, 35) < .18 * (1 - e / 30)) col = GR[(x + y) % 3];
+      if (Math.abs(x - 4480) < 70 && y > 684 && y < 700 && H(x >> 1, y >> 1, 36) < .2) col = WEAR; }
+    if (Math.hypot(x - SQB.vat[0], (y - SQB.vat[1] - 2) * 1.6) < 18 && H(x, y, 37) < .08) col = WAXC[(x + y) & 1];
+    if (Math.hypot(x - SQB.rack[0], (y - SQB.rack[1] + 1) * 1.6) < 16 && H(x, y, 38) < .06) col = WAXC[(x + y) & 1];
+    const wn = .025 * (Math.sin(x * .045 + Math.sin(y * .03) * 2) + Math.sin(y * .06 - x * .02));
+    D[i] = Math.max(0, Math.min(255, col[0] * (1 + wn) | 0)); D[i + 1] = Math.max(0, Math.min(255, col[1] * (1 + wn) | 0)); D[i + 2] = Math.max(0, Math.min(255, col[2] * (1 + wn) | 0)); D[i + 3] = 255; }
+  c.putImageData(im, X0 - KWV.x0, Y0 - KWV.y0);
+  if (KWV_GCV.night) { const c2 = KWV_GCV.night.getContext('2d'), im2 = c2.createImageData(w, h), E = im2.data;
+    for (let j = 0; j < w * h; j++) { E[j * 4] = D[j * 4] * .34 | 0; E[j * 4 + 1] = D[j * 4 + 1] * .37 | 0; E[j * 4 + 2] = Math.min(255, D[j * 4 + 2] * .52 + 26 | 0); E[j * 4 + 3] = 255; }
+    c2.putImageData(im2, X0 - KWV.x0, Y0 - KWV.y0); } }
+{ const gb = kwvGroundBuild; kwvGroundBuild = function () { gb.apply(this, arguments); try { sqbGround(); } catch (e) { console.warn('sqb ground', e); } }; }
+// ---- light: warm pools on the paving under the stall lanterns, the poster lamp, the brazier and the tree; a broad gold pool off
+// the footlights across the front rows. Fed to the night's light list too, so the sprite ramp lifts near them.
+function sqbLights() { const L = [];
+  L.push([4480, 690, 96, 1], [4480, 560, 70, .7], [SQB.poster[0], SQB.poster[1] - 2, 30, .6], [SQB.tree[0], SQB.tree[1] - 20, 34, .6]);
+  L.push([SQB.w1[0] + 20, SQB.w1[1] - 26, 40, .8], [SQB.e1[0] - 22, SQB.e1[1] - 26, 40, .8], [SQB.vat[0], SQB.vat[1] - 4, 22, .5]);
+  if (sqbNight()) L.push([SQB.brazier[0], SQB.brazier[1] - 8, 44, .9]);
+  return L; }
+{ const nl = n18Lights; n18Lights = function () { const L = nl(); if (!story.s17 || chNight() < .45 || !sqbOn()) return L; for (const q of sqbLights()) L.push(q); return L; }; }
+function sqbPools(n) { if (n < .3 || !sqbOn() || Math.abs(hero.x - 4480) > 600 || Math.abs(hero.y - 705) > 420) return; const k = Math.min(1, (n - .3) * 2), fl = .92 + .08 * Math.sin(anim * 6.1) * Math.sin(anim * 3.7 + 1);
+  const P = [[4480, 700, 92, .95, .42], [4480, 668, 70, .7, .5], [SQB.w1[0] + 18, SQB.w1[1] + 6, 34, .7, .5], [SQB.e1[0] - 20, SQB.e1[1] + 6, 34, .7, .5],
+    [SQB.poster[0], SQB.poster[1] + 6, 26, .5, .5], [SQB.tree[0], SQB.tree[1] + 4, 30, .55, .5], [SQB.vat[0], SQB.vat[1] + 4, 18, .5, .5]];
+  if (sqbNight()) P.push([SQB.brazier[0], SQB.brazier[1] + 2, 40, .9 * fl, .5]);
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [x, y, r, a, sq] of P) { g.save(); g.translate(x, y); g.scale(1, sq); const gr = g.createRadialGradient(0, 0, 0, 0, 0, r);
+    gr.addColorStop(0, `rgba(255,176,90,${(a * k * .5).toFixed(3)})`); gr.addColorStop(.45, `rgba(240,130,60,${(a * k * .22).toFixed(3)})`); gr.addColorStop(1, 'rgba(220,100,40,0)');
+    g.fillStyle = gr; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); }
+  g.restore(); }
+{ const vp = v15Pools; v15Pools = function (n, cx, cy) { vp(n, cx, cy); try { sqbPools(n); } catch (e) {} }; }
+window.__sqb = {SQB, ev: s => eval(s)};

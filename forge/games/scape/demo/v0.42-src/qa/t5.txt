@@ -1,0 +1,3 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 17 · The shrine'); L(await use('[4720,82]','to go')); L(await S.sml()); await wait(3000); await shot('s2'); await wait(7500); await shot('s3'); await T('out'); await S.film('s4_',{max:4000}); await T('ep18');
+S.err();

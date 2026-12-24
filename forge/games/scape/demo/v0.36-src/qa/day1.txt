@@ -1,0 +1,7 @@
+const t0 = Date.now(), T = () => ((Date.now() - t0) / 1000).toFixed(0) + 's';
+await press('Enter', 700); L(await E('TITLE'), await E('MENU[menuI].dataset.m'));
+if (await E('TITLE')) { await press('Enter', 700); }
+await wait(2500); await drain(); L(T(), await st()); await shot('d1a.jpg');
+L('out', await walk(160, 190, {until: 'scene!=="house"'})); if (await E('scene') === 'house') { await hold('ArrowDown', 900); await wait(900); }
+L(T(), await st());
+L('gran', await use('[gran.x, gran.y + 12]'), await E('gran.x|0')); await drain(); L(T(), await st()); await shot('d1b.jpg');

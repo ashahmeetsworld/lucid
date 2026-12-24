@@ -1,0 +1,663 @@
+{
+  "schema": "lucid-platform/catalog v0.1",
+  "note": "Each game project edits only its own entry. How: forge/platform/README.md",
+  "games": [
+    {
+      "id": "scape",
+      "title": "Scape",
+      "ticket": "L—001",
+      "tagline": "A gentle, strange world of havens, outlands and dreams.",
+      "description": "Top-down pixel hack and slash. Wander the havens, scavenge the outlands, and run the dungeons that open beneath them. Act 1 demo.",
+      "genre": "Action RPG · Solo",
+      "status": "playable",
+      "access": "free",
+      "runtime": "web",
+      "sort": 1,
+      "save_adapter": {
+        "type": "web-storage",
+        "prefix": "scape.",
+        "slot": "main"
+      },
+      "art": {
+        "cover": "forge/platform/art/scape-cover-menu-loop-poster.jpg",
+        "hero": "forge/platform/art/scape-hero-kw-night-poster.jpg",
+        "accent": "#7CF7FF",
+        "hero_video": "forge/platform/art/scape-hero-kw-night.mp4",
+        "cover_video": "forge/platform/art/scape-cover-menu-loop.mp4"
+      },
+      "builds": [
+        {
+          "version": "0.27.4",
+          "path": "forge/platform/builds/scape/0.27.4/index.html",
+          "size": 21173198,
+          "sha256": "4eaa919e538a4a4a923fa8f1606f5dd8e584a9cea08250ca289eb28e63e30689",
+          "notes": "Act 1 demo v0.27.4"
+        },
+        {
+          "version": "0.27.6",
+          "path": "forge/platform/builds/scape/0.27.6/index.html",
+          "size": 21176248,
+          "sha256": "70975e9b65631784264a907e29a0a2d90d50f4f06e36f4f94fbe9a4f8cb2984b",
+          "notes": "Act 1 demo v0.27.6"
+        },
+        {
+          "version": "0.28",
+          "path": "forge/platform/builds/scape/0.28/index.html",
+          "size": 21208121,
+          "sha256": "cfbe26a70da35cef9ce5cb01cd055e218b6d0047e010b70e73bb7b87a48135bb",
+          "notes": "Act 1 demo v0.28: day 3 with the dog, the dream slip at the dam, invisible walls cleared"
+        },
+        {
+          "version": "0.29",
+          "path": "forge/platform/builds/scape/0.29/index.html",
+          "size": 21486556,
+          "sha256": "d9260d2d001aa7004f266c2ed85d54336f70dc249c2777db0f738c9087b7a0c1",
+          "notes": "Act 1 demo v0.29: episodes 4-12 (Milestones 2-4)"
+        },
+        {
+          "version": "0.30",
+          "path": "forge/platform/builds/scape/0.30/index.html",
+          "size": 21669432,
+          "sha256": "f9952b2d35f5ae225a1da1ddf0d4dfa15bdcc0b6ff26b610e4138854349b1799",
+          "notes": "Act 1 demo v0.30: episodes 13-16 (Milestones 5-6, Kindlewick)"
+        },
+        {
+          "version": "0.31",
+          "path": "forge/platform/builds/scape/0.31/index.html",
+          "size": 21864038,
+          "sha256": "b3f6deff1c8d081c0f09f6e85da83227d4e85bc5ea74d9d8c0c41bde93b849f7",
+          "notes": "Act 1 demo v0.31: episodes 17-21, the whole Act 1 season"
+        },
+        {
+          "version": "0.32",
+          "path": "forge/platform/builds/scape/0.32/index.html",
+          "size": 21876892,
+          "sha256": "8375fc71358e7cf60fc38c617f1c89ebe7e9306186ad544a6aff32de16dcee8e",
+          "notes": "Act 1 demo v0.32 (final pass: fixes + deepened eps 4, 15, 16, 18)"
+        },
+        {
+          "version": "0.32.1",
+          "path": "forge/platform/builds/scape/0.32.1/index.html",
+          "size": 21877585,
+          "sha256": "f2476c84a18a5e174963e74d9e1e3f9f262177527af62667d3980b8a9505c056",
+          "notes": "Act 1 demo v0.32.1 (final pass round 3: ep 18, bells beat, ep 15 polish)"
+        },
+        {
+          "version": "0.33",
+          "path": "forge/platform/builds/scape/0.33/index.html",
+          "size": 22044408,
+          "sha256": "d30882ce8cbe761564df8be9ef4dfd01e72905001a48727be08936ecf4b34788",
+          "notes": "Act 1 demo v0.33 (art pass round 1 from his pins: port, Kindlewick, dungeons + enemies, outlands)"
+        },
+        {
+          "version": "0.34",
+          "path": "forge/platform/builds/scape/0.34/index.html",
+          "size": 22115489,
+          "sha256": "8f6a5db4ef6bfd1b85e984dd013cef22420c6e0c5d4ee0f749535bb22946c1c9",
+          "notes": "Act 1 demo v0.34 (Kindlewick v2 from his refs + safe spawn on Continue)"
+        },
+        {
+          "version": "0.34.1",
+          "path": "forge/platform/builds/scape/0.34.1/index.html",
+          "size": 22123945,
+          "sha256": "3aeb778dc20c0aee99da9cadad3ae8312f75da36e91eb1ee303e79d6f1351e54",
+          "notes": "Act 1 demo v0.34.1: 4 save slots; jump to a story beat is a real save"
+        },
+        {
+          "version": "0.35",
+          "path": "forge/platform/builds/scape/0.35/index.html",
+          "size": 22286489,
+          "sha256": "ccab91e04a78d441cab6f2827cb2350fccc8e78c880cf24036b1fbb8cad62948",
+          "notes": "Act 1 demo v0.35: Kindlewick round 3, port round 3, dungeons + enemies round 2, outlands round 2, all from his pins; v0.34.1 save slots kept."
+        },
+        {
+          "version": "0.35.1",
+          "path": "forge/platform/builds/scape/0.35.1/index.html",
+          "size": 22287860,
+          "sha256": "4c8f89acf77abb15fe7c99cfeaa9d5e8465b28f689afa00b72318bd57255b693",
+          "notes": "Act 1 demo v0.35.1: no invisible people"
+        },
+        {
+          "version": "0.35.2",
+          "path": "forge/platform/builds/scape/0.35.2/index.html",
+          "size": 22299682,
+          "sha256": "b6adb754a18e64417e18ec5511ccbfdce1bad52e4afa367dca845faa83ee37f8",
+          "notes": "Act 1 demo v0.35.2: jump menu by episode (1-8)"
+        },
+        {
+          "version": "0.35.3",
+          "path": "forge/platform/builds/scape/0.35.3/index.html",
+          "size": 22328537,
+          "sha256": "96af08750d5bb66abeff6630ec6a3d1e985caceab82a7be681d1d3b4135c5a3a",
+          "notes": "Act 1 demo v0.35.3: jump menu by episode 1-21"
+        },
+        {
+          "version": "0.35.4",
+          "path": "forge/platform/builds/scape/0.35.4/index.html",
+          "size": 23341467,
+          "sha256": "858326e01a72f1701ae02fa4cfc6c5a0b9990b2baca294d35f515f426dde0553",
+          "notes": "Act 1 v0.35.4: Dungeon Mode gains a Dungeons list; Smell dungeon entrance + room 1 test (honest 6/10), entrance at outlands zoom."
+        },
+        {
+          "version": "0.35.5",
+          "path": "forge/platform/builds/scape/0.35.5/index.html",
+          "size": 25096900,
+          "sha256": "1a12e2912bd539f51903c60602f6e010638c9d508b5e5c15f3c3ba853984c51b",
+          "notes": "Dungeon Mode: Hearing dungeon, the mine: entrance + room 1 (test). Reviewer: entrance 6.6, room 6.2"
+        },
+        {
+          "version": "0.36",
+          "path": "forge/platform/builds/scape/0.36/index.html",
+          "size": 25116694,
+          "sha256": "53fa58629cbfa08ba4aff48142a2cf4f989e2f7fc0d6dab9eb5f2b2baef42585",
+          "notes": "Act 1 pass 1, round 1: the ranch, eps 1-3. Grandma's lamp ritual, new haven errands, night walk home, stairs up to the haven fixed. Reviewer 6.5/10, potential 8."
+        },
+        {
+          "version": "0.37",
+          "path": "forge/platform/builds/scape/0.37/index.html",
+          "size": 25274760,
+          "sha256": "044209349d24c1820d843e4c972f9c63d9cc8e1172795f31f58bc3badc897689",
+          "notes": "Act 1 v0.37: episodes 4 The cracks and 5 Shut out rebuilt, first haven's new hill and great tree, jump menu updated. Reviewer finish 6.5 / potential 8; crack and fish fixes after that not rescored."
+        },
+        {
+          "version": "0.38",
+          "path": "forge/platform/builds/scape/0.38/index.html",
+          "size": 25406207,
+          "sha256": "b0b223ee0952d810552be294975c38b52fb5fff26b878fc33795689d6026fab7",
+          "notes": "Valley episodes 6 to 8: roots cut, refused at the gate, the hill slips. New jump starts. Reviewer finish 6.5, potential 8.5 (last small fixes not re-scored)."
+        },
+        {
+          "version": "0.39",
+          "path": "forge/platform/builds/scape/0.39/index.html",
+          "size": 26178687,
+          "sha256": "b2f65946dc7b60753338a96dcee64b171b5324f0ca21c7b46dc4133644b3ad7d",
+          "notes": "Act 1 pass 1, round 4: cliff country, episodes 9 to 11. The climb out of the valley, the rescue, the night by the fire. Reviewer 6.5, potential 8.5."
+        },
+        {
+          "version": "0.40",
+          "path": "forge/platform/builds/scape/0.40/index.html",
+          "size": 27020525,
+          "sha256": "8255f64aef5d20200c8b3eb66a6999ba4d3c20de54d0b92866dd6d27996c47a9",
+          "notes": "Act 1 pass 1, round 5: episodes 12 The spill and 13 The mine, into the first mine room and out at Kindlewick. Reviewer finish 6.5, potential 8.5."
+        },
+        {
+          "version": "0.41",
+          "path": "forge/platform/builds/scape/0.41/index.html",
+          "size": 27118207,
+          "sha256": "ca8fc745f3a80d18b16a10a9a227ac785a7a32695e21d9353c9c8f45e9781770",
+          "notes": "Act 1 round 6: Kindlewick, episodes 14 to 16 (the glow, the wind, festival night). Reviewer finish 5.5, potential 8.5."
+        },
+        {
+          "version": "0.42",
+          "path": "forge/platform/builds/scape/0.42/index.html",
+          "size": 27450586,
+          "sha256": "3756b27295570f391e35ecec1ebef30f837c9f420e87ed4efbeb6a7403009ecc",
+          "notes": "Act 1 pass 1, round 7: Kindlewick episodes 17 to 19 (the shrine's door, back in town, the tunnels). Reviewer finish 6, potential 8.5. Drafts for Ashah to judge."
+        },
+        {
+          "version": "0.43",
+          "path": "forge/platform/builds/scape/0.43/index.html",
+          "size": 28261419,
+          "sha256": "e16c60bba664bcbbcb07cca5f46e84d555a8499290633ace91a1b9826d58ccbd",
+          "notes": "Act 1 demo v0.43 · the port and the ferry (eps 20-21), the end of Act 1. Reviewer: finish 6.5, potential 8.5"
+        },
+        {
+          "version": "0.44",
+          "path": "forge/platform/builds/scape/0.44/index.html",
+          "size": 28684070,
+          "sha256": "82b805e209a9c8a25d45c81c4f98ee389f5b7d0e6e2541b7f383aa478476c7b1",
+          "notes": "Act 1 demo v0.44: Hearing mini-boss, the great bell, in Dungeon Mode and the mine (reviewer finish 6.5 / potential 8.5)"
+        },
+        {
+          "version": "0.45",
+          "path": "forge/platform/builds/scape/0.45/index.html",
+          "size": 28871248,
+          "sha256": "9d84987f31dc1738c4f6b343d8c34cf966d84a935e92b2e800834725df57fe58",
+          "notes": "Act 1 demo v0.45: Smell mini-boss, the thunderhead, in Dungeon Mode and the shrine (reviewer finish 6.5 / potential 8.5)"
+        },
+        {
+          "version": "0.46",
+          "path": "forge/platform/builds/scape/0.46/index.html",
+          "size": 29350255,
+          "sha256": "fcc58189d97ee8ce3a1ad4f852bf011e9dc6b59630c9c86fe1f195b72a88407c",
+          "notes": "Act 1 demo v0.46: Hearing boss, the hanging one, in Dungeon Mode and the mine, which now plays to its end (reviewer finish 6.5 / potential 9)"
+        },
+        {
+          "version": "0.47",
+          "path": "forge/platform/builds/scape/0.47/index.html",
+          "size": 29418957,
+          "sha256": "cea8503cc116a7731c2cc95b0e79119880a3f850a62ff062c95e3a98efc8e728",
+          "notes": "Act 1 demo v0.47: meeting the witch in the shrine, Dungeon Mode and story (reviewer finish 5.5 / potential 8 before fixes)"
+        },
+        {
+          "version": "0.48",
+          "path": "forge/platform/builds/scape/0.48/index.html",
+          "size": 29477567,
+          "sha256": "b3ab76879709951d636b34113b4e42018ce4120661f83f9db13b1ee54eb693c1",
+          "notes": "Act 1 demo v0.48: Smell boss, the skeleton king, in Dungeon Mode and the story; the shrine now plays to its end (reviewer finish 5.5 / potential 8.5 before fixes)"
+        },
+        {
+          "version": "0.49",
+          "path": "forge/platform/builds/scape/0.49/index.html",
+          "size": 29948779,
+          "sha256": "fde29d623b1d50a2623cc03dccf0e4d988bbf43a6652de3345c5c7ec24c83210",
+          "notes": "Act 1 demo v0.49: the Ranger's Q (Target mode), in Dungeon Mode and the story; the Ranger wears his wrapped eye in both dungeons (reviewer finish 6 / potential 8.5, fixes went in after)"
+        },
+        {
+          "version": "0.50",
+          "path": "forge/platform/builds/scape/0.50/index.html",
+          "size": 29980129,
+          "sha256": "d44fbf8e3f2254be770ddb0ccf7966ea80e721a80844641dbb3f295ad7290ef2",
+          "notes": "Pass 2, the ranch (episodes 1-3): two shut roads open on day 2, one on day 3; the violet light seen on screen; the lamp has sound, a wick to trim, and a last night he can't hang it up; your own bed heals you. Reviewer finish 6.5, potential 8."
+        },
+        {
+          "version": "0.51",
+          "path": "forge/platform/builds/scape/0.51/index.html",
+          "size": 30206814,
+          "sha256": "18e7d362ab2bde5054a63054c82f37b9c62bfbbaf04d59ced412300a066152b1",
+          "notes": "Act 1 demo v0.51: valley episodes 4 and 5 and the first haven's hill, pass 2. Reviewer finish 6, potential 8.5 (finish did not rise from pass 1's 6.5; last small fixes not re-scored)."
+        },
+        {
+          "version": "0.52",
+          "path": "forge/platform/builds/scape/0.52/index.html",
+          "size": 30363124,
+          "sha256": "9a5f85770ee2455229d9efe177586aab0f222d2ad8dc98046b5d838d1d80fc4f",
+          "notes": "Every close-up and full-screen picture is gone: all 22 moments now play inside the normal game view. Reviewer finish 7, potential 8.5 (last fixes not re-scored)."
+        },
+        {
+          "version": "0.53",
+          "path": "forge/platform/builds/scape/0.53/index.html",
+          "size": 31025212,
+          "sha256": "04716c1dd80dc008d29ae0fa5abb225c2cd0576b2bb3f542c75662a5f49dff14",
+          "notes": "The mine: raised iron rails on real sleepers, a floor cut into ledges with water in the low spots, and light that casts long shadows. Reviewer: place 7, finish 6.5, potential 9, before its fixes (not re-scored)."
+        },
+        {
+          "version": "0.54",
+          "path": "forge/platform/builds/scape/0.54/index.html",
+          "size": 32043480,
+          "sha256": "377a8f3d091c58070ca8b1e916f63f3251eda3f61013a697cf3fbd09c6863d12",
+          "notes": "Act 1 demo v0.54"
+        },
+        {
+          "version": "0.55",
+          "path": "forge/platform/builds/scape/0.55/index.html",
+          "size": 32394095,
+          "sha256": "617b673bd6a125e77251f180d45d9c11c659f044fd567ce4efa075c96e6dfcda",
+          "notes": "Kindlewick lift, eps 14-19: new travellers' room, 30 townsfolk with their own looks, bun cart restaged, burnt-hand street runs smoothly. Reviewer finish 6.8 / potential 9."
+        },
+        {
+          "version": "0.56",
+          "path": "forge/platform/builds/scape/0.56/index.html",
+          "size": 32903534,
+          "sha256": "a86d48a5765f945901e8a917f4085276041d341ac72311edcfbcb363032a6a37",
+          "notes": "Valley lift: castle wall at full height, one real hillside and full-size front doors at the ep 8 camp, a deep koi pond with a real crack (ep 4), the kind guard's own look and a darker night (ep 5). Reviewer before the last fixes: camp 6.5, pond 7.5, guard 7."
+        },
+        {
+          "version": "0.57",
+          "path": "forge/platform/builds/scape/0.57/index.html",
+          "size": 33256010,
+          "sha256": "a1ded997636b1df5fffe2c47ada0c8952b0bf4ed83e330b8bc15984acc7fe245",
+          "notes": "Cliff country lifted (eps 9 to 13): the Ranger glimpsed on the rocks as you climb, the rescue against the wall, a warmer cliff village, the old war road and the great stair"
+        },
+        {
+          "version": "0.58",
+          "path": "forge/platform/builds/scape/0.58/index.html",
+          "size": 33260001,
+          "sha256": "a27bd9a2e5ddaeead028624a2194ed3cd52bfd0436d22c96152a62b99a162641",
+          "notes": "Valley repair: the lake by the caravan is water again (v0.56 drew it brown), deeper koi pond, tree lines where the cliffs were chopped. Scores stand: camp 6.5, pond 7.5, guard 7."
+        },
+        {
+          "version": "0.59",
+          "path": "forge/platform/builds/scape/0.59/index.html",
+          "size": 34710029,
+          "sha256": "009380f7b156be3cd8e3c85561f94ced78b074fedd04d7e284b12bc79ed7d914",
+          "notes": "Act 1 demo v0.59"
+        },
+        {
+          "version": "0.60",
+          "path": "forge/platform/builds/scape/0.60/index.html",
+          "size": 34920867,
+          "sha256": "38eda7baa94b75fcbad273c7ca2daf81479f6d49b824b7ed6dca3647e780e35c",
+          "notes": "Port and ferry lift, eps 20-21: the dog on the pier, supper at one long table, port people with their own looks, deeper water, and the whole crossing (swell, moonlight, real rocks, sail shadows, the boat crossing the moon road). Reviewer: place 7 to 8, finish 5 to 7 (crossing 5, supper 7), potential"
+        },
+        {
+          "version": "0.61",
+          "path": "forge/platform/builds/scape/0.61/index.html",
+          "size": 35098330,
+          "sha256": "66a4a6dafbe9b694252818a45172428ae4b5e321dbd233aaa24f113a2d969e40",
+          "notes": "Kindlewick lift 2 (eps 14-19): rooms under town, tunnel to the sea, lamp field, garden hill in ep 17. Reviewer finish 6.6, potential 8.5 on the old scale (about 7.5 on the new one); last fixes not re-scored"
+        },
+        {
+          "version": "0.62",
+          "path": "forge/platform/builds/scape/0.62/index.html",
+          "size": 35773841,
+          "sha256": "a6f35f9e9850dc2ae63ee8c755de923cda238e9f87fd6f3c96bb270ddc99ae4c",
+          "notes": "Act 1 demo v0.62"
+        },
+        {
+          "version": "0.63",
+          "path": "forge/platform/builds/scape/0.63/index.html",
+          "size": 35796734,
+          "sha256": "c3428d8dd5a2ffb4f09651c60b70857a356178be086d151387b79971000758c6",
+          "notes": "Cliff country lift 2, eps 9-13: his shadow crosses the path first, firefly arrows, the village goes dark to one fire. Reviewer potential 8, finish 6 on the stricter scale; last fixes not re-scored"
+        },
+        {
+          "version": "0.64",
+          "path": "forge/platform/builds/scape/0.64/index.html",
+          "size": 35845505,
+          "sha256": "5e8b5b58bfa7b8b592dfae90c9eb8733ee6d13e0a6c11944d0263b7e3534e46e",
+          "notes": "Act 1 demo v0.64: the port and the crossing answer him. Dawn sea, the flock, the lamp passed ahead over the rocks, the shore lifting theirs (reviewer finish 6, potential 7.8)"
+        },
+        {
+          "version": "0.65",
+          "path": "forge/platform/builds/scape/0.65/index.html",
+          "size": 36388536,
+          "sha256": "b0d35595f674532d26fe076e4e4f714be4aac62e7db2db3054c9a2f359ac1c10",
+          "notes": "Act 1 demo v0.65"
+        },
+        {
+          "version": "0.66",
+          "path": "forge/platform/builds/scape/0.66/index.html",
+          "size": 36407366,
+          "sha256": "b10d5a3e0a6878bc04edf5e4eabc23e73a188cda158909ddffdd28259792528d",
+          "notes": "Kindlewick potential round (eps 15, 16, 18, 19): houses wake as people get home, stars in the rain pools, the one house that keeps its light, the lamp handed back. Reviewer on the strict scale: potential 8 / 8 / 8.5, finish 6 / 6 / 7 for eps 15, 16, 19; ep 18 and the last changes not reviewed"
+        },
+        {
+          "version": "0.67",
+          "path": "forge/platform/builds/scape/0.67/index.html",
+          "size": 36447698,
+          "sha256": "1a2b8d8100596569c9ef0d993197aa5556490d305072e8c09ce6661283144d66",
+          "notes": "Act 1 valley, episodes 4 to 8, potential round. Reviewer before the last fixes: potential 7.5 / 8 / 7 / 8 / 8, finish 6.5 / 6 / 5 / 6 / 6.5; the fixes after it are not re-scored."
+        },
+        {
+          "version": "0.68",
+          "path": "forge/platform/builds/scape/0.68/index.html",
+          "size": 36466010,
+          "sha256": "3c7b53db82b935ed9433ee576ccacf20df79482d08d52e2867af4066d9aaf498",
+          "notes": "Act 1 valley, episodes 4 to 8 (potential round) joined with the dungeon build 0.67. Valley reviewer before the last fixes: potential 7.5 / 8 / 7 / 8 / 8, finish 6.5 / 6 / 5 / 6 / 6.5; later fixes not re-scored."
+        },
+        {
+          "version": "0.69",
+          "path": "forge/platform/builds/scape/0.69/index.html",
+          "size": 37442998,
+          "sha256": "205f1ebf7909d8f7ec9a02071e0ebec8d784ea4ce056a9d5319437eefab717f8",
+          "notes": "Act 1 demo v0.69"
+        },
+        {
+          "version": "0.70",
+          "path": "forge/platform/builds/scape/0.70/index.html",
+          "size": 37665100,
+          "sha256": "78df7d2e16954b01973f9cb9eccf11bfe50c35df43121d586a581b5b2df062ec",
+          "notes": "Cliff country eps 9-13: the Ranger watches from the trees, a lookout over the valley, the last arrow lights the way up, the war road full of fireflies. Finish 7.5 to 8.5, potential 9 to 10 beside Ashah's scored pictures (eps 9, 10, 12)"
+        },
+        {
+          "version": "0.71",
+          "path": "forge/platform/builds/scape/0.71/index.html",
+          "size": 37680053,
+          "sha256": "cdfdbd5f5c2907081004437c58a87a538d00d8d209deb39f42138f67bd9c8342",
+          "notes": "Act 1 demo v0.71: port and crossing. Pale boardwalk, painted green ship; lanterns light outward from the supper table; dawn over the harbour; pairs on the rocks (blind against v0.64: finish 8.2 from 7.4, potential 9.65 from 9.35)"
+        },
+        {
+          "version": "0.72",
+          "path": "forge/platform/builds/scape/0.72/index.html",
+          "size": 38200697,
+          "sha256": "2f146f0f007922a5b863436a67a5158b340c67cbd53ac3db0c6896b96a0433f6",
+          "notes": "Act 1 demo v0.72"
+        },
+        {
+          "version": "0.73",
+          "path": "forge/platform/builds/scape/0.73/index.html",
+          "size": 38220152,
+          "sha256": "610cc43309963246b3f6b15a30a57e4a49b954f380535a8be4bffa84763ebad5",
+          "notes": "Kindlewick eps 14, 17, 18: the travellers' lane at night, the street that wakes lamp by lamp, the lantern show, flowers up to the gap. One reviewer beside Ashah's scored pictures: ep 14 finish 8.5 / potential 9.5, ep 18 8.5 / 9.5, ep 17 6.5 / 8.5; fixes after it not re-scored"
+        },
+        {
+          "version": "0.74",
+          "path": "forge/platform/builds/scape/0.74/index.html",
+          "size": 38283441,
+          "sha256": "810f49951fdbf6e655c6973c071a5106951b04f1586f9a55de71987649dbe343",
+          "notes": "Act 1 demo v0.74: valley round 4 (potential). Ep 8 camp is a street of little hill homes, ep 5 beam back on the boy, ep 4 square has its own people, one sun, cloth koi. Reviewer finish/potential: pond 8.5/10, guard 8/10, camp 7/9; fixes after it not re-scored"
+        },
+        {
+          "version": "0.75",
+          "path": "forge/platform/builds/scape/0.75/index.html",
+          "size": 38286974,
+          "sha256": "5cc3934d85a69f0beefe4d522bcdc6fe1ff146e0c5ac7d3aea4f0df97a96b553",
+          "notes": "Act 1 demo v0.75: port and crossing. Rock lamps always held; dawn travels up the harbour; his lamp on the empty planks; the leaflet shadow leans up the sail (blind against v0.71: finish 7.8 from 7.4, potential 9.4 from 9.1, before its last fixes)"
+        },
+        {
+          "version": "0.76",
+          "path": "forge/platform/builds/scape/0.76/index.html",
+          "size": 38683290,
+          "sha256": "8ad69344824d2c69e96246220014c70fa7e5dad214f60f3956761a92749f3f32",
+          "notes": "Act 1 demo v0.76"
+        },
+        {
+          "version": "0.77",
+          "path": "forge/platform/builds/scape/0.77/index.html",
+          "size": 38694090,
+          "sha256": "47ca420104f8f002895f0e6f32fa46dc260a2deab03131804e98bc6d0eb6e83e",
+          "notes": "Cliff country lift 6: the village above a sea of cloud, the mine's breath across the clearing (ep 11 7.5/10, ep 13 7/9)"
+        },
+        {
+          "version": "0.78",
+          "path": "forge/platform/builds/scape/0.78/index.html",
+          "size": 38696873,
+          "sha256": "14082408087f1bc2024d72f7814b697344445708102a8f87335cea8ff655ff23",
+          "notes": "Cliff village: doors at a person's size, goats that live there (finish 7.5, potential 9)"
+        },
+        {
+          "version": "0.79",
+          "path": "forge/platform/builds/scape/0.79/index.html",
+          "size": 38712212,
+          "sha256": "76be6ef6067e6c0ec70482e9d8d84af00c85da0da22b9d88633c34af1b6b300a",
+          "notes": "Act 1 demo v0.79"
+        },
+        {
+          "version": "0.80",
+          "path": "forge/platform/builds/scape/0.80/index.html",
+          "size": 38834929,
+          "sha256": "356274fbda9d955649d6289c44a65b4e8bfbefd544988b97428363d422c7bdfc",
+          "notes": "Act 1 demo v0.80: valley castle wall at castle scale (over four people tall, towers and gatehouse to match); ep 6 gap readable: one unbroken root, boarded shut, clutter gone. Reviewer finish/potential: wall 7/8.5, camp at dawn 7/9, gap 5/7 before it was rebuilt; not re-scored"
+        },
+        {
+          "version": "0.81",
+          "path": "forge/platform/builds/scape/0.81/index.html",
+          "size": 38841469,
+          "sha256": "4a3b10d49e11d96bdd738966859723002601e1d87bc598ee440ca8124e93869b",
+          "notes": "Act 1 demo v0.81"
+        },
+        {
+          "version": "0.82",
+          "path": "forge/platform/builds/scape/0.82/index.html",
+          "size": 38843961,
+          "sha256": "677f2421bfece0ceecf83ae4d61ce48d9f54b2fa72677b397a35e33522814f74",
+          "notes": "Act 1 demo v0.82"
+        },
+        {
+          "version": "0.83",
+          "path": "forge/platform/builds/scape/0.83/index.html",
+          "size": 38847101,
+          "sha256": "91cb56cc80bb3a77d953e038b17dad7cc3f35888cfd003e9333821f5e618afc9",
+          "notes": "Act 1 demo v0.83: night crossing, mist between the rocks and moonlight on their edges (looked at beside v0.75, not scored by a reviewer)"
+        },
+        {
+          "version": "0.84",
+          "path": "forge/platform/builds/scape/0.84/index.html",
+          "size": 38863416,
+          "sha256": "8429cd3f063e40ad5fe46d934655113ec816709146c8d7e442200bd2650c5e82",
+          "notes": "Act 1 demo v0.84: the tree in the valley's broken wall redrawn as a real old tree in flower, with the town's spring and light coming through the gap. Reviewer before the redraw: finish 6, potential 7; the redrawn tree is not scored"
+        },
+        {
+          "version": "0.85",
+          "path": "forge/platform/builds/scape/0.85/index.html",
+          "size": 38866260,
+          "sha256": "10261c3fafa59ee0f6bbd38af912860c856ae0c19f2b2a498b3e9080be443ad4",
+          "notes": "Act 1 demo v0.85"
+        }
+      ],
+      "release": "upcoming",
+      "achievements": [
+        {
+          "id": "finished",
+          "title": "Finished Scape",
+          "description": "Played Scape to its end.",
+          "tier": "epic",
+          "secret": false
+        }
+      ]
+    },
+    {
+      "id": "fatal-frenzy",
+      "title": "Fatal Frenzy",
+      "ticket": "L—002",
+      "tagline": "A brutal platform arena fighter.",
+      "description": "High-adrenaline platform brawler. Online and local multiplayer, with bots for solo play. In development.",
+      "genre": "Arena fighter · Multiplayer",
+      "status": "playable",
+      "access": "free",
+      "runtime": "web",
+      "sort": 2,
+      "save_adapter": {
+        "type": "web-storage",
+        "prefix": "ff.",
+        "slot": "main"
+      },
+      "art": {
+        "cover": "forge/platform/art/ff-cover-v06c-calm-poster.jpg",
+        "hero": "forge/platform/art/ff-hero-v06c-poster.jpg",
+        "accent": "#FF6BD6",
+        "hero_video": "forge/platform/art/ff-hero-v06c.mp4",
+        "cover_video": "forge/platform/art/ff-cover-v06c-calm.mp4"
+      },
+      "builds": [
+        {
+          "version": "0.1.6",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.6/index.html",
+          "size": 85425,
+          "sha256": "1ed72d7c5a73caee130277e48f02d14f6c2027147249e7a034bf33d3c1424e8a",
+          "notes": "One keyboard, one player (both hands); player 2 joins with a controller"
+        },
+        {
+          "version": "0.1.7",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.7/index.html",
+          "size": 90633,
+          "sha256": "26f8906d65d0cd41a010f80d47e6cface343d2fd076c877dc2377f8dbe501ebe",
+          "notes": "Tutorial on the home screen, settings gear"
+        },
+        {
+          "version": "0.1.8",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.8/index.html",
+          "size": 99178,
+          "sha256": "5a20e20ff969b494a2b494303eed70fe9ed1c89a502044f1c19b469c438c60a4",
+          "notes": "Comic impact layer from the pinned post: damage % that counts up through combos, starbursts, focus and speed lines, RGB split, invert flashes and impact frames, all building with the frenzy and never pausing play. New FLASHES setting."
+        },
+        {
+          "version": "0.1.9",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.9/index.html",
+          "size": 99514,
+          "sha256": "de82e26b4a0caf892e5543bac446cc41af199060f1980eb66d11358f5db11b73",
+          "notes": "Invert beat now flips brightness only and keeps the hue (blue stays blue), per his note."
+        },
+        {
+          "version": "0.1.10",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.10/index.html",
+          "size": 927786,
+          "sha256": "47db001b668453a5850671ec8aeeadc649545f8f7d0ed22543a5c564e5f2f58c",
+          "notes": "Fight sounds v1.0: warped, lo-fi drum-machine hits from CC0 recordings. Three takes swappable live with 1 2 3 (dust, glow, warp), M to mute. Invert beats drop the sound out."
+        },
+        {
+          "version": "0.1.11",
+          "path": "forge/platform/builds/fatal-frenzy/0.1.11/index.html",
+          "size": 927908,
+          "sha256": "352f04b7c077a9ff504e8793150c720684f51fc53588c197b8ff602e46e411ba",
+          "notes": "Sound v1.0 muted by default (missed his brief); new sounds coming the Scape way."
+        },
+        {
+          "version": "0.2.0",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.0/index.html",
+          "size": 971346,
+          "sha256": "6a5e198263b692c722131beb1abd37123c304773085b1f83b7f1438c1809f641",
+          "notes": "The Assassin joins: first of the nine, with her own moves, Ghost frenzy and Lights Out"
+        },
+        {
+          "version": "0.2.1",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.1/index.html",
+          "size": 982068,
+          "sha256": "1905e7b94a5b80e1fe7bbc0cc7dadb31e9d23020d8775a61cba7bd4c52aab78c",
+          "notes": "VFX v2 from his pins: painted flame bursts, glowing beams, cream crescent shockwaves, sigil circles, smoke trails with a neon core, prism shards for frenzy and finishers. The Assassin's blade and slash restyled."
+        },
+        {
+          "version": "0.2.2",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.2/index.html",
+          "size": 985248,
+          "sha256": "a4ba134d318efab2e0e2af84df54f5a20cbc6f78dd07e8e1c073a2d9bbbc3773",
+          "notes": "Assassin: blade-thread zip, dash strike, pogo. Training mode: pick any fighter, no clock, no losses"
+        },
+        {
+          "version": "0.2.3",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.3/index.html",
+          "size": 1003450,
+          "sha256": "7d7a329c213f118cc64e56a68a058bcd9cd1d94fac1f57253b81f864313aee70",
+          "notes": "Rushdown joins: tornado, drill rush, loop into glide, four jumps"
+        },
+        {
+          "version": "0.2.4",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.4/index.html",
+          "size": 1025836,
+          "sha256": "d9316b79f06d94e143ee45ff79dd57ce8dacb1ee32d50eb917eae753eef00883",
+          "notes": "Combo routes, heavier heavies, distinct Rushdown, grey boxes gone"
+        },
+        {
+          "version": "0.2.5",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.5/index.html",
+          "size": 1031227,
+          "sha256": "2e53363b36c79c416467c7ebe23d1a7a2c07ac9d80b4780cd1ac181beb8ced03",
+          "notes": "Mouse menus, heavy on Ctrl or E, noir metropolis arena glow"
+        },
+        {
+          "version": "0.2.6",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.6/index.html",
+          "size": 1028700,
+          "sha256": "ed8f759d41dbd4baf33f6f6a7e1727a28d90a408d9abf89a9431a7b88f0a7331",
+          "notes": "Arena rebuilt: noir deco hall, psychic glow through the stained glass"
+        },
+        {
+          "version": "0.2.7",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.7/index.html",
+          "size": 1032904,
+          "sha256": "d4336fa703b8c5ad08465b5f1ad593b813788b91645d0177a656731194ddcbf7",
+          "notes": "x-ray front and centre: runes off, x-ray on frenzies and near-death hits, slow-mo zoom finisher"
+        },
+        {
+          "version": "0.2.8",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.8/index.html",
+          "size": 1036869,
+          "sha256": "2123f030c87a8ffd22270c943838177aec04eb7e9c41e871c6d18253a91da48b",
+          "notes": "x-ray from each fighter's own skeleton, runes removed, finisher zoom only on stage, lights-out x-ray beat"
+        },
+        {
+          "version": "0.2.9",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.9/index.html",
+          "size": 1037835,
+          "sha256": "aba8425ad8e0b855b63aa941e1eef7e50bd48c1a016bfbb5f2a6cefb8910eda3",
+          "notes": "FINISHED as big mid-screen text with the slow-mo zoom; corner card removed"
+        },
+        {
+          "version": "0.2.10",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.10/index.html",
+          "size": 1039539,
+          "sha256": "055313fe2dd40691f339bd678fb281f00fce15e2c8c3381f78675131191f75ff",
+          "notes": "self-play tuning: combo decay + breakout, bots punish and escape, Rushdown/Assassin tuning"
+        },
+        {
+          "version": "0.2.11",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.11/index.html",
+          "size": 1138096,
+          "sha256": "661e7bc5fbd76f1acc7b86da9edb5d672c035336bf8b5ec47a2957198526304e",
+          "notes": "All nine fighters in (seven on basic kits)"
+        }
+      ]
+    }
+  ]
+}

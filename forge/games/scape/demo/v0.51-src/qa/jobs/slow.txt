@@ -1,0 +1,8 @@
+#### slow
+await S.jumpT('Ep 4 · The cracks'); await E(`Object.assign(e37(),{told:1,asks:{a:1,b:1,c:1},crack:3,koi:3,fish:[2,2,2],cl:0});scene='haven';hero.x=460;hero.y=360;hour=10;fit();snapCam();0`);
+for(let i=0;i<9;i++){await wait(4000);L(await E('JSON.stringify([e37().crack,Math.round(e37().cl||0),P51.stall|0])'));}
+L('catch up',await walk(622,336,{r:6,max:15000})); await hold('ArrowRight',900); await wait(700); await walk(1500,2532,{r:8,max:25000}); await wait(9000); L(await E('JSON.stringify([e37().crack,Math.round(e37().cl||0),CRK37.L|0])')); await walk(1731,2392,{r:6,max:22000}); await walk(1690,2358,{r:6,max:12000}); L(await E('JSON.stringify([e37().crack,scene])'));
+#### resize
+await E(`e37().crack=2;e37().koi=0;0`); await E(`Object.assign(e37(),{crack:1,asks:{a:1,b:1},fish:null});scene='haven';hero.x=360;hero.y=360;fit();snapCam();drain37();0`); await wait(2500); await p.setViewportSize({width:1500,height:900}); await wait(1500); await shot('rs1'); await p.setViewportSize({width:1280,height:720}); await S.film('rs',{every:900,max:15000}); await wait(1500); L(await E('JSON.stringify([W,H,SCENES.haven.zoom,cv.style.transform,Z51])'));
+#### load
+await E(`saveGame('x');bread=0;0`).catch(()=>0); await E(`Object.assign(e37(),{crack:1,asks:{a:1,b:1},fish:null});drain37();0`); await wait(3000); await E('loadGame();0'); await wait(2500); await drain(); L('after load', await E('JSON.stringify([scene,W,H,P51.pan,P51.dr,V37b.busy,!!cut,cv.style.transform,Z51.k])'), errs.join('|')); await shot('ld');

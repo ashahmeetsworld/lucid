@@ -1,0 +1,35 @@
+// toy 0.2.5: mouse hover + click on every menu (his ask 13 Dec 01:36). Run: node mouse.js
+const {chromium}=require('playwright');
+const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+'  '+JSON.stringify(i));};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});
+ const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'));await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(600);
+ const W=ms=>p.waitForTimeout(ms||150);
+ const hits=()=>p.evaluate(()=>FF.hits());
+ const mid=P=>{const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]);return[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];};
+ const M=()=>p.evaluate(()=>FF.menu());const scr=()=>p.evaluate(()=>FF.screen);
+ let H=await hits();ok('title registers 4 targets (3 bands + gear)',H.length===4,{n:H.length});
+ let c=mid(H[1]);await p.mouse.move(c[0],c[1]);await W();let m=await M();ok('hover CAMPAIGN highlights it',m.menuI===1,m);
+ c=mid(H[2]);await p.mouse.move(c[0],c[1]);await W();m=await M();ok('hover TUTORIAL highlights it',m.menuI===2,m);
+ c=mid(H[3]);await p.mouse.click(c[0],c[1]);await W();ok('click the gear opens settings',await scr()==='settings',{});
+ H=await hits();c=mid(H[1]);await p.mouse.move(c[0],c[1]);await W();m=await M();ok('settings: hover moves the highlight',m.setI===1,m);
+ const before=await p.evaluate(()=>FF.settings.rumble);await p.mouse.click(c[0],c[1]);await W();const after=await p.evaluate(()=>FF.settings.rumble);
+ ok('settings: click flips the setting',before!==after,{before,after});
+ H=await hits();c=mid(H[5]);await p.mouse.click(c[0],c[1]);await W();ok('settings: click BACK returns to title',await scr()==='title',{});
+ await W(300);H=await hits();c=mid(H[0]);await p.mouse.click(c[0],c[1]);await W(300);ok('click BRAWL opens fighter select',await scr()==='select',{});
+ H=await hits();c=mid(H[1]);await p.mouse.move(c[0],c[1]);await W(400);m=await M();ok('select: hover a fighter moves the cursor',m.cur===1&&m.row===0,m);
+ H=await hits();c=mid(H[1]);await p.mouse.click(c[0],c[1]);await W(300);m=await M();ok('select: click picks that fighter',m.pick==='rush',m);
+ H=await hits();const opt=H.slice(9,12);const bots0=await p.evaluate(()=>FF.settings.bots);
+ c=mid(opt[1]);await p.mouse.click(c[0],c[1]);await W();const bots1=await p.evaluate(()=>FF.settings.bots);m=await M();
+ ok('select: click BOTS changes the count',bots1!==bots0&&m.row===1&&m.cfg===1,{bots0,bots1,m});
+ H=await hits();c=mid(H[H.length-1]);await p.mouse.click(c[0],c[1]);await W(400);ok('select: click the FIGHT banner starts the fight',await scr()==='play',{});
+ await p.keyboard.down('Escape');await W(120);await p.keyboard.up('Escape');await W(200);ok('Esc pauses',await scr()==='pause',{});
+ H=await hits();c=mid(H[2]);await p.mouse.move(c[0],c[1]);await W();m=await M();ok('pause: hover highlights QUIT',m.pauseI===2,m);
+ c=mid(H[0]);await p.mouse.click(c[0],c[1]);await W(300);ok('pause: click RESUME goes back to the fight',await scr()==='play',{});
+ await p.keyboard.down('Escape');await W(120);await p.keyboard.up('Escape');await W(200);H=await hits();c=mid(H[2]);await p.mouse.click(c[0],c[1]);await W(300);ok('pause: click QUIT goes to title',await scr()==='title',{});
+ await p.keyboard.press('ArrowDown');await W(200);m=await M();ok('keys still drive the menu after the mouse',m.menuI!==undefined,m);
+ await p.screenshot({path:require('path').resolve(__dirname,'../proof/o-title-mouse.png')});
+ await p.evaluate(()=>{FF.start({players:2,bots:0,seed:4,p1:'ass',p2:'rush'});FF.run(150);});for(const key of ['ControlLeft','KeyE']){await p.evaluate(()=>{const S=FF.state;S.F[0].st='idle';S.F[0].mv=null;});
+   await p.keyboard.down(key);await W(60);await p.keyboard.up(key);const mv=await p.evaluate(()=>{const f=FF.state.F[0];return f.mv&&FF.MOVES[f.mv].cls;});ok('real key '+key+' = heavy',mv==='heavy',{mv});await W(700);}
+ ok('no page errors',errs.length===0,errs.slice(0,3));
+ console.log(res.filter(Boolean).length+'/'+res.length+' passed');await b.close();})();

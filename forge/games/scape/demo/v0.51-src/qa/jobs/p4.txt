@@ -1,0 +1,15 @@
+#### start
+await S.jumpT('Ep 4 · The cracks'); await wait(800);
+#### haven
+L('gate', await walk(919,2905,{r:8,max:12000}), await st()); await drain(); L(await walk(919,2795,{r:4,max:12000})); await hold('ArrowUp',1200); await wait(900);
+for (const [n,x,y] of [['sitter',146,316],['sweeper',362,296],['vendor',518,340]]) { L(n, await walk(x,y,{r:3,max:25000}), await E('JSON.stringify(havenNear()&&havenNear().n&&havenNear().n.id)')); await press('Enter',400); await wait(300); await drain(); await wait(1200); await drain(); }
+await wait(1500); await drain(); L(await st(), await E('JSON.stringify(e37())'), await E('CAT.x|0')); await S.snap('/tmp/beatshots/f3.json'); L(S.T(), errs.join('|'));
+#### f4
+
+for (let k=0;k<9 && +(await E('e37().koi'))<3;k++) { const F=JSON.parse(await E('JSON.stringify(e37().fish)')); const j=F.findIndex(q=>!q); await walk([290,358,320][j],[340,335,292][j],{r:5,max:9000}); L('near',await E('(()=>{const q=interactNear();return q&&q.label})()')); await press('Enter',300); await walk(384,370,{r:5,max:9000}); await press('Enter',300); await drain(); L(await E('e37().koi')); }
+if (+(await E('e37().koi'))<3) L('STOPPED: koi missing');
+await walk(622,336,{r:6,max:15000}); await hold('ArrowRight',900); await wait(700); L(await st());
+await walk(1720,2500,{r:8,max:25000}); await walk(1731,2388,{r:6,max:12000}); await walk(1625,2380,{r:6,max:12000}); await walk(1690,2358,{r:6,max:12000}); L(await st()); await press('Enter',400); await drain(); await wait(400); await drain(); L(await st()); await S.snap('/tmp/beatshots/f4z.json'); L(S.T(), errs.join('|'));
+#### y1
+   L('to gate', await walk(919,2830,{r:6,max:60000}), await st());
+L(await walk(900,2912,{r:6,max:15000,until:'!!cut'})); await wait(1700); await shot('y-f0.jpg'); await wait(700); await shot('y-f1.jpg'); await wait(700); await shot('y-f2.jpg'); await wait(1700); await shot('y-f3.jpg'); await wait(1500); await drain(); await wait(500); await drain(); L(await st(), await E('e37().done4')); await S.snap('/tmp/beatshots/s5z.json'); L(S.T(), errs.join('|'));

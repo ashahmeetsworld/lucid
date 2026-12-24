@@ -1,0 +1,26 @@
+// Real keys only: walks in from outside, clears the room, reaches the way out. node bot2.js out.html [clipdir] [seed-label]
+const {chromium} = require('playwright'), fs = require('fs'); const [,, F, CLIP] = process.argv; const K = {up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD'};
+(async () => { const b = await chromium.launch(), p = await b.newPage({viewport: {width: 1280, height: 720}}), E = []; p.on('pageerror', e => E.push(e.message));
+  await p.goto('file://' + F, {waitUntil: 'load'}); await p.waitForTimeout(700); let n = 0;
+  if (CLIP) { fs.mkdirSync(CLIP, {recursive: true}); const c = await p.context().newCDPSession(p); c.on('Page.screencastFrame', async f => { fs.writeFileSync(`${CLIP}/${String(n++).padStart(5, '0')}_${Math.round(f.metadata.timestamp * 1000)}.jpg`, Buffer.from(f.data, 'base64')); c.send('Page.screencastFrameAck', {sessionId: f.sessionId}).catch(() => {}); }); await c.send('Page.startScreencast', {format: 'jpeg', quality: 88, everyNthFrame: 2}); }
+  const held = new Set(), dir = async (dx, dy) => { const w = new Set(); if (dx > .35) w.add('right'); if (dx < -.35) w.add('left'); if (dy > .35) w.add('down'); if (dy < -.35) w.add('up'); for (const k of [...held]) if (!w.has(k)) { await p.keyboard.up(K[k]); held.delete(k); } for (const k of w) if (!held.has(k)) { await p.keyboard.down(K[k]); held.add(k); } };
+  const t0 = Date.now(); let atk = 0, dod = 0, s, stuck = 0, lp = [0, 0], maxStuck = 0, faces = 0, offT = 0; const path = [[404, 380], [420, 346], [444, 308], [462, 274], [470, 240], [471, 200], [471, 110]];
+  while (Date.now() - t0 < 170000) { s = await p.evaluate(() => ({ent: window.__entOn, m: mode, x: BOY.x, y: BOY.y, hp: BOY.hearts, r: units[1] && [units[1].x, units[1].y, units[1].down, units[1].hearts], pl: D2.plant, ex: D3.exitOpen, st: D3.s.step, t: D3.t, d: BOY.dodge, S: spirits.filter(s => s.state !== 'calm').map(s => ({k: s.kind, x: s.x, y: s.y, w: s.state === 'windup' ? s.t : -1, g: s.gs, gt: s.gt, st: s.state, on: onScreen(s)}))}));
+    if (s.m === 'over') break; const moved = Math.hypot(s.x - lp[0], s.y - lp[1]); lp = [s.x, s.y]; if (held.size && moved < .2 && s.m === 'play') { stuck++; maxStuck = Math.max(maxStuck, stuck); } else stuck = 0;
+    if (s.ent) { await dir(s.x > 404 ? -1 : s.x < 399 ? 1 : 0, -1); await p.waitForTimeout(40); continue; }
+    if (s.m !== 'play') { await dir(0, 0); await p.waitForTimeout(60); continue; }
+    if (s.r && s.r[2]) { await dir((s.r[0] - s.x) / 12, (s.r[1] - s.y) / 12); await p.waitForTimeout(40); continue; }
+    for (const q of s.S) if (q.w > 0) { faces++; if (!q.on) offT++; }
+    const D = q => Math.hypot(q.x - s.x, q.y - s.y), dang = s.S.find(q => (q.w > 0 && q.w < .3 && D(q) < 60) || (q.g === 'tell' && q.gt < .4 && D(q) < 30));
+    if (dang && Date.now() - dod > 700) { await dir(-(dang.y - s.y) / D(dang) || 1, (dang.x - s.x) / D(dang)); await p.keyboard.press('ShiftLeft'); dod = Date.now(); await p.waitForTimeout(60); continue; }
+    const T = s.S.sort((a, c) => D(a) - D(c))[0];
+    if (!T) { let g = s.ex ? path.find(q => q[1] < s.y - 5) || path[6] : s.pl ? [s.pl.x - 18, s.pl.y] : [420, 346]; if (Math.hypot(g[0] - s.x, g[1] - s.y) < 5) await dir(0, 0); else await dir((g[0] - s.x) / 6, (g[1] - s.y) / 6); await p.waitForTimeout(40); continue; }
+    if (stuck > 12) { await dir(Math.random() - .5 > 0 ? 1 : -1, Math.random() - .5 > 0 ? 1 : -1); await p.waitForTimeout(250); continue; }
+    if (D(T) > 19) { const far = s.pl && Math.hypot(T.x - s.pl.x, T.y - s.pl.y) > 90; const g = far ? [s.pl.x + (T.x > s.pl.x ? 20 : -20), s.pl.y + 2] : [T.x, T.y]; if (Math.hypot(g[0] - s.x, g[1] - s.y) < 6) await dir(0, 0); else await dir((g[0] - s.x) / Math.hypot(g[0] - s.x, g[1] - s.y), (g[1] - s.y) / Math.hypot(g[0] - s.x, g[1] - s.y)); }
+    else { await dir((T.x - s.x) / (D(T) || 1), (T.y - s.y) / (D(T) || 1)); await p.waitForTimeout(25); await dir(0, 0); if (Date.now() - atk > 210) { await p.keyboard.press('Space'); atk = Date.now(); } }
+    await p.waitForTimeout(35); }
+  await dir(0, 0); const R = await p.evaluate(() => { const L = D2.log, g = []; for (const k of ['masks', 'hollow', 'gathering', 'breath']) { const a = L.filter(q => q[0] === 'sound' && q[1] === k), c = L.filter(q => q[0] === 'ring' && q[1] === k); if (a.length && c.length) { const r = c[c.length - 1], w = a.filter(q => q[2] < r[2]).map(q => r[2] - q[2]); g.push([k, Math.min(...w.filter(v => v > .3)).toFixed(2)]); } }
+    // can every open spot be walked to? any pockets you could be stuck in
+    const seen = new Set(), Q = [[400, 440]]; D3.room = D2ROOM; while (Q.length) { const [x, y] = Q.pop(), k = x + ',' + y; if (seen.has(k) || !d3Walkable(x, y)) continue; seen.add(k); Q.push([x + 2, y], [x - 2, y], [x, y + 2], [x, y - 2]); } let open = 0; for (let y = 90; y < 480; y += 2) for (let x = 170; x < 610; x += 2) if (d3Walkable(x, y)) open++;
+    return {mode, t: Math.round(D3.t), step: D3.s.step, hurt: D3.hurtN, cleared: D3.cleared, stat: D2.stat, ringAfterSound: g, reach: seen.size + '/' + open, exitReach: [...seen].some(k => +k.split(',')[1] < 130)}; });
+  console.log(JSON.stringify({...R, end: s.m, maxStuck, faces, offT, at: [s.x | 0, s.y | 0], frames: n}), 'errors', E.slice(0, 4)); await p.screenshot({path: '/tmp/h/end.png'}); await b.close(); })();

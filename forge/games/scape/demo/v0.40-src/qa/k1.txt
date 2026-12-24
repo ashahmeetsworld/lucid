@@ -1,0 +1,3 @@
+await S.res('/tmp/r5/road.json'); await E('S17().r5.bad={r1:1};S17().r5.post=1;hearts=8;r4().ff=8;tele40("road",2650,276,3);snapCam();0'); await wait(500);
+await walk(2760,276,{r:8,max:12000,until:'!!PK22.cur'}); await wait(1500); await shot('j0'); await wait(900); await shot('j1'); L('fight',await S.fight(50)); await wait(1200); L(await E('JSON.stringify(S17().r5.bad)')); L(await walk(2940,280,{r:5,max:15000})); await shot('j2'); 
+return errs;

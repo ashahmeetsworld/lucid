@@ -1,0 +1,2 @@
+const mv=async(n,x,y)=>{ L(n, await walk(x,y,{r:14,max:22000,onConvo:'stop'}), await S.st0()); };
+await S.res('/tmp/r6/sv_l1.json'); await mv('out s gate',4461,1690); await mv('back',4470,1520); await mv('east',5300,1010); await shot('d_e'); await mv('north',4480,560); await shot('d_n'); S.err();

@@ -1,0 +1,112 @@
+{
+ "mine": [
+  {
+   "piece": 0,
+   "list": [
+    "Hearing · the mine, from the entrance (test, 6.2/10)",
+    "heaSrc"
+   ],
+   "room": "r1"
+  },
+  {
+   "piece": 6,
+   "list": [
+    "Hearing · the broken crossing: the Ranger's Q (test, 6/10)",
+    "heaSrc",
+    "plant"
+   ],
+   "room": "plant",
+   "jump": [
+    "ep13e",
+    "Ep 13 · The broken crossing",
+    "Ep 13 · The sealed mine",
+    "Ep 13 · The sealed mine"
+   ]
+  },
+  {
+   "piece": 1,
+   "list": [
+    "Hearing · mini-boss: the great bell (test, 6.5/10)",
+    "heaSrc",
+    "bell"
+   ],
+   "room": "bell",
+   "jump": [
+    "ep13c",
+    "Ep 13 · The great bell",
+    "Ep 13 · The broken crossing",
+    "Ep 13 · The sealed mine"
+   ]
+  },
+  {
+   "piece": 3,
+   "list": [
+    "Hearing · boss: the hanging one (test, 6.5/10)",
+    "heaSrc",
+    "boss"
+   ],
+   "room": "boss",
+   "jump": [
+    "ep13d",
+    "Ep 13 · The hanging one",
+    "Ep 13 · The great bell",
+    "Ep 13 · The sealed mine"
+   ]
+  }
+ ],
+ "shrine": [
+  {
+   "piece": 0,
+   "list": [
+    "Smell · the shrine, from the entrance (test, 6/10)",
+    "smlSrc"
+   ],
+   "room": "r1"
+  },
+  {
+   "piece": 2,
+   "list": [
+    "Smell · mini-boss: the thunderhead (test, 6.5/10)",
+    "smlSrc",
+    "thunder"
+   ],
+   "room": "thunder",
+   "jump": [
+    "ep17d",
+    "Ep 17 · The thunderhead",
+    "Ep 17 · The shrine",
+    "Ep 17 · The shrine"
+   ]
+  },
+  {
+   "piece": 4,
+   "list": [
+    "Smell · meeting the witch (test, 5.5/10)",
+    "smlSrc",
+    "witch"
+   ],
+   "room": "witch",
+   "jump": [
+    "ep17e",
+    "Ep 17 · Meeting the witch",
+    "Ep 17 · The thunderhead",
+    "Ep 17 · The shrine"
+   ]
+  },
+  {
+   "piece": 5,
+   "list": [
+    "Smell · boss: the skeleton king (test, 5.5/10)",
+    "smlSrc",
+    "king"
+   ],
+   "room": "king",
+   "jump": [
+    "ep17f",
+    "Ep 17 · The skeleton king",
+    "Ep 17 · Meeting the witch",
+    "Ep 17 · The shrine"
+   ]
+  }
+ ]
+}

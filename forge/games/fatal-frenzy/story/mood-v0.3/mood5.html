@@ -1,0 +1,94 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1280" height="720"></canvas>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'A';
+let s=({A:5,B:13,C:29})[V];function R(){s=(s*16807)%2147483647;return (s-1)/2147483646}
+const rr=(a,b)=>a+R()*(b-a);
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1280,H=720;
+function path(p){x.beginPath();x.moveTo(p[0][0],p[0][1]);for(const q of p)x.lineTo(q[0],q[1]);x.closePath();}
+const AB={A:0.74,B:0.80,C:0.60}[V]*H;           // top of the abyss glow
+// psychedelic hue field: cyan/blue dominant, swirling into magenta and yellow
+function hue(px,py){const n=Math.sin(px*0.006+py*0.011)+Math.sin(px*0.013-py*0.007+2)+0.6*Math.sin((px+py)*0.02);
+  const hs=[190,200,210,280,320,55,175,230];return hs[Math.floor(((n+2.6)/5.2)*hs.length+8)%hs.length]+n*8;}
+function flowAng(px,py){return Math.sin(px*0.004)*1.8+Math.cos(py*0.009)*1.4+Math.sin((px-py)*0.003)*1.2;}
+// sky: deep indigo to black, with coloured bloom near the abyss
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04030c');g.addColorStop(AB/H*0.55,'#0a0a2a');g.addColorStop(AB/H,'#2a3aa8');g.addColorStop(1,'#1a1a60');
+x.fillStyle=g;x.fillRect(0,0,W,H);
+// coloured up-bloom across the sky base
+x.save();x.globalCompositeOperation='lighter';x.filter='blur(60px)';
+for(let i=0;i<22;i++){const px=rr(0,W);x.fillStyle=`hsla(${hue(px,AB)},100%,58%,0.55)`;x.beginPath();x.ellipse(px,AB-rr(0,120),rr(90,220),rr(160,330),0,0,6.3);x.fill();}
+x.restore();
+// brush-stroke colour clouds in the lower sky (painted, swirling)
+x.save();x.globalAlpha=0.5;for(let i=0;i<900;i++){let px=rr(-40,W+40),py=rr(AB-H*0.42,AB);const t=(AB-py)/(H*0.42);x.strokeStyle=`hsla(${hue(px,py)},100%,${60-t*25}%,${0.5*(1-t)})`;x.lineWidth=rr(4,12);x.lineCap='round';x.beginPath();x.moveTo(px,py);for(let k=0;k<3;k++){const a=flowAng(px,py)*0.5;px+=Math.cos(a)*rr(12,26);py+=Math.sin(a)*rr(2,6);x.lineTo(px,py);}x.stroke();}x.restore();
+// the abyss: brush strokes following a swirling flow
+function abyss(top,bottom,count,flare){
+  // base wash
+  for(let i=0;i<count;i++){let px=rr(-40,W+40),py=rr(top-20,bottom);const len=rr(14,60),w=rr(3,10);
+    const h=hue(px,py),l=rr(45,75)+(py>top+40?10:0);x.strokeStyle=`hsla(${h},100%,${l}%,${rr(0.5,0.9)})`;x.lineWidth=w;x.lineCap='round';
+    x.beginPath();x.moveTo(px,py);for(let k=0;k<4;k++){const a=flowAng(px,py);px+=Math.cos(a)*len/4;py+=Math.sin(a)*len/8;x.lineTo(px,py);}x.stroke();}
+  // dark ink veins through it (the shadow inside the psychedelic)
+  for(let i=0;i<count*0.08;i++){let px=rr(0,W),py=rr(top,bottom);x.strokeStyle=`rgba(3,2,12,${rr(0.6,0.95)})`;x.lineWidth=rr(4,14);x.beginPath();x.moveTo(px,py);
+    for(let k=0;k<5;k++){const a=flowAng(px,py)+0.4;px+=Math.cos(a)*rr(10,30);py+=Math.sin(a)*rr(4,10);x.lineTo(px,py);}x.stroke();}
+  // hot spots
+  x.save();x.globalCompositeOperation='lighter';x.filter='blur(14px)';for(let i=0;i<10;i++){x.fillStyle=`hsla(${rr(40,60)},100%,85%,0.45)`;x.beginPath();x.ellipse(rr(0,W),rr(top+20,bottom),rr(30,90),rr(10,30),0,0,6.3);x.fill();}x.restore();
+  // flares licking upward between towers
+  x.save();x.filter='blur(3px)';for(let i=0;i<flare*0.35;i++){let px=rr(0,W),py=top+rr(0,30);const h=hue(px,py);x.lineCap='round';
+    for(let k=0;k<rr(6,16);k++){const nx=px+rr(-14,14),ny=py-rr(12,30);x.strokeStyle=`hsla(${h+k*6},100%,${60+k}%,${0.7-k*0.04})`;x.lineWidth=Math.max(3,18-k*1.5);x.beginPath();x.moveTo(px,py);x.quadraticCurveTo((px+nx)/2+rr(-10,10),(py+ny)/2,nx,ny);x.stroke();px=nx;py=ny;}}x.restore();
+  // jagged lip where the city floor breaks
+  const lip=[];for(let X=-10;X<=W+10;X+=rr(10,26))lip.push([X,top+rr(-14,10)]);
+  x.fillStyle='rgba(3,2,10,0.0)';
+  return lip;
+}
+// deco tower silhouettes, black, uplit by the abyss colour
+function tower(tx,tw,top,depth){
+  const k=depth; const base=AB+40;
+  const C=`rgb(${2+k*14|0},${2+k*10|0},${8+k*30|0})`;
+  const steps=[[0.55,top-rr(40,110)],[0.32,top-rr(15,45)],[0.12,top-rr(0,16)],[0,top]];
+  for(const [inset,ty] of steps){x.fillStyle=C;x.fillRect(tx+tw*inset*0.5,ty,tw*(1-inset),base-ty);}
+  x.beginPath();x.moveTo(tx+tw/2-3,steps[0][1]);x.lineTo(tx+tw/2,steps[0][1]-rr(25,80));x.lineTo(tx+tw/2+3,steps[0][1]);x.fill();
+  // uplight on ribs and edges, coloured by the abyss below
+  const h=hue(tx+tw/2,AB);
+  for(let rx=tx;rx<tx+tw;rx+=rr(9,16)){let rg=x.createLinearGradient(0,base,0,base-rr(140,320));rg.addColorStop(0,`hsla(${h},100%,65%,${0.8-k*0.3})`);rg.addColorStop(1,`hsla(${h},100%,50%,0)`);x.fillStyle=rg;x.fillRect(rx,top,2,base-top);}
+  let eg=x.createLinearGradient(0,base,0,top);eg.addColorStop(0,`hsla(${h},100%,70%,0.9)`);eg.addColorStop(0.5,`hsla(${h},100%,50%,0)`);x.fillStyle=eg;x.fillRect(tx,top,2,base-top);x.fillRect(tx+tw-2,top,2,base-top);
+  // few amber windows high up
+  for(let i=0;i<tw*(base-top)/1500;i++){x.fillStyle=`rgba(255,${rr(150,200)|0},90,${R()<0.3?0.8:0.3})`;x.fillRect(tx+4+Math.floor(rr(0,(tw-8)/7))*7,rr(top+8,base-60),3,4);}
+  if(R()<0.4){x.fillStyle='rgba(255,40,60,0.9)';x.fillRect(tx+tw/2-1.5,steps[0][1]-rr(10,30),3,3);}
+}
+function towers(depth,n,wmin,wmax,tmin,tmax,skip){for(let i=0;i<n;i++){const tw=rr(wmin,wmax),tx=rr(-60,W),t=rr(tmin,tmax);if(skip&&skip(tx,tw))continue;tower(tx,tw,t,depth);}
+  // haze of the abyss colour between layers
+  x.save();x.globalCompositeOperation='lighter';let hg=x.createLinearGradient(0,AB-260,0,AB+20);hg.addColorStop(0,'rgba(0,0,0,0)');hg.addColorStop(1,`rgba(80,90,255,${0.10+depth*0.12})`);x.fillStyle=hg;x.fillRect(0,AB-260,W,280);x.restore();}
+function fighter(fx,fy,sc,emb){
+  const F=[[0,-46],[3,-49],[6,-46],[6,-40],[10,-37],[13,-28],[11,-20],[9,-26],[9,-14],[16,-4],[20,0],[12,-2],[7,-10],[5,-2],[6,0],[1,0],[2,-12],[-2,-6],[-8,-1],[-4,-10],[-2,-24],[-6,-20],[-5,-30],[-3,-38],[-1,-41]];
+  const pts=F.map(([a,b])=>[fx+a*sc,fy+b*sc]);
+  x.save();x.filter='blur(3px)';path(pts);x.fillStyle='rgba(120,220,255,1)';x.fill();x.filter='none';path(pts);x.fillStyle='#e8fbff';x.fill();x.translate(-2,-4);path(pts);x.fillStyle='#020108';x.fill();x.restore();
+  x.fillStyle=emb;x.fillRect(fx+1.5*sc,fy-45*sc,4*sc,1.4*sc);x.fillRect(fx+5*sc,fy-31*sc,1.4*sc,8*sc);
+}
+if(V=='A'){
+  towers(0.9,24,40,90,H*0.22,H*0.5);towers(0.5,12,70,140,H*0.1,H*0.35);
+  abyss(AB,H+10,2600,40);
+  towers(0.0,6,150,240,-60,H*0.15,(tx,tw)=>tx+tw>W*0.27&&tx<W*0.73);
+  const by=H*0.56;x.fillStyle='#020108';x.fillRect(W*0.18,by,W*0.64,12);x.fillStyle='rgba(140,230,255,1)';x.fillRect(W*0.18,by+12,W*0.64,3);
+  for(let bx=W*0.18;bx<W*0.82;bx+=24){x.fillStyle='#020108';x.fillRect(bx,by-24,3,24);}x.fillRect(W*0.18,by-24,W*0.64,3);
+  fighter(W*0.5,by,2.4,'rgb(255,70,150)');
+}else if(V=='B'){
+  towers(1.0,36,20,50,H*0.35,H*0.62);towers(0.7,22,35,80,H*0.2,H*0.5);towers(0.4,12,60,120,H*0.05,H*0.35);
+  abyss(AB,H+10,1800,30);
+  towers(0.0,4,170,260,-80,H*0.05,(tx,tw)=>tx+tw>W*0.25&&tx<W*0.8);
+  const ly=H*0.42;x.fillStyle='#020108';x.fillRect(0,ly,W*0.3,H-ly);x.fillStyle='rgba(140,230,255,0.9)';x.fillRect(0,ly,W*0.3,3);
+  let eg=x.createLinearGradient(0,H,0,ly);eg.addColorStop(0,'rgba(255,80,200,0.9)');eg.addColorStop(1,'rgba(80,200,255,0.2)');x.fillStyle=eg;x.fillRect(W*0.3-3,ly,3,H-ly);
+  fighter(W*0.15,ly,3.0,'rgb(255,210,40)');
+}else{
+  towers(0.8,24,30,70,H*0.08,H*0.32);towers(0.3,10,70,150,-40,H*0.2);
+  abyss(AB,H+10,3400,60);
+  // jutting slab, silhouette against the glow
+  x.save();x.translate(W*0.58,H*0.74);x.rotate(-0.06);x.fillStyle='#020108';
+  x.beginPath();x.moveTo(-420,0);x.lineTo(160,-6);x.lineTo(190,18);x.lineTo(120,60);x.lineTo(-420,70);x.fill();
+  x.fillStyle='rgba(160,240,255,1)';x.fillRect(-420,-2,580,3);
+  for(let k=0;k<6;k++){x.fillStyle='#020108';x.fillRect(-300+k*60,60,4,rr(20,50));}
+  fighter(20,0,3.8,'rgb(60,255,170)');x.restore();
+}
+// motes, a little rain, vignette
+x.save();x.globalCompositeOperation='lighter';for(let i=0;i<200;i++){x.fillStyle=`hsla(${rr(0,360)},100%,80%,${rr(0.3,0.9)})`;const z=rr(1.5,3.5);x.fillRect(rr(0,W),rr(H*0.3,H),z,z);}x.restore();
+x.strokeStyle='rgba(220,230,255,0.10)';x.lineWidth=1.2;for(let i=0;i<110;i++){const a=rr(0,W),b=rr(0,H*0.8),l=rr(12,24);x.beginPath();x.moveTo(a,b);x.lineTo(a-l*0.2,b+l);x.stroke();}
+let vg=x.createRadialGradient(W/2,H*0.6,H*0.35,W/2,H*0.6,H*1.05);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.7)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+document.title='done';
+</script></body></html>

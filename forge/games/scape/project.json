@@ -1,0 +1,502 @@
+{
+  "schema": "lucid-guide/0.1",
+  "dataVersion": "v0.12",
+  "updated": "2026-12-05",
+  "tags": {
+    "his": "His words, kept as said",
+    "draft": "A first move to react to",
+    "open": "Only he can answer"
+  },
+  "game": {
+    "ticket": "L—001",
+    "name": "Scape",
+    "line": "Pixel adventure · rogue-like + JRPG",
+    "deck": {
+      "url": "https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD",
+      "version": "v1.8"
+    },
+    "status": "forge/status/scape.md",
+    "roadmapDrop": "Apr 2027 = First dive, a free browser demo (his words 3 Dec 2026: \"yeh i guess\")"
+  },
+  "path": {
+    "current": "brief",
+    "gateRule": "Never start a stage until the one before has passed. Every stage ends with a playtest.",
+    "stages": [
+      {
+        "id": "brief",
+        "name": "Brief",
+        "built": "The game on one page: design goals, core loop, the one mechanic, what's cut.",
+        "gate": "He says \"yes, that's the game\".",
+        "status": "in progress",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "toy",
+        "name": "Toy",
+        "built": "Grey boxes, one mechanic, one screen. No art.",
+        "gate": "Someone plays it twice without being asked.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "first-playable",
+        "name": "First playable",
+        "built": "The core loop end to end, placeholder art.",
+        "gate": "A 5-minute session with a start and an end.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "vertical-slice",
+        "name": "Vertical slice",
+        "built": "One small piece at final quality: art, sound, feel.",
+        "gate": "It looks and feels like the real game for 10 minutes.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "mvp",
+        "name": "MVP",
+        "built": "The smallest version worth putting in front of the public.",
+        "gate": "Strangers play it and come back.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "alpha",
+        "name": "Alpha",
+        "built": "All features in.",
+        "gate": "Set later.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "beta",
+        "name": "Beta",
+        "built": "All content in, bugs down.",
+        "gate": "Set later.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      },
+      {
+        "id": "launch",
+        "name": "Launch",
+        "built": "Ship.",
+        "gate": "Set later.",
+        "status": "not started",
+        "target": null,
+        "light": null,
+        "proof": []
+      }
+    ]
+  },
+  "brief": {
+    "oneLine": {
+      "text": "A pixel adventure across the havens, the outlands and the dungeons below, with a party at your side.",
+      "tag": "his"
+    },
+    "feeling": {
+      "text": "All three, one per depth: warm by the fire in the haven · the itch to dive again in the dungeon · wonder at the bottom.",
+      "tag": "his",
+      "note": "His answer \"all of them?\" (3 Dec 2026); the one-per-depth layout is the draft he confirmed with \"i already answered this\"."
+    },
+    "facts": [
+      {
+        "text": "Solo. Host-your-own server later.",
+        "tag": "his"
+      },
+      {
+        "text": "PC. Browser first, if it holds up.",
+        "tag": "his"
+      },
+      {
+        "text": "Real-time hack and slash, seen from above.",
+        "tag": "his"
+      },
+      {
+        "text": "The heart is the party: a JRPG-style crew.",
+        "tag": "his"
+      },
+      {
+        "text": "Rogue-like + JRPG, in one game.",
+        "tag": "his"
+      },
+      {
+        "text": "Havens: people, shops, story. Outlands: explore and scavenge. Dungeons: dive, fight, return.",
+        "tag": "his"
+      },
+      {
+        "text": "The deeper you go, the weirder it gets.",
+        "tag": "his"
+      }
+    ],
+    "designGoals": [
+      {
+        "text": "Learn the swing in one minute.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "Every fight is a party fight.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "Falling costs seconds, not minutes.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "Warm up top, wild below.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "The deeper, the weirder: each depth bends one rule.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      },
+      {
+        "text": "Runs smooth in a browser with the party on screen.",
+        "tag": "his",
+        "note": "He chose all six, 3 Dec 2026"
+      }
+    ],
+    "coreLoop": {
+      "tag": "draft",
+      "lap": [
+        "Explore",
+        "Fight",
+        "Loot",
+        "Grow",
+        "Open up"
+      ],
+      "minute": null,
+      "hour": null
+    },
+    "oneMechanic": {
+      "text": "Pass the swing: mid-combo, tap and a friend finishes the combo from where they stand.",
+      "tag": "his",
+      "note": "His pick (A) from three drafts, 3 Dec 2026. Builder spec comes in deck v1.7."
+    },
+    "cut": [],
+    "openQuestions": [
+      {
+        "group": "Play",
+        "q": "Day and night clock: different things unlock at different times of day. In First dive, or later? (His idea, 5 Dec 2026, from the story thread. Draft lean: later, since First dive is one dungeon.)"
+      },
+      {
+        "group": "Story",
+        "q": "Who is the first friend, and how do they join?",
+        "owner": "story thread"
+      },
+      {
+        "group": "Party",
+        "q": "Who joins, in what order, as the story goes?"
+      },
+      {
+        "group": "World",
+        "q": "What do we call the outlands' third job? Salvage, survival, or a word only Scape has?"
+      },
+      {
+        "group": "Engine",
+        "q": "Does it run smooth in the browser? Keep the browser, or move to Unity?"
+      },
+      {
+        "group": "Story",
+        "q": "Who is the hero, and what do they want?",
+        "owner": "story thread"
+      },
+      {
+        "group": "Story",
+        "q": "Who joins the party, and why them?",
+        "owner": "story thread"
+      },
+      {
+        "group": "Story",
+        "q": "What's the city called, and who runs it?",
+        "owner": "story thread"
+      },
+      {
+        "group": "Story",
+        "q": "Where does it end?",
+        "owner": "story thread"
+      }
+    ],
+    "hero": {
+      "text": "\"doesnt necessarily have to be a kid but i do imagine young, and the idea of someone being below is strong. i think we gotta flesh out the story and characters\"",
+      "tag": "his",
+      "date": "2026-12-03"
+    },
+    "party": {
+      "text": "\"the party to me starts with the main character and accumulates throughout the story. in a similar fashion to JRPG they all follow each other around in a line, when you enter the dungeon...then im not sure how it works there. tricky.\"",
+      "tag": "his",
+      "date": "2026-12-03",
+      "dungeon": {
+        "text": "Pick who dives: before each dive choose the hero + 2; the rest wait by the fire. Below, the team walks in a line and fans out to fight.",
+        "tag": "his",
+        "note": "His pick B, 3 Dec 2026"
+      }
+    },
+    "limits": [
+      {
+        "text": "\"dont worry about my hourly allocation just yet.\"",
+        "tag": "his"
+      },
+      {
+        "text": "\"all the sprites will be drawn by you but i will provide references and we will do variations.\"",
+        "tag": "his"
+      },
+      {
+        "text": "\"free stand in music for now.\"",
+        "tag": "his"
+      },
+      {
+        "text": "Money: \"free until april. we can work this out more once its being developed\"",
+        "tag": "his"
+      }
+    ],
+    "gap": {
+      "text": "A warm party game with real bite: cosy up top, hard below.",
+      "tag": "his",
+      "note": "His pick A, 3 Dec 2026"
+    },
+    "strengths": {
+      "text": "Art direction, world feel, AI-assisted building (from the playbook).",
+      "tag": "draft"
+    },
+    "story": [
+      {
+        "text": "\"i feel like there is a jungian theme behind all of this. i think the someone in the dream makes most sense, and in a way its their shadow self. i think thats also this danterian passage idea here.\"",
+        "tag": "his",
+        "topic": "Who is below",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "\"i dont wanna quite decide when the first characer is met. i really think i wanna make the story and character development a real almost projecti n its own like its truly crucial to the game so it needs really thorough work\"",
+        "tag": "his",
+        "topic": "First friend / story work",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "\"lands around the havens are become less and less habitable. or likee...more dangerous...havens become the only real safe place but the outside world is falling apart thorugh neglect type of tihng\"",
+        "tag": "his",
+        "topic": "What's wrong in the world",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "\"i feel like this could be some philsoophical themed story underlying it that might not be immediately obvious but superfans would dssect and realise. i think theres this level of like the mind creates reality theme. \\\"scape\\\" is this play on \\\"landscape\\\" and \\\"mindscape\\\" like this enviromment.\"",
+        "tag": "his",
+        "topic": "Theme / what Scape means",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "\"\\\"dreamscape\\\" is another scape. its this use of the word scape that carries the meaning\"",
+        "tag": "his",
+        "topic": "What Scape means",
+        "date": "2026-12-03"
+      },
+      {
+        "text": "\"i nterms of the IP of Scape. bc again, if thats not clear to you, the engine for Lucid is the IP, and we're using games as a starting point to build characters worlds and stories for this IP.\"",
+        "tag": "his",
+        "topic": "What the story is for (IP)",
+        "date": "2026-12-05"
+      },
+      {
+        "text": "Tone touchstones: three works he named, kept in the story bible section 00. Internal only.",
+        "tag": "his",
+        "topic": "Tone",
+        "date": "2026-12-05"
+      },
+      {
+        "text": "\"the theme of scape is about the journey into the subconscious to find yourself and reshape the reality of the world you live in.\" Full round 1 answers (5 Dec) in the story bible v0.5.",
+        "tag": "his",
+        "topic": "Theme",
+        "date": "2026-12-05"
+      }
+    ],
+    "storyBible": {
+      "path": "forge/games/scape/story/story-bible-v0.12.md",
+      "version": "v0.11",
+      "room": "1 · The spine",
+      "note": "Story runs as its own project in the story thread (his words 3 Dec 2026)."
+    }
+  },
+  "scope": {
+    "rule": "If you could cut a feature and still technically ship the game, it isn't part of the MVP. Cut the content, keep the rules.",
+    "mvp": [
+      {
+        "t": "1 warm haven room",
+        "why": "Rest and pick who dives. The warm feeling."
+      },
+      {
+        "t": "1 shallow dungeon, fresh layout each dive",
+        "why": "The rogue-like rule."
+      },
+      {
+        "t": "Hero + 1 friend",
+        "why": "Enough to test Pass the swing."
+      },
+      {
+        "t": "3 spirits (soot crowd, mask, lantern), 1 boss",
+        "why": "Each asks for a different swing."
+      },
+      {
+        "t": "Two-second retry",
+        "why": "Design goal 3."
+      },
+      {
+        "t": "\"Join the list\" ending",
+        "why": "The point of a free demo."
+      },
+      {
+        "t": "Hero drawn as a boy",
+        "why": "His story call (5 Dec 2026): three chapters, boy, teen, young man. Draft: First dive sits in chapter 1."
+      }
+    ],
+    "later": [
+      {
+        "t": "Outlands and scavenging",
+        "why": "Big. The fight has to be fun first."
+      },
+      {
+        "t": "More havens, deeper depths",
+        "why": "Content, not rules."
+      },
+      {
+        "t": "Hero + 2 dive team, more friends",
+        "why": "Needs the cast from the story thread."
+      },
+      {
+        "t": "Shops, levels, gear",
+        "why": "The grow step, after the fight works."
+      },
+      {
+        "t": "Line map and the tower",
+        "why": "Wayfinding for bigger spaces."
+      },
+      {
+        "t": "Host-your-own server, final score",
+        "why": "His words: server later; music free stand-ins for now."
+      },
+      {
+        "t": "Day and night clock, things unlock by time of day",
+        "why": "His idea (5 Dec 2026). Shapes the havens and outlands more than one dungeon. Draft: later, his call."
+      },
+      {
+        "t": "Hero sprites as teen and young man",
+        "why": "Chapters 2 and 3 of his three-chapter arc. Two more sprite sets later."
+      }
+    ],
+    "cut": [
+      {
+        "t": "The whole line dives",
+        "why": "His pick was B. Busy and heavy in a browser."
+      },
+      {
+        "t": "Friends only as call-ins",
+        "why": "The party has to be at your side."
+      },
+      {
+        "t": "Swapping who you steer",
+        "why": "About three times the fight work."
+      },
+      {
+        "t": "Spirits join the party",
+        "why": "His words (5 Dec 2026): \"they wont join the party but i do like the theme of befriending them.\""
+      }
+    ],
+    "tag": "draft (April = First dive is his yes, 3 Dec 2026)"
+  },
+  "budget": {
+    "money": {
+      "currency": "AUD",
+      "spent": 0,
+      "approved": 0,
+      "rule": "Free until April (his words, 3 Dec 2026). Any spend needs his typed OK, with the amount and what it buys.",
+      "log": []
+    },
+    "usage": {
+      "rule": "Flagship model at high effort for design calls and hard bugs. Fast model for tidy-up and repeat jobs. One job per session.",
+      "sessions": [
+        {
+          "date": "2026-11-29",
+          "model": "flagship",
+          "effort": "high",
+          "job": "Kick-off: read everything, honest read, sync shelf, interview round 1",
+          "delivered": "forge/status/scape.md, this file"
+        },
+        {
+          "date": "2026-12-03",
+          "model": "flagship",
+          "effort": "high",
+          "job": "Log round 1 answers, dungeon party options, round 2 questions · log round 2",
+          "delivered": "project.json v0.2, status entry, party-below-v0.1.png"
+        },
+        {
+          "date": "2026-12-03",
+          "model": "flagship",
+          "effort": "high",
+          "job": "Story thread: start the story bible, story round 1",
+          "delivered": "forge/games/scape/story/story-bible-v0.1.md"
+        },
+        {
+          "date": "2026-12-03",
+          "model": "flagship",
+          "effort": "high",
+          "job": "Deck v1.7: chapter 07 Build",
+          "delivered": "9 new deck pages, published"
+        }
+      ]
+    }
+  },
+  "bugs": {
+    "severity": {
+      "S1": "Crash or blocks play",
+      "S2": "Wrong but playable",
+      "S3": "Looks off",
+      "S4": "Polish"
+    },
+    "rule": "Fix S1 before anything new. Re-test the fix and the thing next to it.",
+    "list": []
+  },
+  "loops": {
+    "stack": [
+      "Maker",
+      "Reviewer",
+      "Fix (max 3 rounds)",
+      "Gate with proof"
+    ],
+    "current": {
+      "task": "Deck v1.7: chapter 07 Build (9 new pages)",
+      "step": "Sent for his notes",
+      "round": 1,
+      "proof": [
+        "https://claude.ai/artifact/DwgAo3QUMKWNANfdz7ornD",
+        "/mnt/project-files/scape/deck/v1.7-new-pages-1of3.png"
+      ]
+    },
+    "history": []
+  },
+  "next": {
+    "move": "His notes on deck v1.7, then step 4: the development path and the next three sessions.",
+    "model": "flagship",
+    "effort": "high",
+    "why": "Plan the build against April.",
+    "proof": "Stage table with dates and lights, three session plans."
+  }
+}

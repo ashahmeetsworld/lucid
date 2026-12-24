@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}});await p.goto('file:///tmp/p2/n10.html');await p.waitForFunction('window.__scape&&window.__slot',null,{timeout:60000});const E=s=>p.evaluate(s=>window.__slot.ev(s),s),w=ms=>p.waitForTimeout(ms);
+await E(`localStorage.setItem(SAVE_KEY,JUMP27.find(j=>j[1]==='Ep 1 · Day 2 · the first haven')[2]);0`);await p.reload();await p.waitForFunction('window.__scape&&window.__slot',null,{timeout:60000});await p.keyboard.press('Enter');await w(500);if(await E('TITLE'))await E('loadGame();0');await w(1200);
+const m=async(x0,y0,x1,y1)=>{await E(`scene="wild";hero.x=${x0-20};hero.y=${y0};0`);await w(300);console.log(await E(`(()=>{let o="";for(let y=${y0};y<${y1};y+=4){o+=y+" ";for(let x=${x0};x<${x1};x+=4)o+=free(x,y)?".":"#";o+="\\n";}return o})()`));};
+await m(1250,3096,1400,3176);await m(430,3470,510,3560);await b.close();})();

@@ -1,0 +1,213 @@
+{
+ "updated": "25 Dec 10:32am AEDT",
+ "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
+ "now_steps": [
+  [
+   "done",
+   "Calibration: you scored 10 moments, the reviewer was retuned (calibration v2)"
+  ],
+  [
+   "done",
+   "New rules in every brief: place first, no fake objects, ranch + Kindlewick + port benchmarks, depth, natural staging, own NPC looks"
+  ],
+  [
+   "done",
+   "All 7 lanes running since 1:25am: A valley, B mine, C cliff, D Kindlewick, E port, F depth method, G people kit"
+  ],
+  [
+   "done",
+   "Round 1 (to ~4am): fix the lowest scores first: camp wall and texture, koi pond depth, the Ranger on the cliff, the guard's own look, fireflies + the black blob, mine rails and floor, port water"
+  ],
+  [
+   "done",
+   "Checkpoint: board 2 scored by you at 3:30am, calibration v3 sent to every lane"
+  ],
+  [
+   "todo",
+   "9:00am: ten new pictures for you to score: finish, plus 'could this be a 10?'"
+  ],
+  [
+   "doing",
+   "Round 2 (~4:30-8am) \u00b7 POTENTIAL round: raise what the weakest moments could be"
+  ],
+  [
+   "todo",
+   "Round 3 (~8-10:30am) \u00b7 FINISH round: polish to match, glitch sweep, beats book pictures swapped"
+  ],
+  [
+   "todo",
+   "10:30am last ship \u00b7 10:30-11:30 one unbroken run of all of Act 1 with real keys"
+  ],
+  [
+   "todo",
+   "11:30 freeze (nothing ships after this) \u00b7 one-page 'how to play' for you and your mum"
+  ],
+  [
+   "todo",
+   "12:00pm STOP"
+  ]
+ ],
+ "done": [
+  [
+   "Dungeons: the mine: rails, floor and light",
+   "v0.53",
+   "place 7, finish 6.5, potential 9 before its fixes"
+  ],
+  [
+   "Dungeons: recorded sound and echo in the mine and the shrine",
+   "v0.54",
+   "checked with the listening tool, not scored by a reviewer"
+  ],
+  [
+   "Kindlewick eps 14-19: new travellers' room, townsfolk with their own looks, the bun cart, smooth burnt-hand street",
+   "v0.55",
+   "finish 6.8, potential 9"
+  ],
+  [
+   "Valley eps 4, 5, 8: castle wall at full height, one real hillside at the camp, a deep koi pond, the guard's own look and night",
+   "v0.56",
+   "camp 6.5, pond 7.5, guard 7, potential 9 each, before its last fixes"
+  ],
+  [
+   "Cliff country eps 9-13: the Ranger as dark glimpses on real rock, the rescue against the wall, a warmer village, the war road and great stair, broken-up ground",
+   "v0.57",
+   "finish 6, potential 8.5, before its last fixes"
+  ],
+  [
+   "Valley 1b: the caravan lake repaired (v0.56 drew it as brown stripes), koi pond second depth pass",
+   "v0.58",
+   "scores stand"
+  ],
+  [
+   "New check before every ship: every ground square compared with the last build, so nothing breaks silently",
+   "",
+   ""
+  ],
+  [
+   "Dungeons: shrine key rooms repainted as places (thunderhead, witch, barrier walk, skeleton king)",
+   "v0.59",
+   "place 7.5 / 8 / 6 / 8, finish 6.5; potential 8.5 to 9; last fixes not re-scored"
+  ],
+  [
+   "Port and ferry eps 20-21: the dog on the pier, one long supper table, port people with their own looks, deep water, the whole night crossing",
+   "v0.60",
+   "place 7 to 8, finish 5 to 7, potential about 8 (new scale), before its last fixes"
+  ],
+  [
+   "Kindlewick eps 14-19, second lift: rooms under town, tunnel to the sea, lamp field, the garden hill through the gap",
+   "v0.61",
+   "finish 6.6, potential about 7.5; last fixes not re-scored"
+  ],
+  [
+   "Dungeons: Hearing's second mini-boss: the great choir, a singing cave whose pipes and candles light as each voice comes home",
+   "v0.62",
+   "place 7.5, fight 5, finish 5 before its fixes, potential 7.5 on the new scale; fixes not re-scored"
+  ],
+  [
+   "Cliff country eps 9-13, second lift: his shadow crosses the path before you see him, firefly arrows light the fight, the village goes dark to one fire",
+   "v0.63",
+   "potential 8, finish 6 (stricter scale), before its last fixes"
+  ],
+  [
+   "Port and ferry eps 20-21, second lift: a dawn sea with a flock that flies the view back to him, his raised lamp passed ahead rock to rock, the shore lifting theirs back",
+   "v0.64",
+   "potential 7.7, finish 6 (stricter scale), before its last fixes"
+  ],
+  [
+   "Dungeons: Smell's second mini-boss, the incense keeper; and the Ranger's moment in the mine: he hears the whole hollow, and at the end it answers",
+   "v0.65",
+   "keeper: place 8, fight 5.5, finish 6, potential 8; hollow mine: place 7.5, finish 6, potential 8 (new scale); fixes after both not re-scored"
+  ],
+  [
+   "Kindlewick eps 15, 16, 18, 19, potential round: houses wake as people get home, stars in the rain pools, the one house that keeps its light, the lamp handed back",
+   "v0.66",
+   "potential 8 to 8.5, finish 6 to 7 (stricter scale); ep 18 and last changes not reviewed"
+  ],
+  [
+   "Dungeons: The walk behind the witch's barrier: the gas rolls and closes behind her, robed stone pilgrims in the pool hold up bowls that flower as she passes",
+   "v0.67",
+   "place 7, finish 6, potential 8 (new scale) before its fixes, not re-scored"
+  ],
+  [
+   "Dungeons: The mine's final boss: a hall as tall as a church, loud iron shows all of it, and one ring of daylight takes the whole place and stays",
+   "v0.69",
+   "place 7.5, fight 5.5, finish 6, potential 8 (new scale); its eight faults are fixed in the next ship"
+  ],
+  [
+   "Cliffs: the Ranger watches from the trees, the valley lookout, the last arrow lights the way up, the war road full of fireflies",
+   "v0.70",
+   "finish 7.5 to 8.5, potential 9 to 10 beside Ashah's scored pictures (eps 9, 10, 12); last fixes not re-scored"
+  ],
+  [
+   "Board 2: you scored 10 more moments; reviewer retuned (calibration v3: anchors, isometric angles, one-second read)",
+   "",
+   ""
+  ],
+  [
+   "Port and ferry eps 20-21, third lift: the boardwalk, the ship and the shed each get their own wood (your note), lanterns light outward from the supper table, dawn over the harbour, families on the rocks",
+   "v0.71",
+   "finish 8.2, potential 9.65, blind against v0.64 beside your scored pictures"
+  ],
+  [
+   "Dungeons: Every rail in the mine redrawn at the true 3/4 angle; the mine boss's mouth, eye and swallowed lights; the thunderhead room's depth and one shared style",
+   "v0.72",
+   "Ashah's own: bell 7.5 (pot 9), thunderhead 9 (pot 10), both before this; changes not re-scored"
+  ],
+  [
+   "Kindlewick eps 14, 17, 18: the travellers' lane at night with one open door, the street that wakes lamp by lamp, the lantern show, flowers up to the gap in the wall",
+   "v0.73",
+   "ep 14 and 18 finish 8.5, potential 9.5; ep 17 finish 6.5, potential 8.5; fixes after the review not re-scored"
+  ],
+  [
+   "Valley eps 4-8, lift 2: the last wishing coin, birds leaving the wall, gatehouse windows going out, five doors lighting up",
+   "v0.68",
+   "pond 6.5/7.5, guard 6/8, ep 6 5/7, ep 7 6/8, ep 8 6.5/8 before its last fixes"
+  ],
+  [
+   "Valley eps 4, 5, 8, lift 3: the camp as a street of little hill homes, the beam back on the boy, the pond square's own townsfolk and one sun",
+   "v0.74",
+   "finish/potential: pond 8.5/10, guard 8/10, camp 7/9, before its last fixes"
+  ],
+  [
+   "Port and ferry eps 20-21, fourth lift: lamps on the rocks always held, dawn travelling up the harbour, his lamp set down on the empty planks, the leaflet's shadow leaning up the sail",
+   "v0.75",
+   "finish 7.8, potential 9.4, blind against v0.71, before its last fixes"
+  ],
+  [
+   "Dungeons: The skeleton king: his breath pours from his jaw and bends round the witch's light, she burns it away, and his hall comes clean and flowers",
+   "v0.76",
+   "finish 7.5, potential 9 beside Ashah's scored pictures (old version 7 and 8 on the same sheet); six faults worked on after, not re-scored"
+  ],
+  [
+   "Cliffs: the village wakes above a sea of cloud and the goats climb out of it; the mine's breath rolls out across the clearing",
+   "v0.77",
+   "ep 11 7.5/10, ep 13 7/9 beside Ashah's scored pictures; small fixes after, not re-scored"
+  ],
+  [
+   "Cliff village, your note: doors down to a person's size so the wall towers, and goats that live there, one on a roof",
+   "v0.78",
+   "finish 7.5, potential 9; goats thinned after, not re-scored"
+  ],
+  [
+   "Valley: the castle wall at real castle scale, and the ep 6 gap made clear (your board 3 notes)",
+   "v0.80",
+   "finish/potential: wall 7/8.5, camp at dawn 7/9, gap 5/7 before it was rebuilt; not re-scored"
+  ],
+  [
+   "Dungeons: The great choir: each note lights its own stone pipe and its line across the floor, bigger fire, the health bar steps back when someone stands behind it",
+   "v0.82",
+   "finish 8, potential 9, blind against the old version (7.5 and 9) beside Ashah's scored pictures; bar fix after, not re-scored"
+  ]
+ ],
+ "next": [],
+ "also_now": [
+  [
+   "doing",
+   "Budget: about 15% of weekly usage by 12pm, so 2-3x a normal run"
+  ],
+  [
+   "doing",
+   "Every ship goes to Catalyst, one at a time, each with its honest score, until 11:30am"
+  ]
+ ]
+}

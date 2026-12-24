@@ -1,0 +1,1 @@
+await E("saveGame(\"bot\");0"); process.getBuiltinModule("fs").writeFileSync(process.argv[3]+".sav", await E("localStorage.getItem(SAVE_KEY)")); L(await st());

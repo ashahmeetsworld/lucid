@@ -1,0 +1,5 @@
+S.fps=async n=>{L('fps',n,await E(`new Promise(r=>{let k=0;const t=performance.now();const f=()=>{k++;performance.now()-t>2500?r((k/2.5)|0):requestAnimationFrame(f)};f()})`));};
+await S.jumpT('Ep 14 · Kindlewick, at dusk'); await S.fps('gate'); await shot('a_gate'); L(await E('JSON.stringify(JUMP27.map(j=>j[1]))'));
+L(await E(`JSON.stringify(INTERACT.wild.filter(q=>{let x=typeof q.x==='function'?q.x():q.x,y=typeof q.y==='function'?q.y():q.y;return x>3900&&x<5400&&y>300&&y<1800&&(!q.when||q.when())}).map(q=>[typeof q.label==='function'?q.label():q.label,(typeof q.x==='function'?q.x():q.x)|0,(typeof q.y==='function'?q.y():q.y)|0]))`));
+await S.big(3900,300,1400,1450,14,'map_day',1); await S.big(3900,300,1400,1450,21,'map_night',1);
+return errs;

@@ -1,0 +1,22 @@
+// ===== kd2.js · CLIFF COUNTRY, LIFTED (ep 12) · part 11 ==========================================================================
+// The old war road as one picture: black grass close to you, the lamp small in the middle, and the whole field alight with fireflies. They sit
+// low where the soldiers left things. The first time he walks out among them they all get up together, and for a breath you can see
+// everything that was left standing there. Then it settles, and they keep well away from anything black.
+// ===============================================================================================================================
+const WF = {p: null, t: 99, done: 0, fg: null}, BLOOM = [2560, 540];
+function wfMake() { let s = 5317; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, p = []; for (let n = 0; p.length < 330 && n < 3000; n++) { const near = r() < .4 ? WAR_C[(r() * WAR_C.length) | 0] : null, x = near ? near[1] + (r() - .5) * 110 : 2070 + r() * 980, y = near ? near[2] + (r() - .3) * 46 : 180 + r() * 540; if (wlBlock(x, y) || HOLEC.some(([a, , w, , f]) => Math.hypot((x - a) / 1.3, y - f) < w * .6 + 26)) continue; p.push([x, y, r(), r()]); } return p; }
+const wfOn = () => scene === 'wild' && has5() && inRoad40();
+{ const st = story13After; story13After = function (dt) { st(dt); if (!wfOn()) { WF.t = 99; WF.done = 0; return; } if (!WF.p) WF.p = wfMake(); WF.t += dt; if (!WF.done && !cut && Math.hypot(hero.x - BLOOM[0], (hero.y - BLOOM[1]) * 1.4) < 150 && !(PK22.cur)) { WF.done = 1; WF.t = 0; v17Audio('dust'); } }; }
+const wfUp = q => { const T = WF.t - q[2] * 1.5; if (T < 0 || T > 9) return 0; const a = Math.min(1, T / 1.6), b = Math.min(1, (9 - T) / 3.4); return a * a * (3 - 2 * a) * b * b * (3 - 2 * b); };
+{ const l0 = lights39; lights39 = function (n) { l0(n); if (!wfOn() || !WF.p) return; const u = WF.t < 10 ? Math.max(0, Math.sin(Math.min(1, WF.t / 9.6) * 3.14)) : 0; let c = 0; for (let i = 0; i < WF.p.length && c < 13; i += 7) { const [x, y] = WF.p[i]; if (!near39(x, y, 30)) continue; c++; LT39.push([x, y - 6 - 20 * u, 22 + 40 * u, 0]); } }; }
+{ const o0 = over39c; over39c = function (a, b, t, n, cx, cy) { o0(a, b, t, n, cx, cy); if (!wfOn() || !WF.p) return;
+  WF.p.forEach((q, i) => { const [x, y, r, s] = q; if (!near39(x, y, 26)) return; const u = wfUp(q); if (s > .58 && u < .02) return; const w = anim * (.3 + r * .4) + i; flyC(x + Math.sin(w) * (7 + r * 8) + Math.sin(anim * .7 + i) * 6 * u, y - 5 - r * 9 + Math.cos(w * 1.3) * 4 - u * (22 + s * 58), i, Math.max(s > .58 ? 0 : .55 + r * .45, u), r * 3); }); }; }
+// ---- what's close to you: grass as black as the ground at night. It slides by a little quicker than the road does
+function fgMake() { const c = document.createElement('canvas'); c.width = 1200; c.height = 58; const q = c.getContext('2d'); let s = 911; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; q.fillStyle = '#04050b';
+  for (let x = 0; x < 1200; x++) { const h = 3 + 5 * (Math.sin(x * .021) + 1) + 3 * (Math.sin(x * .0732) + 1); q.fillRect(x, 58 - h, 1, h); }
+  for (let i = 0; i < 420; i++) { const x = r() * 1200, m = .35 + .65 * Math.max(0, Math.sin(x * .021 + .4)), h = (13 + r() * 30) * m, l = (r() - .5) * 13; for (let k = 0; k < h; k++) { const u = k / h; q.fillRect(Math.round(x + l * u * u), 58 - 5 - k, u < .55 ? 2 : 1, 1); } if (r() < .16) for (let k = 0; k < 5; k++) q.fillRect(Math.round(x + l + (k % 2 ? 1 : -1)), Math.round(58 - 5 - h + k), 2, 1); }
+  return c; }
+{ const v0 = v17WildItems; v17WildItems = function (items_, a, b, t, n) { v0(items_, a, b, t, n); if (!wfOn() || cut) { WF.k = Math.max(0, (WF.k || 0) - .03); if (!wfOn() || !WF.k) return; } else WF.k = Math.min(PK22.cur ? .35 : 1, (WF.k || 0) + .02); if (!WF.fg) WF.fg = fgMake();
+  items_.push({x: hero.x, y: 9e6, hw: 900, hh: 900, keep39: 1, d: () => { const X = Math.floor(cam.x), Y = Math.floor(cam.y), o = Math.round(X * 1.28) % 1200, y = Y + H - 40 + Math.round(Math.max(-8, Math.min(18, (450 - Y) * .06))) + Math.round((1 - WF.k) * 60); for (const d of [0, 1200]) if (d - o < W + 4 && d - o + 1200 > 0) g.drawImage(WF.fg, X + d - o, y); }}); }; }
+// the picture opens upward while they're all in the air
+{ const c0 = camT; camT = function () { const q = c0(); if (WF.t > 9 || !wfOn() || X38.pan || cut) return q; const e = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }; return [q[0], Math.round(q[1] - 34 * e((WF.t - .4) / 2) * (1 - e((WF.t - 6.6) / 2.2)))]; }; }

@@ -1,0 +1,3 @@
+L(S.T(), await S.door('d.to==="circle"')); await drain(); L(S.T(), await st()); await shot('circle.jpg');
+L('grab', await use('[MONO[0]+18,MONO[1]+14]', 'to grab the dog')); await drain(); await p.keyboard.down('Enter'); await wait(3200); await p.keyboard.up('Enter'); await wait(2500); await drain(); L(S.T(), await st());
+L(S.T(), await S.door('true')); await drain(); L(S.T(), await st()); await shot('wood.jpg');

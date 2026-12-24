@@ -1,0 +1,1 @@
+await S.jumpT('Ep 15 · The wind'); await wait(5500); await shot('m1w'); await walk(4566,818,{r:7,max:9000}); await shot('m1x'); S.err();

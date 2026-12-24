@@ -1,0 +1,2 @@
+await p.keyboard.down('ShiftLeft'); L(await walk(966,2888,{r:5,max:20000,until:S.near('to read it')}), await st()); await wait(300); await shot('r_1.jpg'); await press('Enter',300); L(await S.adv('s8()===4&&!convo&&!cut',30), await st());
+L(await walk(1612,3312,{r:5,max:40000,until:S.near('to talk')}), await st()); await shot('r_2.jpg'); await press('Enter',300); await wait(300); L(await S.adv('s8()===5&&!convo&&!cut',40), await st());  L(errs);

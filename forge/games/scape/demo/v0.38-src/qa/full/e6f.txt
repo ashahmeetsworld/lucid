@@ -1,0 +1,3 @@
+await p.keyboard.down('ShiftLeft'); await press('Enter',300); L('shoot', await S.adv('!!r3().shoot&&!convo&&!cut',40), await st()); await shot('F_1.jpg'); L(await walk(1528,2940,{r:5,max:12000,until:S.near('to sit a while')}), await st()); await press('Enter',400); L('done6', await S.adv('!!r3().done6&&!cut&&!convo',60), await st()); await wait(3500);
+L(await walk(1486,2968,{r:8,max:9000,until:S.near('to talk')}), await st()); await press('Enter',300); L('s7', await S.adv('r3().s7===1&&!convo',30), await st());
+L(await walk(1640,3352,{r:8,max:40000,until:S.near('to call it')}), await st()); await press('Enter',300); L(await S.adv('!convo',20), await st(), await E('JSON.stringify(r3().sh)')); L(errs);

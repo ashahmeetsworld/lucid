@@ -1,0 +1,4 @@
+await S.jumpT('Ep 13 · The sealed mine'); await S.res('/tmp/r6/open.json'); L(await st()); await shot('v0');
+await p.keyboard.down('ArrowUp'); await wait(1500); await p.keyboard.up('ArrowUp'); L(await E('X40.mine')); await wait(1500); 
+L(await S.room(100000)); await wait(2500); await shot('v2'); await wait(7000); await shot('v3'); L(await st(), await E('X40.mine')); await wait(2500);
+L(await st()); await S.snap('/tmp/r6/kw.json'); return errs;

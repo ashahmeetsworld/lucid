@@ -1,0 +1,93 @@
+# Writes the .md companion from data.py (same content as the PDF, as text)
+import sys, os
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from data import *
+OUT = os.path.join(HERE, '..', 'build', 'story-beats-v0.5.md')
+BUILT = {'yes': 'built', 'part': 'part built', 'no': 'not built'}
+L = []; w = L.append
+
+def beat(b):
+    w(f"- **{b['n']} · {b['t']}** · {b['tag']} · {b['st']} · {BUILT[b['b']]}  ")
+    w(f"  {b['l']}" + (f"  \n  ▸ {b['p']}" if b.get('p') else ""))
+
+def web(wb):
+    names = {n[0]: n[4] for n in wb['nodes']}
+    kinds = {'p': 'talk', 'k': 'learn', 'x': 'find', 'r': 'gain', 'm': 'main road'}
+    w(f"**Side-quest web: {wb['title']}** (DRAFT). {wb['note']}\n")
+    for a, b, lab in wb['edges']:
+        w(f"- {names[a]} → {('(' + lab + ') ') if lab else ''}{names[b]}")
+    linked = {x for e in wb['edges'] for x in e[:2]}
+    for n in wb['nodes']:
+        if n[0] not in linked: w(f"- {n[4]} ({kinds[n[3]]})")
+    w("")
+
+w(f"# {TITLE} {VERSION}\n\n{DATE} · the text companion to story-beats-{VERSION}.pdf. Both are built from src-{VERSION}/data.py.\n")
+w("Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call · DRAFT = a proposal, bin it freely · OPEN = his question, with a lean. Built status as last checked against the v0.14 sources. Map insets in the PDF use map sketch B (provisional).\n")
+w(f"## What's new in {VERSION}\n")
+for a, b in CHANGES: w(f"- **{a}.** {b}")
+w("\n## The whole game\n\n" + SPINE + "\n")
+for a in ACTS: w(f"- **Act {a['n']} · {a['who']} · {a['sub']}** ({a['age']}). {a['line']} {a['havens']} havens · {a['dungeons']} dungeons · {a['crew']} · {a['enemies']}.")
+w("\nRoad of the game: " + " → ".join(f"{ {'H':'haven','D':'dungeon','C':'joins','E':'turn'}[k] }: {lab}" for k, lab, a in GAME_LINE) + "\n")
+w(f"> INTERNAL, never in the game: {HIDDEN_OVERVIEW}\n")
+w("## Rules this book keeps\n")
+for s, t in RULES: w(f"- {s} · {t}")
+w("\n## Nine dungeons, nine lessons\n")
+for d in DUNGEONS: w(f"- **D{d['n']} · {d['place']}** (Act {d['act']}) · *{d['lesson']}* · {d['st']}. {d['how']} Enemies: {d['spirits']}.")
+w("\nEnemy families:\n")
+for n, s, t, st in FAMILIES: w(f"- **{n}** (from Act {s}) · {st}. {t}")
+w("\n## Day and night\n\n" + DAYNIGHT_RULE + "\n")
+for t, d, p, f in NIGHT: w(f"- **{t}** (OPEN). {d} Play: {p} Feels: {f}.")
+w(f"\n{NIGHT_LEAN}\n")
+w("## The crew\n")
+for c in CREW: w(f"- **{c['role']}** · {c['st']} · {c['joins']}. Look: {c['look']}. {c['who']}")
+w(f"- Close seconds: {', '.join(n for _, _, n in CREW_SECONDS)}. {CREW_SECONDS_NOTE}\n")
+w("# Act 1 · The boy\n")
+w("\n## Act 1 as a season (21 episodes, 8 milestones)")
+for mm in MILESTONES: w(f"- **M{mm[0]} · {mm[1]}** · {mm[3].upper()} · arrives: {mm[2]}. Episodes " + ", ".join(str(e[0]) for e in SEASON if e[3] == mm[0]) + ".")
+w("")
+for e in SEASON: w(f"- **E{e[0]:02d} · {e[1]}** ({e[2]}, M{e[3]}). {e[4]}")
+w("\n## Episodes in depth, as played in the build")
+for d in EP_DEEP:
+    w(f"\n### E{d['n']:02d} · {d['title']} · {d['sub']} · demo {d.get('demo', 'v0.21')}")
+    for j, b in enumerate(d['beats'], 1): w(f"{j}. {b}")
+    w(f"- **What it plants:** {d['plants']}")
+    w("- **Shots:** " + " · ".join(c for _, c in d['shots']))
+w("")
+for i, r in enumerate(ACT1, 1):
+    w(f"## {i:02d} · {r['name']} · {r['when']}\n")
+    for b in r['beats']: beat(b)
+    w(f"\n**Day / night.** {r['day']}  \n**Runs dry.** {r['dry']}\n")
+    if r['id'] in EXTRAS:
+        t, st, rows = EXTRAS[r['id']]
+        w(f"**{t}** ({st})\n")
+        for row in rows: w("- " + " · ".join(x for x in row if x))
+        w("")
+    web(r['web'])
+for a, act in ((2, ACT2), (3, ACT3)):
+    A = ACTS[a-1]
+    w(f"# Act {a} · {A['who']} · {A['sub']}\n\n{A['line']}\n")
+    for p in act['parts']:
+        w(f"## {p['name']}\n")
+        for b in p['beats']: beat(b)
+        w("")
+    w("**Key minor beats** (DRAFT)\n")
+    for m in act['minors']: w(f"- {m}")
+    w("")
+    if a == 2: web(ACT2_WEB)
+w("# Threads and payoffs\n\n★ = full circle.\n")
+w("| | Set up | Where | Pays off | Where |\n|---|---|---|---|---|")
+for t in THREADS: w(f"| {'★' if t[0] else ''} | {t[1]} | {t[2]} | {t[3]} | {t[4]} |")
+w("\n# Open questions for him\n")
+for i, (q, opts, lean, flag) in enumerate(OPENQ, 1):
+    w(f"**Q{i} · {q}**{' (from the checker)' if flag == 'checker' else ''}\n")
+    for o in opts: w(f"- {o}")
+    w(f"- Lean: {lean}\n")
+w("# Checker notes · round 1 → v0.2\n\nRound 1 verdict: FAIL (strong bones; the long road east, the outskirts and the south forest failed the world memory test; three beats needed fixing). v0.2 folds in every fix that didn't need his call.\n")
+w("| Checker item | What v0.2 did | State |\n|---|---|---|")
+for c in CHECKER: w(f"| {c[0]} | {c[1]} | {c[2]} |")
+w("\n**For round 2 to look at**\n")
+for x in ROUND2: w(f"- {x}")
+w("\n**For the build (not story changes)**\n")
+for x in BUILD_FLAGS: w(f"- {x}")
+open(OUT, 'w').write("\n".join(L) + "\n")
+print('md ok', len("\n".join(L)))

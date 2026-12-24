@@ -1,0 +1,39 @@
+#### a1
+await S.jumpT('Ep 12 · The spill');
+L(await E('JSON.stringify(__jm39().map(m=>[m[0],m[1].map(e=>e[0]+"|"+e[1]+"|"+e[2].map(i=>JUMP27[i][1]).join("+"))]))'));
+await wait(600); await shot('m0'); L(await st());
+await walk(770,300,{r:8,onConvo:'stop',max:15000}); L(await st()); await wait(3500); await shot('m1'); await wait(2600); await shot('m2');
+return [await st(), errs];
+#### a2
+await press('Enter',900); await press('Enter',400);
+for (let i=0;i<9;i++){ await wait(1500); await shot('n'+i); if(i==1) L(await st()); }
+return [await st(), errs, await E('[X40.front,X40.sky,X40.fx].join()')];
+#### a3
+await S.jumpT('Ep 12 · The spill'); await E('r5().s12=1;X40.sky=1;X40.placed=0;hero.x=760;hero.y=300;0'); await wait(500);
+S.frm=async()=>E('(()=>{const t=performance.now();let i=0;return new Promise(r=>{const f=()=>{if(++i>=60)r(60000/(performance.now()-t));else requestAnimationFrame(f)};requestAnimationFrame(f)})})()');
+L('fps',await S.frm()); await shot('p0');
+L(await use('D40.kid','to knock')); await wait(1300); await drain(); await wait(400); L(await st()); await shot('p1');
+L(await walk(930,290,{r:8,max:20000,until:'!!PK22.cur'})); await shot('p2'); L(await S.fight(40)); await wait(700); 
+L(await use('D40.quiet','to knock')); await wait(1300); await drain(); await wait(300); L(await st()); await shot('p3');
+L(await walk(1030,300,{r:8,max:20000,until:'!!PK22.cur'})); L(await S.fight(50)); await shot('p4'); await wait(2800);
+L(await use('D40.mush','to fetch her')); await wait(700); await drain(); await wait(800); L(await st()); await shot('p5');
+return [await st(), errs];
+#### a4
+await S.jumpT('Ep 12 · The spill'); await E('Object.assign(r5(),{s12:1,got:{kid:1,quiet:1},foll:["mush"],bad:{v1:1,v2:1}});X40.sky=1;X40.placed=0;hero.x=900;hero.y=300;0'); await wait(900); await shot('q0');
+L(await walk(770,300,{r:8,onConvo:'stop',max:20000})); await wait(3300); await shot('q1'); let i=0; for(;i<14&&await E('!!convo');i++){await press('Enter',350);} await wait(3400); await shot('q2'); await wait(6200); L(await st()); await shot('q3');
+L(await use('[1074,250]','to go in')); await shot('q4'); await wait(3000); await shot('q5'); await wait(6000); L(await st(), await E('at40()')); await shot('q6');
+await walk(2230,600,{r:8}); await shot('q7'); L(await st()); await E('saveGame("bot");0'); await S.snap('/tmp/beatshots/road.json');
+return errs;
+#### a5
+await S.res('/tmp/beatshots/road.json'); await wait(300);
+await p.keyboard.down('ArrowRight'); await wait(900); await p.keyboard.up('ArrowRight'); L(await st()); await wait(200); await shot('r0'); await wait(500); await shot('r1');
+L(await walk(2476,566,{r:10,max:15000})); await shot('r2'); L((await st()).near); await press('Enter',400); await drain();
+L(await walk(2600,630,{r:8,max:20000,until:'!!PK22.cur'})); await wait(500); await shot('r3'); L(await S.fight(70)); await wait(800); L(await E('ffN39()'), await E('hearts'));
+L(await walk(2400,300,{r:8,max:25000})); await shot('r4'); L(await walk(2150,330,{r:14,max:20000})); await wait(1500); await shot('r5'); L(await st()); await press('Enter',3500); await shot('r6'); await wait(4500); 
+return [await st(), errs];
+#### a6
+await S.res('/tmp/beatshots/road.json'); await E('Object.assign(r5(),{post:1,bad:{v1:1,v2:1,r1:1}});r4().ff=9;hero.x=2560;hero.y=290;snapCam();0'); await wait(600);
+L(await walk(2760,276,{r:8,max:20000,until:'!!PK22.cur'})); await wait(400); await shot('s0'); L(await S.fight(70)); await wait(900);
+L(await walk(2940,236,{r:4,max:20000,onConvo:'stop'})); await wait(3200); await shot('s1'); await wait(3600); await shot('s2'); await wait(1600); await shot('s3'); for(let i=0;i<30&&!(await E('!!convo'));i++) await wait(400); await shot('s4'); await wait(400); await drain(); await wait(1500); await shot('s5');
+L(await st(), await E('ffN39()'), await E('r5().s13')); await S.snap('/tmp/beatshots/e13.json');
+return errs;

@@ -1,0 +1,3 @@
+for (let k = 0; k < 8 && !(await E('crate.broken')); k++) { const cr = JSON.parse(await E('JSON.stringify([crate.x,crate.y])')); const r = await walk(cr[0] + [0,16,-16,0][k % 4], cr[1] + [16,6,6,16][k % 4], {r: 6, max: 8000}); for (let i = 0; i < 4 && !(await E('crate.broken')); i++) await press('Space', 350); await wait(700); if (await E('crate.broken')) L('crate in try', k); }
+L(S.T(), 'crate', await E('crate.broken')); await wait(500);
+L('feed', await use('[feedDrop.x,feedDrop.y+4]', 'to pick up the feed')); await wait(400); await press('KeyI', 600); await press('KeyI', 500); await drain(); L(await st());

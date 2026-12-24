@@ -1,0 +1,2 @@
+for (let i = 0; i < 200 && await E('scene') === 'ambush'; i++) { await p.keyboard.press('Space'); await wait(300); await drain(); if (i % 40 === 39) L('   alone', await E('JSON.stringify([amb.alone,amb.at|0,hearts,spirits.length])')); } await wait(3000); await drain(); L(S.T(), 'carry', await st(), await E('CARRY.on')); await shot('n3carry.jpg');
+L(S.T(), await S.door('d.to==="out" && d.side==="s"')); await wait(9000); await drain(); L(S.T(), await st()); await shot('n3grave.jpg');

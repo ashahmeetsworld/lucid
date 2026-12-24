@@ -1,0 +1,3 @@
+L(S.T(), await S.door('d.to==="out"')); L(S.T(), await st()); await shot('n2home.jpg'); L('gran', await S.gran('story.home2')); L(S.T(), await st());
+L('door w lamp', await S.door0('d.to==="house"'), await S.say(), await E('scene')); L('hang', await use('LAMP1.spot', 'to hang the lamp')); await wait(700); await shot('n2hang.jpg'); await drain(); L(await st());
+L(S.T(), await S.door('d.to==="house"')); L('bed', await use('[262,128]', 'to sleep')); await wait(12000); await drain(); L(S.T(), await st());

@@ -1,0 +1,1140 @@
+{
+ "out": [
+  {
+   "p1": "ass",
+   "pol": "mash",
+   "level": "easy",
+   "bots": 1,
+   "sec": 91,
+   "won": true,
+   "lives": 2,
+   "kos": 3,
+   "falls": 1,
+   "hits": 76,
+   "dmg": 390,
+   "taken": 33,
+   "hitPerPress": 0.09,
+   "heavyShare": 0,
+   "maxCombo": 8,
+   "avgCombo": 3.6,
+   "medGap": 29,
+   "distinctMoves": 12,
+   "top": "a_c4:18 a_blink:12 a_c3:12 a_clunge:11 a_ac1:6",
+   "launches": 4,
+   "xr": 28,
+   "fins": 1,
+   "pops": 2,
+   "blockedByBots": 2,
+   "iBlocked": 0
+  },
+  {
+   "p1": "ass",
+   "pol": "tact",
+   "level": "hard",
+   "bots": 1,
+   "sec": 121,
+   "won": false,
+   "lives": 0,
+   "kos": 2,
+   "falls": 3,
+   "hits": 75,
+   "dmg": 384,
+   "taken": 357,
+   "hitPerPress": 0.12,
+   "heavyShare": 0.17,
+   "maxCombo": 9,
+   "avgCombo": 3.4,
+   "medGap": 39,
+   "distinctMoves": 16,
+   "top": "a_c1:14 a_ac3:12 a_clow:9 a_clunge:6 a_fin:6",
+   "launches": 6,
+   "xr": 37,
+   "fins": 0,
+   "pops": 6,
+   "blockedByBots": 12,
+   "iBlocked": 4
+  },
+  {
+   "p1": "rush",
+   "pol": "mash",
+   "level": "easy",
+   "bots": 1,
+   "sec": 45,
+   "won": true,
+   "lives": 3,
+   "kos": 3,
+   "falls": 0,
+   "hits": 127,
+   "dmg": 322,
+   "taken": 37,
+   "hitPerPress": 0.28,
+   "heavyShare": 0,
+   "maxCombo": 28,
+   "avgCombo": 11.4,
+   "medGap": 7,
+   "distinctMoves": 10,
+   "top": "r_jabs:51 r_tornado:47 r_dash:9 nair:4 r_c4:4",
+   "launches": 3,
+   "xr": 58,
+   "fins": 1,
+   "pops": 2,
+   "blockedByBots": 0,
+   "iBlocked": 0
+  },
+  {
+   "p1": "rush",
+   "pol": "tact",
+   "level": "hard",
+   "bots": 1,
+   "sec": 64,
+   "won": false,
+   "lives": 0,
+   "kos": 2,
+   "falls": 3,
+   "hits": 70,
+   "dmg": 227,
+   "taken": 205,
+   "hitPerPress": 0.17,
+   "heavyShare": 0.14,
+   "maxCombo": 13,
+   "avgCombo": 5.7,
+   "medGap": 7,
+   "distinctMoves": 12,
+   "top": "r_tornado:25 r_jabs:18 r_low:6 r_hthrust:6 r_launch:4",
+   "launches": 3,
+   "xr": 17,
+   "fins": 0,
+   "pops": 2,
+   "blockedByBots": 8,
+   "iBlocked": 0
+  },
+  {
+   "p1": "grap",
+   "pol": "mash",
+   "level": "easy",
+   "bots": 1,
+   "sec": 46,
+   "won": true,
+   "lives": 2,
+   "kos": 3,
+   "falls": 1,
+   "hits": 45,
+   "dmg": 329,
+   "taken": 21,
+   "hitPerPress": 0.12,
+   "heavyShare": 0.07,
+   "maxCombo": 6,
+   "avgCombo": 2.9,
+   "medGap": 30,
+   "distinctMoves": 10,
+   "top": "ftilt:11 utilt:8 nair:7 g_rgrab:5 fair:4",
+   "launches": 3,
+   "xr": 13,
+   "fins": 0,
+   "pops": 1,
+   "blockedByBots": 0,
+   "iBlocked": 0
+  },
+  {
+   "p1": "grap",
+   "pol": "tact",
+   "level": "hard",
+   "bots": 1,
+   "sec": 84,
+   "won": true,
+   "lives": 1,
+   "kos": 2,
+   "falls": 2,
+   "hits": 24,
+   "dmg": 251,
+   "taken": 375,
+   "hitPerPress": 0.06,
+   "heavyShare": 0.25,
+   "maxCombo": 2,
+   "avgCombo": 2,
+   "medGap": 122,
+   "distinctMoves": 9,
+   "top": "dtilt:6 g_cgrab:5 fsmash:3 g_rgrab:2 heavy:2",
+   "launches": 3,
+   "xr": 10,
+   "fins": 1,
+   "pops": 3,
+   "blockedByBots": 10,
+   "iBlocked": 2
+  },
+  {
+   "p1": "anch",
+   "pol": "mash",
+   "level": "easy",
+   "bots": 1,
+   "sec": 37,
+   "won": true,
+   "lives": 3,
+   "kos": 3,
+   "falls": 0,
+   "hits": 35,
+   "dmg": 257,
+   "taken": 0,
+   "hitPerPress": 0.14,
+   "heavyShare": 0.26,
+   "maxCombo": 5,
+   "avgCombo": 3.2,
+   "medGap": 30,
+   "distinctMoves": 8,
+   "top": "ftilt:14 n_sweep:8 light:4 utilt:3 n_reel:3",
+   "launches": 2,
+   "xr": 7,
+   "fins": 0,
+   "pops": 1,
+   "blockedByBots": 0,
+   "iBlocked": 0
+  },
+  {
+   "p1": "anch",
+   "pol": "tact",
+   "level": "hard",
+   "bots": 1,
+   "sec": 52,
+   "won": false,
+   "lives": 0,
+   "kos": 1,
+   "falls": 3,
+   "hits": 17,
+   "dmg": 115,
+   "taken": 319,
+   "hitPerPress": 0.07,
+   "heavyShare": 0.12,
+   "maxCombo": 4,
+   "avgCombo": 3,
+   "medGap": 129,
+   "distinctMoves": 9,
+   "top": "dtilt:4 light:3 n_swing:2 n_reel:2 n_anchor:2",
+   "launches": 0,
+   "xr": 1,
+   "fins": 0,
+   "pops": 2,
+   "blockedByBots": 2,
+   "iBlocked": 0
+  },
+  {
+   "p1": "boun",
+   "pol": "mash",
+   "level": "easy",
+   "bots": 1,
+   "sec": 21,
+   "won": true,
+   "lives": 2,
+   "kos": 3,
+   "falls": 1,
+   "hits": 17,
+   "dmg": 119,
+   "taken": 0,
+   "hitPerPress": 0.12,
+   "heavyShare": 0.24,
+   "maxCombo": 5,
+   "avgCombo": 2.7,
+   "medGap": 24,
+   "distinctMoves": 6,
+   "top": "light:5 ftilt:5 b_out:4 b_barge:1 fair:1",
+   "launches": 0,
+   "xr": 0,
+   "fins": 0,
+   "pops": 0,
+   "blockedByBots": 2,
+   "iBlocked": 0
+  },
+  {
+   "p1": "boun",
+   "pol": "tact",
+   "level": "hard",
+   "bots": 1,
+   "sec": 89,
+   "won": false,
+   "lives": 0,
+   "kos": 1,
+   "falls": 3,
+   "hits": 25,
+   "dmg": 180,
+   "taken": 476,
+   "hitPerPress": 0.06,
+   "heavyShare": 0.12,
+   "maxCombo": 3,
+   "avgCombo": 2.8,
+   "medGap": 168,
+   "distinctMoves": 11,
+   "top": "light:5 dtilt:5 nair:2 heavy:2 b_barge:2",
+   "launches": 2,
+   "xr": 9,
+   "fins": 0,
+   "pops": 3,
+   "blockedByBots": 14,
+   "iBlocked": 1
+  },
+  {
+   "p1": "ward",
+   "pol": "mash",
+   "level": "easy",
+   "bots": 1,
+   "sec": 41,
+   "won": true,
+   "lives": 3,
+   "kos": 3,
+   "falls": 0,
+   "hits": 50,
+   "dmg": 312,
+   "taken": 15,
+   "hitPerPress": 0.15,
+   "heavyShare": 0.06,
+   "maxCombo": 6,
+   "avgCombo": 3.4,
+   "medGap": 37,
+   "distinctMoves": 8,
+   "top": "ftilt:21 light:11 utilt:7 w_bashE:3 w_bash:3",
+   "launches": 2,
+   "xr": 15,
+   "fins": 0,
+   "pops": 1,
+   "blockedByBots": 2,
+   "iBlocked": 0
+  },
+  {
+   "p1": "ward",
+   "pol": "tact",
+   "level": "hard",
+   "bots": 1,
+   "sec": 73,
+   "won": true,
+   "lives": 1,
+   "kos": 3,
+   "falls": 2,
+   "hits": 48,
+   "dmg": 301,
+   "taken": 368,
+   "hitPerPress": 0.13,
+   "heavyShare": 0.1,
+   "maxCombo": 11,
+   "avgCombo": 5.3,
+   "medGap": 27,
+   "distinctMoves": 8,
+   "top": "w_touch:29 w_bash:6 light:5 w_bashE:2 fsmash:2",
+   "launches": 3,
+   "xr": 34,
+   "fins": 0,
+   "pops": 3,
+   "blockedByBots": 8,
+   "iBlocked": 1
+  },
+  {
+   "p1": "hex",
+   "pol": "mash",
+   "level": "easy",
+   "bots": 1,
+   "sec": 77,
+   "won": true,
+   "lives": 2,
+   "kos": 3,
+   "falls": 1,
+   "hits": 59,
+   "dmg": 352,
+   "taken": 26,
+   "hitPerPress": 0.08,
+   "heavyShare": 0.12,
+   "maxCombo": 7,
+   "avgCombo": 3.7,
+   "medGap": 38,
+   "distinctMoves": 10,
+   "top": "light:15 ftilt:14 utilt:8 h_hook:7 h_pop:6",
+   "launches": 3,
+   "xr": 13,
+   "fins": 0,
+   "pops": 1,
+   "blockedByBots": 6,
+   "iBlocked": 0
+  },
+  {
+   "p1": "hex",
+   "pol": "tact",
+   "level": "hard",
+   "bots": 1,
+   "sec": 51,
+   "won": false,
+   "lives": 0,
+   "kos": 0,
+   "falls": 3,
+   "hits": 7,
+   "dmg": 70,
+   "taken": 325,
+   "hitPerPress": 0.02,
+   "heavyShare": 0.57,
+   "maxCombo": 2,
+   "avgCombo": 2,
+   "medGap": 336,
+   "distinctMoves": 5,
+   "top": "heavy:2 h_bolt:2 dtilt:1 fsmash:1 aheavy:1",
+   "launches": 0,
+   "xr": 2,
+   "fins": 0,
+   "pops": 2,
+   "blockedByBots": 10,
+   "iBlocked": 0
+  },
+  {
+   "p1": "echo",
+   "pol": "mash",
+   "level": "easy",
+   "bots": 1,
+   "sec": 47,
+   "won": true,
+   "lives": 3,
+   "kos": 3,
+   "falls": 0,
+   "hits": 57,
+   "dmg": 329,
+   "taken": 17,
+   "hitPerPress": 0.15,
+   "heavyShare": 0.19,
+   "maxCombo": 7,
+   "avgCombo": 3.8,
+   "medGap": 34,
+   "distinctMoves": 6,
+   "top": "ftilt:25 e_double:11 light:9 utilt:6 nair:4",
+   "launches": 3,
+   "xr": 9,
+   "fins": 0,
+   "pops": 1,
+   "blockedByBots": 2,
+   "iBlocked": 0
+  },
+  {
+   "p1": "echo",
+   "pol": "tact",
+   "level": "hard",
+   "bots": 1,
+   "sec": 62,
+   "won": false,
+   "lives": 0,
+   "kos": 1,
+   "falls": 3,
+   "hits": 21,
+   "dmg": 117,
+   "taken": 316,
+   "hitPerPress": 0.06,
+   "heavyShare": 0.24,
+   "maxCombo": 4,
+   "avgCombo": 2.8,
+   "medGap": 116,
+   "distinctMoves": 6,
+   "top": "light:8 nair:6 e_double:4 heavy:1 grab:1",
+   "launches": 2,
+   "xr": 6,
+   "fins": 0,
+   "pops": 2,
+   "blockedByBots": 12,
+   "iBlocked": 0
+  },
+  {
+   "p1": "rock",
+   "pol": "mash",
+   "level": "easy",
+   "bots": 1,
+   "sec": 57,
+   "won": true,
+   "lives": 3,
+   "kos": 3,
+   "falls": 0,
+   "hits": 52,
+   "dmg": 332,
+   "taken": 21,
+   "hitPerPress": 0.09,
+   "heavyShare": 0.04,
+   "maxCombo": 4,
+   "avgCombo": 2.7,
+   "medGap": 28,
+   "distinctMoves": 9,
+   "top": "light:13 ftilt:11 utilt:8 k_rocket:7 k_ride:5",
+   "launches": 3,
+   "xr": 12,
+   "fins": 0,
+   "pops": 1,
+   "blockedByBots": 4,
+   "iBlocked": 0
+  },
+  {
+   "p1": "rock",
+   "pol": "tact",
+   "level": "hard",
+   "bots": 1,
+   "sec": 56,
+   "won": false,
+   "lives": 0,
+   "kos": 1,
+   "falls": 3,
+   "hits": 31,
+   "dmg": 174,
+   "taken": 272,
+   "hitPerPress": 0.1,
+   "heavyShare": 0.1,
+   "maxCombo": 5,
+   "avgCombo": 2.9,
+   "medGap": 69,
+   "distinctMoves": 11,
+   "top": "k_flame:9 nair:5 light:4 utilt:2 k_ride:2",
+   "launches": 1,
+   "xr": 15,
+   "fins": 0,
+   "pops": 2,
+   "blockedByBots": 5,
+   "iBlocked": 0
+  }
+ ],
+ "bal": [
+  {
+   "a": "ass",
+   "b": "rush",
+   "w": 0,
+   "sec": 54,
+   "A": {
+    "hits": 46,
+    "dmg": 357,
+    "kos": 3,
+    "falls": 0
+   },
+   "B": {
+    "hits": 43,
+    "dmg": 121,
+    "kos": 0,
+    "falls": 3
+   }
+  },
+  {
+   "a": "ass",
+   "b": "grap",
+   "w": 0,
+   "sec": 113,
+   "A": {
+    "hits": 67,
+    "dmg": 428,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 45,
+    "dmg": 396,
+    "kos": 2,
+    "falls": 3
+   }
+  },
+  {
+   "a": "ass",
+   "b": "anch",
+   "w": 0,
+   "sec": 64,
+   "A": {
+    "hits": 65,
+    "dmg": 346,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 12,
+    "dmg": 99,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "ass",
+   "b": "boun",
+   "w": 0,
+   "sec": 46,
+   "A": {
+    "hits": 41,
+    "dmg": 266,
+    "kos": 2,
+    "falls": 1
+   },
+   "B": {
+    "hits": 12,
+    "dmg": 94,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "ass",
+   "b": "ward",
+   "w": 0,
+   "sec": 78,
+   "A": {
+    "hits": 62,
+    "dmg": 368,
+    "kos": 3,
+    "falls": 1
+   },
+   "B": {
+    "hits": 26,
+    "dmg": 174,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "ass",
+   "b": "hex",
+   "w": 0,
+   "sec": 117,
+   "A": {
+    "hits": 71,
+    "dmg": 404,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 47,
+    "dmg": 290,
+    "kos": 2,
+    "falls": 3
+   }
+  },
+  {
+   "a": "ass",
+   "b": "echo",
+   "w": 0,
+   "sec": 75,
+   "A": {
+    "hits": 51,
+    "dmg": 342,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 29,
+    "dmg": 170,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "ass",
+   "b": "rock",
+   "w": 1,
+   "sec": 75,
+   "A": {
+    "hits": 46,
+    "dmg": 225,
+    "kos": 1,
+    "falls": 3
+   },
+   "B": {
+    "hits": 55,
+    "dmg": 317,
+    "kos": 3,
+    "falls": 1
+   }
+  },
+  {
+   "a": "rush",
+   "b": "grap",
+   "w": 0,
+   "sec": 76,
+   "A": {
+    "hits": 125,
+    "dmg": 319,
+    "kos": 3,
+    "falls": 1
+   },
+   "B": {
+    "hits": 22,
+    "dmg": 174,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "rush",
+   "b": "anch",
+   "w": 0,
+   "sec": 72,
+   "A": {
+    "hits": 120,
+    "dmg": 296,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 33,
+    "dmg": 242,
+    "kos": 2,
+    "falls": 3
+   }
+  },
+  {
+   "a": "rush",
+   "b": "boun",
+   "w": 0,
+   "sec": 74,
+   "A": {
+    "hits": 130,
+    "dmg": 339,
+    "kos": 3,
+    "falls": 1
+   },
+   "B": {
+    "hits": 20,
+    "dmg": 155,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "rush",
+   "b": "ward",
+   "w": 1,
+   "sec": 80,
+   "A": {
+    "hits": 115,
+    "dmg": 250,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 53,
+    "dmg": 333,
+    "kos": 3,
+    "falls": 2
+   }
+  },
+  {
+   "a": "rush",
+   "b": "hex",
+   "w": 0,
+   "sec": 120,
+   "A": {
+    "hits": 162,
+    "dmg": 452,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 42,
+    "dmg": 259,
+    "kos": 2,
+    "falls": 3
+   }
+  },
+  {
+   "a": "rush",
+   "b": "echo",
+   "w": 0,
+   "sec": 109,
+   "A": {
+    "hits": 123,
+    "dmg": 329,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 54,
+    "dmg": 351,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "rush",
+   "b": "rock",
+   "w": 1,
+   "sec": 78,
+   "A": {
+    "hits": 120,
+    "dmg": 302,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 64,
+    "dmg": 266,
+    "kos": 2,
+    "falls": 2
+   }
+  },
+  {
+   "a": "grap",
+   "b": "anch",
+   "w": 0,
+   "sec": 51,
+   "A": {
+    "hits": 36,
+    "dmg": 268,
+    "kos": 3,
+    "falls": 0
+   },
+   "B": {
+    "hits": 26,
+    "dmg": 169,
+    "kos": 0,
+    "falls": 3
+   }
+  },
+  {
+   "a": "grap",
+   "b": "boun",
+   "w": 1,
+   "sec": 75,
+   "A": {
+    "hits": 43,
+    "dmg": 325,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 49,
+    "dmg": 302,
+    "kos": 3,
+    "falls": 2
+   }
+  },
+  {
+   "a": "grap",
+   "b": "ward",
+   "w": 0,
+   "sec": 76,
+   "A": {
+    "hits": 55,
+    "dmg": 391,
+    "kos": 3,
+    "falls": 1
+   },
+   "B": {
+    "hits": 37,
+    "dmg": 224,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "grap",
+   "b": "hex",
+   "w": 0,
+   "sec": 76,
+   "A": {
+    "hits": 43,
+    "dmg": 334,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 43,
+    "dmg": 251,
+    "kos": 2,
+    "falls": 3
+   }
+  },
+  {
+   "a": "grap",
+   "b": "echo",
+   "w": 0,
+   "sec": 77,
+   "A": {
+    "hits": 42,
+    "dmg": 344,
+    "kos": 3,
+    "falls": 1
+   },
+   "B": {
+    "hits": 57,
+    "dmg": 333,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "grap",
+   "b": "rock",
+   "w": 1,
+   "sec": 99,
+   "A": {
+    "hits": 45,
+    "dmg": 310,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 63,
+    "dmg": 328,
+    "kos": 3,
+    "falls": 2
+   }
+  },
+  {
+   "a": "anch",
+   "b": "boun",
+   "w": 0,
+   "sec": 52,
+   "A": {
+    "hits": 32,
+    "dmg": 205,
+    "kos": 2,
+    "falls": 2
+   },
+   "B": {
+    "hits": 27,
+    "dmg": 160,
+    "kos": 2,
+    "falls": 3
+   }
+  },
+  {
+   "a": "anch",
+   "b": "ward",
+   "w": 1,
+   "sec": 102,
+   "A": {
+    "hits": 61,
+    "dmg": 429,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 59,
+    "dmg": 351,
+    "kos": 3,
+    "falls": 2
+   }
+  },
+  {
+   "a": "anch",
+   "b": "hex",
+   "w": 1,
+   "sec": 134,
+   "A": {
+    "hits": 67,
+    "dmg": 452,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 61,
+    "dmg": 379,
+    "kos": 3,
+    "falls": 2
+   }
+  },
+  {
+   "a": "anch",
+   "b": "echo",
+   "w": 0,
+   "sec": 115,
+   "A": {
+    "hits": 63,
+    "dmg": 438,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 72,
+    "dmg": 430,
+    "kos": 2,
+    "falls": 3
+   }
+  },
+  {
+   "a": "anch",
+   "b": "rock",
+   "w": 1,
+   "sec": 79,
+   "A": {
+    "hits": 42,
+    "dmg": 268,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 74,
+    "dmg": 360,
+    "kos": 3,
+    "falls": 2
+   }
+  },
+  {
+   "a": "boun",
+   "b": "ward",
+   "w": 0,
+   "sec": 103,
+   "A": {
+    "hits": 49,
+    "dmg": 355,
+    "kos": 3,
+    "falls": 2
+   },
+   "B": {
+    "hits": 52,
+    "dmg": 334,
+    "kos": 2,
+    "falls": 3
+   }
+  },
+  {
+   "a": "boun",
+   "b": "hex",
+   "w": 1,
+   "sec": 68,
+   "A": {
+    "hits": 27,
+    "dmg": 195,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 48,
+    "dmg": 288,
+    "kos": 3,
+    "falls": 2
+   }
+  },
+  {
+   "a": "boun",
+   "b": "echo",
+   "w": 0,
+   "sec": 63,
+   "A": {
+    "hits": 34,
+    "dmg": 239,
+    "kos": 2,
+    "falls": 0
+   },
+   "B": {
+    "hits": 18,
+    "dmg": 147,
+    "kos": 0,
+    "falls": 3
+   }
+  },
+  {
+   "a": "boun",
+   "b": "rock",
+   "w": 1,
+   "sec": 70,
+   "A": {
+    "hits": 35,
+    "dmg": 229,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 67,
+    "dmg": 310,
+    "kos": 3,
+    "falls": 2
+   }
+  },
+  {
+   "a": "ward",
+   "b": "hex",
+   "w": 0,
+   "sec": 85,
+   "A": {
+    "hits": 42,
+    "dmg": 286,
+    "kos": 3,
+    "falls": 0
+   },
+   "B": {
+    "hits": 45,
+    "dmg": 282,
+    "kos": 0,
+    "falls": 3
+   }
+  },
+  {
+   "a": "ward",
+   "b": "echo",
+   "w": 0,
+   "sec": 83,
+   "A": {
+    "hits": 47,
+    "dmg": 280,
+    "kos": 3,
+    "falls": 1
+   },
+   "B": {
+    "hits": 55,
+    "dmg": 310,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "ward",
+   "b": "rock",
+   "w": 1,
+   "sec": 62,
+   "A": {
+    "hits": 34,
+    "dmg": 186,
+    "kos": 1,
+    "falls": 3
+   },
+   "B": {
+    "hits": 71,
+    "dmg": 324,
+    "kos": 3,
+    "falls": 1
+   }
+  },
+  {
+   "a": "hex",
+   "b": "echo",
+   "w": 0,
+   "sec": 115,
+   "A": {
+    "hits": 53,
+    "dmg": 292,
+    "kos": 3,
+    "falls": 1
+   },
+   "B": {
+    "hits": 59,
+    "dmg": 342,
+    "kos": 1,
+    "falls": 3
+   }
+  },
+  {
+   "a": "hex",
+   "b": "rock",
+   "w": 1,
+   "sec": 113,
+   "A": {
+    "hits": 40,
+    "dmg": 240,
+    "kos": 2,
+    "falls": 3
+   },
+   "B": {
+    "hits": 68,
+    "dmg": 355,
+    "kos": 3,
+    "falls": 2
+   }
+  },
+  {
+   "a": "echo",
+   "b": "rock",
+   "w": 1,
+   "sec": 129,
+   "A": {
+    "hits": 74,
+    "dmg": 440,
+    "kos": 1,
+    "falls": 3
+   },
+   "B": {
+    "hits": 105,
+    "dmg": 552,
+    "kos": 3,
+    "falls": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+#### rocks
+await S.jumpT('Ep 21 · Out through the rocks'); await wait(800);
+await walk(431,250,{r:4,max:8000}); await press('Enter',300); await drain(); let k=0,held=''; const t0=Date.now();
+while(Date.now()-t0<100000 && await E('rr8().s21')===1){ const [u,lat,c,v]=JSON.parse(await E('JSON.stringify([Xt8.u,Xt8.lat,ch8(Xt8.u+70),Xt8.lv])')); const d=c-lat-v*.25; const w=d>14?'ArrowDown':d<-14?'ArrowUp':''; if(w!==held){ if(held) await p.keyboard.up(held); if(w) await p.keyboard.down(w); held=w;} if((Date.now()-t0)/15000>k){k++; await shot('u_g'+k);} await wait(120);} if(held) await p.keyboard.up(held);
+await S.film('u_h',{every:3000,max:20000,until:'!cut&&!convo&&!X39.busy'}); L('open',await S.st0(), await E('rr8().bump||0'), S.T());
+#### a5
+await S.jumpT('Ep 21 · Open water'); await wait(1500); await shot('e_00'); L(await S.st0());
+for(let i=0;i<10&&!(await E('interactNear()&&interactNear().label==="to pick it up"'));i++){ const x=await E('Xt8.eg?Xt8.eg.x:0'); await walk(x,252,{r:6,max:1500}); } L(await S.st0()); await shot('e_01'); await press('Enter',400); L('egg',await S.film('e_1',{every:1500,max:30000}), await S.st0());
+await walk(351,259,{r:4,max:8000}); L(await S.st0()); await shot('e_20'); await press('Enter',400); L('sick',await S.film('e_3',{every:1500,max:30000}), await S.st0()); await walk(322,253,{r:4,max:8000}); L(await S.st0()); await shot('e_40'); S.err();
+#### a6
+await S.jumpT('Ep 21 · The look back'); await walk(322,253,{r:4,max:8000}); L(await S.st0()); await press('Enter',300); await wait(4000); for(let i=0;i<4;i++){ await shot('f_0'+i); await wait(6500);} await hold('ArrowRight',400); await wait(2600); for(let i=0;i<5;i++){ await shot('f_1'+i); await wait(4300);} await wait(6000); await shot('f_20'); await wait(6000); await shot('f_21'); L(await S.st0(), await E('X39.busy')); await hold('ArrowRight',500); L(await S.st0()); S.err();

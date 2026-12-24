@@ -1,0 +1,3 @@
+#### drain
+await S.jumpT('Ep 4 · The cracks'); await E(`e37().told=1;e37().crack=1;e37().asks={sitter:1,sweeper:1};S17().atGate=true;scene='haven';hero.x=460;hero.y=360;hour=10;snapCam();0`); await wait(1200); await walk(518,340,{r:3,max:25000}); await press('Enter',400); await S.film('d',{every:450,read:900,max:30000}); L(await st(), await E('JSON.stringify([e37(),P51.pan])')); 
+await walk(384,372,{r:4,max:9000}); await wait(300); await shot('tub');

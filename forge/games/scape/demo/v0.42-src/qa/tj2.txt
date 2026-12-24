@@ -1,0 +1,2 @@
+const js=await E(`JSON.stringify(JUMP27.map(j=>j[1]).filter(j=>/^Ep 1[789]/.test(j)))`); const l=JSON.parse(js).filter((x,i)=>i%2===1); for (const n of l) { await S.jumpT(n); await wait(1200); L(n, await S.st0(), errs.length); }
+S.err();

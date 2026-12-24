@@ -1,0 +1,3 @@
+// the jump menu as he sees it, and a scan of every new start for company standing apart from him
+const i0=await E(`JSON.stringify(JUMP27.map((j,i)=>[i,j[1]]).filter(j=>/^(Ep 1[6-9]|Ep 2|Older)/.test(j[1])))`); L(i0);
+L(await E(`JSON.stringify(JG28.map(m=>[m[0],m[1],m[2].filter(e=>e[0]>=16||e[0]==='old')]))`));

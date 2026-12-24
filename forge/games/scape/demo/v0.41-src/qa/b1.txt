@@ -1,0 +1,5 @@
+await S.jumpT('Ep 13 · The other way'); L(await st()); await walk(2400,300,{r:8}); await walk(2450,600,{r:8,max:20000}); await shot('t0');
+L(await walk(2720,640,{r:8,max:20000})); await wait(500); await shot('t1'); L(await st()); L(await use('[X40.pin.x-14,X40.pin.y+4]','to wait with him')); await wait(3000); await shot('t2'); await wait(3500); await drain(); await wait(1300); L(await st());
+L(await walk(3000,600,{r:8,max:20000})); await wait(900); L(await st()); L(await use('[X40.pin.x-14,X40.pin.y+4]','to take his sleeve')); await wait(2300); await shot('t3'); await drain(); await wait(600);
+await walk(2990,606,{r:6}); await p.keyboard.down('ArrowRight'); await wait(250); await shot('t4'); await p.keyboard.up('ArrowRight'); L(await use('[3046,560]','to go down')); await wait(3400); await shot('t5'); await wait(3500); await shot('t6'); await wait(3000); L(await st()); await shot('t7'); await S.snap('/tmp/r6/yard.json');
+return errs;

@@ -1,0 +1,2 @@
+await S.jumpT('Ep 14 · Kindlewick, at dusk'); S.err(); await S.fps('gate'); L(await E('JSON.stringify(S17().r6)'));
+await shot('g1a'); await walk(4461,1590,{r:6,max:9000,until:'!!cut',onConvo:'stop'}); const k=await S.film('g1f',{max:50000}); L('film',k, await st(), await E('JSON.stringify([S17().r6,X6t.taper])')); await shot('g1z'); S.err(); await S.snap('/tmp/r6/sv_taper.json');

@@ -1,0 +1,3 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 17 · The gap in the wall'); L(await use('[4720,82]','to look out')); await wait(1400); await shot('a8'); await hold('ArrowRight',5200); await shot('a9'); await S.film('a91_',{every:1400,max:16000}); await T('star');
+S.err();

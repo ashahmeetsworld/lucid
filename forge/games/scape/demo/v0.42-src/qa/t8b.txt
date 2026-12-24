@@ -1,0 +1,2 @@
+await S.jumpT('Ep 16 · The morning after'); await wait(1200); await S.fps('b41 morning');
+await S.jumpT('Ep 16 · The great lamp'); await wait(1200); await S.fps('b41 night');

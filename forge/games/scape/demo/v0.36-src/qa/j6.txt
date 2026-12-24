@@ -1,0 +1,1 @@
+await S.jump(6); S.t0=Date.now(); L("dog", await E("dogC.on"));

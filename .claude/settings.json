@@ -1,0 +1,8 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Bash|Agent|Task",
+       "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/timebox.py\""}]}
+    ]
+  }
+}

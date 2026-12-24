@@ -1,0 +1,2 @@
+const fps=async n=>L('fps',n,await E('new Promise(r=>{let n=0,t=performance.now();const f=()=>{n++;performance.now()-t>2500?r((n/2.5).toFixed(0)):requestAnimationFrame(f)};f()})'));
+await S.res('/tmp/r5/kw.json'); await fps('gate'); await shot('k_gate'); await E('hero.x=4704;hero.y=760;snapCam();0'); await wait(700); await fps('square'); await shot('k_sq'); return errs;

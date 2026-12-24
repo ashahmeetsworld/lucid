@@ -1,0 +1,1 @@
+await S.res('/tmp/r5/road.json'); await E('r4().ff=6;S17().r5.bad={r1:1,r2:1};tele40("road",2160,336,1);snapCam();0'); await wait(900); await shot('j3'); await E('tele40("road",2560,560,1);snapCam();0'); await wait(900); await shot('j4'); await E('tele40("road",2930,300,1);snapCam();0'); await wait(900); await shot('j5'); return errs;

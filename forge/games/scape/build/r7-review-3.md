@@ -1,0 +1,4 @@
+# R7 review 3, the last (separate reviewer, 30 stills, 24 Dec)
+Finish / potential: ep 17 6.5 / 8.5, ep 18 6 / 9, ep 19 6 / 8.5, overall 6 / 8.5. THIS IS THE SHIPPED SCORE; nothing below was re-scored.
+Fixed after: her smile while the hand is wiped and the cart shuts; the text box over the Ranger stepping between; standing on a crate in the old road; the Ranger past the cellar wall.
+Left for pass 2, in order: townsfolk and witch faces and body language, helmet-like hair; the hands need fingers, thumbs and warmth; the rejection moments are small in a busy square; the burnt hand's rings look like a heat map; carved figures are blocks; the dome's hill is a striped pyramid beside the picture; the hollow's floor and wall share one brick; a street lamp can cover him at the hatch; the clock is hard to read over pale roofs; a ghost chimney from the see-through house.

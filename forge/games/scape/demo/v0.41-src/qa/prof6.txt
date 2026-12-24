@@ -1,0 +1,4 @@
+await S.jumpT('Ep 14 · Kindlewick, at dusk');
+const K=JSON.parse(await E(`(()=>{const v=v17WildItems;window.__q=null;window.__c={};v17WildItems=function(I,...r){v(I,...r);__c={};for(let i=I.length-1;i>=0;i--){const k=String(I[i].d).replace(/\\s+/g,' ').slice(0,60);__c[k]=(__c[k]||0)+1;if(__q&&k===__q)I.splice(i,1);}};return '[]'})()`));
+await wait(400);const c=JSON.parse(await E('JSON.stringify(__c)'));L(c);S.fp=async()=>+(await E("(()=>{const t=performance.now();let i=0;return new Promise(r=>{const f=()=>{if(++i>=30)r(30000/(performance.now()-t));else requestAnimationFrame(f)};requestAnimationFrame(f)})})()"));
+for(const k of Object.keys(c)){await E('__q='+JSON.stringify(k)+';0');const f=await S.fp();if(f>27)L(f|0,k);}

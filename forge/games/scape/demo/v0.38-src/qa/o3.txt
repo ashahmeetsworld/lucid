@@ -1,0 +1,1 @@
+await p.keyboard.down('ShiftLeft'); L(await walk(1660,3060,{r:20,max:50000}), await st()); await p.keyboard.up('ShiftLeft'); L('C still', await S.adv('r3().s6===3&&!convo&&!cut',160), await st(), await E('JSON.stringify([r3(),X38.ph,FR38.on])')); await shot('o_1.jpg'); L(errs);

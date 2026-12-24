@@ -1,0 +1,9 @@
+await S.start; const grab = async n => shot(n);
+await drain; for (let i=0;i<6 && await E('!!convo');i++) await press('Enter',250);
+await wait(1800); await shot('e6_2.jpg'); await wait(1900); await shot('e6_3.jpg');
+for (let i=0;i<8 && !(await E('X38.ph==="A"&&!convo'));i++) { await wait(900); if(await E('!!convo')) await press('Enter',300); if(i==3) await shot('e6_4.jpg'); }
+for (let i=0;i<12 && !(await E('X38.ph==="A"&&!convo&&!cut'));i++) { await wait(400); if(await E('!!convo')) await press('Enter',300);}
+L('race', await st(), await E('JSON.stringify([FR38.f,FR38.L,hiveL38])')); await shot('e6_5.jpg');
+await p.keyboard.down('ShiftLeft'); const t0=Date.now();
+for (let k=0;k<3;k++){ L(await walk(...JSON.parse(await E(`JSON.stringify((()=>{const i=[0,1,2].find(i=>!X38.put.includes(i)&&!X38.lost.includes(i)); return i==null?[700,3080]:[HIVE38[i][0],HIVE38[i][1]+8]})())`)),{r:8,max:20000,until:'(()=>{const q=interactNear();return q&&q.label==="to lift it"})()'})); await press('Enter',150); if(k==0) await shot('e6_6.jpg'); L(await E('X38.carry'), await walk(712,3094,{r:8,max:9000,until:'X38.carry<0'}), await E('JSON.stringify([X38.put,X38.lost,FR38.f|0])'), (Date.now()-t0)/1000); }
+await shot('e6_7.jpg'); L(await st());

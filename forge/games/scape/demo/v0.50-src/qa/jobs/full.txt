@@ -1,0 +1,74 @@
+#### a-new
+S.fight = async (ms, stop='false') => { const t1 = Date.now(), sc = await E('scene'); while (Date.now() - t1 < ms && await E('scene') === sc && !(await E(stop))) { await drain(); const T = JSON.parse(await E(`(()=>{const L=spirits.filter(s=>s.state!=='calm').sort((a,b)=>Math.hypot(a.x-hero.x,a.y-hero.y)-Math.hypot(b.x-hero.x,b.y-hero.y));const s=L[0];return JSON.stringify(s?[s.x-hero.x,s.y-hero.y,s.state]:null)})()`)); if (!T) { await wait(300); continue; } const d = Math.hypot(T[0],T[1]), ks=[]; if(Math.abs(T[0])>6)ks.push(T[0]>0?'ArrowRight':'ArrowLeft'); if(Math.abs(T[1])>6)ks.push(T[1]>0?'ArrowDown':'ArrowUp'); if (/wind/.test(T[2]) && d<30) { for(const k of ks)await p.keyboard.down({ArrowRight:'ArrowLeft',ArrowLeft:'ArrowRight',ArrowUp:'ArrowDown',ArrowDown:'ArrowUp'}[k]); await press('ShiftLeft',160); for(const k of ks)await p.keyboard.up({ArrowRight:'ArrowLeft',ArrowLeft:'ArrowRight',ArrowUp:'ArrowDown',ArrowDown:'ArrowUp'}[k]); continue; } for(const k of ks)await p.keyboard.down(k); await wait(d>26?150:45); for(const k of ks)await p.keyboard.up(k); if(d<30){await press('Space',130);} } return [((Date.now()-t1)/1000)|0, 'hearts', await E('hearts'), 'left', await E("spirits.filter(s=>s.state!=='calm').length")]; };
+await wait(1500); await shot('title'); await press('Enter', 900); if (await E('TITLE')) await press('Enter', 900); L('began', await st()); await wait(4000); await shot('first'); await drain(); L(await st());
+L(await S.door('d.to==="out"')); await wait(1200); L(await S.gran('story.talkedGran')); L(await st());
+#### b-chores
+for (let k = 0; k < 8 && !(await E('crate.broken')); k++) { const cr = JSON.parse(await E('JSON.stringify([crate.x,crate.y])')); const r = await walk(cr[0] + [0,16,-16,0][k % 4], cr[1] + [16,6,6,16][k % 4], {r: 6, max: 8000}); for (let i = 0; i < 4 && !(await E('crate.broken')); i++) await press('Space', 350); await wait(700); if (await E('crate.broken')) L('crate in try', k); }
+L(S.T(), 'crate', await E('crate.broken')); await wait(500);
+L('feed', await use('[feedDrop.x,feedDrop.y+4]', 'to pick up the feed')); await wait(400); await press('KeyI', 600); await press('KeyI', 500); await drain(); L(await st());
+const t1 = Date.now(); for (let i = 0; Date.now() - t1 < 60000 && !(await E('!!story.rooster')); i++) { if (await E('QTE27.on')) { await p.keyboard.down('ArrowDown'); await press('ShiftLeft', 300); await p.keyboard.up('ArrowDown'); } else { if (i % 25 === 0) await walk(255, 178, {r: 8, max: 4000}); await wait(100); } } L(S.T(), 'rooster', await E('!!story.rooster')); await drain();
+for (let k = 0; k < 4 && !(await E('!!story.hens')); k++) { L('hens', await use('CHORE.hens', 'to feed the hens')); await drain(); }
+for (let k = 0; k < 4 && !(await E('!!story.wood')); k++) { const R = JSON.parse(await E('JSON.stringify([ROUND.x,ROUND.y])')); await walk(R[0] - 14, R[1] + 1, {r: 5, max: 9000}); await hold('ArrowRight', 60); if (!k) await press('Space', 500); await hold('Space', 1100); await wait(900); await drain(); } L(S.T(), 'wood', await E('!!story.wood'));
+L('water', await use('CHORE.water', 'to work the pump')); await drain();
+L(S.T(), await st()); L(await S.gran('story.jam')); L(S.T(), await st());
+
+#### c-errand
+L(await st()); await S.gran('story.jam'); L('lamp', await use('LAMP1.spot','to take the lamp'), await E('S17().lamp')); L('dog', await use('[dogS.x+10,dogS.y+6]', 'to call the dog')); await drain();
+if (await E('scene')==='out') L(await S.door('d.side==="w"')); await drain(); L(await st()); await shot('west');
+L('bus', await use('[BUS.x+18,BUS.y+6]', 'to talk')); await wait(300); await drain(); L(S.T(), await st()); await shot('d1bus.jpg');
+L(S.T(), await S.door('d.side==="e" && d.to==="out"')); await wait(5000); await drain(); await wait(1500); L(S.T(), await st()); await shot('d1dusk.jpg');
+L('hang', await use('LAMP1.spot', 'to hang the lamp')); await wait(500); await shot('n1hang.jpg'); await drain(); L(await st(), await E('S17().lamp'));
+L('house', await S.door('d.to==="house"')); L('bed', await use('[262,128]','to sleep')); await wait(12000); await drain(); L(await st());
+#### d-day2
+await S.door('d.to==="out"'); L('gran eggs', await S.gran('story.eggs')); L('lamp', await use('LAMP1.spot','to take the lamp')); L('dog', await use('[dogS.x+10,dogS.y+6]', 'to call the dog')); await drain();
+L(S.T(), await S.door('d.side==="n"')); await drain(); L(S.T(), await st()); await shot('d2n.jpg');
+await walk(1034, 3060, {r: 30, until: 'SCAV.on'}); await drain(); L(S.T(), 'scav', await st()); await shot('scav.jpg');
+const t1 = Date.now(); while (Date.now() - t1 < 60000 && await E('SCAV.on')) { await walk(await E('SCAV.x') | 0, await E('SCAV.y') | 0, {r: 16, max: 900}); await press('Space', 160); await press('Space', 160); } await drain(); L(S.T(), 'scav done', await E('S17().scavDone'));
+
+#### e-haven
+L(S.T(), await S.door('d.to==="haven" && d.side==="n"')); await drain(); L(S.T(), await st()); await shot('hv.jpg');
+L('vendor', JSON.parse(await E('JSON.stringify(NPCS.map(n=>[n.id,n.x|0,n.y|0]))')));
+for (let k = 0; k < 5 && !(await E('story.haven1')); k++) { const [x, y] = JSON.parse(await E('(() => { const n = NPCS.find(n=>n.id==="vendor"); return JSON.stringify([n.x,n.y]); })()')); await walk(x, y + 12, {r: 10, until: '(havenNear()||{}).n && havenNear().n.id==="vendor"'}); await press('Enter', 700); if (!k) await shot('baker.jpg'); await drain(); } L(S.T(), await st());
+L(S.T(), await S.door('d.to==="wild" && !d.side')); await drain(); L(S.T(), await st());
+L('loaf', await E('S17().loaf')); if (await E('S17().loaf') === 1) L('loaf not bought'); if (await E('S17().loaf') === 2) { for (let k = 0; k < 4 && await E('S17().loaf') === 2; k++) { const [x,y] = JSON.parse(await E('JSON.stringify([scavF.x,scavF.y])')); await walk(x, y + 14, {r: 5, max: 15000}); await press('Enter', 500); await shot('loaf'); await drain(); } L('loaf', await E('S17().loaf')); }
+for (let k = 0; k < 3 && !(await E('story.chasing||story.chased')); k++) await walk([1080,1000,1080][k], [3130,3300,3420][k], {r: 20, max: 40000, until: 'story.chasing||story.chased'}); await drain(); L(S.T(), await st()); await shot('chase.jpg');
+
+#### f-chase
+L(await st()); for (let i = 0; i < 60 && !(await E('scene==="circle"')); i++) { const d = JSON.parse(await E('JSON.stringify([dogC.x|0,dogC.y|0,chase.said])')); if (d[2] >= 2 || d[0] > 2330) { L('gap', d, await S.door('d.to==="circle"')); continue; } L('chase', await walk(d[0], d[1], {r: 26, max: 5000}), d); await wait(200); }
+L('circle', await st()); await shot('circle');
+#### g-wood
+L('grab', await use('[MONO[0]+18,MONO[1]+14]', 'to grab the dog')); await drain(); await p.keyboard.down('Enter'); await wait(3200); await p.keyboard.up('Enter'); await wait(3500); await drain(); L(await st()); await shot('broken');
+L(await S.door('true')); await drain(); L(await st()); await shot('wood'); L('wood fight', await S.fight(240000, '!!story.dungeon1Done')); await wait(4000); await drain(); L(await st(), await E('!!story.dungeon1Done')); await shot('won');
+#### h-home2
+for (let k = 0; k < 3 && await E('scene') !== 'wild'; k++) { L(await S.door(await E('scene')==='circle' ? 'd.to==="wild"' : 'true')); await wait(1500); await drain(); L(await st()); await shot('out' + k); }
+L(S.T(), await S.door('d.to==="out"')); L(S.T(), await st()); await shot('n2home.jpg'); L('gran', await S.gran('story.home2')); L(S.T(), await st());
+L('door w lamp', await S.door0('d.to==="house"'), await S.say(), await E('scene')); L('hang', await use('LAMP1.spot', 'to hang the lamp')); await wait(700); await shot('n2hang.jpg'); await drain(); L(await st());
+L(S.T(), await S.door('d.to==="house"')); L('bed', await use('[262,128]', 'to sleep')); await wait(12000); await drain(); L(S.T(), await st());
+
+#### i-day3
+L(await S.door("d.to===\"out\"")); L('gran am', await S.gran('story.d3am')); await drain(); L(await st());
+L('lamp', await use('LAMP1.spot', 'to take the lamp')); L(S.T(), await S.door('d.side==="n"')); L(S.T(), await st());
+await walk(817, 2950, {r: 14, until: '(interactNear()||{}).label==="to talk" && Math.hypot(hero.x-grocer.x,hero.y-grocer.y)<24'}); await press('Enter', 500); await shot('n3groc.jpg'); await drain(); L(S.T(), await st(), await E('JSON.stringify([...items])'));
+L('home', await S.door('d.to==="out" && d.side==="s"')); L(S.T(), await st()); L('gran wick', await S.gran('S17().wick')); L(S.T(), await st());
+
+#### j-west
+if (await E("scene")==="out") L(S.T(), await S.door("d.side===\"w\"")); L(await st());
+await walk(874, 3690, {r: 12, until: 'Math.hypot(hero.x-889,(hero.y-3653)*1.25)<28'}); await walk(886, 3672, {r: 5, max: 8000}); await press('Enter', 600); await drain(); L('magpie', await E('D3C.magpie'));
+for (let k = 0; k < 4 && await E('story.d3s31') === 1; k++) { await walk(338, 3640, {r: 8}); await press('Enter', 500); await drain(); } L(S.T(), 'shed', await E('story.d3s31')); await wait(3000);
+L(S.T(), await S.door('d.side==="e" && d.to==="out"')); L('gran', await S.gran('story.d3talk||cut')); await wait(9000); await drain(); L(S.T(), await st());
+
+#### k-dam
+L('dog', await st()); 
+L(S.T(), await S.door('d.side==="n"')); await walk(1715, 3373, {r: 14, until: 'DAM27.ready'}); L(S.T(), 'dam', await st()); await walk(1700, 3390, {r: 10, max: 9000});
+for (let i = 0; i < 160 && await E('scene') !== 'ambush'; i++) { await wait(400); await drain(); if (i % 40 === 30) { L('waiting', await st(), await E('ambArena(hero.x,hero.y)')); await walk(await E('AMB.x|0'), await E('AMB.y|0'), {r: 20, max: 5000}); } } L(S.T(), 'fight', await st()); await shot('n3fight.jpg');
+
+#### l-fight
+L('fight', await S.fight(200000, 'SLIP30.dam === 1 || !!amb.alone')); L('slip', await E('SLIP30.dam'), await E('!!amb.alone')); await press('q', 600); for (let i = 0; i < 80 && !(await E('amb.alone && !cut')); i++) await wait(500); L('alone', await st()); await shot('alone'); L('alone fight', await S.fight(150000, 'scene!=="ambush" || (!spirits.filter(s=>s.state!=="calm").length)'));
+#### m-loss
+await wait(2500); L('to him', await use('[dogC.x+14,dogC.y]', 'to go to him')); await drain(); await wait(5000); await drain(); L('carry', await st(), await E('CARRY.on')); await shot('carry'); L(await S.door('d.to==="out" && d.side==="s"')); await wait(9000); await drain(); L(await st()); await shot('grave');
+#### n-night
+L(S.T(), await S.door('d.to==="house"')); await wait(1500); await drain(); L(S.T(), await st()); L('bed', await use('[262,128]', 'to rest')); await wait(15000); await drain(); L(S.T(), await st());
+L('keep', await use('[196,150]', 'to take one thing')); await wait(500); await press('Enter', 600); await drain(); await shot('n3keep.jpg'); L(S.T(), await st(), await E('S17().keep'));
+L(S.T(), await S.door('d.to==="out"')); await shot('n3step.jpg'); L('lamp state', await E('S17().lamp')); L('gate', await S.door0('d.side==="n"'), await S.say(), await E('scene')); L('take', await use('LAMP1.spot', 'to take the lamp')); await wait(700); await shot('n3take.jpg'); await drain(); L(await E('JSON.stringify([S17().lamp,S17().wick,[...items]])'));
+L(S.T(), await S.door('d.side==="n"')); L(S.T(), await st());
+await wait(1500); await shot('leave');

@@ -1,0 +1,4 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 18 · The bun cart'); await shot('d0'); L(await use('['+[4446,764]+']','to buy three buns')); await S.film('d1_',{every:1300,max:30000,until:'s18_()===2&&!cut'}); await T('cart');
+for(let i=0;i<2;i++){L(await use('(()=>{const w=W7();return [w.x-14,w.y+8]})()','to give her yours')); if(!i){await wait(300);await shot('d2');} await S.film('d3_'+i,{every:1700,max:30000,until:'s18_()===3&&!cut'}); await T('offer'+i);}
+S.err();

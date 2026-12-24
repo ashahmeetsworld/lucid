@@ -1,0 +1,17 @@
+
+const SEE=async()=>{};
+await S.jumpT('Ep 20 · Up to the sea'); const X=JSON.parse(await E('JSON.stringify([hero.x,hero.y])')); await hold('ArrowRight',1600); await wait(800); L('arr',await S.film('u_a',{every:3500,max:60000,until:'rr8().s20===1&&!cut&&!convo'}), await S.st0(), S.T());
+await walk(5310,3692,{r:5,max:25000}); await press('Enter',400); await drain(); L(await S.st0());
+await walk(5284,3534,{r:5,max:20000}); await press('Enter',400); await drain(); L(await S.st0());
+await walk(5240,3533,{r:3,max:9000}); await press('Enter',1700); await shot('u_b1'); await drain(); await wait(900);
+await walk(5284,3534,{r:4,max:20000}); await press('Enter',400); await drain(); await wait(600); L('paper',await S.st0(), S.T());
+await walk(5297,3606,{r:4,max:20000}); await press('Enter',600); await drain(); let i=0; const t1=Date.now(); while(Date.now()-t1<170000&&await E('rr8().s20')===3){ if(await E('!!convo')) await press('Enter',200); else if(await E('!!mine8()&&!cut&&!X39.busy')) await press('Enter',250); else await wait(250); if(++i%22===0) await shot('u_c'+String(i).padStart(3,'0')); }
+L('line done',await S.st0(), S.T()); await S.film('u_d',{every:3000,max:30000,until:'!cut&&!convo&&X39.busy===false'}); L(await S.st0());
+await walk(5270,3680,{r:5,max:20000}); await press('Enter',300); await S.film('u_e',{every:4000,max:80000,until:'rr8().s20===5&&!cut&&!convo&&!X39.busy'}); L('supper',await S.st0(), S.T());
+await walk(5307,3712,{r:4,max:15000}); await press('Enter',300); await S.film('u_f',{every:3000,max:40000,until:'scene==="sea8"&&!cut&&!convo&&!X39.busy'}); L('aboard',await S.st0(), S.T());
+await walk(431,250,{r:4,max:8000}); await press('Enter',300); await drain(); let k=0,held=''; const t0=Date.now();
+while(Date.now()-t0<100000 && await E('rr8().s21')===1){ const [u,lat,c,v]=JSON.parse(await E('JSON.stringify([Xt8.u,Xt8.lat,ch8(Xt8.u+70),Xt8.lv])')); const d=c-lat-v*.25; const w=d>14?'ArrowDown':d<-14?'ArrowUp':''; if(w!==held){ if(held) await p.keyboard.up(held); if(w) await p.keyboard.down(w); held=w;} if((Date.now()-t0)/15000>k){k++; await shot('u_g'+k);} await wait(120);} if(held) await p.keyboard.up(held);
+await S.film('u_h',{every:3000,max:20000,until:'!cut&&!convo&&!X39.busy'}); L('open',await S.st0(), await E('rr8().bump||0'), S.T());
+for(let i=0;i<14&&!(await E('interactNear()&&interactNear().label==="to pick it up"'));i++){ const x=await E('Xt8.eg?Xt8.eg.x:0'); await walk(x,252,{r:6,max:1500}); } await press('Enter',400); await S.film('u_i',{every:2500,max:30000}); L('egg',await S.st0());
+await walk(351,259,{r:4,max:8000}); await press('Enter',400); await S.film('u_j',{every:2500,max:30000}); L('sick',await S.st0());
+await walk(322,253,{r:4,max:8000}); await press('Enter',300); await wait(4000); await shot('u_k1'); await wait(22000); await shot('u_k2'); await hold('ArrowRight',400); await wait(2600); for(let i=0;i<8;i++){ await shot('u_l'+i); await wait(4000);} L('end',await S.st0(), await E('X39.busy'), await E('JSON.stringify(rr8())'), S.T()); await hold('ArrowRight',600); L('free',await S.st0()); S.err();

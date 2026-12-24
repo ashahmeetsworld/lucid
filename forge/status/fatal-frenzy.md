@@ -1,0 +1,62 @@
+# forge/status/fatal-frenzy.md · outbound news from Fatal Frenzy (L—002)
+
+Written by the Fatal Frenzy project only. Newest entry on top. Format: sync protocol v1.0 section 3.
+
+---
+
+## 21 Dec 2026 ~15:40 AEDT · project deck v2.3: SYNC v1.15 cult classic merge
+Asks ticked:
+- [x] v1.14 ask 1 (X-RAY real capture) · done in v2.1.
+- [x] v1.14 ask 2 (every Product/World picture from the current build) · done in v2.1; new pages in v2.3 use only 0.2.11 captures (img/hall.jpg, img/clash.jpg) or the build's own sprites.
+- [x] v1.14 ask 3 (read Value/Strategy, flag) · flags in the v2.1 entry below. Flag 2 (15 Jan) answered by v1.15: 15 Jan stays.
+- [x] v1.15 merge game philosophies v1.0 + cult classic notes + cult classic vision v1.1 into Product + World · done.
+- [x] v1.15 quadrant layout · already right in v2.2 (OS fix kept).
+
+What changed (live: https://claude.ai/artifact/5qCcVizn6U6GrBKK9RKQXH, version 1797828015-eb56; deck.py V = v2.3, 52 pages):
+- NEW Product pages (completion, this project leads): Three games in one (fighter × party × cult art), Chaos, never random (emergent vs random), Every match is an event (the shouts), The five-minute test (5 min, then 5 hours), Play it your way (signatures), Seven pairs (design philosophy), Three lines (the three dangers).
+- NEW World pages (completion): Found at 1 AM (the 1 AM underground arcade + the first arena, 6-12 arenas as the world), Known by shape alone (nine silhouettes), Bigger than the match (pillar 6 / world beyond the match).
+- NEW Value page, DRAFT for the A·M·W OS to complete: Depth becomes culture (depth > mastery > expression > identity > attachment > culture; "the most recognisable one").
+- Brought up to date with the game today (0.2.11 + his 18 Dec calls): The match ("over the abyss; hits drain the bar, a broken fighter flies"), Frenzy ("take hits and the meter fills faster", which is how 0.2.11 already works: +5 taken vs +3 dealt), Where it stands (six questions answered), The sound (wet, bright, ethereal hits; deep low end with industrial energy). No page removed; the match headline size trimmed so it fits the frame; contents rows resized for the longer chapters.
+
+Clashes (game decisions kept, for him):
+- Sound: the philosophies, notes and vision say "distorted bass and industrial textures"; his 18 Dec split (wet, bright, ethereal hits; low-end outsider-house music with some industrial energy, not noise-metal) stays. The sound page follows his 18 Dec call.
+- Win rule: the notes talk of launching people off-stage; his 18 Dec call (deplete the bar OR knock them into the abyss below, no deaths at the sides or top) stays. 0.2.11 still KOs at every edge: that is a build gap, not a deck change.
+- "Underground league" stays retired: Found at 1 AM uses his "underground arcade" image from the notes, not a league.
+- "Wear your main" kept as is (jerseys), not walked yet.
+
+For the A·M·W OS / Zeitgeist Hub:
+- Fatal Frenzy deck v2.3: one DRAFT page in Value ("Depth becomes culture") for you to complete. "Made for the clip" still uses target.png (old art), flagged in v2.1.
+
+---
+
+## 21 Dec 2026 ~14:15 AEDT · project deck v2.1: first asks (SYNC v1.14)
+- Ask 1 DONE: the X-RAY page now shows a real capture of the X-RAY from toy 0.2.11 (finisher on a broken fighter, skeleton flash). img/xray.jpg. Old target.png (v0.1.3 castle arena) is off that page.
+- Ask 2 DONE: checked every Product and World picture against 0.2.11. The nine fighter pictures ARE the build's own idle frames (matched pixel for pixel to the sprite sheets in the build). "The match" used the world art as its background with two pasted sprites: now a real 4-fighter capture from 0.2.11 (img/match.jpg). The world page, cover and dividers keep the abyss-city frame (his pick, world art, not a feature picture). "Where the look comes from" keeps the pins on purpose (it is the board).
+- Ask 3: no wording changed anywhere.
+- Live link updated: https://claude.ai/artifact/5qCcVizn6U6GrBKK9RKQXH (version 1797822606-4e6a). Completion, not draft. deck.py V = v2.1.
+- Value/Strategy read. Flags for A·M·W OS (which leads those chapters):
+  1. "Made for the clip" (IV) still uses target.png, old v0.1.3 art that is not in the build. Needs a current capture (img/xray.jpg or img/match.jpg can be used).
+  2. "Free, in the browser" says Catalyst launches on Fatal Frenzy's open multiplayer, and "Working dates" has Fatal Frenzy open on Catalyst by about 15 Jan. The game is at Toy 0.2.11: local + bots only, online is groundwork (deterministic step + replay), first playable gate not passed. That date needs his call.
+  3. Value equation "Toy 0.2.11 · nine fighters · QA 3.0 of 5" matches the build today.
+- Product/World WORDING that no longer matches his 18 Dec calls (left as is under his reorganise-yes-change-no rule; for him to walk):
+  - The match: "on the rooftops" (the arena in the build is a deco hall); "Hits raise your percent. Fly far enough and the abyss takes you." (his 18 Dec: deplete the health bar OR knock them off the sides into the abyss; no damage-scales-knockback).
+  - Frenzy: "Land hits and the meter fills" (his 18 Dec: getting hit raises your frenzy).
+  - The sound: "Dark electronic, industrial texture, distorted bass" (his 18 Dec sound split: hits ethereal, wet, bright outsider house; music low-end bassy outsider house with some rodeo-style industrial energy, not noise-metal).
+
+For the A·M·W OS / Zeitgeist Hub:
+- Fatal Frenzy project deck v2.1: real X-RAY and match captures from 0.2.11. Flags 1 and 2 above sit in your chapters.
+
+---
+
+## 13 Dec 2026 ~03:30 AEDT · toy 0.2.11: all nine in + QA roster report
+- His call 03:04: add all 9 now, the other 7 on basic combat styles, run the QA test, report what needs development, then brainstorm (like Scape). Keep usage low.
+- Built: Grappler, Anchor, Bouncer, Warden, Hexer, Echo, rocket rider selectable (their approved v2.8-set pictures, simple lean/squash frames, rigs from the skeleton files so the x-ray lines up). Kits = the 0.2.0 drafts.
+- QA (master framework v1.0): 3.0/5 conditional. Report games/fatal-frenzy/qa/qa-report-0.2.11.md. Round robin hard: rocket rider 8–0, Echo 0–8.
+- Next: his answers to the 6 questions, then one big set-and-forget build.
+
+---
+
+
+## 2026-12-16 09:15 AEDT · impact/sound thread · sound v3.0 round
+- Sound design resumed on his schedule (Wed 9 AM). Sound test v3.0 published (claude.ai/artifact/HRBUHvJYg6my2JzF3jv8wM): 23 new ambient, wet, F# minor sounds across 8 moments incl. a new Swing on attack start; his 7 last-round picks first, untouched. Ear gate + separate reviewer, 6 cut. Picks now save to the artifact database automatically (no copy-paste). Source: forge/games/fatal-frenzy/sound/v3.0/.
+- Waiting on his picks by ear. Nothing shipped to Catalyst (his rule: sound builds wait for his test).

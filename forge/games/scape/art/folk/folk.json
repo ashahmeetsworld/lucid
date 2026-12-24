@@ -1,0 +1,486 @@
+{
+ "guards": {
+  "cell": [
+   24,
+   34
+  ],
+  "cols": [
+   "front",
+   "front_step",
+   "side_a",
+   "side_b",
+   "back_a",
+   "back_b",
+   "side_shy",
+   "back_shy",
+   "back_look",
+   "side_sleeve",
+   "arms_up",
+   "sit_side",
+   "clap_open",
+   "sit_front",
+   "kneel_front",
+   "kneel_side",
+   "reach",
+   "carry_front",
+   "carry_side",
+   "clap",
+   "recoil",
+   "point",
+   "huddle",
+   "look_round",
+   "side",
+   "back",
+   "lantern",
+   "lantern_a",
+   "lantern_b",
+   "lantern_away",
+   "lantern_brim"
+  ],
+  "rows": [
+   "guard_a",
+   "guard_kind",
+   "guard_c"
+  ]
+ },
+ "kw1": {
+  "cell": [
+   24,
+   34
+  ],
+  "cols": [
+   "front",
+   "front_step",
+   "side_a",
+   "side_b",
+   "back_a",
+   "back_b",
+   "side_shy",
+   "back_shy",
+   "back_look",
+   "side_sleeve",
+   "arms_up",
+   "sit_side",
+   "clap_open",
+   "sit_front",
+   "kneel_front",
+   "kneel_side",
+   "reach",
+   "carry_front",
+   "carry_side",
+   "clap",
+   "recoil",
+   "point",
+   "huddle",
+   "look_round",
+   "side",
+   "back"
+  ],
+  "rows": [
+   "host",
+   "bun_seller",
+   "lamplighter",
+   "old_glasses",
+   "mother",
+   "papers",
+   "tall_man",
+   "red_hat",
+   "stall_keeper",
+   "show_leader"
+  ]
+ },
+ "valley": {
+  "cell": [
+   24,
+   34
+  ],
+  "cols": [
+   "front",
+   "front_step",
+   "side_a",
+   "side_b",
+   "back_a",
+   "back_b",
+   "side_shy",
+   "back_shy",
+   "back_look",
+   "side_sleeve",
+   "arms_up",
+   "sit_side",
+   "clap_open",
+   "sit_front",
+   "kneel_front",
+   "kneel_side",
+   "reach",
+   "carry_front",
+   "carry_side",
+   "clap",
+   "recoil",
+   "point",
+   "huddle",
+   "look_round",
+   "side",
+   "back",
+   "sleep_front",
+   "sleep_side",
+   "push_back",
+   "push_back_b",
+   "push_side",
+   "push_side_b"
+  ],
+  "rows": [
+   "drover",
+   "bus_woman",
+   "beekeeper",
+   "farm_woman",
+   "grandfather",
+   "farmhand"
+  ]
+ },
+ "kw2": {
+  "cell": [
+   24,
+   34
+  ],
+  "cols": [
+   "front",
+   "front_step",
+   "side_a",
+   "side_b",
+   "back_a",
+   "back_b",
+   "side_shy",
+   "back_shy",
+   "back_look",
+   "side_sleeve",
+   "arms_up",
+   "sit_side",
+   "clap_open",
+   "sit_front",
+   "kneel_front",
+   "kneel_side",
+   "reach",
+   "carry_front",
+   "carry_side",
+   "clap",
+   "recoil",
+   "point",
+   "huddle",
+   "look_round",
+   "side",
+   "back"
+  ],
+  "rows": [
+   "cw_cook",
+   "cw_widow",
+   "cw_student",
+   "cw_mason",
+   "cw_grandma",
+   "cw_clerk",
+   "cw_curls",
+   "cw_coalman",
+   "cw_redhair",
+   "cw_tophat",
+   "cw_washer",
+   "cw_hooded"
+  ]
+ },
+ "kw3": {
+  "cell": [
+   24,
+   34
+  ],
+  "cols": [
+   "front",
+   "front_step",
+   "side_a",
+   "side_b",
+   "back_a",
+   "back_b",
+   "side_shy",
+   "back_shy",
+   "back_look",
+   "side_sleeve",
+   "arms_up",
+   "sit_side",
+   "clap_open",
+   "sit_front",
+   "kneel_front",
+   "kneel_side",
+   "reach",
+   "carry_front",
+   "carry_side",
+   "clap",
+   "recoil",
+   "point",
+   "huddle",
+   "look_round",
+   "side",
+   "back",
+   "sleep_front",
+   "sleep_side"
+  ],
+  "rows": [
+   "trav_pedlar",
+   "trav_pilgrim",
+   "trav_girl"
+  ]
+ },
+ "kw4": {
+  "cell": [
+   24,
+   34
+  ],
+  "cols": [
+   "front",
+   "front_step",
+   "side_a",
+   "side_b",
+   "back_a",
+   "back_b",
+   "side_shy",
+   "back_shy",
+   "back_look",
+   "side_sleeve",
+   "arms_up",
+   "sit_side",
+   "clap_open",
+   "sit_front",
+   "kneel_front",
+   "kneel_side",
+   "reach",
+   "carry_front",
+   "carry_side",
+   "clap",
+   "recoil",
+   "point",
+   "huddle",
+   "look_round",
+   "side",
+   "back"
+  ],
+  "rows": [
+   "kid_small",
+   "kid_tall",
+   "lamp_maker",
+   "smug_nan",
+   "smug_oar",
+   "smug_rope",
+   "smug_tea",
+   "smug_net"
+  ]
+ },
+ "valley2": {
+  "cell": [
+   24,
+   34
+  ],
+  "cols": [
+   "front",
+   "front_step",
+   "side_a",
+   "side_b",
+   "back_a",
+   "back_b",
+   "side_shy",
+   "back_shy",
+   "back_look",
+   "side_sleeve",
+   "arms_up",
+   "sit_side",
+   "clap_open",
+   "sit_front",
+   "kneel_front",
+   "kneel_side",
+   "reach",
+   "carry_front",
+   "carry_side",
+   "clap",
+   "recoil",
+   "point",
+   "huddle",
+   "look_round",
+   "side",
+   "back",
+   "sleep_front",
+   "sleep_side",
+   "push_back",
+   "push_back_b",
+   "push_side",
+   "push_side_b"
+  ],
+  "rows": [
+   "night_man",
+   "joiner",
+   "townsman",
+   "trader",
+   "market_seller"
+  ]
+ },
+ "cliffs": {
+  "cell": [
+   24,
+   34
+  ],
+  "cols": [
+   "front",
+   "front_step",
+   "side_a",
+   "side_b",
+   "back_a",
+   "back_b",
+   "side_shy",
+   "back_shy",
+   "back_look",
+   "side_sleeve",
+   "arms_up",
+   "sit_side",
+   "clap_open",
+   "sit_front",
+   "kneel_front",
+   "kneel_side",
+   "reach",
+   "carry_front",
+   "carry_side",
+   "clap",
+   "recoil",
+   "point",
+   "huddle",
+   "look_round",
+   "side",
+   "back",
+   "sleep_front",
+   "sleep_side"
+  ],
+  "rows": [
+   "old_miner",
+   "cliff_cook",
+   "quiet_man",
+   "cliff_kid",
+   "goat_woman",
+   "mush_woman",
+   "bundle_woman",
+   "log_brother",
+   "log_sister"
+  ]
+ },
+ "port": {
+  "cell": [
+   24,
+   34
+  ],
+  "cols": [
+   "front",
+   "front_step",
+   "side_a",
+   "side_b",
+   "back_a",
+   "back_b",
+   "side_shy",
+   "back_shy",
+   "back_look",
+   "side_sleeve",
+   "arms_up",
+   "sit_side",
+   "clap_open",
+   "sit_front",
+   "kneel_front",
+   "kneel_side",
+   "reach",
+   "carry_front",
+   "carry_side",
+   "clap",
+   "recoil",
+   "point",
+   "huddle",
+   "look_round",
+   "side",
+   "back",
+   "sleep_front",
+   "sleep_side"
+  ],
+  "rows": [
+   "boat_hand",
+   "forger",
+   "ship_cook",
+   "net_mender",
+   "hauler",
+   "old_sailor",
+   "tall_hauler",
+   "port_kid",
+   "washer",
+   "rope_porter"
+  ]
+ },
+ "valley-asleep": {
+  "cell": [
+   40,
+   20
+  ],
+  "cols": [
+   "asleep",
+   "asleep_blanket"
+  ],
+  "rows": [
+   "drover",
+   "bus_woman",
+   "beekeeper",
+   "farm_woman",
+   "grandfather",
+   "farmhand"
+  ]
+ },
+ "kw3-asleep": {
+  "cell": [
+   40,
+   20
+  ],
+  "cols": [
+   "asleep",
+   "asleep_blanket"
+  ],
+  "rows": [
+   "trav_pedlar",
+   "trav_pilgrim",
+   "trav_girl"
+  ]
+ },
+ "valley2-asleep": {
+  "cell": [
+   40,
+   20
+  ],
+  "cols": [
+   "asleep",
+   "asleep_blanket"
+  ],
+  "rows": [
+   "night_man",
+   "joiner",
+   "townsman",
+   "trader",
+   "market_seller"
+  ]
+ },
+ "cliffs-asleep": {
+  "cell": [
+   40,
+   20
+  ],
+  "cols": [
+   "asleep",
+   "asleep_blanket"
+  ],
+  "rows": [
+   "old_miner",
+   "cliff_cook",
+   "quiet_man",
+   "cliff_kid",
+   "goat_woman",
+   "mush_woman",
+   "bundle_woman",
+   "log_brother",
+   "log_sister"
+  ]
+ }
+}

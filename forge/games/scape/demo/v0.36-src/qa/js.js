@@ -1,0 +1,2 @@
+const fs=require('fs');const s=fs.readFileSync('/tmp/r1/live.html','utf8');const i=s.indexOf('const JUMP27 = ');const e=s.indexOf('\n',i);const J=eval(s.slice(i+15,e).replace(/;\s*$/,''));
+[0,1,4,5].forEach(k=>{const d=JSON.parse(J[k][2]);console.log(k,J[k][1],d.scene,d.x,d.y,d.hour,JSON.stringify(d.items),d.rune,JSON.stringify(d.inv),JSON.stringify(Object.fromEntries(Object.entries(d.story).filter(([a,b])=>b))))});

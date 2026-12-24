@@ -1,0 +1,64 @@
+{
+ "_how": "as_of = when each section was last brought in line with his locks (UTC, date AND time). The thread that updates a section bumps it. check_fresh.py fails any section older than the newest lock.",
+ "locks_memory": {
+  "path": "memory /channel_private/fatal-frenzy-world.md",
+  "sections": {
+   "all": "2026-12-17T13:54"
+  }
+ },
+ "vision": {
+  "path": "games/fatal-frenzy/vision/cult-classic-vision-v1.1.md",
+  "sections": {
+   "all": "2026-12-24T12:40"
+  },
+  "note": "his text; checked 24 Dec, no lock changes it"
+ },
+ "qa_framework": {
+  "path": "games/fatal-frenzy/qa/master-qa-framework-v1.0.md",
+  "sections": {
+   "questions": "2026-12-12T16:00",
+   "six_ideals": "2026-12-12T16:00",
+   "vision_lens": "2026-12-12T16:00"
+  }
+ },
+ "fighter_lines": {
+  "path": "games/fatal-frenzy/project.json brief.cast_group",
+  "sections": {
+   "roster": "2026-12-24T12:40"
+  },
+  "note": "checked 24 Dec: his lines unchanged; rocket rider line still open"
+ },
+ "project_core_loop": {
+  "path": "games/fatal-frenzy/project.json core_loop",
+  "sections": {
+   "win_rule": "2026-12-03T00:00"
+  }
+ },
+ "kits": {
+  "path": "games/fatal-frenzy/design/fighter-kits-v1.0.md",
+  "sections": {
+   "seven": "2026-12-12T12:30",
+   "assassin": "2026-12-12T14:00"
+  }
+ },
+ "deck": {
+  "path": "https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp",
+  "sections": {
+   "how_it_plays": "2026-12-12T06:00",
+   "roster": "2026-12-12T06:00"
+  }
+ },
+ "toy": {
+  "path": "games/fatal-frenzy/toy/v0.2/index.html",
+  "sections": {
+   "rules": "2026-12-12T16:09",
+   "fighters": "2026-12-12T16:09"
+  }
+ },
+ "sound": {
+  "path": "games/fatal-frenzy/sound/",
+  "sections": {
+   "direction": "2026-12-12T15:53"
+  }
+ }
+}

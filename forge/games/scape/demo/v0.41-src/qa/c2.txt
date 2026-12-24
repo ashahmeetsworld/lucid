@@ -1,0 +1,2 @@
+await S.jumpT('Ep 11 · A bit of ground by the fire'); L(await walk(520,300,{r:6,max:20000})); L(await walk(520,470,{r:6,max:15000})); L(await st()); L(await walk(344,540,{r:6,max:20000})); L(await walk(344,600,{r:10,max:15000})); L('down', await st());
+return errs;

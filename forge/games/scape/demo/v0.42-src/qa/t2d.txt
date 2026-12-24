@@ -1,0 +1,3 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 18 · No room'); await walk(4050,1118,{r:8,max:20000,until:'!!cut'}); await S.film('g1_',{every:1500,max:52000,until:'s19_()===0&&!!r7done&&!cut'.replace('r7done','S17().r7.done18')}); await T('inn');
+S.err();

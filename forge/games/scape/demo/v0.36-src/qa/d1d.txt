@@ -1,0 +1,2 @@
+const t1 = Date.now(); for (let i = 0; Date.now() - t1 < 60000 && !(await E('!!story.rooster')); i++) { if (await E('QTE27.on')) { await p.keyboard.down('ArrowDown'); await press('ShiftLeft', 300); await p.keyboard.up('ArrowDown'); } else { if (i % 25 === 0) await walk(255, 178, {r: 8, max: 4000}); await wait(100); } } L(S.T(), 'rooster', await E('!!story.rooster')); await drain();
+for (let k = 0; k < 4 && !(await E('!!story.hens')); k++) { L('hens', await use('CHORE.hens', 'to feed the hens')); await drain(); }

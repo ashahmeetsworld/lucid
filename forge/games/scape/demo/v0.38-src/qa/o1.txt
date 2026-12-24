@@ -1,0 +1,1 @@
+await S.start(); await S.jumpT('Ep 6 · Roots cut'); await p.keyboard.down('ShiftLeft'); await walk(1230,2900,{r:10,max:30000,until:'!!X38.ph'}); await p.keyboard.up('ShiftLeft'); L('A stand still', await S.adv('r3().s6===1&&!convo&&!cut',160), await st(), await E('JSON.stringify([r3(),X38.ph,X38.lost])')); L(errs);

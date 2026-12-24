@@ -1,0 +1,5 @@
+await S.jumpT('Ep 12 · The spill');
+L(await E('JSON.stringify(__jm39().map(m=>[m[0],m[1].map(e=>e[0]+"|"+e[1]+"|"+e[2].map(i=>JUMP27[i][1]).join("+"))]))'));
+await wait(600); await shot('m0'); L(await st());
+await walk(770,300,{r:8,onConvo:'stop',max:15000}); L(await st()); await wait(3500); await shot('m1'); await wait(2600); await shot('m2');
+return [await st(), errs];

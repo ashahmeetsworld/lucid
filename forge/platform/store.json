@@ -1,0 +1,90 @@
+{
+  "schema": "catalyst/store v0.1",
+  "note": "Early store shelf. Owned by A·M·W OS (Experience · Product). Only accounts given store access see it in Catalyst. Categories: Wear, Play, Display, Read (his exact names, 21 Dec 2026). Nothing is for sale. Collector editions (game + art, poster, guide) belong with the game in the Library, not here. Items with an 'arcade' block sit in the Arcade (prize counter) section instead of Explore: unlocked with tickets earned from play plus a rare achievement or medal. Draft numbers, his to set.",
+  "items": [
+    {
+      "id": "scape-haven-tee",
+      "title": "Haven tee",
+      "kind": "Wear",
+      "world": "Scape",
+      "blurb": "Heavyweight tee with the haven at night. Concept for the first apparel run.",
+      "status": "concept",
+      "art": "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge/forge/platform/art/scape-hero.jpg",
+      "sort": 1
+    },
+    {
+      "id": "ff-arena-hoodie",
+      "title": "Arena hoodie",
+      "kind": "Wear",
+      "world": "Fatal Frenzy",
+      "blurb": "Red and black cut-in art on a heavy hoodie. Concept.",
+      "status": "concept",
+      "art": "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge/forge/platform/art/ff-hero.jpg",
+      "sort": 2
+    },
+    {
+      "id": "spirit-pins",
+      "title": "Spirit pin set",
+      "kind": "Wear",
+      "world": "Scape",
+      "blurb": "Enamel pins of the spirits that drift through the havens. Concept.",
+      "status": "concept",
+      "art": "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge/forge/platform/art/scape-cover.jpg",
+      "sort": 3
+    },
+    {
+      "id": "first-wave-controller-skin",
+      "title": "First wave controller skin",
+      "kind": "Play",
+      "world": "Lucid",
+      "blurb": "A limited skin for the Lucid controller, only for first-wave players. Concept from the controllers idea.",
+      "status": "concept",
+      "art": null,
+      "sort": 4,
+      "arcade": {
+        "tickets": 500,
+        "needs": "First wave medal"
+      }
+    },
+    {
+      "id": "fighter-figure",
+      "title": "Fighter figure",
+      "kind": "Display",
+      "world": "Fatal Frenzy",
+      "blurb": "A collectible figure of a Fatal Frenzy fighter. Which fighter is still open.",
+      "status": "concept",
+      "art": "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge/forge/platform/art/ff-cover.jpg",
+      "sort": 5,
+      "arcade": {
+        "tickets": 1000,
+        "needs": "Frenzy legend achievement"
+      }
+    },
+    {
+      "id": "scape-field-journal",
+      "title": "Field journal",
+      "kind": "Read",
+      "world": "Scape",
+      "blurb": "A printed journal of the world: maps, creatures and notes from the outlands. Concept.",
+      "status": "concept",
+      "art": null,
+      "sort": 6
+    }
+  ],
+  "gifts": [
+    {
+      "id": "scape-story-beats",
+      "title": "Scape · Story beats",
+      "world": "Scape",
+      "kind": "Read",
+      "blurb": "The booklet of Scape's story: every episode, the lore and the meaning behind it. Earned by finishing Scape.",
+      "art": "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge/forge/platform/art/scape-hero-kw-night-poster.jpg",
+      "unlock": "scape:finished",
+      "needs": "Finish Scape",
+      "source": {
+        "dir": "forge/games/scape/story/beats",
+        "pattern": "story-beats-v*.pdf"
+      }
+    }
+  ]
+}

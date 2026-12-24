@@ -1,0 +1,3 @@
+await S.jumpT('Ep 21 · Open water'); await wait(1500); await shot('e_00'); L(await S.st0());
+for(let i=0;i<10&&!(await E('interactNear()&&interactNear().label==="to pick it up"'));i++){ const x=await E('Xt8.eg?Xt8.eg.x:0'); await walk(x,252,{r:6,max:1500}); } L(await S.st0()); await shot('e_01'); await press('Enter',400); L('egg',await S.film('e_1',{every:1500,max:30000}), await S.st0());
+await walk(351,259,{r:4,max:8000}); L(await S.st0()); await shot('e_20'); await press('Enter',400); L('sick',await S.film('e_3',{every:1500,max:30000}), await S.st0()); await walk(322,253,{r:4,max:8000}); L(await S.st0()); await shot('e_40'); S.err();

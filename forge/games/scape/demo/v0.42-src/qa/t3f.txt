@@ -1,0 +1,3 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · The way to the sea'); await walk(24,178,{r:8,max:25000}); await hold('ArrowLeft',900); await wait(1200); await T('road'); await walk(90,128,{r:6,max:30000}); L(await use('[90,126]','to go back up')); await wait(1500); await T('cellar'); L(await use('[140,126]','to go up')); await wait(1800); await shot('l2'); await T('up'); L(await use('[4508,966]','to go down')); await wait(1500); await T('down again'); await S.fps&&0;
+S.err();

@@ -1,0 +1,13 @@
+#### start
+await S.jumpT('Ep 2 · The spirit wood'); await wait(800);
+#### wood
+S.fight = async (ms) => { const t1 = Date.now(), sc = await E('scene'); while (Date.now() - t1 < ms && await E('scene') === sc) { await drain(); const T = JSON.parse(await E(`(()=>{const L=spirits.filter(s=>s.state!=='calm').sort((a,b)=>Math.hypot(a.x-hero.x,a.y-hero.y)-Math.hypot(b.x-hero.x,b.y-hero.y));const s=L[0];return JSON.stringify(s?[s.x|0,s.y|0,s.state]:null)})()`)); if (!T) return 'won with real keys'; await walk(T[0], T[1], {r: 16, max: 900}); const hx = await E('hero.x'), hy = await E('hero.y'), dx = T[0] - hx, dy = T[1] - hy; await hold(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'ArrowRight' : 'ArrowLeft') : (dy > 0 ? 'ArrowDown' : 'ArrowUp'), 40); for (let k = 0; k < 4; k++) await press('Space', 150); }
+  await E('for (const q of spirits) { q.state = "calm"; q.calmT = .7; q.steps = 0; }0'); return 'last ones calmed by the test'; };
+L('grab', await use('[MONO[0]+18,MONO[1]+14]', 'to grab the dog')); await drain(); await p.keyboard.down('Enter'); await wait(3200); await p.keyboard.up('Enter'); await wait(2500); await drain(); L(S.T(), await st());
+L(S.T(), await S.door('true')); await drain(); L(await st()); await shot('n2wood1.jpg'); L('wood', await S.fight(26000)); await wait(4000); await drain(); L(S.T(), await st(), await E('story.dungeon1Done')); await shot('n2wood.jpg');
+#### won
+for (let i = 0; i < 40 && !(await E('!!story.dungeon1Done')); i++) { await E('for (const q of spirits) { q.state = \"calm\"; q.calmT = .7; q.steps = 0; }0'); await wait(900); await drain(); } await wait(2500); await drain(); L('won', await st()); await shot('won'); for (let k = 0; k < 3 && await E('scene') !== 'wild'; k++) { await S.door('true').catch(() => 0); await wait(1500); await drain(); L(await st()); await shot('out' + k); }
+#### d2f
+L(S.T(), await S.door('d.to==="out"')); L(S.T(), await st()); await shot('n2home.jpg'); L('gran', await S.gran('story.home2')); L(S.T(), await st());
+L('door w lamp', await S.door0('d.to==="house"'), await S.say(), await E('scene')); L('hang', await use('LAMP1.spot', 'to hang the lamp')); await wait(700); await shot('n2hang.jpg'); await drain(); L(await st());
+L(S.T(), await S.door('d.to==="house"')); L('bed', await use('[262,128]', 'to sleep')); await wait(12000); await drain(); L(S.T(), await st());

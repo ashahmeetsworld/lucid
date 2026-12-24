@@ -1,0 +1,1 @@
+L(S.T(), await S.door('d.to==="wild"')); await walk(819, 2946, {r: 5, max: 30000}); await press('Enter', 500); await shot('n2groc.jpg'); await drain(); await press('Enter', 500); await drain(); L(S.T(), 'grocer', await st());

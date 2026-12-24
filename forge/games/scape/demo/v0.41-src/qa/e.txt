@@ -1,0 +1,2 @@
+for (const [a,b] of [['s14',2.5]]) { await S.jumpT('Ep 14 · The show'); await E(`r6().${a}=${b};0`); await S.snap('/tmp/r6/sv_mid.json'); await S.res('/tmp/r6/sv_mid.json'); await wait(1500); await S.film('e'+a,{every:4000,max:6000}); L(a,b,await S.st0(),await E('JSON.stringify([s14(),s15(),s16()])')); }
+S.err();

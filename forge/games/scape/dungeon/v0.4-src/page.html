@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scape · Dungeon mode v0.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06050a;--panel:#161a30;--edge:#2c3254;--rim:#4a5488;--ink:#e9e4f2;--dim:#9a94b4;--amber:#f2b45a;--slip:#c8b4ff}
+*{box-sizing:border-box;font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0}
+html,body{font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0;margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Pixelify Sans",system-ui,sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas#c{image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#1a1530 0%,#07060c 75%);padding:20px;overflow:auto}
+.screen.on{display:flex}
+h1{margin:0;font-weight:600;font-size:34px;letter-spacing:1px}
+h1 small{display:block;font-size:14px;color:var(--dim);font-weight:400;letter-spacing:2px;margin-top:4px;text-align:center}
+.sub{color:var(--dim);font-size:15px;margin:0;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(150px,190px));gap:12px}
+.card{background:var(--panel);border:2px solid var(--edge);border-top-color:var(--rim);border-left-color:var(--rim);border-radius:4px;padding:10px 10px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 3px 0 #0e1122;transition:transform .08s}
+.card:hover{transform:translateY(-2px)}
+.card.sel{border-color:var(--amber);box-shadow:0 3px 0 #6a4416,0 0 18px #f2b45a33}
+.card.lock{cursor:default;border-color:#8a7ad0}
+.card.off{cursor:default;opacity:.38;filter:saturate(.3)}.card.off:hover{transform:none}
+.card canvas{image-rendering:pixelated;width:120px;height:156px}
+.card b{font-size:17px;font-weight:600}
+.card .r{font-size:12px;color:var(--dim);text-align:center;line-height:1.35}
+.card .s{font-size:12px;color:var(--slip);text-align:center}
+.btn{font:inherit;font-size:18px;color:var(--ink);background:var(--panel);border:2px solid var(--edge);border-top-color:var(--rim);border-left-color:var(--rim);border-radius:4px;padding:8px 22px;cursor:pointer;box-shadow:0 3px 0 #0e1122}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.go{border-color:var(--amber);color:#fff3dc}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.lo{display:flex;flex-direction:column;gap:8px;width:min(980px,96vw)}
+.lom{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;background:var(--panel);border:2px solid var(--edge);border-radius:4px;padding:8px 12px}
+.lom canvas{image-rendering:pixelated;width:60px;height:78px;justify-self:center}
+.lom h3{margin:0 0 2px;font-size:16px;font-weight:600}
+.lom .slip{font-size:12px;color:var(--slip);margin-bottom:6px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{font:inherit;font-size:13px;color:var(--ink);background:#0e1122;border:2px solid var(--edge);border-radius:4px;padding:5px 9px;cursor:pointer;text-align:left}
+.chip i{display:block;font-style:normal;font-size:11px;color:var(--dim);margin-top:2px}
+.chip.on{border-color:var(--amber);background:#2a2214}
+.chip .k{display:inline-block;min-width:16px;text-align:center;font-size:11px;background:#161a30;border:1px solid #4a5488;border-bottom-width:2px;border-radius:3px;margin-right:5px;padding:0 3px}
+.keys{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;color:var(--dim);font-size:13px}
+kbd{font:12px "Pixelify Sans",system-ui,sans-serif;background:#161a30;border:1px solid #2c3254;border-top-color:#4a5488;border-bottom:3px solid #0e1122;border-radius:4px;padding:1px 6px;color:var(--ink);margin-right:3px}
+.big{font-size:56px;font-weight:600;margin:0;color:#fff3dc}
+.note{font-size:11px;color:#6a6488}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="448" height="304"></canvas></div>
+
+<div class="screen on" id="pick">
+  <h1>SCAPE<small>DUNGEON MODE · v0.4</small></h1>
+  <p class="sub">The boy always goes down. Take the Breaker, the Ranger, both or neither. The others join as their kits are made.</p>
+  <div class="grid" id="cards"></div>
+  <div class="row"><button class="btn" id="toTitle" style="display:none">Back to the title</button><button class="btn go" id="toLoad">Go down alone</button></div>
+</div>
+
+<div class="screen" id="load">
+  <h1>MOVES<small>EQUIP TWO EACH</small></h1>
+  <div class="lo" id="loList"></div>
+  <div class="keys"><span><kbd>WASD</kbd>move</span><span><kbd>Space</kbd>tap x3 combo</span><span><kbd>Space</kbd>hold heavy</span><span><kbd>Shift</kbd>own move (dodge through · barge · hop back), hold run</span><span><kbd>Shift</kbd><kbd>Space</kbd>dash-strike</span><span><kbd>Q</kbd>Altered state (hold)</span><span><kbd>Tab</kbd>take the pass / swap</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>pick a body</span><span><kbd>Esc</kbd>pause</span></div>
+  <div class="row"><button class="btn" id="back1">Back</button><button class="btn go" id="dive">Go down</button></div>
+</div>
+
+<div class="screen" id="over">
+  <p class="sub">THE DUNGEON LETS YOU GO</p>
+  <p class="big" id="ovWaves">0</p>
+  <p class="sub" id="ovLine"></p>
+  <div class="row"><button class="btn go" id="again">Go again</button><button class="btn" id="repick">Back</button></div>
+</div>
+
+<div class="screen" id="pause" style="background:rgba(6,5,10,.82)">
+  <h1>PAUSED</h1>
+  <div class="keys"><span><kbd>WASD</kbd>move</span><span><kbd>Space</kbd>tap x3 combo</span><span><kbd>Space</kbd>hold heavy</span><span><kbd>Shift</kbd>own move (dodge through · barge · hop back), hold run</span><span><kbd>Shift</kbd><kbd>Space</kbd>dash-strike</span><span><kbd>Q</kbd>Altered state (hold)</span><span><kbd>Tab</kbd>take the pass / swap</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>pick a body</span><span><kbd>Esc</kbd>pause</span></div>
+  <div class="row"><button class="btn go" id="resume">Back in</button><button class="btn" id="quit">Leave the run</button></div>
+</div>
+
+<script>
+/*__GAME__*/
+</script>
+</body>
+</html>

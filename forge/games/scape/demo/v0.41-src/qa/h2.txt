@@ -1,0 +1,1 @@
+await S.jumpT('Ep 15 · Their side'); S.err(); await shot('h2a'); L('walk',await walk(4540,1572,{r:8,max:40000,onConvo:'stop'})); await shot('h2b'); L(await S.st0()); await S.fps('day'); await press('Enter',500); L(await S.film('h2f',{every:2600,max:60000}), await S.st0()); S.err(); await S.snap('/tmp/r6/sv_x.json');

@@ -1,0 +1,3 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · The cellar'); L(await use('[226,176]','to look')); await S.film('i1_',{every:2000,max:9000}); L(await use('[166,126]','to look')); await S.film('i2_',{every:2000,max:9000}); L(await use('[300,128]','to knock')); await wait(600); await walk(340,130,{r:6}); await shot('i3'); L(await use('[354,126]','to try it')); await S.film('i4_',{every:1200,max:25000}); await T('cask'); L(await use('[354,126]','to go through')); await wait(1600); await shot('i5'); await T('thru');
+S.err();

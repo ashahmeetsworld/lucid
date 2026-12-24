@@ -1,0 +1,5 @@
+#### start
+await S.jumpT('Ep 1 · Day 2 · eggs for the haven'); await wait(500);
+L(await E('JSON.stringify(WL_HOLES.ranch)'), await E('[W,H,SCENES.out.w,SCENES.out.h]'), await E('JSON.stringify([hero.x,hero.y])'));
+await E('scene="wild";hero.x=1350;hero.y=3440;snapCam();0'); await wait(900); const [rx, ry] = JSON.parse(await E('JSON.stringify([WL_HOLES.ranch.x,WL_HOLES.ranch.y])')); await S.big(rx - 60, ry - 130, 640, 240, 8, 'yardtop', 2); await S.big(rx - 60, ry - 130, 640, 240, 21.5, 'yardtopn', 2);
+L(await E('JSON.stringify([...new Set(WL_OBJ.filter(o=>o.tag==="tree"&&Math.abs(o.x-1200)<900&&Math.abs(o.y-3500)<500).map(o=>o.s))])'));

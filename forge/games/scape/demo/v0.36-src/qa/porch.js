@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});await p.goto('file:///tmp/r1/live.html');await p.waitForFunction(()=>window.__scape&&__scape.wlReady&&window.__slot,null,{timeout:180000});
+const E=s=>p.evaluate(s=>__slot.ev(s),s);await E('startPlay&&0');await p.keyboard.press('Enter');await p.waitForTimeout(900);await p.keyboard.press('Enter');await p.waitForTimeout(2500);
+await E('scene="out";hero.x=190;hero.y=130;hero.dir=0;snapCam();0');
+for(const h of [12,21]){await E('hour='+h+';0');await p.waitForTimeout(700);const d=await p.evaluate(()=>__slot.ev(`(()=>{const c=document.createElement('canvas');c.width=960;c.height=600;const x=c.getContext('2d');x.imageSmoothingEnabled=false;const k=cv.width/W;x.drawImage(cv,(150-cam.x)*k,(60-cam.y)*k,120*k,75*k,0,0,960,600);return c.toDataURL('image/png')})()`));require('fs').writeFileSync('/tmp/r1/shots/porch'+h+'.png',Buffer.from(d.split(',')[1],'base64'));}
+await b.close()})();

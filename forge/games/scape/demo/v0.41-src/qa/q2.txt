@@ -1,0 +1,8 @@
+await S.jumpT('Ep 14 · Kindlewick, at dusk');
+L(await E('JSON.stringify([KWNT.posts,KWNT.drop])')); L(await E('JSON.stringify(WL_OBJ.filter(o=>/notice|signb/.test(o.s)&&o.x>3900&&o.x<5300&&o.y>200&&o.y<1700).map(o=>[o.s,o.x,o.y]))'));
+L(await E(`JSON.stringify(WL_OBJ.filter(o=>/^c_/.test(o.s)&&o.x>4250&&o.x<4720&&o.y>500&&o.y<900).map(o=>[o.s,o.x,o.y,o.I.b&&o.I.b[0]]))`));
+L(await E(`(()=>{let s='';for(let y=300;y<880;y+=16){s+=y+' ';for(let x=4250;x<5250;x+=10)s+=free(x,y)?'.':'#';s+='\\n'}return s})()`));
+L(await E(`(()=>{let s='';for(let y=1400;y<1680;y+=12){s+=y+' ';for(let x=4250;x<4720;x+=6)s+=free(x,y)?'.':'#';s+='\\n'}return s})()`));
+L(await E(`[typeof X6,typeof r6,typeof s14,typeof S6,typeof L6,typeof ep14On,typeof kw6,typeof fly40, typeof SPK, typeof walk28, lead41.row].join()`));
+S.go=async(x,y,n)=>{await E(`hero.x=${x};hero.y=${y};0`);await wait(1200);await shot(n);};
+await S.go(4530,850,'h1');await S.go(4393,430,'h2');await S.go(4700,440,'h3');await S.go(4540,1540,'h4');

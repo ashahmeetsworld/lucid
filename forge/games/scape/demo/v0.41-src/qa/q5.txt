@@ -1,0 +1,5 @@
+await S.jumpT('Ep 14 · Kindlewick, at dusk');
+L(await E(`(()=>{let s='';for(let y=1370;y<1612;y+=11){s+=y+' ';for(let x=3868;x<4450;x+=6)s+=free(x,y)?'.':'#';s+='\\n'}return s})()`));
+L(await E(`(()=>{let s='';for(let y=840;y<1440;y+=15){s+=y+' ';for(let x=3960;x<4800;x+=8)s+=free(x,y)?'.':'#';s+='\\n'}return s})()`));
+await S.big(3868,1360,480,270,22.5,'sw',2);await S.big(4300,590,480,270,22.5,'sqN',2);await S.big(4260,1390,480,270,20,'plaza',2);
+for(const k of ['folkBlock','K41.benches','SEATS41.slice(0,3)','SQB_BILLS','SQB.stage']) L(k, await E(`JSON.stringify(${k})||String(${k})`));

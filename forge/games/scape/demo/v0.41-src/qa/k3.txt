@@ -1,0 +1,1 @@
+await S.jumpT('Ep 15 · Their side'); await walk(4562,1568,{r:8,max:40000,onConvo:'stop'}); await press('Enter',400); await S.film('zz',{every:60000,max:40000,until:'X6t.wind>.2',read:150}); await S.film('m3',{every:1500,max:35000,until:'s15()===2&&!cut',read:700}); L(await S.st0()); S.err();

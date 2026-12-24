@@ -1,0 +1,1 @@
+L('B still', await S.adv('X38.ph==="B0"||X38.ph==="B"',60), await st()); await p.keyboard.down('ShiftLeft'); await walk(560,2930,{r:20,max:20000}); await p.keyboard.up('ShiftLeft'); L('B end', await S.adv('r3().s6===2&&!convo&&!cut',170), await st(), await E('JSON.stringify([r3(),X38.ph,X38.knock,HEN38.st])')); await shot('o_1.jpg'); L(errs);

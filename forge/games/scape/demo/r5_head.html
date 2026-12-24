@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scape · The ranch</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0f1f;--panel:#161a30;--ink:#e9e4f2;--dim:#9a94b4;--amber:#f2b45a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center}
+header{width:100%;max-width:1600px;padding:12px max(3vw,14px) 6px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.05;margin:0;font-weight:600}
+header p{margin:0;color:var(--dim);font-size:14px}
+#wrap{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:0 max(1vw,8px);min-height:200px}
+#screen{background:#05060c;border-radius:10px;padding:6px;box-shadow:0 0 0 2px #262b4a,0 18px 50px #0008}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+#dials{width:100%;max-width:1600px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:center;padding:8px 14px 14px;font-size:15px;color:var(--dim)}
+#clock{color:var(--amber);font-size:20px;font-weight:600;min-width:5ch;text-align:right}
+#phase{color:var(--ink)}
+kbd{font:14px system-ui,sans-serif;background:var(--panel);border:1px solid #2c3254;border-radius:5px;padding:1px 7px;color:var(--ink)}
+#pad{display:none;gap:6px;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}
+#pad button{font:inherit;font-size:20px;background:var(--panel);color:var(--ink);border:1px solid #2c3254;border-radius:10px;touch-action:none}
+#abtn{display:none;width:72px;height:56px;border-radius:12px;font:600 18px "Pixelify Sans",sans-serif;background:#c8483a;color:#fff;border:2px solid #fff3;touch-action:none}
+@media (pointer:coarse){#pad{display:grid}#abtn{display:block}.keys{display:none}}
+.note{font-size:13px;color:#6f6a8a}
+#bub{position:absolute;display:none;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:none;font:600 clamp(14px,1.7vw,22px)/1 "Pixelify Sans",sans-serif;display:none;align-items:center;gap:.45em}
+#bub b{font-weight:600}
+/* 1 Parchment tag: a paper label pinned to the door */
+#bub.tag{background:#efe0bc;color:#4a2e1c;padding:6px 10px;border:2px solid #4a2e1c;box-shadow:inset 0 -3px 0 #d4be8e,3px 3px 0 #1a0f0a66}
+#bub.tag::before{content:"";position:absolute;left:50%;top:-7px;width:6px;height:6px;margin-left:-3px;background:#a8452e;border:2px solid #4a2e1c;border-radius:50%}
+#bub.tag b{background:#4a2e1c;color:#f6ead0;padding:4px 7px 3px;border-radius:2px;box-shadow:inset 0 -2px 0 #2a180c}
+/* 2 Warm bubble: dusk-cocoa speech bubble with an amber key */
+#bub.warm{background:#2a1a1ef0;color:#ffe6c0;padding:7px 12px;border:2px solid #f2b45a;border-radius:12px;box-shadow:0 0 14px #f2b45a55}
+#bub.warm::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:#f2b45a;border-bottom:0}
+#bub.warm b{background:linear-gradient(#ffd28a,#f2a24a);color:#3a1e0e;padding:4px 8px 3px;border-radius:6px;box-shadow:inset 0 -2px 0 #b8682a}
+/* 3 Chunky keycap: just the key, big and 3D, words beneath */
+#bub.cap{flex-direction:column;gap:4px;color:#fff3dc;text-shadow:0 2px 0 #1a0f0a,1px 0 0 #1a0f0a,-1px 0 0 #1a0f0a}
+#bub.cap span:first-child{display:none}
+#bub.cap b{background:#f4ecdc;color:#3a2618;text-shadow:none;padding:6px 12px 5px;border:2px solid #1a0f0a;border-radius:6px;box-shadow:inset 0 -4px 0 #c8b490,0 3px 0 #1a0f0a}
+#bub.cap span{font-size:.8em}
+#bub.solo span{display:none}
+#looks{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#looks button{font:600 14px "Pixelify Sans",sans-serif;background:var(--panel);color:var(--ink);border:1px solid #2c3254;border-radius:6px;padding:3px 10px;cursor:pointer}
+#looks button[aria-pressed="true"]{background:var(--amber);color:#1a1020;border-color:var(--amber)}
+#looks .lbl{color:var(--dim);font-size:13px}
+#lookname{color:var(--ink);font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Scape · the ranch</h1><p>Home, out in the outlands. Walk up to a door and press Enter to go in. Try the three looks.</p></header>
+<div id="wrap"><div id="screen" style="position:relative"><div id="bub" aria-live="polite"></div><canvas id="c" width="320" height="180" aria-label="The boy at his family ranch"></canvas></div></div>
+<div id="dials">
+  <span id="clock">16:30</span><span id="phase">late afternoon</span>
+  <span class="keys"><kbd>←↑↓→</kbd> or <kbd>WASD</kbd> walk (hold two for diagonals) · <kbd>Enter</kbd> goes in · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> world look · <kbd>P</kbd> prompt design · hold <kbd>Shift</kbd> to run · hold <kbd>T</kbd> to speed up time</span>
+  <div id="pad" aria-label="Move">
+    <span></span><button data-k="up" aria-label="Up">▲</button><span></span>
+    <button data-k="left" aria-label="Left">◀</button><button data-k="down" aria-label="Down">▼</button><button data-k="right" aria-label="Right">▶</button>
+  </div>
+  <button id="abtn" data-k="a" aria-label="Enter">Enter</button>
+  <div id="looks"><span class="lbl">World</span><button data-look="A">1 Clean</button><button data-look="B">2 Warm</button><button data-look="C">3 Storybook</button>
+  <span class="lbl">Prompt</span><button data-prompt="0">Tag</button><button data-prompt="1">Bubble</button><button data-prompt="2">Keycap</button> <span id="lookname"></span></div>
+  <span class="note">v0.4 · style kit test</span>
+</div>

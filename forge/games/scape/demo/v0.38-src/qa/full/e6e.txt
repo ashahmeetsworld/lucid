@@ -1,0 +1,4 @@
+const adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',220); else await wait(300); if(fn) await fn(i);} return 'NO';};
+await p.keyboard.down('ShiftLeft'); L(await walk(1640,2912,{r:10,max:45000,until:'(()=>{const q=interactNear();return q&&q.label==="to stand on it"})()'}), await st()); await p.keyboard.up('ShiftLeft'); await shot('h_0.jpg');
+for(let i=0;i<20&&(await st()).near!=='to stand on it';i++) await wait(400); L(await st()); await press('Enter',1200); await shot('h_1.jpg'); let n=2;
+L(await adv('X38.ph==="C"',90, async i=>{ if(i%9==5&&n<8) await shot('h_'+(n++)+'.jpg'); }), await st()); await wait(500); await shot('h_8.jpg'); L(await walk(1712,3018,{r:8,max:20000,until:'(()=>{const q=interactNear();return q&&q.label==="to look"})()'}), await st(), await E('JSON.stringify([r3(),X38.ph,FR38.f])')); await shot('h_9.jpg'); L(errs);

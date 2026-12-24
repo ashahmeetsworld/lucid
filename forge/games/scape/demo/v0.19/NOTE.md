@@ -1,0 +1,1 @@
+v0.19 published 7 Dec 2026 (artifact version 1796653066-245a). Build: make_r18.py -> m1.html, then the Dungeon Mode menu edit (button under Continue, menuGo 'dng', openDungeon iframe of dungeon.html) applied to the page. Carry that edit into every future build. Bot 137/137.

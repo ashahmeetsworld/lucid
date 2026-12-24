@@ -1,0 +1,4 @@
+await S.jumpT('Ep 14 · Kindlewick, at dusk');
+L(await E(`JSON.stringify(FOLK.filter(f=>f.scene==='wild'&&f.x>3850&&f.x<5450&&f.y>280&&f.y<1720).map(f=>[f.id,f.x|0,f.y|0,f.row,!!f.two,!!f.sheet41,!!f.sheet40,(!f.when||!!f.when())?1:0]))`));
+L(await E(`JSON.stringify(INTERACT.wild.map((q,i)=>[i,typeof q.label==='function'?'fn':q.label,typeof q.x==='function'?q.x()|0:q.x|0,typeof q.y==='function'?q.y()|0:q.y|0]).filter(q=>q[2]>3850&&q[2]<5800&&q[3]>280&&q[3]<1760))`));
+L(await E(`JSON.stringify([SCENES.wild.doors&&SCENES.wild.doors.filter(d=>d.x0>3850&&d.x0<5450&&d.y0<1720&&d.y0>280),CITY,WL_LAMPS.filter(l=>l[0]>3850&&l[0]<5450&&l[1]<1760),typeof SQB_ART,Object.keys(SQB_ART),typeof KWP!=='undefined'])`));

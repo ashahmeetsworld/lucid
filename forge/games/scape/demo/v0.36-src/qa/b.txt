@@ -1,0 +1,1 @@
+await walk(160, 140); L(await S.door('d.to==="out"')); L(await st()); await shot('d1b.jpg');

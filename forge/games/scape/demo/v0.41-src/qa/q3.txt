@@ -1,0 +1,7 @@
+await S.jumpT('Ep 14 · Kindlewick, at dusk');
+L(await E('JSON.stringify(Object.keys(SCENES))'));
+L(await E(`JSON.stringify(SCENES.wild.doors.filter(d=>d.x0>3850&&d.x0<5400&&d.y0<1760&&d.y0>0).map(d=>({...d,when:d.when&&String(d.when).slice(0,90)})))`));
+L(await E(`JSON.stringify(Object.keys(KW40))+JSON.stringify(KW40.low)+JSON.stringify(KW40.hooks)+JSON.stringify(SQB_PROPS.map(q=>q.slice(0,3)))+JSON.stringify(NM25)`));
+L(await E(`[chNight(),lamp1St(),night40(),done40(),kw40(),on41(),K25().fair25,JSON.stringify(S17().r5)].join()`));
+for (const k of ['kw40','pre40','done40','on41','K25','lamp1St','liveBlock','fol14Member','tryDoor','enterScene'] ) L(k, await E(`(()=>{try{return String(${k}).slice(0,400)}catch(e){return 'none'}})()`));
+await S.big(3860,60,1400,1640,22.5,'townN',.8);await S.big(3860,60,1400,1640,11,'townD',.8);

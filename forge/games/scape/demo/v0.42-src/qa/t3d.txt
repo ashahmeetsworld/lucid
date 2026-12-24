@@ -1,0 +1,3 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · Who made it'); await walk(268,186,{r:4,max:15000,until:'!!cut'}); await S.film('k1_',{every:1700,max:80000,until:'s19_()===7&&!cut&&!convo'}); await T('maker');
+S.err();

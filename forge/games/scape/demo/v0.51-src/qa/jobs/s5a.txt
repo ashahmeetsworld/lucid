@@ -1,0 +1,8 @@
+#### bread
+S.set=async(x,y,h,o)=>{await E(`Object.assign(e37(),${JSON.stringify(o)});scene='wild';hero.x=${x};hero.y=${y};hour=${h};snapCam();0`);await wait(700);};
+await S.jumpT('Ep 4 · The cracks'); await S.set(1609,2862,21.5,{told:1,crack:5,koi:3,split:1,seen:1,board:1,done4:1,shut:1,met:{scav:1,bee:1,bus:1},night:1,run:0,got:1,lampmark:1,cl:1200});
+await walk(1580,2905,{r:4,max:9000,until:'!!cut||!!convo'}); await S.film('r',{every:400,read:900,max:40000}); L(await st(), errs.join('|'));
+#### bottle
+await S.set(1609,2862,21.5,{run:1,got:1}); await walk(1580,2905,{r:4,max:9000,until:'!!cut||!!convo'}); await S.film('o',{every:500,read:900,max:40000});
+#### trader
+await S.set(1318,2800,21.5,{done5:0,dawn:0,run:0,got:0,lampmark:0,night:1}); await walk(1312,2800,{r:3,max:5000}); L(await st()); await press('Enter',300); await S.film('t',{every:450,read:700,max:40000}); L(await st(), errs.join('|'));

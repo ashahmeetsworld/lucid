@@ -1,0 +1,8 @@
+#### h2
+await S.jumpT('Ep 15 · Their side'); S.err(); await shot('h2a'); L('walk',await walk(4540,1572,{r:8,max:40000,onConvo:'stop'})); await shot('h2b'); L(await S.st0()); await S.fps('day'); await press('Enter',500); L(await S.film('h2f',{every:2600,max:60000}), await S.st0()); S.err(); await S.snap('/tmp/beatshots/sv_x.json');
+#### k3
+await S.jumpT('Ep 15 · Their side'); await walk(4562,1568,{r:8,max:40000,onConvo:'stop'}); await press('Enter',400); await S.film('zz',{every:60000,max:40000,until:'X6t.wind>.2&&s15()>=1',read:150}); await S.film('m3',{every:1500,max:35000,until:'s15()===2&&!cut',read:700}); L(await S.st0()); S.err();
+#### wind
+await S.jumpT('Ep 15 · The wind'); await wait(800); L('reload', await S.st0()); const R=[[4580,806],[4434,880],[4492,990],[4434,1120],[4490,1240],[4434,1360],[4210,1397],[4747,930]];
+S.lamp=async(x,y)=>{for(let t=0;t<14;t++){ if(await E(`!!S17().r6.lit['b${x},${y}']`)) return t; if(await E('X6t.gust>0||X6t.gt<.35')){await wait(250);continue;} const d=await E(`Math.hypot(hero.x-${x+(x<4460||x===4747?14:-14)},hero.y-${y+12})`); if(d>9) await walk(x+(x<4460||x===4747?14:-14),y+12,{r:7,max:16000,until:'X6t.gust>0'}); else if(await E('X6t.taper&&X6t.taper.on')) await press('Enter',1500); else await wait(400);} return 'NO';};
+for(const [x,y] of R){ if(x===4747) await walk(4640,1000,{r:16,max:25000}); L([x,y],await S.lamp(x,y), await S.st0()); await shot('k2_'+y); } await S.fps('wind'); S.err(); L(await S.film('k2z',{every:2000,max:30000,until:'s16()>=0&&!cut'})); await S.snap('/tmp/beatshots/sv_w8.json'); S.err();
