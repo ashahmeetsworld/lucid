@@ -1,5 +1,5 @@
 {
- "updated": "25 Dec 1:34am AEDT",
+ "updated": "25 Dec 1:48am AEDT",
  "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
  "now_steps": [
   [
@@ -52,6 +52,11 @@
    "Dungeons: the mine: rails, floor and light",
    "v0.53",
    "place 7, finish 6.5, potential 9 before its fixes"
+  ],
+  [
+   "Dungeons: recorded sound and echo in the mine and the shrine",
+   "v0.54",
+   "checked with the listening tool, not scored by a reviewer"
   ]
  ],
  "next": [],

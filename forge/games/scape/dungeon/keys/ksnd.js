@@ -1,0 +1,22 @@
+// =====================================================================================================================
+// Scape · the dungeons' sound (25 Dec 2026). Recorded sounds (keys/snd, all public domain) in place of the code-made beeps, one room for
+// them to ring in, and a quiet room tone underneath. Each cue keeps its name and its moment: only what you hear changes. The musical ones
+// (a shadow let go, the sockets lighting, his flame turning blue) stay as they were, and now they ring in the room too.
+// KSB = {name: base64 mp3}, filled in by the build. KROOMTONE = [bed, its level, echo seconds, echo level, echo brightness].
+// =====================================================================================================================
+const KTRIM = {}, KS = {b: {}, on: 0, wet: null, bed: null, log: []};
+const r1_hrAC = hrAC;
+hrAC = function () { const a = r1_hrAC(); if (a && !KS.on) { KS.on = 1; const [, , sec, wet, hz] = KROOMTONE, n = Math.floor(a.sampleRate * sec), ir = a.createBuffer(2, n, a.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < n; i++) { const t = i / n, k = Math.exp(-6.28 * hz * (1 - t * .75) / a.sampleRate); lp = lp * k + (Math.random() * 2 - 1) * (1 - k); d[i] = i < a.sampleRate * .012 ? 0 : lp * Math.pow(1 - t, 2.6) * 3; } for (const [at, v] of [[.031, .5], [.052, .36], [.083, .3], [.127, .2]]) d[Math.floor(a.sampleRate * (at + c * .006))] += v; }
+    const cv_ = a.createConvolver(); cv_.buffer = ir; KS.wet = a.createGain(); KS.wet.gain.value = wet; KS.wet.connect(cv_); cv_.connect(HA.master);
+    for (const k in KSB) { const s = atob(KSB[k]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); a.decodeAudioData(u.buffer).then(b => { KS.b[k] = b; if (k === KROOMTONE[0]) kBed(a); }).catch(() => {}); } }
+  return a; };
+function kBed(a) { const s = a.createBufferSource(), v = a.createGain(); s.buffer = KS.b[KROOMTONE[0]]; s.loop = true; v.gain.setValueAtTime(0, a.currentTime); v.gain.linearRampToValueAtTime(KROOMTONE[1], a.currentTime + 3); s.connect(v); v.connect(HA.master); s.start(); KS.bed = v; }
+document.addEventListener('visibilitychange', () => { if (HA.ac) document.hidden ? HA.ac.suspend() : HA.ac.resume(); });
+hrOut = function (a, pan, vol) { const v = a.createGain(); v.gain.value = vol; let n = v; if (a.createStereoPanner) { const p = a.createStereoPanner(); p.pan.value = pan; v.connect(p); n = p; } n.connect(HA.master); if (KS.wet) { const w = a.createGain(); w.gain.value = KS.dry ? 0 : .55 + .45 * (1 - clamp(vol, 0, 1)); n.connect(w); w.connect(KS.wet); } return v; };   // further off = more room, less of the thing itself
+function kPlay(a, o, name, vol, at = 0, rate = 1, hp = 70) { const l = Array.isArray(name) ? name : [name], b = KS.b[l[Math.floor(Math.random() * l.length)]]; if (!b) return false; const s = a.createBufferSource(), v = a.createGain(); s.buffer = b; s.playbackRate.value = rate * (.96 + Math.random() * .08); v.gain.value = vol; const f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; s.connect(f); f.connect(v); v.connect(o); s.start(a.currentTime + at); return true; }
+// type: [[sound(s), level, delay, speed, cut everything below this many Hz], ...]. '+' keeps the old cue in the mix (small speakers can't play
+// a heartbeat, but they can play the tone on top of it). Until the recordings are ready the old cue plays. KTRIM = level per cue, measured so the
+// big things are big and a drip is a drip
+function kCues(C) { for (const t in C) { const old = D3SND[t], L = C[t]; D3SND[t] = (a, o) => { let ok = true; const T = a.createGain(); T.gain.value = KTRIM[t] || 1; T.connect(o); for (const [n, v, at, r, hp] of L) { if (n === '+') { const q = a.createGain(); q.gain.value = v; q.connect(T); old && old(a, q); } else ok = kPlay(a, T, n, v, at, r, hp) && ok; } if (!ok && old) old(a, o); KS.log.push(t); if (KS.log.length > 200) KS.log.shift(); }; } }
+kCues({snapj: [['rock0', .55], ['thud', .5]], hurt: [['thud', .9, 0, 1.15], ['puff', .4, .02, .8]], bolt: [['bow', 1, 0, 1.1, 260]], drip: [[['drip1', 'drip2'], .75]], snap: [['thud', .6, 0, 1.3], ['pop', .5]], breath: [['inhale2', .8, 0, .86]], light: [['ignite', .5], ['whoomp', .42, .04, .8]]});
+sfx.clink = () => { const a = hrAC(); if (a) { try { kPlay(a, hrOut(a, 0, .5), 'tink2', .5, 0, 1.25); } catch (e) {} } };
