@@ -20,20 +20,20 @@
 3 | 4 | ep03~n3e~000 | He didn't slow down. | 640,360,900
 3 | 5 | ep03-n3e-n3grave | A mound by the kennel. | 400,340,800
 3 | 6 | ep03~n3f~017 | Not on its hook. Not tonight. | 640,300,800
-4 | L | ep04~haven~033 | The haven's square, in the game now
+4 | L | ep04~haven~034 | The haven's square, in the game now
 4 | 1 | ep04~haven~006 | Up to the haven to find Grandma.
 4 | 2 | ep04~f4~006 | The koi pond cracks and drains.
 4 | 3 | ep04~f4~018 | He carries the koi to a tub. | 660,380,800
 4 | 4 | ep04~f4~047 | The crack runs through the street.
-4 | 5 | ep04~f4~062 | It stops at an empty house by the tree. | 560,400,900
-4 | 6 | ep04-y1-y-f2 | The outer wall comes down over the roots.
-5 | L | ep05-e5d-e5kind2 | The guard who looks away, in the game now | 440,0,0
+4 | 5 | ep04~f4~080 | It stops at an empty house. The neighbours board it up. | 640,380,900
+4 | 6 | ep04~y1~016 | The outer wall comes down over the roots.
+5 | L | ep05~e5d~045 | The guard who looks away, in the game now | 570,0,0
 5 | 1 | ep05~gate~006 | By day a guard turns him back.
 5 | 2 | ep05~gate~024 | His neighbours wait by the gap in the wall. | 640,360,900
 5 | 3 | ep05~e5c~007 | After dark, in through the gap. | 500,480,860
 5 | 4 | ep05~e5c~019 | Past the lantern guards.
-5 | 5 | ep05~e5d~042 | Down the cracked street, goods in hand.
-5 | 6 | ep05~e5e~013 | Morning at the gap. | 620,330,900
+5 | 5 | ep05~e5d~023 | Down the cracked street, goods in hand.
+5 | 6 | ep05~e5e~016 | Morning. The gap gets boarded up. | 640,340,900
 6 | L | ep06-e6d-g_3 | The row loses its tree, in the game now | 600,0,0
 6 | 1 | ep06-e6b-e6_4 | The first cut. | 600,380,900
 6 | 2 | ep06-e6b-e6_7 | He carries the hives clear. | 640,360,900

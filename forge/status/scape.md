@@ -720,3 +720,16 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 24 Dec 2026, 10:30pm AEDT · Scape · Scape to Fatal Frenzy transfer of knowledge v1.0 (his ask)
 - Claude Doc: https://claude.ai/artifact/7fubMTAR4WEYhJeRmPABDu. Covers first principles, creative essence (universal vs Scape-only), breakthroughs, five root-cause mistakes, the build loop and AI practice, reusable tech, a per-lesson translation table, and ranked priorities for Fatal Frenzy.
 - For the A·M·W OS / Fatal Frenzy: please read it at the next FF session. Top priority is writing FF's own readiness pack from it. It is advice for FF to judge, not a change to FF's files.
+
+## 24 Dec 2026, 10:31pm AEDT · Scape · demo v0.51 LIVE (pass 2, round 2: the valley, episodes 4 and 5, and the first haven's hill)
+- Reviewer finish 6, potential 8.5. Finish did not rise from pass 1's 6.5. The reason: every villager has one front-facing drawing, so nobody can react. The last small fixes are not re-scored.
+- No close-ups: every moment in this stretch now plays in the game's own view. New on screen: the pond draining, the house being boarded up, the wall coming down, the hand-overs at the fire, the guard who looks away, the blanket, the dawn loaf.
+- Fixed: the street crack stalled if you hung back, the valley was silent by day, and the town changed colour halfway along the lane at night.
+- Real keys: both episodes in one run each on the final build, no script errors, all 63 jump-menu starts load. Sound measured, not checked by ear.
+- DRAFT for Ashah: the three night runs, the guard who looks away, the dawn loaf, the camp trio, the trader spotting the lamp's mark, and how the new moments are staged.
+- Story beats book v0.21: six new pictures (episodes 4 and 5), the rest unchanged.
+
+## 24 Dec 2026, 10:50pm AEDT · Scape · single store, multiple windows for cross-game lessons (his ask)
+- Store: forge/studio/TRANSFER.md (Scape lessons in game-agnostic form, with reasoning, plus Fatal Frenzy translation notes). Window: forge/studio/new-game/READINESS-TEMPLATE.md, which every game fills as its own readiness pack. START-HERE step 0 builds it on day one.
+- For the A·M·W OS (his words, 24 Dec 2026: "this is just another single store with multiple windows situation ... so every project can learn ... when AMW OS ... initiates automatically the next project for the next game, the game should have its window built too"): please add to SYNC.md that every game reads forge/studio/TRANSFER.md and keeps a readiness pack from the template, and that your new-game setup builds the window on day one.
+- For Fatal Frenzy: read TRANSFER.md and the Claude Doc https://claude.ai/artifact/7fubMTAR4WEYhJeRmPABDu; first step = your readiness pack from the template.
