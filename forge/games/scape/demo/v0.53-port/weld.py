@@ -10,7 +10,7 @@ A0, Z0 = '\n// ===== kp8.js ·', 'window.__kp8 = {P8, ev: s => eval(s)};\n'
 if A0 in h: i, j = h.index(A0), h.index(Z0) + len(Z0); h = h[:i] + h[j:]
 def swap(a, b):
     global h
-    if h.count(b) == 1: return      # an earlier weld of ours already did this one
+    if (b and h.count(b) == 1) or (not b and a not in h): return      # an earlier weld of ours already did this one
     assert h.count(a) == 1, (a[:90], h.count(a)); h = h.replace(a, b)
 # the little one gets up from the table to take the gap (he used to start out on the water)
 swap("at6('kid8', 5262, 3590, 1); }}", "at6('kid8', 5272, 3648, 1); }}")
