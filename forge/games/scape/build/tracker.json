@@ -1,30 +1,14 @@
 {
- "updated": "24 Dec 5:51pm Melbourne time",
- "now": "Round 9 is done: every key room is in. Next: pass 2",
+ "updated": "24 Dec 10:28pm Melbourne time",
+ "now": "Replace all 18 close-ups and full-screen pictures with in-game moments (must be live before pass 2 carries on)",
  "now_steps": [
   [
    "done",
-   "The great bell, live in v0.44"
+   "Episodes 4 and 5: nothing leaves the game view (live in v0.51)"
   ],
   [
-   "done",
-   "The thunderhead, live in v0.45"
-  ],
-  [
-   "done",
-   "The hanging one, live in v0.46"
-  ],
-  [
-   "done",
-   "Meeting the witch, live in v0.47"
-  ],
-  [
-   "done",
-   "The skeleton king, live in v0.48"
-  ],
-  [
-   "done",
-   "The Ranger’s Q, live in v0.49"
+   "doing",
+   "The other scenes: ranch, Kindlewick, port, mine (next live version)"
   ]
  ],
  "done": [
@@ -122,11 +106,39 @@
    "The Ranger’s Q",
    "0.49",
    "6 / potential 8.5"
+  ],
+  [
+   "Beats book v0.19: in-game pictures for all 21 episodes + light theme (page 7)",
+   "",
+   ""
+  ],
+  [
+   "Pass 2 · R1 ranch, episodes 1-3",
+   "0.50",
+   "6.5 / potential 8"
+  ],
+  [
+   "Beats book v0.20: new ranch pictures (pages 16 and 19)",
+   "",
+   ""
+  ],
+  [
+   "Pass 2 · R2 valley, episodes 4-5 + first haven's hill",
+   "0.51",
+   "6 / potential 8.5 (finish didn't rise)"
+  ],
+  [
+   "Beats book v0.21: new pictures for episodes 4 and 5 (pages 30 to 33)",
+   "",
+   ""
   ]
  ],
  "next": [
-  "R9 · Dungeon key rooms: bell, thunderhead, hanging one, meeting the witch, the king, the Ranger's Q",
-  "Pass 2 · back to the start, lift everything toward 9 (with personal playthroughs)"
+  "Pass 2 · R3 valley eps 6-8",
+  "Pass 2 · R4-R5 cliff country",
+  "Pass 2 · R6-R7 Kindlewick (lowest, 5.5: townsfolk facings first)",
+  "Pass 2 · R8 port + ferry",
+  "Pass 2 · R9 dungeons in full: the choir, Smell's 2nd mini-boss, the rooms between, sound by ear"
  ],
  "also_now": []
 }
