@@ -9,3 +9,10 @@ A POTENTIAL round on episodes 4 to 8. No story line, lock or save changed. Every
 - Also: the mudslide comes over the wall itself, tree lines, the caravan's trees, the cart of doors, slumped sleepers.
 
 Weld onto any newer build: demo/v0.53-valley-src/strip.py then weld.py. Play tests: qa/jobs p4k, p5, p67, p7, p8.
+
+# Valley lift 3, v0.74 (25 Dec 2026)
+(Lift 2 above went live as v0.68.) All DRAFT, for Ashah to judge.
+- Ep 8, the camp: the mud has become one calm grassy step along the wall, with the five front doors standing in it like little hill homes. Bulbs from door to door, lamps, quilts on a line, one trodden lane. Seen first at 5:12am. Poles, wires, puddles and planks are gone.
+- Ep 5, the guard: a second lamp (red hood and cape) finds the boy and holds on him up close; only then the kind guard steps in and their shadow falls over him.
+- Ep 4, the square: eight townsfolk of their own (grocer, cafe regular, sweeper, gardener, button seller, a child in a yellow raincoat, a baker, a neighbour). Three come out to look when the pond goes. Five cloth koi on a line hang still while the pond is empty and swim again once the fish are safe. One sun, one shadow direction, warm morning light. The new looks and shadows also show in eps 1 to 3; no line or play there changed.
+- Left for a finish round: the big sawn root at the camp sits at a different angle; the camp's green top could use more texture; beats-book pictures for eps 4 to 8 not swapped yet.
