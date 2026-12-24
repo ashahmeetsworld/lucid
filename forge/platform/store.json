@@ -77,7 +77,7 @@
       "title": "Scape · Story beats",
       "world": "Scape",
       "kind": "Read",
-      "blurb": "The booklet of Scape's story: every episode, the lore and the meaning behind it. Earned by finishing, never sold.",
+      "blurb": "The booklet of Scape's story: every episode, the lore and the meaning behind it. Earned by finishing Scape.",
       "art": "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge/forge/platform/art/scape-hero-kw-night-poster.jpg",
       "unlock": "scape:finished",
       "needs": "Finish Scape",
