@@ -210,3 +210,5 @@ Reviewer questions learned (ask every time):
 - P2-R9 v0.69 · The mine's final boss: a hall as tall as a church, loud iron shows all of it, and one ring of daylight takes the whole place and stays · place 7.5, fight 5.5, finish 6, potential 8 (new scale); its eight faults are fixed in the next ship. LESSON: let the ending answer the dungeon's own rule: every sound ring faded, so the last ring is light and doesn't
 
 - Port lift 3 (v0.71): three neighbouring woods need three different values (pale pier, dark painted ship, orange shed); a palette swap did more for reading depth than any new prop. Score old against new BLIND on paired sheets with Ashah's boards open: absolute scores had stayed flat at 7.7 through three real lifts.
+
+- P2-R9 v0.72 · Every rail in the mine redrawn at the true 3/4 angle; the mine boss's mouth, eye and swallowed lights; the thunderhead room's depth and one shared style · Ashah's own: bell 7.5 (pot 9), thunderhead 9 (pot 10), both before this; changes not re-scored. LESSON: Work out what's square on the ground first, then squash it for our angle

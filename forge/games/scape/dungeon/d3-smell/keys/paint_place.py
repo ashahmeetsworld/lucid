@@ -107,13 +107,14 @@ def fall(p, rng, x, y0, y1, w=9, a=1.0):         # water coming down the rock: b
             if rng.random() < .62: p.r('#4c8a90', x + w / 2 + np.cos(t) * r * 1.2, y1 + 3 + np.sin(t) * r * .42 + 1)
 
 
+CLEAR = [0]      # 1 while the king's hall is being painted a second time, the way he leaves it
 def build(name, seed, plan):
     rng = np.random.default_rng(seed); o = np.array(Image.open(f'{SRC}/d-{name}.png').convert('RGB')); mask = np.array(Image.open(f'{SRC}/m-{name}.png').convert('RGBA'))[..., 3] > 0
     d = dist(mask, 90); im = beyond(rng, d, seed); inside = 90 - dist(~mask, 90); inside = np.where(mask, dist(~mask, 24), 0); p = Pen(im)
     near = (d <= 34) & (o.sum(2) > 110)
     z, mat, wt, extra = plan(rng, mask, inside); lv, kind, src = relief(z, 12, 0); lv = wear(lv, kind, seed)
-    m2 = mat[src, X]; ramps = {0: STONE, 1: GOLD, 2: RED, 3: CLEANS, 4: EARTH}; f = paint(lv, mat, ramps, src); w2 = wt[src, X] & (kind == 0) & mask; vis = mask.copy()
-    im[vis] = f[vis]; water(im, rng, w2, seed, plan.__name__ == 'witch')
+    m2 = mat[src, X]; ramps = {0: STONE, 1: GOLD, 2: RED, 3: CLEANS, 4: EARTH} if not CLEAR[0] else {0: CLEANS, 1: GOLD[1:] + ['#fffbe0'], 2: RED[1:] + ['#e79a8a'], 3: CLEANS, 4: ['#0e1a16', '#1a2c22', '#26452e', '#38603a', '#548046', '#7fa858', '#b4d078']}; f = paint(lv, mat, ramps, src); w2 = wt[src, X] & (kind == 0) & mask; vis = mask.copy()
+    im[vis] = f[vis]; water(im, rng, w2, seed, plan.__name__ == 'witch' or CLEAR[0])
     ms = (m2 == 4) & (kind == 0) & mask
     for y, x in np.argwhere(ms & (rng.random((H, W)) < .1)): p.r('#26402a', x - 1, y); p.r('#4b7036', x, y - 1); p.r('#33562e', x + 1, y); (rng.random() < .16) and p.r('#8fae52', x, y - 1)
     extra(p, rng, w2, lv, m2); q = w2.copy(); [q.__iand__(np.roll(np.roll(w2, a, 1), b, 0)) for a, b in ((-9, 0), (9, 0), (-5, 0), (5, 0), (0, -4), (0, 4))]; q &= inside > 6; pts = np.argwhere(q); pts = pts[np.random.default_rng(1).permutation(len(pts))[:130]]; L.setdefault('wet', {})[name] = [[[int(a), int(b)] for a, b in zip(*[np.flatnonzero(np.diff(np.concatenate([[0], r.astype(int), [0]])) == k) for k in (1, -1)])] for r in w2[130:450:2, :]]; L.setdefault('water', {})[name] = [[int(b), int(a)] for a, b in pts]
@@ -122,7 +123,34 @@ def build(name, seed, plan):
     foot = np.zeros_like(mask); [foot.__ior__(np.roll(np.roll(keep, k, 0), k // 2, 1)) for k in range(1, 6)]; q = foot & mask & ~keep; im[q] = (im[q] * .62).astype(np.uint8); im[keep] = o[keep]
     a = (abs(X - 400) < 15) & (Y > 92) & (Y < 131); im[a] = o[a]
     if hasattr(plan, 'over'): plan.over(Pen(im), rng, mask, d)
+    if CLEAR[0]: flowers(Pen(im), im, ms, mask, w2, inside); moon(im, mask, d); name += '-clean'
     Image.fromarray(im).save(f'{D}/art/base-{name}.png'); return z
+def flowers(p, im, ms, mask, w2, inside):      # small white and blue ones, thick on the moss, a few brave ones out in the joints, all facing the light
+    r = np.random.default_rng(12); ok = mask & ~w2 & (inside > 8) & (Y > 214) & (Y < 420); m = ms & ok; pts = []
+    for src, n, gap in ((np.argwhere(m), 210, 4.2), (np.argwhere(ok & ((ell(400, 300, 178, 108) > .8) | (ell(400, 200, 96, 52) < 1.12)) & (noise(H, W, 13, 90) > .62)), 74, 4.6), (np.argwhere(ok & (abs(X - 400) > 14)), 9, 16)):
+        r.shuffle(src); got = 0
+        for y, x in src:
+            if got >= n: break
+            if all(abs(x - a) + abs(y - b) * 1.5 > gap for a, b in pts): pts.append((x, y)); got += 1
+    for i, (x, y) in enumerate(sorted(pts, key=lambda q: q[1])):
+        a, b, c = [('#ffffff', '#cfe2f0', '#f0c860'), ('#bcd6ff', '#7ea6e8', '#fff2b0'), ('#ffffff', '#d8e0f4', '#f0c860'), ('#ffe6ee', '#e6a8bc', '#f8e08a')][i * 7 % 4]; h = 3 + i % 4
+        p.r('#0c1a1a', x - 1, y + 1, 4, 1); p.r('#38603a', x, y - h, 1, h + 1); p.r('#7fa858', x + (1 if i % 2 else -1), y - h // 2)
+        if i % 3: p.r(b, x - 1, y - h - 1, 3, 3); p.r(a, x, y - h - 2, 1, 1); p.r(a, x - 1, y - h - 1, 3, 1); p.r(a, x - 2, y - h, 1, 1); p.r(a, x + 2, y - h, 1, 1); p.r(c, x, y - h)
+        else: p.r(b, x - 1, y - h, 3, 2); p.r(a, x - 1, y - h - 1, 2, 2)
+def moon(im, mask, d):         # the two dead windows find the sky again, and lay it down across the floor, both the same way
+    p = Pen(im)
+    for sx in (-1, 1):
+        wx = 400 + sx * 84
+        for j in range(-9, 10):
+            hh = int(38 - (abs(j) ** 1.7) * .22)
+            for y in range(126 - hh, 126):
+                if j % 4 == 0 and y > 127 - hh: continue
+                u = (126 - y) / 38; p.r('#f2fbff' if u > .75 - BAY[y % 4, j % 4] * .2 else '#c4e2f8' if u > .4 - BAY[y % 4, j % 4] * .2 else '#8fc0e4', wx + j, y)
+    k = np.zeros((H, W))
+    for x0 in (316, 484):
+        sh = X - (x0 + (Y - 132) * .2)
+        for a, b in ((-20, -8), (-5, 7), (10, 22)): k = np.maximum(k, ((sh > a) & (sh < b) & (Y > 236 + sh * .2) & (Y < 352 + sh * .2)) * np.clip(1.25 - (Y - 236) / 160, 0, 1))
+    k = np.where(mask, np.floor(k * 4 + BAY * .9) / 4, 0); im[:] = np.clip(im * (1 + .55 * k[..., None]) + np.array([14, 24, 34]) * k[..., None], 0, 255).astype(np.uint8)
 
 
 def joints(rng, z, m, size, seed, k=1): s, idn, j = slabs(H, W, seed, size, (0, k), chance=.5); return s, j
@@ -134,17 +162,21 @@ def king(rng, mask, ins):
     a = np.arctan2((Y - 300) / .6, X - 400); r = np.hypot(X - 400, (Y - 300) / .6); ring = np.floor((r - 46) / 23).clip(-1, 5).astype(int); seg = np.floor((a + 3.1416) / 6.2832 * np.where(ring < 0, 6, 12 + ring * 5)).astype(int); u = (a + 3.1416) / 6.2832 * np.where(ring < 0, 6, 12 + ring * 5) - seg
     h = np.random.default_rng(4).random((8, 60)); z = np.where((plat) & (h[ring + 1, seg % 60] > .74) & (r > 54), -1, z)
     jt = ((r - 46) % 23 < 1.1) & (r > 45) & (r < 140) | (np.minimum(u, 1 - u) * r * 6.28 / np.where(ring < 0, 6, 12 + ring * 5) < .8) & (r > 46) & (r < 150); z = np.where(jt & plat, -2, z)
-    for lo, hi in ((46, 51), (92, 96), (147, 153)):                                                                     # gold let into the stone, some of it gone
-        g = (r > lo) & (r < hi) & plat; gone = noise(H, W, 16, 77 + lo) > .68; mat = np.where(g & ~gone, 1, mat); z = np.where(g, np.where(gone, -2, 0), z)
+    for lo, hi in ((45, 53), (91, 97), (146, 154)):                                                                     # gold let into the stone, some of it gone
+        g = (r > lo) & (r < hi) & plat; gone = noise(H, W, 16, 77 + lo) > .68; mat = np.where(g & ~gone, 1, mat); z = np.where(g, np.where(gone, -1, -2), z)
     for i in range(8):                                                                                                  # and lines of it running to the seat's ring
-        q = abs(((a - i * .7854 - .3927 + 3.1416) % 6.2832) - 3.1416) * r; g = (q < 1.3) & (r > 54) & (r < 146) & (noise(H, W, 12, 60) < .66); mat = np.where(g & plat, 1, mat); z = np.where(g & plat, 0, z)
+        q = abs(((a - i * .7854 - .3927 + 3.1416) % 6.2832) - 3.1416) * r; g = (q < 2.1) & (r > 54) & (r < 146) & (noise(H, W, 12, 60) < .66); mat = np.where(g & plat, 1, mat); z = np.where(g & plat, -2, z)
     brk = plat & (ell(300, 366, 30, 15) + (noise(H, W, 7, 9) - .5) * .7 < 1) | plat & (ell(541, 262, 20, 22) + (noise(H, W, 7, 12) - .5) * .7 < 1); z[brk] = -5; wt = wt | brk; mat[brk] = 0    # corners of the floor that have gone in
     for k, (rx, ry) in enumerate([(88, 46), (76, 38), (64, 30), (52, 23)]):                                              # the stair, three pixels a step
         q = ell(400, 200, rx, ry) < 1; z[q] = 3 * (k + 1); mat[q] = 0; wt[q] = False; rim = q & (ell(400, 200, rx - 5, ry - 3.4) > 1); mat[rim & (k in (0, 3))] = 1
-    fray = (noise(H, W, 5, 21) - .5) * 5 * (noise(H, W, 14, 22) > .45); run = (abs(X - 400) < 10 + fray.clip(-3, 1)) & (Y > 214) & (Y < 392 + (np.sin(X * 1.9) * 2)); mat = np.where(run & (plat | walk), 2, mat); z = np.where(run & (z < 0), 0, z); mat = np.where(run & (abs(X - 400) > 7) & (noise(H, W, 10, 23) > .3), 1, mat)
+    fray = (noise(H, W, 5, 21) - .5) * 5 * (noise(H, W, 14, 22) > .45); cx = 400 + 2.6 * np.sin((Y - 250) * .034) * np.clip((Y - 246) / 40, 0, 1); rip = 318 + (X - 400) * .5 + (noise(H, W, 3, 25) - .5) * 9; run = (abs(X - cx) < 10 + fray.clip(-3, 1)) & (Y > 214) & (Y < 388 + (noise(H, W, 3, 26) - .5) * 16) & ~((Y > rip) & (Y < rip + 9 + (X - 400) * .35)); king.fold = [(262, .3), (289, -.25), (306, .4), (343, -.35), (362, .3)]; mat = np.where(run & (plat | walk), 2, mat); z = np.where(run & (z < 0), 0, z)
+    for fy, sl in king.fold: z = np.where(run & (abs(Y - fy - (X - 400) * sl) < 2.2), 1, z)
+    mat = np.where(run & (abs(X - cx) > 7) & (noise(H, W, 10, 23) > .3), 1, mat)
     mos = plat & (lumps(26, 91) > .73) & (e > .52) & (z > -3) | run & (lumps(15, 24) > .74); mat[mos] = 4; king.z = z
     def extra(p, rng, w2, lv, m2):
-        im = p.im; run2 = m2 == 2; hem = run2 & ((Y % 13 == 0) | (abs(X - 400) == 4) & (Y % 4 < 2)); im[hem] = hx('#a5474c'); wetrun = run2 & (Y > 360); im[wetrun] = (im[wetrun] * .72).astype(np.uint8); st = run2 & (Y < 252) & np.isin((Y - 1) % 8, (0, 1)) & False; im[st] = hx('#2c0f18'); fade = run2 & (noise(H, W, 8, 40) > .68); im[fade] = hx('#54202c')
+        im = p.im; run2 = m2 == 2; hem = run2 & ((Y % 13 == 0) | (abs(X - np.round(400 + 2.6 * np.sin((Y - 250) * .034) * np.clip((Y - 246) / 40, 0, 1))) == 4) & (Y % 4 < 2)); im[hem] = hx('#a5474c')
+        edge = np.roll(run2, 2, 1) & ~run2 & (m2 != 1) & (Y > 252) & (Y < 392) & (abs(X - 400) < 18); im[edge] = (im[edge] * .55).astype(np.uint8); under = np.roll(run2, 2, 0) & ~run2 & (Y > 300) & (Y < 396) & (abs(X - 400) < 18) & (m2 != 1); im[under] = (im[under] * .5).astype(np.uint8)
+        wetrun = run2 & (Y > 360); im[wetrun] = (im[wetrun] * .72).astype(np.uint8); st = run2 & (Y < 252) & np.isin((Y - 1) % 8, (0, 1)) & False; im[st] = hx('#2c0f18'); fade = run2 & (noise(H, W, 8, 40) > .68); im[fade] = hx('#54202c')
         root(p, rng, [(236, 214), (258, 236), (276, 262), (300, 268), (318, 292), (312, 306)], 6, 1); root(p, rng, [(556, 338), (520, 356), (500, 380), (470, 384), (452, 396)], 6, 1); root(p, rng, [(276, 262), (270, 292), (286, 306)], 3, 1)
         side = w2 & ((ell(400, 300, 172, 105) > 1)); reeds(p, rng, side & (ins > 5) & (ins < 18) & (abs(X - 400) > 60), 26)
         for x, y in ((246, 262), (238, 318), (566, 268), (558, 344), (304, 372), (544, 262), (452, 396), (338, 396)):
@@ -350,4 +382,4 @@ def pillar():     # one of the hall's columns: fluted, banded in gold, broken at
         if 6 < y < 103 and 0 <= x < 33 and im[y, x, 3]: P(['#26402a', '#4b7036', '#33562e', '#8fae52'][int(rr.integers(0, 4) * (rr.random() < .8))], x, y)
     Image.fromarray(im).save(D + '/art/pillar.png')
 if __name__ == '__main__':
-    build('thunder', 47, thunder); build('witch', 53, witch); build('veil', 61, veil); build('king', 71, king); build('censer', 83, censer); pillar(); pilgrims(); json.dump(L, open(D + '/art/place.json', 'w')); print(L)
+    build('thunder', 47, thunder); build('witch', 53, witch); build('veil', 61, veil); build('king', 71, king); build('censer', 83, censer); pillar(); pilgrims(); wet = dict(L['wet']); CLEAR[0] = 1; build('king', 71, king); CLEAR[0] = 0; L['wet'] = wet; json.dump(L, open(D + '/art/place.json', 'w')); print(L)
