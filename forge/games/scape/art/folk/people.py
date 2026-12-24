@@ -3,7 +3,7 @@ GUARDS = [
   # the older of the two on the gate: broad, square, a big grey moustache
   P('guard_a', skin='#d9a47c', hair='#8c8880', style='crop', hat='kettle', hatc='#7d8894', band='#8a6a3a', beard='tache', beardc='#a8a49a', hw=11, hh=11, sw=15, bw=13, th=10, lh=4, depth=9, belly=1, coat='#4d6150', trim='#b08a48', legs='#3f3a3c', boots='#3a2a24', wear='tunic', cape='#3c4c60', badge='#e8cf86'),
   # the one who looks away: tall, thin, stooped, a tin hat a size too big
-  P('guard_kind', skin='#c98d68', hair='#3a2620', style='bob', hat='kettle', hatc='#8b949c', band='#8a6a3a', hw=9, hh=11, sw=9, bw=9, th=10, lh=6, depth=6, stoop=1, coat='#54684f', trim='#b08a48', legs='#4a4038', boots='#33241f', wear='tunic', cape='#44546a', badge='#e8cf86', mouth='flat'),
+  P('guard_kind', skin='#d9a27e', hair='#3a2620', style='short', hat='kettle', hatc='#8b949c', band='#8a6a3a', hw=11, hh=11, sw=9, bw=9, th=10, lh=6, depth=6, stoop=1, coat='#54684f', trim='#b08a48', legs='#4a4038', boots='#33241f', wear='tunic', cape='#44546a', badge='#e8cf86', mouth='dot'),
   # the third lamp inside: a stout woman with a plait
   P('guard_c', skin='#e9bd94', hair='#a5562e', style='plait', hat='kettle', hatc='#76818d', band='#8a6a3a', hw=11, hh=10, sw=13, bw=13, th=9, lh=4, depth=8, coat='#4d6150', trim='#b08a48', legs='#3f3a3c', boots='#3a2a24', wear='tunic', cape='#3c4c60', badge='#e8cf86', lash=True),
 ]
@@ -43,11 +43,11 @@ ASLEEP = ['sleep_front', 'sleep_side']                                          
 SHEETS['valley'] = (VALLEY, ASLEEP); LYING['valley-asleep'] = VALLEY
 # ---- Kindlewick's crowd: slate, stone and lamp gold, no two the same outline
 KW2 = [
-  P('cw_cook', skin='#e2ad86', hair='#5a4038', style='short', hat='beanie', hatc='#d9d2c2', hw=13, hh=10, sw=13, bw=13, th=9, lh=3, depth=9, belly=2, coat='#8d8f98', apron='#ddd4c0', legs='#3c4050', boots='#2e262a', wear='tunic', beard='tache'),
+  P('cw_cook', skin='#e2ad86', hair='#5a4038', style='tufts', hat='headband', hatc='#d9d2c2', hw=13, hh=10, sw=13, bw=13, th=9, lh=3, depth=9, belly=2, coat='#8d8f98', apron='#ddd4c0', legs='#3c4050', boots='#2e262a', wear='tunic', beard='tache'),
   P('cw_widow', skin='#e8c0a0', hair='#55485a', style='bob', hat='hood', hatc='#3e4458', hw=11, hh=11, sw=11, bw=11, th=9, lh=4, depth=7, coat='#4a5068', legs='#2c2c3a', boots='#24202a', wear='robe', stoop=1),
   P('cw_student', skin='#b07a58', hair='#30242a', style='topknot', glasses=True, hw=11, hh=10, sw=9, bw=9, th=8, lh=5, depth=5, coat='#5a7088', under='#e0d8c4', scarf='#c89a4a', legs='#4a4450', boots='#33282c', wear='coat', bag='#7a5a40'),
   P('cw_mason', skin='#c08a66', hair='#6b625c', style='crop', hw=11, hh=11, sw=17, bw=13, th=10, lh=4, depth=9, coat='#8a8578', legs='#4c5260', boots='#3a2e2a', wear='tunic', trim='#5a4634', beard='stubble', sleeve='#c08a66'),
-  P('cw_grandma', skin='#e6b898', hair='#d6d2d0', style='bun', glasses=True, hw=11, hh=9, sw=11, bw=13, th=7, lh=2, depth=8, stoop=2, coat='#56607a', shawl='#c4a25c', legs='#3a3a48', boots='#2e262a', wear='skirt'),
+  P('cw_grandma', skin='#e6b898', hair='#d6d2d0', style='bob', hat='kerchief', hatc='#6c5a78', band='#c9c0d0', hw=11, hh=9, sw=11, bw=13, th=7, lh=2, depth=8, stoop=2, coat='#56607a', shawl='#c4a25c', legs='#3a3a48', boots='#2e262a', wear='skirt'),
   P('cw_clerk', skin='#efcbaa', hair='#b98a4a', style='side', hw=9, hh=11, sw=11, bw=9, th=9, lh=5, depth=6, coat='#3f4c68', under='#e6e0d0', trim='#c9a04e', legs='#6a6c78', boots='#28222a', wear='coat'),
   P('cw_curls', skin='#7d5240', hair='#2a1f26', style='curls', hw=11, hh=10, sw=11, bw=11, th=9, lh=4, depth=7, coat='#9a7440', under='#d8cbb0', legs='#3a3440', boots='#33262a', wear='skirt', trim='#e0c070', lash=True),
   P('cw_coalman', skin='#a87858', hair='#3a3236', style='short', hat='flat', hatc='#4c4a50', hw=11, hh=10, sw=13, bw=11, th=9, lh=4, depth=8, coat='#5a5560', under='#8a8480', legs='#36343e', boots='#241e24', wear='coat', scarf='#8a4a42', beard='full', beardc='#4a3e40'),
@@ -64,10 +64,10 @@ KW3 = [
 ]
 KW4 = [
   P('kid_small', skin='#efc39c', hair='#c98f4a', style='bun', hw=11, hh=9, sw=9, bw=9, th=5, lh=2, depth=5, coat='#b8894a', legs='#4a4456', boots='#5a3a30', wear='skirt', blush=True, trim='#e6cc88'),
-  P('kid_tall', skin='#a86f50', hair='#2e2228', style='curls', hw=11, hh=9, sw=9, bw=9, th=6, lh=4, depth=5, coat='#5c7c86', under='#e0d8c4', legs='#5a4a40', boots='#3a2a2a', wear='vest', sleeve='#d9cfb8', scarf='#a8483e'),
+  P('kid_tall', skin='#a86f50', hair='#2e2228', style='topknot', hw=11, hh=9, sw=9, bw=9, th=6, lh=4, depth=5, coat='#5c7c86', under='#e0d8c4', legs='#5a4a40', boots='#3a2a2a', wear='vest', sleeve='#d9cfb8', scarf='#a8483e'),
   P('lamp_maker', skin='#d8a47e', hair='#8f8a8c', style='mane', glasses=True, hat='headband', hatc='#d8a848', hw=11, hh=11, sw=11, bw=11, th=10, lh=4, depth=7, stoop=1, coat='#54586c', apron='#7a5638', legs='#3a3a48', boots='#2c2428', wear='tunic', trim='#7a5638', sleeve='#c8bca4'),
   P('smug_nan', skin='#d49c78', hair='#cfc8c4', style='mane', hat='flat', hatc='#4a3e3a', hw=11, hh=10, sw=13, bw=13, th=8, lh=3, depth=9, belly=1, stoop=1, coat='#54424a', shawl='#7a6a4a', legs='#3a3238', boots='#2a2024', wear='longcoat'),
-  P('smug_oar', skin='#85593f', hair='#221a20', style='bald', hw=11, hh=11, sw=17, bw=13, th=11, lh=5, depth=9, coat='#4c5c60', legs='#3a3640', boots='#241e22', wear='tunic', trim='#8a6a3c', sleeve='#85593f', beard='full', beardc='#2e2428'),
+  P('smug_oar', skin='#85593f', hair='#221a20', style='crop', hat='beanie', hatc='#6e3a3a', hw=11, hh=11, sw=17, bw=13, th=11, lh=5, depth=9, coat='#6a6656', legs='#3a3640', boots='#241e22', wear='tunic', trim='#8a6a3c', sleeve='#4c5c60', beard='tache', beardc='#2e2428'),
   P('smug_rope', skin='#dca680', hair='#8c4a30', style='topknot', hw=9, hh=10, sw=9, bw=9, th=9, lh=6, depth=5, coat='#7c4a3c', under='#c8b48c', legs='#4c5058', boots='#2c2226', wear='vest', sleeve='#b8a88c', scarf='#3f5a64', lash=True),
   P('smug_tea', skin='#c58e6a', hair='#4a3a34', style='tufts', beard='waxed', hat='kerchief', hatc='#5a6a4c', hw=13, hh=10, sw=11, bw=13, th=9, lh=3, depth=9, belly=2, coat='#6c5a48', under='#cbbfa2', legs='#3c3a40', boots='#2a2024', wear='coat'),
   P('smug_net', skin='#e6b996', hair='#3c3036', style='short', hat='hood', hatc='#44505c', hw=9, hh=10, sw=11, bw=9, th=10, lh=5, depth=6, coat='#4c5a68', legs='#3a3640', boots='#28222a', wear='longcoat', beard='stubble'),
@@ -103,13 +103,13 @@ CLIFF = [
 ]
 # ---- the port: sun, salt, borrowed clothes. Everybody from somewhere else, so nobody matches
 PORT = [
-  P('boat_hand', skin='#7a4e38', hair='#241c20', style='bob', hat='kerchief', hatc='#c0503e', band='#e8d8b0', hw=11, hh=10, sw=13, bw=9, th=9, lh=5, depth=7, coat='#d8d0b8', legs='#4a6078', boots='#5a3c2a', wear='tunic', trim='#34506a', pattern='stripe'),
+  P('boat_hand', skin='#7a4e38', hair='#241c20', style='mane', hat='headband', hatc='#c0503e', hw=11, hh=10, sw=13, bw=9, th=9, lh=5, depth=7, coat='#d8d0b8', legs='#4a6078', boots='#5a3c2a', wear='tunic', trim='#34506a', pattern='stripe'),
   P('forger', skin='#e8c2a2', hair='#b8a8a0', style='side', glasses=True, hw=9, hh=11, sw=9, bw=9, th=9, lh=5, depth=5, stoop=1, coat='#4a5a54', under='#ece4cc', legs='#4a4448', boots='#2e2626', wear='longcoat', scarf='#7a4a68', trim='#7a4a68'),
   P('ship_cook', skin='#d79468', hair='#3a2a28', style='tufts', beard='waxed', hat='beanie', hatc='#e6dec8', hw=13, hh=11, sw=15, bw=15, th=9, lh=3, depth=9, belly=3, coat='#c87a4a', apron='#e6dec8', legs='#5a5048', boots='#3a2a24', wear='tunic', sleeve='#d79468', blush=True),
   P('net_mender', skin='#c88e68', hair='#e0dad0', style='bun', hw=11, hh=9, sw=11, bw=13, th=8, lh=2, depth=8, stoop=2, coat='#3f6470', shawl='#d8b46a', legs='#3a3a44', boots='#4a342a', wear='skirt', lash=True),
   P('hauler', skin='#a86c4a', hair='#2a2022', style='bald', beard='full', beardc='#33262a', hw=11, hh=11, sw=17, bw=13, th=11, lh=5, depth=9, coat='#c9a05a', legs='#3f5468', boots='#3a2a24', wear='tunic', trim='#6a3e2c', sleeve='#a86c4a'),
   P('old_sailor', skin='#cf9672', hair='#e8e4da', style='short', hat='cap', hatc='#2f4560', band='#e0b85c', beard='full', beardc='#e8e4da', hw=11, hh=10, sw=13, bw=11, th=9, lh=4, depth=8, belly=1, stoop=1, coat='#35506c', under='#d8ccb0', trim='#e0b85c', legs='#4c4a50', boots='#2c2426', wear='coat'),
-  P('tall_hauler', skin='#5e3e30', hair='#1f191e', style='topknot', hw=9, hh=11, sw=13, bw=9, th=12, lh=7, depth=7, coat='#4f8078', legs='#c8b48c', boots='#5a3c2a', wear='vest', sleeve='#5e3e30', trim='#d8a24c', under='#5e3e30'),
+  P('tall_hauler', skin='#5e3e30', hair='#1f191e', style='topknot', hw=9, hh=11, sw=13, bw=9, th=11, lh=7, depth=7, coat='#4f8078', legs='#c8b48c', boots='#5a3c2a', wear='vest', sleeve='#5e3e30', trim='#d8a24c', under='#5e3e30'),
   P('port_kid', skin='#d8a078', hair='#b06a3a', style='curls', hw=11, hh=9, sw=9, bw=9, th=5, lh=3, depth=5, coat='#e0c070', legs='#46627a', boots='#d8a078', wear='tunic', trim='#46627a', blush=True),
   P('washer', skin='#b57c58', hair='#33262c', style='mane', hat='headband', hatc='#e0b85c', hw=11, hh=10, sw=13, bw=13, th=10, lh=4, depth=8, coat='#8a4658', apron='#d8ccb0', legs='#3a3a44', boots='#5a3c2a', wear='skirt', sleeve='#c8788a', lash=True),
   P('rope_porter', skin='#eab890', hair='#c98a48', style='crop', hw=11, hh=10, sw=11, bw=11, th=10, lh=5, depth=7, coat='#b45a40', legs='#4a4a58', boots='#3a2a26', wear='tunic', trim='#e8d8b0', pattern='stripe', beard='tache', beardc='#c98a48', bag='#8a6a44'),

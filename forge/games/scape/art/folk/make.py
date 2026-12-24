@@ -6,7 +6,7 @@ def sheet(ps, cols):
     im = Image.new('RGBA', (F.W * len(cols), F.H * len(ps)), (0, 0, 0, 0))
     for r, p in enumerate(ps):
         for c, n in enumerate(cols):
-            if n != 'spare': im.paste(p.pose(n), (c * F.W, r * F.H))
+            im.paste(p.pose(n), (c * F.W, r * F.H))
     return im
 def lying(ps, w=40, h=20):
     im = Image.new('RGBA', (w * 2, h * len(ps)), (0, 0, 0, 0))                  # left: as they are, right: under a blanket

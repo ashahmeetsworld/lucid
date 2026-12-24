@@ -5,7 +5,7 @@ import colorsys
 from PIL import Image
 W, H, CX = 24, 34, 11
 COLS = ['front', 'front_step', 'side_a', 'side_b', 'back_a', 'back_b', 'side_shy', 'back_shy', 'back_look', 'side_sleeve', 'arms_up', 'sit_side',   # 0-11
-        'spare', 'sit_front', 'kneel_front', 'kneel_side', 'reach', 'carry_front', 'carry_side', 'clap', 'recoil', 'point', 'huddle', 'look_round', 'side', 'back']   # 12-25
+        'clap_open', 'sit_front', 'kneel_front', 'kneel_side', 'reach', 'carry_front', 'carry_side', 'clap', 'recoil', 'point', 'huddle', 'look_round', 'side', 'back']   # 12-25
 
 def rgb(s): return tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
 def shift(c, dv, ds=0, dh=0, to=None):
@@ -202,14 +202,14 @@ class Person:
     def arms_front(s, A, pose, dy=0, back=False):
         boot, hip, sh, _ = s.lv(dy); l = CX - s.sw // 2; r = CX + s.sw // 2 - 1; y = sh + 1; e = hip - 2; w = 2; bl = s.belly // 2
         P = {'down': [[(l - bl // 2, y), (l - bl, e)], [(r + bl // 2, y), (r + bl, e)]], 'step': [[(l, y), (l - bl, e - 1)], [(r, y), (r + bl, e + 1 - 1)]], 'shy': [[(l + 1, y), (l + 1, e - 1)], [(r - 1, y), (r - 1, e - 1)]],
-             'up': [[(l, y), (l - 2, sh - 3), (l - 2, sh - 8)], [(r, y), (r + 2, sh - 3), (r + 2, sh - 8)]], 'clap': [[(l, y), (l - 1, sh + 3), (CX - 3, sh + 2)], [(r, y), (r + 1, sh + 3), (CX + 2, sh + 2)]],
+             'up': [[(l, y), (l - 2, sh - 3), (l - 2, sh - 8)], [(r, y), (r + 2, sh - 3), (r + 2, sh - 8)]], 'clap': [[(l, y), (l - 1, sh + 4), (CX - 2, sh + 4), (CX - 2, sh + 2)], [(r, y), (r + 1, sh + 4), (CX + 1, sh + 4), (CX + 1, sh + 2)]], 'clap_open': [[(l, y), (l - 2, sh + 4), (l - 2, sh + 2)], [(r, y), (r + 2, sh + 4), (r + 2, sh + 2)]],
              'carry': [[(l, y), (l - 1, sh + 4), (CX - 4, sh + 5)], [(r, y), (r + 1, sh + 4), (CX + 3, sh + 5)]], 'huddle': [[(l + 1, y), (l, sh + 4), (CX + 1, sh + 5)], [(r - 1, y), (r, sh + 3), (CX - 2, sh + 3)]],
-             'push': [[(l, y), (l - 1, sh - 2), (l - 1, sh - 6)], [(r, y), (r + 1, sh - 2), (r + 1, sh - 6)]], 'lap': [[(l, y), (l, sh + 4), (CX - 3, sh + 6)], [(r, y), (r, sh + 4), (CX + 2, sh + 6)]], 'work': [[(l, y), (l, sh + 5), (CX - 3, sh + 8)], [(r, y), (r, sh + 5), (CX + 2, sh + 8)]]}[pose]
+             'push': [[(l, y + 3), (l - 1, y + 2), (l - 1, sh - 1)], [(r, y + 3), (r + 1, y + 2), (r + 1, sh - 1)]], 'lap': [[(l, y), (l, sh + 4), (CX - 3, sh + 6)], [(r, y), (r, sh + 4), (CX + 2, sh + 6)]], 'work': [[(l, y), (l, sh + 5), (CX - 3, sh + 8)], [(r, y), (r, sh + 5), (CX + 2, sh + 8)]]}[pose]
         for i, p in enumerate(P): s.arm(A, p, dark=i == 1 and pose in ('down', 'step', 'shy'), w=w)
     def arm_side(s, A, pose, dy=0, far=False):
         boot, hip, sh, _ = s.lv(dy); x = CX - 1 + (1 if far else 0) - round(s.stoop * .4); y = sh + 1; e = hip - 2
         p = {'down': [(x, y), (x, e)], 'fwd': [(x, y), (x - 1, y + 3), (x - 3, e - 0)], 'bwd': [(x, y), (x + 1, y + 3), (x + 3, e)], 'shy': [(x - 1, y), (x - 2, e - 2)], 'sleeve': [(x + 1, y), (x - 2, y + 2), (x - 4, y - 2)], 'reach': [(x, y + 1), (x - 6, y + 1)], 'point': [(x, y + 1), (x - 7, y)],
-             'carry': [(x, y), (x, y + 3), (x - 4, y + 3)], 'recoil': [(x, y + 1), (x - 4, y + 2), (x - 5, y - 2)], 'push': [(x, y + 1), (x - 6, y - 1)], 'lap': [(x, y), (x - 1, y + 3), (x - 3, y + 4)], 'work': [(x, y), (x - 2, y + 3), (x - 5, y + 6)], 'lantern': [(x, y + 1), (x - 3, H - 16), (x - 6, H - 16)], 'brim': [(x + 1, y), (x - 2, y), (x - 5, y - 5)]}[pose]
+             'carry': [(x, y), (x, y + 3), (x - 4, y + 3)], 'recoil': [(x, y + 1), (x - 5, y + 1)], 'push': [(x, y + 1), (x - 6, y - 1)], 'lap': [(x, y), (x - 1, y + 3), (x - 3, y + 4)], 'work': [(x, y), (x - 2, y + 3), (x - 5, y + 6)], 'lantern': [(x, y + 1), (x - 3, H - 16), (x - 6, H - 16)], 'brim': [(x + 1, y), (x - 2, y), (x - 5, y - 5)]}[pose]
         s.arm(A, p, dark=far)
 
     # ---- the head: ox, oy move it; view front / side / back
@@ -238,7 +238,7 @@ class Person:
             for x in range(a, b + 1):
                 if view == 'back': on = {'bald': False, 'tufts': y0 + 4 <= y <= y1 - 1, 'crop': y < y1 - 2, 'side': y < y1 - 1}.get(st, y < y1 + 1)
                 elif view == 'side':
-                    u = x - a; on = {'bald': False, 'tufts': y0 + 4 <= y <= y1 - 2 and u >= h + 2, 'crop': y < fy - 1 or (u >= h + 2 and y < y1 - 2), 'side': y < fy or (u >= h + 1 and y < y1 - 2), 'bob': y < fy or (u >= h - 0 and y <= y1), 'short': y < fy or (u >= h + 1 and y < y1 - 1)}.get(st, y < fy or (u >= h and y <= y1 - 1) or (u == h - 1 and y < ey + 1))
+                    u = x - a; on = {'bald': False, 'tufts': y0 + 4 <= y <= y1 - 2 and u >= h + 2, 'crop': y < fy - 1 or (u >= h + 2 and y < y1 - 2), 'side': y < fy or (u >= h + 1 and y < y1 - 2), 'bob': y < fy or (u >= h - 0 and y <= y1), 'short': y < fy or (u >= h + 1 and y < y1 - 1)}.get(st, y < fy or (u >= h and y <= y1 - (0 if st in ('long', 'mane', 'plait') else 1)) or (u == h - 1 and y < ey + 1))
                 else:
                     u = min(x - a, b - x); on = {'bald': False, 'tufts': u < 1 and y0 + 4 <= y <= y1 - 2, 'crop': y < fy - 1 or (u < 1 and y < ey), 'side': y < fy - 1 or (u < 1 and y < ey + 1) or (y == fy - 1 and x > cx - 2), 'part': y < fy - 1 or (u < 1) or (y == fy - 1 and abs(x - cx) > 1) or (y == fy and u < 2), 'bob': y < fy or u < 1 or (u < 2 and y > ey), 'bun': y < fy - 1 or (y == fy - 1 and u < 3) or (u < 1 and y < y1 - 1), 'curls': y < fy or u < 1 or (y == fy and u < 2)}.get(st, y < fy - 1 or (u < 1) or (y == fy - 1 and abs(x - cx) != 1))
                 if on: hr(x, y)
@@ -275,18 +275,19 @@ class Person:
         elif view == 'side': s.face_side(A, a, fy, ey, y1, eyes)
         s.hatdraw(A, view, cx, a, b, y0, fy, y1, eyes)
     def face(s, A, cx, fy, ey, y1, a, b, eyes, turn):
-        K, B = s.R['skin'], s.R['beard']; E = rgb(s.eye); W_ = (246, 238, 226); xs = (cx - 2, cx + 2) if s.hw < 13 else (cx - 3, cx + 2)
+        K, B = s.R['skin'], s.R['beard']; E = rgb(s.eye); W_ = (190, 198, 200); xs = (cx - 2, cx + 2) if s.hw < 13 else (cx - 3, cx + 2)
         if turn: xs = (cx - 1, cx + 2) if turn < 0 else (cx - 2, cx + 1)
         d = 1 if s.hh > 11 else 0
         if s.beard in ('full', 'long'):
             n = 0 if s.beard == 'full' else 3
-            q = {y: (a + (y > y1 - 1), b - (y > y1 - 1)) for y in range(ey + 2, y1 + 1)}
+            g_ = 1 if s.style == 'bald' else 0; q = {y: (a + (y > y1 - 1), b - (y > y1 - 1)) for y in range(ey + 2 + g_, y1 + 1)}
             for i in range(n + 1): q[y1 + 1 + i] = (a + 1 + min(i, 3) + (n == 0), b - 1 - min(i, 3) - (n == 0))
             L = fill(q, B, top=False)
             for (x, y) in L:
                 if (x + y) % 4 == 0 and y > ey + 3: L[(x, y)] = B.d
-            for x in (cx - 1, cx, cx + 1): L[(x, ey + 2)] = K.d if x == cx else B.m
-            for x in (a, b): L[(x, ey + 1)] = B.m
+            if not g_:
+                for x in (cx - 1, cx, cx + 1): L[(x, ey + 2)] = K.d if x == cx else B.m
+                for x in (a, b): L[(x, ey + 1)] = B.m
             A.put(L, B.o, sep=False); A.dot(cx, ey + 3, B.x); A.dot(cx - 1, ey + 3, B.x)
         elif s.beard == 'stubble':
             for x in range(a + 2, b - 1): A.dot(x, y1, shift(K.d, .85))
@@ -296,7 +297,7 @@ class Person:
                 A.dot(x, ey, E); A.dot(x, ey + 1, E)
                 if s.lash: A.dot(x + (-1 if i == 0 else 1), ey, shift(K.d, .8))
             elif eyes == 'down': A.dot(x, ey + 1, E); A.dot(x, ey, K.d)
-            else: A.dot(x - (i == 0), ey + 1, E); A.dot(x, ey + 1, E); A.dot(x + (i == 1), ey + 1, E)
+            else: q = -1 if i == 0 else 1; k = shift(rgb(s.skin), .5, .25, .3, .97); A.dot(x, ey + 2 - (s.beard in ('full', 'long')), k); A.dot(x - 1, ey + 1 - (s.beard in ('full', 'long')), k); A.dot(x + 1, ey + 1 - (s.beard in ('full', 'long')), k)
             if s.brow and not s.glasses:
                 c = B.d if s.style in ('bald', 'tufts') or s.beard else s.R['hair'].d
                 for q in ((x - 1, x) if i == 0 else (x, x + 1)): A.dot(q, ey - 1 - (eyes == 'open') * 0, c)
@@ -314,7 +315,7 @@ class Person:
             if s.beard == 'waxed': A.dot(cx - 3, y - 1, B.m); A.dot(cx + 3, y - 1, B.d)
             else: A.dot(cx - 3, y + 1, B.d); A.dot(cx + 3, y + 1, B.d); A.dot(cx - 2, y + 1, B.d); A.dot(cx + 2, y + 1, B.d)
         elif s.beard not in ('full', 'long'):
-            M = shift(rgb(s.skin), .55, .5, .4, .99); y = min(y1 - 1, ey + 3)
+            M = shift(rgb(s.skin), .58, .25, .3, .99); y = min(y1 - 1, ey + 3)
             if s.mouth == 'smile': A.dot(cx - 1, y, M); A.dot(cx, y, M); A.dot(cx + 1, y - 1 if s.hh > 10 else y, M)
             elif s.mouth == 'o': A.dot(cx, y, M); A.dot(cx, y - 1, M)
             else: A.dot(cx, y, M); A.dot(cx - 1, y, M) if s.mouth == 'flat' else None
@@ -323,21 +324,21 @@ class Person:
         A.put({(a - 1, ey + 1): K.l}, K.o, sep=False)                        # the nose
         if s.hh > 11: A.dot(a - 1, ey + 2, K.m)
         if s.beard in ('full', 'long'):
-            q = {y: (a + (y == ey + 2), a + s.hw // 2 + 1) for y in range(ey + 2, y1 + 2 + (3 if s.beard == 'long' else 0))}
+            g_ = 1 if s.style == 'bald' else 0; q = {y: (a + (y == ey + 2), a + s.hw // 2 + 1) for y in range(ey + 2 + g_, y1 + 2 + (3 if s.beard == 'long' else 0))}
             L = fill(q, B, top=False); A.put(L, B.o, sep=False); A.dot(a + s.hw // 2 + 1, ey + 1, B.d)
             for y in range(ey + 2, y1 + 1):
-                for x in range(a + s.hw // 2 + 2, a + s.hw - (y == y1)): A.dot(x, y, s.R['hair'].d)
+                for x in range(a + s.hw // 2 + 2, a + s.hw - (y == y1)): A.dot(x, y, s.R['hair'].d if s.style not in ('bald',) else K.d)
         elif s.beard in ('tache', 'waxed'):
             for x in range(a - 1, a + 3): A.dot(x, ey + 2, B.m)
             A.dot(a + 3, ey + (1 if s.beard == 'waxed' else 3), B.d)
         else: A.dot(a, ey + 3 if ey + 3 < y1 else ey + 2, shift(rgb(s.skin), .6, .4, .4, .99))
         if eyes == 'open': A.dot(u, ey, E); A.dot(u, ey + 1, E)
         elif eyes == 'down': A.dot(u, ey + 1, E); A.dot(u, ey, K.d)
-        else: A.dot(u, ey + 1, E); A.dot(u + 1, ey + 1, E)
+        else: k = shift(rgb(s.skin), .5, .25, .3, .97); A.dot(u, ey + 1, k); A.dot(u + 1, ey + 1, k)
         if s.brow and not s.glasses:
             c = s.R['hair'].d; A.dot(u, ey - 1, c); A.dot(u + 1, ey - 1, c)
         if s.glasses:
-            G = (64, 48, 44); [A.dot(x, y, G) for x, y in ((u - 1, ey - 1), (u, ey - 1), (u + 1, ey - 1), (u - 1, ey + 2), (u, ey + 2), (u + 1, ey + 2), (u + 2, ey), (u + 3, ey), (u + 4, ey))]; A.dot(u - 1, ey, (246, 238, 226)); A.dot(u + 1, ey, (246, 238, 226))
+            G = (64, 48, 44); [A.dot(x, y, G) for x, y in ((u - 1, ey - 1), (u, ey - 1), (u + 1, ey - 1), (u - 1, ey + 2), (u, ey + 2), (u + 1, ey + 2), (u + 2, ey), (u + 3, ey), (u + 4, ey))]; A.dot(u - 1, ey, (190, 198, 200)); A.dot(u + 1, ey, (190, 198, 200))
         if s.blush: A.dot(u + 1, ey + 2, shift(K.m, .96, .5, .5, .98))
         ex = a + s.hw // 2 + 1
         if s.style not in ('long', 'plait', 'mane', 'bob', 'curls'): A.dot(ex, ey, K.l); A.dot(ex, ey + 1, K.d); A.dot(ex + 1, ey, K.d)
@@ -417,16 +418,16 @@ class Person:
         elif n == 'back_look': st('back', 'down', 0, look=1)
         elif n == 'side_sleeve': st('side', 'sleeve', 0, eyes='down', late=1)
         elif n == 'arms_up': st('front', 'up', 0)
-        elif n == 'clap': st('front', 'clap', 0)
+        elif n in ('clap', 'clap_open'): st('front', n, 0)
         elif n == 'carry_front': st('front', 'carry')
         elif n == 'carry_side': st('side', 'carry', 0)
         elif n == 'reach': st('side', 'reach', 0)
         elif n == 'point': st('side', 'point', 0)
-        elif n == 'recoil': st('side', 'recoil', 1, lean=3)
+        elif n == 'recoil': st('side', 'recoil', 1, shove=-3)
         elif n == 'huddle': st('front', 'huddle', 0, shy=1, eyes='down')
         elif n == 'look_round': st('front', 'down', 0, turn=-2)
-        elif n in ('push_back', 'push_back_b'): st('back', 'push', 1 if n[-1] == 'b' else 2, lean=0, shy=1)
-        elif n in ('push_side', 'push_side_b'): st('side', 'push', 1, shove=2 + (n[-1] == 'b'), eyes='shut')
+        elif n in ('push_back', 'push_back_b'): st('back', 'push', 1 if n[-1] == 'b' else 2, bob=-1 if n[-1] == 'b' else 0, shy=1)
+        elif n in ('push_side', 'push_side_b'): st('side', 'push', 1, shove=2 + (n[-1] == 'b'), eyes='shut'), A.move(3, 0)
         elif n == 'lantern': st('side', 'lantern')
         elif n == 'lantern_a': st('side', 'lantern', 1)
         elif n == 'lantern_b': st('side', 'lantern', 2, bob=1)
@@ -448,12 +449,12 @@ class Person:
             if not late: s.arm_side(A, arm, dy)
         else: s.arms_front(A, arm, dy, back=v == 'back')
         s.over(A, v, dy)
-        if shove: A.p, A.o = [{(x - (0 if y > H - 4 else min(shove, (H - 4 - y) // 4 + 1)), y): c for (x, y), c in D.items()} for D in (A.p, A.o)]
+        if shove: A.p, A.o = [{(x - (0 if y > H - 4 else min(abs(shove), (H - 4 - y) // 4 + 1) * (1 if shove > 0 else -1)), y): c for (x, y), c in D.items()} for D in (A.p, A.o)]
         hy = (2 if shy else 0) + (1 if s.stoop and side else 0)
         if lean: A.move(2, 0, lambda x, y: y < H - 11); A.move(-1, 0, lambda x, y: y >= H - 4 and x < CX); 
         if look and v == 'back': s.head(A, 'back', dy, 0, hy); s._peek(A, dy)
         elif look: s.headflip(A, dy, hy)
-        else: s.head(A, v, dy, (-1 if shy and side else 0) + lean - (shove + 1 if shove else 0), hy + (2 if shove else 0), eyes, turn)
+        else: s.head(A, v, dy, (-1 if shy and side else 0) + lean - (shove + 1 if shove > 0 else shove), hy + (2 if shove > 0 else 0), eyes, turn)
         if s.beard == 'long' and v == 'front': pass
         if arm == 'up' and not side: s.arms_front(A, 'up', dy)
         if arm == 'push' and not side: s.arms_front(A, 'push', dy)
