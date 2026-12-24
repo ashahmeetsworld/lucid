@@ -1,8 +1,8 @@
-# A·M·W crew deployment map · v1.13 (first 24 Nov 2026, Melbourne; v1.13 25 Dec 2026)
+# A·M·W crew deployment map · v1.14 (first 24 Nov 2026, Melbourne; v1.14 25 Dec 2026)
 
 Owner: Operations · Quality desk (Quality Checker runs the gate, Standards Keeper keeps this file).
 Status: DRAFT v1.0, written overnight on Ashah's brief (crew-deployment-prompt-v1.0.md). Skill changes are proposals until he taps yes.
-Builds on: content-approval-standard-v1.0.md (the 8+ copy and design bar) and org chart v4.6 (worker names).
+Builds on: content-approval-standard-v1.0.md (the 8+ copy and design bar) and the crew in section 2 (v5.0, 25 Dec 2026).
 
 ---
 
@@ -29,7 +29,7 @@ BRIEF ─►│ Art Director · Storyteller · Copywriter · Designer · (+ who 
 3. **Shared brief, one room.** All the workers get the same brief, the held/approved pieces as the yardstick, and each other's work as it grows. Each owns their part (world, story, lines, grid, motion, facts) and is expected to push the others' parts too: the Storyteller tells the Art Director when a picture breaks the walk; the Designer tells the Copywriter when a line won't sit on the grid.
 4. **Every detail scores 8+, aiming for 10.** Not just the piece overall: each slide, frame and page, and within it the copy, the image and the art direction, gets its own score from the worker who owns it, with notes: what works (keep), what fails, the specific fix. "Make it better" is not a note.
 5. **The maker never marks its own work.** Each worker scores the parts they didn't make, as a separate reviewer, and scores are written before anyone sees the others', so nobody anchors on the first opinion.
-6. **Lift together until it all passes.** Any detail under 8 or any rule broken goes back into the room, and everyone whose part it touches works on it (a copy fix can break the grid). There's no loop limit: it goes round until it's right. If the room is stuck after 3 rounds, the seat head (Creative Director, Business Development, Experience Director, Lab Director) steps in to unblock it. Only a true taste call reaches Ashah, as **a decision with 3 options**, never as a broken piece.
+6. **Lift together until it all passes.** Any detail under 8 or any rule broken goes back into the room, and everyone whose part it touches works on it (a copy fix can break the grid). There's no loop limit: it goes round until it's right. If the room is stuck after 3 rounds, the seat head (Creative Director, Business Development, Product) steps in to unblock it. Only a true taste call reaches Ashah, as **a decision with 3 options**, never as a broken piece.
 7. **Quality gate** (section 5). A fresh Quality Checker who wasn't in the room checks the piece and the crew's scores. Fail = back into the room with the reasons. Pass = to Ashah with the proof pack.
 8. **Log it.** Every detail's score and notes go in `crew-notes.md` beside the piece's files, plus one line in the piece's review notes (section 7).
 
@@ -48,58 +48,47 @@ After each of his reviews, the seat head for that work (Creative Director for co
 - **Where he held or approved something:** what made it work. The makers get it as "make it like this", so the next piece starts closer to his taste.
 - **Where his note says keep this:** it goes in as a rule, word for word.
 - **Gate misses** (things the Quality Checker let through that he flagged) go to the Quality desk as a new gate line.
-Each lesson names the station, the piece, his words and the new check. One source only: the ledger is the raw log (no per-worker copies). When a lesson repeats, the Standards Keeper moves it up to the proven shelf in `/mnt/project-files/crew-lessons/`, and into the map or the format's rules where it becomes a check. Development's Training Centre folds lessons into each seat's skill (proposed to him, as always).
+Each lesson names the station, the piece, his words and the new check. One source only: the ledger is the raw log (no per-worker copies). When a lesson repeats, the Standards Keeper moves it up to the proven shelf in `/mnt/project-files/crew-lessons/`, and into the map or the format's rules where it becomes a check, and proposes it for the seat's skill (on a card to him).
 
-## 2. Who's on the crew (org chart v4.6) and the one question they own
+## 2. Who's on the crew (v5.0, 25 Dec 2026) and the one question they own
 
-Ashah's structure (his words, 24 Nov): the departments are the seats; desks sit inside them; workers are the stations on the belt. That nesting is why the gate can be trusted: a piece that makes it through every hand has been checked in every detail.
+Ashah's structure (his words, 24 Nov): the departments are the seats; desks sit inside them; workers are the stations on the belt. On 25 Dec he cut every station with no clear essence or real work; what stays is below.
 
 ```
-SEAT (department)          DESK                    WORKERS who review on the belt
+SEAT (department)          DESK                    WORKERS
 Creative  (Creative Director)
-                           Idea and Look           Art Director · Storyteller · Creative Strategist · Campaign Marketer
+                           Idea and Look           Art Director · Storyteller
                            Production (Content Producer leads)
-                                                   Copywriter · Designer · Motion Graphics Artist · Video Editor · Worksheet Planner
-Growth  (Business Development)
-                           Market Intelligence     Trend Scout · Market Researcher
-                           Sales                   Prospector · Outreach Writer · Offer Designer · Call Coach
-                           Funnel OS               Ecosystem Designer · Distribution Planner · Web Builder · Email Builder · Analyst · Lead Magnet Maker
-Experience  (Experience Director)
-                           Product                 Product Designer · Tool Builder · Launch Planner
-                           Client Success          Onboarding Guide · Delivery Manager · Proof Collector · Renewal Planner
-                           Community               Community Manager · Inner Circle Host · Warm Lead Spotter
-Development Lab  (Lab Director)
-                           Testing                 Tool Scout · Experiment Runner · Prototype Builder
-                           Training Centre         Skill Builder · Skill Tester · Lessons Librarian
+                                                   Copywriter · Designer · Video Editor
+Growth  (Business Development: the Session to a Sprint or Retainer)
+                           Market Intelligence     Market Researcher
+                           Funnel OS               Web Builder · Email Builder · Lead Magnet Maker
+Experience                 Product                 Product
 Operations  (chief of staff)
-                           Quality                 Quality Checker (runs the gate) · Standards Keeper (keeps this map)
-                           Systems                 Shift Scheduler · Tool Keeper · The Cleaner
+                           Quality                 Quality Checker (runs the gate, the technical check and the fresh reader) · Standards Keeper
+                           Systems                 The Cleaner
 Houses                     one House Lead each     checks its house's voice before release
+Beside Ashah               Council                 Advisory Board · Mentor
+                           Personal Assistant      Front Desk
 ```
 
-The seat head decides when a piece fails 3 loops at its desks. Development's Training Centre upskills a station when the gate keeps returning the same fault (Skill Builder hands the lesson to that worker's section of its seat's skill; Skill Tester checks the before and after).
+The seat head decides when a piece fails 3 loops at its desks.
 
 | Worker | The one question they own |
 |---|---|
 | **Art Director** (Creative · Idea and Look) | Is it in the right world? Does the picture alone tell the story, at phone size, in the house look? |
 | **Storyteller** (Creative · Idea and Look) | Does the whole sequence carry ONE story that goes deeper each step? |
+| **Creative Director** (Creative, seat head) | Is it the right idea for this pillar, audience and moment, and does it point to the right next step? |
 | **Copywriter** (Creative · Production) | Does every line sound like Ashah (the deck voice pages + lexicon), carry the essence, and earn its place against the one feeling? |
-| **Designer** (Creative · Production) | Is it on the grid, balanced, aligned, legible on a small phone? |
-| **Motion Graphics Artist** (Creative · Production) | One hero motion, clean loop, safe zones, hook from frame 1? |
+| **Designer** (Creative · Production) | Is it on the grid, balanced, aligned, legible on a small phone? Motion too: one hero motion, clean loop, safe zones. |
 | **Video Editor** (Creative · Production) | Does the cut hold attention beat by beat (YouTube, reels with footage)? |
-| **Creative Strategist** (Creative · Idea and Look) | Is it the right idea for this pillar, audience and month? |
-| **Campaign Marketer** (Creative · Idea and Look) | Does it fit the launch / drop rhythm and point to the right next step? |
-| **Trend Scout** (Growth · Market Intelligence) | Is the packaging fresh (hook shape, format) and not expired? |
-| **Market Researcher** (Growth · Market Intelligence) | Are the claims, numbers and brand quotes true, and sourced? |
-| **Analyst** (Growth · Funnel OS) | Can we measure it (link tags, list tag) and does it feed the right step of the flywheel? |
-| **Distribution Planner** (Growth · Funnel OS) | Right platform, right native format, right slot, caption/hashtags/alt text in place? |
+| **Market Researcher** (Growth · Market Intelligence) | Are the claims, numbers and brand quotes true and sourced, and is the packaging fresh? |
+| **Funnel OS** (Growth, desk lead) | Does it connect to the step before and after it, is it measurable (link tags, list tag), and is it in the right place and slot? |
 | **Web Builder** (Growth · Funnel OS) | Does the page work at every size, every button, every pop-up? |
 | **Email Builder** (Growth · Funnel OS) | Does the email land, render, link, and obey the flow and spam rules? |
-| **Ecosystem Designer** (Growth · Funnel OS) | Does this piece connect to the one before and after it in the journey? |
 | **Lead Magnet Maker** (Growth · Funnel OS) | Does the cold-outreach lead magnet give a cold founder real value of its own and lead to the Session? |
-| **Prospector** / **Outreach Writer** / **Offer Designer** / **Call Coach** (Growth · Sales) | Real research on the founder; letter in his voice; offer/price matches truths; the Session moves to the next step |
-| **Product Designer** / **Tool Builder** (Experience · Product) | Is the tool/resource/room easy to use first time? |
-| **Onboarding Guide** / **Delivery Manager** / **Proof Collector** / **Renewal Planner** (Experience · Client Success) | Does the client always know what's next; is every result traceable? |
+| **Business Development** (Growth, seat head) | Research on the founder is real; offer and price match truths; the Session moves to the next step; the client always knows what's next; every result is traceable. |
+| **Product** (Experience) | Is the tool, game, resource or room easy to use first time? |
 | **House Lead** (per house) | Is the voice this house's and no other's? (A·M·W content never uses RLTVMNDS resources.) |
 | **Quality Checker** (Operations · Quality) | The gate (section 5). |
 | **Standards Keeper** (Operations · Quality) | Keeps this map and the standards folder current; adds every new rule Ashah sets the same day. |
@@ -135,14 +124,14 @@ Maker: Content Producer (with Designer).
 3. **Copywriter** · POSTER + VOICE · Content approval standard first (its essence, then the piece's essence, the deck voice pages + Zeitgeist lexicon, his words refined). Each line says something real, never a label; the cover earns the swipe and each slide goes one layer deeper. No word repeats across the whole carousel. Real brands in their own words. Assumptive voice. Every word earns its place (less, but better). **Pass 8+.**
 4. **Market Researcher** · VOICE · Every fact and quote checked against a real source, noted per slide (example caught in the December copy pass: Patagonia's line dates from 2018, so the slide uses its 1% for the planet since 1985). **Pass = every claim sourced** (checklist).
 5. **Designer** · POSTER + IG · Hook in the cover's hook position and size (pixel: x92, y108-130, 150-180px; drawn: per skill). Hooks 130px+, small lines 22px+ (the locked 20px frame text on drawn posts is exempt). All inside slides share baselines and 84px margins. Picture centred by eye and by ruler, with equal gaps above and below. Checked at phone size beside the locked feed. **Pass 8+ with a ruler overlay per slide.**
-6. **Analyst** · CTA · The Session CTA is in place and tracked. **Pass** (checklist).
+6. **Funnel OS** · CTA · The Session CTA is in place and tracked. **Pass** (checklist).
 7. **Quality gate** (section 5).
 
 ### 4.2 Instagram reel (9:16, ~8-10s loop)
-Maker: Motion Graphics Artist.
+Maker: Designer.
 1. **Art Director** · IG · The scene is the locked cover's scene extended above and below, never stretched or re-dressed. **8+.**
 2. **Storyteller** · IG · Beats: hook on frame 1 > the one moment (light travels, door opens, word rises) > hold. One moment, not three. **8+.**
-3. **Motion Graphics Artist** (a separate reviewer, not the maker) · IG · One hero motion from the scene; quiet background life; clean loop (last frame = first); words arrive then hold; safe zones clear (general Instagram guidance, not his rule: top ~220px, bottom ~420px at 1080x1920). **8+.**
+3. **Designer** (a separate reviewer, not the maker) · IG · One hero motion from the scene; quiet background life; clean loop (last frame = first); words arrive then hold; safe zones clear (general Instagram guidance, not his rule: top ~220px, bottom ~420px at 1080x1920). **8+.**
 4. **Designer** · IG · Hook size and legibility at phone size, same type sizes as the locked cover. **8+.**
 5. **Copywriter** · VOICE · Caption carries the CTA (reels have no end slides). **8+.**
 6. **Quality gate.**
@@ -151,12 +140,12 @@ Maker: Motion Graphics Artist.
 Maker: Designer.
 1. **Copywriter** · CTA · Headline + short factual subline + the action on a button; IG link in bio; Session "Only ten spots each month". **8+.**
 2. **Designer** · CTA · Locked v1.5 files used unchanged, pixel for pixel; all buttons share one height. **Checklist.**
-3. **Analyst** · link tracked. **Checklist.**
+3. **Funnel OS** · link tracked. **Checklist.**
 4. **Quality gate.**
 
 ### 4.4 Cover (IG cover, deck cover, YouTube thumbnail)
 Maker: Designer.
-1. **Art Director** · IG or DECK · Pixel cover: hook top-left x92 y108-130, 150-180px, "Place · time" pill, one word glowing. Drawn cover: title is the picture, 240-300px centred, one subject in front, one colour wash. Top-right empty; passes the swap test; keeps the checkerboard with its neighbours. YouTube: the **Trend Scout** checks the thumbnail shape is fresh. **8+.**
+1. **Art Director** · IG or DECK · Pixel cover: hook top-left x92 y108-130, 150-180px, "Place · time" pill, one word glowing. Drawn cover: title is the picture, 240-300px centred, one subject in front, one colour wash. Top-right empty; passes the swap test; keeps the checkerboard with its neighbours. YouTube: the **Market Researcher** checks the thumbnail shape is fresh. **8+.**
 2. **Copywriter** · POSTER · The title is never a label; it promises what the inside delivers, said the way he'd say it. **8+.**
 3. **Designer** (review) · POSTER · IG: legible as a 130px tile beside the locked feed. Deck: grid proof. YouTube: legible at phone size. **8+.**
 4. **Quality gate.**
@@ -164,8 +153,8 @@ Maker: Designer.
 ### 4.5 Caption (IG) and first comment
 Maker: Copywriter.
 1. **Storyteller** · VOICE · First line continues the post's hook (doesn't repeat it); the caption adds the one thing the post couldn't. **8+.**
-2. **Distribution Planner** · IG · Native length, line breaks, 3-5 hashtags that people actually search, alt text written, slot and time right. **Checklist.**
-3. **Analyst** · CTA · CTA word matches the slide; tagged link or keyword in place. **Checklist.**
+2. **Funnel OS** · IG · Native length, line breaks, 3-5 hashtags that people actually search, alt text written, slot and time right. **Checklist.**
+3. **Funnel OS** · CTA · CTA word matches the slide; tagged link or keyword in place. **Checklist.**
 4. **Quality gate** (delivery: lands in the Hub month board's Publish stage, approved image attached).
 
 ### 4.6 Email (welcome and Session flows)
@@ -173,20 +162,19 @@ Maker: Email Builder.
 1. **Storyteller** · EMAIL · The flow is one story in order: each email is a different place in one world and hands off to the next; no two emails do the same job. Read the whole flow, not one email. **8+.**
 2. **Copywriter** · VOICE + EMAIL · Subject line gives a real reason to open, in his voice; one ask per email; assumptive (softener grep returns nothing); conversational, personal (his 23 Nov note: short reminders felt "weirdly ominous"). **8+.**
 3. **Email Builder** (review) · EMAIL · Renders in Gmail and Outlook on phone and desktop; every link clicks; first names fill in; sender, unsubscribe, Spam Act. **Checklist.**
-4. **Ecosystem Designer** · EMAIL · Right list in, right list out; tags fire; matches the journey map. Session emails say Google Meet. **Checklist.**
+4. **Funnel OS** · EMAIL · Right list in, right list out; tags fire; matches the journey map. Session emails say Google Meet. **Checklist.**
 5. **Quality gate.** Nothing switches on or sends without Ashah's OK.
 
-### 4.7 Cold outreach letter (daily 4am run)
-Maker: Outreach Writer (from the Prospector's research card).
-1. **Prospector** (review) · founder facts true, recent, and theirs (shop, drop, IG); score /100 shown. **Checklist.**
+### 4.7 Cold outreach letter
+Maker: Business Development (with its own research card).
+1. **Market Researcher** (review) · founder facts true, recent, and theirs (shop, drop, IG); score /100 shown. **Checklist.**
 2. **Copywriter** · VOICE · The 7-beat letter in his voice; one personal line only they could get; assumptive; offer = free Brand Strategy Session ("Only ten spots each month"). **8+.**
 3. **Quality gate.** Drafts in Outlook only; he clicks Send.
 
 ### 4.7b Follow-ups, replies, call prep and offer
-- Follow-ups (day 3 / 7 / 14) and reply drafts: **Copywriter** (voice, one ask, no softeners) + **Prospector** (facts still true). **8+ / checklist.**
-- Prospect list and scores: **Prospector** review by a second instance (fit, score reasons). **Checklist.**
-- Session run sheet, call prep and debrief: **Call Coach** (every part moves the Session to the next step). **8+.**
-- Any price or offer line: **Offer Designer** checks it against truths (the $400 retainer is not in truths yet: flag it, never guess). **Checklist.**
+- Follow-ups (day 3 / 7 / 14) and reply drafts: **Copywriter** (voice, one ask, no softeners) + **Market Researcher** (facts still true). **8+ / checklist.**
+- Session run sheet, call prep and debrief: **Business Development** (every part moves the Session to the next step). **8+.**
+- Any price or offer line: **Business Development** checks it against truths (the $400 retainer is not in truths yet: flag it, never guess). **Checklist.**
 - Then the Quality gate. Outlook drafts only.
 
 ### 4.8 Landing page, site page, pop-up
@@ -196,14 +184,13 @@ Makers: Copywriter writes every word (in his voice, from his own phrases in the 
 2. **Copywriter** · VOICE · One ask per page; CTA "Apply"; no eyebrow labels (the FREE bubble on the Session page is his kept exception); no softeners. **8+.**
 3. **Designer** · PAGE · Repeated items share one baseline; full-bleed bands fill past 1440; hero button inside the first ~800px. **8+.**
 4. **Web Builder** (review instance) · PAGE · Screens at 390 phone, 1440, 1920, 2560; nothing cut off; pop-ups scroll and fit; every button and form clicked; sign-up lands in the right Brevo list. **Checklist.**
-4b. **Technical Checker** (Quality desk, a script plus the worker who reads it) · TECH · Runs `standards/tech-check/tech-check.js` on every site, page or interactive output before he sees it: console and page errors, failed loads, a real user scroll that must move the page (phone and desktop), glows or auroras cut off into a hard edge by a box (and harsh full-width hairlines as warnings), scroll and idle animation and hover frame times (no jumps or stutter), layout shift, sideways overflow, every picture showing (lazy ones, CSS backgrounds, video posters and pictures inside closed tabs, each tab opened), every link going somewhere (no empty or "#" links, no missing sections, no 404 pages or files), page ends at the footer, legibility (every piece of text's contrast measured from real pixels over gradients, glows and moving streams at four moments, WCAG AA 4.5:1 body and 3:1 large; no text under 12px), risky motion code (fixed full-screen canvas, big animated blurs, animated glows). Pass bar in `standards/tech-check/README.md`. Any FAIL goes back to the Web Builder before any other station scores. **TECH-CHECK PASS.**
-5. **Ecosystem Designer** · The page connects to the step before and after it in the journey. **Checklist.**
-6. **Analyst** · Tracking on the page (link tags, form tag). **Checklist.**
-7. **Quality gate.** Merge only on his "merge".
+4b. **Quality Checker, technical check** (a script plus the checker who reads it) · TECH · Runs `standards/tech-check/tech-check.js` on every site, page or interactive output before he sees it: console and page errors, failed loads, a real user scroll that must move the page (phone and desktop), glows or auroras cut off into a hard edge by a box (and harsh full-width hairlines as warnings), scroll and idle animation and hover frame times (no jumps or stutter), layout shift, sideways overflow, every picture showing (lazy ones, CSS backgrounds, video posters and pictures inside closed tabs, each tab opened), every link going somewhere (no empty or "#" links, no missing sections, no 404 pages or files), page ends at the footer, legibility (every piece of text's contrast measured from real pixels over gradients, glows and moving streams at four moments, WCAG AA 4.5:1 body and 3:1 large; no text under 12px), risky motion code (fixed full-screen canvas, big animated blurs, animated glows). Pass bar in `standards/tech-check/README.md`. Any FAIL goes back to the Web Builder before any other station scores. **TECH-CHECK PASS.**
+5. **Funnel OS** · The page connects to the step before and after it in the journey, with tracking on the page (link tags, form tag). **Checklist.**
+6. **Quality gate.** Merge only on his "merge".
 
 ### 4.9 Deck, slideshow, playbook
 Maker: Designer (with the owning seat).
-1. **Creative Strategist** · DECK · Write this deck's job in one line first; the page shapes come from that job, not a recycled skeleton. **8+.**
+1. **Creative Director** · DECK · Write this deck's job in one line first; the page shapes come from that job, not a recycled skeleton. **8+.**
 2. **Storyteller** · DECK · The pages carry one argument: each chapter sets up the next; rhythm (idea > picture > "Use it") holds; no page explains an idea twice. **8+.**
 3. **Art Director** · DECK · Meets the Outreach Playbook floor (one idea per page, huge headline, glow only on what matters); each idea runs opener > one meaningful diagram page > "Use it" page; no captions or eyebrow labels. **8+.**
 3b. **Copywriter** · VOICE + DECK · Literal titles, few words a page, real words on "Use it" pages, no softeners. **8+.**
@@ -214,42 +201,40 @@ Maker: Designer (with the owning seat).
 
 ### 4.10 Lead magnet (cold outreach only, an open slot for now)
 Maker: Lead Magnet Maker (with Business Development). Free value of its own for a cold founder, then the Session.
-1. **Product Designer** · DECK · Usable first time; one job per page; the value is real on its own. **8+.**
+1. **Product** · DECK · Usable first time; one job per page; the value is real on its own. **8+.**
 2. **Storyteller** · DECK · One connected idea that leaves them wanting the Session. **8+.**
 3. **Art Director + Designer** · DECK + POSTER · Its own colour world; Playbook floor; grid proof. **8+.**
 3b. **Copywriter** · VOICE + DECK · Literal titles, few words a page, no softeners. **8+.**
-4. **Outreach Writer** · it travels with the cold letter and hands off to the Session. **Checklist.**
+4. **Business Development** · it travels with the cold letter and hands off to the Session. **Checklist.**
 5. **Quality gate.**
 
 ### 4.11 Zeitgeist Hub change
-Maker: Tool Builder (Experience · Product) or Prototype Builder (Development · Testing); Tool Keeper (Operations · Systems) lines up edits across threads (tell the other Hub thread before publishing). Build on the live Hub artifact https://claude.ai/artifact/Hd1t1BzXiSC2AYcSsH1xog.
-1. **Product Designer** · HUB · Exactly the step he asked for, in the Hub's existing style; nothing added he didn't ask for. **8+.**
+Maker: Product (Experience); Operations lines up edits across threads (tell the other Hub thread before publishing). Build on the live Hub artifact https://claude.ai/artifact/Hd1t1BzXiSC2AYcSsH1xog.
+1. **Product** · HUB · Exactly the step he asked for, in the Hub's existing style; nothing added he didn't ask for. **8+.**
 2. **Art Director** · HUB · No step back from approved screens; desktop and phone together; never remove a button he didn't name. **8+.**
 3. **Web Builder** · HUB + PAGE · Screens at 390, 1440, 1920, 2560; every button clicked (click log); changes are still there after a refresh. **Checklist.**
 4. **Quality gate.**
 
 ### 4.12 Monthly batch: Worksheet and Macro
-- **Worksheet** (maker Worksheet Planner, after the Analyst's step-0 funnel audit): Creative Strategist (4 pillars covered, gaps named), Storyteller (the month's arc), Trend Scout (packaging toolkit fresh, nothing expired). Pass = 8+ each. Never invents his voice, story or answers.
-- **Macro** (4 YouTube): Copywriter (hook stack on title + first 30s), Storyteller (script beats, one arc), Trend Scout (title/thumbnail shapes), Video Editor (shot list is makeable faceless in December). Pass 8+ each.
+- **Worksheet** (maker Content Producer, after Funnel OS's step-0 funnel audit): Creative Director (4 pillars covered, gaps named), Storyteller (the month's arc), Market Researcher (packaging toolkit fresh, nothing expired). Pass = 8+ each. Never invents his voice, story or answers.
+- **Macro** (4 YouTube): Copywriter (hook stack on title + first 30s), Storyteller (script beats, one arc), Market Researcher (title/thumbnail shapes), Video Editor (shot list is makeable faceless in December). Pass 8+ each.
 
 ### 4.13 Session and Delivery pieces (run sheet, prep form, Session pack, client deliverables)
-Maker: Delivery Manager.
-1. **Onboarding Guide** · the client always knows what's next; light homework (his rule). **8+.**
-1b. **Call Coach** · run sheet: ~80% questions, the last 20% presents; every part leads to the next step. **8+.**
-1c. **Renewal Planner** (renewal and after-Session pieces) · the next step is offered at the right moment, assumptive. **8+.**
+Maker: Business Development.
+1. **Business Development** (a separate reviewer, not the maker) · the client always knows what's next; light homework (his rule); run sheet ~80% questions, the last 20% presents; every part leads to the next step, offered at the right moment, assumptive. **8+.**
 2. **Storyteller** · pack chapters follow the Session (Objective > Diagnostic > Path > Next steps). **8+.**
 3. **Art Director + Designer** · Outreach Playbook floor. **8+.**
-4. **Proof Collector** · every result and quote traceable to the Session recording. **Checklist.**
+4. **Business Development** · every result and quote traceable to the Session recording. **Checklist.**
 5. **Quality gate.**
 
 ### 4.15 Waterfall feed check (whole month)
 Once the month's posts are placed: **Art Director** checks the checkerboard (pixel and drawn alternate, no two of a kind side by side); **Storyteller** checks the month's arc across the feed; **Designer** sends the full-set overview at phone size. **8+.**
 
 ### 4.16 Publish (schedule and Ready tick)
-**Distribution Planner** · each piece in its planned slot, the held/approved version attached, caption, hashtags (Instagram max 5), first comment and alt text in place. **Quality gate** · nothing is scheduled or posted without his OK. **Checklist.**
+**Funnel OS** · each piece in its planned slot, the held/approved version attached, caption, hashtags (Instagram max 5), first comment and alt text in place. **Quality gate** · nothing is scheduled or posted without his OK. **Checklist.**
 
 ### 4.14 Insights (market report, funnel audit, Session insights)
-Maker: Analyst or Market Researcher. Reviewers: the other of the two (sources and maths), Storyteller (one clear "so what" per finding), Quality gate. Pass = every number sourced and every finding ends in a move.
+Maker: Funnel OS or Market Researcher. Reviewers: the other of the two (sources and maths), Storyteller (one clear "so what" per finding), Quality gate. Pass = every number sourced and every finding ends in a move.
 
 ---
 
@@ -274,7 +259,7 @@ Runs last, as a fresh agent that did not make or review the piece. It checks the
 - [ ] Nothing cut off; pop-ups and floating windows scroll and fit the screen.
 - [ ] Every button and link clicked (click log attached); forms submit to the right place.
 - [ ] Both copies match where there are two (Claude artifact + cloud Worker; desktop + phone).
-- [ ] Technical checker: `node /mnt/project-files/standards/tech-check/tech-check.js <page or url> --out <folder>` says TECH-CHECK PASS at phone, 1440, 1920 and 2560, legibility included (no text failing contrast or size), no picture failing to show and no link going nowhere; run on the mock-up or viewer he opens and, once live, on the live URL with `--crawl` so every linked page is checked too; report (tech-check-report.md) attached; every warning read, and wide-screen paint warnings checked on his screen. Applies to every site, page, Hub screen, viewer, game page or other interactive output.
+- [ ] Technical check: `node /mnt/project-files/standards/tech-check/tech-check.js <page or url> --out <folder>` says TECH-CHECK PASS at phone, 1440, 1920 and 2560, legibility included (no text failing contrast or size), no picture failing to show and no link going nowhere; run on the mock-up or viewer he opens and, once live, on the live URL with `--crawl` so every linked page is checked too; report (tech-check-report.md) attached; every warning read, and wide-screen paint warnings checked on his screen. Applies to every site, page, Hub screen, viewer, game page or other interactive output.
 - [ ] Viewer or Hub build: `node /mnt/project-files/december-batch-v1.0/viewer/qa-viewer-rules.js <viewer.html>` returns no FAIL (his viewer rules locked as checks; any new viewer rule he sets is added there the same day).
 
 **C. Delivery (every hand-over)**
@@ -320,13 +305,14 @@ Each piece's `crew-notes.md` holds the crew scores (Art Director 9 · Storytelle
 |---|---|---|
 | Monthly content batch | Worksheet > Macro > Waterfall > Publish | 4.12, 4.12, 4.1-4.4 + 4.3b + 4.15, 4.5 + 4.16 |
 | Flywheel | Content > Free Session > Delivery > Insights (+ Renewal) | 4.1-4.5, 4.6 + 4.8, 4.13, 4.14 (+ 4.13 Renewal) |
-| Sales and outreach | 4am run > letters (+ the lead magnet) > follow-ups > Session | 4.7, 4.10, 4.7b, 4.6 |
+| Sales and outreach | letters (+ the lead magnet) > follow-ups > Session | 4.7, 4.10, 4.7b, 4.6 |
 | Email flows | Welcome, Session, after-Session, warm | 4.6 |
 | Site and pages | home, Session, Apply, pop-ups, RLTVMNDS pages | 4.8 |
 | Decks | venture decks, playbooks, kits, the lead magnet | 4.9, 4.10 |
 | Zeitgeist Hub | any page, window or stage | 4.11 |
 
 ## Change log
+- v1.14 (25 Dec 2026): his essence firing ("a massive firing off for every single employee without a clear essence", tapped "Fire it as written"). Crew v5.0 in section 2: about 45 stations down to 17. Merged: Creative Strategist and Campaign Marketer into Creative Director; Trend Scout into Market Researcher; Analyst, Distribution Planner and Ecosystem Designer into Funnel OS; Product Designer and Tool Builder into Product; Offer Designer and the Session delivery stations into Business Development; the technical checker and fresh reader into Quality Checker. Erased: Motion Graphics Artist (motion to Designer), Worksheet Planner, Launch Planner, the Sales, Community, Client Success, Testing and Training Centre desks, Shift Scheduler, Tool Keeper.
 - v1.13 (25 Dec 2026): his "its the same when we use tnhe cult classic standard to mark fatal frenzy and scape against": gate A gains the lasting treasures mark.
 - v1.9 (22 Dec 2026): his 22 Dec flag loop. Gate C no longer asks for the ledger to be read; it asks that his flags are logged and repeats run the loop. Before copy: archive/crew-deployment-map-v1.8-backup-20261222.md.
 - v1.8 (21 Dec 2026): his 21 Dec flag on the work page ("the scroll just doesn't work, and there's two harsh lines"). Technical Checker (tool v1.3) adds a real-scroll check and a hard-edge check; tested to fail the broken work page (PR 183) and pass the fix (PR 184). Before copy: crew-deployment-map-v1.7-backup-20261221.md.
