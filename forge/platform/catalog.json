@@ -403,6 +403,13 @@
           "size": 38200697,
           "sha256": "2f146f0f007922a5b863436a67a5158b340c67cbd53ac3db0c6896b96a0433f6",
           "notes": "Act 1 demo v0.72"
+        },
+        {
+          "version": "0.73",
+          "path": "forge/platform/builds/scape/0.73/index.html",
+          "size": 38220152,
+          "sha256": "610cc43309963246b3f6b15a30a57e4a49b954f380535a8be4bffa84763ebad5",
+          "notes": "Kindlewick eps 14, 17, 18: the travellers' lane at night, the street that wakes lamp by lamp, the lantern show, flowers up to the gap. One reviewer beside Ashah's scored pictures: ep 14 finish 8.5 / potential 9.5, ep 18 8.5 / 9.5, ep 17 6.5 / 8.5; fixes after it not re-scored"
         }
       ],
       "release": "upcoming",
