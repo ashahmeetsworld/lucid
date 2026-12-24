@@ -669,3 +669,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Hearing's mini-boss room, in Dungeon Mode and in the mine. Reviewer finish 6.5, potential 8.5; fixes after not re-scored.
 - Real keys from the mine's entrance to the way out in one run, no script errors, 60 frames a second (the mine's first room went from 36 to 60). Sound not checked by ear.
 - DRAFT for him: its attacks, the hoist hall with the empty yoke, the ending. Notes: games/scape/build/as-built-R9-dungeon-keys.md.
+
+## 24 Dec 2026, 3:49pm AEDT · Scape · demo v0.45 LIVE (round 9, piece 2: the thunderhead)
+- Smell's first mini-boss room, in Dungeon Mode and in the shrine (ep 17). Reviewer finish 6.5, potential 8.5; fixes after not re-scored.
+- Real keys: shrine entrance to the way out in one run, careful and careless play both win, no script errors, 60 frames a second, story carries on after. Sound not checked by ear.
+- DRAFT for him: how it fights, burning its rain on a blue flame, the ending. Its picture stays swappable with the other five.

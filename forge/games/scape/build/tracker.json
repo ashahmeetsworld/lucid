@@ -1,17 +1,17 @@
 {
- "updated": "24 Dec 3:33pm Melbourne time",
- "now": "Round 9: the thunderhead, the shrine's first mini-boss",
+ "updated": "24 Dec 3:49pm Melbourne time",
+ "now": "Round 9, piece 3: Hearing's final boss, the hanging one",
  "now_steps": [
   [
    "done",
    "The great bell, live in v0.44"
   ],
   [
-   "doing",
-   "The thunderhead"
+   "done",
+   "The thunderhead, live in v0.45"
   ],
   [
-   "todo",
+   "doing",
    "The hanging one"
   ],
   [
@@ -97,6 +97,11 @@
    "R9.1 · Hearing mini-boss: the great bell",
    "0.44",
    "review 6.5, potential 8.5"
+  ],
+  [
+   "Smell mini boss: the thunderhead",
+   "0.45",
+   "6.5 / potential 8.5"
   ]
  ],
  "next": [
