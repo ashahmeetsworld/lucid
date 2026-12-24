@@ -286,3 +286,9 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - **Fewer, better:** priority order with a cut-off; finish and ship the current piece, never start one that can't finish.
 - **Sources of truth carry an "up to date as of" date** (24 Dec, his red flag, all games): a registry lists each source and its as_of; the start gate runs a script that fails if any is older than the newest lock. A lock goes into its source the same session. (Scape: forge/games/scape/build/SOURCES.json + check_fresh.py.)
 - **Play INTO a story state, don't only jump to it** (24 Dec 2026, Scape v0.36): a test start sets every flag for you, so it hides states real play never reaches (the lamp after the loss worked from the menu and never appeared in play). Also scan every stair and gate for passable width: a 3-pixel gap looks open and plays as a wall.
+
+## Always: capture into the one living source he reads (Ashah, 24 Dec 2026 6:38pm AEDT)
+"whats the point of a brand new .md rather thna like having a source for cpaturign things in that u fill up ... i never read hte .md's"
+- Story, world and theme locks go into the story beats book (its source: act1_data.py / act1_18.py / new18.py), which he reads. Never make a standalone .md for a lock.
+- An .md is only for build-side notes that agents read: briefs, as-built notes, PROGRESS. It is never what he is sent.
+- When reporting a capture, attach the book (the PDF) and name the page.
