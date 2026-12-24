@@ -53,5 +53,14 @@ Read the ground canvas once, find the water by its colours, repaint only that. O
 4. Few wavelets, most cells empty. Repeating bands are what made the old water busy.
 5. Dark things lie upside down on the water in broken strokes that thin out. Never a solid block.
 
+## Grass and rock country (cliff.py, cliff.js)
+Works on the finished indexed sheet, so all four lights keep working. Three reviews taught this order:
+1. Outcrops: the place's own stone (`cobble`, the cliffs' stones made smaller), about as tall as the boy, on a LEVEL stepped foot with loose stones at both ends. A thin even row of blocks reads as a kerb; a curved underside reads as a hole.
+2. The grass on top has to be lighter than the field, 20 px deep or so, and drop off again behind. Without that nothing looks raised.
+3. Anything that tall is solid. cliff.js blocks it, and nothing the story uses may sit on it (`standing`, cliff-spots.json).
+4. Turf banks are slopes, not lines: darker down the face, gone at both ends, the lit lip broken into runs.
+5. The road is sunk: an earth bank on the far side, a lit grass rim on the near one. No scratches in the middle.
+6. Last, one long joined shadow under every cliff, with fallen stones lying in it.
+
 ## Put a module in a build
 `python3 weld.py <build> <out> pond` (later also `port`). It goes in before the sound block, on v0.52 or anything built on it, and refuses to go in twice.
