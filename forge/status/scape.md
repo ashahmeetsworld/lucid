@@ -674,3 +674,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Smell's first mini-boss room, in Dungeon Mode and in the shrine (ep 17). Reviewer finish 6.5, potential 8.5; fixes after not re-scored.
 - Real keys: shrine entrance to the way out in one run, careful and careless play both win, no script errors, 60 frames a second, story carries on after. Sound not checked by ear.
 - DRAFT for him: how it fights, burning its rain on a blue flame, the ending. Its picture stays swappable with the other five.
+
+## 24 Dec 2026, 4:16pm AEDT · Scape · demo v0.46 LIVE (round 9, piece 3: the hanging one, Hearing's boss)
+- In Dungeon Mode and at the end of the mine; the mine's stand-in card is gone. Reviewer finish 6.5, potential 9; fixes after not re-scored.
+- Real keys: the whole mine in one run, entrance to daylight, 3 min 30, no deaths, no script errors, 60 frames a second. Boy's ending, Ranger's ending, careless play and dying inside its mouth all tested. Every earlier room opened again in both places. Sound not checked by ear.
+- DRAFT for him: it hunts by ear, iron as bait, fists going through it, finding the Ranger by his real knock.

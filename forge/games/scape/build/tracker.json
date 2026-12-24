@@ -1,6 +1,6 @@
 {
- "updated": "24 Dec 3:49pm Melbourne time",
- "now": "Round 9, piece 3: Hearing's final boss, the hanging one",
+ "updated": "24 Dec 4:16pm Melbourne time",
+ "now": "Round 9, piece 4: meeting the witch",
  "now_steps": [
   [
    "done",
@@ -11,11 +11,11 @@
    "The thunderhead, live in v0.45"
   ],
   [
-   "doing",
-   "The hanging one"
+   "done",
+   "The hanging one, live in v0.46"
   ],
   [
-   "todo",
+   "doing",
    "Meeting the witch"
   ],
   [
@@ -102,6 +102,11 @@
    "Smell mini boss: the thunderhead",
    "0.45",
    "6.5 / potential 8.5"
+  ],
+  [
+   "Hearing boss: the hanging one",
+   "0.46",
+   "6.5 / potential 9"
   ]
  ],
  "next": [

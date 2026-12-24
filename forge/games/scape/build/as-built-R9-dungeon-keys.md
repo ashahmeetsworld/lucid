@@ -18,3 +18,15 @@
 - You choose where it rains. Rain over a blue flame burns: big hit, long empty time, that flame is out for 11 seconds. This plants the witch's rule before you meet her.
 - The end: it turns back into a small sleeping cloud, rains the room clean, and lifts away.
 - The shrine remembers the room you reached, like the mine.
+
+## 3 · The hanging one (v0.46, reviewer finish 6.5 / potential 9, its fixes went in after)
+- LOCKED (Ashah): arrives at the seam > hangs and swings > inside its mouth, false sounds make no ripple > the eye opens and the first swing ever lands, by the boy or the Ranger.
+- DRAFT: it stops dead when it hears you; it bites where the last sound was; everything below.
+- Read of "the first swing ever": all fight long your fists go through it, because it's dark. Its own bites and the Ranger's bolts wear it down. So the first swing that ever lands is the last one.
+- Place: the seam hall. Every socket in the wall is empty. Three ore carts on the rails.
+- It hunts by ear: a fist, a roll, a run of footsteps, and iron loudest. Hit a cart and get away; it bites the iron, its teeth jam, the Ranger shoots. The first time, his own bolt hits a cart and shows you.
+- Inside: the Ranger is lost in the dark. Several knocks sound like his; only the real one leaves a ripple. Find him three times and he fires into the roof of its mouth. Go to a false one and teeth shut on you.
+- The eye follows whoever you are. Tab passes to the Ranger.
+- The end: daylight down the tunnel, and fireflies come in and fill the empty sockets. They stay.
+- Die inside its mouth and you wake up inside its mouth, not at the start.
+- The "rest of the mine is still being built" card is gone from the story.

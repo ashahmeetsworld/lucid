@@ -84,3 +84,11 @@ Reviewer questions learned (ask every time):
 - LESSON 1: a big floating enemy hides the player. Fade it whenever he's under it, and draw the ground warnings on top.
 - LESSON 2: a clever trick must be a choice. The flame sat on the starting line, so it happened by accident.
 - LESSON 3: art that already has a warning ring painted in will disagree with the game's ring. Take the painted one off.
+
+## R9.3 (the hanging one, v0.46, 24 Dec)
+- Reviewer finish 6.5 / potential 9 on the first review; its five fixes went in after and were not re-scored. Highest potential of the round so far.
+- WHAT WORKED: one white eye in total black, following you. The mouth read at once. The ending gives back what the room lost.
+- LESSON 1: a clever rule needs one free demonstration. Let it happen by itself once, on screen, before it costs the player.
+- LESSON 2: check the entrance strip of every arena for a safe spot.
+- LESSON 3: the hearts panel covers the top left. Keep faces and warnings out of that corner.
+- LESSON 4: a long boss needs a checkpoint at the big change.
