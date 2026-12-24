@@ -45,5 +45,6 @@
  "_r5_note": "24 Dec AEDT: cliff eps 12-13 as built in beats/as-built-eps-12-13-v0.40.md (DRAFT fills marked).",
  "_r7_note": "24 Dec AEDT: Kindlewick eps 17-19 as built in beats/as-built-eps-17-19-v0.42.md. d3: the thunderhead pick (4:00am) added to the shrine line in story-beats-v0.18*.md; the PDF's monster page still says the reek is lined up (fix before the dungeon round). Deck d3 checked: it names no mini-boss, so nothing to edit.",
  "_r8_note": "24 Dec AEDT: port eps 20-21 as built in beats/as-built-eps-20-21-v0.43.md. port bumped: the newer locks were only the dungeon boss picks, nothing for the port. Still true for R9: fix the STALE d2/d3 dungeon pages named in _r5_note and _r7_note first.",
- "_v0182_note": "24 Dec 3:15pm AEDT: book v0.18.2 has pages for the hanging one (boss, mine) and the thunderhead (first mini-boss, shrine), and every as-built draft for eps 4-21. story-beats-v0.18.md/.pdf are the same files. Deck searched: names no boss."
+ "_v0182_note": "24 Dec 3:15pm AEDT: book v0.18.2 has pages for the hanging one (boss, mine) and the thunderhead (first mini-boss, shrine), and every as-built draft for eps 4-21. story-beats-v0.18.md/.pdf are the same files. Deck searched: names no boss.",
+ "_v0183_note": "24 Dec 5:20pm AEDT: book v0.18.3 has the bell, thunderhead, hanging one and witch meeting as built (v0.44-0.47), all DRAFT, and every as-built note in full at the end of the .md. d2/d3/enemies as_of = the newest as-built note (05:45 UTC). Locks unchanged since 17:06 on 23 Dec, so check with check_fresh.py 2026-12-23T17:06."
 }
