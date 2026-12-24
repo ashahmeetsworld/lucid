@@ -8,7 +8,8 @@
 - READ IN ONE SECOND, again: ep 6 tree-arch by the castle ~4/7, "would be so confused what is happening".
 - My hidden read overrated plain day scenes by ~2 and underrated night ambience: weight place + light over tidiness.
 - Goats: none seen yet in cliff country. Rain: one real rain moment wanted (bus-stop-in-rain feel). Reflective water wanted, done to complement the style.
-- Film picks (calibration/his-film-picks-25dec/ + film-refs-v1.0.jpg): one small figure in a big place, foreground framing, one committed colour per time of day, light points as the emotion. Internal only.
+- Film picks (calibration/his-film-picks-25dec/ + film-refs-v1.0.jpg): one small figure in a big place, foreground framing, light points as the emotion. Internal only. NOT "one colour": the full rich, colourful palette stays (the earthbound charm, Ashah 5:05am); time of day is only a light tint over it.
+- SUBTLE FIRST (Ashah, 25 Dec 5:05am): apply each lesson in its smallest form first, look, then ramp up only if needed. Lessons are lenses, never sweeping restyles. Reflective water: a realistic, subtle touch, never harsh.
 
 **CONTINUOUS CALIBRATION (Ashah, 25 Dec 3:57am): a 10-picture board for him every round (or every few hours in a long run), until the reviewer's taste matches his or everything is a 10. Each board's scores become new anchors.**
 
