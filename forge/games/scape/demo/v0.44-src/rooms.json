@@ -1,0 +1,7 @@
+{"mine": [
+  {"piece": 0, "list": ["Hearing · the mine, from the entrance (test, 6.2/10)", "heaSrc"], "room": "r1"},
+  {"piece": 1, "list": ["Hearing · mini-boss: the great bell (test, 6.5/10)", "heaSrc", "bell"], "room": "bell", "jump": ["ep13c", "Ep 13 · The great bell", "Ep 13 · The sealed mine", "Ep 13 · The sealed mine"]}
+ ],
+ "shrine": [
+  {"piece": 0, "list": ["Smell · the shrine, from the entrance (test, 6/10)", "smlSrc"], "room": "r1"}
+ ]}
