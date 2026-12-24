@@ -242,6 +242,13 @@
           "size": 29948779,
           "sha256": "fde29d623b1d50a2623cc03dccf0e4d988bbf43a6652de3345c5c7ec24c83210",
           "notes": "Act 1 demo v0.49: the Ranger's Q (Target mode), in Dungeon Mode and the story; the Ranger wears his wrapped eye in both dungeons (reviewer finish 6 / potential 8.5, fixes went in after)"
+        },
+        {
+          "version": "0.50",
+          "path": "forge/platform/builds/scape/0.50/index.html",
+          "size": 29980129,
+          "sha256": "d44fbf8e3f2254be770ddb0ccf7966ea80e721a80844641dbb3f295ad7290ef2",
+          "notes": "Pass 2, the ranch (episodes 1-3): two shut roads open on day 2, one on day 3; the violet light seen on screen; the lamp has sound, a wick to trim, and a last night he can't hang it up; your own bed heals you. Reviewer finish 6.5, potential 8."
         }
       ],
       "release": "upcoming",
