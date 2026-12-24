@@ -17,6 +17,7 @@ def part(A, ox, oy, w, dt, h, seed, vines=3, mouth=None, dirt=True):
     # the outline: rounded in plan, broken into rock columns
     u = (np.arange(W) - cx) / (w / 2); ins = np.abs(u) < 1; rnd = np.sqrt(np.clip(1 - np.abs(u) ** 3.2, 0, 1)) * (1 + lop * u * .8 - .22 * np.exp(-((u - lop) / .3) ** 2)); jx = np.zeros(W); x = 0
     while x < W: k = int(r.integers(8, 17)); jx[x:x+k] = r.integers(-4, 5); x += k
+    if w < 200: rnd = rnd * np.interp(np.arange(W), np.arange(x0 - 20, x1 + 40, 13), .62 + .5 * r.random(len(np.arange(x0 - 20, x1 + 40, 13)))) + u * lop * .5      # broken off, not turned on a lathe: a drum with grass on top is a tree stump
     front = np.round(ty + dt * .55 * rnd + jx).astype(int); rear = np.round(ty - dt * .45 * rnd - np.roll(jx, 5) * .6).astype(int); foot = np.round(front + h * (.80 + .20 * rnd) + np.roll(jx, 9) * .7).astype(int)
     top = np.zeros((H, W), bool); fc = np.zeros((H, W), bool); Y = np.arange(H)[:, None]
     top[:] = ins & (Y >= rear) & (Y < front); fc[:] = ins & (Y >= front) & (Y < foot)
@@ -41,6 +42,15 @@ def part(A, ox, oy, w, dt, h, seed, vines=3, mouth=None, dirt=True):
                 if y >= H or not fc[y, xk]: break
                 A[y, xk] = O('vine', 2 if k % 5 else 4)
                 if k % 5 in (1, 2): A[y, xk-1] = O('vine', 1 if k % 5 == 2 else 3)
+    if w > 60 and w < 200:                                                    # a shoulder of rock still standing at the back of it, leaning with the rest
+        X0 = int(cx + (-.30 if lop < 0 else .26) * w)
+        for rx, ry, ddx in ((13, 17, 0), (9, 11, 15 if lop < 0 else -15), (6, 6, 25 if lop < 0 else -24)):
+            c0, yb = X0 + ddx, rear[X0 + ddx] + 7
+            for y in range(yb - ry, yb + 3):
+                for x in range(c0 - rx, c0 + rx + 1):
+                    i, j = (x - c0) / rx, (yb - y) / ry; edge = 1 - max(0, j) ** 1.5 * .55 - (n9[y, x] - .5) * .5
+                    if abs(i) > edge: continue
+                    c = .62 - i * .5 + j * .25 + (n9[y, x] - .5) * .5 - (gap[y, x] < .09) * .5; A[y, x] = O('rock', 0) if abs(i) > edge - .13 or y > yb + 1 else O('grass', 4) if j > .86 else O('rock', int(np.clip(np.digitize(c, [.2, .42, .64, .86]) + 1, 1, 5)))
     if mouth is not None:                                                    # an old way in, propped with timber, at the back of the ledge
         mx, mw, mh = cx + mouth[0], mouth[1], mouth[2]; yb = rear[mx] + 5
         for y in range(yb - mh - 5, yb + 1):

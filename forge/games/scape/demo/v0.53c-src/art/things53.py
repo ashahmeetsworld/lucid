@@ -337,6 +337,9 @@ def sil(n, step=0, blow=0):                                                   # 
     else: b(18, 33, 21, 38); b(21, 33, 24, 36); b(18, 38, 23, 39)
     for x, y in [(28, 21), (29, 22), (30, 22), (31, 22)]: m[y:y+3, x] = True                                    # the arm out to the bow
     a[m] = K; a[22:28, 17:25] = K1; a[10:13, 18:27] = K1
+    a[19:33, 14:28][m[19:33, 14:28]] = O('slate', 0); a[21:32, 14:18][m[21:32, 14:18]] = O('slate', 1); a[28:30, 14:28][m[28:30, 14:28]] = O('wood', 0); a[31:33, 14:28][m[31:33, 14:28]] = O('slate', 1); a[23:32, 21] = K     # a coat with a belt, open down the front
+    a[4:10, 14:28][m[4:10, 14:28]] = O('wood', 1); a[9, 14:28] = O('wood', 0); a[6, 15:24] = O('wood', 2)                                                                                     # the wrap
+    a[33:38, 14:28][m[33:38, 14:28]] = O('dirt', 0)
     for i in range(8): y = 18 + int(1.5 * math.sin(i * .8 + blow * 1.9)) + (i > 5); a[y, 14 - i] = O('red', 1); a[y + 1, 14 - i] = O('red', 0)              # scarf ends
     a[17, 15:27] = O('red', 1); a[18, 16:26] = O('red', 0)
     for x0, y0 in ((8, 10), (11, 8)):                                         # feathers over the shoulder
@@ -347,7 +350,7 @@ def sil(n, step=0, blow=0):                                                   # 
     B = a.copy()
     for y in range(42):                                                       # the light down one side
         for x in range(1, 44):
-            if m[y, x] and not m[y, x - 1] and B[y, x] in (K, K1) and y < 37: a[y, x] = O('goat', 3 if y < 18 else 2)
+            if m[y, x] and not m[y, x - 1] and B[y, x] != O('red', 1) and y < 37: a[y, x] = O('goat', 3 if y < 18 else 2)
             elif m[y, x] and not m[y - 1, x] and x < 25 and y < 22: a[y, x] = O('goat', 3)
     T[n] = (a, [21, fy])
 sil('sil0'); sil('sil1', 0, 1); sil('silw0', 1, 0); sil('silw1', 2, 1)
