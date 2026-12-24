@@ -13,7 +13,7 @@
 Read first:
 - READINESS-4am.md (sections 3 and 3b), CALIBRATION.md (every lesson, esp. "dark rooms: only shapes a player can name", "look at a picture of every fight", "finish + potential")
 - PROGRESS.md
-- story-beats-v0.18.2.md mine + shrine pages (PDF pp42-47 mine, 56-61 shrine; boss p47, thunderhead p60)
+- story-beats-v0.18.3.md mine + shrine pages (PDF pp42-49 mine, 58-65 shrine)
 - master sheet v0.8
 - memory scape-notes-doc.md in full
 Then run check_fresh.py <notes time> d2 d3 enemies.

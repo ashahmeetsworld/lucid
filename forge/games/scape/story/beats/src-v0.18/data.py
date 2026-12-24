@@ -8,14 +8,15 @@
 # Keep the hidden layer OUT of titles, lines and webs. It lives only in HIDDEN_OVERVIEW (overview page, marked internal).
 
 TITLE = "Scape · Story beats"
-VERSION = "v0.18.2"
+VERSION = "v0.18.3"
 DATE = "24 Dec 2026"
 BUILT_NOTE = "Act 1 is built as a season in 8 milestones, and all 8 are playable. The final playthrough pass is done, and the whole season now plays in demo v0.32. Episode pages show the build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31."
 
-AS_OF = "Current to 24 Dec, 4:03am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
+AS_OF = "Current to 24 Dec, 4:03am, and with the live build to v0.47: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
 
 CHANGES = [
     ("Two bosses picked", "The hanging one is the mine's boss. The thunderhead is the shrine's first mini-boss, for now. Each has its own page."),
+    ("Four dungeon rooms, as built", "The great bell, the thunderhead, the hanging one and meeting the witch, with pictures from the live game. All draft."),
     ("Episodes 4 to 21, as built", "What the live build did where a page was open. All draft, for Ashah to judge in play."),
     ("Act 1, re-shaped", "Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back."),
     ("Dungeon 2 is the mine", "The old dark is gone. New pages: the place, its three key rooms, why it matters."),

@@ -31,6 +31,11 @@ bg.resize((bg.width * 6, bg.height * 6), Image.NEAREST).save(f'{OUT}/pt_ranger18
 # the Hearing boss (his pick 24 Dec 4:02am): only the -flare frames, how one flare catches it in play. Never the -lit ones.
 for k, p in {'seam': 'great-shadow-seam', 'hang': 'hanging-swingR', 'heard': 'hanging-heard', 'bite': 'hanging-bite', 'in': 'hanging-in1', 'end': 'hanging-end'}.items():
     im = Image.open(A + f'bosses-r5/{p}-flare.png').convert('RGB'); im.resize((im.width * 5, im.height * 5), Image.NEAREST).save(f'{OUT}/ho_{k}.jpg', quality=90)
+# round 9 rooms, straight from the live build (v0.44 to v0.47)
+for k, (p, box) in {'r9_bell': ('bell-fight', (260, 60, 980, 640)), 'r9_bellend': ('bell-end', (330, 60, 1010, 640)), 'r9_rain': ('thunder-rain', (330, 60, 1010, 620)), 'r9_calm': ('thunder-end', (300, 20, 980, 680)),
+                    'r9_heard': ('hanging-heard', (420, 0, 1080, 590)), 'r9_eye': ('hanging-eye', (230, 130, 980, 720)), 'r9_dawn': ('hanging-end', (300, 60, 980, 680)),
+                    'r9_wall': ('v0.47/1-her-wall', (200, 10, 900, 590)), 'r9_burn': ('v0.47/2-she-burns-it-clean', (300, 60, 1060, 660)), 'r9_cross': ('v0.47/3-the-crossing', (300, 10, 980, 600))}.items():
+    Image.open(S + f'build/r9-shots/{p}.png').convert('RGB').crop(box).save(f'{OUT}/{k}.jpg', quality=92)
 R = S + 'art/refs-all/'
 for k, p in {'v_turn': 'valley-turning-autumn-caravan', 'v_cut': 'n46', 'v_slip': 'n33', 'v_tree': 'n62', 'c_bowl': 'n71', 'c_up': 'n60', 'c_fire': 'p38', 'c_spill': 'n43', 'p_town': 'n02', 'p_ship': 'n55', 'p_cove': 'n75', 'p_lanes': 'n89'}.items():
     im = Image.open(R + p + '.png').convert('RGB')
