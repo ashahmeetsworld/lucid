@@ -1,6 +1,7 @@
 import sys,re
 # strip.py old_before old_after live out : takes what old_after added over old_before out of live (exact block), so it can be welded fresh
 a,b,l=[open(f,encoding='utf-8').read() for f in sys.argv[1:4]]
+FXB=re.compile(r'    saw53\(t\) \{.*?(?=    growl\(t\) \{)',re.S); b=FXB.sub('',b); l=FXB.sub('',l)   # the sounds weld.py adds inside the sound block
 i=0; lo=0; hi=min(len(a),len(b))
 # common prefix up to the inserted block (version tag differs: normalise)
 n=lambda s:re.sub(r'demo v[\d.]+</div>','demo vX</div>',s,count=1)

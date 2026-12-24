@@ -2,6 +2,8 @@
 
 **LASTING TREASURES (Ashah, A·M·W OS, 25 Dec 2026, project-wide; full text in the shared store on forge, use beside the cult classic standard):** nothing that is only good enough; elegance and essence; nothing we do not need to be doing; nothing missed that we should be. Tonight: a change that does not earn its place does not ship.
 
+**POTENTIAL NOTCH-DOWN (Ashah, 25 Dec 2026 2:29am):** the reviewer's potential 9s were too generous. Every potential the reviewer would have called 9 is now 7.5-8; past potential 9s read as 7.5-8. A real 9-10 potential = he would believe it is a 10 once finished. Not a big push down ("a lot going well"); his 9am board recalibrates again. PRIORITY: potential to 10 first, then finish to 9.
+
 **CALIBRATION v2 (Ashah's board scores, 25 Dec 2026 12:37am AEDT, board-v0.52; overrides "his 9 = reviewer 7-8"). The reviewer was wrong in TWO opposite directions. Every reviewer and every build brief applies these:**
 1. **PLACE FIRST.** He scores light, ambience, setting, whimsy and wonder above story readability. Rich lit havens (Kindlewick square 9 vs reviewer 5; burnt-hand street 9 vs 6) were underscored by 3-4. In a still, never dock a beautiful place because the story beat doesn't read.
 2. **ONE FAKE OBJECT CAPS THE SCENE AT 5.** A hero object that doesn't look like the real thing (a pond crack with no depth, flat minecart rails, soft-brush fireflies, a black blob nobody can name) cost him 4-5 points, while the reviewer docked 1. Ask of every hero object: "would it really look like this, from this 3/4 angle, with depth?"
@@ -180,3 +182,11 @@ Reviewer questions learned (ask every time):
 - LESSON (25 Dec, v0.56 to v0.58): a pass that repaints ground colour can hit water, roads or another season without a single error. Before every ship that touches the ground, run demo/v0.53-valley-src/qa/chunks.js <live> <new> in spring and in autumn, and look at every square that changed where nothing was meant to.
 
 - P2-R9 v0.59 · shrine key rooms repainted as places (thunderhead, witch, barrier walk, skeleton king) · place 7.5 / 8 / 6 / 8, finish 6.5; potential 8.5 to 9; last fixes not re-scored. LESSON: Bake height and light into the floor first, then lay one moving light over it. A see-through gas needs its own dark colours or it turns into a lawn.
+
+## P2-R8 port and crossing (v0.60, 25 Dec)
+- Draft 1 pier: place 7 to 7.5, finish 5 to 6. Draft 2: place 7.5 to 8, finish 6 to 7. Crossing draft 1: place 7, finish 5 (capped: shadows on the sails nobody could name).
+- WHY NOT HIGHER: the arm stroking the empty boards was a stick; the glow on the boards read as lamplight because it was round and orange (sun = a slanted patch with an edge, pale); a paper laid over people's faces read as a menu.
+- LESSON 1: water with a swell (five near blues in big clusters, bright lines only on the ridge tops, slid in strips) did more for the crossing than any prop.
+- LESSON 2: one repeated rock reads as a plinth. Three builds of the same rock, stepping down into the sea, with weed and a foam line, reads as a coast.
+- LESSON 3: reload the save in the MIDDLE of every scene, with a line still on screen. The old conversation carried on after the reload and froze the game. Loading now closes any open conversation, everywhere.
+- LESSON 4: something from another place can leak in (Grandma's lamp hook hung over the sea). Name every dark mark in a frame.

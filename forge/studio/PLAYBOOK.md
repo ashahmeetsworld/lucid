@@ -316,3 +316,6 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
   5. **Weight and absence.** A full crate drops his arms, an empty one floats. A hand pats air at dog height.
   6. **Let the crowd do it.** A child copies a hand to a nose; somebody snuffs each light before he gets there.
   7. **Leave one thing lit.** End on what stays (one lamp on a dark shore), not on a new picture.
+
+- **Alternate potential and finish rounds** (Ashah, 25 Dec 2026, Scape): a potential round raises what a moment could be, then a finish round executes up to it. Milestone = potential 10 everywhere, finish 7-8 is fine. Score both every time.
+  - Ship rule by round type: finish round ships only if finish rose; potential round ships if potential rose and nothing is broken or fake (finish may dip up to 1). Stall alarm: finish up, potential flat for 2 rounds = run a potential round. The old 'finish must rise' rule alone rewarded safe polish over better ideas.
