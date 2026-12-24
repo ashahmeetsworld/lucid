@@ -62,6 +62,21 @@
     "Ep 17 · The shrine",
     "Ep 17 · The shrine"
    ]
+  },
+  {
+   "piece": 4,
+   "list": [
+    "Smell · meeting the witch (test, 5.5/10)",
+    "smlSrc",
+    "witch"
+   ],
+   "room": "witch",
+   "jump": [
+    "ep17e",
+    "Ep 17 · Meeting the witch",
+    "Ep 17 · The thunderhead",
+    "Ep 17 · The shrine"
+   ]
   }
  ]
 }

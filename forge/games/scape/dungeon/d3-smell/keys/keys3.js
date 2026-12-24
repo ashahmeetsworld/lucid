@@ -2,15 +2,15 @@
 // Scape · Dungeon 3 · SMELL · the shrine's key rooms (24 Dec 2026, round 9). Sits on top of room 1, which plays exactly as before.
 // A room is data (lobes = the cave's shape, banks = where the stench lies, trail = the burned clean path); room 1's painter paints it.
 // =====================================================================================================================
-KORDER.push('r1', 'thunder');
+KORDER.push('r1', 'thunder', 'witch', 'veil');
 KROOMS.r1 = {J: Object.assign({}, D3ROOM)};
 const CAVEOF = {}, FLOOROF = {};
 function kRoomIn(id) { if (K.id && CAVE.mask) CAVEOF[K.id] = {mask: CAVE.mask, walk: CAVE.walk, soft: CAVE.soft, inM: CAVE.inM}; if (D3ROOM.floorC) FLOOROF[K.id] = D3ROOM.floorC; const R = KROOMS[id]; K.id = id; K.R = R; for (const k in D3ROOM) delete D3ROOM[k]; Object.assign(D3ROOM, R.J); D3ROOM.floorC = FLOOROF[id] || null; Object.assign(CAVE, CAVEOF[id] || {mask: null, walk: null, soft: null}); }
 function kGo(id) { kRoomIn(id); d3Start(); if (window.parent !== window) parent.postMessage('scape-room:' + id, '*'); }
-function d3Start() { if (!K.R) kRoomIn('r1'); Object.assign(K, {cam: null, bar: null, boss: null, dk: 1, waves: [], sc: null, fadeTo: 0, prog: {}, rain: 0, flashes: [], marks: []}); for (const o of D3ROOM.obs) o.out = 0; r1_d3Start(); if (K.R.init) K.R.init(); kZoom(); }
+function d3Start() { if (!K.R) kRoomIn('r1'); Object.assign(K, {cam: null, bar: null, boss: null, dk: 1, waves: [], sc: null, fadeTo: 0, prog: {}, rain: 0, flashes: [], marks: [], say: null, bi: 0}); for (const o of D3ROOM.obs) o.out = 0; r1_d3Start(); if (K.R.init) K.R.init(); kZoom(); }
 function d3Paint(R) { const c = r1_d3Paint(R); if (K.R && K.R.deco) K.R.deco(c.getContext('2d'), R); return c; }
 function entStart() { kRoomIn('r1'); K.fade = K.fadeTo = 0; K.bar = null; K.sc = null; window.__zoom = 0; r1_entStart(); }
-function gameOver() { if (K.id === 'r1') return r1_gameOver(); K.fadeTo = 1; K.fadeS = 1.8; later(.9, () => { d3Start(); K.fade = 1; K.fadeTo = 0; }); }
+function gameOver() { if (K.id === 'r1') return r1_gameOver(); if (K.dying) return; K.dying = 1; K.fadeTo = 1; K.fadeS = 1.8; later(.9, () => { K.dying = 0; K.retry = 1; d3Start(); K.fade = 1; K.fadeTo = 0; }); }
 function update(rdt) { kFadeStep(rdt); r1_update(rdt); if (mode === 'play' || mode === 'ending') kSceneStep(rdt); }
 function draw() { r1_draw(); kFadeDraw(); }
 function d3Script(rdt) { K.R.script ? K.R.script(rdt) : r1_d3Script(rdt); }
