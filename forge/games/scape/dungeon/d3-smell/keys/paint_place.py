@@ -287,14 +287,9 @@ def pilgrims():     # someone kneeling with their back to you, sat on their heel
                 def ov(cx, cy, rx, ry, tone=0.0, lx=1.4, ly=1.5):
                     q = ((u - cx) / rx) ** 2 + ((w - cy) / ry) ** 2
                     return None if q > 1 else 3.5 - (u - cx) / rx * lx - (w - cy) / ry * ly + tone
-                for sg in (-1, 1):                              # the soles of their feet
-                    f = ov(sg * 4.2, 40, 3.2, 2.4, .5); best = f if f is not None else best
-                f = ov(0, 34, 10.6, 6.4, -.1)                   # sat back on their heels
-                if f is not None: best = f + np.sin(u * 1.1 + w * .3) * .7
-                if 20 <= w < 33:                                # the back: wide shoulders, a waist, a cord round it
-                    t = (w - 20) / 13; hw = 8.3 - 2.6 * np.sin(t * 2.2)
-                    if abs(u) < hw: best = 4.3 - (u / hw + .3) * 1.7 - t * .8 + (-.9 if abs(u + .5 * np.sin(w * .5)) < .7 else 0) + np.sin(u * 1.4 + 1) * .3
-                    if abs(u) < hw and 30 <= w < 31.6: best = 5.2 - u * .15; m = 1
+                if 19.5 <= w < 41.5 + 1.2 * np.cos(u * .8 + v):   # one long robe, from the shoulders to where it pools on the ground round them
+                    t = (w - 19.5) / 22; hw = 8.2 + 3.6 * max(0, t - .35) ** 1.2 * 2.0 + (.8 if w > 38 else 0)
+                    if abs(u) < hw: fo = np.sin((u + .6 * np.sin(w * .22)) * 1.15 + v) * (.15 + t) * 1.15; best = 4.4 - (u / hw + .3) * 1.8 - t * 1.0 + fo + (.6 if w > 39.5 else 0) - (1.2 if abs(u - .4 * np.sin(w * .4)) < .6 and w < 30 else 0)
                 if v != 1:
                     for sg in (-1, 1):                          # sleeves fallen back, thin arms, hands on the bowl
                         if 8 <= w < 23:
