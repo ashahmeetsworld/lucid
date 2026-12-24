@@ -6,6 +6,6 @@ const go=async(name,fn)=>{const b=await chromium.launch(),p=await b.newPage({vie
  try{await fn({p,E,w,shot,K,jump});}catch(e){console.log(name,'ERR',e.message.slice(0,300))}console.log(name,'done',JSON.stringify(errs.slice(0,4)));await b.close();};
 const T={
  // the joins round the haven, day and night, from both sides
- joins:async({E,w,shot,jump})=>{await jump('Ep 5 · Shut out');for(const [n,sc,x,y] of [['lane_w','haven',600,336],['lane_e','wild',1262,2532],['hill_w','haven',600,186],['hill_e','wild',1262,2384],['cart','wild',1330,2790],['tree','wild',1560,2392],['gateN','wild',1430,1957],['stair','wild',1731,2470]])for(const h of [11,21.5]){await E(`e37().night=1;scene='${sc}';hero.x=${x};hero.y=${y};hour=${h};fit();snapCam();0`);await w(450);await shot(n+(h>12?'_n':'_d'));}},
+ joins:async({E,w,shot,jump})=>{await jump('Ep 5 · Shut out');for(const [n,sc,x,y] of [['west_in','haven',60,250],['west_out','wild',560,2440],['lane_w','haven',600,336],['lane_e','wild',1262,2532],['hill_w','haven',600,186],['hill_e','wild',1262,2384],['cart','wild',1330,2790],['tree','wild',1560,2392],['gateN','wild',1430,1957],['stair','wild',1731,2470]])for(const h of [[11,0],[21.5,1]].map(q=>q)){await E(`e37().night=${h[1]};scene='${sc}';hero.x=${x};hero.y=${y};hour=${h[0]};fit();snapCam();0`);await w(450);await shot(n+(h[1]?'_n':'_d'));}},
 };
 Promise.all(P.map(n=>go(n,T[n])));
