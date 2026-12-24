@@ -28,6 +28,11 @@ PATCH = [   # the bun seller was behind the cart and the third bun behind the gr
  ("{at: 7.6, fn: () => toss6('lant', [m.x, m.y - 14], [hero.x, hero.y - 14], () => { Xt7.has = 0; v17Audio('coin'); })}, {at: 9, fn: () => say2([['maker7', 'Who did", "{at: 6.4, fn: () => { go6('maker7', [[452, 119], [452, 160], [398, 170]], 62, m => { m.face = -1; }); }}, {at: 9.8, fn: () => toss6('lant', [m.x - 6, m.y - 14], [hero.x + 6, hero.y - 14], () => { Xt7.has = 0; Xt7.back = 1; v17Audio('bell'); hero.dir = 0; Xt7.fl = .35; })}, {at: 10.2, dur: 2, during: k => { Xt7.fl = .35 * (1 - k); }}, {at: 16.8, fn: () => say2([['maker7', 'Who did"),
  ("if (q.f > 0) star51(f.x + 7, 70, 3, (1 - Math.abs(q.f * 2 - 1)) * .6 * k);", "0;"),
  ("{at: 11, fn: () => { hush39(); say2([['ranger', 'You can put it back up.", "{at: 12.6, fn: () => { hush39(); say2([['ranger', 'You can put it back up."),
+ ("f => { f.x = -900; v17Audio('thud'); }", "f => homeK(f)"),
+ ("'Right under it, they go. Then along, then home.', 'A door shuts. Then you hear them put the bolt across.',", "'Right under it, they go. Then along, then home.', '',"),
+ ("if (q && n < 8) say(['Right", "if (q && n < 8 && n % 4 !== 1) say(['Right"),
+ ("21 + Math.sin(anim * 4 + q[2]) * 1.5]", "21 + Math.sin(anim * 4 + q[2]) * 1.5, .62]"),
+ ("if (f.pool) X6t.pools.push([f.x, f.y, f.pool]);", "if (f.pool) X6t.pools.push([f.x, f.y, f.pool, .6]);"),
  ("SPOT16 = [3902, 1546], SEAT16 = [3919, 1548];", "SPOT16 = [3931, 1503], SEAT16 = [3949, 1504];"),
  ("X6t.cover = true; X6t.darkTo = .62;", "X6t.cover = true; X6t.darkTo = .52;"),
 
