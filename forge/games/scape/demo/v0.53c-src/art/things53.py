@@ -403,51 +403,51 @@ for k in range(2):
 for i in (7, 29): line(b_, 1 + i, 20 - i * .52, 2 + i, 31 - i * .52, O('goat', 1), 2)
 put('logs', b_, (20, 18), O('wood', 0))
 # ===== the homes in the wall: each a front built out from the rock ============================================================
-def porch(n, sd, roof='slab', side='wood', pipe=True):                        # foot = the middle of the doorstep's back edge. The door itself (24 wide, 38 high) is on the ground sheet; it shows through
+def porch(n, sd, roof='slab', side='wood', pipe=True):                        # foot = the middle of the doorstep's back edge. The door itself (16 wide, 31 high) is on the ground sheet; it shows through
     W_, H_ = 92, 104; a = cv(W_, H_); r = np.random.default_rng(sd); cx, fy = 46, 92
     if pipe:                                                                  # a stovepipe up the rock, with a hat on
-        X = cx + 13
-        for y in range(fy - 88, fy - 50):
-            for i, c in enumerate((4, 3, 2, 1)): px(a, X + i, y, O('iron', min(c, 3)))
+        X = cx + 8
+        for y in range(fy - 70, fy - 40):
+            for i, c in enumerate((3, 2, 1)): px(a, X + i, y, O('iron', c))
             if (y - fy) % 13 == 0:
-                for i in range(-1, 5): px(a, X + i, y, O('iron', 0))
-        for i in range(-3, 7): px(a, X + i, fy - 90, O('iron', 3)); px(a, X + i, fy - 89, O('iron', 1))
+                for i in range(-1, 4): px(a, X + i, y, O('iron', 0))
+        for i in range(-2, 5): px(a, X + i, fy - 72, O('iron', 3)); px(a, X + i, fy - 71, O('iron', 1))
     def stone(x0, y0, w, h, t):                                              # one dressed block: lit top and left, dark foot
         for y in range(h):
             for x in range(w): px(a, x0 + x, y0 + y, O('rock', 0 if y == h - 1 or x == w - 1 else min(7, t + 1) if y == 0 or x == 0 else t))
     for sx in (-1, 1):                                                        # the jambs, built out in blocks, long and short
-        y = fy - 46; k = 0
+        y = fy - 35; k = 0
         while y < fy:
-            h = min(int(r.integers(6, 10)), fy - y); w = 10 if k % 2 else 7; x0 = cx - 14 - w if sx < 0 else cx + 14; stone(x0, y, w, h, 5 if sx < 0 else 4)
+            h = min(int(r.integers(4, 7)), fy - y); w = 6 if k % 2 else 4; x0 = cx - 9 - w if sx < 0 else cx + 10; stone(x0, y, w, h, 5 if sx < 0 else 4)
             if sx < 0: 
-                for j in range(h): px(a, cx - 14, y + j, O('rock', 1)); px(a, cx - 13, y + j, O('rock', 2))
+                for j in range(h): px(a, cx - 9, y + j, O('rock', 1))
             else:
                 for j in range(h): px(a, x0 + w, y + j, O('rock', 1)); px(a, x0 + w + 1, y + j + 1, O('rock', 0))
             y += h; k += 1
-    beam(a, cx - 23, fy - 48, cx + 23, fy - 48, 6, 3)
-    for x in range(cx - 13, cx + 14):                                         # what the roof keeps dark
-        for y in range(fy - 42, fy - 37 - (x % 3 == 0)): px(a, x, y, O('wood', 0))
+    beam(a, cx - 16, fy - 37, cx + 16, fy - 37, 4, 3)
+    for x in range(cx - 9, cx + 10):                                         # what the roof keeps dark
+        for y in range(fy - 33, fy - 30 - (x % 3 == 0)): px(a, x, y, O('wood', 0))
     if roof == 'slab':                                                        # split shingles in three courses, turf along the ridge
         for c in range(3):
-            y0 = fy - 62 + c * 5; hw = 18 + c * 3; x = cx - hw
+            y0 = fy - 48 + c * 4; hw = 13 + c * 2; x = cx - hw
             while x < cx + hw:
-                w = int(r.integers(5, 9)); t = int(r.integers(0, 2)); d = int(r.integers(0, 3))
+                w = int(r.integers(4, 7)); t = int(r.integers(0, 2)); d = int(r.integers(0, 3))
                 for i in range(min(w, cx + hw - x)):
-                    for y in range(7 + d): px(a, x + i, y0 + y, O('slate', 0) if i == w - 1 or y == 6 + d else O('slate', 5 if y == 0 else 3 + t if x < cx + 8 else 2 + t))
+                    for y in range(5 + d): px(a, x + i, y0 + y, O('slate', 0) if i == w - 1 or y == 4 + d else O('slate', 5 if y == 0 else 3 + t if x < cx + 8 else 2 + t))
                 x += w
-        for x in range(cx - 19, cx + 19):
-            for y in range(2 + int(r.integers(0, 3)) + (x * 7 % 5 == 0)): px(a, x, fy - 64 + y, O('grass', 5 if y == 0 else 3 if y < 3 else 1))
-        for x in range(cx - 21, cx + 22): px(a, x, fy - 43 + 1, O('wood', 0)) if abs(x - cx) > 13 else None
+        for x in range(cx - 14, cx + 14):
+            for y in range(1 + int(r.integers(0, 3)) + (x * 7 % 5 == 0)): px(a, x, fy - 50 + y, O('grass', 5 if y == 0 else 3 if y < 3 else 1))
+        for x in range(cx - 15, cx + 16): px(a, x, fy - 34, O('wood', 0)) if abs(x - cx) > 9 else None
     elif roof == 'cloth':                                                     # a bit of sail on two poles
-        for x in range(cx - 22, cx + 23):
+        for x in range(cx - 16, cx + 17):
             sag = int(2.5 * math.sin((x - cx + 28) / 57 * 3.14 * 3) ** 2)
-            for y in range(15): px(a, x, fy - 62 + y + sag, O('cloth', (8 if y < 4 else 7 if y < 11 else 6) if (x - cx + 28) // 7 % 2 else (2 if y < 11 else 1)))
-            px(a, x, fy - 47 + sag, O('cloth', 0 if (x // 3) % 2 else 6)); px(a, x, fy - 63 + sag // 2, O('wood', 4))
-    for x in range(-18, 19):                                                  # the step, hollowed in the middle by feet
-        dip = 1 if abs(x) < 7 else 0; e = 1 if abs(x) > 16 else 0
-        for y in range(e, 5 - e): px(a, cx + x, fy + y + dip, O('slate', 6 if y < 2 else 5 if y < 4 else 4)) 
-        px(a, cx + x, fy + 5 - e + dip, O('slate', 2)); px(a, cx + x, fy + 6 - e + dip, O('slate', 1)); px(a, cx + x, fy + 7 - e + dip, O('slate', 0))
-    sx = cx - 34
+            for y in range(11): px(a, x, fy - 48 + y + sag, O('cloth', (8 if y < 3 else 7 if y < 8 else 6) if (x - cx + 28) // 7 % 2 else (2 if y < 8 else 1)))
+            px(a, x, fy - 37 + sag, O('cloth', 0 if (x // 3) % 2 else 6)); px(a, x, fy - 49 + sag // 2, O('wood', 4))
+    for x in range(-13, 14):                                                  # the step, hollowed in the middle by feet
+        dip = 1 if abs(x) < 5 else 0; e = 1 if abs(x) > 11 else 0
+        for y in range(e, 3 - e): px(a, cx + x, fy + y + dip, O('slate', 6 if y < 1 else 5)) 
+        px(a, cx + x, fy + 3 - e + dip, O('slate', 2)); px(a, cx + x, fy + 4 - e + dip, O('slate', 1)); px(a, cx + x, fy + 5 - e + dip, O('slate', 0))
+    sx = cx - 27
     if side == 'wood':                                                        # split logs, ends out
         for j in range(4):
             for i in range(4 - (j == 3)):
@@ -467,7 +467,7 @@ def porch(n, sd, roof='slab', side='wood', pipe=True):                        # 
             for x in range(-hw, hw + 1): px(a, sx + 2 + x, fy - 14 + y, O('iron', 3 if x < 0 else 1) if y in (4, 13) else O('wood', 0 if (x + 20) % 4 == 0 else 4 if x < -1 else 3 if x < 4 else 2))
         for x in range(-5, 6): px(a, sx + 2 + x, fy - 14, O('water', 3 if x < 0 else 2)); px(a, sx + 2 + x, fy - 15, O('wood', 4))
     a = ink(np.pad(a, 1), O('rock', 0)); T[n] = (a, [cx + 1, fy + 1])
-porch('porch0', 1, 'slab', 'pot'); porch('porch1', 2, 'slab', 'wood', False); porch('porch2', 3, 'cloth', 'pot', False); porch('porch3', 4, 'none', 'barrel', True); porch('porch4', 5, 'slab', 'wood')
+porch('porch0', 1, 'slab', 'pot'); porch('porch1', 2, 'slab', 'wood', False); porch('porch2', 3, 'cloth', 'pot', False); porch('porch3', 4, 'slab', 'barrel', True); porch('porch4', 5, 'slab', 'wood')
 def leanto():                                                                 # four poles and a hide, open to the fire: where you put somebody who's come in off the mountain
     a = cv(84, 62); r = np.random.default_rng(9); cx = 42
     for x in (12, 70): line(a, x, 8, x, 40, O('wood', 3), 1); line(a, x + 1, 8, x + 1, 40, O('wood', 2))
