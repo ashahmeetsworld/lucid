@@ -98,7 +98,7 @@ def road():
     c.P(0,230,W,10,T[0]); c.P(0,230,W,1,T[3]); 
     for x in range(0,W,17): c.P(x,231,15,5,T[1]); c.P(x,231,15,1,T[2])
     c.im.convert('RGB').save('art/road7.png')
-    OUT['road7']=dict(w=W,h=270,block=[[0,0,W,114],[0,0,60,270],[0,226,W,270],[958,128,978,140],[984,136,1052,152]],niches=N)
+    OUT['road7']=dict(w=W,h=270,block=[[0,0,W,114],[0,0,60,270],[0,226,W,270],[950,114,1052,152]],niches=N)
 # ===== 3 · the hollow =================================================================================================================
 def shack(c,x,y,w,h,roof,wall,seed,awn=None):
     r=random.Random(seed); c.shadow(x-2,y-2,w+10,8,120); c.P(x-1,y-h-1,w+2,h+2,'#120b0e'); c.P(x,y-h,w,h,wall[1])

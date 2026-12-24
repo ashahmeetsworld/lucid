@@ -4,6 +4,14 @@
 Read first: READINESS-4am.md; CALIBRATION.md (apply every earlier lesson); PROGRESS.md; the previous round's notes; story-beats-v0.18.md "The new Act 1" Kindlewick/port pages; memory scape-notes-doc.md IN FULL (Kindlewick 22 Dec 3:11am - 23 Dec 5:30pm; port 23 Dec 11:54am - 1:58pm; 24 Dec 3:12am). Build on the latest shipped base. PASS 1 BAR: no progression-breaking bugs.
 Run check_fresh.py <notes time> port.
 
+NOTES FROM R7 (v0.42, finish 6 / potential 8.5):
+- Plan the close-ups before building: any act smaller than a whole body (a hand, a face, a paper changing hands) is invisible at play size. Reuse big7() in kr7a.js (Xt7.big = {k, d}).
+- Stage every key moment on open ground: not behind carts, posts, roofs or a text box. Give the picture a silent beat before the words.
+- Adding an interaction spot can silently remove a house or tree nearby (the town builder clears space). Flag new spots .seven-style and run qa/lt2.js to compare the object list with the last build.
+- Starts from S17().r7.done19: the hollow, x about 700, Ranger and witch both following. The way to the sea is the round green mouth on the right. The boat goes on the morning tide.
+- Her line must stay neutral or turned away in sad moments: the front view smiles.
+- Three people now follow him: check prompts and doors with both followers.
+
 ZONE (LOCKED): parable "a cove where nobody's from here and nobody asks for papers"; learns "outlanders look after their own"; principle ~ "leaving is how growing up begins". NO ROT: nobody is from there, so there are no old wounds (salt of the earth); salt water is safe. The boy = LIMINALITY: push and pull, uncertainty, a sense of responsibility.
 - Ep 20 · The cove: P "a borrowed name" · Pr "you can start over without becoming someone else" (LOCKED); L DRAFT "out here nobody's from anywhere". The FALSE NAME is on smugglers' forged papers only, for the crossing; nobody calls him by it, and it's gone in Act 2.
 - Ep 21 · The crossing: all lines DRAFT. One small hint that "they know about this over there". Act 1 ENDS AS THE BOAT SAILS OFF (the season cliffhanger). A long journey = why he's 15 in Act 2.

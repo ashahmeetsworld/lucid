@@ -1,0 +1,4 @@
+await S.jumpT('Ep 18 · The house on Main Street'); 
+const PR=`(()=>{const o=[];v17WildItems(o,'day','day',0,0);return JSON.stringify(o.filter(i=>Math.abs(i.x-4572)<60&&Math.abs(i.y-975)<30).map(i=>[i.x|0,i.y|0,i.hw,i.hh,String(i.d).slice(0,160)]))})()`;
+L(await E(PR)); await shot('z0'); await walk(4462,940,{r:8,max:15000}); L(await E(PR)); await shot('z1'); await S.big(4400,840,340,190,17.6,'z2',2);
+L(await E(`JSON.stringify([cam.x,cam.y,hero.x,hero.y,X6t.hf])`));

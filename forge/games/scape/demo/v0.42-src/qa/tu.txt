@@ -12,6 +12,6 @@ await walk(4462,950,{r:8,max:30000}); L(await use('[4562,992]','to look')); awai
 await walk(4440,1118,{r:10,max:30000}); await walk(4050,1118,{r:8,max:40000,until:'!!cut'}); await F('inn'); await T('ep19 from 18'); await shot('u_19');
 await walk(4330,1118,{r:8,max:30000}); await walk(4440,1112,{r:8,max:15000}); await walk(4453,1010,{r:8,max:15000}); L(await use('[4508,966]','to try it')); await F('hatch',{until:'s19_()===2&&!cut&&!convo'}); L(await use('[4508,966]','to go down')); await wait(1800); await T('cellar');
 L(await use('[354,126]','to try it')); await F('cask',{until:'s19_()===4&&!cut&&!convo'}); L(await use('[354,126]','to go through')); await wait(1800); await T('road');
-await walk(1000,140,{r:8,max:60000,until:'!!cut'}); await F('lit'); await walk(1064,150,{r:4,max:20000,until:'scene==="hollow7"'}); await wait(1500); await T('hollow'); await walk(268,186,{r:4,max:20000,until:'!!cut'}); await F('maker',{until:'s19_()===7&&!cut&&!convo'}); await T('maker');
+await walk(1000,168,{r:8,max:60000,until:'!!cut'}); await F('lit'); await walk(1064,168,{r:4,max:20000,until:'scene==="hollow7"'}); await wait(1500); await T('hollow'); await walk(268,186,{r:4,max:20000,until:'!!cut'}); await F('maker',{until:'s19_()===7&&!cut&&!convo'}); await T('maker');
 await walk(700,190,{r:4,max:30000,until:'!!cut'}); await F('sea'); await T('END');
 S.err(); L('time',S.T());

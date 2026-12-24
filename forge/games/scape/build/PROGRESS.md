@@ -9,7 +9,8 @@ Update after every shipped piece and every 20 minutes. A new run starts at "NEXT
 - SHIPPED: R4 cliff eps 9-11 = Catalyst v0.39 (reviewer finish 6.5 / potential 8.5; the fixes after it not re-scored). WELD BASE = 0.39. Source: forge/games/scape/demo/v0.39-src/ (kr4a land + light, kr4b ep 9, kr4c ep 10, kr4d ep 11, kr4e jump menu, weld.py, art/ makers, qa/ play-test scripts). State S17().r4; done11 = morning in the cliff village, the Ranger follows (party, NOT story.ranger).
 - SHIPPED: R5 cliff eps 12-13 = Catalyst v0.40 (reviewer finish 6 then 6.5 after fixes / potential 8.5 (ep 12 6.5, ep 13 7)). WELD BASE = 0.40. Source: forge/games/scape/demo/v0.40-src/ (kr5a places + the dark, kr5b ep 12, kr5c ep 13 + the join to the mine, kr5e jump menu, weld.py, art/ makers, qa/ play-test scripts). State S17().r5; done13 = standing at Kindlewick's south gate at dusk, Ranger following.
 - SHIPPED: R6 Kindlewick eps 14-16 = Catalyst v0.41 (reviewer finish 5.5 / potential 8.5). WELD BASE = 0.41. Source: forge/games/scape/demo/v0.41-src/ (kr6a town at night, lamps, moths, people, staging; kr6b ep 14; kr6c ep 15; kr6d ep 16; kr6e jump menu; weld.py; qa/ play-test scripts). State S17().r6; done16 = the morning after, standing by the south gate, Ranger following.
-- NEXT: PASS 1 R7 = BRIEF-R7-kindlewick-2.md (Kindlewick eps 17-19). R6 notes are at the top of that brief. Still true from R1:
+- SHIPPED: R7 Kindlewick eps 17-19 = Catalyst v0.42 (reviewer finish 6 / potential 8.5). WELD BASE = 0.42. Source: forge/games/scape/demo/v0.42-src/ (kr7a shared: townsfolk side/back views, pins, close-ups; kr7b ep 17; kr7c ep 18; kr7d ep 19 rooms and people; kr7e jump menu; weld.py; art/ makers; qa/ play-test scripts, tu.txt = unbroken run). State S17().r7 (accessor rr7()); done19 = in the hollow under Kindlewick, the way to the sea open, Ranger and witch following.
+- NEXT: PASS 1 R8 = BRIEF-R8-port-ferry.md (port + ferry, eps 20-21). R7 notes are at the top of that brief. Still true from R1:
   - The lamp he carries is teal enamel (item lamp01, S17().lamp: hook / hand / step). The brass lamp34 in the old later episodes is a second lamp: decide per episode as they are rebuilt.
   - The jump menu starts for eps 6+ still hold the old episodes under old names; rename as each round replaces them.
   - Scan any new stairs (8 px or wider).
@@ -18,6 +19,7 @@ Update after every shipped piece and every 20 minutes. A new run starts at "NEXT
 - FOR PASS 2 (from R4): the two ep 9 fires share one light-then-fight shape; village folk are dark blue at night; flat green under the hand-holds; the valley side of the first stair is still the old bright art; goats only stand and lick.
 - FOR PASS 2 (from R5): the war road is plainer than the yard next to it; people bunch up in the ring of lamps with the goats; opened mine boards lie too neatly; the first room's Ranger is the crew version without the bandage (left as Ashah liked it); clock sits over people in wide shots.
 - FOR PASS 2 (from R6): townsfolk are bright and big-headed next to the Ranger and only have a front view (crowds should show their backs); fire and glow in the travellers' room are hard rings; seated figures have no folded legs; speech box can cover part of a crowd; phase word says dusk at night in the wind.
+- FOR PASS 2 (from R7): see r7-review-3.md, in order. Biggest: faces and body language for the townsfolk and the witch, the hands close-up, push in on the rejection moments. ROUND 9 replaces the short card that stands in for meeting the witch (ep 17 to 18).
 - HARD STOP: if the usage limit is hit, stop; never continue after a reset. Only a run Ashah starts resumes from NEXT.
 - BEATS BOOK v0.18.1 (eps 4-5 as-built DRAFT lines, 24 Dec 6:35am) = v0.18 (24 Dec 3:47am): current for ranch, valley, haven1, cliff, kindlewick, port, d2, d3 (build from story-beats-v0.18.md "The new Act 1"; old eps at the back = never build from). Episode numbers: ranch 1-3, valley 4-8, cliff 9-13, Kindlewick 14-19, port 20-21.
 - GAPS TO FILL AS DRAFT (mark DRAFT in reports):
@@ -28,4 +30,4 @@ Update after every shipped piece and every 20 minutes. A new run starts at "NEXT
   - A for ep 21
   - what the player does in eps 6-7; B/moment for eps 5-8
   - how the sealed mine opens
-  - who has the cellar hatch
+  - who has the cellar hatch (built as her mother in v0.42, DRAFT)
