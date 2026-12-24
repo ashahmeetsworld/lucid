@@ -431,6 +431,13 @@
           "size": 38683290,
           "sha256": "8ad69344824d2c69e96246220014c70fa7e5dad214f60f3956761a92749f3f32",
           "notes": "Act 1 demo v0.76"
+        },
+        {
+          "version": "0.77",
+          "path": "forge/platform/builds/scape/0.77/index.html",
+          "size": 38694090,
+          "sha256": "47ca420104f8f002895f0e6f32fa46dc260a2deab03131804e98bc6d0eb6e83e",
+          "notes": "Cliff country lift 6: the village above a sea of cloud, the mine's breath across the clearing (ep 11 7.5/10, ep 13 7/9)"
         }
       ],
       "release": "upcoming",
