@@ -24,3 +24,7 @@ Left: the path below the gate at dusk still has stepped edges (wild ground); the
 - **Ep 17.** The blue flowers are shut until he comes by, and open ahead of him up to the gap in the wall. Trodden earth and rubble spill through the gap; the bands of ground wander.
 - **Ep 18.** It's night by the time they reach the lane. One door is open, its light across the road with everybody's shadow in it. The host turns the board round (a small hanging sign), goes in, the door shuts, and the house, the lanterns and the lamps go out. The last of the light is on the girl.
 - Taken out of the lane: one tree, four bales, two wheelbarrows.
+
+## v0.79, 25 Dec. All DRAFT for Ashah to judge
+- **The top wall (eps 14 to 19).** About four people tall instead of two (Part G in kk1.js): buttresses, arrow slits, lanterns, a taller tower, broken stone stepping down to the gap. The view climbs up to 74 px past the top of the map there. The canal has straight stone kerbs and one cobbled lane follows the wall.
+- **Ep 18 arrival.** They come back at 17:24 instead of 16:24. The wall's shadow lies across the canal and field, the lanterns and windows burn in it, and the last sun comes through the gap. Rich colours kept; the water is left plain (reflections are for a later round).
