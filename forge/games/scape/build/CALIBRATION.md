@@ -115,3 +115,4 @@ Reviewer questions learned (ask every time):
 - MISS, why 6: the rule didn't enforce the idea (you could stand there and win). LESSON 1: play every room breaking its idea on purpose: don't help, don't listen, just mash.
 - LESSON 2: any scene that moves people must check the floor from every place the fight can end. qa/trap.js does it.
 - LESSON 3: check the character's locked look in every page, not only the one you're in.
+| 24 Dec | Beats book v0.19 screenshots (all 21 eps, live v0.47/v0.49) | n/a | Ashah 7:05pm: "the screenshots throughout the game look insanely good" | first time he saw the whole of Act 1 visually; reviewer finish scores (6-6.5) were for PLAY, not stills | stills already read high to him: in pass 2 put the most lift into how it plays and feels (pacing, fights, sound), not repainting looks he likes |
