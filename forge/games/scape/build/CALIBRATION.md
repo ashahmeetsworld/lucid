@@ -160,3 +160,10 @@ Reviewer questions learned (ask every time):
 - LESSON 1: anything that only reads up close is the wrong act. Change the act (three pours into a heap) before changing the camera.
 - LESSON 2: test each new story spot's effect on the whole map, not just the scene (obj.js). Mine silently removed a town.
 - LESSON 3: in the ranch yard, trees are drawn again after the people, so any shade has to be drawn after them too.
+
+## PEOPLE KIT v1.0 (25 Dec, art/folk/)
+- Separate reviewer: finish 7 / potential 8.5 on the first review; its ten faults were fixed after and not re-scored. Ashah hasn't seen it yet.
+- WHAT WORKED: every person is built from their own build, head, hair, hat and clothes. The old sheets were a few drawings recoloured, all on the boy's head, which is why every pass 1 and 2 review stalled on "the townsfolk".
+- MISS, why not 8: sleeping eyes drawn like open ones; hands over the head read as surrender, not pushing; dark beards swallowed the eyes; white glasses read as teeth.
+- LESSON 1: when a comment names one sprite, check whether the whole set shares its cause before fixing the one.
+- LESSON 2: judge an acting pose with its neighbours hidden. Clap and carry, step back and sleeve-to-nose looked the same until the whole body changed.
