@@ -114,3 +114,5 @@ Older text these pieces must NOT follow (the later locks win):
 
 ## 7 · Report to him (one message per shipped piece, then quiet)
 Version · what's new · screenshot at play zoom next to the PLACE ref · honest score · time taken · the one lesson and what changed because of it. No dialogue shown. Australian spelling.
+
+- CALIBRATION v2 (25 Dec 12:37am, Ashah's board): see top of CALIBRATION.md. Reviewer applies all 7 rules; fix order: camp, pond, cliff, guard, fireflies/blob, mine rails, port water.

@@ -1,5 +1,16 @@
 # Scape · Reviewer calibration log v1.0 (started 24 Dec 2026)
 
+**CALIBRATION v2 (Ashah's board scores, 25 Dec 2026 12:37am AEDT, board-v0.52; overrides "his 9 = reviewer 7-8"). The reviewer was wrong in TWO opposite directions. Every reviewer and every build brief applies these:**
+1. **PLACE FIRST.** He scores light, ambience, setting, whimsy and wonder above story readability. Rich lit havens (Kindlewick square 9 vs reviewer 5; burnt-hand street 9 vs 6) were underscored by 3-4. In a still, never dock a beautiful place because the story beat doesn't read.
+2. **ONE FAKE OBJECT CAPS THE SCENE AT 5.** A hero object that doesn't look like the real thing (a pond crack with no depth, flat minecart rails, soft-brush fireflies, a black blob nobody can name) cost him 4-5 points, while the reviewer docked 1. Ask of every hero object: "would it really look like this, from this 3/4 angle, with depth?"
+3. **RANCH = BENCHMARK.** Proportions, wall height, angles and texture are checked side by side against the Ep 3 ranch picture. The Ep 8 camp failed on this (4/10: wall "short af", angles weird, texture off-style).
+4. **NO FLAT GROUND.** "Flat and dimensionless" was his most common note (port water, mine floor, cliff). Layers, height, side faces, cast shadow, foreground pieces.
+5. **NATURAL STAGING.** Characters stand on walkable ground like any NPC, never perched or hanging over an edge. Story figures work as repeat glimpses from different angles with foreground framing (the Ranger on the climb, like the bird watcher).
+6. **NPCs HAVE THEIR OWN LOOK.** Never a recolour or remake of the boy.
+7. **LEAN INTO THE MOMENT'S ATMOSPHERE** (the guard's night: more dark, more beam).
+Fix order for the deadline (gap to 9, worst first): Ep 8 camp proportions and texture (4); Ep 4 pond depth and crack (4); Ep 9 Ranger restaged as glimpses (5); Ep 5 own guard sprite and night (7); Ep 12 blob and pixel fireflies with flicker (7.5); mine rails and floor depth (7.5); port water depth (8). Scores: calibration/his-scores-v0.52.txt.
+
+
 **REVIEWER RULE (Ashah 24 Dec, in-view lesson): every reviewer brief carries this. Any close-up, full-screen picture or first-person shot = automatic FAIL for that moment, however readable. If a small act can't be read, ask for better staging or play IN the game view (the player does it, the world reacts, light, sound, pause, camera drift, other sprites' reactions). NEVER suggest a close-up. Also score art-style unity: anything that looks pasted in from another style fails.**
 Scale: his 9 = reviewer 7-8. Target: reviewer 7+ on the FIRST draft. Append one line per piece; the reviewer reads this before scoring.
 
