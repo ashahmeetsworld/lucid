@@ -182,3 +182,11 @@ Reviewer questions learned (ask every time):
 - LESSON (25 Dec, v0.56 to v0.58): a pass that repaints ground colour can hit water, roads or another season without a single error. Before every ship that touches the ground, run demo/v0.53-valley-src/qa/chunks.js <live> <new> in spring and in autumn, and look at every square that changed where nothing was meant to.
 
 - P2-R9 v0.59 · shrine key rooms repainted as places (thunderhead, witch, barrier walk, skeleton king) · place 7.5 / 8 / 6 / 8, finish 6.5; potential 8.5 to 9; last fixes not re-scored. LESSON: Bake height and light into the floor first, then lay one moving light over it. A see-through gas needs its own dark colours or it turns into a lawn.
+
+## P2-R8 port and crossing (v0.60, 25 Dec)
+- Draft 1 pier: place 7 to 7.5, finish 5 to 6. Draft 2: place 7.5 to 8, finish 6 to 7. Crossing draft 1: place 7, finish 5 (capped: shadows on the sails nobody could name).
+- WHY NOT HIGHER: the arm stroking the empty boards was a stick; the glow on the boards read as lamplight because it was round and orange (sun = a slanted patch with an edge, pale); a paper laid over people's faces read as a menu.
+- LESSON 1: water with a swell (five near blues in big clusters, bright lines only on the ridge tops, slid in strips) did more for the crossing than any prop.
+- LESSON 2: one repeated rock reads as a plinth. Three builds of the same rock, stepping down into the sea, with weed and a foam line, reads as a coast.
+- LESSON 3: reload the save in the MIDDLE of every scene, with a line still on screen. The old conversation carried on after the reload and froze the game. Loading now closes any open conversation, everywhere.
+- LESSON 4: something from another place can leak in (Grandma's lamp hook hung over the sea). Name every dark mark in a frame.

@@ -228,6 +228,12 @@ for _ in range(3):                                               # and the bits 
         for x in range(126):
             if q_.on(x, y) and (x < 27 or x > 92) and sum(q_.on(x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)) < 4: q_.px(x, y, None)
 OUTP['roots53'] = (q_, 57, 55)
+def bastion():
+    """a small square tower on the side walls: they were a flat strip that read as a road"""
+    w, h = 40, 66; s = S(w, h); courses(s, 2, w - 2, 20, h - 2, 91, lambda X, Y: 1.12 - (Y - 20) * .005 - (.16 if 26 <= Y < 30 else 0) - max(0, X - 27) * .022); crown(s, 2, w - 2, 2, 5); band(s, 1, w - 1, 19); slit(s, 19, 34)
+    for y in range(4, h - 2): s.px(1, y, OUT); s.px(w - 2, y, OUT)
+    plinth(s, 1, w - 1, h - 2); footgrow(s, 1, w - 1, h - 2, 23); ivy(s, 9, 25, 6, 26, 57); return s
+OUTP['bastion53'] = (bastion(), 20, 64)
 if __name__ == '__main__':
     from pack import pack
     pack(OUTP, 'wall53', 1240)
