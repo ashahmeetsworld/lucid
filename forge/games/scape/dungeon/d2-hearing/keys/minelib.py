@@ -18,12 +18,13 @@ def tool(p, x, y):
     for q_ in range(17): p.r(WOOD[1], x + q_, y - q_ * .4 + 2); p.r(WOOD[5], x + q_, y - q_ * .4, 1, 2)
     p.r(IRON[0], x + 14, y - 11, 4, 9); p.r(IRON[3], x + 15, y - 11, 2, 8); p.r(IRON[4], x + 15, y - 11, 1, 3)
 def helmet(p, x, y): p.r(IRON[0], x - 4, y - 7, 9, 8); p.r(IRON[2], x - 3, y - 6, 7, 6); p.r(IRON[2], x - 4, y - 3, 9, 3); p.r(IRON[3], x - 2, y - 6, 4, 3); p.r(IRON[4], x - 2, y - 5, 2, 1); p.r(IRON[1], x - 6, y, 13, 2)
-def room(name, seed, rects, rl, obs, tun=None, WH=46, holes=(), deco=None, front=None, extra=None, pools=2, flat=None, join=False):
+def room(name, seed, rects, rl, obs, tun=None, WH=46, holes=(), deco=None, front=None, extra=None, pools=2, flat=None, join=False, dome=None):
     rng = np.random.default_rng(seed); im = np.zeros((H, W, 3), np.uint8); im[:] = (3, 3, 7); FL = np.zeros((H, W), bool)
     jx = np.round((noise(rng, 26, 11) - .5) * 9).astype(int); jy = np.round((noise(rng, 15, 26) - .5) * 7).astype(int)
     for x0, y0, x1, y1 in rects: FL |= (XX + jx >= x0) & (XX + jx < x1) & (YY + jy >= y0) & (YY + jy < y1)
     n1, n2, n3 = noise(rng, 40, 28), noise(rng, 12, 8), noise(rng, 3.5, 3); wall = np.zeros((H, W), bool); dep = np.zeros((H, W))
     for k in range(1, WH + 1): m = np.zeros((H, W), bool); m[:-k] = FL[k:]; new = m & ~FL & ~wall; wall |= new; dep[new] = k
+    if dome is not None: m = dome & ~FL & ~wall; wall |= m; dep[m] = WH * .5   # a wall that goes up higher than the rest, in its own shape
     edgeD = np.full((H, W), 99.0)
     for r in range(1, 12):
         m = np.zeros((H, W), bool)
