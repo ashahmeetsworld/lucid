@@ -270,6 +270,13 @@
           "size": 31025212,
           "sha256": "04716c1dd80dc008d29ae0fa5abb225c2cd0576b2bb3f542c75662a5f49dff14",
           "notes": "The mine: raised iron rails on real sleepers, a floor cut into ledges with water in the low spots, and light that casts long shadows. Reviewer: place 7, finish 6.5, potential 9, before its fixes (not re-scored)."
+        },
+        {
+          "version": "0.54",
+          "path": "forge/platform/builds/scape/0.54/index.html",
+          "size": 32043480,
+          "sha256": "377a8f3d091c58070ca8b1e916f63f3251eda3f61013a697cf3fbd09c6863d12",
+          "notes": "Act 1 demo v0.54"
         }
       ],
       "release": "upcoming",
