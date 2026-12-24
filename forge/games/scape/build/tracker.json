@@ -1,5 +1,5 @@
 {
- "updated": "25 Dec 3:33am AEDT",
+ "updated": "25 Dec 3:48am AEDT",
  "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
  "now_steps": [
   [
@@ -127,6 +127,11 @@
    "Dungeons: The walk behind the witch's barrier: the gas rolls and closes behind her, robed stone pilgrims in the pool hold up bowls that flower as she passes",
    "v0.67",
    "place 7, finish 6, potential 8 (new scale) before its fixes, not re-scored"
+  ],
+  [
+   "Dungeons: The mine's final boss: a hall as tall as a church, loud iron shows all of it, and one ring of daylight takes the whole place and stays",
+   "v0.69",
+   "place 7.5, fight 5.5, finish 6, potential 8 (new scale); its eight faults are fixed in the next ship"
   ]
  ],
  "next": [],

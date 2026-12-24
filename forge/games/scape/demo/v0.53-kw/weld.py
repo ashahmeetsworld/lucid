@@ -41,6 +41,9 @@ PATCH = [   # the bun seller was behind the cart and the third bun behind the gr
  ("() => { X6t.full = 2; r.pile = 1; X39.busy = false; questSync(); }); }}]); };", "() => { X6t.full = 2; r.pile = 1; alive14(() => { X39.busy = false; questSync(); }); }); }}]); };"),
  ("crowdGo14(); say('Every lamp in the street. The whole town\\'s going in to the square.', 3.4); }", "crowdGo14(); X39.busy = true; road14(() => { X39.busy = false; say('Every lamp in the street. The whole town\\'s going in to the square.', 3.4); questSync(); rest6('r6-lamp'); }); return; }"),
  ("for (const [x, y, k] of HYD17) put('hyd' + k, x, y, 34, 22, 3);", "hydK(put, items_, in_);"),
+ # ep 18, no room: it's night by the time they get to the lane; the door shuts on them and the lane goes out
+ ("s <= 1 ? 16.6 : s <= 3 ? 17.6 : 19.6, s === 4 ? .5 : .25)", "s <= 1 ? 16.6 : s <= 3 ? 17.6 : 20.9, s === 4 ? 1.2 : .25)"),
+ ("go6(h, [[x, y + 1]], 30, h => { away6('host6'); v17Audio('crate'); });\n        const S = V51.snf", "go6(h, [[x, y + 1]], 30, h => { away6('host6'); v17Audio('crate'); X6t.shutK = anim; LANK.forEach((p, i) => setTimeout(() => ep18On() && douse7(...p), 900 + i * 420)); });\n        const S = V51.snf"),
 
 ]
 for a, b in PATCH:
