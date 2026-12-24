@@ -18,3 +18,9 @@ Left: the path below the gate at dusk still has stepped edges (wild ground); the
 - **Ep 16.** The two of them sit at the edge of rain lying in the grass (the seat moved from the corner to the wall's inside edge, 3931,1503). The stars come out in the water, pool by pool, with their two reflections in it. The firefly comes over the pools, touches the water once and comes to them. It used to be a strip of night sky painted over the grass.
 - **Ep 18 into 19.** As the lamps go out, the windows go too. One house keeps its light on: the one with the burnt hand. The view drifts up the street to it, then home. Nothing is said about it.
 - **Ep 19.** The lamp maker comes round the bench and hands the lamp back. The shelf answers from the middle outwards, then the rest of the hollow. Everybody turns to look, then turns to him. One space on the shelf is empty, and the wood there is paler.
+
+## v0.73, 25 Dec. All DRAFT for Ashah to judge
+- **Ep 14.** Main Street is dark until he lights it, and each lamp wakes the houses beside it. One of the moths he tips out of the packed lamp is alive, and it flies up into the dark, not to the lamp. After the last lamp the view drifts back down the street he lit. At the show, the painted dome throws gold stars over everybody except the Ranger. The lane to the travellers' room has two lamps, a string of lanterns and an open door.
+- **Ep 17.** The blue flowers are shut until he comes by, and open ahead of him up to the gap in the wall. Trodden earth and rubble spill through the gap; the bands of ground wander.
+- **Ep 18.** It's night by the time they reach the lane. One door is open, its light across the road with everybody's shadow in it. The host turns the board round (a small hanging sign), goes in, the door shuts, and the house, the lanterns and the lamps go out. The last of the light is on the girl.
+- Taken out of the lane: one tree, four bales, two wheelbarrows.
