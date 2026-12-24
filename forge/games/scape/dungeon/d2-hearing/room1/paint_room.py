@@ -17,8 +17,8 @@ for r in range(1, 12):
 # floor: packed dust and broken rock, darker at the walls, worn pale down the middle of the way
 lev = 2.0 + n1 * 1.3 + n2 * 1.5 + n3 * 1.3 - np.clip((9 - edgeD) / 9, 0, 1) * 1.7; back = np.zeros((H, W)); 
 for k in range(1, 13): m = np.zeros((H, W), bool); m[k:] = wall[:-k]; back[FL & m & (back == 0)] = 13 - k
-put(im, FL, DIRT, lev - back / 13 * 2.0)
-d1, d2, idn, ox, oy = cells(rng, 15, 10, 4); q = rng.random(idn.max() + 1); crack = FL & ((d2 - d1) < .07) & (q[idn] < .75); im[crack] = (im[crack] * .45).astype(np.uint8); hl = FL & ((d2 - d1) > .07) & ((d2 - d1) < .15) & (oy < 0) & (q[idn] < .4); im[hl] = np.minimum(255, im[hl] * 1.35).astype(np.uint8)
+RL = [(400, 500), (400, 404), (404, 380), (420, 346), (444, 308), (462, 274), (470, 240), (470, 92)]; RL2 = [(330, 398), (290, 390), (240, 384), (214, 384)]
+slabfloor(im, np.random.default_rng(971), FL, DIRT, [RL, RL2], edgeD, back, 2)
 # walls: rock cut flat by hand: long low courses, pick marks all leaning one way
 f = rockface(rng, 21, 15, .5); pick = ((XX * .8 + YY * 1.6 + n2 * 9) % 7 < 1.1) & (n1 + n3 * .5 > .72); f = f - pick * 1.5 + np.roll(pick, 1, 1) * .9
 f = f - np.clip((12 - dep) / 12, 0, 1) * 1.6 + np.clip((dep - WH + 4) / 4, 0, 1) * 2.4; put(im, wall, ROCK, f)
@@ -46,7 +46,7 @@ def tset(x0, x1, yb):   # posts to the floor line, a cap across
 tset(220, 276, 264); tset(330, 400, 186); tset(512, 546, 186); p.r((3, 3, 7), 0, 0, 1, 1)
 for y0 in (178,):   # the way on: a framed tunnel
     pass
-RL = [(400, 500), (400, 404), (404, 380), (420, 346), (444, 308), (462, 274), (470, 240), (470, 92)]; RP = rails(p, rng, RL); rails(p, rng, [(330, 398), (290, 390), (240, 384), (214, 384)])
+RP = rails(p, rng, RL); rails(p, rng, RL2)
 for i in range(230):
     x, y = rng.integers(180, 600), rng.integers(110, 480)
     if not FL[y, x] or np.abs(RP - (x, y)).sum(1).min() < 15: continue
@@ -76,9 +76,10 @@ while True:
     lb = n_
 sz = np.bincount(lb.ravel()); fl_ = np.bincount(lb.ravel(), FL.ravel()) / np.maximum(sz, 1); on &= (sz >= np.where(fl_ > .5, 60, 14))[lb]
 in_ = FL & np.roll(FL, 2, 0) & np.roll(FL, -2, 0) & np.roll(FL, 2, 1) & np.roll(FL, -2, 1); rim_ = FL & ~in_; on |= rim_; e = np.where(rim_, 60, e)   # the foot of every wall, so the room has a shape
+echotrack(on, e)
 for x, y, r, k in OBS + [[436, 184, 0, 'tunnel']]:   # props answer with their whole outline
     a_ = np.asarray(Image.open(D + f'r1-{k}.png'))[..., 3] > 0; ax, ay = {'prop': (x - 12, y - 58), 'cart': (x - 32, y - 43), 'tunnel': (424, 126)}[k]; pad = np.pad(a_, 1); ed = pad & ~(np.roll(pad, 1, 0) & np.roll(pad, -1, 0) & np.roll(pad, 1, 1) & np.roll(pad, -1, 1)); ed = ed[1:-1, 1:-1]; on[ay:ay + a_.shape[0], ax:ax + a_.shape[1]] |= ed
-o = np.zeros((H, W, 4), np.uint8); s = np.clip(e / 60, .5, 1); o[..., 0] = 60 + 90 * s; o[..., 1] = 120 + 90 * s; o[..., 2] = 220 + 30 * s; o[..., 3] = np.where(on, 110 + 145 * s, 0); save(o, D + 'r1-echo.png')
+o = np.zeros((H, W, 4), np.uint8); s = np.clip(e / 60, .12, 1); o[..., 0] = 60 + 90 * s; o[..., 1] = 120 + 90 * s; o[..., 2] = 220 + 30 * s; o[..., 3] = np.where(on, 70 + 185 * s, 0); save(o, D + 'r1-echo.png')
 json.dump({'rects': RECTS, 'obs': OBS, 'rail': RL}, open(D + 'room.json', 'w'))
 A = Image.new('RGB', (1720, 1500)); A.paste(full.convert('RGB').crop((160, 80, 640, 500)).resize((1720, 1505), 0)); A.save('/tmp/h/room-full.png')
 B = Image.new('RGBA', (W, H), (2, 2, 5, 255)); B.alpha_composite(Image.fromarray(o)); B.crop((160, 80, 640, 500)).resize((960, 840), 0).convert('RGB').save('/tmp/h/room-echo.png')

@@ -66,7 +66,7 @@ p.shade(MX + 43, MY - 50, 11, 50, .55); p.shade(MX - 48, MY - 56, 96, 9, .55)
 # rails: out of the dark, across the yard, ending bent in the grass
 RL = [(400, 240), (400, 300), (398, 322), (388, 344), (370, 364), (346, 380), (318, 392), (292, 400)]
 RP = rails(p, rng, RL)
-for yy in range(236, 262): p.shade(MX - 26, yy, 52, 1, .03 + .55 * (max(0, yy - 246) / 16) ** 1.6)
+for yy in range(222, 262): p.shade(MX - 26, yy, 52, 1, .03 + .55 * (max(0, yy - 246) / 16) ** 1.6)
 # the bowl's cut stairs, right side (up to the ledge)
 sx0 = 556; yb = int(b1[sx0 + 12]) + 6; N = 17
 for y in range(yb - N * 6 - 4, yb + 1):   # the trench the steps are cut in: left cheek in shadow, right cheek lit

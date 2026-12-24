@@ -10,10 +10,18 @@ def deco(p, rng, info, n2, n3, FL):
     x0, y0, x1, y1 = 358, 214, 442, 244
     p.r(WOOD[0], x0 - 9, y0 - 7, x1 - x0 + 18, y1 - y0 + 17); beam(p, rng, x0 - 8, x1 + 8, y0 - 6, 6); beam(p, rng, x0 - 8, x1 + 8, y1, 8)
     for yy in range(y0, y1): p.r(WOOD[4], x0 - 8, yy, 2); p.r(WOOD[3], x0 - 6, yy, 4); p.r(WOOD[1], x0 - 2, yy, 2); p.r(WOOD[4], x1 + 1, yy, 2); p.r(WOOD[3], x1 + 3, yy, 3); p.r(WOOD[1], x1 + 6, yy, 2)
-    p.r((3, 3, 7), x0, y0, x1 - x0, y1 - y0)
-    for k in range(12): p.r(ROCK[max(0, 3 - k // 3)] if k % 4 else ROCK[0], x0, y0 + k, x1 - x0, 1)
-    for x in range(x0 + 3, x1, 11): p.r(WOOD[2], x, y0, 5, 9); p.r(WOOD[3], x, y0, 1, 8); p.r(WOOD[0], x + 5, y0, 1, 10)
-    p.r((3, 3, 7), x0, y0 + 12, x1 - x0, y1 - y0 - 12); p.shade(x0 - 9, y1 + 8, x1 - x0 + 18, 5, .55)
+    p.r((3, 3, 7), x0, y0, x1 - x0, y1 - y0)   # you look down into it: the far wall and both cheeks lined with boards, sinking out of the light, a ladder going with them
+    for k in range(y1 - y0):
+        t = k / (y1 - y0); a, b = int(9 * t ** .8), int(9 * t ** .8)
+        for x in range(x0, x1):
+            if x < x0 + a: l = 2.6 - t * 1.6 - (x - x0) * .12
+            elif x >= x1 - b: l = 4.6 - t * 3.0 - (x1 - x) * .1
+            else: l = 3.9 - t * 4.6 - (.9 if (x - x0) % 13 < 1 else 0) - (1.2 if k % 9 == 8 else 0)
+            l += (n3[y0 + k, x] - .5) * .9 + (DITH[y0 + k, x] - .5) * .7
+            if l > .3: p.r(WOOD[int(np.clip(l, 0, 5))], x, y0 + k)
+    for k in range(24):
+        f_ = max(0, 5 - k // 5); [p.r(WOOD[f_], x, y0 + k) for x in (372, 373, 383, 384)]; k % 5 == 2 and p.r(WOOD[max(0, f_ - 1)], 372, y0 + k, 12, 2)
+    p.r(WOOD[0], x0, y0, x1 - x0, 2); p.shade(x0 - 9, y1 + 8, x1 - x0 + 18, 5, .55)
 def extra(p, rng, info):   # the headframe: two great raking legs, a cross-beam, the wheel, the rope, and an empty yoke
     for (xa, xb) in ((330, 352), (470, 448)):
         for y in range(96, 250):
@@ -35,5 +43,5 @@ def extra(p, rng, info):   # the headframe: two great raking legs, a cross-beam,
     tset(p, rng, 226, 278, 252)
     for x, y in [(236, 330), (566, 296)]: tool(p, x, y)
     for x, y in [(262, 344), (330, 262), (476, 266)]: helmet(p, x, y)
-i = room('bell', 113, RECTS, [[(326, 520), (326, 420), (340, 372), (390, 340), (460, 322), (520, 296), (545, 262), (545, 104)]], [[250, 312, 6, 'prop'], [566, 366, 6, 'prop'], [240, 402, 6, 'prop'], [430, 412, 6, 'prop']], tun=[498, 192], WH=62, holes=[(400, 232, 52, 26)], deco=deco, extra=extra)
+i = room('bell', 113, RECTS, [[(326, 520), (326, 420), (340, 372), (390, 340), (460, 322), (520, 296), (545, 262), (545, 104)]], [[250, 312, 6, 'prop'], [566, 366, 6, 'prop'], [240, 402, 6, 'prop'], [380, 416, 6, 'prop']], tun=[498, 192], WH=62, holes=[(400, 232, 52, 26)], deco=deco, extra=extra)
 print(i['sock'][:3], len(i['sock']))

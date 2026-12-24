@@ -72,28 +72,103 @@ def plank(p, rng, xa, ya, xb, yb, h, tone=0):   # a board nailed at a slant
         i = rng.integers(2, max(3, n - 8)); y = int(round(ya + (yb - ya) * i / n)); p.r(T[1], xa + s * i, y + 1 + rng.integers(0, max(1, h - 2)), rng.integers(3, 7), 1)
     for i in (3, n - 4):
         y = int(round(ya + (yb - ya) * i / n)); p.r(IRON[1], xa + s * i, y + h // 2 - 1, 2, 2); p.r(IRON[4], xa + s * i, y + h // 2 - 1)
-def rails(p, rng, pts, gauge=8, step=7):   # sleepers then two iron rails along a polyline
-    P = []; 
-    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
-        L = max(1, int(np.hypot(bx - ax, by - ay))); P += [(ax + (bx - ax) * i / L, ay + (by - ay) * i / L) for i in range(L)]
-    P = np.array(P); T = np.gradient(P, axis=0); T = np.array([np.convolve(np.pad(T[:, i], 7, 'edge'), np.ones(15) / 15, 'valid') for i in (0, 1)]).T; T /= np.maximum(1e-6, np.hypot(T[:, 0], T[:, 1]))[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1)
-    for i in range(2, len(P), step):
-        if rng.random() < .06: continue
-        x, y = P[i]; nx, ny = N[i]; hw = gauge + 5
-        for q in np.arange(-hw, hw + .5, .5):
-            px, py = x + nx * q, y + ny * q * .8; wd = abs(nx) > .6
-            p.r(WOOD[0], px, py + (3 if wd else 1), 1 if wd else 4, 1)
-        for q in np.arange(-hw, hw + .5, .5):
-            px, py = x + nx * q, y + ny * q * .8
-            if abs(nx) > .6: p.r(WOOD[4], px, py, 1, 1); p.r(WOOD[3], px, py + 1, 1, 2)
-            else: p.r(WOOD[4], px, py, 1, 1); p.r(WOOD[3], px + 1, py, 2, 1)
-    for s in (-1, 1):
-        for (x, y), (nx, ny) in zip(P, N):
-            px, py = x + nx * gauge * s, y + ny * gauge * .8 * s; p.r(IRON[0], px, py + 1, 2, 1); 
-        for k, ((x, y), (nx, ny)) in enumerate(zip(P, N)):
-            px, py = x + nx * gauge * s, y + ny * gauge * .8 * s; rust = (k // 9 * 7) % 5 == 0; p.r([112, 74, 56] if rust else IRON[3], px, py, 1, 1); p.r(IRON[2], px + 1, py, 1, 1)
-            if k % 23 < 4 and not rust: p.r(IRON[4], px, py, 1, 1)
+def smooth(pts, n=3):   # a bent line laid by people: corners eased, ends kept
+    P = [tuple(map(float, q)) for q in pts]
+    for _ in range(n):
+        Q = [P[0]]
+        for a, b in zip(P, P[1:]): Q += [(a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25), (a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75)]
+        P = Q + [P[-1]]
+    out = []
+    for (ax, ay), (bx, by) in zip(P, P[1:]):
+        L = max(1, int(round(np.hypot(bx - ax, by - ay) * 2))); out += [(ax + (bx - ax) * i / L, ay + (by - ay) * i / L) for i in range(L)]
+    P = np.array(out + [P[-1]]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; t = np.arange(0, d[-1], 1.0); return np.stack([np.interp(t, d, P[:, 0]), np.interp(t, d, P[:, 1])], 1)
+def block(p, quad, h, top, side, edge=None, grain=None, rng=None):   # a solid thing on the ground: its footprint pushed up h pixels, a lit top and a dark front
+    q = np.array(quad, float); x0, y0 = np.floor(q.min(0)).astype(int) - 1; x1, y1 = np.ceil(q.max(0)).astype(int) + 2; yy, xx = np.mgrid[y0:y1, x0:x1]; m = np.ones(xx.shape, bool); n = len(q)
+    s = np.sign(sum(q[i][0] * q[(i + 1) % n][1] - q[(i + 1) % n][0] * q[i][1] for i in range(n)))
+    for i in range(n): a, b = q[i], q[(i + 1) % n]; m &= s * ((b[0] - a[0]) * (yy - a[1]) - (b[1] - a[1]) * (xx - a[0])) >= -.35 * np.hypot(*(b - a))
+    for y, x in zip(*np.nonzero(m)): p.r(side[0], x0 + x - 0, y0 + y + 1)
+    for z in range(h):
+        c = side[min(len(side) - 1, 1 + z * (len(side) - 1) // max(1, h))]
+        for y, x in zip(*np.nonzero(m)): p.r(c, x0 + x, y0 + y - z)
+    up = m & ~np.roll(m, 1, 0); lf = m & ~np.roll(m, 1, 1)
+    for y, x in zip(*np.nonzero(m)):
+        c = top[0] if up[y, x] or lf[y, x] else top[1] if (grain is None or (int((xx[y, x] * grain[0] + yy[y, x] * grain[1]) * .9 + 50) % 3)) else top[2]
+        p.r(c, x0 + x, y0 + y - h)
+TRACKS = []                                # every line laid, for the echo picture
+def rails(p, rng, pts, gauge=8, step=12, bed=True, wood=True, iron=True, main=None):   # a tram road: a raised bed of broken stone, squared sleepers sitting in it, iron standing up on top
+    P = smooth(pts); T = np.gradient(P, axis=0); T = np.array([np.convolve(np.pad(T[:, i], 5, 'edge'), np.ones(11) / 11, 'valid') for i in (0, 1)]).T; T /= np.maximum(1e-6, np.hypot(T[:, 0], T[:, 1]))[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1); r = np.random.default_rng(int(P[0].sum()) + 5); a = p.a; hh, ww = a.shape[:2]
+    off = np.ones(len(P), bool) if main is None else np.hypot(P[:, None, 0] - main[None, ::3, 0], (P[:, None, 1] - main[None, ::3, 1])).min(1) > 15   # a branch has no sleepers of its own where it still shares the main line's
+    if bed:
+        yy, xx = np.mgrid[0:hh, 0:ww]; d = np.full((hh, ww), 99.0)
+        for x, y in P[::3]:
+            u0, u1, v0, v1 = max(0, int(x) - 26), min(ww, int(x) + 27), max(0, int(y) - 22), min(hh, int(y) + 23); d[v0:v1, u0:u1] = np.minimum(d[v0:v1, u0:u1], np.hypot(xx[v0:v1, u0:u1] - x, (yy[v0:v1, u0:u1] - y) / .82))
+        jag = r.random((hh // 3 + 2, ww // 3 + 2)).repeat(3, 0).repeat(3, 1)[:hh, :ww] * 4; m = d < 17 + jag; sh = np.roll(np.roll(m, 4, 0), 3, 1) & ~m; a[sh, :3] = (a[sh, :3] * .42).astype(np.uint8)   # the bank it stands on, and the shadow under its edge
+        a[m, :3] = DIRT[1]; e = m & ~np.roll(m, -2, 0); a[e, :3] = DIRT[0]
+        S = [(x, y) for y in range(hh) for x in range(ww) if m[y, x] and (x * 7 + y * 13) % 11 == 0 and r.random() < .8]
+        for x, y in S:   # broken stone, lit from the top-left, bigger down the sides
+            w = r.integers(2, 4) + (d[y, x] > 12); k = r.integers(2, 5); c = ROCK if r.random() < .55 else DIRT; k = min(k + (1 if c is DIRT else 0), 6); p.r(c[0], x, y + 1, w + 1, 2); p.r(c[k - 1], x, y, w, 2); p.r(c[k + 1], x, y - 1, w - 1, 1)
+    J = []
+    for i in range(3, len(P) - 2, step):   # sleepers, furthest first
+        if r.random() < .05: continue
+        if off[i]: J.append((P[i][1], i))
+    if iron: TRACKS.append((P, N, [i for _, i in J], gauge))
+    for _, i in sorted(J) if wood else ():
+        x, y = P[i]; nx, ny = N[i]; tx, ty = T[i]; hw = gauge + 7 + r.integers(-1, 2); sk = (r.random() - .5) * .16; nx, ny = nx - ny * sk, ny + nx * sk; b = 2.7
+        q = [(x + nx * hw * u + tx * b * v, y + (ny * hw * u + ty * b * v) * .82) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; old = r.random() < .3
+        block(p, [(u + 2, v + 2) for u, v in q], 0, [WOOD[0]] * 3, [WOOD[0]] * 2); block(p, q, 3, [WOOD[5 - old], WOOD[4 - old], WOOD[3 - old]], [WOOD[0], WOOD[1], WOOD[2]], grain=(ny * .9, nx * .9 + .01) if abs(nx) > .6 else (1, 0))
+    for s in (-1, 1) if iron else ():   # the iron: shadow, foot, web, then a worn bright head 4 pixels off the wood
+        Q = P + N * [gauge * s, gauge * .82 * s]; Q = Q[np.argsort(Q[:, 1], kind='stable')]; side = np.abs(N[:, 0]).mean() > .5
+        for x, y in Q: p.r(IRON[0], x, y, 3, 1)
+        for x, y in Q: p.r(IRON[1], x, y - 3, 2, 3); p.r(IRON[0], x + 2, y - 3, 1, 3)
+        for x, y in Q: p.r(IRON[2], x, y - 4, 2, 2)
+        R_ = P + N * [gauge * s, gauge * .82 * s]
+        for k, (x, y) in enumerate(R_): u = (k // 7 * 5) % 9; p.r([136, 92, 68] if u == 0 else IRON[4] if u in (2, 3, 6) else IRON[3], x, y - 5, 1, 1)
+        for _, i in sorted(J):   # a spike each side of the foot
+            x, y = R_[i]; p.r(IRON[0], x - 2, y - 2, 1, 2); p.r(IRON[3], x - 2, y - 3); p.r(IRON[0], x + 3, y - 2, 1, 2); p.r(IRON[2], x + 3, y - 3)
+        for k in range(24 if s > 0 else 46, len(R_) - 8, 58):   # fishplates where two lengths meet
+            for q in range(7): x, y = R_[k + q]; p.r(IRON[0], x - 1, y - 4, 4, 3); p.r(IRON[2], x - 1, y - 4, 2, 2)
+            x, y = R_[k + 3]; p.r(IRON[0], x, y - 5, 2, 1); [p.r(IRON[4], R_[k + q][0] - 1, R_[k + q][1] - 4) for q in (1, 5)]
     return P
+def yard(p, rng, lines):   # several lines together: all the stone, then all the wood, then all the iron, so a branch really joins the main line
+    M = smooth(lines[0]); ps = [M] + [smooth(l) for l in lines[1:]]
+    for k in ('bed', 'wood', 'iron'):
+        for l in lines[1:] + lines[:1]: rails(p, rng, l, bed=k == 'bed', wood=k == 'wood', iron=k == 'iron', main=None if l is lines[0] else M)
+    return np.concatenate(ps)
+def echotrack(on, e):   # how a track answers a sound: two clean lines of iron, and every sleeper's front edge, fainter
+    for P, N, J, gauge in TRACKS:
+        d = np.full(on.shape, 99.0)
+        for x, y in P[::3]: u0, u1, v0, v1 = max(0, int(x) - 22), int(x) + 23, max(0, int(y) - 20), int(y) + 21; s = np.s_[v0:v1, u0:u1]; d[s] = np.minimum(d[s], np.hypot(XX[s] - x, (YY[s] - y) / .82))
+        on[d < 19] = False
+    for P, N, J, gauge in TRACKS:
+        for i in J:
+            w = 5 + i * 7 % 3 - 1; tx, ty = N[i][1], -N[i][0]
+            for q in np.arange(-gauge - w, gauge + w + .5, .5):
+                for u, z, v in ((-2.6, -3, 9), (2.6, -3, 20), (2.6, 1, 4)): x, y = int(round(P[i][0] + N[i][0] * q + tx * u)), int(round(P[i][1] + (N[i][1] * q + ty * u) * .82)) + z; on[y, x] = True; e[y, x] = v
+        for s in (-1, 1):
+            for z, v in ((1, 10), (-5, 99), (-4, 40)):
+                for (x, y), (nx, ny) in zip(P, N): x, y = int(round(x + nx * gauge * s)), int(round(y + ny * gauge * .82 * s)) + z; on[y, x] = True; e[y, x] = v
+FACE = np.array([hx(c) for c in ['#0c0c17', '#161624', '#242433', '#353343', '#4a4551', '#625a5f', '#80746f', '#a3937f']], np.uint8)   # broken rock seen side-on: the blue of the walls with the dust of the floor in it
+def slabfloor(im, rng, FL, tops, lines, edgeD, back, pools=2, flat=None):   # worked rock underfoot: big slabs at three heights with real front faces, the lowest left where the trams ran, water lying in the sumps
+    ST, B = 7, 3; d1, d2, idn, ox, oy = cells(rng, 42, 29, 8); n = idn.max() + 1; cnt = np.maximum(1, np.bincount(idn.ravel(), minlength=n)); mean = lambda q: np.bincount(idn.ravel(), q.ravel(), minlength=n) / cnt
+    dt = np.full((H, W), 200.0)
+    for L in lines:
+        for x, y in smooth(L)[::4]: dt = np.minimum(dt, np.hypot(XX - x, (YY - y) / .82))
+    f = mean(noise(rng, 46, 34)) * 1.5 + mean(np.clip(dt / 110, 0, 1)) * .8 + mean(np.clip((20 - edgeD.clip(0, 20)) / 20, 0, 1)) * .4; near = np.zeros(n, bool); near[np.unique(idn[dt < 21])] = True
+    if flat is not None: near[np.unique(idn[flat])] = True
+    lv = np.where(f < 1.0, 0, np.where(f < 1.42, 1, 2)); lv[near] = 0; h = B + lv[idn] * ST; h[~FL] = 0; ok = np.nonzero((lv == 0) & ~near & (mean(FL.astype(float)) > .97) & (cnt > 350))[0]; rng.shuffle(ok); wet = np.isin(idn, ok[:pools]) & (d2 - d1 > .1 + noise(rng, 6) * .1); h[wet] = 0
+    tone = rng.random(n); n2, n3 = noise(rng, 12, 8), noise(rng, 3, 3); gap = (d2 - d1) < .055; lip = ((d2 - d1) > .055) & ((d2 - d1) < .13) & (ox + oy < -.1)
+    t = tops[None][0] if False else tops; lev = 1.7 + (tone[idn] - .5) * 1.5 + lv[idn] * .55 + n2 * 1.5 + n3 * .9 - oy * .9 - ox * .5 - np.clip((9 - edgeD) / 9, 0, 1) * 1.2 - back / 13 * 1.8
+    lev = np.where(gap, lev - 2.2, np.where(lip, lev + 1.1, lev)); done = np.zeros((H, W), bool); up = lambda a, k: np.roll(a, -k, 0) if k >= 0 else np.roll(a, -k, 0)
+    sh = np.zeros((H, W))                                              # what stands up throws a shadow down and to the right
+    for k in range(1, 9): q = np.roll(np.roll(h, k, 1), k // 2, 0) - h; sh = np.maximum(sh, np.where((q >= ST) & FL & (k <= q), 1, 0))
+    lev = lev - sh * 1.7; out = np.zeros((H, W)); kind = np.zeros((H, W), int)
+    for k in range(B + 2 * ST, -1, -1):
+        hs, fl, lv_, w_ = up(h, k - B), up(FL, k - B), up(lev, k - B), up(wet, k - B); s = ~done & fl & (hs >= k); top = s & (hs == k); fc = s & (hs > k); e = hs - k
+        out[top] = lv_[top]; kind[top] = np.where(w_[top], 3, 1); out[fc] = (4.9 + (n3 - .5) * 1.6 + (np.sin(XX * .9 + n2 * 9) > .75) * -1.5 + (tone[up(idn, k - B)] - .5) * 1.4 - e * .42)[fc]; kind[fc] = 2; done |= s
+    kind[~FL & (kind == 0)] = 0; edge = (kind == 1) & (np.roll(kind, -1, 0) == 2); out[edge] = out[edge] * .4 + 4.0
+    put(im, kind == 1, DIRT, out); put(im, kind == 2, FACE, out); foot = (kind == 1) & (np.roll(kind, 1, 0) == 2) | (kind == 1) & (np.roll(kind, 2, 0) == 2); im[foot] = (im[foot] * .5).astype(np.uint8)
+    WAT = [hx(c) for c in ['#070b18', '#0c1526', '#142338', '#223a54', '#4b7390', '#a8cbd8']]; put(im, kind == 3, WAT, 1.3 + n2 * 1.7); rim = (kind == 3) & (np.roll(kind, -1, 0) == 1); im[rim] = WAT[3]; g_ = (kind == 3) & ((YY * 3 + (n2 * 7).astype(int)) % 13 == 0) & (np.roll(n3, 5, 1) > .5); im[g_] = WAT[4]; im[g_ & (n3 > .62)] = WAT[5]
+    return h
 def stone(p, rng, cx, cy, w, h, lo=2):   # one loose block of the same rock, angular, lit top-left, own shadow
     p.shade(cx - w * .5, cy + h * .35, w * 1.25, max(2, h * .3), .55); rx, ry = w / 2, h / 2; cut = rng.random(4) * .5 + .2
     for yy in range(int(-ry), int(ry) + 1):

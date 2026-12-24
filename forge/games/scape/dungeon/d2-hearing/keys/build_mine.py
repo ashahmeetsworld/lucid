@@ -22,6 +22,7 @@ d2 = sub(d2, "if (s.state === 'calm' || s.state === 'rise') return false; const 
 d2 = sub(d2, "L.push([o.x, o.y - 2, 5, .5]);", "L.push([o.x, o.y - 2, 5, .5]); L.push(...kLights());"); d2 = sub(d2, "d.fill(0xff050202);", "d.fill(((Math.round(255 * K.dk) << 24) | 0x050202) >>> 0);")
 d2 = sub(d2, "const S = D2SPR[s.kind]; if (!S) return; const tell", "if (KB[s.kind]) return KB[s.kind].draw(s); const S = D2SPR[s.kind]; if (!S) return; const tell")
 d2 = sub(d2, "// a ring that reaches one of them", "if (KB[s.kind]) return;   // a ring that reaches one of them")
+d2 = sub(d2, "g.drawImage(RGC, cx, cy);", "if (DKC) { RGX.globalCompositeOperation = 'destination-in'; RGX.drawImage(DKC, 0, 0); RGX.globalAlpha = 1; } g.drawImage(RGC, cx, cy);")   # where there's light to see by, a ring has nothing to add: the echo only shows in the dark
 d2 = sub(d2, "u.y < 186", "u.y < TUN[2]"); d2 = sub(d2, "{y: 186, d:", "{y: TUN[2], d:"); d2 = sub(d2, "424, 126", "TUN[0], TUN[1]", 2)
 d2 = sub(d2, "x = 445 + i * 1.75", "x = TUN[0] + 21 + i * 1.75"); d2 = sub(d2, "Math.round(196 - h)", "Math.round(TUN[2] + 10 - h)")
 d2 = sub(d2, "g.drawImage(IMG['d2:r1-base'], 0, 0); d2Clot();", "g.drawImage(IMG['d2:room-base'], 0, 0); d2Clot(); kUnder();"); d2 = sub(d2, "IMG['d2:r1-echo']", "IMG['d2:room-echo']")

@@ -22,8 +22,8 @@ const YOKE = [400, 246], BELLHP = 36;
 function bellMode(s, m, t) { s.m = m; s.mt = t; s.mT = t; }
 function bellLit(s) { return s.lit; }
 KB.bell = {
-  light: s => s.lit > .02 ? [s.x, s.y - 10, (88 + Math.sin(anim * 5) * 2) * s.lit, .96] : null,
-  under(s) { if (s.lit <= .02) return; g.globalCompositeOperation = 'soft-light'; kGlow(s.x, s.y - 6, 100, 74, '80,240,200', .95 * s.lit * (s.al == null ? 1 : s.al)); g.globalCompositeOperation = 'source-over'; },
+  light: s => s.lit > .02 ? [s.x, s.y - 10, (128 + Math.sin(anim * 5) * 2) * s.lit, .96] : null,
+  under(s) { if (s.lit <= .02) return; const a = s.lit * (s.al == null ? 1 : s.al) * (.93 + .07 * Math.sin(anim * 11)); kPool(s.x, s.y - 14, 148, '84,255,214', 1.35 * a); kPool(s.x, s.y - 8, 72, '130,255,226', .8 * a); kCast(s.x, s.y - 4, 128, .85 * a, s); },
   step(s, rdt, dt) {
     s.cd = 9; s.vx = s.vy = 0; s.mt -= dt; const T = BOY, dx = T.x - s.x, dy = T.y - s.y, d = hyp(dx, dy) || 1, half = s.steps <= s.start * .5; s.lit += ((s.dark ? 0 : s.m === 'open' ? .72 : 1) - s.lit) * Math.min(1, rdt * (s.dark ? 14 : 5));
     if (s.lit > .3 && Math.random() < rdt * 16) puff(s.x + rnd(-18, 18), s.y - s.z - rnd(30, 74), rnd(-5, 5), -rnd(14, 30), `rgba(${BC},A)`, 0, 0, .9, 1);
