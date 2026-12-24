@@ -19,6 +19,14 @@ PATCH = [   # the bun seller was behind the cart and the third bun behind the gr
  ("send7('ranger', [[4546, 994]], 60, 2)", "send7('ranger', [[4586, 997]], 60, 2)"),
  ("g.fillStyle = '#2a2230'; g.fillRect(x - 4 + q, y - 4, 9, 8); g.fillStyle = '#f4f0e4'; g.fillRect(x - 3 + q, y - 3, 7, 6); g.fillStyle = '#c8c0b0'; g.fillRect(x - 3 + q, y + 1, 7, 2);", "clothK(x + q, y, Xt7.wipe.t, s);"),
  ("pic6('bun', C.x + 26, C.y - 42 + 0 * Xt7.third.k);", "0;"),
+ # potential round: stars in the rain pool instead of painted over the grass; the firefly comes over the water; the lamp maker's shelf gets time to answer
+ ("(.1 + .16 * W_ + .3 * (q.f || 0)) * k);", "(.1 + .16 * W_ - .04 * (q.f || 0)) * k);"),
+ ("glow(F6.maker7.x, F6.maker7.y - 14, 26, 'rgba(255,190,100,A)', .5);", "glow(F6.maker7.x, F6.maker7.y - 14, 26, 'rgba(255,190,100,A)', .2);"),
+ ("if (X6t.stars > 0) { const sk =", "if (X6t.stars > 0) skyPoolK(X6t.stars); if (0) { const sk ="),
+ ("if (X6t.ff > 0) { const k = X6t.ff, x = Math.round(SEAT16[0]", "if (X6t.ff > 0) fcomeK(X6t.ff); if (0) { const k = X6t.ff, x = Math.round(SEAT16[0]"),
+ ("runCut([{at: 2, dur: 3, during: k => { X6t.ff = k; }}, {at: 2, fn: () => v17Audio('wires')}, {at: 6.6,", "runCut([{at: 1.4, dur: 5.4, during: k => { X6t.ff = k; }}, {at: 1.6, fn: () => v17Audio('wires')}, {at: 3.7, fn: () => v17Audio('drip')}, {at: 7.6,"),
+ ("{at: 6, dur: .5, during: k => { Xt7.gl.k = 1 - k; }}, {at: 6.5, fn: () => { Xt7.gl = null; Xt7.fl = 1; }}, {at: 6.5, dur: 1.6,", "{at: 7.6, dur: .5, during: k => { Xt7.gl.k = 1 - k; }}, {at: 8.1, fn: () => { Xt7.gl = null; Xt7.fl = 1; }}, {at: 8.1, dur: 1.6,"),
+ ("{at: 7.6, fn: () => toss6('lant', [m.x, m.y - 14], [hero.x, hero.y - 14], () => { Xt7.has = 0; v17Audio('coin'); })}, {at: 9, fn:", "{at: 9.4, fn: () => toss6('lant', [m.x, m.y - 14], [hero.x, hero.y - 14], () => { Xt7.has = 0; v17Audio('coin'); })}, {at: 10.8, fn:"),
 ]
 for a, b in PATCH:
     if h.count(b) == 1 and h.count(a) == 0 and b != '0;': continue
