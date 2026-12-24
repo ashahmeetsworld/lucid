@@ -128,7 +128,7 @@ y = flags(A, 0, W, 111, [9, 11, 13], WARM, 22, 40)                       # the w
 kerb(A, 0, W, y, 7, WARM); ry0 = y + 7
 y2 = flags(A, 0, W, ry0, [6, 6, 7, 7, 8, 8, 9, 9], ROAD, 9, 16, base=3, moss=.16, round_=1)         # the road itself, a step down, in cobbles
 for yy in range(ry0, y2):                                                # crowned in the middle, two ruts worn by carts
-    u = (yy - ry0) / (y2 - ry0); f = .8 + .32 * np.sin(np.pi * u)
+    u = (yy - ry0) / (y2 - ry0); f = 1.02 + .36 * np.sin(np.pi * u)
     A[yy] *= f
 for ry in (ry0 + 17, ry0 + 41):
     for x in range(W):
@@ -251,7 +251,7 @@ save(A, 'im7_hollow7.png')
 O = crit(Image.open(S / 'im7_cellar7.png')); A = O.copy(); x0, x1 = 104, 378; ysh = 112
 B = np.zeros_like(A); flags(B, x0, x1, 110, [8, 10, 12, 14, 16, 18, 20, 20], EARTH, 22, 40, base=3.3, moss=.03)
 old = O[110:224, x0:x1].mean(2); from_ = Image.fromarray(np.clip(old, 0, 255).astype('uint8')).resize((274 // 14, 114 // 10), Image.BOX).resize((274, 114), Image.BICUBIC); li = np.asarray(from_, float); li = li / li.max()
-A[110:222, x0:x1] = B[110:222, x0:x1] * (np.floor((.42 + li[:112] * 1.35) * 12 + B4[np.arange(112)[:, None] % 4, np.arange(274)[None] % 4]) / 12)[..., None]
+A[110:222, x0:x1] = B[110:222, x0:x1] * (np.floor((.58 + li[:112] * 1.6) * 12 + B4[np.arange(112)[:, None] % 4, np.arange(274)[None] % 4]) / 12)[..., None]
 foot(A, x0 + 40, x1, 110, 8)
 for b in ((122, 100, 172, 116),): solid(A, O[b[1]:b[3], b[0]:b[2]], np.ones((b[3] - b[1], b[2] - b[0]), bool), b[0], b[1], 5)
 def box(x0, y0, x1, y1, cut=0, el=0):
