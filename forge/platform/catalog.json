@@ -298,6 +298,20 @@
           "size": 33256010,
           "sha256": "a1ded997636b1df5fffe2c47ada0c8952b0bf4ed83e330b8bc15984acc7fe245",
           "notes": "Cliff country lifted (eps 9 to 13): the Ranger glimpsed on the rocks as you climb, the rescue against the wall, a warmer cliff village, the old war road and the great stair"
+        },
+        {
+          "version": "0.58",
+          "path": "forge/platform/builds/scape/0.58/index.html",
+          "size": 33260001,
+          "sha256": "a27bd9a2e5ddaeead028624a2194ed3cd52bfd0436d22c96152a62b99a162641",
+          "notes": "Valley repair: the lake by the caravan is water again (v0.56 drew it brown), deeper koi pond, tree lines where the cliffs were chopped. Scores stand: camp 6.5, pond 7.5, guard 7."
+        },
+        {
+          "version": "0.59",
+          "path": "forge/platform/builds/scape/0.59/index.html",
+          "size": 34710029,
+          "sha256": "009380f7b156be3cd8e3c85561f94ced78b074fedd04d7e284b12bc79ed7d914",
+          "notes": "Act 1 demo v0.59"
         }
       ],
       "release": "upcoming",
