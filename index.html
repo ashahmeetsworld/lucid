@@ -1,18 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lucid</title>
-<meta name="description" content="Vivid worlds to step inside and belong to, brought to life through creativity and technology.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Lucid">
-<meta property="og:url" content="https://ashahmeetsworld.github.io/lucid/">
-<meta property="og:title" content="Lucid">
-<meta property="og:description" content="Vivid worlds to step inside and belong to, brought to life through creativity and technology.">
-<meta property="og:image" content="https://ashahmeetsworld.github.io/lucid/assets/og/home.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lucid">
-<meta name="twitter:description" content="Vivid worlds to step inside and belong to, brought to life through creativity and technology.">
-<meta name="twitter:image" content="https://ashahmeetsworld.github.io/lucid/assets/og/home.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800;900&family=Inter:wght@400;500;600&family=Silkscreen:wght@400;700&family=Archivo:ital,wdth,wght@1,125,900&family=Space+Mono:wght@400;700&display=swap">
 </head><body><style>:root{--m:48px;--g:24px;--ink:#000;--txt:#f1f0f7;--mut:#8d8aa3;--line:#ffffff1c;--paper:#eeede8;
@@ -70,8 +57,8 @@ nav .r{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:15px;
 /* ---------- section heads ---------- */
 .sh{display:flex;justify-content:space-between;align-items:center;margin-top:128px;margin-bottom:40px}
 .sh h2,.ml h2{font-family:Unbounded;font-weight:800;font-size:44px;letter-spacing:.005em}
-
-
+.flt{display:flex;gap:10px}.flt span{padding:9px 18px;border:1px solid #ffffff2e;font-family:'Space Mono';font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.flt span.on{background:#fff;color:#000}
 /* ---------- tickets (festival pin) ---------- */
 .tks{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g)}
 .tk{height:760px;display:flex;flex-direction:column}
@@ -89,7 +76,7 @@ nav .r{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:15px;
 .place .scene{grid-column:4/13;grid-row:1;height:700px;position:relative;-webkit-mask-image:radial-gradient(ellipse 58% 60% at 52% 50%,#000 60%,transparent 100%)}
 .place .scene canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .place .tx{grid-column:1/5;grid-row:1;position:relative;z-index:2}
-.scape{font-family:Unbounded,sans-serif;font-weight:800;font-size:68px;line-height:1;letter-spacing:.04em;color:#fff;text-shadow:3px 0 0 #ff2f6baa,-3px 0 0 #3dd6ffaa,0 0 30px #8f7bff88;margin-top:26px}
+.scape{font-family:Silkscreen;font-weight:700;font-size:68px;line-height:1;letter-spacing:.04em;color:#fff;text-shadow:3px 0 0 #ff2f6baa,-3px 0 0 #3dd6ffaa,0 0 30px #8f7bff88;margin-top:26px}
 .place h3{font-family:Unbounded;font-weight:800;font-size:32px;line-height:1.12;margin:24px 0 14px}
 .place p{font-size:17px;line-height:1.55;color:#cfcce0}
 /* ---------- media stack (stacked frames pin) ---------- */
@@ -162,21 +149,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ctl .a{cursor:pointer}
 .sig .tick{overflow:hidden}.sig .run{display:flex;gap:40px;animation:run 28s linear infinite;white-space:nowrap}
 @keyframes run{to{transform:translateX(-50%)}}
-
-
+.flt button{padding:9px 18px;border:1px solid #ffffff2e;font-family:'Space Mono';font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.flt button.on{background:#fff;color:#000}
 .tk{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,filter .35s}
 .tk:hover{transform:translateY(-10px) rotate(-1deg)}
 a.tk,a.fl{color:inherit;text-decoration:none}a.fl:hover{color:#fff}
-a.sk{text-decoration:none}
-.row.top:before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;left:calc(50% - 50vw);width:100vw;height:170px;background:radial-gradient(300px 120px at calc(50% + min(50vw,672px) - 110px) 44px,#000000a6,transparent 75%),linear-gradient(180deg,#000000b8 0%,#0000006b 50%,transparent 100%)}
-.cnudge{position:fixed;right:24px;bottom:24px;z-index:50;display:flex;align-items:center;gap:20px;padding:16px 16px 16px 22px;max-width:440px;background:#07060ee6;border:1px solid #ffffff26;box-shadow:0 0 0 1px #8f7bff22,0 18px 50px #000c,0 0 40px #8f7bff33;backdrop-filter:blur(10px);transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
-.cnudge.on{transform:none;opacity:1;pointer-events:auto}
-.cnudge b{display:block;font-family:Unbounded;font-weight:900;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:2px 0 0 #ff2f6baa,-2px 0 0 #3dd6ffaa}
-.cnudge p{margin-top:6px;font-size:13px;line-height:1.45;color:#cfcce0}
-.cnudge .sk{padding:12px 22px;margin:0 6px;flex:none}
-.cnudge .x{position:absolute;top:4px;right:8px;font-family:'Space Mono';font-size:14px;color:#8d8aa3;padding:4px}
-.cnudge .x:hover{color:#fff}
-@media(max-width:640px){.cnudge{left:12px;right:12px;bottom:12px;max-width:none;gap:14px;padding:14px 14px 14px 16px}.cnudge p{font-size:12px}}
 .tk:hover .art{box-shadow:0 0 60px #8f7bff66}
 .tk.dim{opacity:.22;filter:grayscale(1)}
 .stack .fr{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
@@ -203,6 +180,7 @@ a.sk{text-decoration:none}
  .stack{height:460px}.f1{height:90px}.f2{top:70px;height:100px}.f3{top:150px;height:200px}.f4{top:330px;height:90px}.f5{top:410px;height:60px}
  .fin .form{width:100%;flex-direction:column;align-items:stretch}.fin .in{width:100%}
  .fin h3{font-size:30px}.beam.x{font-size:64px}
+ nav .r span:first-child{display:none}
  footer .col{grid-column:span 6}footer .lg{grid-column:1/13;margin-bottom:24px}
  .scape{font-size:48px}
  nav .r .sk{padding:10px 16px;font-size:11px}
@@ -229,79 +207,32 @@ canvas.scp{object-fit:cover;image-rendering:pixelated}
 .scc .sp .chip{top:14px;bottom:auto}
 @media(max-width:1100px){.place .scene.scb,.place .scene.scc{margin-bottom:40px}.scc .dp0,.scc .dp1,.scc .dp2{width:72%}.scc .dp1{left:14%;top:33%}.place .scene.scb,.place .scene.scc{height:110vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-.hero>.ffimg{position:absolute;top:0;left:16%;width:88%;height:100%;transition:opacity .9s ease;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(0deg,transparent,#000 26%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 30%)}
-.hero>.ffimg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;image-rendering:pixelated;opacity:.92}
-.hero .gt{display:block;height:auto;margin:18px 0 18px -6px}
-.hero .ff-t{width:520px;filter:drop-shadow(0 6px 28px #000000cc) drop-shadow(0 0 40px #ff2fb488)}
-.hero .sc-t{width:440px;filter:drop-shadow(0 6px 28px #000000e6) drop-shadow(0 0 30px #ffd27a66)}
-.hero .gt{margin-left:var(--lo,-6px)}
-.tk .art .tki,.place .scene .sci{width:100%;height:100%;display:block;object-fit:cover;image-rendering:pixelated}
-.place .scene .sci{object-position:50% 40%}
-@media(max-width:640px){.hero>.ffimg{left:0;width:100%}.hero>.ffimg img{opacity:.55}.hero .ff-t{width:230px}.hero .sc-t{width:200px}}
-.nc .ncp{margin-top:8px;color:#cfcce0;font-size:15px;line-height:1.5}
-.hbeam{--bw:clamp(30px,calc((100vw - 1344px)/2 - 24px),90px);width:calc(var(--bw)*.7);left:max(0px,calc((100vw - 1344px)/2 - var(--bw) - 16px))}
-.hero .gt{--lo:-6px}
-@media(max-width:640px){.hbeam{--bw:12px;left:0;width:8px}}
-
-/* FF hero: slow X-RAY impact loop (stand-in until the game ships a slot-ready shot) */
-.hero>.ffimg svg.ffx{width:100%;height:100%;display:block;opacity:.92;image-rendering:pixelated}
-.ffx image{image-rendering:pixelated}
-.ffx .fx-inv{opacity:0;animation:fxflash 9s steps(1,end) infinite}
-.ffx .fx-ring{fill:none;stroke:#599abe;stroke-width:16;transform-box:view-box;transform-origin:645px 380px}
-.ffx .fx-r1,.ffx .fx-r2{stroke-width:8;opacity:0;animation:fxring 4.5s cubic-bezier(.2,.6,.3,1) infinite}
-.ffx .fx-r2{animation-delay:2.25s}
-.ffx text{font-family:Archivo,sans-serif;font-style:italic;font-weight:900;font-stretch:125%;font-size:128px;text-anchor:middle;letter-spacing:-2px}
-.ffx .fx-sh{fill:#0a0612}
-.ffx .fx-n{fill:#f2216e;stroke:#f2ecd8;stroke-width:7px;paint-order:stroke;stroke-linejoin:round}
-.ffx .fx-999{animation:fxrise 9s cubic-bezier(.16,.7,.3,1) infinite}
-@keyframes fxflash{0%{opacity:0}.6%{opacity:1}2.4%{opacity:1}2.9%{opacity:0}3.8%{opacity:1}4.8%{opacity:0}5.8%{opacity:1}6.4%{opacity:0}100%{opacity:0}}
-.hero>.ffimg svg.ffx{transform-origin:62% 60%;animation:fxpunch 9s cubic-bezier(.2,.7,.3,1) infinite}
-@keyframes fxpunch{0%{transform:none}.6%{transform:scale(1.06) translate(-8px,4px)}1.6%{transform:scale(1.045) translate(7px,-3px)}2.6%{transform:scale(1.03) translate(-4px,2px)}4%{transform:scale(1.015) translate(2px,-1px)}9%,100%{transform:none}}
-@media(prefers-reduced-motion:reduce){.hero>.ffimg svg.ffx{animation:none}}
-@keyframes fxring{0%{transform:scale(.9);opacity:.85}100%{transform:scale(1.4);opacity:0}}
-@keyframes fxrise{0%{transform:translateY(90px);opacity:0}5%{opacity:1}34%{transform:translateY(0)}88%{transform:translateY(0);opacity:1}97%,100%{transform:translateY(0);opacity:0}}
-@media(max-width:640px){.hero>.ffimg svg.ffx{opacity:.55}}
-@media(prefers-reduced-motion:reduce){.ffx .fx-inv,.ffx .fx-r1,.ffx .fx-r2,.ffx .fx-999{animation:none}.ffx .fx-999{opacity:1}}
-
-/* Scape section: centred, zoomed-out ranch, pixel subtitle (his pick to see live, 21 Dec) */
-.place .scene.scf{grid-column:1/13!important;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)!important;mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)!important}
-.place .scene.scf:after{content:"";position:absolute;inset:0;pointer-events:none}
-
-@media(min-width:641px){.place .scene .sci{position:absolute;width:100%!important;height:auto!important;left:0;top:50%;transform:translateY(-50%);object-fit:fill;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}}@media(max-width:640px){.place h3{font-size:20px!important}}.place h3{font-family:Silkscreen,monospace!important;white-space:nowrap}.place .tx{grid-column:1/13!important;text-align:center;justify-self:center;max-width:760px}.place .tx .chips,.place .tx .b{justify-content:center}
-.place .scape{font-size:104px}.place h3{font-size:26px}
-@media(max-width:640px){.place .scape{font-size:60px}.place h3{font-size:18px!important}}.place .scene.scf:after{background:radial-gradient(ellipse 40% 45% at 50% 50%,#0009,#0000 100%)}
-
-/* Scape section: left-aligned text over the full ranch view (his pick, 21 Dec) */
-@media(min-width:641px){.place .tx{grid-column:1/8!important;justify-self:start!important;text-align:left!important;margin-left:clamp(24px,5vw,72px)}.place .tx .chips,.place .tx .b{justify-content:flex-start!important}.place .scene.scf:after{background:linear-gradient(90deg,#000c 0%,#0008 32%,#0000 60%)!important}}
-
-a.lg{color:inherit;text-decoration:none;cursor:pointer}
 </style>
 <div class="stage">
-<div class="row top"><nav><a class="lg beam n" href="./" aria-label="Lucid home"><span>LUC</span><i></i><span>D</span></a>
-<div class="l"><span>Games</span><span>Media</span><span>Studio</span><span>News</span><a class="fl" href="devlogs/">Dev Logs</a></div>
-<div class="r"><a class="sk f cta" href="https://lucid-platform.ashahpeters.workers.dev/?from=lucid"><span>Catalyst</span></a></div></nav></div>
+<div class="row top"><nav><div class="lg beam n"><span>LUC</span><i></i><span>D</span></div>
+<div class="l"><span>Games</span><span>Media</span><span>Studio</span><span>News</span></div>
+<div class="r"><span>Sign in</span><span class="sk f" role="button" tabindex="0"><span>Join the list</span></span></div></nav></div>
 
-<div class="hero" id="hero"><div class="hs-hero ffimg"><img src="assets/img/hero/scape-kindlewick.webp" alt=""></div><div class="ff-hero ffimg"><svg class="ffx" viewBox="0 0 1280 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/img/hero/ff-xray-base.webp" width="1280" height="540"/><image class="fx-inv" href="assets/img/hero/ff-xray-inv.webp" width="1280" height="540"/><circle class="fx-ring" cx="645" cy="380" r="166"/><circle class="fx-ring fx-r1" cx="645" cy="380" r="166"/><circle class="fx-ring fx-r2" cx="645" cy="380" r="166"/><g class="fx-999"><text x="646" y="146" class="fx-sh">999%</text><text x="640" y="138" class="fx-n">999%</text></g></svg></div><div class="hbeam"></div>
+<div class="hero" id="hero"><canvas class="hs-hero scp" data-scp="paintMetro"></canvas><div class="ff-hero ffsvg" data-ffh="hero" data-pal="red"></div><div class="hbeam"></div>
 <div class="c s1 on"><div class="chips"><span class="chip">L—002</span><span class="chip">Fighting</span><span class="chip">Platform arena</span></div>
-<img class="gt ff-t" src="assets/img/hero/ff-title.png" alt="Fatal Frenzy"><h1>[Headline for Fatal Frenzy]</h1>
+<div class="ffl">FATAL<br>FRENZY</div><h1>[Headline for Fatal Frenzy]</h1>
 <div class="b"><span class="sk f" role="button" tabindex="0"><span>Watch trailer</span></span><span class="sk o" role="button" tabindex="0"><span>Wishlist</span></span></div></div>
 <div class="c s2"><div class="chips"><span class="chip">L—001</span><span class="chip">JRPG</span><span class="chip">Hack and slash</span></div>
-<img class="gt sc-t" src="assets/img/hero/scape-title.png" alt="Scape"><h1>[Headline for Scape]</h1>
+<div class="scape hs">SCAPE</div><h1>[Headline for Scape]</h1>
 <div class="b"><span class="sk f" role="button" tabindex="0"><span>Watch trailer</span></span><span class="sk o" role="button" tabindex="0"><span>Wishlist</span></span></div></div><div class="ctl"><button class="dot on" aria-label="Fatal Frenzy" data-i="0"></button><button class="dot" aria-label="Scape" data-i="1"></button><button class="a p" aria-label="Previous"></button><button class="a n" aria-label="Next"></button></div></div>
 
 <div class="sig"><img src="assets/img/p20.jpg"><div class="tick"><div class="run"><span>L—001 SCAPE</span><b>■</b><span>L—002 FATAL FRENZY</span><b>■</b><span>L—003 [NEXT WORLD]</span><b>■</b><span>[FILM TITLE]</span><b>■</b><span>L—001 SCAPE</span><b>■</b><span>L—002 FATAL FRENZY</span></div></div></div>
 
-<div class="row"><div class="sh"><h2>Worlds</h2></div>
-<div class="tks"><a class="tk" href="games/scape/" aria-label="Scape project deck" data-p="pc console"><div class="art"><img class="tki" src="assets/img/hero/scape-night-spirit-living.webp" alt="Scape: a spirit in the night"></div>
-<div class="stub"><div class="no">L—001</div><h4>Scape</h4><div class="gn">JRPG · Hack and slash · Pixel art</div><div class="perf"></div><div class="bc"></div></div></a><a class="tk" href="games/fatal-frenzy/" aria-label="Fatal Frenzy project deck" data-p="pc console mobile"><div class="art"><img class="tki" src="assets/img/hero/ff-city-anim.webp" alt="Fatal Frenzy: the city"></div>
+<div class="row"><div class="sh"><h2>Worlds</h2><div class="flt" role="group" aria-label="Platform"><button class="on" data-f="all">All</button><button data-f="pc">PC</button><button data-f="console">Console</button><button data-f="mobile">Mobile</button></div></div>
+<div class="tks"><a class="tk" href="games/scape/" aria-label="Scape project deck" data-p="pc console"><div class="art"><canvas class="scp" data-scp="paintDeepwoods" data-v="shafts" style="object-position:50% 50%"></canvas></div>
+<div class="stub"><div class="no">L—001</div><h4>Scape</h4><div class="gn">JRPG · Hack and slash · Pixel art</div><div class="perf"></div><div class="bc"></div></div></a><a class="tk" href="games/fatal-frenzy/" aria-label="Fatal Frenzy project deck" data-p="pc console mobile"><div class="art"><div class="ffsvg" data-ffh="ticket" data-pal="red"></div></div>
 <div class="stub"><div class="no">L—002</div><h4>Fatal Frenzy</h4><div class="gn">Fighting · Platform arena</div><div class="perf"></div><div class="bc"></div></div></a><div class="tk" data-p=""><div class="art"><canvas data-scene="sq" data-opt='{"seed":3,"w":420,"h":500}'></canvas></div>
 <div class="stub"><div class="no">L—003</div><h4>[Next world]</h4><div class="gn">[Genre]</div><div class="perf"></div><div class="bc"></div></div></div><div class="tk" data-p=""><div class="art"><canvas data-scene="sq" data-opt='{"seed":8,"w":420,"h":500,"cols":["#00ff9c","#00e5ff","#ffcc00","#ff2fb4"]}'></canvas></div>
 <div class="stub"><div class="no">L—004</div><h4>[Next world]</h4><div class="gn">[Genre]</div><div class="perf"></div><div class="bc"></div></div></div></div></div>
 
-<div class="row place"><div class="scene scf"><img class="sci" src="assets/img/hero/scape-ranch-full.jpg" alt="Scape: the ranch at night"></div>
-<div class="tx"><div class="chips"><span class="chip">L—001</span><span class="chip">JRPG</span><span class="chip">Hack and slash</span></div><div class="scape">SCAPE</div><h3>Come home soon.</h3><p>[One or two lines on the game: what you do, what it feels like.]</p>
-<div class="b"><a class="sk f" href="devlogs/#scape"><span>Dev logs</span></a><a class="sk o" href="https://lucid-platform.ashahpeters.workers.dev/?from=lucid&amp;wishlist=scape"><span>Wishlist</span></a></div></div></div>
+<div class="row place"><div class="scene scf"><canvas class="scp" data-scp="paintCastle"></canvas></div>
+<div class="tx"><div class="chips"><span class="chip">L—001</span><span class="chip">JRPG</span><span class="chip">Hack and slash</span></div><div class="scape">SCAPE</div><h3>[Headline for Scape]</h3><p>[One or two lines on the game: what you do, what it feels like.]</p>
+<div class="b"><span class="sk f" role="button" tabindex="0"><span>Watch trailer</span></span><span class="sk o" role="button" tabindex="0"><span>Wishlist</span></span></div></div></div>
 
 <div class="row media"><div class="ml"><h2>Media</h2><p>[One line on Lucid's films, series and shorts.]</p><span class="sk o" role="button" tabindex="0"><span>See all</span></span></div>
 <div class="stack">
@@ -309,17 +240,17 @@ a.lg{color:inherit;text-decoration:none;cursor:pointer}
 </div>
 <div class="mr"><div class="mi"><div class="no">M—001</div><div>[Film]<br>[Title]</div></div><div class="mi"><div class="no">M—002</div><div>[Series]<br>[Title]</div></div><div class="mi"><div class="no">M—003</div><div>[Short]<br>[Title]</div></div></div></div>
 
-<div class="row"><div class="sh"><h2>Catalyst</h2><a class="sk o" href="https://lucid-platform.ashahpeters.workers.dev/?from=lucid"><span>Open Catalyst</span></a></div>
+<div class="row"><div class="sh"><h2>News</h2><span class="sk o" role="button" tabindex="0"><span>All news</span></span></div>
 <div class="news">
-<div class="nc"><div class="im"><img src="assets/img/p09.jpg"></div><div class="d">In progress</div><h4>Points and Arcade</h4><p class="ncp">Earned from play, never bought. Spend them at the Arcade prize counter.</p></div>
-<div class="nc"><div class="im"><img src="assets/img/p08.jpg"></div><div class="d">Coming soon</div><h4>Tournaments and events</h4><p class="ncp">Compete on a drop, win points and collectibles.</p></div>
-<div class="nc"><div class="im"><img src="assets/img/p04o.jpg"></div><div class="d">Live</div><h4>Medals and achievements</h4><p class="ncp">Achievements from every game, medals for the moments that matter, all on your profile.</p></div>
+<div class="nc"><div class="im"><img src="assets/img/p09.jpg"></div><div class="d">[Date]</div><h4>[News headline]</h4></div>
+<div class="nc"><div class="im"><img src="assets/img/p08.jpg"></div><div class="d">[Date]</div><h4>[News headline]</h4></div>
+<div class="nc"><div class="im"><img src="assets/img/p04o.jpg"></div><div class="d">[Date]</div><h4>[News headline]</h4></div>
 </div></div>
 
-<form class="row fin" id="join"><a class="lg beam x" href="./" aria-label="Lucid home"><span>LUC</span><i></i><span>D</span></a><h3>Get your Lucid ID.</h3><p>One account for Catalyst. Play in your browser, keep your progress, earn points from play.</p>
-<div class="form"><label class="vh" for="email">Email address</label><input class="in" id="email" type="email" placeholder="Email address" required><button class="sk f" type="submit"><span>Create account</span></button></div></form>
+<form class="row fin" id="join"><div class="lg beam x"><span>LUC</span><i></i><span>D</span></div><h3>[Sign-up headline]</h3><p>[What they get and how often.]</p>
+<div class="form"><label class="vh" for="email">Email address</label><input class="in" id="email" type="email" placeholder="Email address" required><button class="sk f" type="submit"><span>Join the list</span></button></div><p class="ok" id="ok" hidden>[Confirmation line]. This preview does not send anything.</p></form>
 
-<footer><div class="row"><a class="lg beam n" href="./" aria-label="Lucid home"><span>LUC</span><i></i><span>D</span></a><div class="col" style="grid-column:7/9"><b>Games</b><a class="fl" href="games/scape/">Scape</a><br><a class="fl" href="games/fatal-frenzy/">Fatal Frenzy</a></div><div class="col"><b>Media</b><a class="fl" href="devlogs/">Dev Logs</a><br>Trailers</div><div class="col"><b>Studio</b>About<br>Contact</div>
+<footer><div class="row"><div class="lg beam n"><span>LUC</span><i></i><span>D</span></div><div class="col" style="grid-column:7/9"><b>Games</b><a class="fl" href="games/scape/">Scape</a><br><a class="fl" href="games/fatal-frenzy/">Fatal Frenzy</a></div><div class="col"><b>Media</b>Films<br>Series<br>Shorts</div><div class="col"><b>Studio</b>About<br>News<br>Contact</div>
 <div class="base"><span>© Lucid</span><span>Privacy · Terms</span></div></div></footer>
 </div>
 <script src="assets/scenes.js"></script><script src="assets/v11b.js"></script>
@@ -341,15 +272,14 @@ function restart(){clearInterval(timer);if(!reduce)timer=setInterval(()=>go(cur+
 hero.querySelector('.a.p').onclick=()=>go(cur-1);hero.querySelector('.a.n').onclick=()=>go(cur+1);dots.forEach(d=>d.onclick=()=>go(+d.dataset.i));restart();
 // ticker: duplicate for seamless loop
 const run=document.querySelector('.sig .run');run.innerHTML+=run.innerHTML;
+// filters
+document.querySelectorAll('.flt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+ document.querySelectorAll('.tk').forEach(tk=>tk.classList.toggle('dim',f!=='all'&&!(tk.dataset.p||'').split(' ').includes(f)))});
 // floating objects drift with scroll
 const flo=[...document.querySelectorAll('.flo')];if(!reduce)addEventListener('scroll',()=>{const y=scrollY;flo.forEach((f,i)=>f.style.transform=`translateY(${-y*(0.08+i*0.04)}px)`)},{passive:true});
 // sign-up (preview only)
-document.getElementById('join').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('email').value.trim();location.href='https://lucid-platform.ashahpeters.workers.dev/?from=lucid&signup=1'+(v?'#email='+encodeURIComponent(v):'')});
+document.getElementById('join').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false});
 })();
 </script><script src="assets/ff/ff-art.js"></script><script src="assets/ff/ff-mob.js"></script><script src="assets/ff/ff-home.js"></script><script>document.fonts.ready.then(()=>document.querySelectorAll("[data-ffh]").forEach(e=>{const k=e.dataset.ffh,p=e.dataset.pal||"holo";e.innerHTML=k=="rule"?FFH.rule(p,+e.dataset.k):FFH[k](p)}))</script>
 <script src="assets/scape/scape-art.js"></script><script>document.querySelectorAll("canvas[data-scp]").forEach(cv=>SCP[cv.dataset.scp](cv,cv.dataset.v?{v:cv.dataset.v}:{}))</script>
-<div class="cnudge" id="cnudge" role="complementary" aria-label="Catalyst"><div><b>Catalyst</b><p>Play Lucid's games in your browser. Points earned from play, never bought.</p></div><a class="sk f" href="https://lucid-platform.ashahpeters.workers.dev/?from=lucid"><span>Enter</span></a><button class="x" aria-label="Close">×</button></div>
-<script>(function(){var n=document.getElementById('cnudge'),h=document.getElementById('hero'),k='lucid.cnudge.off';if(!n||!h)return;try{if(sessionStorage.getItem(k))return}catch(e){}
-function u(){n.classList.toggle('on',window.scrollY>h.offsetHeight-60)}window.addEventListener('scroll',u,{passive:true});u();
-n.querySelector('.x').addEventListener('click',function(){n.classList.remove('on');window.removeEventListener('scroll',u);try{sessionStorage.setItem(k,'1')}catch(e){}})})();</script>
 </body></html>
