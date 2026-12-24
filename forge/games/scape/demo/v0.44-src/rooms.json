@@ -77,6 +77,21 @@
     "Ep 17 · The thunderhead",
     "Ep 17 · The shrine"
    ]
+  },
+  {
+   "piece": 5,
+   "list": [
+    "Smell · boss: the skeleton king (test, 5.5/10)",
+    "smlSrc",
+    "king"
+   ],
+   "room": "king",
+   "jump": [
+    "ep17f",
+    "Ep 17 · The skeleton king",
+    "Ep 17 · Meeting the witch",
+    "Ep 17 · The shrine"
+   ]
   }
  ]
 }

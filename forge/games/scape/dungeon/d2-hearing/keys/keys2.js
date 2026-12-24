@@ -1,11 +1,11 @@
 // =====================================================================================================================
 // Scape · Dungeon 2 · HEARING · the mine's key rooms (24 Dec 2026, round 9). Sits on top of room 1, which plays exactly as before.
 // =====================================================================================================================
-KORDER.push('r1', 'bell', 'boss');
+KORDER.push('r1', 'plant', 'bell', 'boss');
 KROOMS.r1 = {start: D2ROOM.start, exit: D2ROOM.exit, obs: D2ROOMJ.obs, rects: D2ROOMJ.rects, tun: [424, 126, 186]};
 function kRoomIn(id) { const R = KROOMS[id], J = R.J || R; K.id = id; K.R = R; D2ROOM.obs = J.obs; D2ROOMJ.obs = J.obs; D2ROOMJ.rects = J.rects; D2ROOM.start = R.start; D2ROOM.exit = R.exit;
   TUN[0] = R.tun[0]; TUN[1] = R.tun[1]; TUN[2] = R.tun[2]; const n = id === 'r1' ? 'r1' : 'k-' + id; IMG['d2:room-base'] = IMG['d2:' + n + '-base']; IMG['d2:room-echo'] = IMG['d2:' + n + '-echo']; }
-function kGo(id) { K.cp = false; kRoomIn(id); d3Start(); if (window.parent !== window) parent.postMessage('scape-room:' + id, '*'); }
+function kGo(id) { K.cp = false; K.pcp = 0; kRoomIn(id); d3Start(); if (window.parent !== window) parent.postMessage('scape-room:' + id, '*'); }
 function d3Start() { if (!K.R) kRoomIn('r1'); Object.assign(K, {hideR: false, day: 0, cam: null, bar: null, boss: null, dk: 1, waves: [], sc: null, fadeTo: 0, prog: {}, sock: []}); r1_d3Start(); if (K.R.init) K.R.init(); kZoom(); }
 function entStart() { kRoomIn('r1'); K.fade = K.fadeTo = 0; K.bar = null; K.sc = null; window.__zoom = 0; r1_entStart(); }
 function gameOver() { if (K.id === 'r1') return r1_gameOver(); K.fadeTo = 1; K.fadeS = 1.8; later(.9, () => { d3Start(); K.fade = 1; K.fadeTo = 0; }); }   // straight back in: the room starts again
@@ -40,7 +40,7 @@ function kAlly(u, dt, T, o = {}) { const B = BOY, A = u.ai, P = u.kp || (u.kp = 
   if (T && !A.mv && P.cd <= 0 && (!o.can || o.can()) && mode === 'play') { d3Fire(u, T); d3Snd('bolt', u.x, u.y, .8); D2.stat.shots++; P.cd = o.cd || 2.6; }
   if (!A.mv) { if (T) u.dir = dirOf(T.x - u.x, T.y - u.y); return [0, 0]; }
   const [sx, sy] = steer(u, gx, gy), d8 = dirOf(sx, sy); if (d8 !== A.wd) { A.wt += dt; if (A.wt > .12 || !u.moving) { A.wd = d8; A.wt = 0; } } else A.wt = 0; return DIRV[A.wd]; }
-function allyAI(u, dt) { return K.R.ally && u.id === 'ranger' ? K.R.ally(u, dt) : r1_allyAI(u, dt); }
+function allyAI(u, dt) { if (u === BOY && K.R.boyAI) return K.R.boyAI(u, dt); return K.R.ally && u.id === 'ranger' ? K.R.ally(u, dt) : r1_allyAI(u, dt); }
 // a blow lands on something big. n = what it takes off; every one shows
 const KHIT = {jab1: 1, jab2: 1, kick: 2, heavy: 3, dash: 2};
 function kLand(s, u, n, col, open) { stats.hits++; s.steps = Math.max(0, s.steps - n); s.hitT = .14; hitstop = Math.max(hitstop, open ? (n > 1 ? .07 : .045) : .03); const x = (s.x + u.x) / 2, y = s.y - 12;

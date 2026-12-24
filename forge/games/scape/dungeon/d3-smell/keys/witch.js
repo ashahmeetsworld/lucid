@@ -122,7 +122,7 @@ const vAt = (x, y) => { const i = Math.floor((x - VD.x0) / 4), j = Math.floor((y
 KROOMS.veil = {view: 180, arcs: [], J: {id: 13, x0: 236, y0: 150, x1: 564, y1: 424, wallH: 40, start: [400, 408], exit: [400, 146], seed: 61,
     trail: [[400, 430], [400, 390]], pockets: [[400, 290, 220, 200]], banks: [],
     lobes: [[400, 396, 92, 38], [400, 290, 150, 86], [400, 200, 92, 36], [400, 172, 32, 36]],
-    obs: [[338, 306, 15, 'isle'], [462, 276, 15, 'isle'], [400, 206, 13, 'vent'], [366, 176, 5, 'lantern'], [434, 176, 5, 'lantern']], mush: [[318, 408, 3], [482, 410, 2], [262, 300, 2], [540, 300, 3], [320, 196, 2]]},
+    obs: [[338, 306, 15, 'isle'], [462, 276, 15, 'isle'], [400, 206, 13, 'vent'], [362, 174, 3, 'lantern'], [438, 174, 3, 'lantern']], mush: [[318, 408, 3], [482, 410, 2], [262, 300, 2], [540, 300, 3], [320, 196, 2]]},
   deco(x, R) { const rr = mulberry(21), P = (c, a, b, w = 1, h = 1) => { x.fillStyle = c; x.fillRect(Math.round(a), Math.round(b), w, h); };   // the old floor under the pool: gold inlay running up to the vent
     for (let y = 226; y < 372; y++) for (const [cx, w] of [[400, 6], [376, 2], [424, 2]]) for (let i = 0; i < w; i++) if (CAVE.inM(cx + i, y) && rr() > .1) P(i === 0 ? '#5a4018' : rr() < .2 ? '#d8b45a' : '#94702e', cx - w / 2 + i, y); },
   block(x, y) { if (hero === WT) return false; return this.gate > 0 && y > 218 && y < 364; },

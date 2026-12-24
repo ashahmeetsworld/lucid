@@ -2,7 +2,7 @@
 // Scape · Dungeon 3 · SMELL · the shrine's key rooms (24 Dec 2026, round 9). Sits on top of room 1, which plays exactly as before.
 // A room is data (lobes = the cave's shape, banks = where the stench lies, trail = the burned clean path); room 1's painter paints it.
 // =====================================================================================================================
-KORDER.push('r1', 'thunder', 'witch', 'veil');
+KORDER.push('r1', 'thunder', 'witch', 'veil', 'king');
 KROOMS.r1 = {J: Object.assign({}, D3ROOM)};
 const CAVEOF = {}, FLOOROF = {};
 function kRoomIn(id) { if (K.id && CAVE.mask) CAVEOF[K.id] = {mask: CAVE.mask, walk: CAVE.walk, soft: CAVE.soft, inM: CAVE.inM}; if (D3ROOM.floorC) FLOOROF[K.id] = D3ROOM.floorC; const R = KROOMS[id]; K.id = id; K.R = R; for (const k in D3ROOM) delete D3ROOM[k]; Object.assign(D3ROOM, R.J); D3ROOM.floorC = FLOOROF[id] || null; Object.assign(CAVE, CAVEOF[id] || {mask: null, walk: null, soft: null}); }
@@ -35,3 +35,5 @@ function kGlance(s, u, x, y) { stats.deflects++; s.dflash = .3; sfx.clink(); fx.
 // floorFrom: the game draws its own warning ring, so the picture's painted one comes off
 function kPrep(name, list, floorFrom) { const o = {}; for (const n of list) { const im = IMG['d3:k-' + name + '-' + n], c = hrCan(im.width, im.height), x = c.getContext('2d'); x.drawImage(im, 0, 0); if (floorFrom && /^tell/.test(n)) { x.clearRect(0, 82, c.width, 20); x.drawImage(IMG['d3:k-' + name + '-' + floorFrom], 0, 82, c.width, c.height - 82, 0, 82, c.width, c.height - 82); } const p = hrCan(im.width, im.height); p.getContext('2d').drawImage(c, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = '#f6ffe8'; x.fillRect(0, 0, c.width, c.height); o[n] = {n: p, w: c}; } return o; }
 function allyAI(u, dt) { return K.R && K.R.ally ? K.R.ally(u, dt) : r1_allyAI(u, dt); }
+// R: the same part of the room again. Nothing to restart once a boss is beaten
+function kAgain() { if (K.id === 'r1' || mode === 'over') return d3Start(); if (K.R.over && K.R.over()) return; K.retry = 1; K.fade = K.fadeTo = 0; d3Start(); }
