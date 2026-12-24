@@ -340,6 +340,13 @@
           "size": 35796734,
           "sha256": "c3428d8dd5a2ffb4f09651c60b70857a356178be086d151387b79971000758c6",
           "notes": "Cliff country lift 2, eps 9-13: his shadow crosses the path first, firefly arrows, the village goes dark to one fire. Reviewer potential 8, finish 6 on the stricter scale; last fixes not re-scored"
+        },
+        {
+          "version": "0.64",
+          "path": "forge/platform/builds/scape/0.64/index.html",
+          "size": 35845505,
+          "sha256": "5e8b5b58bfa7b8b592dfae90c9eb8733ee6d13e0a6c11944d0263b7e3534e46e",
+          "notes": "Act 1 demo v0.64: the port and the crossing answer him. Dawn sea, the flock, the lamp passed ahead over the rocks, the shore lifting theirs (reviewer finish 6, potential 7.8)"
         }
       ],
       "release": "upcoming",

@@ -26,30 +26,40 @@ far_ = np.full((H, W), 999)                                                     
 for j in range(H):
     k = np.where(~air[j])[0]
     if len(k): e = k[0]; q_ = int(ex[max(0, j - 5):j + 6].mean()) if j + Y0 < 1440 else e; far_[j, :e] = np.maximum(1, q_ - np.arange(e))
-d = np.minimum(up, far_ * 5 // 2); face = air & (d < FACE) & ~(old & isrock(S)); hz = (np.arange(Y0, Y1)[:, None] - 1012.) * .62 * np.ones((1, W)); keep = air & old & (isrock(A[Y0:Y1, X0:X1]) | (np.arange(Y0, Y1)[:, None] < 1075))   # the far wall, going down into it
+d = np.minimum(up, far_ * 5 // 2); face = air & (d < FACE) & ~(old & isrock(S)); hz = (np.arange(Y0, Y1)[:, None] - 1006.) * .95 * np.ones((1, W)); keep = air & old & (isrock(A[Y0:Y1, X0:X1]) | (np.arange(Y0, Y1)[:, None] < 1075))   # the far wall, going down into it
 d = np.where(keep, np.minimum(hz, d + 40), d).astype(int); face &= ~keep
 for j, i in zip(*np.where(face)):
     v = ROCK[(j * 1 + 17) % 150 + 10, (i + 40) % 170]
     if not ro <= v < ro + 7: v = ro + 2
     v = max(ro, int(v) - (1 if d[j, i] > 26 else 0)); S[j, i] = v
 S[air & ~face & ~keep] = IDX['void']
+LED = [(196, 1196, 26, 40), (208, 1262, 22, 34), (228, 1336, 30, 44), (262, 1398, 24, 36), (176, 1150, 18, 26)]
+for lx, ly, lw, lh in LED:                                                        # shoulders of rock with grass on them, each one further down
+    for i in range(lw + 24):
+        x = lx + i; t_ = ly - Y0 + int(4 * np.sin(i * .5) + 3 * np.sin(i * .21 + ly)) - int(i * .15); bot = t_ + int(lh * min(1, (i + 3) / 8.))
+        for j in range(max(0, t_), min(H, bot)):
+            if x < W and air[j, x] and not keep[j, x]:
+                k_ = j - t_; S[j, x] = gr + (5 if k_ == 0 else 3 if k_ < 5 else 1) if k_ < 6 else ro if k_ == 6 else max(ro, min(ro + 6, int(ROCK[(j + 17) % 150 + 10, (x + 40) % 170])) if isrock(ROCK[(j + 17) % 150 + 10, (x + 40) % 170]) else ro + 2); d[j, x] = min(d[j, x], 14 + k_ // 2)
+lipn = noise(W, H, 9, 12)
 for j in range(1, H - 1):                                                         # the lip: light along the grass, a dark line under it, tufts hanging over
     for i in range(1, W - 1):
-        if not air[j, i] and (air[j, i - 1] or air[j + 1, i]) : S[j, i] = gr + 6 if air[j + 1, i] or (j // 3) % 2 else gr + 5
+        if not air[j, i] and (air[j, i - 1] or air[j + 1, i]) : S[j, i] = gr + (6 if lipn[j, i] > .62 else 5 if lipn[j, i] > .42 else 3)
         elif not air[j, i] and (air[j, max(0, i - 3):i].any() or air[j + 1:j + 4, i].any()): S[j, i] = gr + 4
         elif air[j, i] and d[j, i] <= 2 and not keep[j, i]: S[j, i] = ro
         if not air[j, i] and air[j - 1, i]: S[j, i] = gr + 5
 A[Y0:Y1, X0:X1] = S; Image.fromarray(A, 'L').save('sheet55.png', optimize=True)
 n = noise(W, H, 14, 3) * .6 + noise(W, H, 5, 4) * .4; B4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.
-f = np.clip((d - 14 + (n - .5) * 40) / (FACE - 26), 0, 1); q = np.floor(f * 6 + np.tile(B4, (H // 4 + 1, W // 4 + 1))[:H, :W] * .9) / 6             # the haze takes the rock in dithered steps
-m = np.where(air, np.clip(q, 0, 1) * 255, 0).astype('uint8'); m[air & (d > FACE - 2)] = 255
-Z = np.zeros((H, W, 4), 'uint8'); Z[..., 3] = m; Z[..., :3] = 255; Image.fromarray(Z).save('far53_mask.png', optimize=True)
+f = np.clip((d - 16 + (n - .5) * 34) / (FACE - 28), 0, 1); lv = np.floor(f * 5) / 5                                                                      # the haze takes the rock in clean bands, no smoke
+m = np.where(air, lv * 255, 0).astype('uint8'); m[air & (d > FACE - 2)] = 255
+def al(m, f): Z = np.zeros((H, W, 4), 'uint8'); Z[..., :3] = 255; Z[..., 3] = m; Image.fromarray(Z).save(f, optimize=True)
+al(m, 'far53_mask.png'); e = np.minimum(d, 400) + (n - .5) * 60; al(np.where(air & ~keep, np.select([e < 30, e < 46, e < 78, e < 104], [0, 40, 84, 42], 0), 0).astype('uint8'), 'far53_mist.png')   # and a bank of it lies along the foot
 np.save('/tmp/c/air.npy', air)
 # ---------------------------------------------------------------- the valley
 FW, FH = 460, 330; hx = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5)); im = Image.new('RGB', (FW, FH), hx('#6f8f4a')); D = ImageDraw.Draw(im)
-b = np.asarray(im).copy(); q1 = noise(FW, FH, 46, 5) * .65 + noise(FW, FH, 17, 6) * .35
-for t, c in ((.40, '#7d9b4c'), (.55, '#8fa84f'), (.68, '#a3b257')): b[q1 > t] = hx(c)
-b[q1 < .27] = hx('#5c7f46'); im = Image.fromarray(b); D = ImageDraw.Draw(im)
+hf = noise(FW, FH, 74, 5) * 1.0 + noise(FW, FH, 38, 6) * .55 + noise(FW, FH, 17, 8) * .2; gy, gx = np.gradient(hf); sh = gx * 1.0 + gy * .75; sh = sh / np.abs(sh).max(); sh = sh + (noise(FW, FH, 5, 9) - .5) * .16   # one light from the upper left over all of it
+b = np.zeros((FH, FW, 3), 'uint8'); GR = [hx(c) for c in ('#4c7040', '#5c8045', '#6f9149', '#84a24d', '#9bb455', '#b2c463')]; lv = np.digitize(sh, [-.42, -.24, -.06, .12, .30])
+for k, c in enumerate(GR): b[lv == 5 - k if False else lv == k] = c
+im = Image.fromarray(b); D = ImageDraw.Draw(im)
 def field(x, y, w, h, c1, c2, sk):                                                # ploughed strips inside a hedge
     P = [(x, y), (x + w, y - sk), (x + w + 4, y + h - sk), (x + 4, y + h)]; D.polygon(P, fill=hx(c1), outline=hx('#43643a'))
     for k in range(2, h - 1, 3): D.line([(x + 2 + 4 * k / h, y + k), (x + w - 1 + 4 * k / h, y + k - sk)], fill=hx(c2))
@@ -65,9 +75,7 @@ for i in range(14): x, y = 366 + R.integers(0, 54), 238 + R.integers(0, 26); D.l
 def road(P, c='#cdb27a'):
     for a, e in zip(P, P[1:]): D.line([a, e], fill=hx('#7d7a48'), width=3)
     for a, e in zip(P, P[1:]): D.line([a, e], fill=hx(c), width=1)
-for x, y, w_, h_ in ((120, 120, 60, 16), (300, 190, 70, 18), (60, 150, 70, 16), (400, 170, 56, 16), (200, 216, 40, 12), (330, 292, 60, 14), (176, 300, 46, 12), (270, 140, 40, 12), (420, 40, 50, 16)):   # low hills: a lit back and a shaded foot
-    for k, c in enumerate(('#547a42', '#7fa04c', '#9cb858', '#b2c464')): D.ellipse([x - w_ / 2 + k * w_ * .07 - k, y - h_ / 2 + (0 if k else 3), x + w_ / 2 - k * w_ * .1 - k * 2, y + h_ / 2 - k * h_ * .24 + (0 if k else 3)], fill=hx(c))
-road([(196, 116), (198, 140), (194, 178), (206, 206), (236, 226), (244, 262), (232, 300), (236, 330)]); road([(194, 178), (160, 186), (152, 184)]); road([(150, 184), (130, 184), (96, 206), (48, 208), (20, 232)]); road([(206, 206), (290, 212), (352, 200), (460, 188)])
+road([(200, 130), (199, 142), (194, 178), (206, 206), (236, 226), (244, 262), (232, 300), (236, 330)]); road([(194, 178), (160, 186), (152, 184)]); road([(150, 184), (130, 184), (96, 206), (48, 208), (20, 232)]); road([(206, 206), (290, 212), (352, 200), (460, 188)])
 D.rectangle([138, 180, 151, 184], fill=hx('#8a6a48')); D.line([(138, 180), (151, 180)], fill=hx('#caa878'))                                              # the bridge
 def tree(x, y, s, c=None):
     c = c or ('#2f5236', '#456f3c', '#6b9147'); D.ellipse([x - s, y - s * .3, x + s + 1, y + s * .8], fill=hx('#4d6c40')); D.ellipse([x - s, y - s * 1.3, x + s, y + s * .4], fill=hx(c[0])); D.ellipse([x - s + 1, y - s * 1.3, x + s - 1, y - s * .1], fill=hx(c[1]))
@@ -76,25 +84,37 @@ T = []
 for cx, cy, rx_, ry_, k in ((40, 60, 60, 46, 230), (120, 30, 60, 26, 150), (430, 96, 40, 40, 130), (300, 26, 56, 20, 100), (400, 306, 60, 24, 120), (30, 306, 50, 26, 90), (286, 306, 38, 14, 46), (316, 116, 26, 14, 34), (120, 150, 26, 9, 40), (170, 214, 14, 22, 34), (226, 164, 26, 8, 30), (110, 236, 16, 14, 30), (222, 246, 14, 18, 26), (356, 196, 30, 7, 26), (196, 312, 22, 10, 30), (60, 178, 26, 8, 30), (276, 176, 20, 9, 30), (30, 140, 28, 12, 44)):
     for _ in range(k): a, s = R.random() * 6.283, R.random() ** .6; T.append((cx + np.cos(a) * rx_ * s, cy + np.sin(a) * ry_ * s, 2 + R.random() * 1.4))
 for _ in range(120): T.append((R.integers(0, FW), R.integers(0, FH), 1.2 + R.random()))
-px = im.load(); ok = lambda x, y: 0 <= x < FW and 0 <= y < FH and px[int(x), int(y)] in [hx(c) for c in ('#6f8f4a', '#7d9b4c', '#8fa84f', '#a3b257', '#5c7f46', '#7fa04c', '#9cb858', '#b2c464')] and not (150 < x < 250 and 66 < y < 130)
+px = im.load(); ok = lambda x, y: 0 <= x < FW and 0 <= y < FH and px[int(x), int(y)] in GR and not (140 < x < 262 and 50 < y < 136)
 T = [t for t in T if ok(t[0], t[1])]
 for x, y, s in sorted(T, key=lambda t: t[1]): tree(int(x), int(y), s, ('#8a4a2c', '#b4683a', '#d89048') if R.random() < .06 else None)
 # the wood where the stones are, and the stain that has started there
 for i in range(90): a, s = R.random() * 6.283, R.random() ** .5; x, y = 58 + np.cos(a) * 20 * s, 66 + np.sin(a) * 13 * s; tree(int(x), int(y), 2.2, ('#14141e', '#22222e', '#30303c'))
-# the first haven: a ring of wall, a keep, roofs packed inside
-WALL, WL, WD = hx('#a8a08c'), hx('#d4ccb0'), hx('#6e6a66'); L = []
-D.ellipse([158, 78, 238, 124], fill=hx('#8d8a5a')); D.ellipse([162, 80, 234, 118], fill=hx('#b09a6a'))
-def tower(x, y, h, w=5, roof='#9a4a3a'):
-    D.rectangle([x, y - h, x + w, y], fill=WALL); D.line([(x, y - h), (x, y)], fill=WL); D.line([(x + w, y - h), (x + w, y)], fill=WD); D.polygon([(x - 1, y - h), (x + w + 1, y - h), (x + w / 2, y - h - w)], fill=hx(roof)); L.append((x + w // 2, y - h + 2)); L.append((x + w // 2, y - h // 2))
-def house(x, y, c):
-    D.rectangle([x, y - 3, x + 6, y], fill=hx('#d8c49a')); D.line([(x + 6, y - 3), (x + 6, y)], fill=hx('#8e7a5a')); D.rectangle([x - 1, y - 6, x + 7, y - 3], fill=hx(c)); D.line([(x - 1, y - 6), (x + 7, y - 6)], fill=tuple(min(255, v + 40) for v in hx(c))); L.append((x + 2, y - 2))
-    if R.random() < .5: L.append((x + 4, y - 2))
-for i in range(0, 29): a = np.pi + np.pi * i / 28; x, y = 198 + np.cos(a) * 37, 98 + np.sin(a) * 19; D.rectangle([x - 2, y - 5, x + 2, y], fill=WALL); D.point([(x, y - 6)], fill=WL)
-tower(192, 92, 16, 9, '#44607c'); tower(184, 92, 10, 5, '#44607c'); tower(205, 92, 11, 5, '#44607c'); D.rectangle([184, 86, 210, 93], fill=WALL); D.line([(184, 86), (210, 86)], fill=WL)
-for y in (97, 104, 111):
-    for x in range(168 + (y - 97) // 2, 226 - (y - 97) // 2, 10): house(x + int(R.integers(-1, 2)), y, ['#a4503c', '#b4683a', '#7c4438', '#5e6e7c'][R.integers(0, 4)])
-for i in range(0, 41): a = np.pi * i / 40; x, y = 198 + np.cos(a) * 38, 98 + np.sin(a) * 20; D.rectangle([x - 1, y - 5, x + 1, y + 1], fill=WALL); D.line([(x - 1, y - 5), (x + 1, y - 5)], fill=WL); D.point([(x, y + 1)], fill=WD)
-tower(158, 101, 11); tower(233, 101, 11); tower(188, 120, 9, 4); tower(202, 120, 9, 4); D.rectangle([193, 114, 201, 119], fill=hx('#3a2c28'))
+# the first haven: a crooked wall with a thickness to it, the keep up at the back on its rise, streets, roofs that don't line up
+WALL, WL, WD = hx('#a39a88'), hx('#d6cdb2'), hx('#655f62'); L = []; rh = np.random.default_rng(77)
+TW = [(152, 104), (160, 84), (182, 72), (206, 66), (232, 72), (250, 88), (254, 106), (238, 122), (212, 130), (184, 128), (162, 118)]
+D.polygon([(x + 9, y + 5) for x, y in TW], fill=hx('#48663e')); D.polygon(TW, fill=hx('#8c8458')); D.polygon([(172, 88), (198, 74), (226, 78), (232, 90), (204, 98), (180, 98)], fill=hx('#a39a62'))
+def seg(a, e, back):
+    n_ = int(max(abs(e[0] - a[0]), abs(e[1] - a[1]))) + 1
+    for k in range(n_):
+        x, y = a[0] + (e[0] - a[0]) * k / n_, a[1] + (e[1] - a[1]) * k / n_; h_ = 4 if back else 7; D.line([(x, y - h_), (x, y)], fill=WALL if x < 214 or back else WD); D.point([(x, y - h_), (x, y - h_ + 1)] if k % 4 < 2 else [(x, y - h_ + 1)], fill=WL)
+def tower(x, y, h, w=5, roof='#8e4436', lamp=1):
+    D.rectangle([x, y - h, x + w, y], fill=WALL); D.line([(x, y - h), (x, y)], fill=WL); D.rectangle([x + w - 1, y - h, x + w, y], fill=WD); D.polygon([(x - 1, y - h), (x + w + 1, y - h), (x + w / 2, y - h - w - 1)], fill=hx(roof)); D.line([(x + w / 2 + 1, y - h - w), (x + w + 1, y - h)], fill=tuple(v * 7 // 10 for v in hx(roof)))
+    if lamp: L.append((x + w // 2, y - h + 3))
+def house(x, y, c, w=6, f=0):
+    a_ = hx(c); D.rectangle([x + 2, y - 1, x + w + 3, y + 1], fill=hx('#6c6a48')); D.rectangle([x, y - 3, x + w, y], fill=hx('#d2bd92')); D.rectangle([x + w - 1, y - 3, x + w, y], fill=hx('#85704f'))
+    if f: D.polygon([(x - 1, y - 3), (x + w / 2, y - 8), (x + w + 1, y - 3)], fill=a_); D.line([(x + w / 2 + 1, y - 7), (x + w + 1, y - 3)], fill=tuple(v * 6 // 10 for v in a_))
+    else: D.rectangle([x - 1, y - 7, x + w + 1, y - 4], fill=a_); D.line([(x - 1, y - 7), (x + w + 1, y - 7)], fill=tuple(min(255, v + 44) for v in a_)); D.line([(x + w + 1, y - 6), (x + w + 1, y - 4)], fill=tuple(v * 6 // 10 for v in a_))
+    if rh.random() < .62: L.append((int(x + 1 + rh.integers(0, max(1, w - 3))), y - 2))
+for a, e in zip(TW[:6], TW[1:7]): seg(a, e, 1)
+for x, y in ((158, 86), (204, 70), (247, 90)): tower(x, y, 9)
+D.rectangle([196, 72, 222, 86], fill=WALL); D.rectangle([215, 72, 222, 86], fill=WD); D.line([(196, 72), (222, 72)], fill=WL); tower(192, 88, 19, 6, '#3f5c7a'); tower(204, 80, 24, 8, '#3f5c7a'); tower(220, 88, 14, 6, '#3f5c7a'); L.extend([(200, 78), (209, 80)])
+D.line([(199, 128), (202, 112), (212, 102), (210, 88)], fill=hx('#c4ac7c'), width=2); D.line([(202, 112), (180, 106), (166, 108)], fill=hx('#c4ac7c'), width=2); D.line([(206, 106), (232, 106), (246, 102)], fill=hx('#c4ac7c'), width=2)
+HS = [(166, 98), (175, 95), (185, 99), (228, 96), (238, 97), (163, 106), (173, 104), (183, 107), (192, 104), (217, 101), (227, 104), (240, 108), (170, 115), (180, 118), (190, 114), (209, 113), (219, 116), (229, 114), (187, 123), (213, 124), (224, 122), (176, 88), (234, 88)]
+for k, (x, y) in enumerate(sorted(HS, key=lambda t: t[1])): house(int(x + rh.integers(-1, 2)), int(y + rh.integers(-1, 2)), ['#a4503c', '#b4683a', '#7c4438', '#5a6676', '#96603c'][rh.integers(0, 5)], int(rh.integers(5, 9)), k % 3 == 0)
+for x, y in ((200, 100), (222, 110), (196, 118), (172, 110), (243, 113), (184, 92)): D.ellipse([x - 2, y - 4, x + 2, y], fill=hx('#3e6438')); D.point([(x - 1, y - 4)], fill=hx('#6b9147'))
+for a, e in zip(TW[6:], TW[7:] + TW[:1]): seg(a, e, 0)
+for x, y in ((150, 107), (160, 121), (183, 131), (237, 125), (252, 109)): tower(x, y, 12)
+tower(192, 133, 12, 5); tower(206, 133, 12, 5); D.rectangle([198, 124, 205, 131], fill=hx('#2c2224')); GATE = [(194, 124), (208, 124)]
 # the ranch, small and by itself: a barn, a house, a fence. Nobody's home, so no light there
 D.rectangle([20, 226, 40, 240], outline=hx('#8a6a48')); D.rectangle([24, 214, 34, 221], fill=hx('#a4503c')); D.polygon([(22, 214), (36, 214), (32, 208), (26, 208)], fill=hx('#7c4438')); D.rectangle([40, 217, 47, 221], fill=hx('#d8c49a')); D.rectangle([39, 213, 48, 217], fill=hx('#7a5c40'))
 for x, y in ((274, 226), (300, 222), (330, 140), (116, 180), (188, 262)): house(x, y, '#a4503c')
@@ -110,7 +130,7 @@ for n_, (cx, w_, h_) in enumerate(((58, 46, 12), (176, 58, 15), (300, 44, 10))):
     r = np.random.default_rng(140 + n_); B = [(cx + r.normal(0, .42) * w_, 32 + r.normal(0, .34) * h_, r.uniform(4, h_ * .85)) for _ in range(34)]; f = lambda ox, oy: np.max([1 - np.hypot((X - x + ox) / 1.7, Y - y + oy) / q for x, y, q in B], 0) + (nz - .5) * .7
     dd, hi = f(0, 0), f(2, 5); C[dd > -.05 + bd * .22] = (208, 218, 234, 120); C[dd > .16 + bd * .1] = (216, 224, 238, 200); C[(dd > .2) & (hi > .1 + bd * .16)] = (240, 243, 248, 225); C[(dd > .3) & (hi > .42 + bd * .16)] = (255, 255, 255, 240)
 Image.fromarray(C).save('far53_c.png', optimize=True)
-import json; json.dump({'e': EDGE, 'l': [[int(x), int(y)] for x, y in L], 'b': [X0, Y0, W, H], 'f': [FW, FH]}, open('far53.json', 'w'), separators=(',', ':'))
+import json; L += GATE; json.dump({'g': len(L) - 1, 'e': EDGE, 'l': [[int(x), int(y)] for x, y in L], 'b': [X0, Y0, W, H], 'f': [FW, FH]}, open('far53.json', 'w'), separators=(',', ':'))
 if __name__ == '__main__':
     v = Image.new('RGB', (FW * 2, FH * 2)); [v.paste(Image.fromarray(o), ((i % 2) * FW, i // 2 * FH)) for i, o in enumerate(out)]; v.save('/tmp/c/out/far.png')
     e = Image.fromarray(show(np.array(Image.open('sheet55.png'))[1000:1600, 0:560], 'gold').astype('uint8')).convert('RGB'); o = Image.fromarray(out[1]).resize((FW, FH)); M = Image.fromarray(m); e.paste(o.crop((60, 0, 60 + W, FH)), (0, 90), M.crop((0, 0, W, FH))); e.save('/tmp/c/out/edge.png')
