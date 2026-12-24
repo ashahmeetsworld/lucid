@@ -1,0 +1,5 @@
+L(await E('JSON.stringify([WL_OBJ.length, WL_OBJ.slice(0,3), typeof WLW, Object.keys(SCENES.wild)])'));
+L(await E('(()=>{const c=SCENES.wild;return JSON.stringify([c.w,c.h,c.W,c.H])})()'));
+await S.jumpT('Ep 11 · A bit of ground by the fire'); await shot('v11');
+await S.big(3600,0,1900,1900,18.3,'kw_after',.6);
+L(errs);

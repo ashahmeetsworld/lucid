@@ -1,0 +1,5 @@
+S.fps=async n=>L("fps",n,(await E("(()=>{const t=performance.now();let i=0;return new Promise(r=>{const f=()=>{if(++i>=60)r(60000/(performance.now()-t));else requestAnimationFrame(f)};requestAnimationFrame(f)})})()"))|0);
+await S.jumpT('Ep 14 · Kindlewick, at dusk'); L(await E('[W,H,cv.width,cv.height,devicePixelRatio].join()'));
+await S.fps('as is');
+await E(`(()=>{const d0=CanvasRenderingContext2D.prototype.drawImage;const T=document.createElement('canvas');const q=T.getContext('2d');window.__d0=d0;CanvasRenderingContext2D.prototype.drawImage=function(...a){if(a[0]===this.canvas){if(T.width!==a[0].width||T.height!==a[0].height){T.width=a[0].width;T.height=a[0].height;}q.globalCompositeOperation='copy';d0.call(q,a[0],0,0);return d0.call(this,T,0,0);}return d0.apply(this,a)};})();0`); await S.fps('temp');
+await E(`CanvasRenderingContext2D.prototype.drawImage=function(...a){if(a[0]===this.canvas)return;return __d0.apply(this,a)};0`); await S.fps('none');

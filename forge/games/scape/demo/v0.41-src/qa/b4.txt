@@ -1,0 +1,2 @@
+await S.jumpT('Ep 14 · Kindlewick, at dusk'); L(await st()); await shot('w0'); await walk(4460,1610,{r:8,max:12000}); await wait(500); L(await st()); await shot('w1');
+await walk(4460,1480,{r:8,max:15000}); await wait(500); L(await st()); await shot('w2'); await walk(4460,1000,{r:8,max:25000}); L(await st()); await shot('w3'); return errs;

@@ -1,0 +1,3 @@
+await S.jumpT('Ep 14 · Kindlewick, at dusk');
+for(const [n,off,on] of [['grade','window.__o=kwntGrade;kwntGrade=()=>{}','kwntGrade=window.__o'],['pools','window.__o=v15Pools;v15Pools=()=>{}','v15Pools=window.__o'],['kwPool','window.__o=kwntPool;kwntPool=()=>{}','kwntPool=window.__o'],['items','window.__o=v17WildItems;v17WildItems=()=>{}','v17WildItems=window.__o'],['glow','window.__o=glow;glow=()=>{}','glow=window.__o'],['light n18','window.__o=n18Lights;n18Lights=()=>[]','n18Lights=window.__o'],['folk','window.__o=drawFolk;drawFolk=()=>{}','drawFolk=window.__o']]){await E(off+';0');await wait(200);await S.fps('no '+n);await E(on+';0');}
+await E('kwntGrade=()=>{};v15Pools=()=>{};0');await S.fps('no grade+pools');

@@ -1,0 +1,1 @@
+await S.jumpT('Ep 14 · The show'); await walk(4478,790,{r:6,max:15000,until:'!!cut',onConvo:'stop'}); L(await S.film('k3f',{every:1700,max:70000,read:450}), await S.st0()); S.err(); await S.snap('/tmp/r6/sv_bed.json');

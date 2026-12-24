@@ -1,0 +1,3 @@
+const fps=async n=>L('fps',n,await E('new Promise(r=>{let n=0,t=performance.now();const f=()=>{n++;performance.now()-t>2500?r((n/2.5).toFixed(0)):requestAnimationFrame(f)};f()})'));
+for (const [f,n] of [['road.json','road'],['e13.json','road2'],['yard.json','yard'],['kw.json','kindlewick']]) { await S.res('/tmp/r6/'+f); await fps(n); }
+await S.res('/tmp/r6/road.json'); await E('tele40("road",2900,1100,1);snapCam();0'); await wait(600); await fps('grave/pass side'); return errs;

@@ -1,0 +1,4 @@
+await S.jumpT('Ep 14 · Kindlewick, at dusk'); const cdp=await ctx.newCDPSession(p); await cdp.send('Profiler.enable');
+for(const [x,y,h,n] of [[4462,1640,19.2,'gate'],[4478,740,19.3,'square'],[4478,740,21.5,'square-night'],[4478,1100,19.3,'main']]){await E(`S17().bells25=1;hero.x=${x};hero.y=${y};hour=${h};0`);await wait(1200);await cdp.send('Profiler.start');await S.fps(n);const {profile}=await cdp.send('Profiler.stop');
+const self={},N={};for(const q of profile.nodes)N[q.id]=q;const dt=profile.timeDeltas;profile.samples.forEach((s,i)=>{const q=N[s];const k=q.callFrame.functionName+':'+q.callFrame.lineNumber;self[k]=(self[k]||0)+dt[i];});const T=dt.reduce((a,b)=>a+b,0);
+L(n,Object.entries(self).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>k+' '+(v/T*100).toFixed(1)).join(' | '));}

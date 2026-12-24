@@ -1,0 +1,3 @@
+await S.jumpT('Ep 12 · The old war road'); L(await st()); await walk(2520,560,{r:8,max:20000}); L(await walk(2600,620,{r:6,until:'!!PK22.cur'})); await E('hearts=1;0'); for(let i=0;i<60&&await E('!!PK22.cur');i++) await wait(400); await wait(1500); L('fell on the road', await st(), await E('hearts'));
+L(await walk(3046,566,{r:8,max:25000,until:'!!PK22.cur'})); if(await E('!!PK22.cur')) L('fight',await S.fight(60)); await wait(400); L(await walk(3046,562,{r:8,max:25000})); L('mine road early', await st()); await press('Enter',400); await drain();
+return errs;

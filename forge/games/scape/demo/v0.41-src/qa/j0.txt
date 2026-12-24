@@ -1,0 +1,1 @@
+L(await E('JSON.stringify(JG28.map(m=>[m[0],m[2].map(e=>[e[0],e[1],e[2].length])]))')); L(await E('JSON.stringify(JUMP27.map(j=>j[1]).slice(-24))')); S.err();

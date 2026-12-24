@@ -1,0 +1,1 @@
+await S.jumpT('Ep 15 · Their side'); await walk(4562,1568,{r:8,max:40000,onConvo:'stop'}); await press('Enter',500); L(await S.film('k1f',{every:2600,max:55000,until:'X6t.eve',read:500}), await S.st0()); S.err();

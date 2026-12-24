@@ -1,0 +1,2 @@
+await S.res('/tmp/r6/road.json'); await E('S17().r5.bad={r1:1};S17().r5.post=1;hearts=8;tele40("road",2650,276,3);r4().ff=8;snapCam();0'); await wait(500);
+await walk(2760,276,{r:8,max:12000,until:'!!PK22.cur'}); await wait(1500); await shot('j0'); await wait(900); await shot('j1'); await wait(900); await shot('j2'); L(await E('JSON.stringify(spirits.map(s=>[s.kind,s.x|0,s.y|0,s.z|0,s.state,s.rise39]))')); return errs;

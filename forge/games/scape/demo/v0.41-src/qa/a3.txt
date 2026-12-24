@@ -1,0 +1,9 @@
+await S.jumpT('Ep 12 · The spill'); await E('r5().s12=1;X40.sky=1;X40.placed=0;hero.x=760;hero.y=300;0'); await wait(500);
+S.frm=async()=>E('(()=>{const t=performance.now();let i=0;return new Promise(r=>{const f=()=>{if(++i>=60)r(60000/(performance.now()-t));else requestAnimationFrame(f)};requestAnimationFrame(f)})})()');
+L('fps',await S.frm()); await shot('p0');
+L(await use('D40.kid','to knock')); await wait(1300); await drain(); await wait(400); L(await st()); await shot('p1');
+L(await walk(930,290,{r:8,max:20000,until:'!!PK22.cur'})); await shot('p2'); L(await S.fight(40)); await wait(700); 
+L(await use('D40.quiet','to knock')); await wait(1300); await drain(); await wait(300); L(await st()); await shot('p3');
+L(await walk(1030,300,{r:8,max:20000,until:'!!PK22.cur'})); L(await S.fight(50)); await shot('p4'); await wait(2800);
+L(await use('D40.mush','to fetch her')); await wait(700); await drain(); await wait(800); L(await st()); await shot('p5');
+return [await st(), errs];

@@ -1,0 +1,5 @@
+S.V_=[[4478,1000,'d5'],[4478,850,'d6'],[4478,740,'d7'],[4600,740,'d8']];
+await S.jumpT('Ep 14 · Kindlewick, at dusk'); await E('BELLSOFF=1;0').catch(()=>{});
+const go=async(x,y,n)=>{await E(`hero.x=${x};hero.y=${y};0`);await wait(1300);await shot(n);};
+for(const [x,y,n] of S.V_) await go(x,y,n);
+return errs;
