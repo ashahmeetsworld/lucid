@@ -473,6 +473,13 @@
           "size": 38843961,
           "sha256": "677f2421bfece0ceecf83ae4d61ce48d9f54b2fa72677b397a35e33522814f74",
           "notes": "Act 1 demo v0.82"
+        },
+        {
+          "version": "0.83",
+          "path": "forge/platform/builds/scape/0.83/index.html",
+          "size": 38847101,
+          "sha256": "91cb56cc80bb3a77d953e038b17dad7cc3f35888cfd003e9333821f5e618afc9",
+          "notes": "Act 1 demo v0.83: night crossing, mist between the rocks and moonlight on their edges (looked at beside v0.75, not scored by a reviewer)"
         }
       ],
       "release": "upcoming",
