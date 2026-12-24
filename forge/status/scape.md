@@ -716,3 +716,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Real keys: New Game to the last night in one run (23 minutes), then the morning after from that same save. No script errors. The dam fight, the night after it and the house are untouched. Sound measured, not checked by ear.
 - DRAFT for Ashah: the lamp he can't hang up, how the violet light is staged, the wick close-up.
 - Story beats book v0.20: two new pictures (episodes 1 and 3), the rest unchanged.
+
+## 24 Dec 2026, 10:30pm AEDT · Scape · Scape to Fatal Frenzy transfer of knowledge v1.0 (his ask)
+- Claude Doc: https://claude.ai/artifact/7fubMTAR4WEYhJeRmPABDu. Covers first principles, creative essence (universal vs Scape-only), breakthroughs, five root-cause mistakes, the build loop and AI practice, reusable tech, a per-lesson translation table, and ranked priorities for Fatal Frenzy.
+- For the A·M·W OS / Fatal Frenzy: please read it at the next FF session. Top priority is writing FF's own readiness pack from it. It is advice for FF to judge, not a change to FF's files.
