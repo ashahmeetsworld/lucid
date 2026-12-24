@@ -12,7 +12,7 @@ function litC(draw, x, y, r) { if (n39() < .3 || scene !== 'wild' || X39.lie) re
 // [kit piece, which rock, from its middle, from its foot, in front?]
 const DRESS_C = [['pine0', 2, -104, 8, 1], ['pine1', 2, 34, 10, 1], ['red0', 2, 6, -76, 0], ['rock1', 2, -40, -84, 0], ['tuft2', 2, 60, -72, 0], ['pine0', 3, 50, 9, 1], ['rock1', 3, -34, 8, 1], ['tuft1', 3, 24, -74, 0]];
 // the trees he's in, either side of the gap he looks out of
-CL39.deco.push(['pine0', 272, 1686], ['pine2', 1196, 1204], ['pine1', 1142, 1200], ['pine0', 1222, 1212], ['pine1', 1184, 1168]);
+CL39.deco.push(['pine1', 283, 1688], ['pine2', 1196, 1204], ['pine1', 1142, 1200], ['pine0', 1222, 1212], ['pine1', 1184, 1168]);
 for (const [N, i, dx, dy, f] of DRESS_C) { const [, X, Y] = CRAG_C[i]; if (f) CL39.deco.push([N, X + dx, Y + dy]); }
 { const d0 = draw39; draw39 = function (items_, a, b, t, n, cx, cy) { d0(items_, a, b, t, n, cx, cy); for (const [N, i, dx, dy, f] of DRESS_C) { if (f) continue; const [, X, Y] = CRAG_C[i]; if (near39(X + dx, Y + dy, 20)) items_.push({x: X + dx, y: Y + .2 + dy * .001, hw: 14, hh: 130, keep39: 1, d: () => k39Draw(N, X + dx, Y + dy, a, b, t)}); } }; }
 // ===== ep 10: cornered ==============================================================================================================
