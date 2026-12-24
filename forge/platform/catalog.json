@@ -228,6 +228,13 @@
           "size": 29418957,
           "sha256": "cea8503cc116a7731c2cc95b0e79119880a3f850a62ff062c95e3a98efc8e728",
           "notes": "Act 1 demo v0.47: meeting the witch in the shrine, Dungeon Mode and story (reviewer finish 5.5 / potential 8 before fixes)"
+        },
+        {
+          "version": "0.48",
+          "path": "forge/platform/builds/scape/0.48/index.html",
+          "size": 29477567,
+          "sha256": "b3ab76879709951d636b34113b4e42018ce4120661f83f9db13b1ee54eb693c1",
+          "notes": "Act 1 demo v0.48: Smell boss, the skeleton king, in Dungeon Mode and the story; the shrine now plays to its end (reviewer finish 5.5 / potential 8.5 before fixes)"
         }
       ],
       "release": "upcoming"
