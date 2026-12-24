@@ -466,6 +466,13 @@
           "size": 38841469,
           "sha256": "4a3b10d49e11d96bdd738966859723002601e1d87bc598ee440ca8124e93869b",
           "notes": "Act 1 demo v0.81"
+        },
+        {
+          "version": "0.82",
+          "path": "forge/platform/builds/scape/0.82/index.html",
+          "size": 38843961,
+          "sha256": "677f2421bfece0ceecf83ae4d61ce48d9f54b2fa72677b397a35e33522814f74",
+          "notes": "Act 1 demo v0.82"
         }
       ],
       "release": "upcoming",
