@@ -24,9 +24,10 @@ for a, b in PATCH:
     if h.count(b) == 1 and h.count(a) == 0 and b != '0;': continue
     if a not in h and b == '0;': continue
     assert h.count(a) == 1, (h.count(a), a[:80]); h = h.replace(a, b)
-art = ','.join('%s:"%s"' % (f.stem, base64.b64encode(f.read_bytes()).decode()) for f in sorted((D / 'art').glob('*.png')) if not f.stem.startswith('im7_'))
+art = ','.join('%s:"%s"' % (f.stem, base64.b64encode(f.read_bytes()).decode()) for f in sorted((D / 'art').glob('*.png')) if not f.stem.startswith(('im7_', 'im51_')))
 for f in sorted((D / 'art').glob('im7_*.png')):                                         # rooms under the town, painted again by under.py
     h, k = re.subn(r'"%s": "iVBOR[^"]+"' % f.stem[4:], lambda m: '"%s": "%s"' % (f.stem[4:], base64.b64encode(f.read_bytes()).decode()), h); assert k == 1, (f.stem, k)
+h, k = re.subn(r'hill51:"iVBOR[^"]+"', lambda m: 'hill51:"%s"' % base64.b64encode((D / 'art' / 'im51_hill51.png').read_bytes()).decode(), h); assert k == 1   # hill.py
 m = (D / 'kk1.js').read_text(encoding='utf-8'); assert m.count('/*ARTKK*/{}') == 1; m = m.replace('/*ARTKK*/{}', '{' + art + '}')
 h = h.replace(MARK, A + m + Z + MARK)
 tag = re.findall(r'demo v[\d.]+</div>', h); assert len(tag) == 1; h = h.replace(tag[0], f'demo v{ver}</div>'); pathlib.Path(out).write_text(h, encoding='utf-8'); print('ok', out, len(h))
