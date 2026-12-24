@@ -16,3 +16,6 @@ Weld onto any newer build: demo/v0.53-valley-src/strip.py then weld.py. Play tes
 - Ep 5, the guard: a second lamp (red hood and cape) finds the boy and holds on him up close; only then the kind guard steps in and their shadow falls over him.
 - Ep 4, the square: eight townsfolk of their own (grocer, cafe regular, sweeper, gardener, button seller, a child in a yellow raincoat, a baker, a neighbour). Three come out to look when the pond goes. Five cloth koi on a line hang still while the pond is empty and swim again once the fish are safe. One sun, one shadow direction, warm morning light. The new looks and shadows also show in eps 1 to 3; no line or play there changed.
 - Left for a finish round: the big sawn root at the camp sits at a different angle; the camp's green top could use more texture; beats-book pictures for eps 4 to 8 not swapped yet.
+
+# Valley scale fix, v0.80 (25 Dec 2026)
+DRAFT, for Ashah to judge. valley scale fix = Catalyst v0.80, 25 Dec 5:28am AEDT. Castle wall over four people tall, towers and gatehouse to match; the ep 6 gap reads: one unbroken root, boarded shut, clutter gone. Reviewer finish/potential: wall 7/8.5, camp at dawn 7/9, gap 5/7 before it was rebuilt, not re-scored. Real keys eps 4 to 8, no errors; 64 story jumps open. Left: beats-book pictures for eps 4 to 8.

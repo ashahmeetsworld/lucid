@@ -228,3 +228,5 @@ Reviewer questions learned (ask every time):
 
 - P2-R9 v0.76 · The skeleton king: his breath pours from his jaw and bends round the witch's light, she burns it away, and his hall comes clean and flowers · finish 7.5, potential 9 beside Ashah's scored pictures (old version 7 and 8 on the same sheet); six faults worked on after, not re-scored. LESSON: Give the danger a source you can see, then let the ending undo that same thing
 | 25 Dec | Cliff village v0.78 (doors, goats) | 7.5 / 9 | v0.70: 'their doors are huge... yet to see a goat' | the reviewer never measured a door against a person | measure doors and windows against the 24-high boy before any review; if a creature is part of a place, put one where the player looks anyway |
+
+- Valley scale fix (v0.80): scale is a multiplier on everything already there. The same stones at 132 px instead of 78 made the camp, the guard and the gate all better without touching them. An object that explains a story must be ONE connected shape (root from the wall to the cut), not pieces near each other. When a wall grows, re-check what sinks, ghosts or falls with it from inside.
