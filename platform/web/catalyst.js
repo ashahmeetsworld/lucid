@@ -166,7 +166,7 @@
         <div class="ar-top"><div class="ar-tickets"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Earned from play, never bought.</span></div>
           <div class="ar-tier"><div class="tc-label">Membership</div><b>[Tier ${tierIx + 1}]</b><div class="tc-bar"><i style="width:${next ? Math.round(100 * (pts - TIERS_DRAFT[tierIx]) / (next - TIERS_DRAFT[tierIx])) : 100}%"></i></div>
             <span>${next ? `${(next - pts).toLocaleString('en-AU')} lifetime points to [Tier ${tierIx + 2}]. Your tier never drops.` : 'Top tier.'}</span></div></div>
-        ${(C.gifts || []).length ? `<div class="ar-gifts"><div class="tc-label">Gifts · earned, never bought</div>${C.gifts.map((g, n) => `<div class="ar-gift ${g.unlocked ? 'open' : ''}">
+        ${(C.gifts || []).length ? `<div class="ar-gifts"><div class="tc-label">Gifts · earned through play</div>${C.gifts.map((g, n) => `<div class="ar-gift ${g.unlocked ? 'open' : ''}">
           <div class="ar-art" ${g.art ? `style="background-image:url('${esc(g.art)}')"` : ''}><span class="ar-lock">${g.unlocked ? 'Unlocked' : 'Locked'}</span></div>
           <div class="ar-body"><span class="mono">${code('G', n + 1)}</span><b>${esc(g.title)}</b><p>${esc(g.blurb)}</p>
             <div class="ar-need"><span>${esc(g.needs)}</span>${g.version ? `<i>·</i><span>v${esc(g.version)}, always the newest</span>` : ''}</div>
