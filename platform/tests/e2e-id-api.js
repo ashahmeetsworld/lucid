@@ -96,6 +96,16 @@ const d1 = sql => execSync(`cd /home/user/lucid/platform/service && npx wrangler
   // doors
   r = await call('GET', '/v1/me/doors', null, A.token); check('sign-in doors listed (password on, Google/Discord waiting for keys)', r.j.password === true && r.j.available.google === false);
   r = await call('POST', '/v1/auth/oauth/google/start', {}, null); check('Google door says "not switched on yet" until its keys are set', r.status === 404);
+  // Arcade gifts (24 Dec): the Scape story beats booklet, earned by finishing Scape; VIP + Moderator have it now
+  r = await call('GET', '/v1/arcade/gifts', null, A.token); const bk = (r.j.gifts || []).find(g => g.id === 'scape-story-beats');
+  check('Moderator sees the booklet unlocked, newest version', r.status === 200 && bk && bk.unlocked && bk.ready && /^0\./.test(bk.version || ''), bk && bk.version);
+  r = await call('POST', '/v1/admin/room/' + B.user.handle + '/rank', { rank: 'verified' }, A.token);
+  r = await call('GET', '/v1/arcade/gifts', null, B.token); check('a Verified player sees it locked behind "Finish Scape"', r.j.gifts.find(g => g.id === 'scape-story-beats').unlocked === false);
+  let fr = await fetch(API + '/v1/arcade/gifts/scape-story-beats/file', { headers: { authorization: 'Bearer ' + B.token } }); let fb = await fr.text();
+  check('...and the file is never sent while locked', fr.status === 403 && fb.length < 500 && !fb.startsWith('%PDF'), fr.status + ' ' + fb.length + ' bytes');
+  d1(`INSERT OR IGNORE INTO earned (user_id,achievement_id,earned_at,source,device_id) VALUES ('${B.user.id}','scape:finished',0,'test','')`);
+  fr = await fetch(API + '/v1/arcade/gifts/scape-story-beats/file', { headers: { authorization: 'Bearer ' + B.token } }); const head = new Uint8Array(await fr.arrayBuffer());
+  check('finishing Scape unlocks it: the whole PDF arrives', fr.status === 200 && fr.headers.get('content-type') === 'application/pdf' && String.fromCharCode(...head.slice(0, 4)) === '%PDF' && head.length === bk.size, head.length + ' bytes');
   // delete your own Lucid ID (23 Dec)
   r = await call('DELETE', '/v1/me', { handle: 'nope' }, B.token); check('delete needs your exact name', r.status === 400);
   r = await call('DELETE', '/v1/me', { handle: A.user.handle }, A.token); check('the Moderator account can not be deleted here', r.status === 409);

@@ -359,6 +359,7 @@
     chooseInstallDir: () => settings(),
     // Catalyst v0.2: Lucid ID, medals, players, store (screens call the API through this one door)
     api: (method, path, body) => call(method, path, body),
+    giftFile: async id => (await call('GET', `/v1/arcade/gifts/${encodeURIComponent(id)}/file`, undefined, { raw: true, timeout: 180000 })).blob(),
     config: () => call('GET', '/v1/config'),
     oauthStart: async (provider, extra) => (await call('POST', `/v1/auth/oauth/${provider}/start`, extra || {})).url,
     oauthFinish: async code => { const r = await call('POST', '/v1/auth/oauth/finish', { code, device: device() }); await signedIn(r); return r; },

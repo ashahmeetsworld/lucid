@@ -241,3 +241,19 @@ span.rm-spots { border: 0; font-size: 11px; letter-spacing: .14em; text-transfor
 /* delete your Lucid ID (23 Dec) */
 #del-h { width: 100%; max-width: 360px; margin-top: var(--s3); padding: 12px 14px; font: 400 15px/1 var(--f-mono); color: var(--ink); background: #0c0a14; border: 1px solid var(--line); border-radius: 10px; outline: none; }
 #del-h:focus { border-color: #FF6B8A88; box-shadow: 0 0 0 3px #FF6B8A22; }
+/* Arcade gifts (24 Dec): earned, never bought. A holo-lit card when unlocked */
+.ar-gifts { display: grid; gap: var(--s3); padding: var(--s5); border-top: 3px solid #FF6BD6; background: linear-gradient(180deg, #ff6bd614, transparent 40%); box-shadow: 0 -8px 30px #ff6bd633; margin-bottom: var(--s5); }
+.ar-gift { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; border: 1px solid var(--line); background: #0c0a14; }
+.ar-gift .ar-art { aspect-ratio: 16 / 9; height: 100%; }
+.ar-gift.open { border-color: transparent; box-shadow: 0 0 0 1px #B07BFF, 0 0 34px #8f7bff55; }
+.ar-gift.open .ar-art { filter: none; }
+.ar-gift.open .ar-lock { color: #0a0812; border: 0; background: linear-gradient(100deg, #7CF7FF, #B07BFF 55%, #FF6BD6); }
+.ar-gift .ar-body { align-content: center; gap: 10px; padding: var(--s5); }
+.ar-gift .ar-body b { font-size: 24px; }
+.ar-gift .ar-body p { color: var(--ink-2); max-width: 60ch; }
+.ar-gift .sk { justify-self: start; }
+@media (max-width: 900px) { .ar-gift { grid-template-columns: 1fr; } }
+.reader { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; background: #05060Af2; backdrop-filter: blur(6px); }
+.rd-bar { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #0c0a14; box-shadow: 0 1px 0 #8f7bff55; }
+.rd-bar b { font: 800 16px/1 var(--f-display); } .rd-bar .mono { font-size: 11px; color: #7CF7FF; letter-spacing: .1em; } .rd-bar .grow { flex: 1; }
+.reader iframe { flex: 1; width: 100%; border: 0; background: #111; }

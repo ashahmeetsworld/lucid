@@ -1,3 +1,4 @@
+import { giftsList, giftFile } from './gifts.js';
 // Catalyst · Lucid ID, sign-in doors, achievements, profiles, early store, backups · v0.2
 // One account (the Lucid ID) that Catalyst, the Zeitgeist Hub and a future Lucid hub all trust.
 // Our own database holds the account. Google and Discord are only doors into it.
@@ -547,6 +548,8 @@ export async function signedInRoute(req, env, s, p, m, url) {
   if ((m === 'POST' || m === 'DELETE') && (r = p.match(/^\/v1\/wishlist\/([a-z0-9-]{2,40})$/))) return m === 'POST' ? wish(req, env, s, r[1]) : unwish(env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/room') return room(env, s);
   if (m === 'DELETE' && p === '/v1/me') return deleteMe(req, env, s);
+  if (m === 'GET' && p === '/v1/arcade/gifts') return giftsList(env, s, await catalystRoles(env, s.user_id), json);
+  if (m === 'GET' && (r = p.match(/^\/v1\/arcade\/gifts\/([a-z0-9-]{2,40})\/file$/))) return giftFile(env, s, await catalystRoles(env, s.user_id), r[1], fail);
   if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/kind$/))) return roomKind(req, env, s, r[1]);
   if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/rank$/))) return roomRank(req, env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/audience') return audienceCsv(env, s);

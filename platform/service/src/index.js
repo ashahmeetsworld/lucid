@@ -1,5 +1,6 @@
 // Catalyst (Lucid platform) service · v0.2.0
 import { publicRoute, signedInRoute, syncDefs, syncStore, backup, catalystRoles, accessOf } from './id.js';
+import { syncGifts } from './gifts.js';
 // One Worker, logical service boundaries:
 //   Platform Core   : /v1/auth/*, /v1/me, /v1/devices
 //   Distribution    : /v1/library, /v1/games/*, /v1/publish/*
@@ -316,7 +317,9 @@ async function pullCatalog(env) {
   const log = [];
   await syncDefs(env, cat).catch(e => log.push('medals: ' + e.message));
   const sr = await fetch(`${base}/forge/platform/store.json?t=${now()}`).catch(() => null);
-  if (sr && sr.ok) await syncStore(env, (await sr.json().catch(() => ({}))).items).catch(e => log.push('store: ' + e.message));
+  const sj = sr && sr.ok ? await sr.json().catch(() => ({})) : null;
+  if (sj) await syncStore(env, sj.items).catch(e => log.push('store: ' + e.message));
+  if (sj) await syncGifts(env, base, sj.gifts, log).catch(e => log.push('gifts: ' + e.message));
   for (const g of cat.games || []) {
     if (!/^[a-z0-9-]{2,40}$/.test(g.id || '')) continue;
     const art = {};

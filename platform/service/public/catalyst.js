@@ -139,7 +139,7 @@
   async function renderStore() {
     if (!storeOn()) return renderLocked('store');
     if (!C.store) shell(`<div class="page"><h1 class="page-title">Store</h1><p class="page-sub">Loading…</p></div>`);
-    try { const [r, me] = await Promise.all([api('GET', '/v1/store'), C.me ? C.me : api('GET', '/v1/players/' + encodeURIComponent(S.user.handle))]); C.store = r.items; C.me = me; } catch (e) { toast(e.message); return; }
+    try { const [r, me, gf] = await Promise.all([api('GET', '/v1/store'), C.me ? C.me : api('GET', '/v1/players/' + encodeURIComponent(S.user.handle)), api('GET', '/v1/arcade/gifts').catch(() => ({ gifts: [] }))]); C.store = r.items; C.me = me; C.gifts = gf.gifts; } catch (e) { toast(e.message); return; }
     if (S.view !== 'store') return;
     const shelf = C.store.filter(i => !i.arcade), prizes = C.store.filter(i => i.arcade);
     const show = C.cat === 'Explore' ? shelf : shelf.filter(i => i.kind === C.cat);
@@ -166,12 +166,32 @@
         <div class="ar-top"><div class="ar-tickets"><div class="tc-label">Lucid points</div><b>${pts.toLocaleString('en-AU')}</b><span>Earned from play, never bought.</span></div>
           <div class="ar-tier"><div class="tc-label">Membership</div><b>[Tier ${tierIx + 1}]</b><div class="tc-bar"><i style="width:${next ? Math.round(100 * (pts - TIERS_DRAFT[tierIx]) / (next - TIERS_DRAFT[tierIx])) : 100}%"></i></div>
             <span>${next ? `${(next - pts).toLocaleString('en-AU')} lifetime points to [Tier ${tierIx + 2}]. Your tier never drops.` : 'Top tier.'}</span></div></div>
+        ${(C.gifts || []).length ? `<div class="ar-gifts"><div class="tc-label">Gifts · earned, never bought</div>${C.gifts.map((g, n) => `<div class="ar-gift ${g.unlocked ? 'open' : ''}">
+          <div class="ar-art" ${g.art ? `style="background-image:url('${esc(g.art)}')"` : ''}><span class="ar-lock">${g.unlocked ? 'Unlocked' : 'Locked'}</span></div>
+          <div class="ar-body"><span class="mono">${code('G', n + 1)}</span><b>${esc(g.title)}</b><p>${esc(g.blurb)}</p>
+            <div class="ar-need"><span>${esc(g.needs)}</span>${g.version ? `<i>·</i><span>v${esc(g.version)}, always the newest</span>` : ''}</div>
+            ${g.unlocked ? (g.ready ? `<button class="sk f" data-gift="${esc(g.id)}"><span>Open the booklet</span></button>` : '<span class="mono dim">Arriving with the next shelf update.</span>') : `<span class="mono dim">${esc(g.needs)} to unlock it.</span>`}</div></div>`).join('')}</div>` : ''}
         <div class="ar-counter">${prizes.map((i, n) => prize(i, n + 1)).join('') || '<p class="empty">No prizes on the counter yet.</p>'}</div>
         <p class="mono dim ar-draft">Draft: point amounts, tier names and how spending works are still being shaped.</p>
       </section></div>`);
     app.querySelectorAll('[data-want]').forEach(b => b.onclick = async () => { try { await api('POST', `/v1/store/${b.dataset.want}/want`); renderStore(); } catch (e) { toast(e.message); } });
     app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { C.cat = b.dataset.cat; renderStore(); });
     $('#to-arcade').onclick = () => $('#arcade').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // gifts open in a reader inside Catalyst; the file comes from the server only once it's unlocked
+    app.querySelectorAll('[data-gift]').forEach(b => b.onclick = async () => {
+      const g = (C.gifts || []).find(x => x.id === b.dataset.gift) || {}; b.disabled = true; const lbl = b.querySelector('span'), was = lbl.textContent; lbl.textContent = 'Opening…';
+      try {
+        const u = URL.createObjectURL(await call('giftFile', b.dataset.gift));
+        const rd = document.createElement('div'); rd.className = 'reader fade-in';
+        rd.innerHTML = `<div class="rd-bar"><span class="mono">${code('G', 1)}</span><b>${esc(g.title || 'Booklet')}</b><span class="mono dim">${g.version ? 'v' + esc(g.version) : ''}</span><span class="grow"></span>
+          <a class="btn btn-quiet" href="${u}" target="_blank" rel="noopener">New tab</a><button class="btn btn-quiet" id="rd-close">Close</button></div><iframe title="${esc(g.title || 'Booklet')}" src="${u}"></iframe>`;
+        document.body.append(rd);
+        const shut = () => { rd.remove(); URL.revokeObjectURL(u); removeEventListener('keydown', esc_); };
+        const esc_ = e => { if (e.key === 'Escape') shut(); }; addEventListener('keydown', esc_);
+        rd.querySelector('#rd-close').onclick = shut;
+      } catch (e) { toast(e.message); }
+      b.disabled = false; lbl.textContent = was;
+    });
   }
 
 
