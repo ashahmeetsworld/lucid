@@ -33,6 +33,7 @@ PATCH = [   # the bun seller was behind the cart and the third bun behind the gr
  ("if (q && n < 8) say(['Right", "if (q && n < 8 && n % 4 !== 1) say(['Right"),
  ("21 + Math.sin(anim * 4 + q[2]) * 1.5]", "21 + Math.sin(anim * 4 + q[2]) * 1.5, .62]"),
  ("if (f.pool) X6t.pools.push([f.x, f.y, f.pool]);", "if (f.pool) X6t.pools.push([f.x, f.y, f.pool, .6]);"),
+ ("runCut([{at: .7, fn: () => { const r = rr7(); r.done18 = 1;", "runCut([{at: .3, dur: 2.6, during: pan6(4524, 1010)}, {at: 5.2, dur: 1.4, during: home6()}, {at: 6.8, fn: () => { const r = rr7(); r.done18 = 1;"),
  ("SPOT16 = [3902, 1546], SEAT16 = [3919, 1548];", "SPOT16 = [3931, 1503], SEAT16 = [3949, 1504];"),
  ("X6t.cover = true; X6t.darkTo = .62;", "X6t.cover = true; X6t.darkTo = .52;"),
 
