@@ -173,3 +173,5 @@ Reviewer questions learned (ask every time):
 - LESSON 2: judge an acting pose with its neighbours hidden. Clap and carry, step back and sleeve-to-nose looked the same until the whole body changed.
 
 - P2-R9 v0.54 · recorded sound and echo in the mine and the shrine · checked with the listening tool, not scored by a reviewer. LESSON: Set every cue's loudness by measurement (big things big, a drip a drip). Sounds under 100 Hz vanish on laptop speakers, so keep a tone on top. Module: dungeon/keys/ksnd.js
+
+- Valley lift 1 · v0.56 · camp 6.5 (potential 9), pond 7.5 (9), guard 7 (9), before the last fixes. WHY NOT HIGHER AT FIRST: the slip was five copies of one mound with cut joins and no source; the lamp beam was a flat wedge; the crack read as a branch. LESSONS: a big natural thing is ONE drawing with uneven height, never a repeated piece. Show where it came from. Real things have real sizes (a front door is taller than the boy). Paint light pixel by pixel with a ragged end, and let whoever stands in it cast a shadow. If a tall thing would hide the player, make it sink when they are behind it instead of drawing it short.

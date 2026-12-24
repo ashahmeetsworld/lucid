@@ -1,4 +1,4 @@
-# A·M·W crew deployment map · v1.12 (first 24 Nov 2026, Melbourne; v1.12 24 Dec 2026)
+# A·M·W crew deployment map · v1.13 (first 24 Nov 2026, Melbourne; v1.13 25 Dec 2026)
 
 Owner: Operations · Quality desk (Quality Checker runs the gate, Standards Keeper keeps this file).
 Status: DRAFT v1.0, written overnight on Ashah's brief (crew-deployment-prompt-v1.0.md). Skill changes are proposals until he taps yes.
@@ -261,6 +261,7 @@ Runs last, as a fresh agent that did not make or review the piece. It checks the
 - [ ] Every station's score is 8+ and its notes are attached (crew-notes.md).
 - [ ] The Quality Checker's own score against `content-approval-standard-v1.0.md`: 8+ (never the maker's score).
 - [ ] Six ideals scored 8+ each (allure, immersion, state, meaning, imaginative and soulful, elegance through essence), every score with a one-line reason naming its science from `standards/science-library-v1.0.md`. A score with no science reason doesn't count. Under 8: the fix names the topic it comes from.
+- [ ] Lasting treasures mark 8+ (hard rules card, Before you start): nothing unneeded, nothing missed, not "good enough", with the one thing that would lift it. For a project like a game or a client Sprint it sits beside the cult classic mark, never in place of it.
 - [ ] The format's read-first rules are ticked line by line (IG "Never" list, CTA rules...).
 - [ ] Ruler/grid overlay attached for every visual page.
 - [ ] Phone-size proof: the set at 130px tiles (IG) or a 390px phone screen, all text legible.
@@ -326,6 +327,7 @@ Each piece's `crew-notes.md` holds the crew scores (Art Director 9 · Storytelle
 | Zeitgeist Hub | any page, window or stage | 4.11 |
 
 ## Change log
+- v1.13 (25 Dec 2026): his "its the same when we use tnhe cult classic standard to mark fatal frenzy and scape against": gate A gains the lasting treasures mark.
 - v1.9 (22 Dec 2026): his 22 Dec flag loop. Gate C no longer asks for the ledger to be read; it asks that his flags are logged and repeats run the loop. Before copy: archive/crew-deployment-map-v1.8-backup-20261222.md.
 - v1.8 (21 Dec 2026): his 21 Dec flag on the work page ("the scroll just doesn't work, and there's two harsh lines"). Technical Checker (tool v1.3) adds a real-scroll check and a hard-edge check; tested to fail the broken work page (PR 183) and pass the fix (PR 184). Before copy: crew-deployment-map-v1.7-backup-20261221.md.
 - v1.7 (21 Dec 2026): his 21 Dec ask for one project-wide flag ledger and a fix for every repeat. Gate C gains four lines: flag ledger read and written, cumulative ask list (asks.md), scope check (no change without an ask line, live sections copied not mocked), readback-check. Built from the flag retrospective (547 cases; standards/flag-ledger-v1.0.md). Before copy: crew-deployment-map-v1.6-backup-20261221.md.

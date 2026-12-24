@@ -40,8 +40,7 @@ def dry(crack):
     for x in range(16, 82, 1):                                                # weed hanging off the old water line
         if n12[5, x] > .5 and rng.random() < .55 and wallm[min(H - 1, ytop[x] + 6) if ytop[x] < 999 else 0, x]:
             for k in range(5, 6 + rng.integers(2, 6)): im[ytop[x] + k, x] = hx('#3f6a3c' if k % 3 else '#6a9450')
-    z, idn, jt = slabs(H, W, 31, (7, 5), (0, 1), 2.2, .7); yc, wd = split(X); up, lo = yc - wd / 2, yc + wd / 2
-    if crack: z = np.where(Y > lo, z - 1, z)
+    z, idn, jt = slabs(H, W, 31, (7, 5), (0, 1), 2.2, .7); yc, wd = split(X); up, lo = yc - wd / 2, yc + wd / 2 + 2.4 * np.clip((wd - 1.2) / 2, 0, 1)                      # and the near half has slipped down and away
     l2, kind, src = relief(z, 5, 0); l2 = wear(l2, kind, 8, .8).astype(float); edge = np.clip((K - DEPTH) / 9, 0, 1); west = np.clip((X - 13) / 11, 0, 1)
     l2 = l2 - (1 - edge) * 2.2 - (1 - west) * 1.1 + (n12 - .5) * 1.2; put(im, fl, STONE, l2)
     s = fl & (n12 * .75 + n5 * .25 > .60); put(im, s, SILT, l2 - .5)          # silt drifts over the stones
@@ -49,12 +48,15 @@ def dry(crack):
         jag = np.round((noise(H, W, 3, 9) - .5) * 2.4 * np.minimum(1, wd / 3))[0]; u = np.round(up[0] + jag).astype(int); q = np.round(lo[0] + np.roll(jag, 2)).astype(int)
         for x in range(18, 80):
             if q[x] <= u[x]: q[x] = u[x] + 1
+            drop = 3 if wd[0, x] > 3 else 2 if wd[0, x] > 1.6 else 0                # the far half has stayed up: you see the cut edge of it, stone on stone, then nothing
             for y in range(u[x], q[x]):
-                if fl[y, x]: k = y - u[x]; im[y, x] = EARTH[[4, 3, 2, 1][k]] if k < 4 and wd[0, x] > 2 else EARTH[0]
+                if fl[y, x]: k = y - u[x]; im[y, x] = STONE[[3, 2, 1][k] - ((x + u[x]) % 7 == 0)] if k < drop and q[x] - u[x] > drop else EARTH[0]
+            for y in range(q[x], H):                                              # the near half has dropped, so it lies in more shade
+                if fl[y, x] and wd[0, x] > 1.6: im[y, x] = im[y, x] * (.70 + .22 * min(1, (y - q[x]) / 9))
             if wd[0, x] > 2:                                                  # both lips are broken edges: the far one lit, the near one a pale rim of fresh stone
                 if fl[u[x] - 1, x]: im[u[x] - 1, x] = STONE[6] if (x * 7) % 5 else STONE[5]
                 if fl[u[x] - 2, x] and x % 3: im[u[x] - 2, x] = STONE[4]
-                if fl[q[x], x]: im[q[x], x] = STONE[5] if (x * 5) % 7 else STONE[3]
+                if fl[q[x], x]: im[q[x], x] = STONE[4] if (x * 5) % 7 else STONE[2]
                 if fl[q[x] + 1, x] and (x * 3) % 4: im[q[x] + 1, x] = STONE[2]
         for b in BR:
             for (x0, y0), (x1, y1) in zip(b, b[1:]):
@@ -69,9 +71,9 @@ def dry(crack):
                     v = (i / (r + .4)) ** 2 + (j / (r - .3)) ** 2
                     if v < 1 and fl[y + j, x + i]: im[y + j, x + i] = STONE[6 if j + i * .5 < -r * .4 else 4 if j < r * .35 else 2]
                     elif v < 1.9 and j > 0 and fl[y + j, x + i]: im[y + j, x + i] = STONE[1]
-        for x, y, rx, ry in [(26, 40, 6, 3), (62, 51, 7, 2.6)]:                  # what's left of the water, lying in the low spots
-            e = ((X - x) / rx) ** 2 + ((Y - y) / ry) ** 2 + (n5 - .5) * .8; m = fl & (e < 1); im[m] = WAT[2]; im[m & (e < .5)] = WAT[4]; im[fl & (e >= 1) & (e < 1.7)] *= .72
-            up_ = m & ~np.roll(m, 1, 0); im[up_] = WAT[6]; dn = m & ~np.roll(m, -1, 0); im[dn] = CY; im[y - 1, x - 2:x + 2] = CY2
+        for x, y, rx, ry in [(26, 39, 9, 3.6), (63, 50, 9, 3.2), (44, 32, 9, 3.4)]:                  # what's left of the water, lying in the low spots
+            e = ((X - x) / rx) ** 2 + ((Y - y) / ry) ** 2 + (n5 - .5) * 1.5; m = fl & (e < 1); im[m] = WAT[2]; im[m & (e < .5)] = WAT[4]; im[fl & (e >= 1) & (e < 1.7)] *= .72
+            up_ = m & ~np.roll(m, 1, 0); im[up_] = WAT[6]; dn = m & ~np.roll(m, -1, 0); im[dn] = WAT[0]; im[dn & (noise(H, W, 4, 25) > .6)] = CY; im[y - 1, x - 2:x + 2] = CY2
         for x, y in [(68, 35), (24, 53), (73, 39)]:                              # lily pads, let down on the stones
             for i in range(-4, 5):
                 for j in range(-1, 2):
@@ -103,14 +105,16 @@ def rim(im, a, broken):
     sh = sun & ~a; im[sh] = (22, 16, 26); alpha = np.where(a, 255, 0); alpha[sh] = 96
     m = ~a & ~sh & np.roll(a, 1, 0); im[m] = (22, 16, 26); alpha[m] = 130
     if broken:                                                                # the east beam has snapped where the split goes through it: a gap you can see down into
-        for x in range(78, 87):
-            i = x - 78; y0, y1 = 41 - [0, 1, 1, 0, 0, 1, 2, 1, 0][i], 46 + [0, 0, 1, 2, 1, 0, 0, 1, 1][i]
-            for y in range(y0, y1): im[y, x] = RW[2] if y == y0 else RW[1] if y == y0 + 1 else EARTH[[2, 1, 0, 0, 0, 0, 0][min(6, y - y0 - 2)]]
-            im[y0 - 1, x] = RW[3]; im[y1, x] = RW[6]; im[y1 + 1, x] = RW[5]
-        for k in range(1, 6):                                                    # and down its outer side: the boards parted, one end dropped
-            for y in range(41, 48): im[y, 85] = EARTH[0] if 42 < y < 47 else EARTH[2]
-        for y in range(40, 50): im[y, 86] = RW[1] if y < 42 else EARTH[0] if y < 47 else RW[3]; im[y, 87] = EARTH[0] if y < 48 else hx('#24140f')
-        alpha[39:50, 78:88] = 255
+        cut0 = [40, 41, 39, 40, 38, 40, 37, 39, 38, 40]; cut1 = [47, 48, 46, 48, 49, 47, 50, 48, 49, 48]
+        for i in range(10):
+            x = 78 + i
+            for y in range(cut0[i], cut1[i]): im[y, x] = EARTH[0] if y > cut0[i] + 2 else RW[2 if y == cut0[i] else 1]          # the end grain of the far half, then the dark
+            im[cut0[i] - 1, x] = RW[5 if i % 3 else 3]; im[cut1[i], x] = RW[6 if i % 4 else 5]
+        for x, y, n, dx in [(80, 41, 3, 1), (85, 39, 5, -1), (82, 48, -3, 1)]:   # pale splinters still reaching for each other
+            for k in range(abs(n)): yy = y + (k if n > 0 else -k); im[yy, x + (dx if k > 2 else 0)] = RW[6] if k < abs(n) - 1 else RW[4]
+        for y in range(36, 52): im[y, 88] = hx('#24140f') if not 40 < y < 48 else EARTH[0]
+        alpha[36:52, 88] = 255
+        alpha[37:52, 78:88] = 255
     return alpha
 
 bowl = DEPTH - 5 * np.clip(np.hypot((X - 46) / 36, (Y - 41) / 19) - .15, 0, 1) + (n12 - .5) * 1.6       # deeper in the middle
@@ -124,8 +128,8 @@ def water(im, L, crack):
     im[w] = (base * (1 - al) + col * al)[w]; top = K - L
     m = w & (top < 5); im[m] = im[m] * .66 + np.array(WAT[6]) * .1             # the far wall's shadow and its picture in the water
     m = w & (top >= 2) & (top < 5) & ((X * 7 + top * 3) % 11 < 7); im[m] = im[m] * .8 + RW[3] * .2
-    m = w & (top == 0); im[m] = WAT[6]; m = w & (top == 1) & ((X + 3) % 17 < 13); im[m] = CY; m = w & (top == 4) & ((X * 3) % 23 < 8); im[m] = WAT[0]
-    left = w & ~np.roll(w, 1, 1); right = w & ~np.roll(w, -1, 1); im[(left | right) & (Y % 3 < 2)] = WAT[0]; wr = np.roll(left, 1, 1) & w & (Y % 5 < 3); im[wr] = CY
+    m = w & (top == 0); im[m] = WAT[6]; m = w & (top == 1) & (noise(H, W, 6, 21) > .5); im[m] = CY; m = w & (top == 1) & (noise(H, W, 6, 21) > .72); im[m] = CY2; m = w & (top == 4) & ((X * 3) % 23 < 8); im[m] = WAT[0]
+    left = w & ~np.roll(w, 1, 1); right = w & ~np.roll(w, -1, 1); im[(left | right) & (noise(H, W, 5, 22) > .42)] = WAT[0]; wr = np.roll(left, 1, 1) & w & (noise(H, W, 5, 23) > .62); im[wr] = CY
     for x, y, n in [(36, 30, 4), (50, 26, 3), (27, 33, 3), (54, 47, 4), (41, 51, 3), (60, 41, 3)]:                # a few still glints
         yy = y + L - 3
         if w[min(H - 1, yy), x] and w[min(H - 1, yy), x + n]: im[yy, x:x + n] = WAT[0]
