@@ -100,3 +100,11 @@ Reviewer questions learned (ask every time):
 - LESSON 2: a push has to move the way its wave moves. Put the pusher on the far side.
 - LESSON 3: when the button changes meaning, let the character do it once in front of you first.
 - LESSON 4: give a power a cost or mashing beats it.
+
+## R9.5 (the skeleton king, v0.48, 24 Dec)
+- Reviewer finish 5.5 / potential 8.5 on the first review; all six fixes went in and were not re-scored.
+- WHAT WORKED: one rule used three ways (go to him in it, bring him to it, defend it). The blue wave crossing the whole hall. The bowls lighting one by one.
+- MISS, why 5.5: phase two won itself. LESSON 1: after a boss recovers, he gets a turn before he can be opened again.
+- LESSON 2: one picture can't do every job. Cut poses from the approved drawing before the first review: rest, wind-up, hurt.
+- LESSON 3: put the camera where the boss's head and the player's feet both fit, then place the fight inside that.
+- LESSON 4: an ending over 10 seconds needs to hand control back.

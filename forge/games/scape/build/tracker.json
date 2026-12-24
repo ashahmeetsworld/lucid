@@ -1,6 +1,6 @@
 {
- "updated": "24 Dec 4:44pm Melbourne time",
- "now": "Round 9, piece 5: the skeleton king",
+ "updated": "24 Dec 5:21pm Melbourne time",
+ "now": "Round 9, piece 6: the Ranger’s Q",
  "now_steps": [
   [
    "done",
@@ -19,11 +19,11 @@
    "Meeting the witch, live in v0.47"
   ],
   [
-   "doing",
-   "The skeleton king"
+   "done",
+   "The skeleton king, live in v0.48"
   ],
   [
-   "todo",
+   "doing",
    "The Ranger’s Q"
   ]
  ],
@@ -112,6 +112,11 @@
    "Meeting the witch",
    "0.47",
    "5.5 / potential 8"
+  ],
+  [
+   "Smell boss: the skeleton king",
+   "0.48",
+   "5.5 / potential 8.5"
   ]
  ],
  "next": [

@@ -684,3 +684,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - In Dungeon Mode and the story, after the thunderhead. Two rooms: her sealed room, then the crossing you play as her. Reviewer finish 5.5, potential 8 before fixes; not re-scored.
 - Real keys: whole shrine in one run, entrance to the way out, 3 min 11, no deaths, no script errors, 60 frames a second. Restart mid-scene, falling, standing still, mashing and never pushing all tested. Every earlier room opened again in both places. Sound not checked by ear.
 - DRAFT for him: how you meet her, the boots, guarding her while she burns, playing as her for the crossing, the hearth.
+
+## 24 Dec 2026, 5:21pm AEDT · Scape · demo v0.48 LIVE (round 9, piece 5: the skeleton king, Smell's boss)
+- In Dungeon Mode and at the end of the shrine; the shrine's stand-in card is gone. Reviewer finish 5.5, potential 8.5 before fixes; not re-scored.
+- Real keys: the whole shrine in one run, entrance to the way out, no script errors, 60 frames a second. Standing still, falling in each part and restarting all tested. Every earlier room opened again in both places. Sound not checked by ear.
+- DRAFT for him: the three parts of the fight and the whole ending.

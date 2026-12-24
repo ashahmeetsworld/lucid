@@ -41,3 +41,11 @@
 - Fall after she's let you in and you start again inside her room.
 - A few short lines from her, small plate along the bottom.
 - The story card after the shrine now only says the rest of the shrine is still being built.
+
+## 5 · The skeleton king (v0.48, reviewer finish 5.5 / potential 8.5, its fixes went in after)
+- LOCKED (Ashah): an old master of her craft whose blue fire rotted green; the source of the stench; she can only hold it, and can't burn and fight at once; his flame turns blue again as he fades; the air clears; no crown.
+- Drawn from his own D3 sprite set. The king was cut away from his seat so he can get up; seated, throwing, both hands up and slumped are all cut from the same drawing.
+- DRAFT, how he fights. 1 THE SEAT: she holds a circle of clean air and walks it to him; stay in it, and knock back the green flames he throws at her. His fire goes out when her circle reaches him. 2 OFF THE SEAT: he comes after the boy; lead him into her circle. 3 THE LAST BREATH: he drags all of it back in; she has to burn, and you keep everything off her until she lights the whole room.
+- DRAFT, the ending: he walks back to his seat on his own and sits. His fire goes blue, then the four bowls, one by one. He holds the flame out. She steps back, then goes and stands in front of him and looks at him, and takes it. He goes. The seat's empty.
+- Three openings at least; the ranger's help is capped. Fall and you start that part again; R does the same.
+- The stand-in card after the shrine is gone from the story.
