@@ -1,4 +1,4 @@
-# A·M·W content approval standard · v2.3 (24 Dec 2026; v2.2, v2.1 and v2.0 24 Dec, rebuilt on his ask. v1.4 backup: content-approval-standard-v1.4-backup-20261224.md)
+# A·M·W content approval standard · v2.4 (24 Dec 2026; v2.3, v2.2, v2.1 and v2.0 24 Dec, rebuilt on his ask. v1.4 backup: content-approval-standard-v1.4-backup-20261224.md)
 
 ## Essence
 **What it is:** the Copywriter's source of truth, for every word that goes public: pages, offers, emails, scripts, posts, captions, decks and covers.
@@ -71,7 +71,7 @@ Where it's strongest: scripts most, then carousel copy. Pages and emails use a f
 ## 6. Format notes
 
 ### Posters and carousels
-These come from the December LinkedIn posters (24 posters, 8 rounds).
+These come from the December poster rounds (24 posters, 8 rounds).
 
 The four beats, each one layer deeper:
 1. **Headline:** a claim or a tension, never a label.
@@ -96,7 +96,6 @@ Taste:
 - Real famous brands in their own words, never made-up examples.
 - Night world, one accent, one brightest point.
 - No text under 22px, and no eyebrow labels.
-- On LinkedIn, never about A·M·W itself: a lesson worth saving.
 
 Layout:
 - 1080x1350, 84px margins, headline at 92-259.
@@ -129,6 +128,7 @@ CHECK: would anyone say "that's very [source]"? Then go back to the question beh
 - When options are asked for, iterate from the line; don't reinvent it. Keep what he said works. Across the three options, vary each part (opening, wording, image, ending): one keeps a part and rewords another, the next does the reverse. That way every part gets tried and he can piece the best bits together. A part he's already ruled out never comes back. Each option must earn its place. (His RED FLAG and correction, 24 Dec.)
 
 ## Change log
+- v2.4 · 24 Dec 2026 · LinkedIn lines erased (his 24 Dec RED FLAG: "linkedin belongs to the gary vbee side of the content fountain").
 - v2.3 · 24 Dec 2026 · Voice check now names the deck pairs, tone world and lexicon words per line; notes on a line get discussed first, then one line (his two RED FLAGS 24 Dec 11:36pm).
 - v2.2 · 24 Dec 2026 · Options on a line: iterate from it, vary each part across the three, so every part gets tried (his RED FLAG 8:33pm + correction 8:42pm).
 - v2.1 · 24 Dec 2026 · Opens with its essence (his ask: every source of truth has one). Voice now points to the venture deck voice pages + Zeitgeist's lexicon instead of a cold read. The pull = his technique, a handful where they serve, strongest in scripts then carousels. Session lede example applied live (PR 199).
