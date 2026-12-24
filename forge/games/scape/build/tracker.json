@@ -1,5 +1,5 @@
 {
- "updated": "25 Dec 2:43am AEDT",
+ "updated": "25 Dec 3:20am AEDT",
  "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
  "now_steps": [
   [
@@ -102,6 +102,21 @@
    "Dungeons: Hearing's second mini-boss: the great choir, a singing cave whose pipes and candles light as each voice comes home",
    "v0.62",
    "place 7.5, fight 5, finish 5 before its fixes, potential 7.5 on the new scale; fixes not re-scored"
+  ],
+  [
+   "Cliff country eps 9-13, second lift: his shadow crosses the path before you see him, firefly arrows light the fight, the village goes dark to one fire",
+   "v0.63",
+   "potential 8, finish 6 (stricter scale), before its last fixes"
+  ],
+  [
+   "Port and ferry eps 20-21, second lift: a dawn sea with a flock that flies the view back to him, his raised lamp passed ahead rock to rock, the shore lifting theirs back",
+   "v0.64",
+   "potential 7.7, finish 6 (stricter scale), before its last fixes"
+  ],
+  [
+   "Dungeons: Smell's second mini-boss, the incense keeper; and the Ranger's moment in the mine: he hears the whole hollow, and at the end it answers",
+   "v0.65",
+   "keeper: place 8, fight 5.5, finish 6, potential 8; hollow mine: place 7.5, finish 6, potential 8 (new scale); fixes after both not re-scored"
   ]
  ],
  "next": [],

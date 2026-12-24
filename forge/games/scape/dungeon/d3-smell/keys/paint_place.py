@@ -277,39 +277,54 @@ def censer_over(p, rng, mask, d):
     for sx in (-1, 1): root(p, rng, [(400 + sx * 178, 44), (400 + sx * 156, 96), (400 + sx * 164, 134), (400 + sx * 142, 168), (400 + sx * 150, 200)], 7, 2, .2); root(p, rng, [(400 + sx * 70, 20), (400 + sx * 52, 50), (400 + sx * 60, 84), (400 + sx * 44, 112)], 4, 1, .3)
     fall(p, rng, 238, 60, 214, 8); fall(p, rng, 554, 60, 214, 8)
 censer.over = censer_over
-def pilgrims():     # someone kneeling with their back to you, both arms up, a bowl held over their head. Three of them, one worn down, one with ivy
-    im = np.zeros((44, 84, 4), np.uint8)
-    for v in range(3):
-        ox = v * 28; rr = np.random.default_rng(60 + v); lv = np.full((44, 28), -1.0)
+def pilgrims():     # someone kneeling with their back to you, sat on their heels, both arms up, a bowl held over a bowed head
+    im = np.zeros((44, 140, 4), np.uint8)              # 0 whole, 1 the arms gone and the bowl beside them, 2 under ivy, 3 a small one, 4 head right down
+    for v in range(5):
+        ox = v * 28; rr = np.random.default_rng(60 + v); lv = np.full((44, 28), -1.0); mt = np.zeros((44, 28), int); k = .7 if v == 3 else 1.0; Yb = 41
         for y in range(44):
             for x in range(28):
-                u = x - 13.5; best = None
-                def solid(cx, cy, rx, ry, tone=0):
-                    q = ((u - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
-                    return None if q > 1 else 3.6 - (u - cx) / rx * 1.5 - (y - cy) / ry * 1.3 + tone
-                if y >= 20:                                     # the cloak: shoulders out to a spread hem
-                    t = (y - 20) / 21; hw = 6 + 6.4 * t ** .8
-                    if abs(u) < hw and y < 41 + 1.5 * np.cos(u * .5): best = 4.0 - (u / hw + .3) * 1.7 - t * 1.0 + np.sin(u * 1.25 + t * 2.2 + v) * (.3 + t) * .95
-                for sg in (-1, 1):                              # sleeves, up past the head
-                    if 7 <= y < 24:
-                        c = sg * (6.2 + 1.6 * np.sin((y - 7) / 17 * 3.14)); w = 2.1 + (y - 7) * .05
-                        if abs(u - c) < w: best = 4.5 - (u - c) / w * 1.1 - (.9 if sg > 0 else 0)
-                h = solid(0, 17.5, 4.9, 6.2)                    # hood, bent forward
-                if h is not None: best = h + (.5 if y < 15 else 0) - (.9 if abs(u) < .6 and y > 16 else 0)
-                if 3 <= y < 9 and abs(u) < 8.5 - max(0, y - 5) * 1.5: best = 5.0 - u * .17 - (y - 3) * .55
-                if best is not None: lv[y, x] = best
-        if v == 1: lv[3:9, 21:26] = -1; lv[7:14, 20:25] = -1    # an arm gone from the elbow
+                u = (x - 13.5) / k; w = Yb - (Yb - y) / k; best = None; m = 0
+                def ov(cx, cy, rx, ry, tone=0.0, lx=1.4, ly=1.5):
+                    q = ((u - cx) / rx) ** 2 + ((w - cy) / ry) ** 2
+                    return None if q > 1 else 3.5 - (u - cx) / rx * lx - (w - cy) / ry * ly + tone
+                for sg in (-1, 1):                              # the soles of their feet
+                    f = ov(sg * 4.2, 40, 3.2, 2.4, .5); best = f if f is not None else best
+                f = ov(0, 34, 10.6, 6.4, -.1)                   # sat back on their heels
+                if f is not None: best = f + np.sin(u * 1.1 + w * .3) * .7
+                if 20 <= w < 33:                                # the back: wide shoulders, a waist, a cord round it
+                    t = (w - 20) / 13; hw = 8.3 - 2.6 * np.sin(t * 2.2)
+                    if abs(u) < hw: best = 4.3 - (u / hw + .3) * 1.7 - t * .8 + (-.9 if abs(u + .5 * np.sin(w * .5)) < .7 else 0) + np.sin(u * 1.4 + 1) * .3
+                    if abs(u) < hw and 30 <= w < 31.6: best = 5.2 - u * .15; m = 1
+                if v != 1:
+                    for sg in (-1, 1):                          # sleeves fallen back, thin arms, hands on the bowl
+                        if 8 <= w < 23:
+                            c = sg * (7.2 + 1.3 * np.sin((w - 8) / 15 * 3.0)); ww = 1.3 if w < 14 else 2.4
+                            if abs(u - c) < ww: best = (5.0 if w < 14 else 4.4) - (u - c) / ww * .9 - (.8 if sg > 0 else 0)
+                hy = 21 if v == 4 else 17.5
+                f = ov(0, hy, 4.4, 5.0, .4)                     # the hood, bowed
+                if f is not None and (v != 4 or w < 22): best = f - (.8 if w > hy + 3 else 0); m = 0
+                if v != 1:
+                    q = (u / 8.2) ** 2 + ((w - 5.2) / 2.3) ** 2
+                    if q <= 1: best, m = (0.2, 2) if q < .62 else (5.0 - u * .16, 1)
+                    elif 5 <= w < 10 and abs(u) < 8 - (w - 5) ** 1.35 * .62: best = 4.2 - u * .2 - (w - 5) * .4; m = 0
+                else:
+                    q = ((u - 9) / 4.6) ** 2 + ((w - 38.6) / 1.7) ** 2
+                    if q <= 1: best, m = (0.2, 2) if q < .5 else (5.0, 1)
+                    elif 38.6 < w < 42 and abs(u - 9) < 4.4 - (w - 38.6) * .8: best = 3.6 - (u - 9) * .3; m = 0
+                    for sg in (-1, 1):
+                        if 17 <= w < 23 and abs(u - sg * 7.6) < 2.1: best = 4.2 - sg * .6 + (.8 if w < 18 else 0)
+                if best is not None: lv[y, x] = best; mt[y, x] = m
         for y in range(44):
             for x in range(28):
                 l = lv[y, x]
                 if l < -.5:
-                    nb = [lv[j, i] for j, i in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)) if 0 <= j < 44 and 0 <= i < 28]
+                    nb = [lv[j_, i_] for j_, i_ in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)) if 0 <= j_ < 44 and 0 <= i_ < 28]
                     if max(nb) > -.5: im[y, ox + x] = (8, 14, 20, 255)
                     continue
-                gold = 3 <= y < 9 and l > 0 and abs(x - 13.5) < 9; pal = GOLD if gold and y in (3, 4) else STONE; im[y, ox + x, :3] = hx(pal[int(np.clip(l + BAY[y % 4, x % 4] * .8 - .4 + (.6 if gold else 0), 0, 6))]); im[y, ox + x, 3] = 255
-        for _ in range(60 + 40 * (v == 2)):
-            y, x = int(np.clip(rr.normal(34 if v != 2 else 26, 7), 9, 42)), int(np.clip(rr.normal(9 if v != 2 else 14, 5), 1, 26))
-            if lv[y, x] > -.5: im[y, ox + x, :3] = hx(['#26402a', '#33562e', '#4b7036', '#8fae52'][rr.integers(0, 4)])
+                c = '#0a1418' if mt[y, x] == 2 else (GOLD if mt[y, x] == 1 else STONE)[int(np.clip(l + BAY[y % 4, x % 4] * .7 - .35, 0, 6))]; im[y, ox + x, :3] = hx(c); im[y, ox + x, 3] = 255
+        for _ in range(170 if v == 2 else 26):
+            y, x = int(np.clip(rr.normal(27 if v == 2 else 37, 8 if v == 2 else 3), 10, 42)), int(np.clip(rr.normal(10 if v == 2 else 13, 4 if v == 2 else 7), 1, 26))
+            if lv[y, x] > -.5 and mt[y, x] == 0: im[y, ox + x, :3] = hx(['#26402a', '#33562e', '#4b7036', '#8fae52'][rr.integers(0, 4)])
     Image.fromarray(im).save(D + '/art/pilgrim.png')
 def pillar():     # one of the hall's columns: fluted, banded in gold, broken at the top, moss up one side
     im = np.zeros((104, 34, 4), np.uint8); rr = np.random.default_rng(3); q = Pen(im)
