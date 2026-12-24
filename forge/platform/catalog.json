@@ -424,6 +424,13 @@
           "size": 38286974,
           "sha256": "5cc3934d85a69f0beefe4d522bcdc6fe1ff146e0c5ac7d3aea4f0df97a96b553",
           "notes": "Act 1 demo v0.75: port and crossing. Rock lamps always held; dawn travels up the harbour; his lamp on the empty planks; the leaflet shadow leans up the sail (blind against v0.71: finish 7.8 from 7.4, potential 9.4 from 9.1, before its last fixes)"
+        },
+        {
+          "version": "0.76",
+          "path": "forge/platform/builds/scape/0.76/index.html",
+          "size": 38683290,
+          "sha256": "8ad69344824d2c69e96246220014c70fa7e5dad214f60f3956761a92749f3f32",
+          "notes": "Act 1 demo v0.76"
         }
       ],
       "release": "upcoming",
