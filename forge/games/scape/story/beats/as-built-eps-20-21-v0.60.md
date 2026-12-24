@@ -12,3 +12,11 @@ Everything here is DRAFT for Ashah unless it was already locked. No spoken line 
 - Sails stay solid; lamps behind them glow through.
 - The leaflet's two shapes on the sails are redrawn: somebody small keeping back, and the big thing with square eyes.
 - The ending is unchanged (one lamp stays, the boat sails out, "End of Act 1"); the boat now crosses the moon's road on its way.
+
+
+## Added in v0.64 (all DRAFT for Ashah, no line changed)
+- First sight of the sea: sunrise over a painted sea, a small sailboat, headlands breaking into rock stacks; a flock gets up and the view follows it back over the port to him.
+- Out through the rocks: holding Enter lifts the lamp, and the light is passed ahead one person at a time with a rising note. Steering by leaning is unchanged.
+- The egg: the Ranger steps away to give him room; the leaflet is a creased paper; the shapes on the sail have a ruler line between them.
+- The look back: Enter lifts his lamp over the rail and the shore lifts theirs, not together. They still go out one by one but one.
+- Boarding: the person above the gap holds the next crate out to it until the little one steps in.
