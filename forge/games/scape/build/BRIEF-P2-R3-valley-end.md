@@ -31,4 +31,4 @@
 - Name moments in reviews by what a person would see with the words hidden, and give fast events a picture every quarter second.
 - Run qa/look.js joins (day and night, both sides of every join) before the first review.
 
-15. CALIBRATION v2 (Ashah, 25 Dec 12:37am): place first; one fake object caps a scene at 5; ranch = proportion/texture benchmark; no flat ground; natural NPC-like staging; NPCs have their own look. Read the block at the top of CALIBRATION.md before building and before every review.
+15. CALIBRATION v2 (Ashah, 25 Dec 12:37am): place first; one fake object caps a scene at 5; ranch + Kindlewick (+ a little port) = proportion/texture benchmarks; no flat ground; natural NPC-like staging; NPCs have their own look. Read the block at the top of CALIBRATION.md before building and before every review.
