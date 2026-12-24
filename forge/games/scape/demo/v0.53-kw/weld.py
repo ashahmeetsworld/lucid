@@ -55,6 +55,7 @@ art = ','.join('%s:"%s"' % (f.stem, base64.b64encode(f.read_bytes()).decode()) f
 for f in sorted((D / 'art').glob('im7_*.png')):                                         # rooms under the town, painted again by under.py
     h, k = re.subn(r'"%s": "iVBOR[^"]+"' % f.stem[4:], lambda m: '"%s": "%s"' % (f.stem[4:], base64.b64encode(f.read_bytes()).decode()), h); assert k == 1, (f.stem, k)
 h, k = re.subn(r'hill51:"iVBOR[^"]+"', lambda m: 'hill51:"%s"' % base64.b64encode((D / 'art' / 'im51_hill51.png').read_bytes()).decode(), h); assert k == 1   # hill.py
+h, k = re.subn(r'gap51:"iVBOR[^"]+"', lambda m: 'gap51:"%s"' % base64.b64encode((D / 'art' / 'im51_gap51.png').read_bytes()).decode(), h); assert k == 1   # gapwall.py
 m = (D / 'kk1.js').read_text(encoding='utf-8'); assert m.count('/*ARTKK*/{}') == 1; m = m.replace('/*ARTKK*/{}', '{' + art + '}')
 h = h.replace(MARK, A + m + Z + MARK)
 tag = re.findall(r'demo v[\d.]+</div>', h); assert len(tag) == 1; h = h.replace(tag[0], f'demo v{ver}</div>'); pathlib.Path(out).write_text(h, encoding='utf-8'); print('ok', out, len(h))
