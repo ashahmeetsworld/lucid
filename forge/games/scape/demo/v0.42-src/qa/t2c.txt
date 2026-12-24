@@ -1,0 +1,3 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 18 · The house on Main Street'); await walk(4462,940,{r:8,max:15000}); await wait(1500); await shot('e1'); await T('x'); L(await use('[4562,992]','to look')); await S.film('e2_',{every:1500,max:52000,until:'s18_()===4&&!cut'}); await T('door');
+S.err();

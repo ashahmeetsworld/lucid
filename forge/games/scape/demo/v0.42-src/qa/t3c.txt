@@ -1,0 +1,3 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · The road underneath'); for (const x of [240,500,760]) { await walk(x,140,{r:8,max:15000}); await shot('j'+x); await drain(); } await walk(1000,140,{r:8,max:15000,until:'!!cut'}); await S.film('j2_',{every:1300,max:12000}); await T('lit'); await walk(1064,150,{r:4,max:9000,until:'scene==="hollow7"'}); await wait(1500); await shot('j3'); await T('to');
+S.err();

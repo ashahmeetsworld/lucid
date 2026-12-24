@@ -1,0 +1,17 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+const F=async(n,o)=>{await S.film('u_'+n+'_',{every:3000,read:300,max:90000,...o});};
+await S.jumpT('Ep 16 · Gone'); await walk(4100,1410,{r:8,max:50000,onConvo:'stop'}); await walk(3930,1552,{r:12,max:20000,onConvo:'stop'}); for(let i=0;i<8&&!(await E('r6().done16'));i++){await press('Enter',500); await F('16',{max:60000,until:'!!r6().done16&&!cut'});} await wait(3000); await T('ep17 from 16'); await shot('u_17');
+await walk(4470,1000,{r:10,max:60000}); await walk(4390,534,{r:5,max:60000}); await press('Enter',400); await F('old'); await T('old');
+for (const x of [4470,4552,4634]) { L(await use('['+x+',337]','to pull the ivy off')); await wait(800); await F('p'+x); await wait(600);} await T('panels');
+await walk(4392,280,{r:8,max:20000}); L(await use('[4720,82]','to look out')); await wait(1300); await hold('ArrowRight',5200); await F('star'); await T('star');
+L(await use('[4720,82]','to go')); L(await S.sml(300000)); await wait(9000); await F('out'); await wait(2000); await T('ep18 from 17'); await shot('u_18');
+await walk(4392,300,{r:8,max:30000}); await walk(4410,700,{r:8,max:30000,until:'s18_()>0'}); await F('kid'); await T('kid');
+L(await use('[4452,763]','to buy three buns')); await F('cart'); await T('cart');
+for(let i=0;i<4&&(await E('s18_()'))<3;i++){L(await use('(()=>{const w=W7();return [w.x-14,w.y+8]})()','to give her yours')); await wait(500); await F('of'+i,{until:'s18_()===3&&!cut'});} await T('half');
+await walk(4462,950,{r:8,max:30000}); L(await use('[4562,992]','to look')); await F('door'); await T('door');
+await walk(4440,1118,{r:10,max:30000}); await walk(4050,1118,{r:8,max:40000,until:'!!cut'}); await F('inn'); await T('ep19 from 18'); await shot('u_19');
+await walk(4330,1118,{r:8,max:30000}); await walk(4440,1112,{r:8,max:15000}); await walk(4453,1010,{r:8,max:15000}); L(await use('[4508,966]','to try it')); await F('hatch',{until:'s19_()===2&&!cut&&!convo'}); L(await use('[4508,966]','to go down')); await wait(1800); await T('cellar');
+L(await use('[354,126]','to try it')); await F('cask',{until:'s19_()===4&&!cut&&!convo'}); L(await use('[354,126]','to go through')); await wait(1800); await T('road');
+await walk(1000,140,{r:8,max:60000,until:'!!cut'}); await F('lit'); await walk(1064,150,{r:4,max:20000,until:'scene==="hollow7"'}); await wait(1500); await T('hollow'); await walk(268,186,{r:4,max:20000,until:'!!cut'}); await F('maker',{until:'s19_()===7&&!cut&&!convo'}); await T('maker');
+await walk(700,190,{r:4,max:30000,until:'!!cut'}); await F('sea'); await T('END');
+S.err(); L('time',S.T());

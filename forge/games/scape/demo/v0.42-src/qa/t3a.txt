@@ -1,0 +1,3 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 19 · The way under'); await walk(4330,1118,{r:8,max:15000}); await shot('h0'); await walk(4453,1010,{r:8,max:15000}); await walk(4500,966,{r:6,max:12000}); await shot('h1'); L(await use('[4508,966]','to try it')); await S.film('h2_',{every:1500,max:34000,until:'s19_()===2&&!cut&&!convo'}); await T('hatch'); L(await use('[4508,966]','to go down')); await wait(1500); await S.film('h3_',{every:1500,max:6000}); await T('down');
+S.err();

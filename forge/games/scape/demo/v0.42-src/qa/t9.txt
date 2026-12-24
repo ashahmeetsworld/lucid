@@ -1,0 +1,1 @@
+await S.jumpT('Ep 18 · No room'); L(await E('JSON.stringify(KWNT.posts.filter(p=>p[0]<4600&&p[1]>1000&&p[1]<1460))')); L(await E('JSON.stringify(kwntLights().slice(0,40))')); L(await E('JSON.stringify(X6t.pools)'));

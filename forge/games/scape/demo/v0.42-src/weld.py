@@ -10,6 +10,7 @@ def swap(a, b):
     global h
     assert h.count(a) == 1, (a[:90], h.count(a)); h = h.replace(a, b)
 swap("cottage: 'inside, a room for travellers'", "cottage: 'inside, a room for travellers', cellar7: 'a cellar in Kindlewick', road7: 'the old road, under Kindlewick', hollow7: 'the hollow, under Kindlewick'")
+swap("for (const s of STR25) if (!dn6(s)) hole(", "for (const s of STR25) if (!dn6(s) && !(has7() && (rr7().out || {})[kL6(4380, 1139)])) hole(")   # when they put the street out, the strings go too
 HOLD = "for (const e of INTERACT.wild) { const x = typeof e.x === 'function' ? e.x() : e.x, y = typeof e.y === 'function' ? e.y() : e.y; if (kwvIn(x, y)) pts.push([x, y]); }"
 assert h.count(HOLD) == 3; h = h.replace(HOLD, HOLD.replace('{ const x', '{ if (e.seven) continue; const x'))   # the town builder leaves gaps round old spots, not round ours
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'

@@ -1,0 +1,4 @@
+const T=async n=>L("T",n,await S.st0(),await E("JSON.stringify([s17_(),s18_(),s19_(),scene,!!cut,!!convo,X39.busy])"),errs.length);
+await S.jumpT('Ep 17 · Whose mark is it'); await walk(4390,534,{r:5,max:40000}); await press('Enter',400); await S.film('a3_',{every:2500,max:25000}); await T('told');
+for (const i of [0,1]) { L(await use('['+[4470,4552,4634][i]+',337]','to pull the ivy off')); await wait(3200); await shot('a5_'+i); await S.film('a6_'+i,{every:9000,max:9000}); await T('panel'+i); }
+S.err();
