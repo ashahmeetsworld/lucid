@@ -20,10 +20,10 @@ function row50(cx, y, hw, C, top) { cx = Math.round(cx); y = Math.round(y); R50(
 // the flame: lean -1..1, h px high, smoke
 function flame50(x, y, h, lean, smoke) { const f = Math.sin(anim * 9) * .5 + Math.sin(anim * 15.7) * .3; x = Math.round(x); y = Math.round(y);
   for (let j = 0; j < h; j++) { const u = j / h, w = Math.max(1, Math.round((1 - u) * (u < .25 ? 2 + u * 8 : 4.6))), dx = Math.round(lean * u * u * h * .55 + f * u * 1.4); q50.fillStyle = u > .8 ? '#ff9a3c' : '#ffc45a'; q50.fillRect(x - w + dx, y - j, w * 2, 1); if (u < .66 && w > 1) { q50.fillStyle = u < .12 ? '#7fa6d8' : '#fff3c4'; q50.fillRect(x - w + 1 + dx, y - j, w * 2 - 2, 1); } }
-  if (smoke) for (let i = 0; i < 7; i++) { const p = (anim * .55 + i / 7) % 1; q50.fillStyle = `rgba(70,62,70,${(.5 * (1 - p)).toFixed(2)})`; const s = 1 + Math.round(p * 3); q50.fillRect(Math.round(x + lean * h * .6 + Math.sin(p * 7 + i) * 4 * p + p * lean * 12), Math.round(y - h - p * 36), s, s); } }
+  if (smoke) for (let i = 0; i < 7; i++) { const p = (anim * .55 + i / 7) % 1; q50.fillStyle = `rgba(52,40,48,${(.85 * (1 - p)).toFixed(2)})`; const s = 1 + Math.round(p * 3); q50.fillRect(Math.round(x + lean * h * .6 + Math.sin(p * 7 + i) * 4 * p + p * lean * 12), Math.round(y - h - p * 36), s, s); } }
 // the lamp, 60 px tall: x = middle, y = the bottom of its foot. o: glass (false = lifted off), fl [h, lean, smoke], slant (the wick's cut), swing (bail)
 function lamp50(x, y, o) { const X = Math.round(x), Y = Math.round(y), G = o.glass !== false;
-  if (G) { q50.strokeStyle = INK50; q50.lineWidth = 3; q50.beginPath(); q50.arc(X + (o.sw || 0), Y - 46, 17, Math.PI * 1.04, Math.PI * 1.96); q50.stroke(); q50.strokeStyle = BRASS50[2]; q50.lineWidth = 1; q50.beginPath(); q50.arc(X + (o.sw || 0), Y - 46, 17, Math.PI * 1.04, Math.PI * 1.96); q50.stroke(); }
+  if (G) for (const pass of [3, 1]) for (let i = 0; i <= 60; i++) { const an = Math.PI * (1 + i / 60); R50(X + Math.cos(an) * 14.5 - (pass >> 1), Y - 46 + Math.sin(an) * 17 - (pass >> 1), pass, pass, pass > 1 ? INK50 : i < 34 ? BRASS50[3] : BRASS50[2]); }   // the handle, hinged on both posts
   R50(X - 15, Y, 30, 1, INK50); for (let j = 0; j < 3; j++) row50(X, Y - 1 - j, 14 - (j > 1 ? 1 : 0), TEAL50, j === 2);
   for (let j = 0; j < 12; j++) row50(X, Y - 4 - j, [10, 11, 12, 13, 13, 13, 13, 12, 12, 11, 9, 7][j], TEAL50);
   R50(X + 6, Y - 12, 5, 4, TEAL50[0]); R50(X + 7, Y - 13, 3, 1, TEAL50[1]); R50(X + 6, Y - 8, 5, 1, TEAL50[3]);                      // the dent
@@ -36,10 +36,20 @@ function lamp50(x, y, o) { const X = Math.round(x), Y = Math.round(y), G = o.gla
     const cy = Y - 46; for (let j = 0; j < 12; j++) row50(X, cy - j, [14, 13, 13, 11, 10, 9, 8, 6, 6, 6, 5, 3][j], TEAL50, j === 0); for (let i = -2; i <= 2; i++) R50(X + i * 3, cy - 5, 1, 2, o.fl ? '#ffc45a' : INK50); }
   if (o.fl) { const n = o.lit || .4; glow50(X, Y - 30, 26, 'rgba(255,214,130,A)', .38 * n + .1); glow50(X, Y - 28, 78, 'rgba(255,170,80,A)', .5 * n * (.95 + .05 * Math.sin(anim * 8))); } }
 // a hand from its sleeve: a rounded fist at (x, y), the arm running off toward (ax, ay)
-const SKIN50 = {boy: ['#a4613f', '#d08d62', '#eab488'], gran: ['#a8745c', '#d6a488', '#f0cbb0']}, SLV50 = {boy: ['#7c3418', '#b9562a', '#da7a3c'], gran: ['#54283c', '#84405a', '#aa5f78']};
-function arm50(who, x, y, ax, ay, o = {}) { const S = SKIN50[who], C = SLV50[who], L = Math.hypot(ax - x, ay - y), n = Math.ceil(L), ux = (ax - x) / L, uy = (ay - y) / L, cuff = o.cuff || 15; x = Math.round(x); y = Math.round(y);
-  for (const pass of [0, 1, 2]) for (let i = 4; i < n; i++) { const w = i < cuff ? 4 : i < cuff + 3 ? 8 : 7, X = Math.round(x + ux * i), Y = Math.round(y + uy * i), K = i < cuff ? S : C; if (pass === 0) R50(X - w - 1, Y - w - 1, w * 2 + 2, w * 2 + 2, INK50); else if (pass === 1) R50(X - w, Y - w, w * 2, w * 2, K[i >= cuff && i < cuff + 3 ? 0 : 1]); else if (i % 1 === 0) R50(X - w, Y - w, Math.max(2, w >> 1), 2, K[i >= cuff && i < cuff + 3 ? 1 : 2]); }
-  R50(x - 7, y - 5, 14, 11, INK50); R50(x - 6, y - 6, 12, 13, INK50); R50(x - 6, y - 5, 12, 11, S[1]); R50(x - 5, y - 5, 9, 2, S[2]); for (let i = 0; i < 3; i++) R50(x - 3 + i * 3, y - (o.flip ? 5 : 0), 1, 5, S[0]); R50(x - 6, y + 4, 12, 2, S[0]); if (o.thumb) { R50(x + o.thumb * 5 - 2, y - 2, 5, 4, INK50); R50(x + o.thumb * 5 - 1, y - 1, 3, 2, S[2]); } }
+const SKIN50 = {boy: {o: INK50, d: '#9a5838', m: '#cf8a5e', l: '#ecb68a'}, gran: {o: '#2a1a24', d: '#b08470', m: '#dcb49a', l: '#f6dcc4'}}, SLV50 = {boy: ['#7a3216', '#b45228', '#d8763a', '#94421e'], gran: ['#4e2438', '#7c3c56', '#a45a72', '#642e48']};
+const HAND50 = {   // each points left; the wrist is on the right. [picture, the point it holds with]
+  grip: [['....ooooooo.....', '..oollllmmmoo...', '.ollmollmmmmmo..', 'ollmoollmmmmmmoo', 'olmmollmmmmmmmmm', 'oddollmmmmmmmmmm', 'ollmollmmmmmmmmm', 'olmmolmmmmmmmmmd', 'oddollmmmmmmmmdd', 'olmmoommmmmmmddo', '.oddollllmmddoo.', '..ooolmmmdooo...', '.....oooo.......'], 3, 5],
+  flat: [['......ooooooooo.....', '...oooolllmmmmmoo...', '.oollllomllmmmmmmoo.', 'olllmmmmollmmmmmmmmm', 'ooooooommollmmmmmmmm', 'ollllmmmmommmmmmmmmm', 'oooooooommmmmmmmmmmd', '.olllmmmmommmmmmmmdd', '..oooooolllmmmmmddoo', '........ollmmdddoo..', '.........oooooo.....'], 0, 5],
+  open: [['..ooo...............', '.ollmoo...oooo......', '..oollmoooollmoo....', 'oo..oolmmllmmmmmoo..', 'ollooo.olmmmmmmmmmoo', 'oolllmoolmmmmmmmmmmm', '..ooollmmmmmmmmmmmmm', 'ooooooommmmmmmmmmmmm', 'olllmmmmmmmmmmmmmmdd', 'ooooooommmmmmmmmddoo', '....oolmmmmmmddoo...', '...ollmoommddoo.....', '...olmoo.ooo........', '....oo..............'], 0, 6]};
+// an arm: the hand holds at (x, y), the sleeve runs off toward (ax, ay). warm = the lamp's light on the near side of it
+function arm50(who, pose, x, y, ax, ay, warm = 0) { const S = SKIN50[who], C = SLV50[who], [P, hx, hy] = HAND50[pose], fl = ax < x ? -1 : 1, w = P[0].length; x = Math.round(x); y = Math.round(y);
+  const wx = x + fl * (w - hx + 1), wy = y - hy + 6, L = Math.hypot(ax - wx, ay - wy), n = Math.ceil(L), ux = (ax - wx) / L, uy = (ay - wy) / L, wd = i => 6 + Math.min(3, i * .06) + (who === 'gran' ? -1 : 0);
+  for (const pass of [0, 1, 2, 3]) for (let i = 0; i < n; i++) { const v = Math.round(wd(i)), X = Math.round(wx + ux * i), Y = Math.round(wy + uy * i), cuff = i < 4;
+    if (pass === 0) R50(X - 2, Y - v - 1, 4, v * 2 + 2, INK50); else if (pass === 1) { R50(X - 1, Y - v, 2, v * 2, cuff ? C[2] : C[1]); R50(X - 1, Y + v - Math.round(v * .7), 2, Math.round(v * .7), cuff ? C[1] : C[3]); R50(X - 1, Y + v - 2, 2, 2, C[0]); }
+    else if (pass === 2) { if (i === 4) R50(X, Y - v, 1, v * 2, C[0]); if (!cuff) R50(X, Y - v, 1, 2, C[2]); }
+    else { const f = i % 23; if (i > 8 && f < 6) R50(X, Y - v + 2 + f + (i % 2), 1, 2, C[i % 46 < 23 ? 0 : 3]); if (warm && i < 26) R50(X, Y - v, 1, 1, `rgba(255,214,140,${(warm * (1 - i / 26)).toFixed(2)})`); } }
+  for (let j = 0; j < P.length; j++) for (let i = 0; i < w; i++) { const c = P[j][i]; if (c === '.') continue; const X = fl > 0 ? x - hx + i : x + hx - i, Y = y - hy + j; R50(X, Y, 1, 1, S[c]); if (warm && c !== 'o' && i < 9) R50(X, Y, 1, 1, `rgba(255,206,120,${(warm * .7 * (1 - i / 9)).toFixed(2)})`); }
+  if (who === 'gran') { R50(x + fl * 13, y - 2, 1, 1, S.d); R50(x + fl * 15, y, 1, 1, S.d); } }
 function snips50(x, y, a, tilt = 0) { x = Math.round(x); y = Math.round(y); for (const ink of [1, 0]) for (const s of [-1, 1]) for (let i = -16; i < 26; i++) { const w = i > 20 ? 1 : i > 6 ? 2 : 3, yy = y + Math.round(s * Math.sin(a) * i - tilt * i) + (s < 0 ? -1 : 1); if (ink) R50(x - i - 1, yy - 1, 3, w + 2, INK50); else R50(x - i, yy, 1, w, i < 0 ? '#5a6270' : s < 0 ? '#dbe4e8' : '#8e9aa6'); } R50(x - 1, y - 1, 4, 4, INK50); R50(x, y, 2, 2, '#e6bd74'); }
 function frame50() { R50(0, 0, PW50, 2, INK50); R50(0, PH50 - 2, PW50, 2, INK50); R50(0, 0, 2, PH50, INK50); R50(PW50 - 2, 0, 2, PH50, INK50); R50(2, 2, PW50 - 4, 1, '#6a4630'); R50(2, 2, 1, PH50 - 4, '#6a4630'); }
 // boards: h = how dark the evening is. Drawn once per picture.
@@ -55,32 +65,32 @@ function panel50(k, fn) { g.fillStyle = `rgba(10,7,18,${(.66 * k).toFixed(3)})`;
 function wickDraw50() { const w = P50.wick, i = w.i, t = w.t; if (!BG50.top) BG50.top = boards50(26, ['#6e4426', '#9a6438', '#a56d3e', '#c08a52'], 77); q50.drawImage(BG50.top, 0, 0); glow50(30, 0, 150, 'rgba(255,236,170,A)', .28);
   const cx = 96, by = 118; q50.fillStyle = 'rgba(40,18,14,.4)'; q50.beginPath(); q50.ellipse(cx + 9, by, 27, 5, 0, 0, 7); q50.fill();
   const off = i === 1 || i === 2, cutAt = .95, cut = t > cutAt, second = i >= 2; let fl, slant;
-  if (i <= 0) { fl = [11, .9, true]; slant = 1; } else if (i === 1) { slant = cut ? 1 : 1.5; fl = cut ? t > 1.5 ? [12, 1, true] : null : null; } else if (i === 2) { slant = cut ? 0 : 1; fl = cut && t > 1.5 ? [Math.round(10 + 9 * e50((t - 1.5) / .8)), 0, false] : null; } else { slant = 0; fl = [19, 0, false]; }
-  lamp50(cx, by, {glass: !off, fl, slant, lit: i >= 3 || (i === 2 && t > 1.8) ? .75 : .3});
+  if (i <= 0) { fl = [11, .9, true]; slant = 1; } else if (i === 1) { slant = cut ? 1 : 1.5; fl = cut ? t > 2.2 ? [Math.round(4 + 8 * e50((t - 2.2) / .5)), 1, true] : null : null; } else if (i === 2) { slant = cut ? 0 : 1; fl = cut && t > 2.2 ? [Math.round(4 + 15 * e50((t - 2.2) / .8)), 0, false] : null; } else { slant = 0; fl = [19, 0, false]; }
+  lamp50(cx, by, {glass: !off, fl, slant, lit: i >= 3 || (i === 2 && t > 2.6) ? .75 : .3});
   if (off) { const X = 168, Y = by; q50.fillStyle = 'rgba(40,18,14,.35)'; q50.beginPath(); q50.ellipse(X + 4, Y, 16, 3, 0, 0, 7); q50.fill(); for (let j = 0; j < 25; j++) { const v = [8, 9, 10, 11, 12, 12, 12, 12, 12, 12, 12, 11, 11, 11, 10, 10, 9, 9, 8, 8, 8, 7, 7, 7, 7][j]; q50.fillStyle = 'rgba(224,238,226,.26)'; q50.fillRect(X - v, Y - 1 - j, v * 2, 1); R50(X - v - 1, Y - 1 - j, 1, 1, INK50); R50(X + v, Y - 1 - j, 1, 1, INK50); } R50(X - 9, Y - 18, 2, 11, 'rgba(255,255,244,.8)'); R50(X - 7, Y - 26, 14, 1, '#dfeee4'); }   // the glass, stood to one side
-  arm50('gran', cx - 19, by - 8, -14, by + 12, {thumb: 1, cuff: 18});
-  if (off) { const inn = e50(t / .7) * (1 - e50((t - 1.25) / .5)), sx = cx + 22 + (1 - inn) * 74, sy = by - 27 + (1 - inn) * 14 - (second ? 0 : 7 * inn), a = .34 * (1 - e50((t - .78) / .16)) + .04, tl = second ? 0 : -.36 * inn; snips50(sx, sy, a, tl); arm50('boy', sx + 20, sy + 2 + Math.round(tl * 18), PW50 + 26, sy + 36, {thumb: -1});
+  arm50('gran', 'flat', cx - 14, by - 8, -30, by + 14, fl ? .5 : 0);
+  if (off) { const inn = e50(t / .7) * (1 - e50((t - 1.3) / .6)), sx = cx + 22 + (1 - inn) * 150, sy = by - 27 + (1 - inn) * 18 - (second ? 0 : 7 * inn), a = .34 * (1 - e50((t - .78) / .16)) + .04, tl = second ? 0 : -.36 * inn; snips50(sx, sy, a, tl); arm50('boy', 'grip', sx + 16, sy + 1 + Math.round(-tl * -16), PW50 + 40 + (1 - inn) * 150, sy + 40);
     if (cut && t < 1.9) { const d = t - cutAt; for (const [vx, vy] of [[16, -20], [24, -8], [9, -26]]) R50(cx + 3 + vx * d, by - 28 + vy * d + 120 * d * d, 2, 1, '#4a3424'); }
-    if (cut && !w['s' + i]) { w['s' + i] = 1; v17Audio('snip'); } if (t > 1.5 && !w['f' + i]) { w['f' + i] = 1; v17Audio('wick'); } }
-  if (i >= 3) arm50('boy', cx + 21, by - 9, PW50 + 20, by + 8, {thumb: -1}); }
+    if (cut && !w['s' + i]) { w['s' + i] = 1; v17Audio('snip'); } if (t > 2.2 && !w['f' + i]) { w['f' + i] = 1; v17Audio('wick'); } }
+  if (i >= 3) arm50('boy', 'flat', cx + 14, by - 9, PW50 + 30, by + 10, .6); }
 
 // ---- the empty hook: he lifts the lamp to it, and can't. It goes down on the boards, still lit --------------------------------------
 function downDraw50() { const t = P50.down.t; if (!BG50.wall) { const c = BG50.wall = boards50(22, ['#3a1e24', '#5c3232', '#663a36', '#7c4a40'], 4242), k = c.getContext('2d');
-    k.fillStyle = 'rgba(255,200,150,.10)'; k.fillRect(66, 26, 30, 46); k.fillRect(72, 18, 18, 8); k.fillRect(62, 68, 38, 8);                                   // where it has always hung, the wall is paler
+    for (let y = 26; y < 88; y++) { const u = y < 38 ? 5 + (y - 26) * .8 : y < 70 ? 14 : y < 76 ? 9 : 14; k.fillStyle = 'rgba(255,196,150,.07)'; k.fillRect(Math.round(91 - u), y, Math.round(u * 2), 1); k.fillRect(Math.round(91 - u + 2), y, Math.round(u * 2 - 4), 1); }   // where it has always hung, the wall is a little paler
     k.fillStyle = '#2a161c'; k.fillRect(0, 112, PW50, 2); for (let x = 0; x < PW50; x += 1) { k.fillStyle = (x + 9) % 38 === 0 ? '#3a1e20' : x % 38 < 30 ? '#80503c' : '#764838'; k.fillRect(x, 114, 1, 20); } k.fillStyle = '#a06a4c'; k.fillRect(0, 114, PW50, 1); }
   q50.drawImage(BG50.wall, 0, 0);
-  const up = e50((t - .7) / 1.7), dn = e50((t - 4.1) / 2.1), hx = 80, floor = 125, hang = 88;
-  const lx = (hx + 44) + (-29) * up + 33 * dn + (t > 2.4 && t < 4.1 ? Math.sin(t * 5) * .7 : 0), ly = (floor + 92) - (floor + 92 - hang) * up + (floor - hang) * dn, set = t > 6.2;
-  R50(hx - 3, 10, 7, 11, INK50); R50(hx - 2, 11, 5, 9, '#5a5562'); R50(hx - 2, 11, 1, 9, '#8a8492'); q50.fillStyle = INK50; for (const [a, b, w, h] of [[-1, 18, 4, 10], [-1, 26, 13, 4], [9, 20, 4, 9]]) q50.fillRect(hx + a, b, w, h); const near = Math.max(0, up - dn); for (const [a, b, w, h] of [[0, 19, 2, 8], [0, 27, 11, 2], [10, 21, 2, 7]]) R50(hx + a, b, w, h, near > .5 ? '#e0a868' : '#8a8492');   // the hook
+  const up = e50((t - .7) / 1.7), dn = e50((t - 5) / 2.1), sag = e50((t - 3.5) / 1.1), hx = 80, floor = 125, hang = 81, set = t > 7.1, shk = t > 2.5 && t < 4.9;
+  const lx = 91 + 42 * (1 - up) + 33 * dn + (shk ? Math.round(Math.sin(t * 23) * .8) : 0), ly = hang + (floor + 12) * (1 - up) + 6 * sag + (floor - hang - 6) * dn, near = Math.max(0, up - dn);
+  const HK = [[-1, 20, 3, 8], [0, 26, 4, 3], [2, 28, 8, 3], [8, 26, 4, 3], [10, 19, 3, 8]]; R50(hx - 4, 7, 9, 15, INK50); R50(hx - 3, 8, 7, 13, '#4e4a58'); R50(hx - 3, 8, 7, 1, '#8a8492'); R50(hx, 10, 1, 1, INK50); R50(hx, 18, 1, 1, INK50); for (const [a, b, w, h] of HK) R50(hx + a - 1, b - 1, w + 2, h + 2, INK50); for (const [a, b, w, h] of HK) R50(hx + a, b, w, h, near > .5 ? '#c88a52' : '#7a7484'); R50(hx + 10, 19, 1, 7, near > .5 ? '#ffdc9c' : '#a49eac'); R50(hx + 3, 28, 6, 1, near > .5 ? '#ffdc9c' : '#a49eac');   // one iron J on a plate
   q50.fillStyle = `rgba(16,8,26,${.52 - .10 * up})`; q50.fillRect(0, 0, PW50, PH50);                                                                  // dusk; the lamp is the only light in it
   if (dn > .02) { q50.fillStyle = `rgba(20,8,14,${(.45 * dn).toFixed(2)})`; q50.beginPath(); q50.ellipse(lx + 2, floor + 1, 22, 3, 0, 0, 7); q50.fill(); }
   lamp50(lx, ly, {fl: [S17().wick ? 18 : 13, 0, false], lit: .95, sw: 0});
-  const away = e50((t - 7) / 1.3); if (away < 1) arm50('boy', lx + away * 60 + (set ? 1 : 0), ly - 64 + away * 34, PW50 + 30, Math.min(PH50 + 60, ly + 30) + away * 30, {flip: true, cuff: 17}); }
-function down50(done) { const s = S17(); s.down50 = true; hero.moving = false; hero.dir = 3; P50.down = {t: 0, k: 0}; sayT = 0; SAY27.hold = false; sayEl.classList.remove('on');
-  const D = P50.down; runCut([{at: 0, dur: 9.7, during: (k, dt) => { D.t += dt; D.k = e50(D.t / .7) * (1 - e50((D.t - 9) / .7)); }}, {at: 6.2, fn: () => v17Audio('lampdown')}, {at: 9.75, fn: () => { P50.down = null; lamp1Set('step'); saveGame('lampdown'); done && done(); }}]); }
+  const away = e50((t - 7.7) / 1.3); if (away < 1) arm50('boy', t > 7.6 ? 'open' : 'grip', lx + 12 + away * 74, ly - 56 + away * 26, PW50 + 40 + away * 60, Math.min(PH50 + 40, ly + 6) + away * 20, .8 * (1 - away)); }
+function down50(done) { const s = S17(); s.down50 = true; hero.moving = false; hero.dir = 1; P50.down = {t: 0, k: 0}; sayT = 0; SAY27.hold = false; sayEl.classList.remove('on');
+  const D = P50.down; runCut([{at: 0, dur: 10.9, during: (k, dt) => { D.t += dt; D.k = e50(D.t / .7) * (1 - e50((D.t - 10) / .8)); }}, {at: 2.45, fn: () => v17Audio('lamp')}, {at: 7.1, fn: () => v17Audio('lampdown')}, {at: 10.95, fn: () => { P50.down = null; lamp1Set('step'); }}, {at: 12.2, fn: () => { saveGame('lampdown'); done && done(); }}]); }
 { const t0 = tryDoor; tryDoor = function (d) { const S = story; if (scene === 'out' && d.to === 'house' && S.dogGone && !S.called && !S17().down50 && lamp1St() === 'hand' && !cut && !convo && !pending) return down50(() => t0(d)); return t0.apply(this, arguments); }; }
 // it stays lit on the boards all night, and it's still burning, small, in the morning
-{ const oi0 = v17OutItems; v17OutItems = function (out, a, b, t) { oi0(out, a, b, t); const [x, y] = LAMP1.step, st = lamp1St() === 'step', n = lamp1N();
+{ const oi0 = v17OutItems; v17OutItems = function (out, a, b, t) { oi0(out, a, b, t); const [x, y] = LAMP1.step, st = lamp1St() === 'step' || (P50.down && P50.down.t > 7.1), n = lamp1N();
     if (st) out.push({x, y: y + .2, hw: 14, hh: 14, d: () => { if (!story.called) { g.fillStyle = 'rgba(20,14,40,.3)'; g.fillRect(x - 3, y - 1, 9, 2); lamp1Px(LAMP1_PX, x - 4, y - 10, Math.max(n, .6)); } const f = .93 + .07 * Math.sin(anim * 7.3); glow(x, y - 5, story.called ? 12 : 26, 'rgba(255,186,90,A)', (story.called ? .32 : .55) * f); }});
     if (P50.glim) out.push({x: hero.x, y: Math.round(cam.y) + H + 400, hw: 900, hh: 900, d: glimDraw50}); }; }
 
@@ -95,15 +105,19 @@ glimStep = function (dt) { if (scene !== 'out' || !story.jamDone || story.glimme
       say2([['boy', 'Out past the windmill: a light, violet, like a struck match in the trees.'], ['boy', 'Then nothing. Just the windmill ticking over.'],
         ['gran', 'Supper, love! And bring that dog in off the cold.']], () => { G_.back = true; dogToFire(); say('He goes straight to the fire pit and flops down by the warm stones.', 3.4); }); }}]); };
 function glimLive50(dt) { const G_ = P50.glim; if (!G_) return; if (scene !== 'out') { P50.glim = null; return; }
+  if (G_.f > 0 && G_.out < 1) { hero.dir = hero.x > glim.x + 10 ? 2 : 3; if (dogC.on) { G_.dog = G_.dog || [dogC.x, dogC.y]; [dogC.x, dogC.y] = G_.dog; dogC.face = dogC.wantF = dogC.x > glim.x ? -1 : 1; dogC.moving = false; } }
   if (G_.f > 0) G_.f += dt; const i = convo ? convo.i : -1; if (G_.f > 0 && (i >= 1 || G_.back)) G_.out = Math.min(1, G_.out + dt * 1.8);
   if ((i >= 2 || G_.back) && !cut) { G_.pan = Math.max(0, G_.pan - dt / 1.1); if (G_.pan <= 0 && G_.back) P50.glim = null; } }
-function glimDraw50() { const G_ = P50.glim, f = G_.f; if (!f) return; const x = glim.x, y = glim.y - 2, o = 1 - G_.out, fl = f < .16 ? f / .16 : f < .7 ? 1 - .45 * (f - .16) / .54 : .55 + .13 * Math.sin(f * 11) * Math.sin(f * 4.7), k = fl * o, X = Math.round(cam.x), Y = Math.round(cam.y);
+function glimDraw50() { const G_ = P50.glim, f = G_.f; if (!f) return; const x = glim.x, y = glim.y - 2, o = 1 - G_.out, fl = f < .14 ? f / .14 : f < .8 ? 1 - .3 * (f - .14) / .66 : .42 + .28 * Math.exp(-(f - .8) / 2.6) + .07 * Math.sin(f * 11) * Math.sin(f * 4.7), k = fl * o, X = Math.round(cam.x), Y = Math.round(cam.y);
   const dk = Math.min(1, f / .5) * o; if (dk > .01) { const r = g.createRadialGradient(x, y, 24, x, y, 260); r.addColorStop(0, 'rgba(12,6,30,0)'); r.addColorStop(1, `rgba(12,6,30,${(.6 * dk).toFixed(3)})`); g.fillStyle = r; g.fillRect(X - 4, Y - 4, W + 8, H + 8); }
   if (k <= .01) return; for (const [R, c, al] of [[92, '122,58,232', .5], [44, '150,82,255', .5]]) { const q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, `rgba(${c},${(al * k).toFixed(3)})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - R, y - R, R * 2, R * 2); } glow(x, y, 26, 'rgba(178,112,255,A)', .5 * k); glow(x, y, 9, 'rgba(236,206,255,A)', .8 * k);
-  const h = Math.round(9 + 9 * k + Math.sin(f * 17)); for (let j = 0; j < h; j++) { const u = j / h, w = u < .15 ? 2 : u < .4 ? 4 : u < .65 ? 3 : u < .85 ? 1 : 0, dx = Math.round(Math.sin(f * 9 + u * 3) * u * 1.6); g.fillStyle = '#9a58f4'; g.fillRect(x - (w >> 1) - 1 + dx, y + 5 - j, w + 3, 1); if (u < .8) { g.fillStyle = u < .5 ? '#fdf4ff' : '#dcb4ff'; g.fillRect(x - (w >> 1) + dx, y + 5 - j, w + 1, 1); } }
+  glow(x, y, 34, 'rgba(236,214,255,A)', f < .8 ? k * k * .7 : 0); const h = Math.round(4 + 15 * k + Math.sin(f * 17)); for (let j = 0; j < h; j++) { const u = j / h, w = u < .15 ? 2 : u < .4 ? 4 : u < .65 ? 3 : u < .85 ? 1 : 0, dx = Math.round(Math.sin(f * 9 + u * 3) * u * 1.6); g.fillStyle = '#9a58f4'; g.fillRect(x - (w >> 1) - 1 + dx, y + 5 - j, w + 3, 1); if (u < .8) { g.fillStyle = u < .5 ? '#fdf4ff' : '#dcb4ff'; g.fillRect(x - (w >> 1) + dx, y + 5 - j, w + 1, 1); } }
+  { const [a, b, t] = mixAt(hour); for (let j = 0; j < 9; j++) { const v = [3, 5, 7, 8, 9, 9, 9, 8, 7][j], yy = y + 1 + j; layer(img.out[LOOK].bg, a, b, t, I => g.drawImage(I, x - v, yy, v * 2, 1, x - v, yy, v * 2, 1)); } g.fillStyle = `rgba(158,96,250,${Math.min(.75, .95 * k).toFixed(2)})`; for (let j = 0; j < 9; j++) { const v = [3, 5, 7, 8, 9, 9, 9, 8, 7][j]; g.fillRect(x - v, y + 1 + j, v * 2, 1); } g.fillStyle = `rgba(226,190,255,${(.8 * k).toFixed(2)})`; g.fillRect(x - 3, y + 1, 6, 1); g.fillRect(x - 5, y + 2, 2, 1); g.fillRect(x + 3, y + 2, 2, 1); }   // it's behind the leaves
   for (let i = 0; i < 9; i++) { const p = (f * .8 + i * .37) % 1; g.fillStyle = `rgba(214,170,255,${((1 - p) * k).toFixed(2)})`; g.fillRect(Math.round(x + Math.sin(i * 2.4 + p * 3) * (5 + p * 17)), Math.round(y - p * 30), 1, i % 3 ? 1 : 2); } }
 { const c0 = camT; camT = function () { const q = c0(), G_ = P50.glim; if (!G_ || scene !== 'out' || !(G_.pan > 0)) return q; const e = e50(G_.pan), s = SCENES.out, c = (v, a) => Math.max(0, Math.min(Math.max(0, a), v)), T = [c(glim.x - W * .5, s.w - W), c(glim.y - H * .45, s.h - H)]; return [Math.round(q[0] + (T[0] - q[0]) * e), Math.round(q[1] + (T[1] - q[1]) * e)]; }; }
 
+// the clock and the goal line step aside while a picture's up
+{ const el = document.createElement('style'); el.textContent = ['clockbox', 'fsbtn', 'quest', 'helpbtn', 'dials', 'saved', 'coins', 'kc'].map(k => 'body.pic50 #' + k).join(',') + '{visibility:hidden!important}'; document.head.appendChild(el); }
 // ---- words go along the bottom while there's a picture up; the wick follows the talk -----------------------------------------------------
 { const p0 = placeTalk; placeTalk = function (cx, cy) { if (scene === 'out' && (P50.wick || P50.down)) { g.save(); g.setTransform(1, 0, 0, 1, -Math.round(cam.x), -Math.round(cam.y)); if (P50.wick) panel50(P50.wick.k, wickDraw50); if (P50.down) panel50(P50.down.k, downDraw50); g.restore(); }   // over everything in the yard
     p0(cx, cy); if (!talk.on || !(P50.wick || (P50.glim && P50.glim.pan > .5))) return; const r = cv.getBoundingClientRect(), bh = talkEl.offsetHeight; talkEl.style.left = Math.round(r.left + r.width / 2 - talkEl.offsetWidth / 2) + 'px'; talkEl.style.top = Math.round(r.bottom - bh - r.height * .05) + 'px'; talkEl.classList.add('notail'); talkEl.classList.remove('below'); }; }
@@ -111,7 +125,7 @@ function glimDraw50() { const G_ = P50.glim, f = G_.f; if (!f) return; const x =
 function wickLive50(dt) { const w = P50.wick; if (!w) return; const on = !!convo && scene === 'out'; if (on && convo.i !== w.i) { w.i = Math.max(0, convo.i); w.t = 0; } w.t += dt; w.k = Math.max(0, Math.min(1, w.k + (on ? dt * 2.4 : -dt * 2.4))); if (!on && w.k <= 0) P50.wick = null; }
 
 // ---- every frame: held lines, the afternoon at the bus ---------------------------------------------------------------------------------------
-{ const a0 = story13After; story13After = function (dt) { a0(dt); glimLive50(dt); wickLive50(dt); line50(dt); bus50(dt); }; }
+{ const a0 = story13After; story13After = function (dt) { a0(dt); glimLive50(dt); wickLive50(dt); line50(dt); bus50(dt); document.body.classList.toggle('pic50', !!(P50.wick || P50.down || (P50.glim && P50.glim.f > 0 && !P50.glim.back))); }; }
 function line50(dt) { const L = P50.line; if (!SAY27.hold || !sayEl.classList.contains('on')) { P50.line = null; return; } const tx = sayEl.textContent;
   if (!L || L.tx !== tx) { P50.line = {tx, sc: scene, x: hero.x, y: hero.y, t: 0, far: 0}; return; } L.t += dt; if (scene !== L.sc) { L.sc = scene; L.x = hero.x; L.y = hero.y; L.far = Math.max(L.far, L.t > 2 ? .01 : 0); }
   if (L.far > 0) L.far += dt; else if (Math.hypot(hero.x - L.x, hero.y - L.y) > 130 && L.t > 4) L.far = .01;
@@ -125,8 +139,8 @@ function bus50(dt) { const S = story; if (S.day !== 1 || !S.jamDone || S.glimmer
 
 // ---- he rolls: on his back, legs going, side to side ---------------------------------------------------------------------------------------------
 { const d0 = drawDogC; drawDogC = function (a, b, t, x, y, frame, flip) { if (!(D3C.rollT >= .35 && scene === 'wild' && !dogC.dead && !CARRY.on && Math.hypot(x - dogC.x, y - dogC.y) < 6)) return d0.apply(this, arguments);
-    g.fillStyle = 'rgba(20,14,40,.3)'; g.beginPath(); g.ellipse(Math.round(x), Math.round(y) + 1, 9, 2.4, 0, 0, 7); g.fill(); const w = Math.sin(D3C.rollT * 8); g.save(); g.translate(Math.round(x + w * 2), Math.round(y) - 14); g.scale(w > 0 ? 1 : -1, -1); if (Math.abs(w) > .8) g.rotate(.12);
-    layer(DOGIMG, a, b, t, I => g.drawImage(I, (Math.floor(D3C.rollT * 9) % 2 ? 3 : 4) * 22, 0, 22, 19, -11, -17, 22, 19)); g.restore(); }; }
+    g.fillStyle = 'rgba(20,14,40,.3)'; g.beginPath(); g.ellipse(Math.round(x), Math.round(y) + 1, 9, 2.4, 0, 0, 7); g.fill(); const w = Math.sin(D3C.rollT * 8); g.save(); g.translate(Math.round(x + w * 2), Math.round(y) - 7); g.scale(w > 0 ? 1 : -1, -1); if (Math.abs(w) > .8) g.rotate(.12);
+    layer(DOGIMG, a, b, t, I => g.drawImage(I, (Math.floor(D3C.rollT * 9) % 2 ? 1 : 2) * 22, 0, 22, 19, -11, -17, 22, 19)); g.fillStyle = a === 'night' ? '#5a6490' : '#efe2cb'; g.fillRect(-5, -7, 8, 2); g.fillRect(-4, -5, 6, 1); g.restore(); }; }
 
 // ---- the ranch from the road above: whole trees along its top edge ----------------------------------------------------------------------------------
 // (the yard's picture stops at its top edge, and so did the trees standing on it: their crowns carry on up, cut from the same trees)
@@ -137,4 +151,9 @@ function crowns50() { for (const m of STATES) { const I = img.out[LOOK].bg[m]; i
     CROWN50[m] = c; } return true; }
 { const w0 = wlLiveItems; wlLiveItems = function (items, a, b, t, n) { const r = w0.apply(this, arguments); if (scene === 'wild' && Math.abs(hero.x - WR.x - 240) < 520 && Math.abs(hero.y - WR.y) < 240 && (CROWN50.day || crowns50()))
       items.push({x: WR.x + 240, y: WR.y + 34, hw: 260, hh: 60, d: () => layer(CROWN50, a, b, t, I => g.drawImage(I, WR.x, WR.y - 22))}); return r; }; }
+
+// ---- the road to the stones (day 2, the chase): a cliff ran straight across it and left a slot six pixels high to squeeze through. The road goes through it now --
+const ROAD50 = [2214, 2872, 2262, 2904];
+{ const c0 = c21At; c21At = function (x, y) { if (x >= ROAD50[0] && x < ROAD50[2] && y >= ROAD50[1] && y < ROAD50[3]) return null; return c0(x, y); }; }
+{ const a0 = v15AfterGen; v15AfterGen = function () { for (const [k, x, y, f] of [['bush_wood_1', 2236, 2875, 0], ['bush_wood_2', 2247, 2878, 1], ['bush_wood_0', 2239, 2917, 1]]) wlAdd(k, x, y, {f, tag: 'bush'}); return a0.apply(this, arguments); }; }   // growth over the broken ends
 window.__kp1 = {P50, down50, ev: s => eval(s)};
