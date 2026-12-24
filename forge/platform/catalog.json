@@ -179,6 +179,13 @@
           "size": 27020525,
           "sha256": "8255f64aef5d20200c8b3eb66a6999ba4d3c20de54d0b92866dd6d27996c47a9",
           "notes": "Act 1 pass 1, round 5: episodes 12 The spill and 13 The mine, into the first mine room and out at Kindlewick. Reviewer finish 6.5, potential 8.5."
+        },
+        {
+          "version": "0.41",
+          "path": "forge/platform/builds/scape/0.41/index.html",
+          "size": 27118207,
+          "sha256": "ca8fc745f3a80d18b16a10a9a227ac785a7a32695e21d9353c9c8f45e9781770",
+          "notes": "Act 1 round 6: Kindlewick, episodes 14 to 16 (the glow, the wind, festival night). Reviewer finish 5.5, potential 8.5."
         }
       ],
       "release": "upcoming"
