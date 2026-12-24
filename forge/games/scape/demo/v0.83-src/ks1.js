@@ -19,6 +19,7 @@ function ray83() { const s = SCENES.out, [c, k] = cv83(s.w, s.h), x = glim.x, y 
 // the dusk comes down with the light, and once the light is gone it stays: the warm house is what's left, until he goes in to bed
 const even83 = () => scene === 'out' && story.day === 1 && ((P50.glim && P50.glim.f > 0) || !!story.glimmer);
 glimDraw50 = () => {};
+{ const gs0 = glimStep; glimStep = function (dt) { if (scene === 'out' && !P50.glim && glim.t < 0 && hero.x < 114) return; return gs0(dt); }; }   // coming home by the west gate he is well into the yard first, so the boy and the light share the picture
 { const oi0 = v17OutItems; v17OutItems = function (out, a, b, t) { oi0(out, a, b, t); const now = performance.now() / 1000, dt = Math.min(.1, now - (KS83.t || now)), on = even83(), to = !on ? 0 : P50.glim ? 1 : .72; if (KS83.t === undefined || now - KS83.t > .5) KS83.dk = on && !P50.glim ? to : 0; KS83.t = now;
     KS83.dk += Math.sign(to - KS83.dk) * Math.min(Math.abs(to - KS83.dk), dt * (to > KS83.dk ? .9 : .12)); if (KS83.dk > .01) out.push({x: hero.x, y: Math.round(cam.y) + H + 400, hw: 900, hh: 900, d: dusk83}); }; }
 { const dusk = function () { const G_ = P50.glim || {f: 0, out: 1}, f = G_.f, o = 1 - G_.out, x = glim.x, y = glim.y - 2, X = Math.round(cam.x), Y = Math.round(cam.y), dk = e50(KS83.dk);
@@ -36,4 +37,4 @@ glimDraw50 = () => {};
       for (let i = 0; i < 26; i++) { const p = (f * (.1 + (i % 5) * .02) + i * .371) % 1, a = i * 2.4, d = 14 + (i * 37 % 100) * 1.2 * (.4 + p), mx = Math.round(x + Math.cos(a) * d + Math.sin(f * .9 + i) * 3), my = Math.round(y + Math.sin(a) * d * .5 - p * 26); g.fillStyle = `rgba(222,186,255,${(Math.sin(p * Math.PI) * Math.min(1, k * 1.3) * (1 - d / 190)).toFixed(2)})`; g.fillRect(mx, my, 1, 1); } } }; var dusk83 = dusk; }
 // the picture holds both of them: the small boy at the gate and the light past the windmill
 { const c0 = camT; camT = function () { const G_ = P50.glim; if (!G_ || scene !== 'out' || !(G_.pan > 0)) return c0(); const sw = SCENES.out.w - W, sh = SCENES.out.h - H, hx = glim.x, hy = glim.y; const q = c0(), e = e50(G_.pan), c = (v, a) => Math.max(0, Math.min(Math.max(0, a), v));
-    const ox = c(hx - W * .5, sw), oy = c(hy - H * .45, sh), nx = Math.min(ox, Math.max(hx - W + 26, hero.x - 16)), ny = Math.max(oy, Math.min(hy - 40, hero.y - H + 16)); return [Math.round(q[0] + (c(nx, sw) - ox) * e), Math.round(q[1] + (c(ny, sh) - oy) * e)]; }; }
+    const ox = c(hx - W * .5, sw), oy = c(hy - H * .45, sh), nx = Math.min(ox, Math.max(hx - W + 15, hero.x - 26)), ny = Math.max(oy, Math.min(hy - 40, hero.y - H + 16)); return [Math.round(q[0] + (c(nx, sw) - ox) * e), Math.round(q[1] + (c(ny, sh) - oy) * e)]; }; }
