@@ -20,3 +20,12 @@ Everything here is DRAFT for Ashah unless it was already locked. No spoken line 
 - The egg: the Ranger steps away to give him room; the leaflet is a creased paper; the shapes on the sail have a ruler line between them.
 - The look back: Enter lifts his lamp over the rail and the shore lifts theirs, not together. They still go out one by one but one.
 - Boarding: the person above the gap holds the next crate out to it until the little one steps in.
+
+## Added in v0.71 (all DRAFT for Ashah, no line changed)
+- The boardwalk is pale weathered wood, the ship is painted green with a dark deck (his note).
+- Supper: paper lanterns hang dark over the table and the quay; when his own bowl comes back to him they light outward, and stay lit.
+- Dawn light over the port on arrival. A real sailor in the small boat.
+- Boarding: the crate held over the gap carries a lamp, handed on up the line once the little one steps in.
+- Rocks: pairs, children, people sitting. Sails are solid; only light comes through.
+- The egg: holding Enter makes the shadows grow.
+- The look back: the last lamp's light reaches over the water to the boat.
