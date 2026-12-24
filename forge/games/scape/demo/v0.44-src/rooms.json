@@ -22,6 +22,21 @@
     "Ep 13 · The sealed mine",
     "Ep 13 · The sealed mine"
    ]
+  },
+  {
+   "piece": 3,
+   "list": [
+    "Hearing · boss: the hanging one (test)",
+    "heaSrc",
+    "boss"
+   ],
+   "room": "boss",
+   "jump": [
+    "ep13d",
+    "Ep 13 · The hanging one",
+    "Ep 13 · The great bell",
+    "Ep 13 · The sealed mine"
+   ]
   }
  ],
  "shrine": [

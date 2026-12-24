@@ -1,12 +1,12 @@
 // =====================================================================================================================
 // Scape · Dungeon 2 · HEARING · the mine's key rooms (24 Dec 2026, round 9). Sits on top of room 1, which plays exactly as before.
 // =====================================================================================================================
-KORDER.push('r1', 'bell');
+KORDER.push('r1', 'bell', 'boss');
 KROOMS.r1 = {start: D2ROOM.start, exit: D2ROOM.exit, obs: D2ROOMJ.obs, rects: D2ROOMJ.rects, tun: [424, 126, 186]};
 function kRoomIn(id) { const R = KROOMS[id], J = R.J || R; K.id = id; K.R = R; D2ROOM.obs = J.obs; D2ROOMJ.obs = J.obs; D2ROOMJ.rects = J.rects; D2ROOM.start = R.start; D2ROOM.exit = R.exit;
   TUN[0] = R.tun[0]; TUN[1] = R.tun[1]; TUN[2] = R.tun[2]; const n = id === 'r1' ? 'r1' : 'k-' + id; IMG['d2:room-base'] = IMG['d2:' + n + '-base']; IMG['d2:room-echo'] = IMG['d2:' + n + '-echo']; }
 function kGo(id) { kRoomIn(id); d3Start(); if (window.parent !== window) parent.postMessage('scape-room:' + id, '*'); }
-function d3Start() { if (!K.R) kRoomIn('r1'); Object.assign(K, {cam: null, bar: null, boss: null, dk: 1, waves: [], sc: null, fadeTo: 0, prog: {}, sock: []}); r1_d3Start(); if (K.R.init) K.R.init(); kZoom(); }
+function d3Start() { if (!K.R) kRoomIn('r1'); Object.assign(K, {hideR: false, day: 0, cam: null, bar: null, boss: null, dk: 1, waves: [], sc: null, fadeTo: 0, prog: {}, sock: []}); r1_d3Start(); if (K.R.init) K.R.init(); kZoom(); }
 function entStart() { kRoomIn('r1'); K.fade = K.fadeTo = 0; K.bar = null; K.sc = null; window.__zoom = 0; r1_entStart(); }
 function gameOver() { if (K.id === 'r1') return r1_gameOver(); K.fadeTo = 1; K.fadeS = 1.8; later(.9, () => { d3Start(); K.fade = 1; K.fadeTo = 0; }); }   // straight back in: the room starts again
 function update(rdt) { kFadeStep(rdt); r1_update(rdt); if (mode === 'play' || mode === 'ending') kSceneStep(rdt); }
@@ -21,7 +21,7 @@ function d3Walkable(x, y) { if (K.id === 'r1') return r1_d3Walkable(x, y); const
 function d3Cam(dt) { if (K.id === 'r1') return r1_d3Cam(dt); const U = units[lead], [x0, y0, x1, y1] = K.R.cam, c = K.cam || [U.x, U.y - 12], mx = (a, b, v, V) => b - a < V ? (a + b - V) / 2 : clamp(v - V / 2, a, b - V), tx = mx(x0, x1, c[0], VW), ty = mx(y0, y1, c[1] - 16 * D3.exitK, VH);
   if (CAM.snap) { CAM.x = tx; CAM.y = ty; CAM.snap = false; } else { const k = Math.min(1, dt * (K.cam ? K.camK : 6)); CAM.x += (tx - CAM.x) * k; CAM.y += (ty - CAM.y) * k; } }
 function d3Script(rdt) { K.R.script ? K.R.script(rdt) : r1_d3Script(rdt); }
-function kLights() { const L = []; for (const s of spirits) if (KB[s.kind] && KB[s.kind].light) { const l = KB[s.kind].light(s); if (l) L.push(l); } return L; }
+function kLights() { const L = []; for (const s of spirits) if (KB[s.kind] && KB[s.kind].light) { const l = KB[s.kind].light(s); if (l) L.push(l); } if (K.R.lights) K.R.lights(L); return L; }
 function kUnder() { if (K.R.under) K.R.under(); for (const s of spirits) if (KB[s.kind] && KB[s.kind].under) KB[s.kind].under(s); }
 function kItems2(it2) { for (const s of spirits) if (KB[s.kind]) { it2.push({y: s.y, d: () => KB[s.kind].draw(s)}); for (const o of D2ROOM.obs) if (o[1] > s.y && Math.abs(o[0] - s.x) < 46 && o[1] - s.y < 60 && KB[s.kind].light && KB[s.kind].light(s)) it2.push({y: o[1], d: () => d2Prop(o)}); } if (K.R.items) K.R.items(it2); }
 function kTop() { kWaves(); if (K.R.top) K.R.top(); }
