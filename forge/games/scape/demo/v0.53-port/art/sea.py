@@ -15,6 +15,9 @@ C = [hx(c) for c in ('#060c24', '#091330', '#0d1a3e', '#13244e', '#1b3264', '#27
 im = np.zeros((H, W, 3), np.uint8); q = np.digitize(v, [-1.35, -.55, .45, 1.25, 1.95])
 for i, c in enumerate(C): im[q == i] = c
 Image.fromarray(im).save(f'{out}/swell.png')
+for name, P in [('swellday', ('#0f2444', '#122a4c', '#173459', '#1e446c', '#2a5c88', '#4080a8')), ('swellgold', ('#5a3450', '#7c4454', '#a65e54', '#d08658', '#f2b872', '#ffe2a0'))]:   # the first look at it, at dawn
+    for i, c in enumerate(P): im[q == i] = hx(c)
+    Image.fromarray(im).save(f'{out}/{name}.png')
 # ---- the crests: broken bright lines along the tops of the ridges, thicker where the ridge is high
 cr = np.zeros((H, W, 4), np.uint8); top = (v > np.roll(v, 2, 0)) & (v >= np.roll(v, -2, 0)) & (v > 1.35)
 r = random.Random(5)

@@ -182,3 +182,5 @@ Reviewer questions learned (ask every time):
 - LESSON (25 Dec, v0.56 to v0.58): a pass that repaints ground colour can hit water, roads or another season without a single error. Before every ship that touches the ground, run demo/v0.53-valley-src/qa/chunks.js <live> <new> in spring and in autumn, and look at every square that changed where nothing was meant to.
 
 - P2-R9 v0.59 · shrine key rooms repainted as places (thunderhead, witch, barrier walk, skeleton king) · place 7.5 / 8 / 6 / 8, finish 6.5; potential 8.5 to 9; last fixes not re-scored. LESSON: Bake height and light into the floor first, then lay one moving light over it. A see-through gas needs its own dark colours or it turns into a lawn.
+
+- P2-R9 v0.62 · Hearing's second mini-boss: the great choir, a singing cave whose pipes and candles light as each voice comes home · place 7.5, fight 5, finish 5 before its fixes, potential 7.5 on the new scale; fixes not re-scored. LESSON: a rule the player hears needs a mark on the floor too: lanes only read once a groove glowed first
