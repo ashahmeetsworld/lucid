@@ -480,6 +480,13 @@
           "size": 38847101,
           "sha256": "91cb56cc80bb3a77d953e038b17dad7cc3f35888cfd003e9333821f5e618afc9",
           "notes": "Act 1 demo v0.83: night crossing, mist between the rocks and moonlight on their edges (looked at beside v0.75, not scored by a reviewer)"
+        },
+        {
+          "version": "0.84",
+          "path": "forge/platform/builds/scape/0.84/index.html",
+          "size": 38863416,
+          "sha256": "8429cd3f063e40ad5fe46d934655113ec816709146c8d7e442200bd2650c5e82",
+          "notes": "Act 1 demo v0.84: the tree in the valley's broken wall redrawn as a real old tree in flower, with the town's spring and light coming through the gap. Reviewer before the redraw: finish 6, potential 7; the redrawn tree is not scored"
         }
       ],
       "release": "upcoming",
