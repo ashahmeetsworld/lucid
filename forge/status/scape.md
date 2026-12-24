@@ -707,3 +707,12 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - New pages: the skeleton king and the Ranger's Q as built (DRAFT), and the light theme (p7; Mender and Trickster lights DRAFT). v0.18.3 earlier today added the bell, thunderhead, hanging one and witch meeting as built.
 - After every round: games/scape/story/beats/shots/README.md (READINESS section 4, step 7a). Tested by replaying episodes 4 and 14.
 - Deck checked against the light theme: nothing conflicts, not edited. It has no light page yet.
+
+## 24 Dec 2026, 8:49pm AEDT · Scape · demo v0.50 LIVE (pass 2, round 1: the ranch, episodes 1 to 3)
+- Reviewer finish 6.5, potential 8 (the same as pass 1; the last fixes, made after the second review, are not re-scored).
+- Day 2: the road to the stones was shut by a cliff in two places and is open now. Day 3: the track out west ran into a fence and has a gap now.
+- New: the violet light is seen on screen, trimming the wick up close, and at the end of day 3 he can't hang the lamp up. The lamp has sound for the first time.
+- Your own bed heals you now, and the last night carries on if you quit and press Continue just inside the door.
+- Real keys: New Game to the last night in one run (23 minutes), then the morning after from that same save. No script errors. The dam fight, the night after it and the house are untouched. Sound measured, not checked by ear.
+- DRAFT for Ashah: the lamp he can't hang up, how the violet light is staged, the wick close-up.
+- Story beats book v0.20: two new pictures (episodes 1 and 3), the rest unchanged.

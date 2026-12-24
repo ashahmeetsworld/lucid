@@ -116,3 +116,13 @@ Reviewer questions learned (ask every time):
 - LESSON 2: any scene that moves people must check the floor from every place the fight can end. qa/trap.js does it.
 - LESSON 3: check the character's locked look in every page, not only the one you're in.
 | 24 Dec | Beats book v0.19 screenshots (all 21 eps, live v0.47/v0.49) | n/a | Ashah 7:05pm: "the screenshots throughout the game look insanely good" | first time he saw the whole of Act 1 visually; reviewer finish scores (6-6.5) were for PLAY, not stills | stills already read high to him: in pass 2 put the most lift into how it plays and feels (pacing, fights, sound), not repainting looks he likes |
+
+## PASS 2 ROUND 1 (the ranch, v0.50, 24 Dec)
+- Review 1: finish 6 / potential 8. Review 2: finish 6.5 / potential 8. The four fixes it asked for, and everything the long runs found after it (two more shut roads, the bed, the last night after a reload), are not re-scored.
+- Scores by moment, finish / potential, review 2 (the reviewer scored moments and the ranch as a whole, not each episode): ep 1 violet light 6.5 / 8; ep 2 road to the stones 5.5 / 7 (both cliffs were reworked after this); ep 3 wick 7 / 7.5, lamp put down 7 / 8.5, dog's roll 6 / 7. Review 1: light 6 / 8, wick 6 / 7.5, lamp 6 / 8.5, roll 5 / 7, trees above the ranch 6.5 / 7.5. Pass 1 was 6.5 / 8 for the whole ranch.
+- WHAT WORKED: the lamp he can't hang up (7 / 8.5, no words) and the wick close-up (7 / 7.5). Small, quiet, and about an object he already knows.
+- MISS, why not 7+: hands and the dog's roll are reused drawings bent to a new job. A new act needs its own drawing.
+- LESSON 1: when the test player can't find a way along a main road, that is the game's fault until measured. Three roads were shut (two cliffs, one fence) and pass 1 missed them, because the test player quietly walked round. Run qa/roads.js on every round.
+- LESSON 2: a sound that's called may not exist. The lamp's had been silent since v0.36. List every cue the code calls against the ones that are defined.
+- LESSON 3: the first sign of the story has to be inside the picture. The violet light was told, and drawn off screen.
+- LESSON 4: the unbroken run on the final build found the biggest faults again. Do it before the second review, not after. qa/run.js now keeps the save at every step, so a later run can start from any of them.
