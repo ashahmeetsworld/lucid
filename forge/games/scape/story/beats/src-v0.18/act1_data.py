@@ -97,7 +97,7 @@ EPS = [
   [("a girl who burns away everything she can't stand to look at", K), ("magic once made Kindlewick beautiful", D), ("what you refuse to face doesn't go away", K)],
   [("The lamp's mark isn't Kindlewick's. The legend of the dome carries the same star. The player spots it; nobody points.", K), ("They expect a wonder, and find a wound.", K), ("They meet the witch, and she joins partway.", K),
    ("As built in v0.42: three carvings behind the ivy. He holds the lamp's mark up until it sits over the star on the far gold roof.", D)],
-  ['How meeting her plays. A card stands in until the dungeon round.']),
+  ["Ashah hasn't judged how meeting her plays. The rest of the shrine is still being built."]),
  (18, "kindlewick", "Back in town", "She walks back into the town that avoids her.", "s8_kw_day", "Kindlewick by day, as built",
   [("a town that crosses the street from its own daughter", K), ("Kindlewick made her what she is", K), ("disgust is learned, not born", K)],
   [("A stall turns away. Someone crosses the street. You learn her past without being told.", K), ("She keeps her distance as she walks. The two are the same thing.", K),

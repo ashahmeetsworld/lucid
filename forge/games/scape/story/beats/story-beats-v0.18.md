@@ -1,18 +1,19 @@
-# Scape · Story beats v0.18.2
+# Scape · Story beats v0.18.3
 
-24 Dec 2026 · the text companion to story-beats-v0.18.2.pdf. Both are built from src-v0.18/data.py.
+24 Dec 2026 · the text companion to story-beats-v0.18.3.pdf. Both are built from src-v0.18/data.py.
 
 Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call · DRAFT = a proposal, bin it freely · OPEN = his question, with a lean. The whole season plays in demo v0.32 (the final pass). Episode pages say which build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31.
 
-## What's new in v0.18.2
+## What's new in v0.18.3
 
 - **Two bosses picked.** The hanging one is the mine's boss. The thunderhead is the shrine's first mini-boss, for now. Each has its own page.
+- **Four dungeon rooms, as built.** The great bell, the thunderhead, the hanging one and meeting the witch, with pictures from the live game. All draft.
 - **Episodes 4 to 21, as built.** What the live build did where a page was open. All draft, for Ashah to judge in play.
 - **Act 1, re-shaped.** Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back.
 - **Dungeon 2 is the mine.** The old dark is gone. New pages: the place, its three key rooms, why it matters.
 - **Dungeon 3 is the golden shrine.** Two halves, her burn-clean loop, and the king who makes the stench.
 - **Enemy families.** One page per family, sitting with its dungeon.
-- **How current is this book?.** Current to 24 Dec, 4:03am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft.
+- **How current is this book?.** Current to 24 Dec, 4:03am, and with the live build to v0.47: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft.
 
 ## The whole game
 
@@ -284,7 +285,7 @@ Dungeon 3. They go looking for where the lamp's light came from.
 - They expect a wonder, and find a wound.
 - They meet the witch, and she joins partway.
 - DRAFT: As built in v0.42: three carvings behind the ivy. He holds the lamp's mark up until it sits over the star on the far gold roof.
-- STILL OPEN: How meeting her plays. A card stands in until the dungeon round.
+- STILL OPEN: Ashah hasn't judged how meeting her plays. The rest of the shrine is still being built.
 
 #### E18 · Back in town
 She walks back into the town that avoids her.
@@ -1036,6 +1037,163 @@ The deep. A crumbling fortress, a memory desert, Grandma let go. At the bottom h
 - The travellers at the coast at last. It was a fortnight. Or a week.
 - Oi the goat, found at last, in the last place you'd look.
 - The witch dances, once, when she thinks nobody sees.
+
+# As built, in full
+
+What the live build does, piece by piece. Everything is DRAFT for Ashah to judge unless it says LOCKED.
+
+## As built · episodes 9 to 11 (v0.39, 24 Dec 2026).
+Locked lines are unchanged. Everything here marked DRAFT waits for Ashah.
+- **Ep 9 Up out of the valley.** A stair out of the valley into a bowl with a waterfall. It gets dark hours early behind the rock. DRAFT: he lights a fire somebody left ready; it's kicked apart. A woman coming down with a bundle. He tries again a ledge higher; the second time, arrows come down out of the dark. A shape on the ledge above, then nobody there. Arrows stand round black ground with a gap where the danger is. DRAFT moment: a third fire with two seats, one still warm. Nothing comes.
+- **Ep 10 The arrows run out.** Arrows in the walls with the danger still there, then broken ones, then a torn strap. DRAFT: he pulls out the good ones as he goes (any number works, none works too). He sees the Ranger fire the last one. He runs in. DRAFT: he pushes the arrows into the Ranger's hand mid-fight and they finish it together. They talk. The Ranger comes along.
+- **Ep 11 His country.** DRAFT: up the old miners' hand-holds, past goats on the wall licking salt. The village goes quiet, then shifts along a log to make room. The small fire, sleep, black, morning, the Ranger hasn't moved (LOCKED scene). DRAFT folk: old miner, cook, man by the fire, cliff kid, goat woman, mushroom woman at the dark mouth of the old workings.
+
+## As built · episodes 12 and 13 (v0.40, 24 Dec)
+Everything here is DRAFT for Ashah to judge, except the lines marked LOCKED. No dialogue is quoted.
+
+### Ep 12 · The spill
+- LOCKED: the last lights going out; the dark came from the war; the wound you won't face keeps growing.
+- Morning at the fire. Every goat comes down off the wall. The old workings pour black over the village at nine in the morning.
+- Three people are still indoors. The boy goes into the black with his lamp, door by door, and leads each one back. Two fights.
+- Everyone rings the fire with their lamps facing out. The Ranger goes into it without a lamp. The boy follows, through the old workings.
+- The old war road: helmets on stakes, barricades, square holes where light was dug out of the rock (now running black), a lantern post full of old arrows. Two fights. The fireflies only ever dwindle.
+- The firefly grave: off to one side, never explained. Staying a minute gives hearts back.
+- The pass: the last fireflies go out one by one, then the lamp dims. An arrow shot into it is never heard to land. There is one other way.
+
+### Ep 13 · The mine
+- LOCKED: a man walks back into the place that took his father; <i class="zmm">fear faced together gets smaller</i>.
+- Walking back down the rails he stops twice. The first time the boy waits with him; the second time he takes his sleeve. A goat follows.
+- The yard (the approved entrance, untouched). The boy tries the boards alone and can't.
+- HOW THE MINE OPENS (OPEN, draft): the bottom boards are nailed crookedly at a child's height, so the Ranger helped seal it as a boy. Never said. They pull the four boards off together.
+- The approved first room plays as it was. After it, a card, then Kindlewick's south gate at dusk. The rest of the mine is a later round.
+
+## As built · episodes 14 to 16 (v0.41, 24 Dec)
+Everything here is DRAFT for Ashah to judge, except the lines marked LOCKED. No dialogue is quoted.
+
+### Ep 14 · The glow
+- LOCKED: a town that welcomes everyone and sees no one. Zone lesson: the light has a cost someone else pays.
+- Dusk at the south gate, off the back of the mine. The whole front plaza turns to meet you. They press things on you and look at your lamp, not at you, and nobody notices the Ranger is hurting.
+- They hand the boy the long lamp-lighting taper. Main Street, six lamps, gate to square. The crowd follows as far as the light goes and stops there each time. One lamp won't light: it is packed solid with dead moths, and the pile at the bottom has been there for years.
+- The show in the square: a painted dome and a cheery story about the masters who made the light. Nobody has been up to look. The Ranger watches from the back, where the lamps stop.
+- Coming out, the same people give the same welcome again, word for word. They don't know they've met you.
+- The travellers' room: four beds, a lamp by each, nobody blows theirs out. The Ranger sits up against the door.
+
+### Ep 15 · Their side
+- LOCKED: a town that makes light so it never has to face the dark; the war notice; one post still burning; "not one of ours" written late.
+- Under years of festival bills on the notice board, the Ranger finds the order that called the light keepers home. A new bill is pasted straight over it.
+- That night a gale puts out every lamp in town. For once you see them without it: people standing by dead lamps, not moving, unable to walk the last few steps home. They really are afraid.
+- PLAY: light eight lamps from your own. Walk between gusts, stand still when one comes or your flame goes out. Each lamp sends somebody home.
+- Afterwards a man turns the boy's lamp over, reads the bottom, and hands it back. He doesn't know whose it is. (Only the maker recognises it, ep 19.)
+
+### Ep 16 · The turn
+- LOCKED: the axe forgets, the tree remembers; he never left the war; indifference wounds deeper than hate; it all happens inside him; nobody is thrown out.
+- Festival night. A throwing stall: knock down little soldiers, three balls. The Ranger is asked to have a go.
+- They call him up to light the great lamp because he has come the farthest. It lights with a bang. The town goes quiet and grey, he alone keeps his colour, and he drops behind the plinth. They clap. They think it's part of the act.
+- He's gone. Nobody saw which way. The boy walks out past the last lamp to find him in the corner of the wall.
+- The boy turns his own lamp down and sits with him. The stars come out. One firefly comes, the first since the spill. Nothing is explained.
+- Morning: they're still sweeping up.
+
+### What was moved
+- The old Kindlewick story (eps 13 to 16 as first built), its people, prompts, doors, walking lanterns and market spirits are switched off inside the town. The town's own buildings, streets and look are untouched.
+- Its jump entries are gone. The Cut, Outlander Law, The Lighthouse, Under the Square and Across Anyway stay under Older until their rounds.
+
+## As built · episodes 17 to 19 (v0.42, 24 Dec)
+Everything here is DRAFT for Ashah to judge, except the lines marked LOCKED. No dialogue is quoted.
+
+### Ep 17 · The shrine (up to the shrine's door)
+- LOCKED: a girl who burns away everything she can't stand to look at; what you refuse to face doesn't go away. Lesson line DRAFT: magic once made Kindlewick beautiful.
+- Morning after the festival. Blue flowers are growing where nobody planted them. Behind the ivy on the old town wall are three carvings: the masters who made the light, the dome they built, and the mark on the bottom of the boy's lamp.
+- PLAY: a gap in the wall. Hold the lamp's mark up to the view and move it until it sits over the star on the far gold roof.
+- Then the shrine's entrance and first room, exactly as Ashah left them. Meeting the witch and the rest of the shrine wait for round 9; until then a short card stands in, and she walks back to town with them.
+
+### Ep 18 · Back in town
+- LOCKED: a town that crosses the street from its own daughter; Kindlewick made her what she is; <i class="zmm">disgust is learned, not born</i>.
+- A little one runs up to see her spark (it flies like a blue moth), is fetched away, and has a hand wiped.
+- The bun cart turns its back rather than sell her one. She won't take the boy's. The Ranger leaves half of his on the great lamp's step and looks at something else.
+- She crosses the road so as not to pass one house. PLAY: look at its door. A small burnt hand, low down; every coat of paint goes round it. Upstairs a curtain closes.
+- The little one comes by again and has learned to cover their nose. The Ranger goes and stands on the street side of her.
+- The travellers' room is suddenly FULL, and down the street the lamps are put out, one by one.
+
+### Ep 19 · The tunnels
+- LOCKED: under the town that sells light, its keepers live in the dark; the masters' roads; the lamp maker knows the lamp. Lesson and principle DRAFT: Kindlewick's light was carried in from the dark; the ones who keep the light are rarely the ones who own it.
+- She leads them back to that same house, round the side, to a cellar hatch bolted from inside. Somebody unbolts it. OPEN: who. Built as her mother, the woman who sweeps up the moths.
+- PLAY: the lamp's flame leans towards a false cask. Behind it is the old road under the town. A bowl in every arch lights off his lamp as he passes.
+- At the end people hear him and cover every light. Eyes in the dark, then one lamp after another uncovered.
+- The lamp maker finds their own crooked line on the lamp and cleans its glass; it throws further from here on. Somebody takes the witch's hands and warms them, and nobody goes for a cloth.
+- Past them, the sea on the air. Next: the port (round 8).
+
+### What was moved
+- The old episodes 17 to 19 are gone from the story-beat menu; the new ones have twelve starts, including past the shrine. The town's buildings and streets are the same as v0.41.
+
+## As built · episodes 20 and 21, the end of Act 1 (v0.43, 24 Dec)
+Everything here is DRAFT for Ashah to judge, except the lines marked LOCKED. No dialogue is quoted.
+
+### Ep 20 · The cove
+- LOCKED: a hidden outlaw port where nobody's from here and nobody asks for papers; outlanders look after their own; a borrowed name, on paper, for the crossing only; you can start over without becoming someone else.
+- Out of the far end of the hollow, up a ladder, and there is the sea for the first time (a full picture, sunrise between the cliffs).
+- The boat leaves tonight and the other side wants a name on paper. PLAY: three papers are drying on a washing line. Pick one to borrow.
+- The paper needs three people who've known him all his life. PLAY: a line of people passes crates up from the ship, with a hole in it his size. He stands in the hole and passes them on. The people either side start remembering things he never did.
+- An old sailor remembers the dog. Close-up: his hand goes out to where a head would be. Then he's thrown an empty crate, so he has something to hold.
+- Three marks on the paper: a knot, a fish, a thumb.
+- Supper along the pier. It gets dark and nobody minds. There's a bed made up over the shed if he wants it.
+- He goes aboard, and the little one steps into the gap he left.
+
+### Ep 21 · The crossing
+- LOCKED: Act 1 ends as the boat sails; one small hint that they know about this over there; the lamp stays in his hand.
+- PLAY: he stands at the front with his lamp and leans; the boat goes where the light goes. On the rocks, people uncover a lamp as he nears and cover it once he's by. Bumping a rock slows the boat; it can't be failed.
+- Open water. An egg rolls about the deck, wrapped in a leaflet (the one hint).
+- The witch is seasick. He stands next to her and she doesn't step away.
+- The look back: three backs at the rail while the shore's lamps go out one at a time, and one doesn't. It lasts as long as he keeps looking; walking off ends it.
+- From a long way off, the boat and its lamp, then End of Act 1. Afterwards he can still walk about the deck.
+
+### What was moved or changed
+- The old port story (the cellar, the tide, the old ferry) is switched off once ep 20 starts and gone from the story-beat menu. Seven new starts.
+- Cliffs now close the port in, so it is a hidden cove. The town's own buildings are unchanged.
+- Speed: people and the ship at night were being relit every frame; the pier went from 15 to 60 frames a second in the test browser. This helps every place with a crowd after dark.
+
+## Round 9 · dungeon key rooms · as built (every line DRAFT unless marked LOCKED)
+### 1 · The great bell (v0.44, reviewer finish 6.5 / potential 8.5)
+- LOCKED: it is one of the mine's mini-bosses; its drawing. DRAFT: everything below.
+- Place: the hoist hall. The shift bell hung over the shaft; the yoke is empty. Something took its shape.
+- Arrives: two tolls in the dark (sound, then the ring draws the hall and the empty yoke), then the flame lights in the yoke.
+- Attacks: TOLL (dong first, the ring a beat later; it hurts; roll through it) · SNUFF (its flame goes out, three clapper taps heard then ringed, then it drops on you) · SKULL SWING if you hug it. It sags after an attack = best time to hit. Hits always count a little, so it can be brute-forced. Two shadow masks join at half health.
+- Its light shows the hall and the shadows stand just outside it.
+- The end: the flame runs back into every empty socket in the wall, the whole hall is lit for one breath, the skull drops down the shaft (heard three times), the lights go out one by one. The way opens.
+- View is a little wider than room 1 (180 rows, not 144) so a 90-pixel bell fits.
+- The mine remembers the room you reached. Death restarts the room.
+
+### 2 · The thunderhead (v0.45, reviewer finish 6.5 / potential 8.5, its five fixes went in after)
+- Ashah's pick "for now": SMELL1 in thunder.js names the picture set; the other five r5 options stay swappable (same five moods needed: idle, tell, rain, empty, clean).
+- DRAFT: everything about how it fights and the room.
+- Place: a round hall with a worn ring of gold in the floor and four blue flames. Fumes round the edges.
+- Arrives: its shadow slides over the gold, drips, then the rest of it comes down.
+- Loop: follows you > swells while a ring lights on the floor > rains > hangs low, pale and empty (the only time it can be hurt) > drinks the stench back in. Every third time it throws marked strikes first. Two pufflings fall out of it at half health.
+- You choose where it rains. Rain over a blue flame burns: big hit, long empty time, that flame is out for 11 seconds. This plants the witch's rule before you meet her.
+- The end: it turns back into a small sleeping cloud, rains the room clean, and lifts away.
+- The shrine remembers the room you reached, like the mine.
+
+### 3 · The hanging one (v0.46, reviewer finish 6.5 / potential 9, its fixes went in after)
+- LOCKED (Ashah): arrives at the seam > hangs and swings > inside its mouth, false sounds make no ripple > the eye opens and the first swing ever lands, by the boy or the Ranger.
+- DRAFT: it stops dead when it hears you; it bites where the last sound was; everything below.
+- Read of "the first swing ever": all fight long your fists go through it, because it's dark. Its own bites and the Ranger's bolts wear it down. So the first swing that ever lands is the last one.
+- Place: the seam hall. Every socket in the wall is empty. Three ore carts on the rails.
+- It hunts by ear: a fist, a roll, a run of footsteps, and iron loudest. Hit a cart and get away; it bites the iron, its teeth jam, the Ranger shoots. The first time, his own bolt hits a cart and shows you.
+- Inside: the Ranger is lost in the dark. Several knocks sound like his; only the real one leaves a ripple. Find him three times and he fires into the roof of its mouth. Go to a false one and teeth shut on you.
+- The eye follows whoever you are. Tab passes to the Ranger.
+- The end: daylight down the tunnel, and fireflies come in and fill the empty sockets. They stay.
+- Die inside its mouth and you wake up inside its mouth, not at the start.
+- The "rest of the mine is still being built" card is gone from the story.
+
+### 4 · Meeting the witch (v0.47, reviewer finish 5.5 / potential 8, its fixes went in after)
+- LOCKED (Ashah): the clean trail and the scorch marks are hers; she shoves spirits out of the stench, they open up, the crew strikes, she burns the room clean; she can't burn and fight at once; the pool too thick to burn that only she can cross.
+- Two rooms: `witch` (the trail, her sealed room) and `veil` (the crossing).
+- DRAFT, all of it for him to judge: you meet her by deed. A spirit stands across her trail, your fists do nothing, and from behind her blue wall she knocks the stench off it so you can. She sees to the boy's boots before he's let in. She's warmer to the ranger.
+- Opening her door lets the stench in after you. Fight: she walks round behind a spirit and shoves it onto clean floor; it turns pale and can be hit. Then she burns, and can't look after herself: small ones run at her, and each one that gets there sets the fire back. Keep them off.
+- The crossing: one spark shows why nobody burns this pool. One spirit leans out and she shoves it, which is the only lesson. Then you ARE her. The field thins when spirits lean on it and a little with every push, so mashing drains it. If it goes she's back at the near side: no hearts lost, no restart.
+- She lights the old bronze hearth on the far side from inside and the whole pool goes down it. You're the boy again and she comes along.
+- Fall after she's let you in and you start again inside her room.
+- A few short lines from her, small plate along the bottom.
+- The story card after the shrine now only says the rest of the shrine is still being built.
 
 # Threads and payoffs
 
