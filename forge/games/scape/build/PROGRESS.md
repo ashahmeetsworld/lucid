@@ -52,3 +52,5 @@ Update after every shipped piece and every 20 minutes. A new run starts at "NEXT
   - what the player does in eps 6-7; B/moment for eps 5-8
   - how the sealed mine opens
   - who has the cellar hatch (built as her mother in v0.42, DRAFT)
+
+- SHIPPED: P2-R9 dungeons, the mine: rails, floor and light = Catalyst v0.53 (place 7, finish 6.5, potential 9 before its fixes). 25 Dec 1:34am AEDT. Weld onto any newer build: demo/v0.53-src/weld_dungeons.py <live> <out> <ver> mine=… shrine=…

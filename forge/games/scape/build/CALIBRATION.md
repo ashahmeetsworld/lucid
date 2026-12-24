@@ -160,3 +160,5 @@ Reviewer questions learned (ask every time):
 - LESSON 1: anything that only reads up close is the wrong act. Change the act (three pours into a heap) before changing the camera.
 - LESSON 2: test each new story spot's effect on the whole map, not just the scene (obj.js). Mine silently removed a town.
 - LESSON 3: in the ranch yard, trees are drawn again after the people, so any shade has to be drawn after them too.
+
+- P2-R9 v0.53 · the mine: rails, floor and light · place 7, finish 6.5, potential 9 before its fixes. LESSON: a flat floor is mostly a light problem: light that multiplies the ground (kPool) and long cast shadows (kCast) show depth that a flat tint hides. Rails need height, a front face and a shadow, and an echo outline has to be drawn as the object, never edge-detected.
