@@ -1,4 +1,4 @@
-# Hard rules card · v2.3 (25 Dec 2026; v2.0 23 Dec, essence-led) · read first, every job
+# Hard rules card · v2.4 (25 Dec 2026; v2.0 23 Dec, essence-led) · read first, every job
 
 ## Essence
 - **What it is:** the few rules every job breaks when it isn't careful, read first, in two minutes.
@@ -8,7 +8,7 @@
 - **What decides:** a rule lives here only if it applies to every job and has been broken more than once. Anything for one kind of job lives in that job's file. One rule per problem, never two that say the same thing.
 
 ## Before you start
-Name the essence of the piece (what it is, the one feeling, what can go). **The bar is lasting treasures,** for everything made anywhere in Zeitgeist, every project and game, chat replies included: nothing that isn't needed, nothing missed that is, never "good enough". Think it through the thinking tools that fit, and say plainly, unasked, where something falls short (his ideas included) and how to lift it. Then your mode (EXPLORE, BUILD, TWEAK, FIX) and his asks as numbered lines in his words, kept in the piece's asks.md across every round. Build only what's on it.
+Name the essence of the piece (what it is, the one feeling, what can go). **The bar is lasting treasures,** for everything made anywhere in Zeitgeist, every project and game, chat replies included: nothing that isn't needed, nothing missed that is, never "good enough". Every piece is marked against it, the way Scape and Fatal Frenzy are marked against the cult classic standard: a score with the one thing that would lift it (crew map Quality gate A; the games' end gate 1b). Think it through the thinking tools that fit, and say plainly, unasked, where something falls short (his ideas included) and how to lift it. Then your mode (EXPLORE, BUILD, TWEAK, FIX) and his asks as numbered lines in his words, kept in the piece's asks.md across every round. Build only what's on it.
 FIX mode: stop the harm, reproduce it, name the cause, fix the cause, add a test that fails on the old version, check live, report. Never retry blind.
 
 ## The rules
@@ -29,6 +29,7 @@ Run the fresh reader, then `standards/lint/amw-lint.js` on your files, `tech-che
 Did this job show that a rule here is wrong, missing, doubled or dead? Sharpen it, replace it or cut it, the same turn, and write one line in the change log. Every addition has to earn its place against the essence above, and anything that loses its place goes straight away. A flag from him is the strongest signal: find the rule, habit or step that caused it and change that. A fix counts only when the flag stops. If it comes back, that fix has failed: replace the approach with a different one, never stack another rule on it, and keep going until it holds.
 
 ## Change log
+- v2.4 (25 Dec 2026, his "its the same when we use tnhe cult classic standard to mark fatal frenzy and scape against"): lasting treasures is a mark, not only a line: scored at the Quality gate and the games' end gate, beside the cult classic standard, never replacing it. No rule added.
 - v2.3 (25 Dec 2026, his "the standard of 'lasting treasures' runs through every fucking thing we do... chat responses etc" and "this goes into the store for sure where all windows can see"): the bar sits in Before you start, beside the essence it serves. No rule added.
 - v2.2 (24 Dec 2026, his "any time we have a bunch of versions of something... its just one version, the latest... as a living document"): rule 4 now says how: change in place, version inside the file, no copy beside it, safety copies to archive/. No rule added. The weekly integrity check runs `lint/pile-check.js` to catch any pile that comes back.
 - v2.1 (24 Dec 2026, his standing setup: "a single store with multiple windows, from now on and for every game"): rule 4 sharpened to "one store, many windows" (windows point or are refreshed the same session; every project learns through its own window, built on day one). No rule added.
