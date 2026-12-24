@@ -6,13 +6,13 @@ MARK = '\n// ===================================================================
 b64 = lambda p: base64.b64encode((D / 'art' / p).read_bytes()).decode()
 b64q = lambda p: base64.b64encode(p.read_bytes()).decode()
 sys.path.insert(0, str(D / '../v0.39-src/art')); from pal39 import IDX
-m = ''.join((D / f).read_text(encoding='utf-8') for f in sorted(q.name for q in D.glob('kc*.js'))).replace('__CRAG53_IDX__', (D / 'art/crag53.json').read_text()).replace('__CRAG53_PNG__', b64('crag53.png')).replace('__CLIFFOLK_PNG__', b64('cliffs.png')).replace('__WOOD__', str(IDX['wood']))
+m = ''.join((D / f).read_text(encoding='utf-8') for f in sorted(q.name for q in D.glob('kc*.js'))).replace('__CRAG53_IDX__', (D / 'art/crag53.json').read_text()).replace('__CRAG53_PNG__', b64('crag53.png')).replace('__CLIFFOLK_PNG__', b64('cliffs.png')).replace('__FAR53__', (D / 'art/far53.json').read_text()).replace('__FAR53_IMGS__', ','.join(repr('data:image/png;base64,' + b64(f)) for f in ('far53_0.png', 'far53_1.png', 'far53_2.png', 'far53_3.png', 'far53_c.png', 'far53_mask.png', 'far53_mist.png'))).replace('__WOOD__', str(IDX['wood']))
 START, END = '\n// <kc1>\n', '\n// </kc1>\n'
 if START in h: h = h[:h.index(START)] + h[h.index(END) + len(END):]                 # welding again over an older cliff piece replaces it
-DK = D / '../../build/depth'; o40, n54 = b64q(D / '../v0.40-src/art/sheet40.png'), b64q(D / 'art/sheet54.png')                       # the ground: the depth kit's sheet with its ruler cuts broken (edge54.py), plus its solid rock steps
+DK = D / '../../build/depth'; o40, n54 = b64q(D / '../v0.40-src/art/sheet40.png'), b64q(D / 'art/sheet55.png')                       # the ground: the depth kit's sheet with its ruler cuts broken (edge54.py) and the open side of the third shelf (far53.py), plus its solid rock steps
 if h.count(o40) == 1: h = h.replace(o40, n54)
 elif n54 not in h:                                                                                                                     # some older sheet of ours or the kit's
-    o53 = b64q(DK / 'sheet53.png'); assert h.count(o53) == 1, 'the cliff ground sheet in this build is not one I know'; h = h.replace(o53, n54)
+    o53 = next((o for o in (b64q(D / 'art/sheet54.png'), b64q(DK / 'sheet53.png')) if h.count(o) == 1), None); assert o53, 'the cliff ground sheet in this build is not one I know'; h = h.replace(o53, n54)
 cj = (DK / 'cliff.js').read_text(encoding='utf-8')
 if cj.split('\n', 1)[0] not in h: m = cj + '\n' + m
 assert h.count(MARK) == 1; h = h.replace(MARK, START + m + END + MARK)
