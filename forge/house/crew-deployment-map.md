@@ -1,4 +1,4 @@
-# A·M·W crew deployment map · v1.11 (first 24 Nov 2026, Melbourne; v1.11 24 Dec 2026)
+# A·M·W crew deployment map · v1.12 (first 24 Nov 2026, Melbourne; v1.12 24 Dec 2026)
 
 Owner: Operations · Quality desk (Quality Checker runs the gate, Standards Keeper keeps this file).
 Status: DRAFT v1.0, written overnight on Ashah's brief (crew-deployment-prompt-v1.0.md). Skill changes are proposals until he taps yes.
@@ -114,7 +114,6 @@ A station reads the packs its row lists. Memory files are in project memory (tea
 |---|---|
 | **IG** Instagram look | skill `amw-ig-feed-look` · `instagram-system-v1.0/v5/v12/world-brief.md` · locked grid `instagram-system-v1.0/v5/v12/locked/` · December feed rules doc https://claude.ai/artifact/TwGANsV5VWHTrFYG91XhrP · memory `ig-feed-feedback`, `ig-feed-method`, `ig-feed-diagnosis`, `instagram-format-system` |
 | **POSTER** any poster, slide, cover | `standards/content-approval-standard-v1.0.md` · memory `grid-ruler-method`, `composition-symmetry-standard`, `poster-review-format`, `no-eyebrow-labels` |
-| **LI** LinkedIn | LinkedIn strategy doc https://claude.ai/artifact/QR1wHP4zDyNtNDDxnLgQuM · held/approved posters `december-batch-v1.0/viewer/img/r6f/` · rules: never about A·M·W, wall-print lesson, light with structure, symmetric, real brands in their own words |
 | **VOICE** any words | skill `amw-codes` · `truths/truths.md` · memory `assumptive-voice` (softener grep), `no-eyebrow-labels`, house line (A·M·W vs RLTVMNDS resources) · Australian spelling, no emoji in brand work, no person names |
 | **CTA** | locked CTA `december-batch-v1.0/cta-slides/session-v1.5/` · action on a button · "Only ten spots each month" · CTA "Apply", never "Book" |
 | **DECK** decks, playbooks, the lead magnet | memory `outreach-playbook-standard` (the floor), `resource-standard-field-guide` (RLTVMNDS floor), `slideshows-no-template`, `slideshows-visual-first`, `deck-pages-one-idea-real-research`, `venture-deck-framework` · RLTVMNDS opener rule: white > next section colour > black |
@@ -148,19 +147,9 @@ Maker: Motion Graphics Artist.
 5. **Copywriter** · VOICE · Caption carries the CTA (reels have no end slides). **8+.**
 6. **Quality gate.**
 
-### 4.3 LinkedIn poster (1080x1350 + CTA slides)
-Maker: Content Producer (with Designer).
-1. **Creative Strategist** · LI · Right angle for the week (see the problem / fix the gap / see it differently / plan 2027). Never about A·M·W. A lesson worth printing for the wall. **8+.**
-2. **Art Director** · LI + POSTER · "Picture tells it": the picture makes sense with no headline; light with structure (glowing points joined by lines); symmetric about the centre line; few big marks; one brightest point; reads from a distance. No object illustrations. One signature move, not shared with its neighbours. **8+.**
-3. **Copywriter** · POSTER · The 4-beat stack: headline hook > picture > line 1 (what the picture can't show) > line 2 italic twist. No repeated word or idea between beats. Each beat goes one layer deeper, in his voice. **8+.**
-3b. **Storyteller** (separate agent) · LI · The poster and Session CTA read as one walk. The week's 6 posters build that week's angle. No two neighbours share a signature move (6 different moves a week, one 1-second poster and one keep-forever sheet a week, 2-3 "I" posts a month). **8+.**
-4. **Market Researcher** · Famous brand lines are the brand's own words; numbers sourced. **Checklist.**
-5. **Designer** · POSTER · Headline 92-259; picture centred between 259 and the first bottom text (1062, or 1104/1156) to within 2px; A·M·W centred footer only. **8+ with ruler overlay.**
-6. **Quality gate.**
-
-### 4.3b CTA slide (Session, IG and LinkedIn)
+### 4.3b CTA slide (Session and IG)
 Maker: Designer.
-1. **Copywriter** · CTA · Headline + short factual subline + the action on a button; IG link in bio, LinkedIn "link in the comments"; Session "Only ten spots each month". **8+.**
+1. **Copywriter** · CTA · Headline + short factual subline + the action on a button; IG link in bio; Session "Only ten spots each month". **8+.**
 2. **Designer** · CTA · Locked v1.5 files used unchanged, pixel for pixel; all buttons share one height. **Checklist.**
 3. **Analyst** · link tracked. **Checklist.**
 4. **Quality gate.**
@@ -172,10 +161,10 @@ Maker: Designer.
 3. **Designer** (review) · POSTER · IG: legible as a 130px tile beside the locked feed. Deck: grid proof. YouTube: legible at phone size. **8+.**
 4. **Quality gate.**
 
-### 4.5 Caption (IG, LinkedIn) and first comment
+### 4.5 Caption (IG) and first comment
 Maker: Copywriter.
 1. **Storyteller** · VOICE · First line continues the post's hook (doesn't repeat it); the caption adds the one thing the post couldn't. **8+.**
-2. **Distribution Planner** · LI or IG · Native length, line breaks, 3-5 hashtags that people actually search, alt text written, slot and time right. **Checklist.**
+2. **Distribution Planner** · IG · Native length, line breaks, 3-5 hashtags that people actually search, alt text written, slot and time right. **Checklist.**
 3. **Analyst** · CTA · CTA word matches the slide; tagged link or keyword in place. **Checklist.**
 4. **Quality gate** (delivery: lands in the Hub month board's Publish stage, approved image attached).
 
@@ -272,7 +261,7 @@ Runs last, as a fresh agent that did not make or review the piece. It checks the
 - [ ] Every station's score is 8+ and its notes are attached (crew-notes.md).
 - [ ] The Quality Checker's own score against `content-approval-standard-v1.0.md`: 8+ (never the maker's score).
 - [ ] Six ideals scored 8+ each (allure, immersion, state, meaning, imaginative and soulful, elegance through essence), every score with a one-line reason naming its science from `standards/science-library-v1.0.md`. A score with no science reason doesn't count. Under 8: the fix names the topic it comes from.
-- [ ] The format's read-first rules are ticked line by line (IG "Never" list, LinkedIn rules, CTA rules...).
+- [ ] The format's read-first rules are ticked line by line (IG "Never" list, CTA rules...).
 - [ ] Ruler/grid overlay attached for every visual page.
 - [ ] Phone-size proof: the set at 130px tiles (IG) or a 390px phone screen, all text legible.
 - [ ] Facts and brand quotes: source listed for each.
@@ -293,7 +282,7 @@ Runs last, as a fresh agent that did not make or review the piece. It checks the
 - [ ] Scope check: every change maps to an ask-list line; any change with no line is removed. A section that exists live is copied from live, never mocked or filled with placeholders.
 - [ ] Read-backs and discussion replies: `node /mnt/project-files/standards/lint/readback-check.js <his message> <reply>` says READBACK PASS (his words handed back is a RETURN).
 - [ ] It's in the place and tab he asked for (Hub stage, viewer tab, Drive folder).
-- [ ] Every viewer note read before and after the round (db "notes"), plus "approvals" (LinkedIn, CTAs) and "holds" (Instagram); each note actioned or answered; actioned notes cleared.
+- [ ] Every viewer note read before and after the round (db "notes"), plus "approvals" (CTAs) and "holds" (Instagram); each note actioned or answered; actioned notes cleared.
 - [ ] Nothing he approved or held changed (before/after compare on held pictures and words).
 - [ ] Only the flagged things changed in a tweak round; every un-held piece visibly improved in a polish round.
 - [ ] A new version tab only on pieces that changed.
@@ -343,6 +332,7 @@ Each piece's `crew-notes.md` holds the crew scores (Art Director 9 · Storytelle
 - v1.6 (21 Dec 2026): his 21 Dec flag, "ur not checking for broken shit like the thumbnails, I already asked for the quality end gate to include a check for these things". Technical Checker (tool v1.2) now fails any picture that doesn't show (lazy, backgrounds, inside tabs) and any link that goes nowhere, on mock-ups and live pages (`--crawl`). Before copy: crew-deployment-map-v1.5-backup-20261221.md.
 - v1.5 (21 Dec 2026): his 21 Dec word, "ur quality checker needs to ensure legibility for sure" (footer venture names that didn't read). The Technical Checker now measures every text's legibility (tool v1.1). Before copy: crew-deployment-map-v1.4-backup-20261221.md.
 - v1.10 (23 Dec 2026): his RED FLAG 11:32pm (copy written by the page builder, not the Copywriter). 4.8 now: Copywriter writes, Web Builder builds.
+- v1.12 (24 Dec 2026): his 24 Dec RED FLAG ("linkedin belongs to the gary vbee side of the content fountain"): the LI pack, the 4.3 LinkedIn poster row and the LinkedIn parts of 4.3b, 4.5 and gate checks are erased. Before copy: archive/crew-deployment-map-v1.11-before-20261224-linkedin.md.
 - v1.11 (24 Dec 2026): Copywriter rows rebuilt with content approval standard v2.0 (his ask: essence + his voice + his words refined). "Every line hook", "each line is a claim", "3 building hooks" and "fewest words" removed.
 - v1.4 (21 Dec 2026): his 21 Dec ask ("make sure with the quality checkers that we have technical checkers for little glitches, bugs and stuff like that which you can catch straight away"). New Technical Checker station (4.8 step 4b) and gate line B; tool at standards/tech-check/. Before copy: crew-deployment-map-v1.3-backup-20261221.md.
 - v1.3 (20 Dec 2026): his 19 Dec word: the lead magnet is cold outreach only (an open slot for now); the content-side lead magnet and the weekly email channel are erased. 4.10 rewritten for the cold-outreach lead magnet; content rows lose their lead magnet CTA; 4.6 is welcome and Session flows only.
