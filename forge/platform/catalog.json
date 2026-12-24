@@ -284,6 +284,13 @@
           "size": 32394095,
           "sha256": "617b673bd6a125e77251f180d45d9c11c659f044fd567ce4efa075c96e6dfcda",
           "notes": "Kindlewick lift, eps 14-19: new travellers' room, 30 townsfolk with their own looks, bun cart restaged, burnt-hand street runs smoothly. Reviewer finish 6.8 / potential 9."
+        },
+        {
+          "version": "0.56",
+          "path": "forge/platform/builds/scape/0.56/index.html",
+          "size": 32903534,
+          "sha256": "a86d48a5765f945901e8a917f4085276041d341ac72311edcfbcb363032a6a37",
+          "notes": "Valley lift: castle wall at full height, one real hillside and full-size front doors at the ep 8 camp, a deep koi pond with a real crack (ep 4), the kind guard's own look and a darker night (ep 5). Reviewer before the last fixes: camp 6.5, pond 7.5, guard 7."
         }
       ],
       "release": "upcoming",
