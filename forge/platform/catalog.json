@@ -221,6 +221,13 @@
           "size": 29350255,
           "sha256": "fcc58189d97ee8ce3a1ad4f852bf011e9dc6b59630c9c86fe1f195b72a88407c",
           "notes": "Act 1 demo v0.46: Hearing boss, the hanging one, in Dungeon Mode and the mine, which now plays to its end (reviewer finish 6.5 / potential 9)"
+        },
+        {
+          "version": "0.47",
+          "path": "forge/platform/builds/scape/0.47/index.html",
+          "size": 29418957,
+          "sha256": "cea8503cc116a7731c2cc95b0e79119880a3f850a62ff062c95e3a98efc8e728",
+          "notes": "Act 1 demo v0.47: meeting the witch in the shrine, Dungeon Mode and story (reviewer finish 5.5 / potential 8 before fixes)"
         }
       ],
       "release": "upcoming"
