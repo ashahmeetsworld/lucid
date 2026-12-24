@@ -1,5 +1,5 @@
 {
- "updated": "25 Dec 3:48am AEDT",
+ "updated": "25 Dec 4:09am AEDT",
  "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
  "now_steps": [
   [
@@ -15,19 +15,19 @@
    "All 7 lanes running since 1:25am: A valley, B mine, C cliff, D Kindlewick, E port, F depth method, G people kit"
   ],
   [
-   "doing",
+   "done",
    "Round 1 (to ~4am): fix the lowest scores first: camp wall and texture, koi pond depth, the Ranger on the cliff, the guard's own look, fireflies + the black blob, mine rails and floor, port water"
   ],
   [
-   "todo",
-   "~4am checkpoint: new board, re-scored with calibration v2, lessons fed into round 2"
+   "done",
+   "Checkpoint: board 2 scored by you at 3:30am, calibration v3 sent to every lane"
   ],
   [
    "todo",
    "9:00am: ten new pictures for you to score: finish, plus 'could this be a 10?'"
   ],
   [
-   "todo",
+   "doing",
    "Round 2 (~4:30-8am) \u00b7 POTENTIAL round: raise what the weakest moments could be"
   ],
   [
@@ -132,6 +132,26 @@
    "Dungeons: The mine's final boss: a hall as tall as a church, loud iron shows all of it, and one ring of daylight takes the whole place and stays",
    "v0.69",
    "place 7.5, fight 5.5, finish 6, potential 8 (new scale); its eight faults are fixed in the next ship"
+  ],
+  [
+   "Cliffs: the Ranger watches from the trees, the valley lookout, the last arrow lights the way up, the war road full of fireflies",
+   "v0.70",
+   "finish 7.5 to 8.5, potential 9 to 10 beside Ashah's scored pictures (eps 9, 10, 12); last fixes not re-scored"
+  ],
+  [
+   "Board 2: you scored 10 more moments; reviewer retuned (calibration v3: anchors, isometric angles, one-second read)",
+   "",
+   ""
+  ],
+  [
+   "Port and ferry eps 20-21, third lift: the boardwalk, the ship and the shed each get their own wood (your note), lanterns light outward from the supper table, dawn over the harbour, families on the rocks",
+   "v0.71",
+   "finish 8.2, potential 9.65, blind against v0.64 beside your scored pictures"
+  ],
+  [
+   "Dungeons: Every rail in the mine redrawn at the true 3/4 angle; the mine boss's mouth, eye and swallowed lights; the thunderhead room's depth and one shared style",
+   "v0.72",
+   "Ashah's own: bell 7.5 (pot 9), thunderhead 9 (pot 10), both before this; changes not re-scored"
   ]
  ],
  "next": [],

@@ -10,9 +10,8 @@ m = ''.join((D / f).read_text(encoding='utf-8') for f in sorted(q.name for q in 
 START, END = '\n// <kc1>\n', '\n// </kc1>\n'
 if START in h: h = h[:h.index(START)] + h[h.index(END) + len(END):]                 # welding again over an older cliff piece replaces it
 DK = D / '../../build/depth'; o40, n54 = b64q(D / '../v0.40-src/art/sheet40.png'), b64q(D / 'art/sheet55.png')                       # the ground: the depth kit's sheet with its ruler cuts broken (edge54.py) and the open side of the third shelf (far53.py), plus its solid rock steps
-if h.count(o40) == 1: h = h.replace(o40, n54)
-elif n54 not in h:                                                                                                                     # some older sheet of ours or the kit's
-    o53 = next((o for o in (b64q(D / 'art/sheet54.png'), b64q(DK / 'sheet53.png')) if h.count(o) == 1), None); assert o53, 'the cliff ground sheet in this build is not one I know'; h = h.replace(o53, n54)
+hit = [q for q in re.findall(r"im\[0\]\.src = 'data:image/png;base64,([A-Za-z0-9+/=]{600000,})'", h)]                                       # whichever cliff sheet the build carries, ours goes in its place
+assert len(hit) == 1 and h.count(hit[0]) == 1, 'the cliff ground sheet is not where it was'; h = h.replace(hit[0], n54)
 cj = (DK / 'cliff.js').read_text(encoding='utf-8')
 if cj.split('\n', 1)[0] not in h: m = cj + '\n' + m
 assert h.count(MARK) == 1; h = h.replace(MARK, START + m + END + MARK)
