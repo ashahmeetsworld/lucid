@@ -157,4 +157,11 @@ const ROAD50 = [2214, 2872, 2262, 2904];
 { const c0 = c21At; c21At = function (x, y) { if (x >= ROAD50[0] && x < ROAD50[2] && y >= ROAD50[1] && y < ROAD50[3]) return null; return c0(x, y); }; }
 const CAP50 = [['rock15_3', 2238, 2874, 0], ['rock15_5', 2247, 2877, 1], ['bush_wood_1', 2230, 2875, 0], ['rock15_3', 2236, 2908, 1], ['rock15_1', 2246, 2910, 0], ['bush_wood_2', 2250, 2914, 1]];   // fallen stone and growth over the broken ends
 { const w0 = wlLiveItems; wlLiveItems = function (items, a, b, t, n) { const r = w0.apply(this, arguments); if (scene === 'wild' && Math.abs(hero.x - 2238) < 300 && Math.abs(hero.y - 2890) < 220) for (const [k, x, y, f] of CAP50) { const I = WL_IDX[k]; if (I) items.push({x, y, hw: 14, hh: 24, d: () => wlSpr({I, x, y, f: !!f, s: k}, a, b, t)}); } return r; }; }
+// the same road nearer the haven: the dog runs up it and it met a cliff with no way up. A stair is cut there, like every other road's --
+const STAIR50 = [1308, 3088, 1334, 3176];
+{ const r0 = c21Road; c21Road = function (x, y) { return (x >= STAIR50[0] && x < STAIR50[2] && y >= STAIR50[1] && y < STAIR50[3]) || r0(x, y); };
+  const wb0 = wlBlock; wlBlock = function (x, y) { return x > 1306 && x < 1335 && y > 3098 && y < 3178 && !(typeof wlNpcBlock === 'function' && wlNpcBlock(x, y)) ? false : wb0(x, y); }; }   // the treads between the rails
+{ const a0 = wlAdd; wlAdd = function (s, x, y, o) { return x > 1290 && x < 1342 && y > 3096 && y < 3180 && !/^bloom/.test(s) ? null : a0(s, x, y, o); }; }   // nothing stands on it
+// the west track ran into a paddock fence (day 3 goes this way, out to the shed): there's a gap for it now
+for (const F of WL_FENCES) if (F.pts.length === 2 && F.pts[0][0] === 450 && F.pts[1][0] === 450 && F.gaps) F.gaps.push([450, 3529, 15]);
 window.__kp1 = {P50, down50, ev: s => eval(s)};
