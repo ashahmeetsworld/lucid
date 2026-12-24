@@ -1,0 +1,9 @@
+#### start
+S.set=async(x,y,h,o)=>{await E(`Object.assign(e37(),${JSON.stringify(o)});scene='wild';hero.x=${x};hero.y=${y};hour=${h};snapCam();0`);await wait(700);};
+await S.jumpT('Ep 4 · The cracks'); await S.set(1609,2862,21.5,{told:1,crack:5,koi:3,split:1,seen:1,board:1,done4:1,shut:1,met:{scav:1,bee:1,bus:1},night:1,run:0,got:1,lampmark:1,cl:1200});
+#### kind
+await S.set(1600,2770,21.5,{run:2,got:1,looked:0}); await walk(1609,2835,{r:4,max:9000,until:'!!cut'}); await S.film('k',{every:450,read:900,max:20000}); await wait(500); await shot('kz');
+#### jar
+await walk(1609,2862,{r:4,max:9000}); await walk(1580,2905,{r:4,max:9000,until:'!!cut||!!convo'}); await S.film('j',{every:450,read:900,max:40000}); L(await st(), errs.join('|'));
+#### dawn
+await walk(1609,2898,{r:5,max:15000}); await wait(500); await shot('steam'); await press('Enter',300); await S.film('l',{every:500,read:900,max:40000}); L(await st(), await E('e37().done5'), errs.join('|'));

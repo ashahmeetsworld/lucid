@@ -1,0 +1,32 @@
+#### start
+await S.jumpT('Ep 5 · Shut out'); await wait(800);
+#### gate
+L(await st()); L(await walk(900,2912,{r:8,max:12000}), await walk(919,2906,{r:8,max:5000})); await drain(); L(await st());
+for (const k of ['bus','scav','bee']) { const [x,y]=JSON.parse(await E(`JSON.stringify([FOLK5.${k}.x,FOLK5.${k}.y])`)); L(await walk(x,y+13,{r:5,max:25000})); await press('Enter',400); await drain(); await wait(700); await drain(); L(await st()); }
+await walk(1528,2938,{r:4,max:9000}); await press('Enter',300); await drain(); await wait(300); await drain(); L(await st()); await S.snap('/tmp/beatshots/g1n.json'); L(S.T(), errs.join('|'));
+#### run0
+S.gw = async (i, cond, n=100) => { for (let k=0;k<n;k++){ if (await E(cond.replace(/Q/g,'G37['+i+']'))) return k; await wait(200);} return 'NOWAIT'; };
+S.in=async()=>{L('in',await walk(1609,2888,{r:6,max:9000}),await S.gw(0,'Q.to===0 && Q.hold<=0 && Q.f.x<1530'),await walk(1609,2834,{r:6,max:9000,onConvo:'stop'}),await st());};
+S.home=async()=>{L('out',await walk(1609,2836,{r:6,max:20000,onConvo:'stop'}),await walk(1609,2888,{r:6,max:9000}),await walk(1546,2938,{r:6,max:12000}));await drain();await wait(500);await drain();L(await st(),await E('JSON.stringify([e37().run,e37().miss,e37().got])'),S.T());};
+L('gap',await walk(1609,2888,{r:6,max:9000}),await S.gw(0,'Q.to===0 && Q.hold<=0 && Q.f.x<1530'),await walk(1609,2834,{r:6,max:9000,onConvo:'stop'}));
+L('round',await walk(1660,2730,{r:8,max:9000,onConvo:'stop'}),await walk(1640,2690,{r:8,max:9000,onConvo:'stop'}),await walk(1340,2690,{r:8,max:20000,onConvo:'stop'}),await st()); L(await use('[TR37.x,TR37.y+12]','to talk')); await drain(); L(await st()); L('back',await walk(1340,2690,{r:8,max:20000,onConvo:'stop'}),await walk(1660,2690,{r:8,max:20000,onConvo:'stop'}),await S.gw(0,'Q.to===0 && Q.hold<=0 && Q.f.x<1530')); await S.home();
+#### run1
+await S.in();
+await walk(1735,2640,{r:8,max:20000}); L(await walk(1700,2594,{r:8,max:9000}));
+L(await walk(1310,2596,{r:8,max:25000,onConvo:'stop'}), await st()); await shot('e5lane.jpg');
+L(await S.gw(1,'Q.to===1 && Q.hold<=0 && Q.f.x>1440')); L(await walk(1296,2516,{r:6,max:9000,onConvo:'stop'}), await st()); await shot('e5lane2.jpg'); await press('Enter',400); L(await st());
+L(await walk(1310,2596,{r:8,max:25000,onConvo:'stop'}), await walk(1700,2596,{r:8,max:25000,onConvo:'stop'}), await walk(1735,2660,{r:8,max:9000,onConvo:'stop'}));
+await walk(1609,2836,{r:6,max:20000,onConvo:'stop'}); await walk(1609,2888,{r:6,max:9000}); await walk(1546,2938,{r:6,max:12000}); await drain(); L(await st(), await E('JSON.stringify([e37().run,e37().miss,e37().got])')); await S.snap('/tmp/beatshots/s5r2.json'); L(S.T(), errs.join('|'));
+#### e5d
+S.gw = async (i, cond, n=100) => { for (let k=0;k<n;k++){ if (await E(cond.replace(/Q/g,'G37['+i+']'))) return k; await wait(200);} return 'NOWAIT'; };
+ await S.in();
+L(await walk(1735,2640,{r:8,max:20000,onConvo:'stop'})); L(await S.gw(1,'Q.to===0 && Q.f.x<1590')); L(await walk(1731,2480,{r:6,max:12000,onConvo:'stop'}), await st());
+L(await S.gw(2,'Q.to===0 && Q.hold<=0 && Q.f.x<1600')); L(await walk(1731,2390,{r:6,max:9000,onConvo:'stop'})); L(await walk(1570,2386,{r:7,max:9000,onConvo:'stop'}), await st()); await press('Enter',300); await shot('e5tree.jpg'); L(await st());
+L(await walk(1731,2390,{r:6,max:9000,onConvo:'stop'}), await walk(1731,2484,{r:6,max:9000,onConvo:'stop'}), await st()); L(await S.gw(1,'Q.to===0 && Q.hold<=0'));
+L(await walk(1735,2660,{r:8,max:9000,onConvo:'stop'})); L(await walk(1609,2800,{r:4,max:12000,onConvo:"stop",until:"!!cut"})); await wait(1500); await shot('e5kind.jpg'); await wait(2400); await shot('e5kind2.jpg'); L(await st());
+await walk(1609,2836,{r:6,max:20000}); await walk(1609,2888,{r:6,max:9000}); await walk(1546,2938,{r:6,max:12000}); await drain(); await wait(400); await drain(); L(await st(), await E('JSON.stringify([e37().run,e37().miss,e37().got])')); await S.snap('/tmp/beatshots/s5m.json'); await shot('e5dawn.jpg'); L(S.T(), errs.join('|'));
+#### e5e
+S.gw = async (i, cond, n=100) => { for (let k=0;k<n;k++){ if (await E(cond.replace(/Q/g,'G37['+i+']'))) return k; await wait(200);} return 'NOWAIT'; };
+ await walk(1609,2894,{r:5,max:12000}); L(await st()); await press('Enter',300); await drain(); await wait(900); L(await st(), await S.say()); await shot('e5end.jpg'); await S.snap('/tmp/beatshots/s6.json');
+L('planks', await walk(1609,2830,{r:6,max:7000}), await st());
+L(S.T(), errs.join('|'));

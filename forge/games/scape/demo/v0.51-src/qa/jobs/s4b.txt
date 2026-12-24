@@ -1,0 +1,8 @@
+#### b
+await S.jumpT('Ep 4 · The cracks'); await E(`Object.assign(e37(),{told:1,asks:{a:1,b:1,c:1}});0`);
+#### board
+await E(`e37().crack=3;e37().koi=3;e37().cl=CRK37.L-30;scene='wild';hero.x=1700;hero.y=2420;hour=12;0`); await walk(1731,2392,{r:6,max:12000}); await walk(1690,2358,{r:6,max:12000}); L(await st(), await E('JSON.stringify(e37())')); await press('Enter',300); await S.film('b',{every:700,read:700,max:60000}); L(await st(), S.T(), errs.join('|'));
+#### fall
+await E(`hero.x=919;hero.y=2800;snapCam();0`); await wait(500); await walk(900,2912,{r:6,max:15000,until:'!!cut'}); await S.film('f',{every:450,read:700,max:22000}); L(await st(), await E('e37().done4'), S.T(), errs.join('|'));
+await E(`hero.x=1590;hero.y=2905;hour=9;snapCam();0`); await wait(900); await shot('gapday'); await E(`hour=22;0`); await wait(500); await shot('gapnight');
+L('through', await walk(1609,2835,{r:4,max:9000}), await walk(1609,2895,{r:4,max:9000}));
