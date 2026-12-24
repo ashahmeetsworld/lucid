@@ -53,7 +53,7 @@ PASS 1 (complete Act 1, in play order; ship after EACH round):
   First rooms already exist. Ship EACH piece to BOTH Dungeon Mode (Dungeons list) and the Act 1 game.
   Everything else in the dungeons (choir, Smell's second mini-boss, the rooms between) = pass 2 only. The mine (0.35.5) and Smell room 1 (0.35.4) already exist. Ship each.
 PASS 1 BAR (his 3:52am): no bugs or breaks that ruin progression. Fix every inaccessible area, soft-lock, stuck follower or broken trigger in the round that finds it. Minor bugs can wait for pass 2.
-PASS 2: start again from R1 and lift every section toward 9, using everything learned. Same rounds, ship each. From pass 2 on, each round also includes a PERSONAL PLAYTHROUGH: play the whole section as a first-time player, real keys from its start, to FEEL the experience (pacing, clarity, mood). Log what feels off, then fix it.
+PASS 2: start again from R1 and lift every section toward 9, using everything learned. Same rounds, ship each. From pass 2 on, each round also includes a PERSONAL PLAYTHROUGH: play the whole section as a first-time player, real keys from its start, to FEEL the experience (pacing, clarity, mood). Log what feels off, then fix it. BOOK PICTURES (Ashah 24 Dec 5:19pm AEDT): pass 2 starts only once the beats book has live-build screenshots for every episode (place look + key moments). Every pass 2 round ends by re-capturing the book pictures whose scene changed, then rebuilding the book.
 STOP when (1) the usage limit hits (HARD STOP, never continue after a reset), or (2) every section scores 9.
 
 Every round:
