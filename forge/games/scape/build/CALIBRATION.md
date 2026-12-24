@@ -213,8 +213,8 @@ Reviewer questions learned (ask every time):
 
 - P2-R9 v0.72 · Every rail in the mine redrawn at the true 3/4 angle; the mine boss's mouth, eye and swallowed lights; the thunderhead room's depth and one shared style · Ashah's own: bell 7.5 (pot 9), thunderhead 9 (pot 10), both before this; changes not re-scored. LESSON: Work out what's square on the ground first, then squash it for our angle
 
-- **Kindlewick v0.73 (25 Dec).** Ashah put the travellers' lane 1.5 to 2 below the square: it was flat dusk with no light source and clutter everywhere. LESSON: give a scene one light, make it do the story's act (a door that shuts), clear the ground in front of it, and let shadows point away from it. Lamps were only drawn near the hero, so a camera drift found an unlit street: check what a pan sees, not only where he stands.
-
 - Valley lift 3 (v0.74): the camp went from a disaster scene to a street you read in a second by CUTTING props and standing every door upright on one curve. A threat needs its beat before the rescue: light finds the boy, holds, then the shadow falls. One skewed shadow layer baked from the scene's own sprites fixes every shadow at once. Shipping lesson: pull and check the newest version number right before shipping (two lanes both shipped v0.67, joined in v0.68).
 
 - Port lift 4 (v0.75): when a shadow or drawing has to be recognised, build it from the creature's real sprite shape; a new monster outline nobody has met only reads as 'a ghost'. Light should arrive in the order it would in life (sea first, then the harbour).
+
+- P2-R9 v0.76 · The skeleton king: his breath pours from his jaw and bends round the witch's light, she burns it away, and his hall comes clean and flowers · finish 7.5, potential 9 beside Ashah's scored pictures (old version 7 and 8 on the same sheet); six faults worked on after, not re-scored. LESSON: Give the danger a source you can see, then let the ending undo that same thing
