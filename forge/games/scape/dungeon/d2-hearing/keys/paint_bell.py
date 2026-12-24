@@ -43,5 +43,5 @@ def extra(p, rng, info):   # the headframe: two great raking legs, a cross-beam,
     tset(p, rng, 226, 278, 252)
     for x, y in [(236, 330), (566, 296)]: tool(p, x, y)
     for x, y in [(262, 344), (330, 262), (476, 266)]: helmet(p, x, y)
-i = room('bell', 113, RECTS, [[(326, 520), (326, 420), (340, 372), (390, 340), (460, 322), (520, 296), (545, 262), (545, 104)]], [[250, 312, 6, 'prop'], [566, 366, 6, 'prop'], [240, 402, 6, 'prop'], [380, 416, 6, 'prop']], tun=[498, 192], WH=62, holes=[(400, 232, 52, 26)], deco=deco, extra=extra)
+i = room('bell', 113, RECTS, [[(326, 520), (326, 404), (545, 294.5), (545, 104)]], [[250, 312, 6, 'prop'], [566, 366, 6, 'prop'], [240, 402, 6, 'prop'], [380, 416, 6, 'prop']], tun=[498, 192], WH=62, holes=[(400, 232, 52, 26)], deco=deco, extra=extra)
 print(i['sock'][:3], len(i['sock']))
