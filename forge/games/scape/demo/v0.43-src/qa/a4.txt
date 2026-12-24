@@ -1,0 +1,1 @@
+await S.jumpT('Ep 20 · A borrowed name'); for (const [x,y,l] of [[5080,3520,'west quay'],[5060,3600,'w terrace'],[5110,3720,'stilt'],[5120,3830,'sw quay'],[5262,3730,'pier end'],[5500,3540,'east'],[5590,3560,'e far'],[5560,3860,'se quay'],[5300,3420,'tunnel']]) { const r=await walk(x,y,{r:8,max:9000}); L(l, JSON.stringify(r), await S.st0(), await E('scene')); } S.err();

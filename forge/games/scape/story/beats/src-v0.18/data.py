@@ -8,13 +8,15 @@
 # Keep the hidden layer OUT of titles, lines and webs. It lives only in HIDDEN_OVERVIEW (overview page, marked internal).
 
 TITLE = "Scape · Story beats"
-VERSION = "v0.18"
+VERSION = "v0.18.2"
 DATE = "24 Dec 2026"
 BUILT_NOTE = "Act 1 is built as a season in 8 milestones, and all 8 are playable. The final playthrough pass is done, and the whole season now plays in demo v0.32. Episode pages show the build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31."
 
-AS_OF = "Current to 24 Dec, 3:49am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
+AS_OF = "Current to 24 Dec, 4:03am: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
 
 CHANGES = [
+    ("Two bosses picked", "The hanging one is the mine's boss. The thunderhead is the shrine's first mini-boss, for now. Each has its own page."),
+    ("Episodes 4 to 21, as built", "What the live build did where a page was open. All draft, for Ashah to judge in play."),
     ("Act 1, re-shaped", "Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back."),
     ("Dungeon 2 is the mine", "The old dark is gone. New pages: the place, its three key rooms, why it matters."),
     ("Dungeon 3 is the golden shrine", "Two halves, her burn-clean loop, and the king who makes the stench."),
@@ -63,8 +65,8 @@ HIDDEN_OVERVIEW = "Havens rise through seven body centres (Root, Sacral · Solar
 # ---------------------------------------------------------------- combat: dungeons and families
 DUNGEONS = [
     dict(n=1, act=1, place="the spirit wood", lesson="Read it, then hit it", how="Every spirit breathes open and guarded. Watch the tell, strike while it's open.", st="HIS", spirits="wisps, sprouts, antlered sheets: upset, not evil"),
-    dict(n=2, act=1, place="the mine", lesson="Fight by ear", how="An old mine sealed off in cliff country, eaten by shadow; the way through the mountain. Sound first, then its ripple. The Ranger plants and fires at what he hears while the boy covers him. The boss's false sounds have no ripple.", st="HIS", spirits="true-black shadows; skull-flames whose light isn't safe; two mini-bosses, the great bell and the great choir (order is a draft: bell earlier, choir deeper)"),
-    dict(n=3, act=1, place="the golden shrine", lesson="Follow the clean air, then the stench", how="A golden dome in Kindlewick's outskirts. Clean trails lead to the witch; then only she can follow the stench to its source, the skeleton king. She shoves spirits out of the fumes, the crew strikes, she burns the room clean.", st="HIS", spirits="mutated spirits that turn back to clean blue; the skeleton king"),
+    dict(n=2, act=1, place="the mine", lesson="Fight by ear", how="An old mine sealed off in cliff country, eaten by shadow; the way through the mountain. Sound first, then its ripple. The Ranger plants and fires at what he hears while the boy covers him. The boss is the hanging one: it arrives at the seam, hangs and swings, then you're inside its mouth, where false sounds have no ripple; its eye opens and the first swing ever lands. Draft in between: it stops dead when it hears you, and bites where the last sound was.", st="HIS", spirits="true-black shadows; skull-flames whose light isn't safe; two mini-bosses, the great bell and the great choir (order is a draft: bell earlier, choir deeper); boss, the hanging one (locked)"),
+    dict(n=3, act=1, place="the golden shrine", lesson="Follow the clean air, then the stench", how="A golden dome in Kindlewick's outskirts. Clean trails lead to the witch; then only she can follow the stench to its source, the skeleton king. She shoves spirits out of the fumes, the crew strikes, she burns the room clean.", st="HIS", spirits="mutated spirits that turn back to clean blue; first mini-boss, the thunderhead (Ashah's pick for now; all six options stay swappable), second not chosen; the skeleton king"),
     dict(n=4, act=2, place="the market below", lesson="Know the price", how="Power-ups on offer mid-fight. Take them now and pay later. Spend well or run dry.", st="DRAFT", spirits="first dream beasts: hungry, bargaining"),
     dict(n=5, act=2, place="the heavy rooms", lesson="Brace and hold", how="Weight and contact. Some hits must be taken and held, not dodged. The Mender keeps you up.", st="DRAFT", spirits="beasts that cling and press"),
     dict(n=6, act=2, place="alone", lesson="Trust your own read", how="Rooms rearrange and talk back. Cues lie. Only what you've learned holds.", st="DRAFT", spirits="beasts that wear the crew's faces"),

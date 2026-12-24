@@ -650,3 +650,22 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - DRAFT for him: the carvings and the gap, the blue moth and the wiped hand, the cart that turns its back, half a bun, the burnt hand on the door, who has the cellar hatch (built as her mother), the FULL sign and the snuffed lamps, the leaning flame, the bowls that light themselves, the lamp maker's crooked line, the warmed hands; ep 17 lesson, ep 19 lesson and principle.
 - Learned: any act smaller than a whole body needs a close-up, planned before building; a new story spot can quietly remove a house. Changed: CALIBRATION, the round 8 brief.
 - Source: games/scape/demo/v0.42-src/. Next = round 8 (games/scape/build/BRIEF-R8-port-ferry.md).
+
+## 2026-12-24 3:08pm AEDT · Scape · Act 1 demo v0.43 LIVE (round 8: the port and the ferry, episodes 20 and 21, the end of Act 1)
+
+- On Catalyst: every library. Act 1 can now be played from the ranch to its end card.
+- Reviewer, two rounds: finish 6.5, potential 8.5 (ep 20 6.5/8.5, ep 21 7/9). Small fixes after the last one not re-scored.
+- Tested with real keys: end of ep 19 to the end card in one unbroken run on the shipped file (5 min 21 s, no script errors), every new start, save and reload mid-line and mid-channel, 60 frames a second. Pier at night went from 15 to 60. Sound, phone size and a run from New Game not tested.
+- DRAFT for him: the line of people with a gap, the memories they invent, the dog moment and the empty crate, three marks, names on a washing line, supper on the pier, the bed over the shed, the little one taking the gap, steering by his lamp, the leaflet round the egg (the one hint), the witch not stepping away, the held look back, the final boat picture.
+- Learned: carried things sit at chest height so faces show; a gathering is an open ring with space round the hero; never relight a sprite every frame. Changed: CALIBRATION, the round 9 brief.
+- Source: games/scape/demo/v0.43-src/. Next = round 9 (games/scape/build/BRIEF-R9-dungeon-keys.md).
+
+## 24 Dec 2026, 3:15pm AEDT · Story beats v0.18.2
+- New pages: the hanging one (the mine's boss, p47) and the thunderhead (the shrine's first mini-boss "for now", p60). Boss steps 3 and 4 (stops dead, bites the last sound) stay DRAFT: they came after his yes to the phase plan.
+- Episodes 4 to 21 now carry what the live build did where a page was open, all DRAFT. Two diverged copies of the source (rounds 2 and 3) are merged.
+- check_fresh passes for every Act 1 section, d2, d3 and enemies at 2026-12-23T17:06. Deck unchanged: it names no boss.
+
+## 24 Dec 2026, 3:35pm AEDT · Scape · demo v0.44 LIVE (round 9, piece 1: the great bell)
+- Hearing's mini-boss room, in Dungeon Mode and in the mine. Reviewer finish 6.5, potential 8.5; fixes after not re-scored.
+- Real keys from the mine's entrance to the way out in one run, no script errors, 60 frames a second (the mine's first room went from 36 to 60). Sound not checked by ear.
+- DRAFT for him: its attacks, the hoist hall with the empty yoke, the ending. Notes: games/scape/build/as-built-R9-dungeon-keys.md.

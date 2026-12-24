@@ -193,6 +193,20 @@
           "size": 27450586,
           "sha256": "3756b27295570f391e35ecec1ebef30f837c9f420e87ed4efbeb6a7403009ecc",
           "notes": "Act 1 pass 1, round 7: Kindlewick episodes 17 to 19 (the shrine's door, back in town, the tunnels). Reviewer finish 6, potential 8.5. Drafts for Ashah to judge."
+        },
+        {
+          "version": "0.43",
+          "path": "forge/platform/builds/scape/0.43/index.html",
+          "size": 28261419,
+          "sha256": "e16c60bba664bcbbcb07cca5f46e84d555a8499290633ace91a1b9826d58ccbd",
+          "notes": "Act 1 demo v0.43 · the port and the ferry (eps 20-21), the end of Act 1. Reviewer: finish 6.5, potential 8.5"
+        },
+        {
+          "version": "0.44",
+          "path": "forge/platform/builds/scape/0.44/index.html",
+          "size": 28684070,
+          "sha256": "82b805e209a9c8a25d45c81c4f98ee389f5b7d0e6e2541b7f383aa478476c7b1",
+          "notes": "Act 1 demo v0.44: Hearing mini-boss, the great bell, in Dungeon Mode and the mine (reviewer finish 6.5 / potential 8.5)"
         }
       ],
       "release": "upcoming"

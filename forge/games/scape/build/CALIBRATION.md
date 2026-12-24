@@ -61,3 +61,19 @@ Reviewer questions learned (ask every time):
 - LESSON 4: the unbroken run caught a camera zoom that stuck after the bedroom; every jump start missed it. Any code that changes room must refit the view.
 - LESSON 5: when an episode's meaning sits in how a crowd behaves, draw that behaviour first (backs, shoulders up, heads down). Staging can't rescue a smiling sprite.
 - LESSON 6: a close-up drawn in code (the notice, the moth lamp, the lamp's underside) reads better than any caption and costs little.
+
+## R8 (port + ferry eps 20-21, v0.43, 24 Dec)
+- Reviewer finish 6.5 twice (last: ep 20 6.5, ep 21 7) / potential 8.5 (ep 21 9). Best ending so far.
+- WHAT WORKED: close-ups and full-view pictures planned before building. The look back and the hand going out to where the dog's head would be both read with no words.
+- WHY NOT 7: ep 20 plays its two warmest moments (the line, supper) in the wide view with a dozen small people. A crate sat over every face until the second review.
+- LESSON 1: anything somebody carries sits at chest height. Check the face is visible in every frame of a repeated action.
+- LESSON 2: a gathering is an open ring of 6 with clear space round the hero; everybody else goes to the edges.
+- LESSON 3: speed. A live canvas filter on each sprite, or relighting each person every frame, cost three quarters of the frame rate. Make the lit picture once per step of light and keep it.
+- LESSON 4: captions, clock and buttons come off for every full-view picture, and any caption is cleared before the last one.
+
+## R9.1 (the great bell, v0.44, 24 Dec)
+- Reviewer finish 6.5 / potential 8.5 on the first review; its five fixes went in after and were not re-scored.
+- WHAT WORKED: the room's story is in the room (an empty yoke) and the ending changes the room (every socket lit, once). No captions needed.
+- LESSON 1: "now you can hit it" must start only when the attack has passed the player, or the invitation is a trap.
+- LESSON 2: two attacks never share a wind-up picture. LESSON 3: bring both heroes to their marks for an ending.
+- SPEED: the pair ran through a live filter every frame (36 fps). Baked once: 60 fps, same pixels.

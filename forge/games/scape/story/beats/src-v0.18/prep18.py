@@ -17,6 +17,7 @@ for n in ('reek', 'trail'): add(n, f'smell-r3/{n}-idle0', f'smell-r3/{n}-clean0'
 add('king', 'd2-d3-v0.2/d3-skeleton-king-idle0', 'd2-d3-v0.2/d3-skeleton-king-fade')
 for n in ('pip', 'moss', 'elder'): add(n, f'master/d1-{n}')
 add('boy', 'master/boy-native'); add('ranger', 'master/ranger-full-colour-native')
+for n in ('idle0', 'tell1', 'rain0', 'empty0', 'clean0'): SPR['m_th_' + n[:-1]] = A + f'bosses-r5/thunderhead-{n}.png'   # his pick 24 Dec 4:00am, "for now": swap here
 for k, p in SPR.items():
     im = Image.open(p).convert('RGBA'); im = im.crop(im.getbbox()); im.save(f'{OUT}/{k}.png')
 for k, p in {'d2_rock': S + 'dungeon/d2-hearing/n52.png', 'd3_fumes': S + 'dungeon/d3-smell/room1/02-fumes-bounce.png', 'd3_blue': S + 'dungeon/d3-smell/room1/03-revert-to-blue.png',
@@ -27,6 +28,9 @@ r = Image.open(S + 'art/crew/ranger-bandage-v0.2/ranger8-bandage-A.png').convert
 r.save(f'{OUT}/m_ranger0.png')
 bg = Image.new('RGBA', (r.width + 2, r.height + 4), (226, 220, 206, 255)); bg.paste(r, (1, 2), r)
 bg.resize((bg.width * 6, bg.height * 6), Image.NEAREST).save(f'{OUT}/pt_ranger18.png'); bg.resize((bg.width * 6, bg.height * 6), Image.NEAREST).save(f'{OUT}/ranger_front18.png')
+# the Hearing boss (his pick 24 Dec 4:02am): only the -flare frames, how one flare catches it in play. Never the -lit ones.
+for k, p in {'seam': 'great-shadow-seam', 'hang': 'hanging-swingR', 'heard': 'hanging-heard', 'bite': 'hanging-bite', 'in': 'hanging-in1', 'end': 'hanging-end'}.items():
+    im = Image.open(A + f'bosses-r5/{p}-flare.png').convert('RGB'); im.resize((im.width * 5, im.height * 5), Image.NEAREST).save(f'{OUT}/ho_{k}.jpg', quality=90)
 R = S + 'art/refs-all/'
 for k, p in {'v_turn': 'valley-turning-autumn-caravan', 'v_cut': 'n46', 'v_slip': 'n33', 'v_tree': 'n62', 'c_bowl': 'n71', 'c_up': 'n60', 'c_fire': 'p38', 'c_spill': 'n43', 'p_town': 'n02', 'p_ship': 'n55', 'p_cove': 'n75', 'p_lanes': 'n89'}.items():
     im = Image.open(R + p + '.png').convert('RGB')

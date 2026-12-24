@@ -23,7 +23,7 @@ def web(wb):
         if n[0] not in linked: w(f"- {n[4]} ({kinds[n[3]]})")
     w("")
 
-w(f"# {TITLE} {VERSION}\n\n{DATE} · the text companion to story-beats-{VERSION}.pdf. Both are built from src-{VERSION}/data.py.\n")
+w(f"# {TITLE} {VERSION}\n\n{DATE} · the text companion to story-beats-{VERSION}.pdf. Both are built from src-v0.18/data.py.\n")
 w("Tags: MAJOR moves the story · MINOR texture · SIDE optional. HIS = his call · DRAFT = a proposal, bin it freely · OPEN = his question, with a lean. The whole season plays in demo v0.32 (the final pass). Episode pages say which build they were written from: v0.32 where the final pass changed them, otherwise v0.28 (episodes 1 to 3), v0.29, v0.30 or v0.31.\n")
 w(f"## What's new in {VERSION}\n")
 for a, b in CHANGES: w(f"- **{a}.** {b}")
@@ -47,6 +47,7 @@ w("# Act 1 · The boy\n")
 w("\n## The new Act 1 (his locks 19-24 Dec). Build from this section.\nLOCKED = his yes. DRAFT = proposed: build it, he judges it in play.\n")
 w("Ages: boy 10 / 15 / 20 · Ranger 20 / 25 / 30 · witch 15 / 20 / 25.\n")
 w("Ranch, days 1 to 3: he takes Grandma's lamp out on each adventure and she has him hang it on its hook before bed. Errands send him to the haven and other parts of the valley. Once she's gone he never hangs it up; he takes it with him. In bed he lies awake and hops straight out. Everything else in episodes 1 to 3 stays.\n")
+w("BUILT in v0.36 (24 Dec): the lamp ritual; a day 2 loaf for the scavenger; a day 3 trip for lamp oil and a new wick; the night walk home from the spirit wood. The loaf, oil and wick errands and the night-walk line are DRAFT until Ashah has played them. After the loss the lamp waits on the porch boards and he takes it with him.\n")
 def tri_md(t):
     for l, (x, v) in zip(("Parable", "Learns", "Principle"), t): w(f'- {l} ({"LOCKED" if v else "DRAFT"}): <i class="zmm">{x}</i>')
 for z in ZONES:

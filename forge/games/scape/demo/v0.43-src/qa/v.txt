@@ -1,0 +1,2 @@
+await S.jumpT('Ep 20 · A borrowed name'); for(const [x,y] of [[5062,3420],[5010,3440],[4960,3500],[5090,3440],[5560,3440],[5620,3520]]){ await E(`hero.x=5300;hero.y=3470;0`); await walk(x,y,{r:5,max:9000}); L(x,y,'->',await S.st0()); }
+const o=[]; for(let y=3280;y<3700;y+=12){ const r=await E(`(()=>{let r='';for(let x=4860;x<5760;x+=12)r+=wlBlock(x,${y})?'#':'.';return r})()`); o.push(y+' '+r);} L('\n'+o.join('\n'));
