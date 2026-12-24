@@ -10,7 +10,8 @@
 - **NEVER LOSE AMBIENCE IN A LIFT.** Old vs new frame side by side before ship: the guard lost the beam on the boy, the war road lost firefly density; both stayed at his old score.
 - **SHADOWS one direction per scene; NPCs distinct silhouettes** (still read as the boy).
 - **GLIMPSE STAGING:** a figure you're meant to notice sits high on screen to one side, hidden among trees, on ground you can only reach by going round (like the bird watcher).
-- **FILM-STILL MOMENTS** (his idea): key moments composed like a still from the touchstone films/cartoon (internal only, never named, never traced): one light source, framing, foreground silhouettes, every frame a painting.
+- **FILM-STILL MOMENTS** (his idea, 3:38 + 3:53am): take a real storyboard-like shot from the touchstone films/cartoon and drop our world into it: keep its COMPOSITION, LIGHT SOURCE, FOREGROUND, NEGATIVE SPACE and MOOD; never its drawing style or camera angle (our 3/4 view, sprites and palette stay). Only high/wide shots qualify. Internal only, never named, never traced. TRIAL: war road only in round 2; spreads only if his 9am score says it worked.
+- **RANGER WATCHES** (his 3:53am): facing the boy, head follows him, a glint on his one eye; hidden in trees.
 - **POTENTIAL must DISCRIMINATE.** His potentials: 10 for most rich scenes, 6 camp, 8 cliff. The reviewer gave ~9 to everything. The problem is no spread, not only generosity.
 
 **POTENTIAL NOTCH-DOWN (Ashah, 25 Dec 2026 2:29am):** the reviewer's potential 9s were too generous. Every potential the reviewer would have called 9 is now 7.5-8; past potential 9s read as 7.5-8. A real 9-10 potential = he would believe it is a 10 once finished. Not a big push down ("a lot going well"); his 9am board recalibrates again. PRIORITY: potential to 10 first, then finish to 9.

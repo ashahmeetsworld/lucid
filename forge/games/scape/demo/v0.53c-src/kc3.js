@@ -4,7 +4,7 @@
 // coming down it a step at a time.
 // ===============================================================================================================================
 // [picture, foot x, foot y, half width, how far up it blocks, kind]
-const WAR_C = [['trench1', 2628, 700, 48, 13, 'g'], ['flag0', 2584, 692, 4, 5], ['bank0', 2640, 678, 54, 14], ['spears', 2716, 676, 10, 6], ['tower', 2660, 540, 26, 12], ['flag1', 2744, 538, 4, 5], ['spears', 2826, 548, 10, 6], ['flag0', 2764, 702, 4, 5],
+const WAR_C = [['trench1', 2628, 700, 48, 13, 'g'], ['spears', 2716, 676, 10, 6], ['tower', 2660, 540, 26, 12], ['flag1', 2744, 538, 4, 5], ['spears', 2826, 548, 10, 6], ['flag0', 2764, 702, 4, 5],
   ['bank1', 2664, 242, 37, 12], ['flag1', 2762, 240, 4, 5], ['spears', 2848, 246, 10, 6], ['trench0', 2790, 318, 66, 13, 'g'], ['way0', 2566, 628, 8, 6], ['way1', 2434, 588, 8, 6], ['way0', PS40[0] - 62, 250, 8, 6], ['way1', PS40[0] + 58, 254, 8, 6]];
 const CLIMB_C = [PS40[0], Math.max(...[PS40[1]]) + 2];
 { const box = (d, [n, x, y, hw]) => { const I = KC.A[n], up = n === 'tower' ? 40 : 30; return Math.abs(d[1] - x) < hw + 12 && d[2] > y - up && d[2] < y + 14; }, out = CL39.deco.filter(d => /^(tuft|rock|red|props|pine)/.test(d[0]) && (WAR_C.some(q => box(d, q)) || Math.abs(d[1] - PS40[0]) < 84 && d[2] < 262 && d[2] > 0)); for (const d of out) CL39.deco.splice(CL39.deco.indexOf(d), 1); }
