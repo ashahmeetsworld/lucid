@@ -107,17 +107,20 @@ def rim(im, a, broken):
             i = x - 78; y0, y1 = 41 - [0, 1, 1, 0, 0, 1, 2, 1, 0][i], 46 + [0, 0, 1, 2, 1, 0, 0, 1, 1][i]
             for y in range(y0, y1): im[y, x] = RW[2] if y == y0 else RW[1] if y == y0 + 1 else EARTH[[2, 1, 0, 0, 0, 0, 0][min(6, y - y0 - 2)]]
             im[y0 - 1, x] = RW[3]; im[y1, x] = RW[6]; im[y1 + 1, x] = RW[5]
-        alpha[39:49, 78:87] = 255
+        for k in range(1, 6):                                                    # and down its outer side: the boards parted, one end dropped
+            for y in range(41, 48): im[y, 85] = EARTH[0] if 42 < y < 47 else EARTH[2]
+        for y in range(40, 50): im[y, 86] = RW[1] if y < 42 else EARTH[0] if y < 47 else RW[3]; im[y, 87] = EARTH[0] if y < 48 else hx('#24140f')
+        alpha[39:50, 78:88] = 255
     return alpha
 
-bowl = DEPTH - 3.5 * np.clip(np.hypot((X - 46) / 36, (Y - 41) / 19) - .25, 0, 1) + (n12 - .5) * 1.6       # deeper in the middle
+bowl = DEPTH - 5 * np.clip(np.hypot((X - 46) / 36, (Y - 41) / 19) - .15, 0, 1) + (n12 - .5) * 1.6       # deeper in the middle
 LIL = [(63, 23, 5, 3, 1), (73, 28, 5, 3, 0), (66, 31, 3, 2, 0), (54, 20, 3, 2, 0), (22, 43, 5, 3, 1), (30, 49, 4, 2, 0)]
 def water(im, L, crack):
     over = np.zeros((H, W), bool)
     s = IN & (K >= L); srcy = np.clip(Y - L, 0, H - 1); c = bowl[np.clip(Y - L + DEPTH, 0, H - 1), X] - L; edge = np.zeros((H, W))
     for k in range(1, 7): edge += (np.roll(IN, k, 1) & np.roll(IN, -k, 1) & np.roll(IN, -k, 0)) / 6
     c = np.minimum(c, 1 + 2.2 * c * edge); w = s & (c > .4); base = im.copy()
-    dl = np.clip(c / 12 * 6 + (n5 - .5) * 1.3, 0, 6); q = np.round(dl).astype(int); col = np.array(WAT)[q]; al = np.clip(.34 + c * .075, 0, .93)[..., None]
+    dl = np.clip(c / 12 * 6 + (n5 - .5) * 1.3, 0, 6); q = np.round(dl).astype(int); col = np.array(WAT)[q]; al = np.clip(.30 + c * .062, 0, .9)[..., None]
     im[w] = (base * (1 - al) + col * al)[w]; top = K - L
     m = w & (top < 5); im[m] = im[m] * .66 + np.array(WAT[6]) * .1             # the far wall's shadow and its picture in the water
     m = w & (top >= 2) & (top < 5) & ((X * 7 + top * 3) % 11 < 7); im[m] = im[m] * .8 + RW[3] * .2
@@ -127,7 +130,7 @@ def water(im, L, crack):
         yy = y + L - 3
         if w[min(H - 1, yy), x] and w[min(H - 1, yy), x + n]: im[yy, x:x + n] = WAT[0]
     for x, y, rx, ry, fl_ in LIL:                                             # lily pads throw a shadow down onto the floor: that gap is the depth
-        yy = y + L - 3; e = ((X - x) / (rx + .3)) ** 2 + ((Y - yy) / (ry + .2)) ** 2; notch = (X > x + 1) & (np.abs(Y - yy + .4) < .6); p = (e < 1) & ~notch & s; sh = np.roll(np.roll(p, 4, 0), 2, 1) & w & ~p; im[sh] = im[sh] * .62
+        yy = y + L - 3; e = ((X - x) / (rx + .3)) ** 2 + ((Y - yy) / (ry + .2)) ** 2; notch = (X > x + 1) & (np.abs(Y - yy + .4) < .6); p = (e < 1) & ~notch & s & np.roll(IN, -1, 0) & np.roll(IN, 1, 1); sh = np.roll(np.roll(p, 4, 0), 2, 1) & w & ~p; im[sh] = im[sh] * .62
         im[p] = hx('#4f8f3c'); im[p & (Y < yy) & (X < x + 1)] = hx('#8cc458'); im[p & ~np.roll(p, -1, 0)] = hx('#2c5a30'); im[p & ~np.roll(p, 1, 0)] = hx('#a8d868'); over |= p
         if fl_ and s[yy - 1, x - 1]: im[yy - 2:yy, x - 2:x + 1] = hx('#f29ab4'); im[yy - 2, x - 1] = hx('#ffe08a'); im[yy - 1, x - 2:x + 1] = hx('#d8688e'); over[yy - 2:yy, x - 2:x + 1] = True
     for x, y in [(21, 33), (23, 32), (25, 34), (72, 49), (70, 51), (74, 47)]:                                       # reeds stand in it, near the sides
