@@ -19,6 +19,18 @@ async function listDir(base, dir) {
   return [...(await r.text()).matchAll(/href="([^"/?#]+)"/g)].map(m => decodeURIComponent(m[1]));
 }
 
+// next likely versions after v (patch, minor, major), followed a few steps
+async function probe(base, dir, pattern, v) {
+  const found = []; let cur = v;
+  for (let step = 0; step < 6; step++) {
+    const p = cur.split('.').map(Number); while (p.length < 2) p.push(0);
+    const next = [[...p.slice(0, 2), (p[2] || 0) + 1].join('.'), [p[0], p[1] + 1].join('.'), [p[0] + 1, 0].join('.')];
+    let hit = '';
+    for (const c of next) { const name = pattern.replace('*', c); const r = await fetch(`${base}/${dir}/${encodeURIComponent(name)}`, { method: 'HEAD' }).catch(() => null); if (r && r.ok) { hit = c; found.push(name); break; } }
+    if (!hit) break; cur = hit;
+  }
+  return found;
+}
 const clean = g => ({ id: g.id, title: String(g.title || '').slice(0, 80), world: String(g.world || '').slice(0, 40), kind: String(g.kind || 'Read').slice(0, 30),
   blurb: String(g.blurb || '').slice(0, 300), art: typeof g.art === 'string' ? g.art : null, unlock: String(g.unlock || ''), needs: String(g.needs || '').slice(0, 60), source: g.source || null });
 
@@ -30,10 +42,12 @@ export async function syncGifts(env, base, gifts, log) {
     if (!g.source || !/^[a-z0-9/_.-]+$/i.test(g.source.dir || '') || !g.source.pattern) continue;
     try {
       const re = toRe(g.source.pattern);
-      const names = (await listDir(base, g.source.dir)).filter(n => re.test(n));
+      const have = await env.FILES.get(`gift/${g.id}/meta`, 'json');
+      let names;
+      try { names = (await listDir(base, g.source.dir)).filter(n => re.test(n)); }
+      catch (e) { if (!have) throw e; names = [have.file, ...(await probe(base, g.source.dir, g.source.pattern, have.version))]; } // listing refused (GitHub rate limit): look for the next versions by name instead
       const best = names.reduce((a, n) => (!a || newer(verOf(n), verOf(a)) ? n : a), '');
       if (!best) continue;
-      const have = await env.FILES.get(`gift/${g.id}/meta`, 'json');
       if (have && have.file === best) continue;
       const r = await fetch(`${base}/${g.source.dir}/${encodeURIComponent(best)}`);
       if (!r.ok) { log.push(`gift ${g.id}: ${r.status}`); continue; }
