@@ -6,7 +6,7 @@ for (const [n,x,y] of [['sitter',146,316],['sweeper',362,296],['vendor',518,340]
 await wait(1500); await drain(); L(await st(), await E('JSON.stringify(e37())'), await E('CAT.x|0')); await S.snap('/tmp/beatshots/f3.json'); L(S.T(), errs.join('|'));
 #### f4
 
-for (let k=0;k<9 && +(await E('e37().koi'))<3;k++) { const i=k%3; if (+(await E('e37().fish['+i+']'))) continue; await walk([284,358,322][i],[326,322,356][i],{r:5,max:9000}); await press('Enter',300); await walk(384,370,{r:5,max:9000}); await press('Enter',300); await drain(); L(await E('e37().koi')); }
+for (let k=0;k<9 && +(await E('e37().koi'))<3;k++) { const F=JSON.parse(await E('JSON.stringify(e37().fish)')); const j=F.findIndex(q=>!q); await walk([290,358,320][j],[340,335,292][j],{r:5,max:9000}); L('near',await E('(()=>{const q=interactNear();return q&&q.label})()')); await press('Enter',300); await walk(384,370,{r:5,max:9000}); await press('Enter',300); await drain(); L(await E('e37().koi')); }
 if (+(await E('e37().koi'))<3) L('STOPPED: koi missing');
 await walk(622,336,{r:6,max:15000}); await hold('ArrowRight',900); await wait(700); L(await st());
 await walk(1720,2500,{r:8,max:25000}); await walk(1731,2388,{r:6,max:12000}); await walk(1625,2380,{r:6,max:12000}); await walk(1690,2358,{r:6,max:12000}); L(await st()); await press('Enter',400); await drain(); await wait(400); await drain(); L(await st()); await S.snap('/tmp/beatshots/f4z.json'); L(S.T(), errs.join('|'));

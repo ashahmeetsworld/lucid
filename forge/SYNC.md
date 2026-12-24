@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.23
+# forge/SYNC.md · Lucid house facts for the game projects · v1.24
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -63,6 +63,8 @@ Feel (his words): "very energised, a bit of that PS2 era video game vibe, retro 
 | Slideshow Rules v1.2 (his source of truth for all slides) | forge/house/slideshow-rules.md · Notion https://app.notion.com/p/42fcc99792cd8153a476cf9b3891aa4a (archive) | Read before any slides; update on his refinements |
 
 **House method: `forge/house/` is the source for the house method** (hard rules card, worker start map, crew pass and gates, slideshow rules, the six ideals and the science library, the knot). Start at `forge/house/README.md`. The A·M·W OS keeps it current; read it, don't edit it.
+
+**The bar for everything, every game, every reply: lasting treasures** (nothing that isn't needed, nothing missed, never "good enough"; say unasked where something falls short and how to lift it). Full line: `forge/house/hard-rules-card.md`, Before you start.
 
 **Game-making lessons: every game reads `forge/studio/TRANSFER.md`** (the cross-game store of what each game learned) **and keeps its own window, a readiness pack built from `forge/studio/new-game/READINESS-TEMPLATE.md`** at `forge/games/<game>/build/READINESS.md`. A new game builds it on day one (`forge/studio/new-game/START-HERE.md`, step 0). Both live in the Studio Book; this is only the pointer.
 
@@ -233,3 +235,6 @@ His words (24 Dec): finishing Scape gifts you the story beats booklet in the Arc
 
 ## v1.23 (24 Dec 2026) · POINTER: TRANSFER.md and each game's readiness pack
 His words, 24 Dec 2026: "this is just another single store with multiple windows situation ... so every project can learn ... when AMW OS ... initiates automatically the next project for the next game, the game should have its window built too." Added the pointer under the house method line: every game reads forge/studio/TRANSFER.md and keeps a readiness pack from forge/studio/new-game/READINESS-TEMPLATE.md, built on day one. Asked for by the Scape project in forge/status/scape.md. (A·M·W OS, Operations · Knowledge)
+
+## v1.24 (25 Dec 2026) · STANDARD: lasting treasures
+His words, 24 Dec 2026: "the standard of 'lasting treasures' runs through every fucking thing we do" and "that satandards tihng i said goes project wide and even into the other projects like fatal frenzy and scape etc...this goes into the store for sure where all windows can see". Pointer added under the house method line; the rule itself lives in forge/house/hard-rules-card.md (v2.3). (A·M·W OS, Operations · Knowledge)

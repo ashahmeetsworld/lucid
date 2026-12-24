@@ -28,5 +28,8 @@ d3 = sub(d3, "  if (s.rv) return [S, S.clean", "  if (s.rv || s.clr > 0) return 
 d3 = sub(d3, "if (mode === 'ending' && D3.lost) d3Start(); }", "if (mode === 'ending' && D3.lost) K.id === 'r1' ? d3Start() : gameOver(); }")
 d3 = sub(d3, "mode === 'over' || mode === 'paused')) { e.preventDefault(); d3Start(); }", "mode === 'over' || mode === 'paused')) { e.preventDefault(); kAgain(); }")
 js = ''.join(crew if f == 'crew' else rd(f'{S}/{f}.js') for f in ['base', 'pre2', 'act2', 'crew', 'team']) + post + d3 + ent + rd(D + '/../../keys/kcore.js') + ''.join(rd(f'{D}/{f}.js') for f in ['keys3', 'thunder', 'witch', 'king'] if os.path.exists(f'{D}/{f}.js'))
+# the recorded sounds: only the ones this page's cues name are packed in
+SF = rd(D + '/../../keys/ksnd.js') + rd(D + '/snd3.js'); SN = D + '/../../keys/snd/'
+js += 'const KROOMTONE = [\'bed-shrine\', .8, 1.2, .5, 1900], KSB = ' + json.dumps({k[:-4]: base64.b64encode(open(SN + k, 'rb').read()).decode() for k in sorted(os.listdir(SN)) if k.endswith('.mp3') and ("'" + k[:-4] + "'" in SF or k == 'bed-shrine.mp3')}) + ';\n' + SF
 out = sys.argv[1] if len(sys.argv) > 1 else D + '/OUT-shrine.html'
 open(out, 'w').write(rd(S + '/page_smell.html').replace('/*__GAME__*/', rd(S + '/base_assets.js') + '\nASSETS.ranger = "data:image/png;base64,' + base64.b64encode(open(D + '/../../keys/ranger.png', 'rb').read()).decode() + '";\n' + 'const D3A = ' + json.dumps(A) + ';\n' + js)); print('ok', out, os.path.getsize(out) // 1024, 'KB')
