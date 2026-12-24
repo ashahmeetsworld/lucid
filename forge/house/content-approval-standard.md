@@ -125,10 +125,10 @@ CHECK: would anyone say "that's very [source]"? Then go back to the question beh
 - Never change copy on approved or held pieces unless he asks. Copy is discussed first and changed on his yes.
 - Pieces that aren't held get a visible, substantial improvement, not nudges. Show the before and after.
 - When he asks for a verdict, rate it honestly against this standard and give the fix for each.
-- When he hands over a line to work on, give three options that share nothing: a different opening, image, structure and ending each, never his flagged opening kept. Then he can see which parts work and piece the best together. Each option must earn its place; no filler third. (His RED FLAG, 24 Dec.)
+- When he hands over a line to work on, iterate from it; don't reinvent it. Keep what he said works. Across the three options, vary each part (opening, wording, image, ending): one keeps a part and rewords another, the next does the reverse. That way every part gets tried and he can piece the best bits together. A part he's already ruled out never comes back. Each option must earn its place. (His RED FLAG and correction, 24 Dec.)
 
 ## Change log
-- v2.2 · 24 Dec 2026 · Options on a line share no part (his RED FLAG 24 Dec 8:33pm).
+- v2.2 · 24 Dec 2026 · Options on a line: iterate from it, vary each part across the three, so every part gets tried (his RED FLAG 8:33pm + correction 8:42pm).
 - v2.1 · 24 Dec 2026 · Opens with its essence (his ask: every source of truth has one). Voice now points to the venture deck voice pages + Zeitgeist's lexicon instead of a cold read. The pull = his technique, a handful where they serve, strongest in scripts then carousels. Session lede example applied live (PR 199).
 - v2.0 · 24 Dec 2026 · Rebuilt on his ask ("make it all ready and new"):
   - Essence, his voice and his words (refined, not raw) now lead.
