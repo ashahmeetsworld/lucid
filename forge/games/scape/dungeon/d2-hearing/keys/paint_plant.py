@@ -59,7 +59,7 @@ def hollow(im, m, rng, n2, n3):
         for y in range(y0, y1): rect(im, m, dim(IRON[4 if y % 3 else 1], q), x, y, 1)
         ln(x, y0, x, y1, .3 + .3 * q, m); s = 1 + q; rect(im, m, dim(IRON[1], q), x - 5 * s, y1, 10 * s, 9 * s); rect(im, m, dim(IRON[3], q), x - 5 * s, y1, 10 * s, 1.5); rect(im, m, dim(IRON[2], q), x - 4 * s, y1 + 2 * s, 3 * s, 6 * s)
         for a, b, c, e in ((-5, 0, 5, 0), (-5, 9, 5, 9), (-5, 0, -5, 9), (5, 0, 5, 9)): ln(x + a * s, y1 + b * s, x + c * s, y1 + e * s, .4 + .5 * q, m)
-    trestle(im, m, [(300, 62), (520, 50), (800, 78)], .45, .42); trestle(im, m, [(288, 128), (430, 112), (640, 122), (800, 104)], .72, .62, gap=((486, 548),)); trestle(im, m, [(590, 214), (700, 188), (800, 196)], 1.15, .9, gap=((716, 742),))
+    trestle(im, m, [(300, 62), (520, 50), (800, 78)], .45, .42, bay=42, gap=((566, 640),)); trestle(im, m, [(288, 128), (430, 112), (640, 122), (800, 104)], .72, .62, bay=36, gap=((486, 548), (690, 716))); trestle(im, m, [(590, 214), (700, 188), (800, 196)], 1.15, .9, bay=30, gap=((716, 742),))
 def deco(p, rng, info, n2, n3, FL):
     im = p.a; ang = np.arctan2((YY - CY) / RY, (XX - CX) / RX); d = np.hypot((XX - CX) / RX, (YY - CY) / RY)
     w = np.interp(ang, np.linspace(-np.pi, np.pi, 40), np.r_[(q := rng.random(39)), q[0]]) * .07 - .035 + (n3 - .5) * .05; jag = (n2 - .5) * 16 + (n3 - .5) * 6
