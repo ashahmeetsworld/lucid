@@ -17,7 +17,8 @@ for (const f of [boss47, door47, unl47, cook47, havA47, havB47, clerk47, hand47,
 for (const q of [...INTERACT.wild, ...(INTERACT.cellar47 || [])]) { const x = typeof q.x === 'function' ? null : q.x, inn = !INTERACT.wild.includes(q); if (!inn && x != null && !box8(x, typeof q.y === 'function' ? q.y() : q.y)) continue; const w0 = q.when; q.when = () => { if (has8()) { if (inn) return false; const X = typeof q.x === 'function' ? q.x() : q.x, Y = typeof q.y === 'function' ? q.y() : q.y; if (box8(X, Y) && !q.six && !q.f6) return false; } return !w0 || w0(); }; }
 for (const d of SCENES.wild.doors) if (box8(d.x0, d.y0)) { const w0 = d.when; d.when = () => !has8() && (!w0 || w0()); }
 // ===== the rock ==================================================================================================================
-const rock8 = (x, y) => { const j = Math.max(0, Math.min(CV8.h - 1, Math.round(y - CV8.y))); return y < CV8.top + 8 || x < CV8.L[j] + 5 || x > CV8.R[j] - 5; };
+// (the lane along behind the top houses is shut: their roofs hid him completely)
+const rock8 = (x, y) => { const j = Math.max(0, Math.min(CV8.h - 1, Math.round(y - CV8.y))); return (y < 3478 && (x < 5262 || x > 5352)) || y < CV8.top + 8 || x < CV8.L[j] + 5 || x > CV8.R[j] - 5; };
 const LINE8 = {x0: 5204, x1: 5276, y: 3524};                                       // the washing line in front of the tall house
 { const b0 = wlBlock; wlBlock = function (x, y) { if (scene === 'wild' && box8(x, y) && has8()) { if (rock8(x, y)) return true; if (Math.abs(y - LINE8.y) < 3 && (Math.abs(x - LINE8.x0) < 4 || Math.abs(x - LINE8.x1) < 4)) return true; } return b0(x, y); }; }
 // what the wild had growing where the rock is now: lifted while this round's on, put back for an older save

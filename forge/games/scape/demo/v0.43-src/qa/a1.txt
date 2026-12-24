@@ -1,0 +1,1 @@
+await S.jumpT('Ep 20 · Supper on the pier'); await wait(1500); await S.fps('supper'); await E('hour=21.6;0'); await wait(400); await S.fps('night'); L(await E('hour')); await shot('a_01'); S.err();
