@@ -92,7 +92,7 @@ def extra(p, rng, info):
     tset(p, rng, 226, 278, 204)
     for x, y in [(560, 352), (318, 398)]: tool(p, x, y)
     for x, y in [(530, 402), (548, 408), (296, 352)]: helmet(p, x, y)       # nobody came back for these
-i = room('plant', 131, RECTS, [[(438, 520), (438, 336)], [(256, 200), (256, 96)], [(330, 350), (290, 330), (262, 296), (256, 250), (256, 200)]], [[250, 380, 6, 'prop'], [566, 384, 6, 'prop'], [336, 416, 6, 'prop']], tun=[209, 146], WH=58, holes=[(CX, CY, RX, RY)], deco=deco, extra=extra)
+i = room('plant', 131, RECTS, [[(438, 520), (438, 336)], [(256, 200), (256, 96)], [(338, 351), (256, 310), (256, 200)]], [[250, 380, 6, 'prop'], [566, 384, 6, 'prop'], [336, 416, 6, 'prop']], tun=[209, 146], WH=58, holes=[(CX, CY, RX, RY)], deco=deco, extra=extra)
 print(i['holes'])
 
 # the sound picture: the room's own lines, and out past the edge the hollow's, drawn from what's there and not from paint

@@ -17,7 +17,7 @@ for r in range(1, 12):
 # floor: packed dust and broken rock, darker at the walls, worn pale down the middle of the way
 lev = 2.0 + n1 * 1.3 + n2 * 1.5 + n3 * 1.3 - np.clip((9 - edgeD) / 9, 0, 1) * 1.7; back = np.zeros((H, W)); 
 for k in range(1, 13): m = np.zeros((H, W), bool); m[k:] = wall[:-k]; back[FL & m & (back == 0)] = 13 - k
-RL = [(400, 500), (400, 404), (404, 380), (420, 346), (444, 308), (462, 274), (470, 240), (470, 92)]; RL2 = [(330, 398), (290, 390), (240, 384), (214, 384)]
+RL = [(400, 500), (400, 412), (470, 377), (470, 92)]; RL2 = [(344, 408), (312, 392), (214, 392)]
 slabfloor(im, np.random.default_rng(971), FL, DIRT, [RL, RL2], edgeD, back, 2)
 # walls: rock cut flat by hand: long low courses, pick marks all leaning one way
 f = rockface(rng, 21, 15, .5); pick = ((XX * .8 + YY * 1.6 + n2 * 9) % 7 < 1.1) & (n1 + n3 * .5 > .72); f = f - pick * 1.5 + np.roll(pick, 1, 1) * .9
