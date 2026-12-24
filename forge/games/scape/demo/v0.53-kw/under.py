@@ -162,47 +162,62 @@ for x in range(0, W):
     yy = 206 + int(round(2 * np.sin(x * .013)))
     if x % 46 in range(0, 9): continue                                   # slabs across it
     for k in range(-1, 8): A[yy + k, x] = [H('#8b8a7b'), H('#25262a'), H('#10151a'), H('#10252c'), H('#1c4149'), H('#2b5e63') if (x + k * 3) % 11 < 6 else H('#1c4149'), H('#16323a'), H('#36383b'), H('#70726a')][k + 1]
-# the tunnel mouth: a round bore going back, wet, with the sea at the far end
-cx, cy = 725, 85
-for yy in range(28, 143):
-    for x in range(688, W):
-        d = np.hypot((x - cx) / 33, (yy - cy) / 53)
-        if d < 1:
-            lv = [1, .84, .69, .55, .42, .3, .19]; n = 0                      # each ring of stone further in, and a little to the right
-            for q, r in enumerate(lv):
-                if np.hypot((x - cx - 13 * (1 - r)) / 33, (yy - cy - 10 * (1 - r)) / 53) < r: n = q
-            r = lv[n]; dq = np.hypot((x - cx - 13 * (1 - r)) / 33, (yy - cy - 10 * (1 - r)) / 53) / r; th = np.arctan2(yy - cy - 10 * (1 - r), (x - cx - 13 * (1 - r)) * 1.6)
-            v = n * .95 + (.6 if dq > .93 and n else 0) - (.7 if (th * 3.2 + n * .5) % 1 < .07 else 0) - (.5 if dq < .9 and x > cx + 4 and n < 5 else 0)
-            A[yy, x] = [H(c) for c in ('#071117', '#0c1f26', '#123039', '#1a474d', '#256764', '#3f9c8a', '#8fdcbe', '#c8f4dc')][int(np.clip(v + .25, 0, 7))]
-        elif d < 1.24 and x < cx and yy > 104: A[yy, x] = O[yy, x]
-for yy in range(142, 200):                                               # its light on the floor
-    for x in range(600, W):
-        d = np.hypot((x - 742) / 120, (yy - 140) / 52)
-        if d < 1 and B4[yy % 4, x % 4] < (1 - d) * 1.1: A[yy, x] = A[yy, x] * .72 + H('#3f9a8c') * .34
-# the track: ballast, sleepers lying on it, two rails with sides
-def path(x): return 0 if x < 655 else -((x - 655) / 105) ** 1.15 * 34
-for x in range(556, W):
-    o = path(x)
-    for k in range(-5, 27):
-        yy = int(round(166 + o + k)); 
-        if (k in (-5, -4, 25, 26) and rng.random() < .6): continue
-        A[yy, x] = [H('#23272b'), H('#2e3338'), H('#3d4448'), H('#1a1d21'), H('#525a5a')][int(rng.choice(5, p=[.3, .3, .2, .13, .07]))]
-for x in range(560, W + 6, 13):
-    o = path(x + 3); sl = 0 if x < 655 else 1
-    for j in range(24):
-        for i in range(8):
-            X, Y = x + i - (sl * (12 - j) // 8), int(round(165 + o + j - (path(x + i) - o) * 0))
-            if 0 <= X < W: A[Y, X] = H('#2a1a16') if i in (0, 7) else H('#8a5f42') if j == 0 or i == 1 else H('#6b4733') if (j * 3 + i * 7 + x) % 9 else H('#553628')
-    for i in range(8):
-        for j in range(3):
-            X, Y = x + i - (sl * -12 // 8), int(round(189 + o + j)); 
-            if 0 <= X < W: A[Y, X] = H('#3a2219') if j < 2 else A[Y, X] * .4
-for ky in (3, 18):
-    for x in range(556, W):
-        yy = int(round(166 + path(x) + ky))
-        for k, c in enumerate(('#dfe6ea', '#98a4ae', '#4a525c', '#22262c')): A[yy + k, x] = H(c)
-        A[yy + 4, x] *= .5
-        if x % 41 == 7: A[yy, x] = H('#5a4a44')
+# the tunnel mouth: an upright arch in the wall, thick sided, going back in courses to a scrap of sea with the moon on it
+WALL = [H(c) for c in ('#0b151b', '#13262e', '#1d3842', '#284955', '#335b64', '#42737a', '#5a9290')]
+flags(A, 684, W, 8, [8] + [12] * 8, WALL, 18, 34, base=2.7, moss=.02); foot(A, 678, W, 112)
+for yy in range(8, 118):                                                 # a pier where the old wall meets the tunnel's
+    for x in range(672, 686):
+        e = x - 672; A[yy, x] = shade(WALL, .3 if e in (0, 13) or yy % 16 == 0 or yy > 115 else 5.4 if e < 3 else 4.2 if e < 9 else 2.4, x, yy)
+A[118:123, 672:688] *= .5; px(A, 670, 106, '#0b151b', 18, 11); px(A, 671, 107, '#5a9290', 16, 2); px(A, 671, 109, '#335b64', 16, 7)
+from PIL import ImageDraw
+AR = [(724, 27, 46, 143), (727, 20, 57, 132), (730, 14.5, 67, 124), (732.5, 10, 75, 118), (734, 7, 81, 114)]        # centre, half width, top, foot
+def inside(n, x, y): c, hw, top, ft = AR[n]; return y <= ft and (abs(x - c) <= hw if y >= top + hw else np.hypot(x - c, y - top - hw) <= hw)
+c0, h0, t0, f0 = AR[0]
+for yy in range(34, 146):                                                # the ring of cut stones round it, standing proud of the wall
+    for x in range(684, W):
+        r = np.hypot(x - c0, yy - t0 - h0) if yy < t0 + h0 else abs(x - c0); 
+        if r <= h0 or r > h0 + 9 or yy > f0 - 1: 
+            if h0 + 9 < r < h0 + 12 and yy < f0 and x > c0 - h0 - 10: A[yy, x] *= .62
+            continue
+        th = np.arctan2(yy - t0 - h0, x - c0) if yy < t0 + h0 else None; j = int((th + 3.1416) * 4.6) if th is not None else int(yy // 9); jo = ((th + 3.1416) * 4.6) % 1 < .11 if th is not None else yy % 9 == 0
+        v = 5.6 if r > h0 + 7.6 else 1.6 if r < h0 + 1.2 else 4.1 + ((j * 7) % 5 - 2) * .25
+        A[yy, x] = shade(WALL, .4 if jo else v - (.5 if x > c0 else 0), x, yy)
+for yy in range(40, 144):
+    for x in range(690, W):
+        if not inside(0, x, yy): continue
+        n = max(q for q in range(5) if inside(q, x, yy))
+        if n == 4:                                                       # open air: night sky, the moon's road on the water
+            hz = 99; A[yy, x] = H('#1d4a5c') if yy < hz - 8 else H('#2f7180') if yy < hz else H('#cfeee0') if abs(x - 734 + (yy % 3 - 1)) < 1 + (yy - hz) * .16 and yy % 2 else H('#1f5866') if (x + yy) % 3 else H('#3a8a90'); continue
+        c, hw, top, ft = AR[n]; c2, hw2, top2, ft2 = AR[n + 1]; floor = yy > ft2 and abs(x - c2) < hw2 + (yy - ft2) * (hw - hw2) / max(1, ft - ft2)
+        k = (.95, 1.35, 2.1, 3.1)[n]
+        if floor: v = k + .9 + (.9 if (yy + x // 6) % 4 == 0 else 0)
+        elif yy > top + hw: v = k + (.9 if x < c else -.1); v -= .9 if yy % (9 - 2 * n) == 0 else 0
+        else: v = k + .3 - (.8 if int((np.arctan2(yy - top - hw, x - c) + 3.2) * (4.6 - n * .4) * 4) % 4 == 0 else 0)
+        edge = not (inside(n, x - 1, yy) and inside(n, x + 1, yy) and inside(n, x, yy - 1)); v = v - .9 if edge else v
+        A[yy, x] = shade([H(q) for q in ('#04090d', '#091820', '#10272f', '#19404a', '#2a6468', '#469088', '#7cc4ae')], v, x, yy)
+for yy in range(143, 206):                                               # moonlight and lamplight spilling out over the floor
+    for x in range(620, W):
+        d = np.hypot((x - 724 + (yy - 143) * .5) / (34 + (yy - 143) * .7), (yy - 138) / 58)
+        if d < 1 and B4[yy % 4, x % 4] < (1 - d) * 1.2: A[yy, x] = A[yy, x] * .74 + H('#3f9a8c') * .3
+# the track: ballast, sleepers lying on it, two rails with sides, bending round and in through the arch
+PT = [(x, 178.) for x in range(556, 664)] + [(664 + 60 * np.sin(q), 178 - 35 + 35 * np.cos(q)) for q in np.linspace(0, np.pi / 2, 78)] + [(724 + 9 * q, 143 - 27 * q) for q in np.linspace(0, 1, 30)]
+WD = [1.] * 186 + [1 - .62 * q for q in np.linspace(0, 1, 30)]; im = Image.fromarray(np.clip(A, 0, 255).astype('uint8')); dr = ImageDraw.Draw(im)
+def fr(i): 
+    p, q = PT[max(0, i - 2)], PT[min(len(PT) - 1, i + 2)]; dx, dy = q[0] - p[0], q[1] - p[1]; L = np.hypot(dx, dy); return PT[i], (dx / L, dy / L), WD[i]
+T3 = lambda h, f=1: tuple(int(min(255, v * f)) for v in H(h))
+for i in range(len(PT) - 28):
+    (x, y), (tx, ty), w = fr(i)
+    for q in range(5):
+        o = rng.uniform(-15, 15) * w; X, Y = x - ty * o, y + tx * o * .9; dr.point((X, Y), T3(('#23272b', '#2e3338', '#3d4448', '#1a1d21', '#4a5254')[int(rng.integers(5))])); dr.point((X + 1, Y), T3('#262b2f'))
+sl = list(range(3, 186, 11)) + [190, 197, 203, 208, 212]
+for i in sl:
+    (x, y), (tx, ty), w = fr(i); nx, ny = -ty * 13 * w, tx * 12 * w; hx, hy = tx * 3.4 * w, ty * 3.2 * w; P = [(x - nx - hx, y - ny - hy), (x + nx - hx, y + ny - hy), (x + nx + hx, y + ny + hy), (x - nx + hx, y - ny + hy)]; f = 1 if i < 186 else .55
+    dr.polygon([(a, b + 4) for a, b in P], T3('#101214')); dr.polygon([(a, b + 2) for a, b in P], T3('#3a2219', f)); dr.polygon(P, T3('#6b4733', f), T3('#2a1a16', f)); dr.line([(x - nx * .8, y - ny * .8 ), (x + nx * .8, y + ny * .8)], T3('#7d563c', f))
+for sgn in (-1, 1):
+    L = [(fr(i)[0][0] - fr(i)[1][1] * 7.5 * sgn * WD[i], fr(i)[0][1] + fr(i)[1][0] * 7.5 * sgn * WD[i]) for i in range(len(PT))]
+    for dy, c, w in ((3, '#14171b', 2), (1, '#4a525c', 2), (-.5, '#98a4ae', 2), (-1, '#dfe6ea', 1)):
+        dr.line([(x, y + dy) for x, y in L[:186]], T3(c), w); dr.line([(x, y + dy) for x, y in L[186:]], T3(c, .6), 1)
+A = np.asarray(im, float).copy()
 rug(A, 505, 150, 74, 30, '#5b5a34', '#8a7f46', '#b39a55', 1)
 rug(A, 70, 158, 92, 38, '#7c3030', '#a8453c', '#c99548', 2); rug(A, 300, 172, 116, 32, '#2f4d80', '#4a70a6', '#cfa552', 3)
 # old things back on the new ground
@@ -210,8 +225,14 @@ for r in ((30, 70, 122, 131), (140, 68, 222, 125), (530, 70, 618, 127)): solid(A
 for x0, y0, x1, y1 in ((32, 110, 114, 130), (147, 110, 214, 124), (538, 110, 614, 126)): solid(A, O[y0:y1, x0:x1], np.ones((y1 - y0, x1 - x0), bool), x0, y0, 5)
 keep(A, O, 292, 110, 458, 114, 6); keep(A, O, 308, 116, 442, 151, 6)
 for b in ((116, 128, 144, 152), (223, 127, 244, 151), (481, 129, 502, 153), (618, 97, 650, 142), (14, 157, 31, 171), (18, 181, 50, 207), (46, 194, 70, 216), ): keep(A, O, *b)
-for b in ((446, 188, 466, 213), (399, 208, 435, 217), (477, 210, 519, 219)): solid(A, O[b[1]:b[3], b[0]:b[2]], np.ones((b[3] - b[1], b[2] - b[0]), bool), b[0], b[1], 5)
-A[186:196, 446:451] = A[186:196, 440:445]; A[186:196, 461:466] = A[186:196, 468:473]
+for b in ((399, 208, 435, 217), (477, 210, 519, 219)): solid(A, O[b[1]:b[3], b[0]:b[2]], np.ones((b[3] - b[1], b[2] - b[0]), bool), b[0], b[1], 5)
+# the stove: iron, on legs, with a top you could stand a kettle on
+sx, sy = 446, 186
+for yy in range(26): A[sy + 6 + yy, sx - 1:sx + 24] *= 1 if yy < 20 else .45
+px(A, sx + 13, 160, '#14161b', 6, 28); px(A, sx + 14, 160, '#3c434c', 1, 28); px(A, sx + 15, 160, '#262b33', 3, 28); px(A, sx + 12, 166, '#14161b', 8, 2); px(A, sx + 11, 157, '#14161b', 10, 4); px(A, sx + 12, 158, '#4a525c', 8, 1)
+px(A, sx, sy, '#121419', 21, 27); px(A, sx + 1, sy + 1, '#4a525c', 19, 5); px(A, sx + 1, sy + 1, '#6b747e', 19, 1); px(A, sx + 3, sy + 2, '#2b3038', 7, 3); px(A, sx + 1, sy + 6, '#2b3038', 15, 17); px(A, sx + 16, sy + 6, '#1a1e24', 4, 17); px(A, sx + 1, sy + 6, '#3f4751', 15, 1); px(A, sx + 1, sy + 6, '#3a414a', 1, 17)
+px(A, sx + 3, sy + 9, '#0e1013', 11, 9); px(A, sx + 4, sy + 10, '#c8461e', 9, 7); px(A, sx + 5, sy + 12, '#f08a2c', 7, 5); px(A, sx + 6, sy + 14, '#ffd25c', 4, 3); px(A, sx + 8, sy + 10, '#0e1013', 1, 7); px(A, sx + 3, sy + 20, '#565f69', 11, 1)
+A[sy + 23:sy + 27, sx + 3:sx + 18] = H('#0c0e11')
 # the boat on its wheels, seen from above and in front
 bx, by = 572, 150; L = 84
 def hull(t): return np.sin(np.pi * np.clip(t, 0, 1)) ** .5
