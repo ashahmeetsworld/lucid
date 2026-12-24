@@ -240,6 +240,14 @@ def rubble(sd):
     for x, y in ((3, 20), (28, 13), (52, 20), (47, 6)): stone(s, x, y, 2.4, 1.8)
     return s
 O['rubble0'] = (rubble(3), 30, 22)
+# LAMPLIT: once a door is holding, its glass lights up at night as if there were a room behind it
+for k in ('bee', 'night', 'drover', 'bus', 'car'):
+    s = O['wedge_' + k][0]
+    for y in range(s.h):
+        for x in range(s.w):
+            r, g_, b, a = s.get(x, y)
+            if a and ((b > 160 and b > r + 14 and g_ > 140 and (k != 'car' or 12 < y < 29) and (k != 'bus' or y < 36)) or (k == 'drover' and 13 <= y <= 18 and 17 <= x <= 25 and r > 200 and g_ > 150)): s.gl(x, y, '#fff0b4' if r + g_ + b > 640 else '#ffc864')
+            if a == 0 and 40 <= y <= 50 and 6 <= x <= 32 and s.on(x, y - 1) and s.on(x, y + 1): s.gl(x, y, '#ffb050')
 if __name__ == '__main__':
     from pack import pack
     pack(O, 'slip53', 640)

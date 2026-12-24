@@ -5,6 +5,9 @@ src, out, ver = sys.argv[1:4]; D = pathlib.Path(__file__).parent; h = pathlib.Pa
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'
 FX = """    saw53(t) { for (let i = 0; i < 11; i++) noiseHit(t + i * .024, 'bandpass', 1500 + i * 60, 2.2, .05 + .035 * Math.sin(i / 10 * 3.14), .03, 'sfx', .12); noiseHit(t, 'bandpass', 620, .9, .05, .28, 'sfx', .15); },
     saw53b(t) { for (let i = 0; i < 9; i++) noiseHit(t + i * .028, 'bandpass', 1950 - i * 55, 2.2, .035 + .025 * Math.sin(i / 8 * 3.14), .03, 'sfx', .12); noiseHit(t, 'bandpass', 480, .9, .035, .26, 'sfx', .15); },
+    wish53(t) { const f = [1568, 1760, 2093, 2349][Math.random() * 4 | 0]; tone(t, f, f, 'sine', .035, 1.5, 'sfx', .9); tone(t + .03, f * 2.01, f * 2, 'sine', .012, .8, 'sfx', .9); tone(t + .55, f * .5, f * .49, 'sine', .014, 1.2, 'sfx', 1); },
+    knock53(t) { for (const d of [0, .19, .42]) { noiseHit(t + d, 'bandpass', 620, 3, .16, .05); tone(t + d, 210, 150, 'triangle', .13, .08); } },
+    knockb53(t) { for (const d of [0, .24]) { noiseHit(t + d, 'lowpass', 420, 1, .09, .06, 'sfx', .8); tone(t + d, 150, 110, 'triangle', .08, .1, 'sfx', .8); } tone(t + .6, 523, 523, 'sine', .02, 1.2, 'sfx', .8); },
     slip53(t) { noiseHit(t, 'lowpass', 150, .8, .3, 3.2, 'sfx', .3, .5); noiseHit(t + .1, 'lowpass', 480, .5, .12, 2.4, 'sfx', .25, .6); tone(t + .5, 62, 34, 'sine', .32, .9); for (let i = 0; i < 16; i++) noiseHit(t + .3 + i * rnd(.08, .16), 'bandpass', rnd(260, 900), 1.1, rnd(.05, .13), rnd(.05, .12), 'sfx', .25); },
 """   # sound effects go in the sound block (strip.py knows to take them out again)
 A = {'wall53': 'wall53', 'wall53_glow': 'wall53-glow', 'slip53': 'slip53', 'slip53_glow': 'slip53-glow', 'guards': 'guards', 'valley': 'valley', 'valley2': 'valley2'}
