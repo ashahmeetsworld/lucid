@@ -1,7 +1,7 @@
 // =====================================================================================================================
 // Scape · Dungeon 2 · HEARING · the mine's key rooms (24 Dec 2026, round 9). Sits on top of room 1, which plays exactly as before.
 // =====================================================================================================================
-KORDER.push('r1', 'plant', 'bell', 'boss');
+KORDER.push('r1', 'plant', 'bell', 'choir', 'boss');
 KROOMS.r1 = {start: D2ROOM.start, exit: D2ROOM.exit, obs: D2ROOMJ.obs, rects: D2ROOMJ.rects, tun: [424, 126, 186]};
 function kRoomIn(id) { const R = KROOMS[id], J = R.J || R; K.id = id; K.R = R; D2ROOM.obs = J.obs; D2ROOMJ.obs = J.obs; D2ROOMJ.rects = J.rects; D2ROOM.start = R.start; D2ROOM.exit = R.exit;
   TUN[0] = R.tun[0]; TUN[1] = R.tun[1]; TUN[2] = R.tun[2]; const n = id === 'r1' ? 'r1' : 'k-' + id; IMG['d2:room-base'] = IMG['d2:' + n + '-base']; IMG['d2:room-echo'] = IMG['d2:' + n + '-echo']; }
@@ -34,7 +34,7 @@ function kCast(lx, ly, r, a, skip) { if (a <= .02) return; const cx = Math.floor
   for (const o of D2ROOM.obs) o[3] === 'cart' ? one(o[0], o[1] - 4, 30, 34) : o[3] === 'prop' && one(o[0], o[1] - 1, 9, 56); for (const u of units) if (!u.down && !(K.hideR && u !== BOY)) one(u.x, u.y - 1, 10, 25); for (const s of spirits) if (s !== skip && !KB[s.kind] && s.state !== 'calm') one(s.x, s.y - 1, 18, 30);
   g.globalAlpha = clamp(a, 0, 1); g.drawImage(SCR.c, 0, 0, w, h, cx, cy, w, h); g.globalAlpha = 1; }
 function kUnder() { const LU = lampU(); kPool(LU.x, LU.y - 4, D2.lamp * 1.15, '255,196,128', .85); if (K.R.under) K.R.under(); for (const s of spirits) if (KB[s.kind] && KB[s.kind].under) KB[s.kind].under(s); }
-function kItems2(it2) { for (const s of spirits) if (KB[s.kind]) { it2.push({y: s.y, d: () => KB[s.kind].draw(s)}); for (const o of D2ROOM.obs) if (o[1] > s.y && Math.abs(o[0] - s.x) < 46 && o[1] - s.y < 60 && KB[s.kind].light && KB[s.kind].light(s)) it2.push({y: o[1], d: () => d2Prop(o)}); } if (K.R.items) K.R.items(it2); }
+function kItems2(it2) { for (const s of spirits) if (KB[s.kind]) { it2.push({y: s.y, d: () => KB[s.kind].draw(s)}); for (const o of D2ROOM.obs) if (o[1] > s.y && Math.abs(o[0] - s.x) < 46 && o[1] - s.y < 60 && s.kind !== 'voice' && KB[s.kind].light && KB[s.kind].light(s)) it2.push({y: o[1], d: () => d2Prop(o)}); } if (K.R.items) K.R.items(it2); }
 function kTop() { kWaves(); if (K.R.top) K.R.top(); }
 function kHud() { if (K.bar) kBarDraw(); if (K.R.hud) K.R.hud(); }
 // ---- a wave you can feel coming: the sound, then a beat later the ring, and this one hurts. Roll through it --------------------------

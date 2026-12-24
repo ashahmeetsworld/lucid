@@ -185,3 +185,4 @@ Reviewer questions learned (ask every time):
 - LESSON 1: floor = wider, paler, warmer slabs than the wall, rows growing towards the player, a dark line at the wall foot, a kerb with a face. One ground change lifted three rooms.
 - LESSON 2: when an act doesn't read, first move the people into open ground (bun cart, burnt hand). Redraw only after that.
 - LESSON 3: a round glow is not a tunnel. Openings need a thick inner side, courses that shrink, and something at the far end.
+- P2-R9 v0.59 · shrine key rooms repainted as places (thunderhead, witch, barrier walk, skeleton king) · place 7.5 / 8 / 6 / 8, finish 6.5; potential 8.5 to 9; last fixes not re-scored. LESSON: Bake height and light into the floor first, then lay one moving light over it. A see-through gas needs its own dark colours or it turns into a lawn.
