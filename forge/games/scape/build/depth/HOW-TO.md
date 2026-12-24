@@ -2,7 +2,7 @@
 Fixes the note on v0.52: "flat and dimensionless" (port water, mine floor, cliff ground), "koi ponds have depth" (pond crack).
 Benchmarks: the ranch and Kindlewick, and a little of the port.
 
-## How the benchmark places do it (measured on the ranch yard, the porch and Kindlewick's street)
+## How the benchmark places do it (read off the ranch yard, its porch and Kindlewick's street)
 1. **Two heights, always.** Something is raised (porch deck, kerb, wall) and something is lower. The step between them is a visible side face, 3 to 13 px.
 2. **Lit lip, dark foot.** The top edge of every step is the lightest line, the bottom edge the darkest. That pair says "height"; an outline alone doesn't.
 3. **One sun.** Light from the upper left. Shadows fall to the lower right, on the ground, and touch the thing that throws them.
