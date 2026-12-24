@@ -250,21 +250,79 @@ def strand(s, pts, r0, r1, seed, leaves=0):
             px[(int(x + nx * k), int(y + ny * k))] = c; k += .5
     for (x, y), c in px.items(): s.px(x, y, c)
     return P
+BT = ['#1f1410', '#38241a', '#523626', '#714930', '#8d623f', '#aa7c50', '#c69b68']; LF = ['#1e2410', '#1d3c26', '#2a5c32', '#3b7c3a', '#58994a', '#7cb857']; TOP = 46
+def wood(s, pts, seed, fis=1.0):
+    """living wood along a curve of (x, y, radius): plates of bark split by dark fissures that run with the grain, lit from the upper left, outline only on the shaded side"""
+    P = []
+    for i in range(len(pts) - 1):
+        p0, p1, p2, p3 = pts[max(0, i - 1)], pts[i], pts[i + 1], pts[min(len(pts) - 1, i + 2)]; n = max(2, int(math.hypot(p2[0] - p1[0], p2[1] - p1[1]) * 2))
+        for k in range(n):
+            t = k / n; P.append(tuple(.5 * (2 * p1[j] + (p2[j] - p0[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t ** 3) for j in range(3)))
+    N = len(P); best = {}; al = 0
+    for i, (x, y, r) in enumerate(P):
+        a, b = P[max(0, i - 5)], P[min(N - 1, i + 5)]; d = math.hypot(b[0] - a[0], b[1] - a[1]) or 1; nx, ny = -(b[1] - a[1]) / d, (b[0] - a[0]) / d; al = i * .5
+        if nx + ny * .8 > 0: nx, ny = -nx, -ny
+        rr = max(.6, r + (vn(al, 1, 9, seed) - .5) * min(3, r * .35)); k = -rr
+        while k <= rr:
+            X, Y = int(round(x + nx * k)), int(round(y + ny * k)); q = abs(k / rr)
+            if (X, Y) not in best or best[(X, Y)][0] > q: best[(X, Y)] = (q, k / rr, al, rr)
+            k += .4
+    for (x, y), (q, u, l, r) in best.items():
+        th = math.asin(max(-.98, min(.98, u))); v = .50 + .40 * u - .10 * u * u                            # round, but the light falls off early
+        if r > 3.5:
+            wv = (vn(l, 3, 17, seed + 3) - .5) * 2.6 + (vn(l, 5, 6, seed + 9) - .5) * .9; c = th * r * .36 + wv * .7; f = c - math.floor(c); id_ = math.floor(c); brk = vn(l + id_ * 7.3, id_, 5, seed + 21)   # plates between fissures, each broken across at its own height
+            v += (H(id_, int((l + id_ * 5) / 13), seed) - .5) * .14
+            if f < .26 and vn(l, id_, 11, seed + 40) > .24: v -= .30 * fis
+            elif f < .5: v += .09
+            if brk < .09: v -= .14
+        else: v += (H(int(l / 3), 0, seed) - .5) * .12
+        if u < -.86: v = -.1 if r > 2 else .12
+        i = max(0, min(6, int(v * 7.2))); s.px(x, y, BT[i])
+    return P
+def crown_(s, clumps, seed, lo=0):
+    """a crown in heaps: every heap round and lit on its upper left, dark where it tucks under the next, single leaves at the rim"""
+    for n, (cx, cy, rx, ry) in enumerate(clumps):
+        for y in range(int(cy - ry - 3), int(cy + ry + 4)):
+            for x in range(int(cx - rx - 3), int(cx + rx + 4)):
+                X, Y = (x - cx) / rx, (y - cy) / ry; e = math.hypot(X, Y) + (vn(x, y, 5, seed + n) - .5) * .30 + (H(x >> 1, y >> 1, seed + n) - .5) * .05
+                if e > 1: continue
+                v = .56 - X * .26 - Y * .44 + (vn(x, y, 4, seed + 50 + n) - .5) * .42 + (H(x >> 1, y >> 1, seed + 7) - .5) * .14
+                c = 1 if v < .2 else 2 if v < .43 else 3 if v < .66 else 4 if v < .88 else 5
+                if e > .9: c = 0 if Y > .1 or X > .5 else min(c, 2)
+                s.px(x, y, LF[max(lo, c)])
 def grip():
-    """the roots that hold the broken wall up: two great living trunks climb out of the ground, up the two torn edges, and knot together over the gap"""
-    w, h = 170, 168; s = S(w, h); cx, F = 85, 136                                          # F = the foot of the wall
-    strand(s, [(cx + 34, F - 60), (cx + 58, F - 66), (cx + 76, F - 54)], 3.4, 1, 5); strand(s, [(cx - 34, F - 56), (cx - 58, F - 66), (cx - 80, F - 58)], 3.4, 1, 6)
-    strand(s, [(cx - 40, F - 86), (cx - 62, F - 98), (cx - 80, F - 94)], 3.2, 1, 7); strand(s, [(cx + 42, F - 92), (cx + 64, F - 100), (cx + 80, F - 90)], 3.2, 1, 8)
-    strand(s, [(cx - 33, F - 28), (cx - 54, F - 30), (cx - 70, F - 18)], 3.4, 1, 9); strand(s, [(cx + 34, F - 30), (cx + 54, F - 34), (cx + 72, F - 26)], 3.4, 1, 10)
-    strand(s, [(cx - 30, F + 4), (cx - 52, F + 8), (cx - 74, F + 16)], 6, 1.4, 11); strand(s, [(cx + 30, F + 2), (cx + 50, F + 4), (cx + 70, F + 2)], 5, 1.4, 12)
-    A = strand(s, [(cx - 26, F + 14), (cx - 30, F - 14), (cx - 36, F - 52), (cx - 44, F - 88), (cx - 24, F - 112), (cx + 6, F - 116), (cx + 34, F - 104)], 11, 4, 13)
-    B = strand(s, [(cx + 40, F + 31), (cx + 35, F + 14), (cx + 32, F - 12), (cx + 35, F - 52), (cx + 46, F - 86), (cx + 26, F - 108), (cx - 4, F - 106), (cx - 32, F - 100)], 12, 4, 14)
-    strand(s, [(cx - 20, F + 10), (cx - 24, F - 30), (cx - 40, F - 70), (cx - 34, F - 98), (cx - 8, F - 121), (cx + 22, F - 114)], 4, 2.4, 15); strand(s, [(cx + 26, F + 8), (cx + 42, F - 34), (cx + 32, F - 70), (cx + 40, F - 98)], 4, 2, 16)
-    for i, (x, l) in enumerate(((-20, 13), (-9, 20), (4, 12), (15, 17), (25, 10))): strand(s, [(cx + x, F - 106), (cx + x + 2, F - 106 + l * .6), (cx + x - 1, F - 106 + l)], 1.6, .6, 20 + i)
-    for i in range(26):                                                                    # alive: leaves along the top of the knot
-        q = (A if i % 2 else B)[int(len(A if i % 2 else B) * (.5 + .48 * H(i, 1, 31)))]; leaf(s, int(q[0] + (H(i, 2, 31) - .5) * 9), int(q[1] - 4 - H(i, 3, 31) * 4), IVY, 2 if i % 3 else 2.6)
+    """the old tree that grew into the broken wall: a fluted trunk with spread feet, limbs that fork and thin, a real crown over the gap, and its twin leg going down into the great root"""
+    T = TOP; w, h = 170, 168 + T; s = S(w, h); cx, F = 85, 136 + T; W_ = lambda sd, *p: wood(s, [(cx + x, F + y, r) for x, y, r in p], sd)
+    crown_(s, [(cx - 40, F - 124, 24, 15), (cx + 40, F - 126, 25, 15), (cx, F - 134, 30, 16)], 300, 1)                        # the back of the crown, behind the limbs
+    # small roots feeling along the stones, forking downward
+    W_(31, (-36, -52, 3.2), (-50, -50, 2.4), (-60, -40, 1.7), (-66, -24, 1), (-67, -14, .6)); W_(32, (-52, -49, 1.5), (-66, -50, 1.2), (-76, -42, .6)); W_(33, (40, -56, 3.2), (54, -54, 2.2), (63, -42, 1.5), (66, -26, .7)); W_(34, (56, -53, 1.4), (69, -53, 1), (77, -45, .6))
+    W_(35, (-34, -18, 3.4), (-48, -13, 2.4), (-60, -4, 1.6), (-68, 2, .8)); W_(36, (38, -22, 3), (52, -17, 2), (62, -7, 1.3), (68, 1, .7))
+    # feet: they leave the trunk high, bend, and dive into the grass
+    W_(41, (-36, -12, 6), (-46, 4, 5), (-60, 11, 3.4), (-76, 14, 1.4)); W_(42, (-24, -20, 6), (-11, 4, 5), (4, 12, 2.8), (15, 13, 1)); W_(43, (44, -8, 5), (56, 4, 3.8), (68, 9, 2.2), (78, 10, .9)); W_(44, (32, -18, 6), (17, 7, 4.2), (4, 17, 1.8), (-3, 20, .7))
+    # limbs over the gap, forking and thinning
+    W_(51, (-34, -88, 7), (-20, -106, 5.4), (0, -114, 4), (20, -114, 2.8), (36, -108, 1.4)); W_(52, (40, -84, 7), (30, -102, 5), (12, -110, 3.6), (-8, -106, 2.2), (-20, -100, 1)); W_(53, (-36, -86, 7), (-48, -104, 5), (-58, -120, 3)); W_(54, (42, -84, 7), (54, -104, 4.6), (62, -120, 2.6))
+    # the two trunks
+    W_(61, (-44, -96, 6.5), (-37, -78, 9), (-32, -50, 10.5), (-29, -22, 12), (-28, -2, 14.5), (-29, 9, 15)); B = W_(62, (50, -96, 6), (42, -76, 9), (36, -50, 10), (33, -24, 11), (34, 0, 13), (35, 14, 11.5), (39, 31, 8.5))
+    W_(63, (-23, 12, 5), (-19, -14, 4.4), (-23, -44, 3.6), (-32, -72, 2.6)); W_(64, (-40, 12, 5), (-39, -10, 4), (-40, -38, 2.8)); W_(65, (46, 6, 4.6), (42, -22, 4), (45, -52, 3))                                # flutes standing proud of it
+    W_(66, (-33, 0, 7), (-36, 12, 5), (-46, 19, 2.6), (-56, 21, .8)); W_(67, (-22, 2, 6), (-18, 13, 4), (-10, 19, 2), (-3, 21, .7)); W_(68, (-29, 4, 5), (-28, 15, 3.4), (-30, 22, 1))
+    for (x, y) in ((-33, -47), (39, -39)):                                                                                # an old wound, healed round
+        for j in range(-6, 7):
+            for i in range(-4, 5):
+                d = math.hypot(i / 3.6, j / 5.6)
+                if d < 1: s.px(cx + x + i, F + y + j, BT[0] if d < .5 else BT[1] if d < .72 else BT[5] if i < 1 else BT[2])
+    for i in range(120):                                                                                                  # moss on the weather side and in the lap of the roots
+        a = H(i, 1, 71); y = int(F + 10 - 74 * H(i, 2, 71) ** 1.8); x = int(cx + (-41 if i % 2 else 23) + a * 7 + (4 if y > F - 6 else 0))
+        if s.on(x, y): [s.px(x + u, y, MOSS[u > 0]) for u in range(1 + i % 3) if s.on(x + u, y)]
+    for i in range(70):                                                                                                   # grass closing over the feet
+        x = int(cx - 74 + 150 * H(i, 3, 72)); y = next((q for q in range(h - 1, F - 6, -1) if s.on(x, q)), None)
+        if y and x < cx + 24 or y and x > cx + 58:
+            for k in range(2 + i % 4): s.px(x, y - k, ['#3f7f3c', '#58994a', '#6fb050'][min(2, k)])
+    crown_(s, [(cx - 60, F - 112, 19, 11), (cx + 60, F - 114, 20, 11), (cx - 32, F - 118, 20, 11), (cx + 30, F - 121, 21, 11), (cx - 2, F - 127, 24, 11), (cx - 50, F - 138, 22, 13), (cx + 48, F - 141, 23, 13), (cx - 18, F - 148, 25, 15), (cx + 18, F - 152, 24, 15)], 400)
+    for i in range(16):                                                                                                   # sprays hanging into the gap
+        x = int(cx - 30 + 62 * H(i, 4, 73)); y0 = int(F - 114 + 6 * H(i, 5, 73)); 
+        for k in range(4 + int(9 * H(i, 6, 73))): s.px(x + (k // 4) % 2, y0 + k, LF[2 + (k + i) % 3]); (k % 3 == i % 3) and s.px(x + 1 + (k // 4) % 2, y0 + k, LF[4])
     return s
-OUTP['roots53'] = (grip(), 85, 136)
+OUTP['roots53'] = (grip(), 85, 136 + TOP)
 def sawn(v, a, r):
     """a root sawn right through, from our angle: a clean gap with earth in it, the near end's face showing, sawdust. 0 black right through, 1 a dark heart, 2 clean"""
     s = S(56, 56); c = 28; dx, dy = math.cos(a), math.sin(a); nx, ny = -dy, dx; random.seed(60 + v)
