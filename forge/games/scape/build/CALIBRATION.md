@@ -77,3 +77,26 @@ Reviewer questions learned (ask every time):
 - LESSON 1: "now you can hit it" must start only when the attack has passed the player, or the invitation is a trap.
 - LESSON 2: two attacks never share a wind-up picture. LESSON 3: bring both heroes to their marks for an ending.
 - SPEED: the pair ran through a live filter every frame (36 fps). Baked once: 60 fps, same pixels.
+
+## R9.2 (the thunderhead, v0.45, 24 Dec)
+- Reviewer finish 6.5 / potential 8.5 on the first review; its five fixes went in after and were not re-scored.
+- WHAT WORKED: the picture that hurt you becomes the picture that heals the room (green cloud, then the same cloud asleep and blue).
+- LESSON 1: a big floating enemy hides the player. Fade it whenever he's under it, and draw the ground warnings on top.
+- LESSON 2: a clever trick must be a choice. The flame sat on the starting line, so it happened by accident.
+- LESSON 3: art that already has a warning ring painted in will disagree with the game's ring. Take the painted one off.
+
+## R9.3 (the hanging one, v0.46, 24 Dec)
+- Reviewer finish 6.5 / potential 9 on the first review; its five fixes went in after and were not re-scored. Highest potential of the round so far.
+- WHAT WORKED: one white eye in total black, following you. The mouth read at once. The ending gives back what the room lost.
+- LESSON 1: a clever rule needs one free demonstration. Let it happen by itself once, on screen, before it costs the player.
+- LESSON 2: check the entrance strip of every arena for a safe spot.
+- LESSON 3: the hearts panel covers the top left. Keep faces and warnings out of that corner.
+- LESSON 4: a long boss needs a checkpoint at the big change.
+
+## R9.4 (meeting the witch, v0.47, 24 Dec)
+- Reviewer finish 5.5 / potential 8 on the first review; all six fixes went in and were not re-scored.
+- WHAT WORKED: a character shown by what she does (boots, who she lets in). The pool draining. Handing you a new body for one stretch.
+- MISS, why 5.5: the ranger won the fight on his own if you stood still. LESSON 1: test every fight with the player doing nothing; if a friend finishes it, the friend is too strong.
+- LESSON 2: a push has to move the way its wave moves. Put the pusher on the far side.
+- LESSON 3: when the button changes meaning, let the character do it once in front of you first.
+- LESSON 4: give a power a cost or mashing beats it.

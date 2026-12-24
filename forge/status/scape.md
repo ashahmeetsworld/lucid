@@ -669,3 +669,18 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Hearing's mini-boss room, in Dungeon Mode and in the mine. Reviewer finish 6.5, potential 8.5; fixes after not re-scored.
 - Real keys from the mine's entrance to the way out in one run, no script errors, 60 frames a second (the mine's first room went from 36 to 60). Sound not checked by ear.
 - DRAFT for him: its attacks, the hoist hall with the empty yoke, the ending. Notes: games/scape/build/as-built-R9-dungeon-keys.md.
+
+## 24 Dec 2026, 3:49pm AEDT · Scape · demo v0.45 LIVE (round 9, piece 2: the thunderhead)
+- Smell's first mini-boss room, in Dungeon Mode and in the shrine (ep 17). Reviewer finish 6.5, potential 8.5; fixes after not re-scored.
+- Real keys: shrine entrance to the way out in one run, careful and careless play both win, no script errors, 60 frames a second, story carries on after. Sound not checked by ear.
+- DRAFT for him: how it fights, burning its rain on a blue flame, the ending. Its picture stays swappable with the other five.
+
+## 24 Dec 2026, 4:16pm AEDT · Scape · demo v0.46 LIVE (round 9, piece 3: the hanging one, Hearing's boss)
+- In Dungeon Mode and at the end of the mine; the mine's stand-in card is gone. Reviewer finish 6.5, potential 9; fixes after not re-scored.
+- Real keys: the whole mine in one run, entrance to daylight, 3 min 30, no deaths, no script errors, 60 frames a second. Boy's ending, Ranger's ending, careless play and dying inside its mouth all tested. Every earlier room opened again in both places. Sound not checked by ear.
+- DRAFT for him: it hunts by ear, iron as bait, fists going through it, finding the Ranger by his real knock.
+
+## 24 Dec 2026, 4:44pm AEDT · Scape · demo v0.47 LIVE (round 9, piece 4: meeting the witch)
+- In Dungeon Mode and the story, after the thunderhead. Two rooms: her sealed room, then the crossing you play as her. Reviewer finish 5.5, potential 8 before fixes; not re-scored.
+- Real keys: whole shrine in one run, entrance to the way out, 3 min 11, no deaths, no script errors, 60 frames a second. Restart mid-scene, falling, standing still, mashing and never pushing all tested. Every earlier room opened again in both places. Sound not checked by ear.
+- DRAFT for him: how you meet her, the boots, guarding her while she burns, playing as her for the crossing, the hearth.

@@ -207,6 +207,27 @@
           "size": 28684070,
           "sha256": "82b805e209a9c8a25d45c81c4f98ee389f5b7d0e6e2541b7f383aa478476c7b1",
           "notes": "Act 1 demo v0.44: Hearing mini-boss, the great bell, in Dungeon Mode and the mine (reviewer finish 6.5 / potential 8.5)"
+        },
+        {
+          "version": "0.45",
+          "path": "forge/platform/builds/scape/0.45/index.html",
+          "size": 28871248,
+          "sha256": "9d84987f31dc1738c4f6b343d8c34cf966d84a935e92b2e800834725df57fe58",
+          "notes": "Act 1 demo v0.45: Smell mini-boss, the thunderhead, in Dungeon Mode and the shrine (reviewer finish 6.5 / potential 8.5)"
+        },
+        {
+          "version": "0.46",
+          "path": "forge/platform/builds/scape/0.46/index.html",
+          "size": 29350255,
+          "sha256": "fcc58189d97ee8ce3a1ad4f852bf011e9dc6b59630c9c86fe1f195b72a88407c",
+          "notes": "Act 1 demo v0.46: Hearing boss, the hanging one, in Dungeon Mode and the mine, which now plays to its end (reviewer finish 6.5 / potential 9)"
+        },
+        {
+          "version": "0.47",
+          "path": "forge/platform/builds/scape/0.47/index.html",
+          "size": 29418957,
+          "sha256": "cea8503cc116a7731c2cc95b0e79119880a3f850a62ff062c95e3a98efc8e728",
+          "notes": "Act 1 demo v0.47: meeting the witch in the shrine, Dungeon Mode and story (reviewer finish 5.5 / potential 8 before fixes)"
         }
       ],
       "release": "upcoming"

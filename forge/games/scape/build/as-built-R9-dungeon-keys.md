@@ -8,3 +8,36 @@
 - The end: the flame runs back into every empty socket in the wall, the whole hall is lit for one breath, the skull drops down the shaft (heard three times), the lights go out one by one. The way opens.
 - View is a little wider than room 1 (180 rows, not 144) so a 90-pixel bell fits.
 - The mine remembers the room you reached. Death restarts the room.
+
+## 2 · The thunderhead (v0.45, reviewer finish 6.5 / potential 8.5, its five fixes went in after)
+- Ashah's pick "for now": SMELL1 in thunder.js names the picture set; the other five r5 options stay swappable (same five moods needed: idle, tell, rain, empty, clean).
+- DRAFT: everything about how it fights and the room.
+- Place: a round hall with a worn ring of gold in the floor and four blue flames. Fumes round the edges.
+- Arrives: its shadow slides over the gold, drips, then the rest of it comes down.
+- Loop: follows you > swells while a ring lights on the floor > rains > hangs low, pale and empty (the only time it can be hurt) > drinks the stench back in. Every third time it throws marked strikes first. Two pufflings fall out of it at half health.
+- You choose where it rains. Rain over a blue flame burns: big hit, long empty time, that flame is out for 11 seconds. This plants the witch's rule before you meet her.
+- The end: it turns back into a small sleeping cloud, rains the room clean, and lifts away.
+- The shrine remembers the room you reached, like the mine.
+
+## 3 · The hanging one (v0.46, reviewer finish 6.5 / potential 9, its fixes went in after)
+- LOCKED (Ashah): arrives at the seam > hangs and swings > inside its mouth, false sounds make no ripple > the eye opens and the first swing ever lands, by the boy or the Ranger.
+- DRAFT: it stops dead when it hears you; it bites where the last sound was; everything below.
+- Read of "the first swing ever": all fight long your fists go through it, because it's dark. Its own bites and the Ranger's bolts wear it down. So the first swing that ever lands is the last one.
+- Place: the seam hall. Every socket in the wall is empty. Three ore carts on the rails.
+- It hunts by ear: a fist, a roll, a run of footsteps, and iron loudest. Hit a cart and get away; it bites the iron, its teeth jam, the Ranger shoots. The first time, his own bolt hits a cart and shows you.
+- Inside: the Ranger is lost in the dark. Several knocks sound like his; only the real one leaves a ripple. Find him three times and he fires into the roof of its mouth. Go to a false one and teeth shut on you.
+- The eye follows whoever you are. Tab passes to the Ranger.
+- The end: daylight down the tunnel, and fireflies come in and fill the empty sockets. They stay.
+- Die inside its mouth and you wake up inside its mouth, not at the start.
+- The "rest of the mine is still being built" card is gone from the story.
+
+## 4 · Meeting the witch (v0.47, reviewer finish 5.5 / potential 8, its fixes went in after)
+- LOCKED (Ashah): the clean trail and the scorch marks are hers; she shoves spirits out of the stench, they open up, the crew strikes, she burns the room clean; she can't burn and fight at once; the pool too thick to burn that only she can cross.
+- Two rooms: `witch` (the trail, her sealed room) and `veil` (the crossing).
+- DRAFT, all of it for him to judge: you meet her by deed. A spirit stands across her trail, your fists do nothing, and from behind her blue wall she knocks the stench off it so you can. She sees to the boy's boots before he's let in. She's warmer to the ranger.
+- Opening her door lets the stench in after you. Fight: she walks round behind a spirit and shoves it onto clean floor; it turns pale and can be hit. Then she burns, and can't look after herself: small ones run at her, and each one that gets there sets the fire back. Keep them off.
+- The crossing: one spark shows why nobody burns this pool. One spirit leans out and she shoves it, which is the only lesson. Then you ARE her. The field thins when spirits lean on it and a little with every push, so mashing drains it. If it goes she's back at the near side: no hearts lost, no restart.
+- She lights the old bronze hearth on the far side from inside and the whole pool goes down it. You're the boy again and she comes along.
+- Fall after she's let you in and you start again inside her room.
+- A few short lines from her, small plate along the bottom.
+- The story card after the shrine now only says the rest of the shrine is still being built.
