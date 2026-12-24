@@ -1,0 +1,15 @@
+#### start
+S.adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',200); else await wait(300); if(fn) await fn(i);} return 'NO';};
+S.near=l=>`(()=>{const q=interactNear();return q&&(typeof q.label==="function"?q.label():q.label)===${JSON.stringify(l)}})()`;
+S.fight=async(max=30)=>{const t0=Date.now(); await p.keyboard.up('ShiftLeft'); while(Date.now()-t0<max*1000&&await E('!!PK22.cur')){ const s=JSON.parse(await E(`JSON.stringify((()=>{const L=spirits.filter(s=>s.state!=='calm').sort((a,b)=>Math.hypot(a.x-hero.x,a.y-hero.y)-Math.hypot(b.x-hero.x,b.y-hero.y))[0];return L?[L.x-hero.x,L.y-hero.y]:null})())`)); if(!s){await wait(200);continue;} const ks=[]; if(Math.abs(s[0])>7)ks.push(s[0]>0?'ArrowRight':'ArrowLeft'); if(Math.abs(s[1])>7)ks.push(s[1]>0?'ArrowDown':'ArrowUp'); for(const k of ks)await p.keyboard.down(k); await wait(Math.hypot(...s)>26?160:50); for(const k of ks)await p.keyboard.up(k); if(Math.hypot(...s)<34){await p.keyboard.press('Space');await wait(120);} } return [(Date.now()-t0)/1000, await E('hearts')];};
+
+
+await S.jumpT('Ep 6 · Roots cut'); await p.keyboard.down('ShiftLeft'); await walk(1230,2900,{r:10,max:30000,until:'!!X38.ph'}); await p.keyboard.up('ShiftLeft'); L('A stand still', await S.adv('r3().s6===1&&!convo&&!cut',160), await st(), await E('JSON.stringify([r3(),X38.ph,X38.lost])')); L(errs);
+
+#### o2
+L('B still', await S.adv('X38.ph==="B0"||X38.ph==="B"',60), await st()); await p.keyboard.down('ShiftLeft'); await walk(560,2930,{r:20,max:20000}); await p.keyboard.up('ShiftLeft'); L('B end', await S.adv('r3().s6===2&&!convo&&!cut',170), await st(), await E('JSON.stringify([r3(),X38.ph,X38.knock,HEN38.st])')); await shot('o2.jpg'); L(errs);
+
+#### o3
+await p.keyboard.down('ShiftLeft'); L(await walk(1640,2912,{r:10,max:45000,until:S.near('to stand on it')}), await st()); await p.keyboard.up('ShiftLeft'); for(let i=0;i<100&&!(await E(S.near('to stand on it')));i++) await wait(400); await press('Enter',1200); L('C', await S.adv('X38.ph==="C"',90), await st()); await shot('c1.jpg');
+#### o4
+L(await walk(1712,3018,{r:8,max:20000,until:S.near('to look')}), await st()); await press('Enter',300); L('done', await S.adv('!!r3().done6&&!convo&&!cut',90), await st(), await E('JSON.stringify(r3())')); await shot('c2.jpg'); L(errs);
