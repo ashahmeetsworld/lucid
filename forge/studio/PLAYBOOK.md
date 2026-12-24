@@ -299,3 +299,10 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - Snapshot only at milestones (e.g. the end of an act), into archive/<milestone>/.
 - Move old versioned copies to archive/ and never delete them. Nobody builds from archive/.
 - For Scape, the switch happens between pass 2 rounds, so running builds keep their paths.
+
+## Always: stay in the game's own view (Ashah, 24 Dec 2026 9:07pm AEDT)
+"you need to find an elegant solution within the gameplay isometric view urself and this should be a lesson towards thinking sufficiently about the gameplay side as we build the brief"
+- Never cut out of the game camera to show a moment. That means no close-up panels, full-screen paintings or first-person shots, unless he asks for one (Scape: only the Act 2 spirit embrace).
+- If something is too small to read, solve it in play: the player does the act, the world reacts, or use light, sound, a pause, camera drift or other people's sprites.
+- Settle how each story point plays in the game view while the BRIEF is written, before anything is built.
+- Reviewers fail any off-view scene, however readable it is. This replaces the old "plan close-ups for small acts" lesson.

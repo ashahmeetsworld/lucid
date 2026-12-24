@@ -86,6 +86,7 @@ Older text these pieces must NOT follow (the later locks win):
 - Beats book v0.18 + deck v2.4 updated for D2/D3 on 24 Dec; check_fresh passes d2, d3, enemies.
 
 ## 4 · How every piece runs (the loop)
+- IN-VIEW RULE (Ashah 24 Dec 9:07pm AEDT, overrides every earlier close-up lesson): never leave the top-down 3/4 game view. No close-ups, full-screen pictures or first-person shots (only exception: his Act 2 spirit embrace). Every story point is played or staged in the game view with the game's own sprites, light, sound, camera drift and other people's reactions. Settle HOW each story point plays in the game view while writing the brief, before building. Off-view scenes to replace: OFF-VIEW-SCENES.md.
 1. **Start gate (before drawing):** one image board = his PLACE refs + CRAFT refs + liked enemies + the 7 checks (camera, map logic, dimension, draw-from, locks, gameplay, judge whole). Every check YES or it doesn't start. The board IS the maker's brief (never image > words > generation).
 2. **Build** in a separate build thread via the coordinator, every agent brief starting "[TIMEBOX 12m] Run `date` at start; before 12 minutes pass, stop, save files, and return what is done + what is left." No foreground step over 10 minutes. Read the thread between steps.
 3. **Draw FROM his pictures by hand.** Never cut, tile or trace their pixels. Never the darkened Ranger.

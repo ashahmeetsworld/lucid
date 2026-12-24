@@ -5,7 +5,7 @@
 2. WELD BASE = the newest live build (read PROGRESS.md). Never rebuild from an old base; every earlier round's work must still be in.
 3. PERSONAL PLAYTHROUGH FIRST (Ashah 3:52am): play the section from its start with real keys as a first-time player. Log what feels off (pacing, clarity, mood) BEFORE changing anything.
 4. PASS 1 SCORE: 6 / 8.5. Goal = lift toward 9 (reviewer 7-8 = his 9). Score finish AND potential separately; never raise a score.
-5. FOCUS: small acts need planned close-ups; stage key moments on open ground; diff the town object list vs the last build. Town reacts to the witch (avoid animation) after the shrine.
+5. FOCUS: small acts are played in view (no close-ups); stage key moments on open ground; diff the town object list vs the last build. Town reacts to the witch (avoid animation) after the shrine.
 6. Locks first: never change a locked line or eps 1-3 / dam / house interior. Drafts stay drafts.
 7. Glitch check (layering, jitter, stuck spots, inaccessible areas) + play-test every fix with real keys.
 8. Ship to Catalyst (ship.py) with the honest score; update the jump-to-beat menu, tracker, PROGRESS, CALIBRATION (lesson), as-built notes.
@@ -14,3 +14,4 @@
 
 11. LIFT RULE (after ranch P2 shipped at 6.5/8, unchanged from pass 1): cap bug-fixing at about a third of the round. Before building, name the 2-3 weakest MOMENTS per episode from the pass 1 reviews and lift each to 7.5+ finish. RE-SCORE after the fixes. Ship only if finish rose, or say plainly why it didn't.
 12. WEAKEST MOMENTS from the pass 1 reviews (lift these first): ep 18 (6/9) and ep 19 (6/8.5): townsfolk and witch faces and body language, helmet-like hair, hands without fingers or warmth; the rejection moments are small in a busy square; the burnt hand's rings look like a heat map; carved figures are blocks; the dome's hill is a striped pyramid; the hollow's floor and wall share one brick.
+13. IN-VIEW RULE (Ashah 24 Dec 9:07pm AEDT, overrides every earlier close-up lesson): never leave the top-down 3/4 game view. No close-ups, full-screen pictures or first-person shots (only exception: his Act 2 spirit embrace). Every story point is played or staged in the game view with the game's own sprites, light, sound, camera drift and other people's reactions. Settle HOW each story point plays in the game view while writing the brief, before building. Off-view scenes to replace: OFF-VIEW-SCENES.md.
