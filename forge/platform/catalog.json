@@ -347,6 +347,13 @@
           "size": 35845505,
           "sha256": "5e8b5b58bfa7b8b592dfae90c9eb8733ee6d13e0a6c11944d0263b7e3534e46e",
           "notes": "Act 1 demo v0.64: the port and the crossing answer him. Dawn sea, the flock, the lamp passed ahead over the rocks, the shore lifting theirs (reviewer finish 6, potential 7.8)"
+        },
+        {
+          "version": "0.65",
+          "path": "forge/platform/builds/scape/0.65/index.html",
+          "size": 36388536,
+          "sha256": "b0d35595f674532d26fe076e4e4f714be4aac62e7db2db3054c9a2f359ac1c10",
+          "notes": "Act 1 demo v0.65"
         }
       ],
       "release": "upcoming",
