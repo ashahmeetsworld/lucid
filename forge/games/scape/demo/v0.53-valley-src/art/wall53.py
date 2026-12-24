@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""wall53.py: the first haven's south wall, redrawn at a castle's height: a 78 px wall (2.5 of him), drum towers, the gatehouse with another storey,
+"""wall53.py: the first haven's south wall, redrawn at a castle's height: a 132 px wall (more than four of him), drum towers, the gatehouse with another storey,
 the breach where the roots came through. One long run, no repeated tiles. Writes wall53.png, wallg53.png, wall53.json."""
 import json, math, random
 from PIL import Image
 from px import *
-X0, X1, HH = 537, 1767, 86; W = X1 - X0; FOOT = 80            # FOOT = the wall's base line (world y 2858) inside the picture
+E = 54; X0, X1, HH = 537, 1767, 86 + E; W = X1 - X0; FOOT = 80 + E            # FOOT = the wall's base line (world y 2858) inside the picture
 ST = ['#b9aa8c', '#a99a7f', '#988a72', '#877a66', '#b5a07a', '#9a9488']; HI = '#d8caa8'; SH = '#6a5d50'; MO = '#4c4139'; OUT = '#2c2422'
 IVY = ['#2c5230', '#457a38', '#79aa4a']; MOSS = ['#4c6e34', '#6b9040']
 OUTP = {}
@@ -91,27 +91,29 @@ def pier(s, x, y0, y1):
     """a buttress stood forward of the wall: sloped cap, lit front, a side in shade and its shadow on the wall"""
     for j in range(y0 + 6, y1):
         for i in range(12, 18): s.mul(x + i, j, .68, '#2c2040', .2)
-    courses(s, x - 9, x + 8, y0 + 7, y1, x, lambda X, Y: 1.1 - (Y - y0) * .0036, (6, 7))
+    courses(s, x - 9, x + 8, y0 + 7, y1, x, lambda X, Y: 1.1 - (Y - y0) * .0022, (6, 7))
     for j in range(y0 + 5, y1): s.px(x - 10, j, OUT); s.px(x + 8, j, ST[3]); s.px(x + 9, j, SH); s.px(x + 10, j, MO); s.px(x + 11, j, OUT)
     for j in range(7):
         for i in range(-9 + (6 - j) // 3, 9 - (6 - j) // 3 + 2): s.px(x + i, y0 + j, OUT if j == 0 else HI if j < 3 else '#cbbd9c' if j < 6 else SH)
     s.r(x - 12, y1 - 9, 26, 9, lambda i, j: OUT if i in (0, 25) else HI if j == 0 else ST[1] if j < 3 else ST[2] if j < 8 else MO); [s.px(x - 12 + i, y1 - 5, MO) for i in range(25)]
 def run():
     s = S(W, HH); y0 = 2
-    dk = lambda X, Y: 1.12 - (Y - 20) * .0052 - (.16 if 28 <= Y < 32 else 0) + (vn(X, Y, 46, 77) - .5) * .16
+    dk = lambda X, Y: 1.12 - (Y - 20) * .0032 - (.16 if 28 <= Y < 32 else 0) + (vn(X, Y, 46, 77) - .5) * .16
     courses(s, 0, W, 24, FOOT - 9, 53, dk); band(s, 0, W, y0 + 18); crown(s, 0, W, y0)
     courses(s, 0, W, FOOT - 9, FOOT, 61, lambda X, Y: .9, (9, 9)); plinth(s, 0, W, FOOT)
+    for x in range(W):                                             # a second string course, half way up: it gives the height a measure
+        s.px(x, 82, OUT); s.px(x, 83, HI); s.px(x, 84, '#c0b192' if x % 19 else MO); s.px(x, 85, SH); s.px(x, 86, MO); s.mul(x, 87, .8); s.mul(x, 88, .9)
     for x in range(W):                                             # rain has run down from the gaps between the merlons
         k = x % 22
         if k in (16, 18, 19) and H(x // 22, 5, 3) < .6:
-            L = 10 + int(H(x, 4, 3) * 26)
+            L = 14 + int(H(x, 4, 3) * 40)
             for j in range(L): s.mul(x, 28 + j, .86, '#4a5038', .16 * (1 - j / L))
     footgrow(s, 0, W, FOOT, 8)
     for x in (617, 745, 1097, 1257, 1417, 1545, 1650): pier(s, x - X0, 24, FOOT)
-    for x in (580, 716, 778, 1062, 1128, 1216, 1296, 1378, 1456): slit(s, x - X0, 40)
-    for k, x in (('fish', 681), ('sun', 811), ('bell', 1030), ('leaf', 1177), ('moon', 1337), ('wheel', 1493)): banner(s, x - X0, 32, k)
-    for x, w, L, sd in ((560, 9, 34, 1), (642, 8, 26, 2), (752, 11, 44, 3), (838, 8, 30, 4), (1008, 9, 40, 5), (1090, 12, 48, 6), (1236, 13, 44, 7), (1310, 7, 24, 8), (1398, 10, 40, 9), (1520, 11, 46, 10)): ivy(s, x - X0, 9, w, L, sd)
-    for x, w, L, sd in ((596, 8, 20, 21), (700, 7, 15, 22), (1050, 9, 24, 23), (1150, 7, 18, 24), (1272, 7, 22, 25), (1440, 8, 20, 26)): ivy(s, x - X0, FOOT - 3, w, L, sd, True)
+    for x in (580, 716, 778, 1062, 1128, 1216, 1296, 1378, 1456): slit(s, x - X0, 46); slit(s, x - X0, 98)
+    for k, x in (('fish', 681), ('sun', 811), ('bell', 1030), ('leaf', 1177), ('moon', 1337), ('wheel', 1493)): banner(s, x - X0, 38, k)
+    for x, w, L, sd in ((560, 9, 34, 1), (642, 8, 26, 2), (752, 11, 44, 3), (838, 8, 30, 4), (1008, 9, 40, 5), (1090, 12, 48, 6), (1236, 13, 44, 7), (1310, 7, 24, 8), (1398, 10, 40, 9), (1520, 11, 46, 10)): ivy(s, x - X0, 9, w, int(L * 1.5), sd)
+    for x, w, L, sd in ((596, 8, 20, 21), (700, 7, 15, 22), (1050, 9, 24, 23), (1150, 7, 18, 24), (1272, 7, 22, 25), (1440, 8, 20, 26)): ivy(s, x - X0, FOOT - 3, w, int(L * 1.6), sd, True)
     return s
 s = run(); OUTP['run53'] = (s, 0, FOOT)
 # the breach: the same wall torn open from the top down to the arch the roots made. Raw broken edges with the wall's thickness showing
@@ -128,9 +130,9 @@ def breach(s0):
     return s, c
 b, c = breach(s); OUTP['breach53'] = (b, c, FOOT)
 def tower(flag):
-    w, h = 74, 152; s = S(w, h); F = 146; cx = 34; R = 23
+    w, h = 74, 152 + E; s = S(w, h); F = 146 + E; cx = 34; R = 23
     def cyl(X): u = (X - cx) / R; return 1.16 - .1 * abs(u + .45) ** 1.4 - (.42 * max(0, u - .1) ** 1.3)
-    courses(s, cx - R, cx + R + 1, 56, F, 71, lambda X, Y: cyl(X) - (Y - 56) * .0022 - (.18 if Y < 62 else 0), (6, 8))
+    courses(s, cx - R, cx + R + 1, 56, F, 71, lambda X, Y: cyl(X) - (Y - 56) * .0015 - (.18 if Y < 62 else 0), (6, 8))
     for x in range(cx - R - 1, cx + R + 2):                         # the foot rounds toward us
         d = round(math.sqrt(max(0, 1 - ((x - cx) / (R + 1.5)) ** 2)) * 5)
         for y in range(F - 5 + d, h): s.px(x, y, None)
@@ -165,45 +167,46 @@ def tower(flag):
         xs = [x for x in range(w) if s.on(x, y)]
         if xs and y < 40: s.px(xs[0] - 1, y, OUT); s.px(xs[-1] + 1, y, OUT)
     s.r(cx, 0, 1, 10, '#e8c050'); s.px(cx - 1, 2, '#e8c050'); s.px(cx + 1, 2, '#a87828')
-    slit(s, cx - 8, 66); slit(s, cx + 9, 92)
+    slit(s, cx - 8, 66); slit(s, cx + 9, 92); slit(s, cx - 9, 124)
     # a real window, lit after dark
-    X, Y = cx - 5, 104; s.r(X - 2, Y - 2, 13, 18, HI); s.r(X - 1, Y - 1, 11, 16, OUT); s.r(X, Y, 9, 14, lambda i, j: '#46587a' if (i + j) % 6 else '#7e94b6'); s.r(X + 4, Y, 1, 14, '#4a3226'); s.r(X, Y + 6, 9, 1, '#4a3226'); s.r(X - 3, Y + 15, 15, 2, '#cbbd9c')
+    X, Y = cx - 5, 104 + E; s.r(X - 2, Y - 2, 13, 18, HI); s.r(X - 1, Y - 1, 11, 16, OUT); s.r(X, Y, 9, 14, lambda i, j: '#46587a' if (i + j) % 6 else '#7e94b6'); s.r(X + 4, Y, 1, 14, '#4a3226'); s.r(X, Y + 6, 9, 1, '#4a3226'); s.r(X - 3, Y + 15, 15, 2, '#cbbd9c')
     for j in range(14):
         for i in range(9):
             if i != 4 and j != 6: s.gl(X + i, Y + j, '#ffe6a0' if j < 5 else '#ffc860')
     ivy(s, cx + 12, F - 4, 9, 40, 31, True); ivy(s, cx - 16, F - 2, 6, 22, 32, True); return s
-t = tower(0); OUTP['tower53'] = (t, 34, 146 - 2)
+t = tower(0); OUTP['tower53'] = (t, 34, 146 + E - 2)
 def postern():
-    w, h = 50, 86; s = S(w, h); courses(s, 0, w, 24, 80, 88, lambda X, Y: 1.1 - (Y - 20) * .005 - (.16 if 28 <= Y < 32 else 0)); band(s, 0, w, 20); crown(s, 0, w, 2, 4)
+    w, h = 50, 86 + E; s = S(w, h); courses(s, 0, w, 24, 80 + E, 88, lambda X, Y: 1.1 - (Y - 20) * .003 - (.16 if 28 <= Y < 32 else 0)); band(s, 0, w, 20); crown(s, 0, w, 2, 4)
     cx = 25
-    for y in range(44, 80):
+    for y in range(38 + E, 80 + E):
         for x in range(8, 42):
-            d = math.hypot((x - cx + .5) / 12, min(0, y - 58) / 12)
-            if abs(x - cx + .5) < 12 and d < 1: s.px(x, y, None) if y > 60 or d < .72 else s.px(x, y, '#17121c')
-            elif abs(x - cx + .5) < 16 and math.hypot((x - cx + .5) / 16, min(0, y - 58) / 16) < 1: s.px(x, y, HI if (int(math.atan2(y - 58, x - cx) * 5) + (y // 5 if y > 58 else 0)) % 2 else '#c0b192')
-    for y in range(52, 62):
+            d = math.hypot((x - cx + .5) / 12, min(0, y - 54 - E) / 12)
+            if abs(x - cx + .5) < 12 and d < 1: s.px(x, y, None) if y > 56 + E or d < .72 else s.px(x, y, '#17121c')
+            elif abs(x - cx + .5) < 16 and math.hypot((x - cx + .5) / 16, min(0, y - 54 - E) / 16) < 1: s.px(x, y, HI if (int(math.atan2(y - 54 - E, x - cx) * 5) + (y // 5 if y > 54 + E else 0)) % 2 else '#c0b192')
+    for y in range(46 + E, 58 + E):
         for x in range(cx - 11, cx + 11):
             if not s.on(x, y): s.px(x, y, '#241c24')
-    s.r(cx - 2, 40, 5, 6, HI); footgrow(s, 0, w, 80, 19); ivy(s, 7, 10, 7, 34, 33); return s
-OUTP['postern53'] = (postern(), 25, 80)
+    s.r(cx - 2, 36 + E, 5, 6, HI); footgrow(s, 0, w, 80 + E, 19); slit(s, cx + 12, 44); ivy(s, 7, 10, 7, 58, 33); return s
+OUTP['postern53'] = (postern(), 25, 80 + E)
 def gate():
     """the gatehouse: the same gate (arch, portcullis, the six shields), with a storey more over it, a bell and a taller roof"""
-    k = Image.open('../../v0.37-src/art/kit37.png').convert('RGBA'); G = k.crop((194, 592, 301, 681)); w, h = 121, 142; s = S(w, h); F = h - 2; ox = 7
+    k = Image.open('../../v0.37-src/art/kit37.png').convert('RGBA'); G = k.crop((194, 592, 301, 681)); w, h = 121, 142 + E; s = S(w, h); F = h - 2; ox = 7
     low = G.crop((0, 32, 107, 89)); s.i.paste(low, (ox, F - 87 + 32), low); s.p = s.i.load()
     y0 = F - 87 + 33                                                  # top of the shields' band
-    courses(s, ox + 7, ox + 100, y0 - 32, y0, 45, lambda X, Y: 1.1, (6, 7))
-    for y in range(y0 - 32, y0 + 1): s.px(ox + 6, y, OUT); s.px(ox + 99, y, OUT)
+    courses(s, ox + 7, ox + 100, y0 - 32 - E, y0, 45, lambda X, Y: 1.1, (6, 7))
+    for y in range(y0 - 32 - E, y0 + 1): s.px(ox + 6, y, OUT); s.px(ox + 99, y, OUT)
     s.r(ox + 4, y0 - 1, 99, 1, HI); s.r(ox + 4, y0, 99, 1, '#c0b192'); s.r(ox + 4, y0 + 1, 99, 1, SH)
-    for X in (ox + 18, ox + 76):                                      # two lit windows either side of the bell
-        Y = y0 - 23; s.r(X - 2, Y - 2, 15, 18, HI); s.r(X - 1, Y - 1, 13, 16, OUT); s.r(X, Y, 11, 13, lambda i, j: '#46587a' if (i + j) % 6 else '#7e94b6'); s.r(X + 5, Y, 1, 13, '#4a3226'); s.r(X, Y + 5, 11, 1, '#4a3226'); s.r(X - 3, Y + 13, 17, 3, '#8c603e')
+    s.r(ox + 4, y0 - 36, 99, 1, OUT); s.r(ox + 4, y0 - 35, 99, 1, HI); s.r(ox + 4, y0 - 34, 99, 1, SH)
+    for X, Y in ((ox + 18, y0 - 23), (ox + 76, y0 - 23), (ox + 18, y0 - 70), (ox + 76, y0 - 70)):      # lit windows on two floors, the bell between them
+        Y = Y; s.r(X - 2, Y - 2, 15, 18, HI); s.r(X - 1, Y - 1, 13, 16, OUT); s.r(X, Y, 11, 13, lambda i, j: '#46587a' if (i + j) % 6 else '#7e94b6'); s.r(X + 5, Y, 1, 13, '#4a3226'); s.r(X, Y + 5, 11, 1, '#4a3226'); s.r(X - 3, Y + 13, 17, 3, '#8c603e')
         for i in range(17): s.px(X - 3 + i, Y + 12, ['#6ea456', '#e87aa8', '#4a7e44', '#f4c040'][i % 4]); s.px(X - 3 + i, Y + 11, '#6ea456' if i % 3 else '#f4f0e0')
         for j in range(13):
             for i in range(11):
                 if i != 5 and j != 5 and j < 11: s.gl(X + i, Y + j, '#ffe6a0' if j < 4 else '#ffc860')
-    X, Y = ox + 45, y0 - 27; s.r(X - 2, Y - 1, 20, 26, HI); s.r(X - 1, Y, 18, 24, OUT); s.r(X, Y + 1, 16, 22, '#2a2130'); s.r(X + 7, Y + 1, 2, 3, '#8c603e')
+    X, Y = ox + 45, y0 - 74; s.r(X - 2, Y - 1, 20, 26, HI); s.r(X - 1, Y, 18, 24, OUT); s.r(X, Y + 1, 16, 22, '#2a2130'); s.r(X + 7, Y + 1, 2, 3, '#8c603e')
     for j, hw in enumerate((2, 3, 4, 4, 5, 5, 6, 7)): s.r(X + 8 - hw, Y + 5 + j, hw * 2, 1, lambda i, q: '#f4d070' if i < hw * .7 else '#d8a040' if i < hw * 1.5 else '#a87428')
     s.r(X + 7, Y + 13, 2, 3, '#a87428')
-    SL = ['#8ea0c4', '#6c80aa', '#52648e', '#3c4a70', '#28324e']; ry0, ry1 = 6, y0 - 32 + 5
+    SL = ['#8ea0c4', '#6c80aa', '#52648e', '#3c4a70', '#28324e']; ry0, ry1 = 6, y0 - 32 - E + 5
     for y in range(ry0, ry1):
         t = (y - ry0) / (ry1 - ry0); hw = 40 + t * 17; ro = (y - ry0) // 6
         for x in range(int(60 - hw), int(60 + hw) + 1):
@@ -216,7 +219,7 @@ def gate():
         for j in range(4, 8): s.mul(x, ry1 + j, .7, '#2c2040', .25)
     for X in (20, 100): s.r(X, 0, 1, 4, '#e8c050')
     g = Image.open('../../v0.37-src/art/glow37.png').convert('RGBA').crop((194, 592 + 32, 301, 681)); s.g.paste(g, (ox, F - 87 + 32), g); s.q = s.g.load(); return s
-g = gate(); OUTP['gate53'] = (g, 60, 140)
+g = gate(); OUTP['gate53'] = (g, 60, 140 + E)
 # the roots that came through, without the stumps of the old low wall
 r_ = Image.open('../../v0.37-src/art/kit37.png').convert('RGBA').crop((303, 592, 429, 673)); q_ = S(126, 81); q_.i.paste(r_); q_.p = q_.i.load()
 for y in range(81):
@@ -228,6 +231,60 @@ for _ in range(3):                                               # and the bits 
         for x in range(126):
             if q_.on(x, y) and (x < 27 or x > 92) and sum(q_.on(x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)) < 4: q_.px(x, y, None)
 OUTP['roots53'] = (q_, 57, 55)
+BK = ['#2a1a14', '#4a2e20', '#6b4329', '#8a5a34', '#a97445', '#c4925c']
+def strand(s, pts, r0, r1, seed, leaves=0):
+    """one root along a curve: lit from the upper left, ropy grain, dark underside"""
+    P = []
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(bx - ax, by - ay)))
+        P += [(ax + (bx - ax) * i / n, ay + (by - ay) * i / n) for i in range(n)]
+    for _ in range(9): P = [P[0]] + [((P[i - 1][0] + 2 * P[i][0] + P[i + 1][0]) / 4, (P[i - 1][1] + 2 * P[i][1] + P[i + 1][1]) / 4) for i in range(1, len(P) - 1)] + [P[-1]]
+    N = len(P); px = {}
+    for i, (x, y) in enumerate(P):
+        r = r0 + (r1 - r0) * i / N + (vn(i, 0, 11, seed) - .5) * 2.2; a, b = P[max(0, i - 3)], P[min(N - 1, i + 3)]; d = math.hypot(b[0] - a[0], b[1] - a[1]) or 1; nx, ny = -(b[1] - a[1]) / d, (b[0] - a[0]) / d
+        if nx + ny > 0: nx, ny = -nx, -ny                                  # n points to the light
+        k = -r
+        while k <= r:
+            u = k / max(1, r); g = vn(i * .35, u * 5 + math.sin(i * .07) * 1.4, 1, seed + 5); v = .5 + u * .42 + (g - .5) * .5
+            c = BK[0] if abs(u) > .9 else BK[5] if u > .55 and g > .45 else BK[4] if v > .72 else BK[3] if v > .5 else BK[2] if v > .28 else BK[1]
+            px[(int(x + nx * k), int(y + ny * k))] = c; k += .5
+    for (x, y), c in px.items(): s.px(x, y, c)
+    return P
+def grip():
+    """the roots that hold the broken wall up: two great living trunks climb out of the ground, up the two torn edges, and knot together over the gap"""
+    w, h = 170, 168; s = S(w, h); cx, F = 85, 136                                          # F = the foot of the wall
+    strand(s, [(cx + 34, F - 60), (cx + 58, F - 66), (cx + 76, F - 54)], 3.4, 1, 5); strand(s, [(cx - 34, F - 56), (cx - 58, F - 66), (cx - 80, F - 58)], 3.4, 1, 6)
+    strand(s, [(cx - 40, F - 86), (cx - 62, F - 98), (cx - 80, F - 94)], 3.2, 1, 7); strand(s, [(cx + 42, F - 92), (cx + 64, F - 100), (cx + 80, F - 90)], 3.2, 1, 8)
+    strand(s, [(cx - 33, F - 28), (cx - 54, F - 30), (cx - 70, F - 18)], 3.4, 1, 9); strand(s, [(cx + 34, F - 30), (cx + 54, F - 34), (cx + 72, F - 26)], 3.4, 1, 10)
+    strand(s, [(cx - 30, F + 4), (cx - 52, F + 8), (cx - 74, F + 16)], 6, 1.4, 11); strand(s, [(cx + 30, F + 2), (cx + 50, F + 4), (cx + 70, F + 2)], 5, 1.4, 12)
+    A = strand(s, [(cx - 26, F + 14), (cx - 30, F - 14), (cx - 36, F - 52), (cx - 44, F - 88), (cx - 24, F - 112), (cx + 6, F - 116), (cx + 34, F - 104)], 11, 4, 13)
+    B = strand(s, [(cx + 44, F + 24), (cx + 32, F - 12), (cx + 35, F - 52), (cx + 46, F - 86), (cx + 26, F - 108), (cx - 4, F - 106), (cx - 32, F - 100)], 12, 4, 14)
+    strand(s, [(cx - 20, F + 10), (cx - 24, F - 30), (cx - 40, F - 70), (cx - 34, F - 98), (cx - 8, F - 121), (cx + 22, F - 114)], 4, 2.4, 15); strand(s, [(cx + 26, F + 8), (cx + 42, F - 34), (cx + 32, F - 70), (cx + 40, F - 98)], 4, 2, 16)
+    for i, (x, l) in enumerate(((-20, 13), (-9, 20), (4, 12), (15, 17), (25, 10))): strand(s, [(cx + x, F - 106), (cx + x + 2, F - 106 + l * .6), (cx + x - 1, F - 106 + l)], 1.6, .6, 20 + i)
+    for i in range(26):                                                                    # alive: leaves along the top of the knot
+        q = (A if i % 2 else B)[int(len(A if i % 2 else B) * (.5 + .48 * H(i, 1, 31)))]; leaf(s, int(q[0] + (H(i, 2, 31) - .5) * 9), int(q[1] - 4 - H(i, 3, 31) * 4), IVY, 2 if i % 3 else 2.6)
+    return s
+OUTP['roots53'] = (grip(), 85, 136)
+def sawn(v, a, r):
+    """a root sawn right through, from our angle: a clean gap with earth in it, the near end's face showing, sawdust. 0 black right through, 1 a dark heart, 2 clean"""
+    s = S(56, 56); c = 28; dx, dy = math.cos(a), math.sin(a); nx, ny = -dy, dx; random.seed(60 + v)
+    for y in range(56):
+        for x in range(56):
+            X, Y = x - c, y - c; l = X * dx + Y * dy; k = X * nx + Y * ny; e = r + 2.5
+            if abs(k) < e and -7 < l + math.sqrt(max(0, 1 - (k / e) ** 2)) * -3 < 7: s.px(x, y, '#2c1c1c' if l < 3 else '#4a3026' if (x + y) % 5 else '#5e4030')
+            if abs(k) < r and 7 <= l < 9: s.px(x, y, BK[5] if H(x, y, 3) < .7 else '#e8c78e')
+    L = -6
+    for y in range(56):
+        for x in range(56):
+            X, Y = x - c, y - c; l = X * dx + Y * dy - L; k = X * nx + Y * ny; d = math.hypot(k / (r + 1.5), l / (r * .62))
+            if d > 1: continue
+            q = int(d * r * .8 + .3 * math.sin(k)) % 2
+            s.px(x, y, BK[0] if d > .9 else BK[3] if d > .78 else (['#2c1e2e', '#3c2a40'][q] if d > .3 else '#1a121e') if v == 0 else (['#deb880', '#c4965c'][q] if d > .34 else '#3a2840') if v == 1 else (['#fbe8c2', '#e8c78e'][q] if d > .12 else '#c89c5c'))
+    for _ in range(46):
+        t, q = random.uniform(-1.5, 1.5), random.uniform(0, 1) ** .6; x, y = c + nx * t * r + dx * (4 + q * 12), c + ny * t * r + dy * (4 + q * 12) + 2
+        if not s.on(x, y) or random.random() < .5: s.px(x, y, random.choice(['#f6dca4', '#e0b878', '#fbeccc']))
+    return s
+for v, a, r in ((0, 2.93, 10), (1, 2.58, 10), (2, 1.325, 11)): OUTP[f'sawn53_{v}'] = (sawn(v, a, r), 28, 28)
 def bastion():
     """a small square tower on the side walls: they were a flat strip that read as a road"""
     w, h = 40, 66; s = S(w, h); courses(s, 2, w - 2, 20, h - 2, 91, lambda X, Y: 1.12 - (Y - 20) * .005 - (.16 if 26 <= Y < 30 else 0) - max(0, X - 27) * .022); crown(s, 2, w - 2, 2, 5); band(s, 1, w - 1, 19); slit(s, 19, 34)
