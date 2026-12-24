@@ -459,6 +459,13 @@
           "size": 38834929,
           "sha256": "356274fbda9d955649d6289c44a65b4e8bfbefd544988b97428363d422c7bdfc",
           "notes": "Act 1 demo v0.80: valley castle wall at castle scale (over four people tall, towers and gatehouse to match); ep 6 gap readable: one unbroken root, boarded shut, clutter gone. Reviewer finish/potential: wall 7/8.5, camp at dawn 7/9, gap 5/7 before it was rebuilt; not re-scored"
+        },
+        {
+          "version": "0.81",
+          "path": "forge/platform/builds/scape/0.81/index.html",
+          "size": 38841469,
+          "sha256": "4a3b10d49e11d96bdd738966859723002601e1d87bc598ee440ca8124e93869b",
+          "notes": "Act 1 demo v0.81"
         }
       ],
       "release": "upcoming",
