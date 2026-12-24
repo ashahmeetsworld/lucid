@@ -26,4 +26,4 @@ Rule for every fix: game camera, game sprites, game scale. Play first (the playe
 | 18 | Mine | Ranger's Q eye close-up (d2-hearing/keys/plant.js hud, k-eye-*) | The knock crosses his face and his eye opens | Play it on his sprite: he freezes in the head-turn idle, the boy's knock ripple reaches him, his head snaps up and Target mode starts (his amber aim ring). |
 
 Checked: valley eps 4-8 and cliff eps 9-13 have no picture panels (the valley thread checks its own section anyway). Dungeon witch room `full()` is the fume field, not a picture.
-Owners: ranch #1-2, Kindlewick #3-9, port/crossing #10-17 and mine #18, each in its pass 2 round.
+Owner: ALL 18 are being replaced now by the thread "Replace close-ups with in-game moments" (24 Dec ~9:10pm AEDT). Later pass 2 rounds BUILD ON ITS VERSIONS (weld from the newest live build) and never redo these scenes, only lift them.

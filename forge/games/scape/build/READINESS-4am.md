@@ -105,6 +105,7 @@ Older text these pieces must NOT follow (the later locks win):
 - If usage cuts out mid-piece: PROGRESS.md says what's shipped and the next step. "Resume" means the next run ASHAH starts, never an automatic one.
 
 ## 6 · Reviewer calibration (summary; full log in CALIBRATION.md)
+- REVIEWER RULE (Ashah 24 Dec, in-view lesson): every reviewer brief carries this. Any close-up, full-screen picture or first-person shot = automatic FAIL for that moment, however readable. If a small act can't be read, ask for better staging or play IN the game view (the player does it, the world reacts, light, sound, pause, camera drift, other sprites' reactions). NEVER suggest a close-up. Also score art-style unity: anything that looks pasted in from another style fails.
 - Stricter than him: his 9 = reviewer 7-8. Reviewer 7.5-8 ≈ his "so good" (skull-flames r4). Reviewer 6 ≈ his "honest level" (Smell entrance 5.5 / room 6).
 - Target: 7+ on the FIRST draft. Every first draft under 7 writes a calibration line: what the board missed.
 - The reviewer gets harder over time: each logged miss becomes a question it asks next time.

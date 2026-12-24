@@ -198,3 +198,6 @@ Started 13 Dec 2026 (Scape). Add a row for every new miss (section 7).
 | Locked dam fight lost its punch | Card line 3: shared code counts, BEFORE numbers compared |
 | Fixes waited behind long build steps | Middle: 20-minute steps, read his thread between steps · side thread |
 | 80% of his weekly usage in a day on rework | Card check before building · usage rules · 3-round cap |
+
+## Reviewer rule: stay in the game view (Ashah, 24 Dec 2026)
+Any close-up, full-screen picture or first-person shot fails, however readable it is. If a small act cannot be read, the reviewer asks for better staging or play inside the game view, never a close-up. Art-style unity is scored: anything that looks pasted in from another style fails. The one exception is a cutscene the person asked for themselves.
