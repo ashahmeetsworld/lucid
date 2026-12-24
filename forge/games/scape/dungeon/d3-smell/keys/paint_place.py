@@ -233,16 +233,27 @@ veil.over = veil_over
 # THE THUNDERHEAD'S ROOM: the first round floor, an island with the water standing round it, a causeway in and a causeway out
 def thunder(rng, mask, ins):
     e = ell(400, 288, 134, 80) + (noise(H, W, 10, 15) - .5) * .09; way = (abs(X - 400) + (noise(H, W, 9, 6) - .5) * 9 < 22) & ((Y > 340) | (Y < 230)); plat = (e < 1) | way; a = np.arctan2((Y - 288) / .6, X - 400); r = np.hypot(X - 400, (Y - 288) / .6)
-    s, idn, j = slabs(H, W, 41, (27, 17), (0, 1), chance=.5); gone = np.random.default_rng(8).random(idn.max() + 1)[idn] > .9; hole = gone & (e > .62) & (e < 1.2) & ~way; z = np.full((H, W), -5); z[plat] = np.maximum(s, -1)[plat]; z[hole] = -5; wt = ~plat | hole; mat = np.zeros((H, W), int); on = ~wt
-    for lo, hi in ((97, 104), (80, 84), (25, 30)): g = (r > lo) & (r < hi) & on & (noise(H, W, 13, 50 + lo) < .7); mat[g] = 1; z[g] = 0
-    for i in range(8): q = abs(((a - i * .7854 - .3927 + 3.1416) % 6.2832) - 3.1416) * r; g = (q < 1.4) & (r > 34) & (r < 80) & on & (noise(H, W, 10, 66) < .66); mat[g] = 1; z[g] = 0
+    s, idn, j = slabs(H, W, 41, (27, 17), (0, 1), chance=.5); gone = np.random.default_rng(8).random(idn.max() + 1)[idn] > .9; hole = gone & (e > .62) & (e < 1.2) & ~way; z = np.full((H, W), -10); z[plat] = np.maximum(s, -1)[plat]; z[hole] = -10; wt = ~plat | hole; mat = np.zeros((H, W), int); on = ~wt
+    for lo, hi in ((97, 104), (80, 84), (25, 30)): g = (r > lo - 1) & (r < hi + 2.5) & on & (noise(H, W, 13, 50 + lo) < .7); mat[g] = 1; z[g] = -2
+    for i in range(8): q = abs(((a - i * .7854 - .3927 + 3.1416) % 6.2832) - 3.1416) * r; g = (q < 2.1) & (r > 34) & (r < 80) & on & (noise(H, W, 10, 66) < .66); mat[g] = 1; z[g] = -2
     mos = on & (lumps(21, 19) > .68) & ((e > .45) | way); mat[mos] = 4
     def extra(p, rng, w2, lv, m2):
         root(p, rng, [(190, 210), (226, 226), (252, 222), (282, 240), (300, 262)], 7, 1); root(p, rng, [(620, 370), (580, 356), (548, 366), (520, 352), (500, 330)], 7, 1); reeds(p, rng, w2 & (ins > 5) & (ins < 22), 36)
         for x, y in ((250, 300), (244, 344), (556, 300), (548, 226), (268, 212), (520, 372), (292, 378)):
             if w2[y - 2:y + 3, x - 4:x + 5].mean() > .8: lily(p, rng, x, y, 4)
     return z, mat, wt, extra
-def thunder_over(p, rng, mask, d): fall(p, rng, 246, 60, 208, 8); fall(p, rng, 546, 60, 208, 8); root(p, rng, [(330, 40), (344, 90), (334, 124), (346, 160)], 6, 2, .2); root(p, rng, [(474, 40), (458, 96), (466, 130), (452, 164)], 6, 2, .2)
+def thunder_over(p, rng, mask, d): 
+    q = ~mask & (Y < 236) & (d > 30); k = np.clip(1 - (d - 30) / 58, 0, 1) * .62 * np.clip((236 - Y) / 30, 0, 1); p.im[q] = np.clip(p.im[q] * (1 + k[q] * 1.5)[:, None] + np.array([4, 9, 14]) * k[q][:, None], 0, 255).astype(np.uint8)     # the wall over the pool stands up into the dark; what light there is climbs a little way
+    for x0 in (242, 543):                                    # the water comes out from between two boulders, and has some width to it
+        fall(p, rng, x0, 74, 208, 15); 
+        for (cx, cy, rx, ry) in ((x0 - 3, 73, 12, 9), (x0 + 18, 75, 13, 10), (x0 + 8, 66, 15, 8), (x0 - 5, 206, 9, 6), (x0 + 21, 208, 10, 6)):
+            for y in range(cy - ry, cy + ry + 1):
+                for x in range(cx - rx, cx + rx + 1):
+                    u, v = (x - cx) / rx, (y - cy) / ry; e = u * u + v * v
+                    if e > 1: continue
+                    l = 3.2 - u * 1.5 - v * 1.9 - (e > .8) * 1.4 + (rng.random() - .5) * .7; p.r(['#0a1118', '#101c26', '#1a2c36', '#2a424a', '#446064', '#6d8a84'][int(np.clip(l, 0, 5))], x, y)
+            for x in range(cx - rx + 3, cx + rx - 2): (rng.random() < .5) and p.r('#4b7036' if rng.random() < .6 else '#8fae52', x, cy - ry + int(2.5 * abs((x - cx) / rx) ** 2 * ry * .3), 1, 1 + int(rng.integers(0, 2)))
+    root(p, rng, [(330, 40), (344, 90), (334, 124), (346, 160)], 6, 2, .2); root(p, rng, [(474, 40), (458, 96), (466, 130), (452, 164)], 6, 2, .2)
 thunder.over = thunder_over
 # =====================================================================================================================
 # THE INCENSE KEEPER'S HALL: a long square-cornered floor under a roof of chains, pillars down both sides, a path worn into the stone where he
