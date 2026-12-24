@@ -8,11 +8,11 @@
 # Keep the hidden layer OUT of titles, lines and webs. It lives only in HIDDEN_OVERVIEW (overview page, marked internal).
 
 TITLE = "Scape · Story beats"
-VERSION = "v0.20"
+VERSION = "v0.21"
 DATE = "24 Dec 2026"
 BUILT_NOTE = "All 21 episodes of Act 1 play through in the live game, v0.50. Episodes 1 to 3 have had their second pass; their pictures are from v0.50, the rest look the same as in v0.49. The old build at the back shows v0.29 to v0.32."
 
-AS_OF = "Current to 24 Dec, evening, and with the live build to v0.50: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
+AS_OF = "Current to 24 Dec, evening, and with the live build to v0.51: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
 
 CHANGES = [
     ("The ranch, second pass", "Episodes 1 to 3, lifted. New pictures: the violet light past the windmill, now seen on screen, and the lamp he can't hang up on the last night. That lamp moment is a draft."),
@@ -513,7 +513,7 @@ SEASON = [
 # (n, name, what arrives, state)  state: playable / next / waiting
 # the live game's pictures: shots/picks.txt is the one list (episode, place, frame, caption); shots/place.py makes the files
 import os as _os
-LIVE_BUILD = "v0.50"
+LIVE_BUILD = "v0.51"
 LIVE = {}
 for _l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "shots", "picks.txt")):
     if _l.strip() and _l[0] != "#":
