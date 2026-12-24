@@ -3,7 +3,7 @@
 import sys, pathlib, re, json, base64
 src, out, ver = sys.argv[1:4]; D = pathlib.Path(__file__).parent; h = pathlib.Path(src).read_text(encoding='utf-8')
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'
-A = {'wall53': 'wall53', 'wall53_glow': 'wall53-glow', 'slip53': 'slip53', 'slip53_glow': 'slip53-glow', 'guards': 'guards', 'valley': 'valley'}
+A = {'wall53': 'wall53', 'wall53_glow': 'wall53-glow', 'slip53': 'slip53', 'slip53_glow': 'slip53-glow', 'guards': 'guards', 'valley': 'valley', 'valley2': 'valley2'}
 art = ','.join('%s:"%s"' % (k, base64.b64encode((D / 'art' / (f + '.png')).read_bytes()).decode()) for k, f in A.items())
 m = (D / 'kc1.js').read_text(encoding='utf-8'); kit = '' if 'function folkKit(' in h else (D / 'folk-draw.js').read_text(encoding='utf-8')
 m = m.replace('/*ART53*/{}', '{' + art + '}').replace('/*MAP53*/{}', json.dumps({k: json.load(open(D / 'art' / (k + '.json'))) for k in ('wall53', 'slip53')})).replace('/*FOLKKIT*/', kit)
