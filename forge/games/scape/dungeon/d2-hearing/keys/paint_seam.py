@@ -75,11 +75,11 @@ d = np.hypot((XX - hx_) / rx, (YY - hy_) / ry); m = (B.max(2) < 9) & (d < 1.15);
 w = (B[..., 2] > B[..., 0] * 1.75) & (B[..., 2] > 24) & (YY > 268) & (YY < 430) & (np.abs(XX - 400) < 170) & (B[..., 2] < 90) & near      # still water, with the sky in it
 wn = sum(np.roll(np.roll(w, a, 0), b, 1).astype(int) for a in (-1, 0, 1) for b in (-1, 0, 1)); w &= wn > 6; V[w] = V[w] * .4 + np.array([92, 142, 176])
 for x, y in S.astype(int):                                   # every stone back where it was pulled from: a leaning shard, no two the same
-    h, w_, le = int(rng.integers(4, 9)), int(rng.integers(2, 4)), rng.uniform(-.5, .5); x += int(rng.integers(-1, 2)); V[y - 3:y + 4, x - 3:x + 4] = V[y - 3:y + 4, x - 3:x + 4] * .5 + np.array([120, 66, 20])
+    h, w_, le = int(rng.integers(4, 9)), int(rng.integers(2, 4)), rng.uniform(-.5, .5); G_ = np.exp(-(XX[y - 5:y + 6, x - 6:x + 7] - x) ** 2 / 9 - (YY[y - 5:y + 6, x - 6:x + 7] - y) ** 2 / 9)[..., None]; V[y - 5:y + 6, x - 6:x + 7] = V[y - 5:y + 6, x - 6:x + 7] * (1 - G_) + np.array([196, 112, 34]) * G_
     for q in range(h):
         k = q / h; X = x + le * (q - h / 2) * .7; ww = max(1, int(round(w_ * (1 - max(0, k - .45) * 1.5)))); Y_ = y + h // 2 - q; X0 = int(round(X - ww / 2)); V[Y_, X0 - 1] = (150, 82, 24); V[Y_, X0 + ww] = (176, 98, 30)
         for z in range(ww): V[Y_, X0 + z] = [(255, 246, 200), (255, 214, 112), (238, 158, 58)][min(2, z + (k < .25))]
 a = beam * (1 - .55 * np.clip(t, 0, 1)) * rays * .95; a = np.floor(a * 14 + DITH) / 14; V = V * (1 - a[..., None] * .5) + np.array([255, 240, 200]) * a[..., None] * .62
 for _ in range(170): y = rng.uniform(70, 350); tt = (y - hy_) / (352 - hy_); x = hx_ + (396 - hx_) * tt + rng.uniform(-1, 1) * (20 + 84 * tt); V[int(y), int(x)] = (255, 250, 226)
-o = np.zeros((H, W, 4), np.uint8); o[..., :3] = np.clip(V, 0, 255); o[..., 3] = np.where(near | m, 255, 0); Image.fromarray(o).save(D + 'boss-day.png')
+o = np.zeros((H, W, 4), np.uint8); o[..., :3] = np.clip(V, 0, 255); o[..., 3] = np.where(near | m | DOME, 255, 0); Image.fromarray(o).save(D + 'boss-day.png')
 print(len(i['sock']))
