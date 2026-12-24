@@ -25,9 +25,9 @@ function drawRgC(R, a, b, t) { const fr = R.mv ? 2 + Math.floor(R.w * 8) % 4 : M
 // ---- where he is, and when. gl = the ones that are over
 const glC = () => r4().gl || (r4().gl = {}), seenC = (x, y, m = 26) => { const [cx, cy] = K39.cam || camT(); return x > cx + m && x < cx + W - m && y - 24 > cy + m * .4 && y < cy + H - 6; };
 const LOOKC = [
-  {id: 'c1', c: 0, dir: 1, on: () => ep9On() && (r4().s9 || 0) <= 2 && (r4().s9 || 0) >= 1, near: () => hero.y > 1500 && hero.y < 1730 && Math.abs(hero.x - 1060) < 190, lean: -26},
+  {id: 'c1', c: 0, dir: 1, on: () => ep9On() && (r4().s9 || 0) <= 2 && (r4().s9 || 0) >= 1, near: () => hero.y > 1500 && hero.y < 1730 && Math.abs(hero.x - 1060) < 190, lean: -46},
   {id: 'c2', c: 1, dir: 0, on: () => ep9On() && r4().s9 === 2 && hero.y < 1475, near: () => hero.y < 1345 && Math.abs(hero.x - 892) < 170, lean: 62},
-  {id: 'c4', c: 2, dir: 3, x: -96, on: () => ep9On() && r4().s9 >= 3 && r4().s9 < 5 && hero.y < 1100, near: () => hero.x > 520 && hero.x < 930 && hero.y > 905 && hero.y < 1070, lean: -46, walk: 1}];
+  {id: 'c4', c: 2, dir: 3, x: -96, on: () => ep9On() && r4().s9 >= 3 && r4().s9 < 5 && hero.y < 1100, near: () => hero.x > 520 && hero.x < 930 && hero.y > 905 && hero.y < 1070, lean: -76, walk: 1}];
 function rangerC(dt) { const G = glC(); if (KC.sc) return; let q = LOOKC.find(o => !G[o.id] && o.on()); if (!q) { KC.rg = null; KC.lean = 0; return; }
   if (!KC.rg || KC.rg.id !== q.id) { const [x, y] = topC(q.c); KC.rg = {id: q.id, x: x + (q.x || 0), y, dir: q.dir, w: 0, t: 0, n: 0, hold: 2}; } const R = KC.rg; R.w += dt; const vis = seenC(R.x, R.y);
   KC.lean = q.near() && !PK22.cur ? q.lean : 0; if (vis) { R.t += dt; if (R.t > .8) R.seen = 1; } else if (R.seen && Math.hypot(hero.x - R.x, hero.y - R.y) > 150) { G[q.id] = 1; KC.rg = null; return; }
