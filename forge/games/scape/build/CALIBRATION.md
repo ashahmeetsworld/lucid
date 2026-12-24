@@ -2,6 +2,8 @@
 
 **LASTING TREASURES (Ashah, A·M·W OS, 25 Dec 2026, project-wide; full text in the shared store on forge, use beside the cult classic standard):** nothing that is only good enough; elegance and essence; nothing we do not need to be doing; nothing missed that we should be. Tonight: a change that does not earn its place does not ship.
 
+**CONTINUOUS CALIBRATION (Ashah, 25 Dec 3:57am): a 10-picture board for him every round (or every few hours in a long run), until the reviewer's taste matches his or everything is a 10. Each board's scores become new anchors.**
+
 **CALIBRATION v3 (Ashah's board 2, 25 Dec 2026 3:40am, live v0.61; adds to v2):**
 - **ANCHORS beat rules.** Every review now scores side by side against his scored pictures: Kindlewick square 9, burnt-hand street 9, shrine thunderhead room 9 (pot 10), supper on the pier 8.5 (10), back to back ep 10 8.5 (10), koi pond 8 (10), camp 4 (6). Files: calibration/board-v0.52.jpg + board-v0.61.jpg + his-scores-*.txt. The reviewer still underrated rich scenes by 2.5-3.5 and overrated the busy camp by 2.5.
 - **ISOMETRIC CONSISTENCY is his #1 recurring note.** One 3/4 projection for everything: terrain edges, rails, platforms, walls. Height must read (a ledge above the boy must look higher). Study the two style touchstones (internal only) for angles. Rails and the ep 10 terrain fail it.
@@ -10,10 +12,11 @@
 - **NEVER LOSE AMBIENCE IN A LIFT.** Old vs new frame side by side before ship: the guard lost the beam on the boy, the war road lost firefly density; both stayed at his old score.
 - **SHADOWS one direction per scene; NPCs distinct silhouettes** (still read as the boy).
 - **GLIMPSE STAGING:** a figure you're meant to notice sits high on screen to one side, hidden among trees, on ground you can only reach by going round (like the bird watcher).
-- **FILM-STILL MOMENTS** (his idea): key moments composed like a still from the touchstone films/cartoon (internal only, never named, never traced): one light source, framing, foreground silhouettes, every frame a painting.
-- **POTENTIAL must DISCRIMINATE.** His potentials: 10 for most rich scenes, 6 camp, 8 cliff. The reviewer gave ~9 to everything. The problem is no spread, not only generosity.
+- **FILM-STILL MOMENTS** (his idea, 3:38 + 3:53am): take a real storyboard-like shot from the touchstone films/cartoon and drop our world into it: keep its COMPOSITION, LIGHT SOURCE, FOREGROUND, NEGATIVE SPACE and MOOD; never its drawing style or camera angle (our 3/4 view, sprites and palette stay). Only high/wide shots qualify. Internal only, never named, never traced. TRIAL: war road only in round 2; spreads only if his 9am score says it worked.
+- **RANGER WATCHES** (his 3:53am): facing the boy, head follows him, a glint on his one eye; hidden in trees.
+- **POTENTIAL must DISCRIMINATE (replaces the blanket notch-down, Ashah 3:57am).** The job of the score is to tell good from bad: no blanket shift up or down; spread it using his anchors. His potentials: 10 for most rich scenes, 6 camp, 8 cliff. The reviewer gave ~9 to everything. The problem is no spread, not only generosity.
 
-**POTENTIAL NOTCH-DOWN (Ashah, 25 Dec 2026 2:29am):** the reviewer's potential 9s were too generous. Every potential the reviewer would have called 9 is now 7.5-8; past potential 9s read as 7.5-8. A real 9-10 potential = he would believe it is a 10 once finished. Not a big push down ("a lot going well"); his 9am board recalibrates again. PRIORITY: potential to 10 first, then finish to 9.
+**[REPLACED 25 Dec 3:57am by 'potential must discriminate', Ashah: "im happy with that"]** ~~POTENTIAL NOTCH-DOWN (Ashah, 25 Dec 2026 2:29am):~~ the reviewer's potential 9s were too generous. Every potential the reviewer would have called 9 is now 7.5-8; past potential 9s read as 7.5-8. A real 9-10 potential = he would believe it is a 10 once finished. Not a big push down ("a lot going well"); his 9am board recalibrates again. PRIORITY: potential to 10 first, then finish to 9.
 
 **CALIBRATION v2 (Ashah's board scores, 25 Dec 2026 12:37am AEDT, board-v0.52; overrides "his 9 = reviewer 7-8"). The reviewer was wrong in TWO opposite directions. Every reviewer and every build brief applies these:**
 1. **PLACE FIRST.** He scores light, ambience, setting, whimsy and wonder above story readability. Rich lit havens (Kindlewick square 9 vs reviewer 5; burnt-hand street 9 vs 6) were underscored by 3-4. In a still, never dock a beautiful place because the story beat doesn't read.
