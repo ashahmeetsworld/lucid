@@ -186,6 +186,13 @@
           "size": 27118207,
           "sha256": "ca8fc745f3a80d18b16a10a9a227ac785a7a32695e21d9353c9c8f45e9781770",
           "notes": "Act 1 round 6: Kindlewick, episodes 14 to 16 (the glow, the wind, festival night). Reviewer finish 5.5, potential 8.5."
+        },
+        {
+          "version": "0.42",
+          "path": "forge/platform/builds/scape/0.42/index.html",
+          "size": 27450586,
+          "sha256": "3756b27295570f391e35ecec1ebef30f837c9f420e87ed4efbeb6a7403009ecc",
+          "notes": "Act 1 pass 1, round 7: Kindlewick episodes 17 to 19 (the shrine's door, back in town, the tunnels). Reviewer finish 6, potential 8.5. Drafts for Ashah to judge."
         }
       ],
       "release": "upcoming"
