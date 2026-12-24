@@ -235,6 +235,13 @@
           "size": 29477567,
           "sha256": "b3ab76879709951d636b34113b4e42018ce4120661f83f9db13b1ee54eb693c1",
           "notes": "Act 1 demo v0.48: Smell boss, the skeleton king, in Dungeon Mode and the story; the shrine now plays to its end (reviewer finish 5.5 / potential 8.5 before fixes)"
+        },
+        {
+          "version": "0.49",
+          "path": "forge/platform/builds/scape/0.49/index.html",
+          "size": 29948779,
+          "sha256": "fde29d623b1d50a2623cc03dccf0e4d988bbf43a6652de3345c5c7ec24c83210",
+          "notes": "Act 1 demo v0.49: the Ranger's Q (Target mode), in Dungeon Mode and the story; the Ranger wears his wrapped eye in both dungeons (reviewer finish 6 / potential 8.5, fixes went in after)"
         }
       ],
       "release": "upcoming"
