@@ -396,6 +396,13 @@
           "size": 37680053,
           "sha256": "cdfdbd5f5c2907081004437c58a87a538d00d8d209deb39f42138f67bd9c8342",
           "notes": "Act 1 demo v0.71: port and crossing. Pale boardwalk, painted green ship; lanterns light outward from the supper table; dawn over the harbour; pairs on the rocks (blind against v0.64: finish 8.2 from 7.4, potential 9.65 from 9.35)"
+        },
+        {
+          "version": "0.72",
+          "path": "forge/platform/builds/scape/0.72/index.html",
+          "size": 38200697,
+          "sha256": "2f146f0f007922a5b863436a67a5158b340c67cbd53ac3db0c6896b96a0433f6",
+          "notes": "Act 1 demo v0.72"
         }
       ],
       "release": "upcoming",
