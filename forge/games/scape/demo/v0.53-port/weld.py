@@ -5,8 +5,12 @@ src, out, ver = sys.argv[1:4]; D = pathlib.Path(__file__).parent; h = pathlib.Pa
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'
 art = ','.join('%s:"%s"' % (f.stem, base64.b64encode(f.read_bytes()).decode()) for f in sorted((D / 'art').glob('*.png')))
 m = (D / 'kp8.js').read_text(encoding='utf-8'); assert m.count('/*ARTP8*/{}') == 1; m = m.replace('/*ARTP8*/{}', '{' + art + '}')
+# a build from v0.60 on carries an earlier kp8.js: lift it out first
+A0, Z0 = '\n// ===== kp8.js ·', 'window.__kp8 = {P8, ev: s => eval(s)};\n'
+if A0 in h: i, j = h.index(A0), h.index(Z0) + len(Z0); h = h[:i] + h[j:]
 def swap(a, b):
     global h
+    if h.count(b) == 1: return      # an earlier weld of ours already did this one
     assert h.count(a) == 1, (a[:90], h.count(a)); h = h.replace(a, b)
 # the little one gets up from the table to take the gap (he used to start out on the water)
 swap("at6('kid8', 5262, 3590, 1); }}", "at6('kid8', 5272, 3648, 1); }}")
@@ -16,5 +20,9 @@ swap('span(XPOST47[0][0] - 12, XPOST47[0][1] - 47, 5236, 3700 - 20, 6, 2); }', '
 # the crossing: three kinds of each rock; sails that let the lamps glow through without going to glass; the leaflet's shapes at their own size
 swap("pic8('rock8' + q.n, x", "pic8('rock8' + q.n + (q.v || ''), x"); swap("(on ? .38 : 1)", "(on ? .8 : 1)"); swap("const s = 1.1 - .35 * Q.sh, put", "const s = 1, put"); swap("g.globalAlpha = .82 * Q.sh;", "g.globalAlpha = .8 * Q.sh;")
 swap("[-40, 214]], who: null}", "[-54, 212]], who: null}"); swap("X - 6 - Math.abs(i - 20) * 3 + (i % 3)", "X + 3 - Math.abs(i - 20) * 2 + (i % 3)")
+# what answers him: the rocks' lamps go by lit8, his lamp goes up, the shore's lamps go up
+swap("on = s === 1 && x < BOW8[0] + 150 && x > 262;", "on = lit8(q, x);"); swap("ly = at ? hero.y - 15 + L * 7 : hero.y - 7, R = 62", "ly = (at ? hero.y - 15 + L * 7 : hero.y - 7) - 14 * (P8.lift || 0), R = 62 + 16 * (P8.lift || 0)")
+swap("keys.down || keys.a; if (Q.t < 12) return;", "keys.down; if (Q.t < 12) return;"); swap("(5 + i * 2.2 - Q.t) * 1.4", "(5 + i * 2.2 - Q.t + (Q.lag || 0)) * 1.4"); swap("if (lampK51(i) > .02) lampSp7(f.x + 8, f.y - 11);", "if (lampK51(i) > .02) lampSp7(f.x + 8, f.y - 11 - (i ? 15 : 20) * up8(i));")
+swap("y = 60 + D + dy - 11; if (k <= .02", "y = 60 + D + dy - 11 - (i ? 15 : 20) * up8(i); if (k <= .02"); swap("  const FX = {\n", "  const FX = {\n    note8(t) { const f = [392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5][Math.min(7, (window.NOTE8 || 0))]; tone(t, f, f, 'sine', .07, 1.5, 'sfx', .6); tone(t, f * 2, f * 2, 'sine', .018, .9, 'sfx', .6); tone(t + .01, f / 2, f / 2, 'triangle', .03, .8, 'sfx', .5); },\n")
 assert h.count(MARK) == 1 and 'kp8.js' not in h; h = h.replace(MARK, '\n' + m + MARK)
 tag = re.findall(r'demo v[\d.]+</div>', h); assert len(tag) == 1; h = h.replace(tag[0], f'demo v{ver}</div>'); pathlib.Path(out).write_text(h, encoding='utf-8'); print('ok', out, len(h))
