@@ -123,18 +123,34 @@ for n, w, sd in (('bank0', 118, 2), ('bank1', 82, 5)):
     a = cv(w + 4, 46); earth(a, 2, 16, w, 28, sd)
     for i, x in enumerate(range(12, w - 8, 11)): beam(a, x + 3, 34, x - 5, 4 + (i * 5) % 7, 4, 3 if i % 3 else 2); [px(a, x - 5 + k, 3 + (i * 5) % 7, O('wood', 5)) for k in (1, 2)]    # sharpened, leaning out
     put(n, a, (w // 2 + 2, 43), O('void', 0))
-def trench(n, w, sd):                                                         # dug down: a lit lip, boards holding the far side up, duckboards in the wet
-    a = cv(w, 40); r = np.random.default_rng(sd)
+def trench(n, w, sd):                                                         # dug down: a lit lip, boards holding the far side up, a slatted walk along the wet floor, a ladder out, the near bank hanging over it
+    a = cv(w, 48); r = np.random.default_rng(sd); L = int(w * .68)
     for i in range(w):
-        e = min(i, w - 1 - i); y0 = 5 + int(math.sin(i * .1 + sd) * 1.6 + max(0, 6 - e * .6)); y1 = 36 - int(max(0, 7 - e * .6)) + int(math.sin(i * .14) * 1.3)
+        e = min(i, w - 1 - i); y0 = 5 + int(math.sin(i * .1 + sd) * 1.6 + max(0, 6 - e * .6)); y1 = 38 - int(max(0, 9 - e * .7)) + int(math.sin(i * .14) * 1.5 + math.sin(i * .37 + sd))
         for y in range(y0, y1):
-            q = y - y0
-            c = O('dirt', 5) if q == 0 else O('dirt', 3) if q == 1 else O('wood', 0) if (i % 9 == 0) else O('wood', 2 if q < 9 else 1) if q < 17 and e > 5 else O('void', 1) if q < 19 else O('water', 0) if y > y1 - 3 else O('dirt', 0)
-            if 19 <= q < y1 - y0 - 1 and i % 6 < 4 and e > 9: c = O('wood', 3 if q < 21 else 1 if q > 23 else 2)
-            if q in (3, 9) and e > 5 and i % 9: c = O('wood', 3)
+            q = y - y0; u = q - 19                                             # u: how far across the floor
+            if q < 2: c = O('dirt', 5 if q == 0 else 3)
+            elif q < 17 and e > 4: c = O('wood', 0) if i % 11 == 0 or q in (7, 12) else O('wood', (2 if q < 7 else 1) + (1 if (i // 11 * 5 + q // 5) % 4 == 0 else 0)); c = O('wood', 3) if q in (2,) else c
+            elif q < 19 or e <= 4: c = O('void', 0)
+            else:
+                c = O('water', 0) if (i * 7 + y * 3) % 17 > 5 else O('void', 1)
+                if e > 11 and 3 <= u <= 8: c = O('wood', 5 if u == 3 else 4 if u < 6 else 3) if i % 4 < 3 else O('void', 0)          # slats, lit from above
+                if e > 11 and u == 9 and i % 4 < 3: c = O('wood', 1)
+                if (u == 1 or u == 11) and (i * 13 + sd) % 23 < 4: c = O('water', 3)
             px(a, i, y, c)
-        px(a, i, y1, O('grass', 5)); px(a, i, y1 + 1, O('grass', 4)); px(a, i, y1 + 2, O('dirt', 1) if i % 5 else O('grass', 2))
-    T[n] = (a, [w // 2, 24])
+        for k in range(3 + int(r.integers(0, 3))): px(a, i, y1 - 1 - k + 1, O('grass', 1 if k > 1 else 3))                                  # turf hanging over the near side
+        px(a, i, y1 + 1, O('grass', 5)); px(a, i, y1 + 2, O('grass', 4)); px(a, i, y1 + 3, O('grass', 3)); 
+        if i % 7 < 5: px(a, i, y1 + 4, O('grass', 2))
+    for y in range(1, 27):                                                    # the ladder, leaning out over the lip
+        for x in (L, L + 9): px(a, x - (y - 14) * .12, y, O('wood', 5)); px(a, x + 1 - (y - 14) * .12, y, O('wood', 2))
+        if y % 5 == 3:
+            for x in range(L + 1, L + 9): px(a, x - (y - 14) * .12, y, O('wood', 4)); px(a, x - (y - 14) * .12, y + 1, O('wood', 0))
+    for j, X in enumerate([12, 27, 42]):                                      # sandbags somebody meant to come back to
+        for x in range(-8, 9):
+            for y in range(-4, 4):
+                q = (x / 8.5) ** 2 + (y / 3.8) ** 2
+                if q < 1: px(a, X + x, 6 + y + int(max(0, 3 - X * .2)), O('goat', 0) if q > .8 else O('cloth', 7 if y < -1 else 6))
+    T[n] = (a, [w // 2, 25])
 trench('trench0', 150, 1); trench('trench1', 104, 4)
 def spears():                                                                 # stacked against each other to keep them off the wet, the way you do if you're coming back
     a = cv(34, 60); 
@@ -255,6 +271,59 @@ def waypost(n, lean, seed):                                                   # 
     line(a, X - 6, 7, X + 9, 7, O('iron', 3)); line(a, X - 4, 6, X + 7, 6, O('iron', 2)); line(a, X - 1, 5, X + 4, 5, O('iron', 2)); line(a, X - 6, 20, X + 9, 20, O('iron', 2)); line(a, X + 1, 8, X + 1, 19, O('iron', 2)); px(a, X - 2, 17, O('water', 5)); px(a, X + 5, 18, O('water', 5)); px(a, X + 4, 10, O('water', 4))
     put(n, a, (15, 62), O('void', 0))
 waypost('way0', 0, 1); waypost('way1', 5, 2)
+
+# ===== round 3 =================================================================================================================
+def shaft(n, w, h, x0, y0, x1, y1, foot, buried=True):                        # a real arrow stuck in the ground: thin, three feathers with a notch behind them, the head gone in. x0,y0 = the nock
+    a = cv(w, h); d = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / d, (y1 - y0) / d
+    line(a, x0, y0, x1, y1, O('wood', 4))
+    if buried: px(a, x1, y1, O('wood', 2)); px(a, x1 - ux, y1 - uy, O('wood', 3))
+    else: px(a, x1, y1, O('salt', 2)); px(a, x1 - ux, y1 - uy, O('salt', 1)); px(a, x1 - ux * 2, y1 - uy * 2, O('salt', 0))
+    for k in range(2, 10):                                                    # the feathers: long, swept back, one of them red so he can find it again
+        q = 2 if 3 < k < 9 else 1; X, Y = x0 + ux * (k + 1), y0 + uy * (k + 1)
+        for j in range(1, q + 1): px(a, X - uy * j, Y + ux * j, O('cloth', 8 if j == 1 else 7)); px(a, X + uy * j, Y - ux * j, O('cloth', 2 if j == 1 else 1) if k % 5 != 4 else O('wood', 1))
+    a = ink(np.pad(a, 1), O('wood', 0)); T[n] = (a, [foot[0] + 1, foot[1] + 1])
+shaft('arrow0', 16, 26, 4, 1, 11, 23, (11, 23)); shaft('arrow1', 16, 26, 12, 1, 6, 23, (6, 23)); shaft('arrow2', 26, 18, 2, 3, 21, 15, (21, 15)); shaft('arrow3', 12, 26, 5, 1, 6, 23, (6, 23))
+shaft('arrowW0', 22, 9, 20, 4, 3, 4, (3, 4)); shaft('arrowW1', 20, 14, 18, 2, 3, 9, (3, 9))
+a = cv(26, 10); line(a, 2, 7, 11, 6, O('wood', 4)); line(a, 15, 3, 23, 5, O('wood', 4)); px(a, 12, 5, O('wood', 5)); px(a, 14, 2, O('wood', 5)); px(a, 24, 5, O('salt', 2))
+for k in range(5): px(a, 2 + k, 6, O('cloth', 8)); px(a, 1 + k, 8, O('cloth', 2))
+T['arrowbroke'] = (ink(np.pad(a, 1), O('wood', 0)), [13, 7])
+def bundle():                                                                 # a handful of them, fanned out of his grip: thin shafts with air between, pale feathers up, steel down
+    a = cv(17, 24)
+    for i, (x0, y0, x1, y1) in enumerate([(2, 5, 7, 21), (6, 2, 8, 22), (10, 2, 9, 22), (14, 5, 10, 21)]):
+        line(a, x0, y0, x1, y1, O('wood', 4 if i % 2 else 3)); px(a, x1, y1, O('salt', 1)); px(a, x1, y1 + 1, O('salt', 2))
+        for k in range(1, 6): f = (x1 - x0) / (y1 - y0); X = x0 + f * k; px(a, X, y0 + k, O('cloth', 7)); px(a, X + (1 if i > 1 else -1), y0 + k + 1, O('cloth', 8) if i != 1 else O('cloth', 2))
+    for x in range(6, 11): px(a, x, 15, O('wood', 2)); px(a, x, 16, O('wood', 1))
+    a = ink(np.pad(a, 1), O('wood', 0)); T['bundle5'] = (a, [10, 16])
+bundle()
+def seep(n, w, h, dry, sd):                                                   # where it comes up: the turf has sunk and split. You see down the far side of the hole; black water lies in the bottom
+    r = np.random.default_rng(sd); a = cv(w, h); cx, cy = w / 2, h / 2 - 1; ph = r.random(4) * 6; wob = lambda t: 1 + .09 * math.sin(3 * t + ph[0]) + .06 * math.sin(5 * t + ph[1]) + .04 * math.sin(9 * t + ph[2])
+    for y in range(h):
+        for x in range(w):
+            u, v = (x - cx) / (w / 2 - 2), (y - cy) / (h / 2 - 3); t = math.atan2(v, u); q = math.hypot(u, v) / wob(t); vv = (y - 7 - cy) / (h / 2 - 3); q2 = math.hypot(u, vv) / wob(math.atan2(vv, u))   # q2: the same edge, seven pixels down
+            if q < 1:
+                if q2 > .97 and v < .4: a[y, x] = O('dirt', int(np.clip(1.4 - (y - (cy - h / 2 + 3)) * .09 + 1.1 * math.sin(x * .55 + 2 * math.sin(y * .5)) * math.sin(y * .6 + x * .13), 0, 3)))                        # the cut side of the hole, in shadow
+                elif q2 > .88 and v < .5: a[y, x] = O('void', 0) if not dry else O('dirt', 0)
+                elif dry: a[y, x] = O('dirt', 0 if abs(math.sin(x * .28 + 1.7 * math.sin(y * .33))) < .1 or abs(math.sin(y * .42 + 1.3 * math.sin(x * .21))) < .1 else 1)
+                else: a[y, x] = O('void', 0 if q > .82 else 1); 
+            elif q < 1.13: a[y, x] = O('dirt', 4 if v > .25 else 3 if v > -.3 else 2)          # the broken edge: lit where it faces you
+            elif q < 1.19 and v > -.2: a[y, x] = O('dirt', 1)
+    if not dry:
+        for _ in range(5): X, Y, L = int(cx + r.integers(-w // 4, w // 6)), int(cy + r.integers(1, h // 4)), int(r.integers(3, 8)); a[Y, X:X+L] = np.where(a[Y, X:X+L] >= O('void', 0), O('slate', 2), a[Y, X:X+L]); a[Y, X+1:X+max(2, L-2)] = O('slate', 4)
+    for _ in range(9):                                                        # clods round the edge
+        t = r.random() * 6.28; X, Y = int(cx + math.cos(t) * (w / 2 - 1)), int(cy + math.sin(t) * (h / 2 - 2)); 
+        for i, j, c in ((0, 0, 3), (1, 0, 2), (0, -1, 5), (0, 1, 0), (1, 1, 0)): px(a, X + i, Y + j, O('dirt', c))
+    T[n] = (a, [w // 2, h // 2 - 1])
+seep('seep0', 66, 42, False, 3); seep('seepdry', 66, 42, True, 3); seep('seepb', 84, 54, False, 8); seep('seepbdry', 84, 54, True, 8)
+def well():                                                                   # what the bucket goes down: a ring of set stones, worn low where the rope runs
+    a = cv(46, 32); cx = 23
+    for y in range(32):
+        for x in range(46):
+            o = math.hypot((x - cx) / 21, (y - 11) / 9.5); i = math.hypot((x - cx) / 14, (y - 11) / 5.6); f = y > 11 and abs(x - cx) < 21 and y < 11 + math.sqrt(1 - ((x - cx) / 21) ** 2) * 9.5 + 10
+            if i < 1: a[y, x] = O('void', 0) if math.hypot((x - cx) / 14, (y - 15) / 5.6) < 1 else O('slate', 1 + (x // 5 + y // 3) % 2)
+            elif o < 1: ang = int((math.atan2((y - 11) * 2.2, x - cx) + 3.15) * 2.4); k = (math.atan2((y - 11) * 2.2, x - cx) + 3.15) * 2.4 % 1; a[y, x] = O('slate', 1 if k < .13 else 5 + (ang * 7 % 3 == 0) - (x > cx + 12))
+            elif f: e = y - 11 - math.sqrt(1 - ((x - cx) / 21) ** 2) * 9.5; row = int(e // 5); k = (x + row * 4) % 9; a[y, x] = O('slate', 0 if k == 0 or e % 5 < 1 else (4 if x < cx - 6 else 3 if x < cx + 9 else 2) + (e % 5 < 2))
+    put('well', a, (23, 30), O('slate', 0))
+well()
 if __name__ == '__main__':
     from PIL import Image
     from pal39 import show
