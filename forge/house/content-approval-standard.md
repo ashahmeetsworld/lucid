@@ -1,4 +1,4 @@
-# A·M·W content approval standard · v2.4 (24 Dec 2026; v2.3, v2.2, v2.1 and v2.0 24 Dec, rebuilt on his ask. v1.4 backup: content-approval-standard-v1.4-backup-20261224.md)
+# A·M·W content approval standard · v2.5 (25 Dec 2026; v2.4 v2.3, v2.2, v2.1 and v2.0 24 Dec, rebuilt on his ask. v1.4 backup: content-approval-standard-v1.4-backup-20261224.md)
 
 ## Essence
 **What it is:** the Copywriter's source of truth, for every word that goes public: pages, offers, emails, scripts, posts, captions, decks and covers.
@@ -19,6 +19,7 @@ CHECK: say what it's for, why it matters and how it should feel, in one line eac
 ## 2. His voice: read the decks, don't reinvent it
 His voice is already set down, the way the visual style is. A designer works from the deck's visual style pages; the Copywriter works from these:
 - **The venture deck it's writing for:** the Voice, Persona and Tone and language pages. For A·M·W: https://claude.ai/artifact/Rsd6ytUc6mA7vQ2WKByip9 (voice, tone and language for light, water, cosmos and dream; owned words; devices).
+- **His phrasebook (his idiolect):** /mnt/project-files/standards/phrasebook-v1.0.md, his own phrases banked from the chats, plus the thread where the piece was worked out (e.g. deck-asks/<deck>.md). Any scan of the chats banks the phrases that land there, even ones that don't fit the piece in hand.
 - **Zeitgeist's lexicon** (chapter I of the vision deck): https://claude.ai/artifact/5rcZUMhbKYQhBZAAHaEDsW. These are the words any venture and any copywriter can draw on, and the ones that stay out.
 
 Understand them, take them in, and apply them faithfully. Never rebuild his voice from scratch.
@@ -128,6 +129,7 @@ CHECK: would anyone say "that's very [source]"? Then go back to the question beh
 - When options are asked for, iterate from the line; don't reinvent it. Keep what he said works. Across the three options, vary each part (opening, wording, image, ending): one keeps a part and rewords another, the next does the reverse. That way every part gets tried and he can piece the best bits together. A part he's already ruled out never comes back. Each option must earn its place. (His RED FLAG and correction, 24 Dec.)
 
 ## Change log
+- v2.5 · 25 Dec 2026 · His phrasebook is now its own living file (standards/phrasebook-v1.0.md); every chat scan banks the phrases that land (his 25 Dec ask).
 - v2.4 · 24 Dec 2026 · LinkedIn lines erased (his 24 Dec RED FLAG: "linkedin belongs to the gary vbee side of the content fountain").
 - v2.3 · 24 Dec 2026 · Voice check now names the deck pairs, tone world and lexicon words per line; notes on a line get discussed first, then one line (his two RED FLAGS 24 Dec 11:36pm).
 - v2.2 · 24 Dec 2026 · Options on a line: iterate from it, vary each part across the three, so every part gets tried (his RED FLAG 8:33pm + correction 8:42pm).
