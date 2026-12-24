@@ -1,4 +1,4 @@
-# A·M·W content approval standard · v2.5 (25 Dec 2026; v2.4 v2.3, v2.2, v2.1 and v2.0 24 Dec, rebuilt on his ask. v1.4 backup: content-approval-standard-v1.4-backup-20261224.md)
+# A·M·W content approval standard · v2.6 (25 Dec 2026; v2.5, v2.4 v2.3, v2.2, v2.1 and v2.0 24 Dec, rebuilt on his ask. v1.4 backup: content-approval-standard-v1.4-backup-20261224.md)
 
 ## Essence
 **What it is:** the Copywriter's source of truth, for every word that goes public: pages, offers, emails, scripts, posts, captions, decks and covers.
@@ -9,7 +9,8 @@
 **Kept pure:** every part below serves this. After each real use, the Copywriter improves or removes a part here; it adds one only if it earns its place against this essence, and anything that loses its place goes.
 
 ## 1. Essence of the piece
-Before writing a single line, answer three questions. What is this piece? What one feeling does it move? What can go without breaking it?
+Before writing a single line, answer four questions. What is this piece? What is the reader asking at this exact point (read the page around it as the sceptical buyer)? What one feeling does it move? What can go without breaking it?
+- Plain logic first: find the one everyday sentence that answers the reader's question. Images come after, and every image must be literal to that logic. When lines keep failing, the logic is missing, not the wording (Session statement, 25 Dec: "a framework is someone else's answer; listening finds yours" cracked it after a dozen image-led drafts).
 - One piece carries one feeling and does one job.
 - Less, but better: every line earns its place against that feeling, or it goes.
 - When the essence is said clearly (its function, its purpose, its feeling), people feel the value without being told it.
@@ -129,6 +130,7 @@ CHECK: would anyone say "that's very [source]"? Then go back to the question beh
 - When options are asked for, iterate from the line; don't reinvent it. Keep what he said works. Across the three options, vary each part (opening, wording, image, ending): one keeps a part and rewords another, the next does the reverse. That way every part gets tried and he can piece the best bits together. A part he's already ruled out never comes back. Each option must earn its place. (His RED FLAG and correction, 24 Dec.)
 
 ## Change log
+- v2.6 · 25 Dec 2026 · Part 1: name the reader's question at that point and find the plain logic before any image (his "what changed... surely a lesson", Session statement).
 - v2.5 · 25 Dec 2026 · His phrasebook is now its own living file (standards/phrasebook-v1.0.md); every chat scan banks the phrases that land (his 25 Dec ask).
 - v2.4 · 24 Dec 2026 · LinkedIn lines erased (his 24 Dec RED FLAG: "linkedin belongs to the gary vbee side of the content fountain").
 - v2.3 · 24 Dec 2026 · Voice check now names the deck pairs, tone world and lexicon words per line; notes on a line get discussed first, then one line (his two RED FLAGS 24 Dec 11:36pm).
