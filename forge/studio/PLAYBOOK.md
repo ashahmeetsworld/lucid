@@ -306,3 +306,12 @@ His summary of what this book is for (6 Dec 2026, Scape): "if i start working on
 - If something is too small to read, solve it in play: the player does the act, the world reacts, or use light, sound, a pause, camera drift or other people's sprites.
 - Settle how each story point plays in the game view while the BRIEF is written, before anything is built.
 - Reviewers fail any off-view scene, however readable it is. This replaces the old "plan close-ups for small acts" lesson.
+- The brief gets one line per story point: **what the player does, what the world does back, what's left on screen when the words are covered.** If the third part is "a picture of it", it isn't solved yet.
+- Seven ways that worked (Scape v0.51, 22 scenes), in the order to try them:
+  1. **Give him the act.** Trim the wick, pour out the moths, peel the bills, pass the bowls. Two or three presses, each one changing the world a bit.
+  2. **Let light carry the small thing.** Something too small to read throws its shape on something big (a lamp's mark on the ground, a leaflet on the sails).
+  3. **Move the view across the real land,** don't paint what's there (over the wall and up the hill, down the pier and out to sea).
+  4. **Take it to people.** One paper, three people to walk to, instead of a sheet filling up.
+  5. **Weight and absence.** A full crate drops his arms, an empty one floats. A hand pats air at dog height.
+  6. **Let the crowd do it.** A child copies a hand to a nose; somebody snuffs each light before he gets there.
+  7. **Leave one thing lit.** End on what stays (one lamp on a dark shore), not on a new picture.
