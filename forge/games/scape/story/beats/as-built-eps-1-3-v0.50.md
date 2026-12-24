@@ -10,6 +10,7 @@ Story, order and every line are as they were. The dam fight, the night after it 
 - Ep 2: a cliff cut across the road to the stones and left a slot six pixels high. The road goes through it now.
 - Ep 2, same road, nearer the haven: the dog runs up it, but it met a solid cliff, so you had to double back over the hill stair. There's a stair cut there now (x 1322, y 3110).
 - Ep 3: the west track to the shed ran into a paddock fence. There's a gap for it now (x 450, y 3529). `qa/roads.js` checks every road for this.
+- A night in his own bed heals him, like every other bed. Before, he woke on day 3 with whatever the wood had left him.
 - The lamp had no sound at all since v0.36. It has a soft clink when he takes, hangs or puts it down; new soft cues for the scissors, the flame and the violet light.
 - Lines that wait for Enter go once he has walked well away or changed place.
 - The afternoon at the bus passes over a few seconds instead of jumping from morning.

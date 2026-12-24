@@ -2,7 +2,7 @@ S.start = async () => { await press('Enter', 700); if (await E('TITLE')) await p
 S.t0 = Date.now(); S.T = () => ((Date.now() - S.t0) / 1000).toFixed(0) + 's';
 S.say = async () => E('sayEl && sayEl.classList.contains("on") ? sayEl.textContent : ""');
 // talk to Grandma with Enter until a condition holds
-S.gran = async (cond) => { for (let k = 0; k < 10; k++) { const [x, y] = JSON.parse(await E('JSON.stringify([gran.x, gran.y])')); await walk(x, y + 12, {r: 8, max: 12000, until: 'Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 18'}); if (await E('Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 24')) { await press('Enter', 400); await drain(); if (await E('!!(talk.on)')) await press('Enter', 300); if (await E(cond)) return 'ok ' + k; } } return 'NO GRAN: ' + cond; };
+S.gran = async (cond) => { for (let k = 0; k < 20; k++) { const [x, y] = JSON.parse(await E('JSON.stringify([gran.x, gran.y])')); const [ox, oy] = [[0, 12], [-15, 2], [15, 2], [0, -10]][k % 4]; await walk(x + ox, y + oy, {r: 8, max: 12000, until: 'Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 18'}); if (await E('Math.hypot(hero.x-gran.x,(hero.y-gran.y)*1.25) < 24')) { await press('Enter', 400); await drain(); if (await E('!!(talk.on)')) await press('Enter', 300); if (await E(cond)) return 'ok ' + k; } } return 'NO GRAN: ' + cond; };
 
 S.exit = async (sc, side, i) => {}; 
 S.door0 = async (pred) => { const d = JSON.parse(await E(`JSON.stringify(SCENES[scene].doors.find(d => ${pred}))`)); const sc0 = await E('scene'); const cx = (d.x0 + d.x1) / 2, cy = (d.y0 + d.y1) / 2; const s = d.side; 
