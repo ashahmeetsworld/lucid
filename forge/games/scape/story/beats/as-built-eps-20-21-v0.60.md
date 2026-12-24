@@ -29,3 +29,9 @@ Everything here is DRAFT for Ashah unless it was already locked. No spoken line 
 - Rocks: pairs, children, people sitting. Sails are solid; only light comes through.
 - The egg: holding Enter makes the shadows grow.
 - The look back: the last lamp's light reaches over the water to the boat.
+
+## Added in v0.75 (all DRAFT for Ashah, no line changed)
+- Dawn: the sun's road reaches the sea first, then runs on up the harbour.
+- Supper: the lanterns are bright paper before they're lit.
+- Boarding: his lamp stands on the empty planks until the little one takes the place.
+- The egg: his lamp shines up through the paper; the big shadow is the little spirit he's met since the stones, ruled in straight lines, leaning up the sail.
