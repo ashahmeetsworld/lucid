@@ -35,6 +35,9 @@ d2 = sub(d2, "const k = 1 - clamp((D3.quiet - .9) / 1.6, 0, 1); if (!D3.won || k
 d2 = sub(d2, "const L = [[BOY.x, BOY.y - 4, D2.lamp", "const LU = lampU(), L = [[LU.x, LU.y - 4, D2.lamp"); d2 = sub(d2, "pixDisc(BOY.x, BOY.y - ", "pixDisc(lampU().x, lampU().y - ", 2)
 d2 = sub(d2, "function d2Unit(u) { ", "function d2Unit(u) { if (K.hideR && u !== BOY) return; ")   # lost in the dark: only his knocking is left
 js = ''.join(rd(f'{S}/{f}.js') + '\n' for f in ['base', 'pre2', 'act2', 'crew', 'team']) + post + '\n' + rd(S + '/d3.js') + '\nconst TUN = [424, 126, 186], lampU = () => K.R && K.R.lampBoy ? BOY : units[lead];\n' + d2 + ent2 + rd(D + '/../../keys/kcore.js') + ''.join(rd(f'{D}/{f}.js') for f in ['keys2', 'bell', 'boss', 'plant'] if os.path.exists(f'{D}/{f}.js'))
+# the recorded sounds: only the ones this page's cues name are packed in
+SF = rd(D + '/../../keys/ksnd.js') + rd(D + '/snd2.js'); SN = D + '/../../keys/snd/'
+js += 'const KROOMTONE = [\'bed-mine\', .1, 1.9, .8, 2600], KSB = ' + json.dumps({k[:-4]: base64.b64encode(open(SN + k, 'rb').read()).decode() for k in sorted(os.listdir(SN)) if k.endswith('.mp3') and ("'" + k[:-4] + "'" in SF or k == 'bed-mine.mp3')}) + ';\n' + SF
 data = 'const D3A = {}, D2A = ' + json.dumps(A) + ', D2ENT = ' + rd(R1 + '/art/ent.json') + ', D2ROOMJ = ' + rd(R1 + '/art/room.json') + ', D2KJ = ' + json.dumps(KJ) + ';\n'
 h = rd(S + '/page_smell.html').replace('Dungeon 3 · Smell · Room 1', 'Dungeon 2 · Hearing · the mine').replace('#040706', '#020205').replace('#12243a', '#11111f').replace('rgba(4,7,6,.82)', 'rgba(3,3,7,.86)')
 out = sys.argv[1] if len(sys.argv) > 1 else D + '/OUT-mine.html'; open(out, 'w').write(h.replace('/*__GAME__*/', rd(S + '/base_assets.js') + '\nASSETS.ranger = "data:image/png;base64,' + base64.b64encode(open(D + '/../../keys/ranger.png', 'rb').read()).decode() + '";\n' + data + js)); print('ok', out, os.path.getsize(out) // 1024, 'KB')

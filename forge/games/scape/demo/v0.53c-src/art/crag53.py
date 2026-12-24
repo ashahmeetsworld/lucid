@@ -75,7 +75,9 @@ for y in range(92):
     if k < 5: hA[y, hx:hx+9] = O('rock', 6) if k == 4 else O('void', 1)
     if k == 5: hA[y, hx-1:hx+10] = O('salt', 0)
 K['holds'] = dict(im=hA, a=[17, 91], top=None, w=34, h=92, d=0, base=[], mouth=None)
-wx = max(sum(k['im'].shape[1] + 2 for k in list(K.values())[:3]), 10); S = np.zeros((420, wx), np.uint8); J = {}; x = y = rowh = 0
+import things53
+for n, (a, f) in things53.T.items(): K[n] = dict(im=a, a=f, top=None, w=a.shape[1], h=a.shape[0], d=0, base=[], mouth=None)
+wx = max(sum(k['im'].shape[1] + 2 for k in list(K.values())[:3]), 10); S = np.zeros((1200, wx), np.uint8); J = {}; x = y = rowh = 0
 for n, k in K.items():
     h, w = k['im'].shape
     if x + w > wx: x, y, rowh = 0, y + rowh + 2, 0

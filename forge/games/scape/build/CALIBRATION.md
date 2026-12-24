@@ -1,5 +1,7 @@
 # Scape · Reviewer calibration log v1.0 (started 24 Dec 2026)
 
+**LASTING TREASURES (Ashah, A·M·W OS, 25 Dec 2026, project-wide; full text in the shared store on forge, use beside the cult classic standard):** nothing that is only good enough; elegance and essence; nothing we do not need to be doing; nothing missed that we should be. Tonight: a change that does not earn its place does not ship.
+
 **CALIBRATION v2 (Ashah's board scores, 25 Dec 2026 12:37am AEDT, board-v0.52; overrides "his 9 = reviewer 7-8"). The reviewer was wrong in TWO opposite directions. Every reviewer and every build brief applies these:**
 1. **PLACE FIRST.** He scores light, ambience, setting, whimsy and wonder above story readability. Rich lit havens (Kindlewick square 9 vs reviewer 5; burnt-hand street 9 vs 6) were underscored by 3-4. In a still, never dock a beautiful place because the story beat doesn't read.
 2. **ONE FAKE OBJECT CAPS THE SCENE AT 5.** A hero object that doesn't look like the real thing (a pond crack with no depth, flat minecart rails, soft-brush fireflies, a black blob nobody can name) cost him 4-5 points, while the reviewer docked 1. Ask of every hero object: "would it really look like this, from this 3/4 angle, with depth?"
@@ -161,10 +163,13 @@ Reviewer questions learned (ask every time):
 - LESSON 2: test each new story spot's effect on the whole map, not just the scene (obj.js). Mine silently removed a town.
 - LESSON 3: in the ranch yard, trees are drawn again after the people, so any shade has to be drawn after them too.
 
+- P2-R9 v0.53 · the mine: rails, floor and light · place 7, finish 6.5, potential 9 before its fixes. LESSON: a flat floor is mostly a light problem: light that multiplies the ground (kPool) and long cast shadows (kCast) show depth that a flat tint hides. Rails need height, a front face and a shadow, and an echo outline has to be drawn as the object, never edge-detected.
+
 ## PEOPLE KIT v1.0 (25 Dec, art/folk/)
 - Separate reviewer: finish 7 / potential 8.5 on the first review; its ten faults were fixed after and not re-scored. Ashah hasn't seen it yet.
 - WHAT WORKED: every person is built from their own build, head, hair, hat and clothes. The old sheets were a few drawings recoloured, all on the boy's head, which is why every pass 1 and 2 review stalled on "the townsfolk".
 - MISS, why not 8: sleeping eyes drawn like open ones; hands over the head read as surrender, not pushing; dark beards swallowed the eyes; white glasses read as teeth.
 - LESSON 1: when a comment names one sprite, check whether the whole set shares its cause before fixing the one.
 - LESSON 2: judge an acting pose with its neighbours hidden. Clap and carry, step back and sleeve-to-nose looked the same until the whole body changed.
-- P2-R9 v0.53 · the mine: rails, floor and light · place 7, finish 6.5, potential 9 before its fixes. LESSON: a flat floor is mostly a light problem: light that multiplies the ground (kPool) and long cast shadows (kCast) show depth that a flat tint hides. Rails need height, a front face and a shadow, and an echo outline has to be drawn as the object, never edge-detected.
+
+- P2-R9 v0.54 · recorded sound and echo in the mine and the shrine · checked with the listening tool, not scored by a reviewer. LESSON: Set every cue's loudness by measurement (big things big, a drip a drip). Sounds under 100 Hz vanish on laptop speakers, so keep a tone on top. Module: dungeon/keys/ksnd.js
