@@ -11,3 +11,5 @@
 8. Ship to Catalyst (ship.py) with the honest score; update the jump-to-beat menu, tracker, PROGRESS, CALIBRATION (lesson), as-built notes.
 9. STEP 7a: replay the touched episodes and swap only the beats-book pictures that changed (forge/games/scape/story/beats/shots/README.md). Look before swapping, because false alarms happen.
 10. HARD STOP: at the 5-hour usage limit, fail gracefully. If the limit resets, do NOT continue.
+
+11. LIFT RULE (after ranch P2 shipped at 6.5/8, unchanged from pass 1): cap bug-fixing at about a third of the round. Before building, name the 2-3 weakest MOMENTS per episode from the pass 1 reviews and lift each to 7.5+ finish. RE-SCORE after the fixes. Ship only if finish rose, or say plainly why it didn't.
