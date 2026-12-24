@@ -214,6 +214,13 @@
           "size": 28871248,
           "sha256": "9d84987f31dc1738c4f6b343d8c34cf966d84a935e92b2e800834725df57fe58",
           "notes": "Act 1 demo v0.45: Smell mini-boss, the thunderhead, in Dungeon Mode and the shrine (reviewer finish 6.5 / potential 8.5)"
+        },
+        {
+          "version": "0.46",
+          "path": "forge/platform/builds/scape/0.46/index.html",
+          "size": 29350255,
+          "sha256": "fcc58189d97ee8ce3a1ad4f852bf011e9dc6b59630c9c86fe1f195b72a88407c",
+          "notes": "Act 1 demo v0.46: Hearing boss, the hanging one, in Dungeon Mode and the mine, which now plays to its end (reviewer finish 6.5 / potential 9)"
         }
       ],
       "release": "upcoming"
