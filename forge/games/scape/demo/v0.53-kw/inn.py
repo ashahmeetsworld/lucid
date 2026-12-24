@@ -47,7 +47,11 @@ for y in range(36): r(wx, wy + 1 + y, 50, 1, ['#141b3a', '#17204a', '#1c2856', '
 for sx, sy in ((4, 4), (11, 9), (17, 3), (24, 7), (31, 3), (45, 5), (39, 10), (8, 14), (20, 13)): d(wx + sx, wy + sy, '#c9d4f0' if sx % 2 else '#7f8fc0')
 # far dome, then roofs
 for q in range(9): w = [4, 8, 10, 12, 14, 14, 16, 16, 16][q]; r(wx + 34 - w // 2, wy + 12 + q, w, 1, '#d99a3c' if q > 1 else '#ffd878'); r(wx + 34 - w // 2, wy + 12 + q, w // 3, 1, '#f4c25c')
-r(wx + 33, wy + 8, 2, 4, '#ffe9a8'); r(wx + 26, wy + 21, 16, 3, '#7c5432')
+for q in range(9):                                          # ribs and a shaded side, so it reads as a roof far off
+    w = [4, 8, 10, 12, 14, 14, 16, 16, 16][q]
+    for e in range(w):
+        a = (e - w / 2) / (w / 2); d(wx + 34 - w // 2 + e, wy + 12 + q, '#96642f' if abs(abs(a) - .45) < .09 else '#e0a84c' if a < -.5 else '#cc9040' if a < .25 else '#b07838')
+r(wx + 33, wy + 7, 2, 5, '#c08038'); r(wx + 26, wy + 21, 16, 4, '#4e3a3c'); [r(wx + 27 + 4 * i, wy + 22, 2, 2, '#ffc65e') for i in range(4)]
 def roof(x, y, w, c, l, wall):
     h = w // 2
     for q in range(h): r(wx + x + h - q - 1, wy + y + q, 2 * q + 2, 1, c); d(wx + x + h - q - 1, wy + y + q, l)

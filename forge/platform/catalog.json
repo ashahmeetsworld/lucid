@@ -305,6 +305,20 @@
           "size": 33260001,
           "sha256": "a27bd9a2e5ddaeead028624a2194ed3cd52bfd0436d22c96152a62b99a162641",
           "notes": "Valley repair: the lake by the caravan is water again (v0.56 drew it brown), deeper koi pond, tree lines where the cliffs were chopped. Scores stand: camp 6.5, pond 7.5, guard 7."
+        },
+        {
+          "version": "0.59",
+          "path": "forge/platform/builds/scape/0.59/index.html",
+          "size": 34710029,
+          "sha256": "009380f7b156be3cd8e3c85561f94ced78b074fedd04d7e284b12bc79ed7d914",
+          "notes": "Act 1 demo v0.59"
+        },
+        {
+          "version": "0.60",
+          "path": "forge/platform/builds/scape/0.60/index.html",
+          "size": 34920867,
+          "sha256": "38eda7baa94b75fcbad273c7ca2daf81479f6d49b824b7ed6dca3647e780e35c",
+          "notes": "Port and ferry lift, eps 20-21: the dog on the pier, supper at one long table, port people with their own looks, deeper water, and the whole crossing (swell, moonlight, real rocks, sail shadows, the boat crossing the moon road). Reviewer: place 7 to 8, finish 5 to 7 (crossing 5, supper 7), potential"
         }
       ],
       "release": "upcoming",

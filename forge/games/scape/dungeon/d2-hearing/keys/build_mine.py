@@ -34,7 +34,7 @@ d2 = sub(d2, "g.filter = 'brightness(1.32) saturate(1.12)'; u === BOY ? drawHero
 d2 = sub(d2, "const k = 1 - clamp((D3.quiet - .9) / 1.6, 0, 1); if (!D3.won || k > 0)", "const k = (1 - clamp((D3.quiet - .9) / 1.6, 0, 1)) * (1 - (K.day || 0)); if (k > 0)")
 d2 = sub(d2, "const L = [[BOY.x, BOY.y - 4, D2.lamp", "const LU = lampU(), L = [[LU.x, LU.y - 4, D2.lamp"); d2 = sub(d2, "pixDisc(BOY.x, BOY.y - ", "pixDisc(lampU().x, lampU().y - ", 2)
 d2 = sub(d2, "function d2Unit(u) { ", "function d2Unit(u) { if (K.hideR && u !== BOY) return; ")   # lost in the dark: only his knocking is left
-js = ''.join(rd(f'{S}/{f}.js') + '\n' for f in ['base', 'pre2', 'act2', 'crew', 'team']) + post + '\n' + rd(S + '/d3.js') + '\nconst TUN = [424, 126, 186], lampU = () => K.R && K.R.lampBoy ? BOY : units[lead];\n' + d2 + ent2 + rd(D + '/../../keys/kcore.js') + ''.join(rd(f'{D}/{f}.js') for f in ['keys2', 'bell', 'boss', 'plant'] if os.path.exists(f'{D}/{f}.js'))
+js = ''.join(rd(f'{S}/{f}.js') + '\n' for f in ['base', 'pre2', 'act2', 'crew', 'team']) + post + '\n' + rd(S + '/d3.js') + '\nconst TUN = [424, 126, 186], lampU = () => K.R && K.R.lampBoy ? BOY : units[lead];\n' + d2 + ent2 + rd(D + '/../../keys/kcore.js') + ''.join(rd(f'{D}/{f}.js') for f in ['keys2', 'bell', 'choir', 'boss', 'plant'] if os.path.exists(f'{D}/{f}.js'))
 # the recorded sounds: only the ones this page's cues name are packed in
 SF = rd(D + '/../../keys/ksnd.js') + rd(D + '/snd2.js'); SN = D + '/../../keys/snd/'
 js += 'const KROOMTONE = [\'bed-mine\', .1, 1.9, .8, 2600], KSB = ' + json.dumps({k[:-4]: base64.b64encode(open(SN + k, 'rb').read()).decode() for k in sorted(os.listdir(SN)) if k.endswith('.mp3') and ("'" + k[:-4] + "'" in SF or k == 'bed-mine.mp3')}) + ';\n' + SF

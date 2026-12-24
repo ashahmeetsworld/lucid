@@ -16,6 +16,8 @@ PATCH = [   # the bun seller was behind the cart and the third bun behind the gr
  ("g.fillStyle = `rgba(240,255,180,${(.35 + .65 * p).toFixed(2)})`; g.fillRect(x, y, 2, 2); glow(x + 1, y + 1, 15, 'rgba(200,255,130,A)', .18 + .3 * p);", "fflyK(x, y, p);"),
  ("glow(R.x, R.y - 12, 40, 'rgba(255,230,180,A)', .14 * k); g.globalAlpha = k; drawMember(R, 'dusk', 'dusk', 0);", "glow(R.x, R.y - 4, 34, 'rgba(255,214,150,A)', .2 * k); emberK(k); g.globalAlpha = k * .5; drawMember(R, 'dusk', 'dusk', 0);"),
  ("i > 4 ? 748 : 764 + Math.abs(i - 2) * 2]], 34)", "i > 4 ? 748 : 760 - Math.abs(i - 2) * 3]], 34)"),
+ ("send7('ranger', [[4546, 994]], 60, 2)", "send7('ranger', [[4586, 997]], 60, 2)"),
+ ("g.fillStyle = '#2a2230'; g.fillRect(x - 4 + q, y - 4, 9, 8); g.fillStyle = '#f4f0e4'; g.fillRect(x - 3 + q, y - 3, 7, 6); g.fillStyle = '#c8c0b0'; g.fillRect(x - 3 + q, y + 1, 7, 2);", "clothK(x + q, y, Xt7.wipe.t, s);"),
  ("pic6('bun', C.x + 26, C.y - 42 + 0 * Xt7.third.k);", "0;"),
 ]
 for a, b in PATCH:
