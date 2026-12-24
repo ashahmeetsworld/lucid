@@ -57,7 +57,7 @@ const IDLE_K = [0, 24, 25, 0, 24, 0, 25, 24];
 { const df = drawFolk; drawFolk = function (f, a, b, t) { const w = f.six && has6() && (WHO_K[f.id] || (f.i != null && String(f.id).startsWith('c6') || String(f.id).startsWith('s51') ? ['kw2', (f.i || 0) % 12] : null)); if (!w || !IMK['folk_' + w[0]]) return df(f, a, b, t);
     const mv = f.mv38 > 0, st = Math.floor(anim * 6 + f.x * .05) % 2, dx = f.x - (f.px7 == null ? f.x : f.px7), dy = f.y - (f.py7 == null ? f.y : f.py7); if (Math.abs(dx) + Math.abs(dy) > .05) { f.hd7 = Math.abs(dy) > Math.abs(dx) * 1.3 ? (dy < 0 ? 'u' : 'd') : 's'; f.px7 = f.x; f.py7 = f.y; }
     let c, fc = f.face, cv7 = {side: 24, back: 25, hunch: 6, turn: 7, look: 8, nose: 9}[f.v7]; const q = f.i || w[1];
-    const pz = poseK(f); if (pz && !mv) { c = pz[0]; fc = pz[1] == null ? fc : pz[1]; return folkK(w[0], c, w[1], f, a, b, t, fc > 0); }
+    const pz = poseK(f); if (pz && !mv) { c = pz[0]; fc = pz[1] == null ? fc : pz[1]; folkK(w[0], c, w[1], f, a, b, t, fc > 0); if (f.id === 'bun6' && Xt7.third) pic6('bun', f.x + (c === 16 ? 13 : 6), f.y - (c === 16 ? 14 + Math.round(2 * Xt7.third.k) : 11)); return; }
     if (mv) c = f.v7 === 'nose' && f.hd7 === 's' ? 9 : f.hd7 === 'u' ? 4 + st : f.hd7 === 'd' ? st : 2 + st;
     else if (cv7 != null) c = cv7;
     else { const F = focusK(), talking = convo && Math.hypot(f.x - hero.x, f.y - hero.y) < 46, near = F && Math.hypot(f.x - F[0], f.y - F[1]) < F[2]; if (talking) { c = viewK(f, hero.x, hero.y); if (c === 25) c = 8; fc = f.fc; } else if (near) { c = viewK(f, F[0], F[1]); fc = f.fc; } else c = WHO_K[f.id] && scene === 'wild' ? 0 : scene === 'wild' ? IDLE_K[(q * 5 + 3) % 8] : 0;
