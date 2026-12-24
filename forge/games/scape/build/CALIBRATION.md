@@ -212,3 +212,5 @@ Reviewer questions learned (ask every time):
 - Port lift 3 (v0.71): three neighbouring woods need three different values (pale pier, dark painted ship, orange shed); a palette swap did more for reading depth than any new prop. Score old against new BLIND on paired sheets with Ashah's boards open: absolute scores had stayed flat at 7.7 through three real lifts.
 
 - P2-R9 v0.72 · Every rail in the mine redrawn at the true 3/4 angle; the mine boss's mouth, eye and swallowed lights; the thunderhead room's depth and one shared style · Ashah's own: bell 7.5 (pot 9), thunderhead 9 (pot 10), both before this; changes not re-scored. LESSON: Work out what's square on the ground first, then squash it for our angle
+
+- **Kindlewick v0.73 (25 Dec).** Ashah put the travellers' lane 1.5 to 2 below the square: it was flat dusk with no light source and clutter everywhere. LESSON: give a scene one light, make it do the story's act (a door that shuts), clear the ground in front of it, and let shadows point away from it. Lamps were only drawn near the hero, so a camera drift found an unlit street: check what a pan sees, not only where he stands.
