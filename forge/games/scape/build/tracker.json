@@ -1,5 +1,5 @@
 {
- "updated": "25 Dec 10:32am AEDT",
+ "updated": "25 Dec 10:56am AEDT",
  "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
  "now_steps": [
   [
@@ -197,6 +197,11 @@
    "Dungeons: The great choir: each note lights its own stone pipe and its line across the floor, bigger fire, the health bar steps back when someone stands behind it",
    "v0.82",
    "finish 8, potential 9, blind against the old version (7.5 and 9) beside Ashah's scored pictures; bar fix after, not re-scored"
+  ],
+  [
+   "Dungeons: The great bell: the view steps back to show the whole hoist hall, and each toll lights the timber frame, the wheel and the wall for a breath",
+   "v0.85",
+   "finish 7.5, potential 9, scenic 7.5, blind against the old version (7, 9, 6.5); ending lights changed after, not re-scored"
   ]
  ],
  "next": [],
