@@ -8,7 +8,8 @@
 - READ IN ONE SECOND, again: ep 6 tree-arch by the castle ~4/7, "would be so confused what is happening".
 - My hidden read overrated plain day scenes by ~2 and underrated night ambience: weight place + light over tidiness.
 - Goats: none seen yet in cliff country. Rain: one real rain moment wanted (bus-stop-in-rain feel). Reflective water wanted, done to complement the style.
-- Film picks (calibration/his-film-picks-25dec/ + film-refs-v1.0.jpg): one small figure in a big place, foreground framing, one committed colour per time of day, light points as the emotion. Internal only.
+- Film picks (calibration/his-film-picks-25dec/ + film-refs-v1.0.jpg): one small figure in a big place, foreground framing, light points as the emotion. Internal only. NOT "one colour": the full rich, colourful palette stays (the earthbound charm, Ashah 5:05am); time of day is only a light tint over it.
+- SUBTLE FIRST (Ashah, 25 Dec 5:05am): apply each lesson in its smallest form first, look, then ramp up only if needed. Lessons are lenses, never sweeping restyles. Reflective water: a realistic, subtle touch, never harsh.
 
 **CONTINUOUS CALIBRATION (Ashah, 25 Dec 3:57am): a 10-picture board for him every round (or every few hours in a long run), until the reviewer's taste matches his or everything is a 10. Each board's scores become new anchors.**
 
@@ -226,3 +227,4 @@ Reviewer questions learned (ask every time):
 - Port lift 4 (v0.75): when a shadow or drawing has to be recognised, build it from the creature's real sprite shape; a new monster outline nobody has met only reads as 'a ghost'. Light should arrive in the order it would in life (sea first, then the harbour).
 
 - P2-R9 v0.76 · The skeleton king: his breath pours from his jaw and bends round the witch's light, she burns it away, and his hall comes clean and flowers · finish 7.5, potential 9 beside Ashah's scored pictures (old version 7 and 8 on the same sheet); six faults worked on after, not re-scored. LESSON: Give the danger a source you can see, then let the ending undo that same thing
+| 25 Dec | Cliff village v0.78 (doors, goats) | 7.5 / 9 | v0.70: 'their doors are huge... yet to see a goat' | the reviewer never measured a door against a person | measure doors and windows against the 24-high boy before any review; if a creature is part of a place, put one where the player looks anyway |
