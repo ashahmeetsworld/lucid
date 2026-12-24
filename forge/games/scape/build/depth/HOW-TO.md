@@ -45,5 +45,13 @@ Benchmarks: the ranch and Kindlewick, and a little of the port.
 At play size, beside the ranch: can you point at what is higher and what is lower? Does every step have a lip, a face and a foot? Do all shadows fall
 the same way? Is the middle calm? Do feet stand on the ground? Frame rate the same as before.
 
+## Open water beside a wall (port.js)
+Read the ground canvas once, find the water by its colours, repaint only that. Order matters:
+1. Pale shelf by the walls, stepping down to deep blue. Edges in small stepped clusters, never a long smooth line (it reads as a map contour).
+2. Any wall facing us carries on down for about 11 px: its own brick courses, tinted, losing light every 4 px, stepping in at both ends. A pale broken line where it meets the surface, one dark row under that.
+3. Shadows fall to the lower right as slants (`lee`), tucked against hulls. A shadow set too far off makes a boat hover.
+4. Few wavelets, most cells empty. Repeating bands are what made the old water busy.
+5. Dark things lie upside down on the water in broken strokes that thin out. Never a solid block.
+
 ## Put a module in a build
 `python3 weld.py <build> <out> pond` (later also `port`). It goes in before the sound block, on v0.52 or anything built on it, and refuses to go in twice.

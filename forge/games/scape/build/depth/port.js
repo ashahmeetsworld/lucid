@@ -11,6 +11,7 @@ function water53(day, night) {
   const W = PT53.W.map(p => p.map(rgb47)), S = PT53.S.map(p => p.map(rgb47)), R = PT53.R.map(p => p.map(rgb47)), key = new Set(WAT47.map(c => c[0] << 16 | c[1] << 8 | c[2]));
   const at = i => D[i * 4 + 3] ? D[i * 4] << 16 | D[i * 4 + 1] << 8 | D[i * 4 + 2] : -1, wat = new Uint8Array(N); for (let i = 0; i < N; i++) wat[i] = key.has(at(i)) ? 1 : 0;
   const vn = (x, y, s, k) => { const u = x / s, v = y / s, a = Math.floor(u), b = Math.floor(v), f = t => t * t * (3 - 2 * t), p = f(u - a), q = f(v - b), H = (i, j) => hx47(a + i, b + j, k); return (H(0, 0) * (1 - p) + H(1, 0) * p) * (1 - q) + (H(0, 1) * (1 - p) + H(1, 1) * p) * q; };
+  const src0 = new Int32Array(N); for (let i = 0; i < N; i++) src0[i] = at(i);
   // how far each water pixel is from any wall (dist), and how far below the foot of a wall face (under)
   const dist = new Uint8Array(N).fill(200), under = new Uint8Array(N).fill(200);
   const near = (i, o, c) => { dist[i] = Math.min(dist[i], dist[i + o] + c); };
@@ -25,8 +26,12 @@ function water53(day, night) {
     if (box(x, y, 5098, 3672, 5204, 3722)) return true;                                                                                       // the stilt house
     { const u = (x - sx - 96) / 112; if (Math.abs(u) < 1 && y > F.y0 + 10 && y < F.y1 + 36 - 24 * Math.max(0, u) ** 2 - 30 * Math.max(0, -u) ** 3) return true; }
     for (const [mx, top, s] of [[sx + 92, 66, 26], [sx + 160, 58, 22]]) { const v = (y - F.y1 - 8) / top; if (v > 0 && v < 1 && Math.abs(x - mx - v * 34) < s * (v < .75 ? .55 + v * .5 : (1 - v) * 3.6)) return true; }   // and its sails
-    for (const [bx, by, r] of boats) if (((x - bx - 4) / (r + 2)) ** 2 + ((y - by - 1) / 6) ** 2 < 1) return true;
+    for (const [bx, by, r] of boats) if (((x - bx - 2) / (r + 1)) ** 2 + ((y - by) / 4.6) ** 2 < 1) return true;
     return false; };
+  // a wall's own shadow falls the same way, so it starts as a slant at the wall's top corner and leans past its bottom one
+  const lee = (px, py) => { const n = 10 + Math.round(Math.sin(py * .33) * 1.5 + Math.sin(py * .11) * 1.5); for (let k = 1; k <= n; k++) { const X = px - k, Y = py - Math.round(k * .75); if (X < 6 || Y < 0) return false; const i = Y * w + X; if (!wat[i] && src0[i] >= 0) return true; } return false; };
+  // the ends of a wall under water step in, course by course
+  const ends = (i, u) => { for (let j = 1; j < 7; j++) if ((wat[i + j] && under[i + j] > u + 4) || (wat[i - j] && under[i - j] > u + 4)) return j; return 7; };
   const canal = x => CAN47.find(([a, b]) => x >= a && x <= b), step = x => STEP47.find(([a, b]) => x >= a && x <= b);
   const set = (i, t, stone) => { for (let k = 0; k < 2; k++) { const c = (stone || W)[k][t], E = I[k].data; E[i * 4] = c[0]; E[i * 4 + 1] = c[1]; E[i * 4 + 2] = c[2]; } };
   // the hull and the pier's posts, laid upside down on the water in broken strokes: 0 the hull, 1 a post
@@ -38,19 +43,22 @@ function water53(day, night) {
   const wave = (x, y) => { const cy = Math.floor(y / 11), ox = (cy & 1) * 17, cx = Math.floor((x + ox) / 34); if (hx47(cx, cy, 71) > .4 * vn(x, y, 70, 72) + .22) return 0;
     const L = 7 + (hx47(cx, cy, 73) * 9 | 0), u = x + ox - cx * 34 - 3 - (hx47(cx, cy, 74) * 14 | 0), v = y - cy * 11 - 3 - (hx47(cx, cy, 75) * 4 | 0); if (u < 0 || u >= L) return 0;
     const dip = u < 2 || u >= L - 2 ? 0 : 1; return v === dip ? 1 : v === dip + 1 && dip ? -1 : 0; };
-  for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) { const i = py * w + px; if (!wat[i]) continue; const x = x0 + px, y = y0 + py, d = dist[i], u = under[i], cn = y < qy + 13 && canal(x);
+  for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) { const i = py * w + px; if (!wat[i]) continue; const x = x0 + px, y = y0 + py, d = dist[i], u = under[i], cn = y < qy + 15 + vn(x, y, 6, 83) * 22 && canal(x);
     // the open bay takes over again in ragged patches towards the south
     if (y > 3896 && (y - 3896) / 84 > vn(x, y, 14, 76) * .8 + .15) continue;
-    const dep = d + (vn(x, y, 26, 77) - .5) * 18 + (vn(x, y, 9, 78) - .5) * 5, dark = cn ? x - cn[0] < 10 + Math.sin(y * .5) : shade(x, y) || (px > 12 && d < 10 + Math.sin(y * .33) * 2 + Math.sin(y * .11) * 2 && !wat[i - Math.min(12, d + 1)] && u > 14);
+    const dep = d + (vn(x, y, 26, 77) - .5) * 18 + (vn(x, y, 9, 78) - .5) * 6 + (hx47(x >> 2, y >> 1, 84) - .5) * 5, dark = cn ? x - cn[0] < 10 + Math.sin(y * .5) : shade(x, y) || (u > 14 && lee(px, py));
     let t = cn ? 3 : dep < 9 ? 5 : dep < 23 ? 4 : dep < 48 ? 3 : 2; const wv = d > 5 ? wave(x, y) : 0;
     if (dark) t = Math.min(t, dep < 14 ? 2 : 1);
     if (wv > 0) t = dark ? t + 1 : t + (t > 3 ? 1 : 2); else if (wv < 0 && !dark) t--;
+    // stones on the pale shelf, and a thread of light where a boat sits in the water
+    if (!dark && t > 3 && d > 6) { const cy = Math.floor(y / 13), ox = (cy & 1) * 9, cx = Math.floor((x + ox) / 19); if (hx47(cx, cy, 86) < .3) { const a = 2.5 + hx47(cx, cy, 87) * 2.5, u1 = (x + ox - cx * 19 - 9) / a, v1 = (y - cy * 13 - 6) / (a * .55); if (u1 * u1 + v1 * v1 < 1) t = v1 < -.35 ? t : t - 1; } }
+    for (const [bx, by, r] of boats) if (y === by + 1 && Math.abs(x - bx) < r - 5 && hx47(x >> 2, y, 88) < .65) t = 6;
     // the wall goes on down: its courses, bent by the water, losing their light with every row
-    const st = !cn && step(x);
+    const st = !cn && y - u < qy + 15 && step(x);
     if (u < 15 && !(cn && y > qy)) { const bx = x + Math.round(Math.sin(u * .9 + x * .05) * 1.2), row = u >> 2, off = (row % 2) * 5, joint = u % 4 === 3 || (bx + off) % 10 === 0, fade = u < 5 ? 0 : u < 9 ? 1 : 2;
       if (u === 0) { set(i, hx47(x >> 2, y, 79) < .72 ? 7 : 6); continue; } if (u === 1) { set(i, 0); continue; }
       if (st && u < 14) { set(i, Math.max(0, (u % 3 === 0 ? 3 : u % 3 === 1 ? 2 : 0) - (u > 6 ? 1 : 0) - (u > 10 ? 1 : 0)), S); continue; }
-      if (u < 11 + vn(x, 0, 7, 80) * 4) { set(i, Math.max(0, (joint ? 0 : u % 4 === 0 ? 3 : 2) - fade), S); continue; } }
+      if (u < Math.min(11 + vn(x, 0, 7, 80) * 4, st ? 20 : 1 + ends(i, u) * 2 + hx47(x >> 2, 0, 85) * 2)) { set(i, Math.max(0, (joint ? 0 : u % 4 === 0 ? 3 : 2) - fade), S); continue; } }
     else if (d === 1) { set(i, hx47(x >> 1, y >> 2, 81) < .55 ? 6 : 4); continue; } else if (d === 2) { set(i, 1); continue; }
     const m = mirror(x, y); if (m >= 0) set(i, m, R); else set(i, Math.max(0, Math.min(6, t))); }
   // ---- the quay face stands taller: a lip of shade under the coping, darker towards the water. The cobbles' joints and lit edges come in closer
