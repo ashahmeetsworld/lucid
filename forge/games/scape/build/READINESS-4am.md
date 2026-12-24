@@ -1,4 +1,5 @@
 # Scape · BUILD READINESS PACK v1.0 (24 Dec 2026, 3am AEDT)
+- DEADLINE (Ashah 25 Dec 12:21am AEDT): STOP at 12:00pm AEDT Fri 25 Dec 2026 (he and his mum play then). Aim for everything as close to 9 as possible by then. Usage is not to be conserved before then: same efficiency, more parallel work. Last ship by 10:30am; 10:30-11:30 = one unbroken full-Act-1 run on the final build + book pictures; nothing ships after 11:30am. Hard stop rule unchanged: never continue after his Sat 2am reset.
 The ONE file every build run reads in full before anything else. It replaces "remember the list": Ashah never repeats these steps again. If this file and an older rule differ, this file wins; his newest message wins over both.
 
 ## 0 · Why this exists (his words, 24 Dec 2:36am)
@@ -105,6 +106,7 @@ Older text these pieces must NOT follow (the later locks win):
 - If usage cuts out mid-piece: PROGRESS.md says what's shipped and the next step. "Resume" means the next run ASHAH starts, never an automatic one.
 
 ## 6 · Reviewer calibration (summary; full log in CALIBRATION.md)
+- OBJECT LIST CHECK (24 Dec, in-view round): before every ship run demo/v0.51-src/qa/view/obj.js <last live> <new>. 'gone' must be 0 unless you meant it. New story spots can silently remove a town's houses.
 - REVIEWER RULE (Ashah 24 Dec, in-view lesson): every reviewer brief carries this. Any close-up, full-screen picture or first-person shot = automatic FAIL for that moment, however readable. If a small act can't be read, ask for better staging or play IN the game view (the player does it, the world reacts, light, sound, pause, camera drift, other sprites' reactions). NEVER suggest a close-up. Also score art-style unity: anything that looks pasted in from another style fails.
 - Stricter than him: his 9 = reviewer 7-8. Reviewer 7.5-8 ≈ his "so good" (skull-flames r4). Reviewer 6 ≈ his "honest level" (Smell entrance 5.5 / room 6).
 - Target: 7+ on the FIRST draft. Every first draft under 7 writes a calibration line: what the board missed.
