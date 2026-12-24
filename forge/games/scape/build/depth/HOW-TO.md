@@ -32,9 +32,18 @@ Benchmarks: the ranch and Kindlewick, and a little of the port.
 - Feet still land at 0: heights are only drawn. Leave the walk grid alone, except for a new raised shelf.
 - In true dark the lips are what the light catches: keep level 5 and 6 only on lips and stone tops, and echo pictures come out as clean lines.
 
-## Water, cliff ground
-See the sections added below as each one passes.
+## A sunk thing with water in it (the koi pond: `pond.py` bakes it, `pond.js` lays it in the game)
+- From this camera a hole shows its FAR wall and hides its near one: the floor is the opening slid down by the depth (15 px here), cut off by the near rim.
+- Water sits a few px below the rim, so a strip of wall shows above it. Far wall: courses of stone, darker going down, a pale line where water used to stand.
+- Things that float throw their shadow well below themselves, onto the bed. That gap is what reads as depth. Same for the fish.
+- A crack is a gap: lit far lip, 2 to 4 rows of earth going dark, black, pale near lip. It gets wider and narrower, and opens whatever it crosses (the rim too).
+- Bake one picture per state or level. Emptying the pond is 13 pictures, not a sum done every frame.
+- Reviewer, first draft: whole 8, dry 7.5, crack 7, night 7 (the old one: his 4). Fixed after it, not re-scored: slim koi in every state, the rim broken right
+  through, the crack starting as wide as the rim's gap, a dimmer lip at night.
 
 ## Check before you call it done
 At play size, beside the ranch: can you point at what is higher and what is lower? Does every step have a lip, a face and a foot? Do all shadows fall
 the same way? Is the middle calm? Do feet stand on the ground? Frame rate the same as before.
+
+## Put a module in a build
+`python3 weld.py <build> <out> pond` (later also `port`). It goes in before the sound block, on v0.52 or anything built on it, and refuses to go in twice.
