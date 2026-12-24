@@ -243,5 +243,55 @@ def thunder(rng, mask, ins):
     return z, mat, wt, extra
 def thunder_over(p, rng, mask, d): fall(p, rng, 246, 60, 208, 8); fall(p, rng, 546, 60, 208, 8); root(p, rng, [(330, 40), (344, 90), (334, 124), (346, 160)], 6, 2, .2); root(p, rng, [(474, 40), (458, 96), (466, 130), (452, 164)], 6, 2, .2)
 thunder.over = thunder_over
+# =====================================================================================================================
+# THE INCENSE KEEPER'S HALL: a long square-cornered floor under a roof of chains, pillars down both sides, a path worn into the stone where he
+# has walked the same round for longer than anyone can say, gold curls of smoke let into it, and one great round window
+def censer(rng, mask, ins):
+    q = (abs((X - 400) / 150) ** 3.4 + abs((Y - 288) / 92) ** 3.4) ** (1 / 3.4) + (noise(H, W, 9, 35) - .5) * .05; way = (abs(X - 400) + (noise(H, W, 9, 16) - .5) * 9 < 24) & ((Y > 350) | (Y < 220)); plat = (q < 1) | way
+    s, idn, j = slabs(H, W, 57, (23, 14), (0, 1), chance=.5); r = np.hypot(X - 400, (Y - 290) / .56); a = np.arctan2((Y - 290) / .56, X - 400); z = np.full((H, W), -5); z[plat] = np.maximum(s, -1)[plat]; gone = plat & (np.random.default_rng(12).random(idn.max() + 1)[idn] > .93) & (q > .74) & ~way; z[gone] = -5; wt = ~plat | gone; mat = np.zeros((H, W), int); on = ~wt
+    ro = (r > 84) & (r < 104) & on; z[ro] = -1; z[on & (abs(r - 94) < 5.5)] = -2                                                                   # the round he walks, worn down
+    rim = plat & (q > .9) & ~way & on; z[rim] = 2; mat[rim & (q > .955)] = 1; z[rim & (q > .955)] = 3
+    b1 = r < 34; z[b1] = 3; z[r < 26] = 6; mat[(r < 34) & (r > 30.5)] = 1; mat[(r < 26) & (r > 23)] = 1; wt[b1] = False                                                         # the step she'll stand on
+    for i in range(6):                                                                                                                       # smoke, in gold: six long curls going out from the middle
+        c = i * 1.0472 + .5; t = (r - 38) / 44; cu = c + .75 * np.sin(t * 2.6) + t * .5; d = abs(((a - cu + 3.1416) % 6.2832) - 3.1416) * r; g = (d < 1.9 - t * .8) & (t > 0) & (t < 1) & on; ex, ey = 400 + np.cos(c + .75 * np.sin(2.6) + .5 - .16) * 78, 290 + np.sin(c + .75 * np.sin(2.6) + .5 - .16) * 78 * .56; e = np.hypot(X - ex, (Y - ey) / .56); g |= (abs(e - 7) < 1.3) & on; g &= noise(H, W, 11, 80 + i) < .72; mat[g] = 1; z[g] = 0
+    for px, py in ((262, 246), (538, 246), (262, 350), (538, 350)): b = (abs(X - px) < 15) & (abs(Y - py + 1) < 9); z[b] = 3; mat[b] = 0; wt[b] = False
+    mos = on & (lumps(20, 61) > .69) & (q > .4) & (r > 40) | way & (lumps(16, 62) > .66); mat[mos] = 4
+    def extra(p, rng, w2, lv, m2):
+        root(p, rng, [(206, 380), (236, 372), (258, 384), (284, 374), (304, 384)], 7, 1); root(p, rng, [(600, 250), (572, 262), (560, 284), (536, 290), (520, 306)], 7, 1); reeds(p, rng, w2 & (ins > 5) & (ins < 20) & (abs(X - 400) > 50), 26)
+        for x, y in ((236, 270), (232, 330), (566, 276), (562, 334), (318, 392), (486, 394), (246, 392)):
+            if w2[y - 2:y + 3, x - 4:x + 5].mean() > .8: lily(p, rng, x, y, 4)
+        ash = (r < 23) & (lv >= 2) & (rng.random((H, W)) < .16); p.im[ash] = hx('#8f9aa0'); ash = (r < 80) & (r > 34) & (rng.random((H, W)) < .012) & ~w2; p.im[ash] = hx('#7d8a8e')
+    return z, mat, wt, extra
+def censer_over(p, rng, mask, d):
+    apse(p, mask, 268, 532, 62, 44)
+    S = STONE; cx, cy, R = 400, 66, 33                                                                                                       # the round window: stone, gold, old blue glass with holes in it
+    for y in range(cy - R - 9, cy + R + 10):
+        for x in range(cx - R - 9, cx + R + 10):
+            q = np.hypot(x - cx, y - cy); a = np.arctan2(y - cy, x - cx); li = -(np.cos(a) * .5 + np.sin(a) * .85)
+            if q < R + 8 and q >= R: p.r(S[int(np.clip(3 + li * 1.8 + (q > R + 6.5) * -1.5 - ((a * 11 / 3.1416) % 1 < .09) * 1.6 + BAY[y % 4, x % 4] * .6, 0, 6))], x, y)
+            elif q < R:
+                f = (a * 12 / 6.2832) % 1; pane = int(a * 12 / 6.2832 + 12) * 3 + (q > 14) + (q > 24); spoke = min(f, 1 - f) * q * .52 < .8 and q > 7; ringg = min(abs(q - 7), abs(q - 15), abs(q - 25)) < .8 or q > R - 1.6
+                if spoke or ringg: p.r(GOLD[int(np.clip(2 + li * 1.6 + .6, 1, 5))], x, y)
+                else: h = (pane * 7919) % 11; p.r(['#0a1a30', '#122c4c', '#1c456c', '#2b6488', '#050a14', '#173a5c', '#245678', '#050a14', '#3a7c9c', '#122c4c', '#1c456c'][h] if (x + y) % 7 or h in (4, 7) else '#5c9cb8', x, y)
+    for sx in (-1, 1): root(p, rng, [(400 + sx * 178, 44), (400 + sx * 156, 96), (400 + sx * 164, 134), (400 + sx * 142, 168), (400 + sx * 150, 200)], 7, 2, .2); root(p, rng, [(400 + sx * 70, 20), (400 + sx * 52, 50), (400 + sx * 60, 84), (400 + sx * 44, 112)], 4, 1, .3)
+    fall(p, rng, 238, 60, 214, 8); fall(p, rng, 554, 60, 214, 8)
+censer.over = censer_over
+def pillar():     # one of the hall's columns: fluted, banded in gold, broken at the top, moss up one side
+    im = np.zeros((104, 34, 4), np.uint8); rr = np.random.default_rng(3); q = Pen(im)
+    def P(c, x, y): 
+        if 0 <= x < 34 and 0 <= y < 104: im[y, x, :3] = hx(c); im[y, x, 3] = 255
+    for y in range(104):
+        base = y > 92; cap = 8 <= y < 17; hw = 14 if base else 12 if cap else 9.5
+        for x in range(34):
+            u = (x - 16.5) / hw
+            if abs(u) > 1 or y < 5 + 4 * np.sin(x * .9) + (x > 19) * 5: continue
+            l = 4.4 - (u + .42) ** 2 * 2.6 + (0 if base or cap else (-.9 if (x - 7) % 4 == 0 else .3)) + BAY[y % 4, x % 4] * .7 - .5 - (y in (17, 92, 18)) * 1.8 + (y in (8, 93)) * 1.2
+            gold = y in (22, 23, 24, 84, 85, 86) ; P((GOLD if gold else STONE)[int(np.clip(l + (.6 if gold else 0), 0, 6))], x, y)
+        e = np.flatnonzero(im[y, :, 3]); 
+        if len(e): P('#0b1016', e[0], y); P('#0b1016', e[-1], y)
+    for _ in range(150):
+        y = int(104 - abs(rr.normal(0, 30))) ; x = int(8 + abs(rr.normal(0, 5)))
+        if 6 < y < 103 and 0 <= x < 33 and im[y, x, 3]: P(['#26402a', '#4b7036', '#33562e', '#8fae52'][int(rr.integers(0, 4) * (rr.random() < .8))], x, y)
+    Image.fromarray(im).save(D + '/art/pillar.png')
 if __name__ == '__main__':
-    build('thunder', 47, thunder); build('witch', 53, witch); build('veil', 61, veil); build('king', 71, king); json.dump(L, open(D + '/art/place.json', 'w')); print(L)
+    build('thunder', 47, thunder); build('witch', 53, witch); build('veil', 61, veil); build('king', 71, king); build('censer', 83, censer); pillar(); json.dump(L, open(D + '/art/place.json', 'w')); print(L)

@@ -57,3 +57,4 @@ const KHIT = {jab1: 1, jab2: 1, kick: 2, heavy: 3, dash: 2};
 function kLand(s, u, n, col, open) { stats.hits++; s.steps = Math.max(0, s.steps - n); s.hitT = .14; hitstop = Math.max(hitstop, open ? (n > 1 ? .07 : .045) : .03); const x = (s.x + u.x) / 2, y = s.y - 12;
   if (open) { chime(x, y, CLEAN_A, 5 + n * 2); fx.push({k: 'ring', x, y, r0: 2, r1: 9 + n * 4, t: 0, max: .22, col, w: 1}); shakeT = Math.max(shakeT, n > 1 ? .12 : .05); } else { clinkFx(s, x, y); sfx.clink(); }
   for (let i = 0; i < 4 + n * 3; i++) puff(x + rnd(-4, 4), y + rnd(-6, 6), rnd(-46, 46), rnd(-46, 8), `rgba(${col},A)`, 0, 0, .5, 1); }
+const kSeen = o => K.id === 'r1' || K.dk < .6 || (D2.L || []).some(l => hyp(l[0] - o[0], (l[1] - o[1] + 20) / .76) < l[2] * 1.05);
