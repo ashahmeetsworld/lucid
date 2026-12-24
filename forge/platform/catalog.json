@@ -277,6 +277,13 @@
           "size": 32043480,
           "sha256": "377a8f3d091c58070ca8b1e916f63f3251eda3f61013a697cf3fbd09c6863d12",
           "notes": "Act 1 demo v0.54"
+        },
+        {
+          "version": "0.55",
+          "path": "forge/platform/builds/scape/0.55/index.html",
+          "size": 32394095,
+          "sha256": "617b673bd6a125e77251f180d45d9c11c659f044fd567ce4efa075c96e6dfcda",
+          "notes": "Kindlewick lift, eps 14-19: new travellers' room, 30 townsfolk with their own looks, bun cart restaged, burnt-hand street runs smoothly. Reviewer finish 6.8 / potential 9."
         }
       ],
       "release": "upcoming",
