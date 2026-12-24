@@ -26,10 +26,10 @@ def vista():
     for x in range(0,360): 
         y=int(122-max(0,(1-abs(x-150)/200))*66+math.sin(x*.21)*2+math.sin(x*.07)*4); c.P(x,y,1,H-y,'#5c7494'); c.P(x,y,1,1,'#7e94ac'); 
         if (x*7)%13<3: c.P(x,y+6,1,18,'#4e6484')
-    ridge(118,6,'#6f8a98','#8fa6a8',4,300,860); c.P(816,121,284,40,'#3f86a0'); 
+    c.P(790,121,310,40,'#3f86a0'); ridge(118,6,'#6f8a98','#8fa6a8',4,300,803); 
     for k in range(60): c.P(800+r.randint(0,290),121+r.randint(0,34),r.randint(5,20),1,r.choice(['#5aa2b4','#8cc4c4','#357892']))
-    for x in range(800,880): y=116+(x-800)//6; c.P(x,y,1,max(0,140-y),'#6f8a98'); c.P(x,y,1,1,'#8fa6a8')
-    ridge(140,7,'#7c8a4c','#9aa65a',8,0,860,3); ridge(152,5,'#a88a34','#c8a848',9,0,W,3)
+    for x in range(800,890): y=min(140,116+int((x-800)*(x-800)/330)); c.P(x,y,1,max(0,152-y),"#6f8a98"); c.P(x,y,1,1,'#8fa6a8')
+    ridge(140,7,'#7c8a4c','#9aa65a',8,0,W,3); ridge(152,5,'#a88a34','#c8a848',9,0,W,3)
     for k in range(120): x=r.randint(0,W); y=r.randint(158,200); c.P(x,y,r.randint(8,30),1,r.choice(['#c8a440','#8f7428','#d8b850']))
     # rust-coloured dead trees and round green ones over the ochre
     def dead(x,y,h):
