@@ -185,3 +185,5 @@ Reviewer questions learned (ask every time):
 - P2-R9 v0.59 · shrine key rooms repainted as places (thunderhead, witch, barrier walk, skeleton king) · place 7.5 / 8 / 6 / 8, finish 6.5; potential 8.5 to 9; last fixes not re-scored. LESSON: Bake height and light into the floor first, then lay one moving light over it. A see-through gas needs its own dark colours or it turns into a lawn.
 
 - P2-R9 v0.62 · Hearing's second mini-boss: the great choir, a singing cave whose pipes and candles light as each voice comes home · place 7.5, fight 5, finish 5 before its fixes, potential 7.5 on the new scale; fixes not re-scored. LESSON: a rule the player hears needs a mark on the floor too: lanes only read once a groove glowed first
+
+- Port lift 2 (v0.64): a held thing must touch a hand at every height it moves to; look at it at 4x before any review. A light behind something must lose its hard core, or it reads as in front. Rocks laid over a cut land edge hide the cut better than any blend. Pick the review stills by the moment, not the frame number: the dog's scene was marked down because the stills missed it.
