@@ -664,3 +664,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - New pages: the hanging one (the mine's boss, p47) and the thunderhead (the shrine's first mini-boss "for now", p60). Boss steps 3 and 4 (stops dead, bites the last sound) stay DRAFT: they came after his yes to the phase plan.
 - Episodes 4 to 21 now carry what the live build did where a page was open, all DRAFT. Two diverged copies of the source (rounds 2 and 3) are merged.
 - check_fresh passes for every Act 1 section, d2, d3 and enemies at 2026-12-23T17:06. Deck unchanged: it names no boss.
+
+## 24 Dec 2026, 3:35pm AEDT · Scape · demo v0.44 LIVE (round 9, piece 1: the great bell)
+- Hearing's mini-boss room, in Dungeon Mode and in the mine. Reviewer finish 6.5, potential 8.5; fixes after not re-scored.
+- Real keys from the mine's entrance to the way out in one run, no script errors, 60 frames a second (the mine's first room went from 36 to 60). Sound not checked by ear.
+- DRAFT for him: its attacks, the hoist hall with the empty yoke, the ending. Notes: games/scape/build/as-built-R9-dungeon-keys.md.

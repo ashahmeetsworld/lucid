@@ -70,3 +70,10 @@ Reviewer questions learned (ask every time):
 - LESSON 2: a gathering is an open ring of 6 with clear space round the hero; everybody else goes to the edges.
 - LESSON 3: speed. A live canvas filter on each sprite, or relighting each person every frame, cost three quarters of the frame rate. Make the lit picture once per step of light and keep it.
 - LESSON 4: captions, clock and buttons come off for every full-view picture, and any caption is cleared before the last one.
+
+## R9.1 (the great bell, v0.44, 24 Dec)
+- Reviewer finish 6.5 / potential 8.5 on the first review; its five fixes went in after and were not re-scored.
+- WHAT WORKED: the room's story is in the room (an empty yoke) and the ending changes the room (every socket lit, once). No captions needed.
+- LESSON 1: "now you can hit it" must start only when the attack has passed the player, or the invitation is a trap.
+- LESSON 2: two attacks never share a wind-up picture. LESSON 3: bring both heroes to their marks for an ending.
+- SPEED: the pair ran through a live filter every frame (36 fps). Baked once: 60 fps, same pixels.
