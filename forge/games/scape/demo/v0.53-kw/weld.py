@@ -46,6 +46,7 @@ PATCH = [   # the bun seller was behind the cart and the third bun behind the gr
  ("go6(h, [[x, y + 1]], 30, h => { away6('host6'); v17Audio('crate'); });\n        const S = V51.snf", "go6(h, [[x, y + 1]], 30, h => { away6('host6'); v17Audio('crate'); X6t.shutK = anim; LANK.forEach((p, i) => setTimeout(() => ep18On() && douse7(...p), 900 + i * 420)); });\n        const S = V51.snf"),
 
  ("d: () => { const x = INN18[0] - 12, y = INN18[1] - 40; g.fillStyle = '#1a1014'; g.fillRect(x, y, 26, 13); g.fillStyle = '#e8d8b0'; g.fillRect(x + 1, y + 1, 24, 11); g.fillStyle = '#7a2a22'; g.font = 'bold 8px monospace'; g.textAlign = 'center'; g.fillText('FULL', x + 13, y + 9); g.textAlign = 'left'; }", "d: signK"),
+ ("if (p[2] && Math.abs(p[0] - hero.x) < 420 && Math.abs(p[1] - hero.y) < 300)", "if (p[2] && Math.abs(p[0] - cam.x - W / 2) < 420 && Math.abs(p[1] - cam.y - H / 2) < 300)"),   # lamps are drawn where the view is, not only round him
 ]
 for a, b in PATCH:
     if h.count(b) == 1 and h.count(a) == 0 and b not in ('0;',): continue
