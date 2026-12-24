@@ -224,7 +224,8 @@ def veil(rng, mask, ins):
     for q in (-14, 14): g = (abs(X - 400 - q) < 1.6) & (bank | lo) & (noise(H, W, 9, 70 + q) < .66); mat[g] = 1
     g = (abs(X - 400) < 3) & (bank | lo) & (noise(H, W, 14, 33) < .7); mat[g] = 1; mos = (bank | lo) & (lumps(19, 44) > .64); mat[mos] = 4
     def extra(p, rng, w2, lv, m2):
-        im = p.im; im[w2] = (im[w2] * np.array([.95, 1.05, .75]) + np.array([4, 8, 0])).clip(0, 255).astype(np.uint8)
+        im = p.im; im[w2] = (im[w2] * np.array([.9, 1.02, .92]) + np.array([2, 6, 6])).clip(0, 255).astype(np.uint8)
+        for x, y in ((286, 262), (330, 268), (290, 300), (330, 334), (470, 268), (512, 268), (474, 300), (470, 334), (514, 302), (252, 300), (548, 300)): lily(p, rng, x, y, 4)
         root(p, rng, [(210, 230), (246, 252), (270, 250), (296, 270), (290, 292)], 8, 2); root(p, rng, [(590, 330), (556, 326), (532, 340), (506, 332), (486, 344)], 8, 2); root(p, rng, [(330, 440), (322, 414), (338, 398)], 5, 1); reeds(p, rng, w2 & (ins > 4) & (ins < 20) & (abs(X - 400) > 50), 30)
     return z, mat, wt, extra
 def veil_over(p, rng, mask, d): apse(p, mask, 326, 474, 40, 19); root(p, rng, [(306, 100), (318, 140), (310, 172), (322, 196)], 7, 2, .2); root(p, rng, [(498, 90), (484, 136), (492, 170), (478, 194)], 7, 2, .2)
@@ -276,6 +277,40 @@ def censer_over(p, rng, mask, d):
     for sx in (-1, 1): root(p, rng, [(400 + sx * 178, 44), (400 + sx * 156, 96), (400 + sx * 164, 134), (400 + sx * 142, 168), (400 + sx * 150, 200)], 7, 2, .2); root(p, rng, [(400 + sx * 70, 20), (400 + sx * 52, 50), (400 + sx * 60, 84), (400 + sx * 44, 112)], 4, 1, .3)
     fall(p, rng, 238, 60, 214, 8); fall(p, rng, 554, 60, 214, 8)
 censer.over = censer_over
+def pilgrims():     # someone kneeling with their back to you, both arms up, a bowl held over their head. Three of them, one worn down, one with ivy
+    im = np.zeros((44, 84, 4), np.uint8)
+    for v in range(3):
+        ox = v * 28; rr = np.random.default_rng(60 + v); lv = np.full((44, 28), -1.0)
+        for y in range(44):
+            for x in range(28):
+                u = x - 13.5; best = None
+                def solid(cx, cy, rx, ry, tone=0):
+                    q = ((u - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+                    return None if q > 1 else 3.6 - (u - cx) / rx * 1.5 - (y - cy) / ry * 1.3 + tone
+                if y >= 20:                                     # the cloak: shoulders out to a spread hem
+                    t = (y - 20) / 21; hw = 6 + 6.4 * t ** .8
+                    if abs(u) < hw and y < 41 + 1.5 * np.cos(u * .5): best = 4.0 - (u / hw + .3) * 1.7 - t * 1.0 + np.sin(u * 1.25 + t * 2.2 + v) * (.3 + t) * .95
+                for sg in (-1, 1):                              # sleeves, up past the head
+                    if 7 <= y < 24:
+                        c = sg * (6.2 + 1.6 * np.sin((y - 7) / 17 * 3.14)); w = 2.1 + (y - 7) * .05
+                        if abs(u - c) < w: best = 4.5 - (u - c) / w * 1.1 - (.9 if sg > 0 else 0)
+                h = solid(0, 17.5, 4.9, 6.2)                    # hood, bent forward
+                if h is not None: best = h + (.5 if y < 15 else 0) - (.9 if abs(u) < .6 and y > 16 else 0)
+                if 3 <= y < 9 and abs(u) < 8.5 - max(0, y - 5) * 1.5: best = 5.0 - u * .17 - (y - 3) * .55
+                if best is not None: lv[y, x] = best
+        if v == 1: lv[3:9, 21:26] = -1; lv[7:14, 20:25] = -1    # an arm gone from the elbow
+        for y in range(44):
+            for x in range(28):
+                l = lv[y, x]
+                if l < -.5:
+                    nb = [lv[j, i] for j, i in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)) if 0 <= j < 44 and 0 <= i < 28]
+                    if max(nb) > -.5: im[y, ox + x] = (8, 14, 20, 255)
+                    continue
+                gold = 3 <= y < 9 and l > 0 and abs(x - 13.5) < 9; pal = GOLD if gold and y in (3, 4) else STONE; im[y, ox + x, :3] = hx(pal[int(np.clip(l + BAY[y % 4, x % 4] * .8 - .4 + (.6 if gold else 0), 0, 6))]); im[y, ox + x, 3] = 255
+        for _ in range(60 + 40 * (v == 2)):
+            y, x = int(np.clip(rr.normal(34 if v != 2 else 26, 7), 9, 42)), int(np.clip(rr.normal(9 if v != 2 else 14, 5), 1, 26))
+            if lv[y, x] > -.5: im[y, ox + x, :3] = hx(['#26402a', '#33562e', '#4b7036', '#8fae52'][rr.integers(0, 4)])
+    Image.fromarray(im).save(D + '/art/pilgrim.png')
 def pillar():     # one of the hall's columns: fluted, banded in gold, broken at the top, moss up one side
     im = np.zeros((104, 34, 4), np.uint8); rr = np.random.default_rng(3); q = Pen(im)
     def P(c, x, y): 
@@ -294,4 +329,4 @@ def pillar():     # one of the hall's columns: fluted, banded in gold, broken at
         if 6 < y < 103 and 0 <= x < 33 and im[y, x, 3]: P(['#26402a', '#4b7036', '#33562e', '#8fae52'][int(rr.integers(0, 4) * (rr.random() < .8))], x, y)
     Image.fromarray(im).save(D + '/art/pillar.png')
 if __name__ == '__main__':
-    build('thunder', 47, thunder); build('witch', 53, witch); build('veil', 61, veil); build('king', 71, king); build('censer', 83, censer); pillar(); json.dump(L, open(D + '/art/place.json', 'w')); print(L)
+    build('thunder', 47, thunder); build('witch', 53, witch); build('veil', 61, veil); build('king', 71, king); build('censer', 83, censer); pillar(); pilgrims(); json.dump(L, open(D + '/art/place.json', 'w')); print(L)
