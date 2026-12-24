@@ -14,6 +14,7 @@ Update after every shipped piece and every 20 minutes. A new run starts at "NEXT
 - SHIPPED: R9.1 the great bell = Catalyst v0.44 (reviewer finish 6.5 / potential 8.5). R9 ALWAYS WELDS FROM 0.43: forge/games/scape/demo/v0.44-src/weld.py <0.43 build> <out> <ver> <pieces>; rooms.json lists the rooms; mine.html = dungeon/d2-hearing/keys/build_mine.py, shrine.html = dungeon/d3-smell/keys/build_shrine.py; shared layer dungeon/keys/kcore.js.
 - SHIPPED: R9.2 the thunderhead = Catalyst v0.45 (reviewer finish 6.5 / potential 8.5). Shrine room state r7.room9, mine r5.room9.
 - SHIPPED: R9.3 the hanging one = Catalyst v0.46 (reviewer finish 6.5 / potential 9). The mine plays to its end; its stand-in card is gone. Before every ship run demo/v0.44-src/qa/allrooms.sh (every room, Dungeon Mode + story).
+- SHIPPED: R9.4 meeting the witch = Catalyst v0.47 (reviewer finish 5.5 / potential 8 before fixes). Rooms `witch` + `veil`. Next: the king; remove the rest-of-the-shrine card with him (weld_shrine.py, N >= 5).
 - NEXT: PASS 1 R9 = BRIEF-R9-dungeon-keys.md (dungeon key rooms). R8 notes are at the top of that brief. Still true from R1:
   - The lamp he carries is teal enamel (item lamp01, S17().lamp: hook / hand / step). The brass lamp34 in the old later episodes is a second lamp: decide per episode as they are rebuilt.
   - The jump menu starts for eps 6+ still hold the old episodes under old names; rename as each round replaces them.

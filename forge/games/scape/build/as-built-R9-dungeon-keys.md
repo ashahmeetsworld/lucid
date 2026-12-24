@@ -30,3 +30,14 @@
 - The end: daylight down the tunnel, and fireflies come in and fill the empty sockets. They stay.
 - Die inside its mouth and you wake up inside its mouth, not at the start.
 - The "rest of the mine is still being built" card is gone from the story.
+
+## 4 · Meeting the witch (v0.47, reviewer finish 5.5 / potential 8, its fixes went in after)
+- LOCKED (Ashah): the clean trail and the scorch marks are hers; she shoves spirits out of the stench, they open up, the crew strikes, she burns the room clean; she can't burn and fight at once; the pool too thick to burn that only she can cross.
+- Two rooms: `witch` (the trail, her sealed room) and `veil` (the crossing).
+- DRAFT, all of it for him to judge: you meet her by deed. A spirit stands across her trail, your fists do nothing, and from behind her blue wall she knocks the stench off it so you can. She sees to the boy's boots before he's let in. She's warmer to the ranger.
+- Opening her door lets the stench in after you. Fight: she walks round behind a spirit and shoves it onto clean floor; it turns pale and can be hit. Then she burns, and can't look after herself: small ones run at her, and each one that gets there sets the fire back. Keep them off.
+- The crossing: one spark shows why nobody burns this pool. One spirit leans out and she shoves it, which is the only lesson. Then you ARE her. The field thins when spirits lean on it and a little with every push, so mashing drains it. If it goes she's back at the near side: no hearts lost, no restart.
+- She lights the old bronze hearth on the far side from inside and the whole pool goes down it. You're the boy again and she comes along.
+- Fall after she's let you in and you start again inside her room.
+- A few short lines from her, small plate along the bottom.
+- The story card after the shrine now only says the rest of the shrine is still being built.

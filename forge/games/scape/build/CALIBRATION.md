@@ -92,3 +92,11 @@ Reviewer questions learned (ask every time):
 - LESSON 2: check the entrance strip of every arena for a safe spot.
 - LESSON 3: the hearts panel covers the top left. Keep faces and warnings out of that corner.
 - LESSON 4: a long boss needs a checkpoint at the big change.
+
+## R9.4 (meeting the witch, v0.47, 24 Dec)
+- Reviewer finish 5.5 / potential 8 on the first review; all six fixes went in and were not re-scored.
+- WHAT WORKED: a character shown by what she does (boots, who she lets in). The pool draining. Handing you a new body for one stretch.
+- MISS, why 5.5: the ranger won the fight on his own if you stood still. LESSON 1: test every fight with the player doing nothing; if a friend finishes it, the friend is too strong.
+- LESSON 2: a push has to move the way its wave moves. Put the pusher on the far side.
+- LESSON 3: when the button changes meaning, let the character do it once in front of you first.
+- LESSON 4: give a power a cost or mashing beats it.

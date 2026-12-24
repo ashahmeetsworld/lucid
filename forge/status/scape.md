@@ -679,3 +679,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - In Dungeon Mode and at the end of the mine; the mine's stand-in card is gone. Reviewer finish 6.5, potential 9; fixes after not re-scored.
 - Real keys: the whole mine in one run, entrance to daylight, 3 min 30, no deaths, no script errors, 60 frames a second. Boy's ending, Ranger's ending, careless play and dying inside its mouth all tested. Every earlier room opened again in both places. Sound not checked by ear.
 - DRAFT for him: it hunts by ear, iron as bait, fists going through it, finding the Ranger by his real knock.
+
+## 24 Dec 2026, 4:44pm AEDT · Scape · demo v0.47 LIVE (round 9, piece 4: meeting the witch)
+- In Dungeon Mode and the story, after the thunderhead. Two rooms: her sealed room, then the crossing you play as her. Reviewer finish 5.5, potential 8 before fixes; not re-scored.
+- Real keys: whole shrine in one run, entrance to the way out, 3 min 11, no deaths, no script errors, 60 frames a second. Restart mid-scene, falling, standing still, mashing and never pushing all tested. Every earlier room opened again in both places. Sound not checked by ear.
+- DRAFT for him: how you meet her, the boots, guarding her while she burns, playing as her for the crossing, the hearth.
