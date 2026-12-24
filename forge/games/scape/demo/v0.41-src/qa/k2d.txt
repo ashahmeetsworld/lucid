@@ -1,0 +1,1 @@
+await S.res('/tmp/r6/sv_w8.json'); L(await S.st0()); L(await S.film('k2z',{every:1800,max:32000,read:450}), await S.st0(), await E('JSON.stringify(r6())')); S.err(); await S.snap('/tmp/r6/sv_e16.json');

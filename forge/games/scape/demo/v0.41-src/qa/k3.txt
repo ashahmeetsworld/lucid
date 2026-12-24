@@ -1,1 +1,4 @@
-await S.jumpT('Ep 14 · The show'); await walk(4478,790,{r:6,max:15000,until:'!!cut',onConvo:'stop'}); L(await S.film('k3f',{every:1700,max:70000,read:450}), await S.st0()); S.err(); await S.snap('/tmp/r6/sv_bed.json');
+await S.res('/tmp/r6/sv_bed.json'); L(await E(`JSON.stringify(SCENES.wild.doors.filter(d=>d.to==='cottage'||d.scene==='cottage'))+JSON.stringify(SCENES.cottage.doors)`));
+const D=[3999.5,1108]; L(D);
+if(D){L('w',await walk(D[0],1103,{r:5,max:40000})); await shot('k3d'); L(await S.st0()); await press('Enter',900); await wait(1200); L(await S.st0(), await E('scene')); await shot('k3e');}
+if(await E("scene==='cottage'")){ await walk(270,156,{r:12,max:8000}); await press('Enter',400); await S.film('k3n',{every:1500,max:9000}); L(await S.st0()); await S.snap('/tmp/r6/sv_night.json'); await walk(112,160,{r:14,max:8000}); await press('Enter',400); await S.film('k3s',{every:2000,max:14000}); await walk(270,156,{r:12,max:8000}); await press('Enter',400); await S.film('k3m',{every:2000,max:14000}); L(await S.st0(), await E('scene')); S.err();}

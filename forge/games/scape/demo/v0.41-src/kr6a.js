@@ -10,7 +10,7 @@ const box6 = (x, y) => x > 3850 && x < 5450 && y > 60 && y < 1760, town6 = () =>
 const s14 = () => r6().s14 || 0, s15 = () => r6().s15 || 0, s16 = () => r6().s16 || 0;
 const ep14On = () => has6() && !r6().done14, ep15On = () => has6() && !!r6().done14 && !r6().done15, ep16On = () => has6() && !!r6().done15 && !r6().done16;
 const X6t = {}; const reset6 = () => { for (const k of Object.keys(X6t)) delete X6t[k]; Object.assign(X6t, {placed: '', dark: 0, darkTo: 0, pools: [], bloom: {}, fly: [], toss: [], crowd: [], taper: null, gust: 0, wind: 0, cover: false, seats: [], paper: null, hush: 0, bang: 0, tapT: 0}); W6.clear(); };
-const W6 = new Map(); reset6(); { const lg0 = loadGame; loadGame = function () { reset6(); return lg0.apply(this, arguments); }; }
+const W6 = new Map(); reset6(); { const lg0 = loadGame; loadGame = function () { reset6(); const o = lg0.apply(this, arguments); const r = has6() && r6(); if (r && r.s14 === 2.5) r.s14 = 2; return o; }; }   // saved mid-show: the show starts again
 const calm6 = () => calm39() && !(blackout > 0) && !cut;
 // ===== quicker =================================================================================================================
 { const C = new Map(), g0 = glow; glow = function (x, y, r, col, a) { if (!(a > 0) || !(r > 0)) return; if (r > 130) return g0(x, y, r, col, a); const R = Math.max(1, Math.round(r)), k = col + R; let c = C.get(k);
@@ -31,6 +31,7 @@ const guest6 = () => (ep14On() && s14() === 3);
 { const l0 = lw25Step, b0 = bells25Step; lw25Step = function (dt) { if (has6()) { LW25.list.length = 0; return; } return l0(dt); }; bells25Step = function () { if (has6()) return; return b0(); }; }
 { const s0 = str25Draw; str25Draw = function (s) { if (has6() && (dn6(s) || (X6t.dark > .7 && ep15On()))) return; return s0(s); }; }
 const dn6 = s => s[0] === 4434 && out6(4434, s[1]) || s[0] === 4434 && out6(4490, s[1]) || s[0] === 4434 && s[1] === 990 && out6(4492, 990);
+{ const n0 = nm25Draw; nm25Draw = m => { if (!has6()) n0(m); }; }   // the old market's spirits belong to the old story
 const N0_6 = INTERACT.wild.length;                       // everything after this is ours: the street lamps mustn't move out of the way of it (kr6e marks them)
 // ===== lamps: which are out ======================================================================================================
 const RUN14 = [[4434, 1360], [4490, 1240], [4434, 1120], [4492, 990], [4434, 880], [4580, 806]], kL6 = (x, y) => x + ',' + y;
@@ -48,7 +49,9 @@ function dark6(n) { const k = X6t.dark; if (k < .02) return; const M = 16, w = W
   g.globalAlpha = 1; g.drawImage(DK6.c, X, Y); }
 // ===== moths ====================================================================================================================
 const MOTH6 = ['#f4ead0', '#c8b48c', '#6e5a48'];
-function moth6(x, y, ph, big) { x = Math.round(x); y = Math.round(y); const o = Math.floor(anim * 11 + ph * 3) % 3; g.fillStyle = MOTH6[2]; g.fillRect(x, y, 1, big ? 3 : 2); g.fillStyle = MOTH6[0]; if (o === 0) { g.fillRect(x - 2, y, 2, big ? 2 : 1); g.fillRect(x + 1, y, 2, big ? 2 : 1); g.fillStyle = MOTH6[1]; g.fillRect(x - 2, y + (big ? 2 : 1), 1, 1); g.fillRect(x + 2, y + (big ? 2 : 1), 1, 1); } else if (o === 1) { g.fillRect(x - 1, y - 1, 1, big ? 3 : 2); g.fillRect(x + 1, y - 1, 1, big ? 3 : 2); } else { g.fillRect(x - 1, y, 1, 2); g.fillRect(x + 1, y, 1, 2); } }
+// a small brown moth, seen from above: three wing shapes, never a pair of white bars
+const MPX6 = [['a...a', 'cabac', '.cbc.'], ['.a.a.', '.cbc.', '..b..'], ['aa.aa', '.cbc.', '..b..']], MPB6 = [['a.....a', 'aca.aca', '.acbca.', '..cbc..'], ['.a...a.', '.ac.ca.', '..cbc..', '...b...'], ['.......', 'aaa.aaa', '.ccbcc.', '..cbc..']];
+function moth6(x, y, ph, big) { x = Math.round(x); y = Math.round(y); const o = Math.floor(anim * 9 + ph * 3) % 3, P = (big ? MPB6 : MPX6)[o], w = P[0].length >> 1; for (let j = 0; j < P.length; j++) for (let i = 0; i < P[j].length; i++) { const c = P[j][i]; if (c === '.') continue; g.fillStyle = c === 'a' ? '#cdb58a' : c === 'c' ? '#9a7f58' : '#4a3828'; g.fillRect(x + i - w, y + j - 1, 1, 1); } }
 function moths6(lx, ly, n, r = 13) { for (let i = 0; i < n; i++) { const s = lx * .13 + ly * .07 + i * 2.4, w = 1.5 + (i * 37 % 10) / 8, a = anim * w * (i % 2 ? 1 : -1) + s, R = r * (.55 + .45 * Math.sin(anim * .9 + s * 3)); if (Math.sin(anim * 1.7 + s) > .93) continue; moth6(lx + Math.cos(a) * R, ly + Math.sin(a * 1.3) * R * .7, i, i % 3 === 0); } }
 // the ones on their way to a lamp that's just been lit: they come out of the dark, all from different sides
 const swarm6 = (x, y, n = 14, far = 170) => { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, d = far * (.5 + Math.random() * .6); X6t.fly.push({x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * .7, tx: x, ty: y, t: -Math.random() * 1.2, ph: i, v: 60 + Math.random() * 50}); } };
@@ -77,7 +80,7 @@ const rest6 = why => { S17().lastRest = {sc: scene, x: hero.x, y: hero.y}; save3
 // ===== the drawing ================================================================================================================
 { const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { vw(items_, a, b, t, n); if (!town6()) return; const top = Math.round(cam.y) + H, in_ = (x, y, m = 60) => x > cam.x - m && x < cam.x + W + m && y > cam.y - m && y < cam.y + H + m * 1.6;
     for (const f of X6t.crowd) if (f.x > 0 && in_(f.x, f.y)) items_.push({x: f.x, y: f.y, hw: 9, hh: 31, d: () => drawFolk(f, a, b, t)});
-    if (typeof draw14 === 'function') draw14(items_, a, b, t, n, in_); if (typeof draw15 === 'function') draw15(items_, a, b, t, n, in_); if (typeof draw16 === 'function') draw16(items_, a, b, t, n, in_);
+    if (typeof warm14 === 'function') warm14(n, in_); if (typeof draw14 === 'function') draw14(items_, a, b, t, n, in_); if (typeof draw15 === 'function') draw15(items_, a, b, t, n, in_); if (typeof draw16 === 'function') draw16(items_, a, b, t, n, in_);
     items_.push({x: hero.x, y: top + 150, hw: 900, hh: 900, d: () => { dark6(n);
       if (n > .3) for (const [x, y] of KWNT.posts) if (!out6(x, y) && in_(x, y)) { moths6(x, y - 40, ep14On() || r6().done15 ? 5 : 3); const k = X6t.bloom[kL6(x, y)]; if (k) { glow(x, y - 36, 70, 'rgba(255,206,120,A)', .5 * k); glow(x, y - 40, 24, 'rgba(255,246,200,A)', .8 * k); } }
       for (const f of X6t.fly) if (f.t > 0) moth6(f.x, f.y, f.ph, f.ph % 3 === 0);

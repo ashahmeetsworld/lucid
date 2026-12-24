@@ -1,0 +1,1 @@
+for (const n of ['Older ep · The Cut','Older ep 17 · Under the Square','Older ep 21 · Across Anyway']){ await S.jumpT(n); await wait(900); await shot('c'+n.replace(/\W/g,'')); L(await S.st0(), await E('has6()+" "+scene')); S.err(); }

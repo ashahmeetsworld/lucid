@@ -1,0 +1,1 @@
+await S.jumpT('Ep 16 · The great lamp'); await walk(4480,775,{r:5,max:15000,onConvo:'stop',until:'!!cut'}); await press('Enter',400); L(await S.film('k2g',{every:1700,max:70000,until:'s16()>=2&&!cut',read:450}), await S.st0()); S.err();
