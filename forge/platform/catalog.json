@@ -361,6 +361,27 @@
           "size": 36407366,
           "sha256": "b10d5a3e0a6878bc04edf5e4eabc23e73a188cda158909ddffdd28259792528d",
           "notes": "Kindlewick potential round (eps 15, 16, 18, 19): houses wake as people get home, stars in the rain pools, the one house that keeps its light, the lamp handed back. Reviewer on the strict scale: potential 8 / 8 / 8.5, finish 6 / 6 / 7 for eps 15, 16, 19; ep 18 and the last changes not reviewed"
+        },
+        {
+          "version": "0.67",
+          "path": "forge/platform/builds/scape/0.67/index.html",
+          "size": 36447698,
+          "sha256": "1a2b8d8100596569c9ef0d993197aa5556490d305072e8c09ce6661283144d66",
+          "notes": "Act 1 valley, episodes 4 to 8, potential round. Reviewer before the last fixes: potential 7.5 / 8 / 7 / 8 / 8, finish 6.5 / 6 / 5 / 6 / 6.5; the fixes after it are not re-scored."
+        },
+        {
+          "version": "0.68",
+          "path": "forge/platform/builds/scape/0.68/index.html",
+          "size": 36466010,
+          "sha256": "3c7b53db82b935ed9433ee576ccacf20df79482d08d52e2867af4066d9aaf498",
+          "notes": "Act 1 valley, episodes 4 to 8 (potential round) joined with the dungeon build 0.67. Valley reviewer before the last fixes: potential 7.5 / 8 / 7 / 8 / 8, finish 6.5 / 6 / 5 / 6 / 6.5; later fixes not re-scored."
+        },
+        {
+          "version": "0.69",
+          "path": "forge/platform/builds/scape/0.69/index.html",
+          "size": 37442998,
+          "sha256": "205f1ebf7909d8f7ec9a02071e0ebec8d784ea4ce056a9d5319437eefab717f8",
+          "notes": "Act 1 demo v0.69"
         }
       ],
       "release": "upcoming",

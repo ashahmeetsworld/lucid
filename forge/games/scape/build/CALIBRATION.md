@@ -2,6 +2,17 @@
 
 **LASTING TREASURES (Ashah, A·M·W OS, 25 Dec 2026, project-wide; full text in the shared store on forge, use beside the cult classic standard):** nothing that is only good enough; elegance and essence; nothing we do not need to be doing; nothing missed that we should be. Tonight: a change that does not earn its place does not ship.
 
+**CALIBRATION v3 (Ashah's board 2, 25 Dec 2026 3:40am, live v0.61; adds to v2):**
+- **ANCHORS beat rules.** Every review now scores side by side against his scored pictures: Kindlewick square 9, burnt-hand street 9, shrine thunderhead room 9 (pot 10), supper on the pier 8.5 (10), back to back ep 10 8.5 (10), koi pond 8 (10), camp 4 (6). Files: calibration/board-v0.52.jpg + board-v0.61.jpg + his-scores-*.txt. The reviewer still underrated rich scenes by 2.5-3.5 and overrated the busy camp by 2.5.
+- **ISOMETRIC CONSISTENCY is his #1 recurring note.** One 3/4 projection for everything: terrain edges, rails, platforms, walls. Height must read (a ledge above the boy must look higher). Study the two style touchstones (internal only) for angles. Rails and the ep 10 terrain fail it.
+- **READ IN ONE SECOND.** Busy + mixed perspective = his low score (camp: "cant tell wtf is going on"). Fewer props, one clear subject, calm ground.
+- **SEPARATE LAYERS.** Neighbouring materials need value/colour contrast (boardwalk vs ship wood read as one busy mass).
+- **NEVER LOSE AMBIENCE IN A LIFT.** Old vs new frame side by side before ship: the guard lost the beam on the boy, the war road lost firefly density; both stayed at his old score.
+- **SHADOWS one direction per scene; NPCs distinct silhouettes** (still read as the boy).
+- **GLIMPSE STAGING:** a figure you're meant to notice sits high on screen to one side, hidden among trees, on ground you can only reach by going round (like the bird watcher).
+- **FILM-STILL MOMENTS** (his idea): key moments composed like a still from the touchstone films/cartoon (internal only, never named, never traced): one light source, framing, foreground silhouettes, every frame a painting.
+- **POTENTIAL must DISCRIMINATE.** His potentials: 10 for most rich scenes, 6 camp, 8 cliff. The reviewer gave ~9 to everything. The problem is no spread, not only generosity.
+
 **POTENTIAL NOTCH-DOWN (Ashah, 25 Dec 2026 2:29am):** the reviewer's potential 9s were too generous. Every potential the reviewer would have called 9 is now 7.5-8; past potential 9s read as 7.5-8. A real 9-10 potential = he would believe it is a 10 once finished. Not a big push down ("a lot going well"); his 9am board recalibrates again. PRIORITY: potential to 10 first, then finish to 9.
 
 **CALIBRATION v2 (Ashah's board scores, 25 Dec 2026 12:37am AEDT, board-v0.52; overrides "his 9 = reviewer 7-8"). The reviewer was wrong in TWO opposite directions. Every reviewer and every build brief applies these:**
@@ -190,4 +201,4 @@ Reviewer questions learned (ask every time):
 
 - P2-R9 v0.65 · Smell's second mini-boss, the incense keeper; and the Ranger's moment in the mine: he hears the whole hollow, and at the end it answers · keeper: place 8, fight 5.5, finish 6, potential 8; hollow mine: place 7.5, finish 6, potential 8 (new scale); fixes after both not re-scored. LESSON: when a moment is mostly black, don't light it: give the player something enormous to hear. Rule marks must be as big as the rule (the smoke trail)
 
-- **Kindlewick potential round (v0.66, 25 Dec).** In a top-down view the sky lives in water: never paint stars over ground. Light needs a cause the player can see (a door, a hand, a lamp). A hidden object can still draw a see-through copy of the hero over himself, so take it out of the visible list instead of only skipping its drawing.
+- P2-R9 v0.67 · The walk behind the witch's barrier: the gas rolls and closes behind her, robed stone pilgrims in the pool hold up bowls that flower as she passes · place 7, finish 6, potential 8 (new scale) before its fixes, not re-scored. LESSON: check any statue from behind at play zoom before a review: a bare figure from the back reads as a joke, a robe reads as a pilgrim

@@ -55,36 +55,36 @@
 8 | 4 | ep08~e8d~012 | All of them together at the gap. | 640,350,860
 8 | 5 | ep08~e8d~021 | Morning. Asleep against the doors.
 8 | 6 | ep08-e8e-r_1 | The founders nail up a notice. | 700,300,960
-9 | L | ep09~t20~102 | The figure on the cliff, in the game now
+9 | L | ep09~t20~112 | After dark: the town he left, far below | 520,360,1280
 9 | 1 | ep09~t20~006 | Up the stair, out of the valley.
-9 | 2 | ep09~t20~022 | The first fire he lays. | 640,360,900
-9 | 3 | ep09~t20~041 | Kicked apart. | 640,360,900
-9 | 4 | ep09~t20~076 | Arrows left where danger was.
-9 | 5 | ep09~t20~094 | The second fire. Shadows come for it. | 640,360,900
-9 | 6 | ep09~t20~163 | A third fire, with two seats. | 640,360,900
-10 | L | ep10~b~018 | Back to back, in the game now
-10 | 1 | ep10~b~004 | A trail of arrows, and signs of a struggle. | 640,360,800
-10 | 2 | ep10~b~008 | Something has somebody surrounded. | 500,300,860
-10 | 3 | ep10~b~015 | He runs in. | 640,360,800
-10 | 4 | ep10-b-D5 | Arrows, pushed back into his hand. | 640,360,800
-10 | 5 | ep10~b~026 | Bigger than any night fight so far. | 640,360,800
-10 | 6 | ep10~b~034 | They both live. | 640,360,800
-11 | L | ep10~c~052 | The cliff village, in the game now
+9 | 2 | ep09~t20~024 | The first fire he lays. | 640,360,900
+9 | 3 | ep09~t20~040 | Kicked apart. | 640,360,900
+9 | 4 | ep09~t20~064 | Somebody up on the rock, watching him pass.
+9 | 5 | ep09~t20~086 | The second fire, with the whole valley under him.
+9 | 6 | ep09~t20~152 | A third fire, with two seats. | 640,330,960
+10 | L | ep10~b~040 | Back to back, in the game now
+10 | 1 | ep10~b~006 | A trail of arrows, and signs of a struggle. | 640,360,800
+10 | 2 | ep10~b~012 | Something has somebody surrounded. | 640,270,960
+10 | 3 | ep10~b~014 | He runs in. | 640,270,960
+10 | 4 | ep10~b~034 | Arrows, pushed back into his hand. | 700,300,800
+10 | 5 | ep10~b~042 | Every arrow he looses leaves a light. | 640,360,960
+10 | 6 | ep10~b~048 | They both live. | 640,360,800
+11 | L | ep10~c~051 | The cliff village, in the game now
 11 | 1 | ep10~c~018 | Up the miners' hand-holds, together. | 640,360,900
-11 | 2 | ep10~c~031 | Goats in impossible places. | 560,400,960
-11 | 3 | ep10~c~040 | The cliff village.
-11 | 4 | ep10~c~056 | They shift along the log to make room.
-11 | 5 | ep10~c~080 | His first sleep since Grandma. | 640,360,900
+11 | 2 | ep10~c~027 | Goats in impossible places.
+11 | 3 | ep10~c~039 | The cliff village.
+11 | 4 | ep10~c~054 | They shift along the log to make room. | 600,360,960
+11 | 5 | ep10~c~075 | One by one the lights go out. He sleeps.
 11 | 6 | ep10~c~087 | Morning. The Ranger's still up.
-12 | L | ep12~a5~007 | The old war road, in the game now
-12 | 1 | ep12~a1~014 | Morning on the cliffs.
+12 | L | ep12~a6~033 | The old war road, in the game now | 700,360,1280
+12 | 1 | ep12~a1~012 | Morning on the cliffs.
 12 | 2 | ep12~a3~016 | Into the black, door by door.
-12 | 3 | ep12~a4~026 | He leads people out by lamplight. | 640,360,900
-12 | 4 | ep12~a5~045 | A grave with fireflies round it. | 640,360,900
-12 | 5 | ep12~a6~011 | The fight at the pass. | 640,360,900
-12 | 6 | ep12~a6~026 | Sealed. The fireflies go out. | 640,360,900
-13 | 1 | ep13~b1~061 | The other way in, by lamplight. | 640,360,900
-13 | 2 | ep13~b2~043 | They pull the boards off together.
+12 | 3 | ep12~a4~010 | He leads people out by lamplight.
+12 | 4 | ep12~a5~049 | A grave with fireflies round it. | 640,360,900
+12 | 5 | ep12~a6~015 | The fight at the pass. | 480,400,960
+12 | 6 | ep12~a6~039 | Sealed. The fireflies go out.
+13 | 1 | ep13~b1~057 | The other way in, by lamplight. | 640,360,900
+13 | 2 | ep13~b2~041 | They pull the boards off together, and it breathes out. | 640,400,960
 13 | 3 | mine/plant/35-aim-4 | You are the Ranger: fire at what you hear.
 13 | 4 | mine/bell-18-with-masks | The great bell. Its toll draws the hall.
 13 | 5 | mine/boss/22-heard-late | The hanging one hears you.
