@@ -237,9 +237,9 @@ def leaflet():                                     # neat, printed, worn soft: f
     for t in range(0, 628, 4): c.P(150 + 26 * math.cos(t / 100), 128 + 19 * math.sin(t / 100), 2, 1, '#c8a868')       # where the egg sat
     c.im.save(f'{OUT}/leaf8.png')
 def crate():                                       # what it looks like from where he is, looking down into it
-    c = C(260, 190); WD = ['#1a1014', '#4a2c1c', '#74482c', '#a06c40', '#cc9658']; SK = ['#3a1c18', '#b87850', '#e0a87c', '#f4cca4']
+    c = C(260, 226); WD = ['#1a1014', '#4a2c1c', '#74482c', '#a06c40', '#cc9658']; SK = ['#3a1c18', '#b87850', '#e0a87c', '#f4cca4']
     for s in (-1, 1):                              # his sleeves come in from the bottom corners
-        for q in range(70): x = 130 + s * (112 - q * .42) ; c.P(x - 21, 188 - q, 42, 1, '#1a0e10'); c.P(x - 19, 188 - q, 38, 1, '#c4602c'); c.P(x - 19, 188 - q, 8, 1, '#e88a48' if s < 0 else '#a84e24')
+        for q in range(-38, 70): x = 130 + s * (112 - max(-30, q) * .42) ; c.P(x - 21, 188 - q, 42, 1, '#1a0e10'); c.P(x - 19, 188 - q, 38, 1, '#c4602c'); c.P(x - 19, 188 - q, 8, 1, '#e88a48' if s < 0 else '#a84e24')
     c.P(40, 18, 180, 116, WD[0]); c.P(42, 20, 176, 112, WD[3]); c.P(42, 20, 176, 3, WD[4]); c.P(56, 34, 148, 84, WD[0]); c.P(58, 36, 144, 80, '#24140e')
     c.P(58, 36, 144, 22, WD[1]); [c.P(58 + k * 24, 36, 1, 22, WD[0]) for k in range(7)]; c.P(58, 36, 144, 5, '#24140e')
     for k in range(4): c.P(58, 58 + k * 15, 144, 14, WD[2] if k % 2 else '#66402a'); c.P(58, 58 + k * 15, 144, 1, WD[3]); c.P(58, 72 + k * 15, 144, 1, WD[0])
@@ -282,5 +282,50 @@ def rocks():                                       # broad at the water, broken 
             if not ys: continue
             y = ys[-1]; c.P(x, y + 1, 1, 1, '#04060e'); c.P(x, y + 2, 1, 1, '#c8dcec' if h2(x // 4, 2, n) > .3 else '#3a5486'); h2(x // 3, 3, n) > .5 and c.P(x, y + 4, 1, 1, '#3a5486')
         c.im.save(f'{OUT}/rock8{n}.png')
-for f in (first, back, wide, marks, leaflet, crate, rocks): f()
+def palm():                                         # him from the belt down, on the boards: the hand that goes out to where a head would be
+    SK = ['#3a1c18', '#b87850', '#e0a87c', '#f4cca4']; W = 280; H = 176
+    for f in (0, 1):
+        c = C(W, H); c.P(0, 0, W, H, '#1a0e10')
+        for k in range(12):
+            y = 4 + int(14.2 * k); a = ['#c25432', '#b44a2c', '#cc6038'][k * 7 % 3]; c.P(4, y, W - 8, 13, a); c.P(4, y, W - 8, 1, '#ec8654'); c.P(4, y + 11, W - 8, 2, '#7c2c22')
+            for x in range(4 + (k * 53) % 70, W - 14, 92): c.P(x, y, 1, 13, '#7c2c22'); c.P(x + 4, y + 5, 2, 2, '#5c1e1a'); c.P(x - 5, y + 5, 2, 2, '#5c1e1a')
+            for x in range(8, W - 20, 23): h2(x, k, 5) > .55 and c.P(x + int(9 * h2(x, k, 6)), y + 4 + int(5 * h2(x, k, 7)), 8 + int(8 * h2(x, k, 8)), 1, '#9a3c28')
+        for y in range(140, 162):                   # his shadow lies along the boards. There's only the one
+            w = int(math.sqrt(max(0, 1 - ((y - 151) / 11) ** 2)) * 58); c.P(96 - w, y, 2 * w, 1, '#6c2a24')
+        for s, x0 in ((-1, 74), (1, 104)):          # legs, then boots
+            for y in range(28, 138): w = 24 - (y - 28) // 24; c.P(x0 - w // 2 - 1, y, w + 2, 1, '#0e1020'); c.P(x0 - w // 2, y, w, 1, '#2c3a62'); c.P(x0 - w // 2, y, 5, 1, '#42548a'); c.P(x0 + w // 2 - 5, y, 5, 1, '#1e2848')
+            for y in (62, 84, 86, 110): c.P(x0 - 7, y, 11, 1, '#1e2848')
+            c.P(x0 - 13, 128, 26, 7, '#0e1020'); c.P(x0 - 12, 129, 24, 5, '#3a4a78')
+            c.E(x0 + 2, 143, 18, 11, '#1a0e10'); c.E(x0 + 2, 142, 16, 9, '#6a4028'); c.E(x0 - 1, 139, 10, 4, '#9a6440'); c.P(x0 - 14, 149, 32, 3, '#2a1812'); [c.P(x0 - 3 + k * 4, 136 + k, 6, 1, '#e8d8b0') for k in range(3)]
+        c.P(56, 0, 68, 34, '#1a0e10'); c.P(58, 0, 64, 32, '#c4602c'); c.P(58, 0, 12, 32, '#e88a48'); c.P(112, 0, 10, 32, '#a84e24'); c.P(58, 28, 64, 4, '#8a3e1c'); [c.P(x, 8, 2, 14, '#a84e24') for x in (80, 96)]
+        L = [(122, 4), (134, 34), (139, 62)] if not f else [(122, 4), (142, 26), (168, 48)]   # the arm
+        for (ax, ay), (bx, by) in zip(L, L[1:]):
+            for q in range(60): t = q / 59; x = ax + (bx - ax) * t; y = ay + (by - ay) * t; c.E(x, y, 12, 11, '#1a0e10')
+        for (ax, ay), (bx, by) in zip(L, L[1:]):
+            for q in range(60): t = q / 59; x = ax + (bx - ax) * t; y = ay + (by - ay) * t; c.E(x, y, 10, 9, '#c4602c')
+            for q in range(60): t = q / 59; x = ax + (bx - ax) * t; y = ay + (by - ay) * t; c.E(x - 3, y - 4, 5, 3, '#e88a48')
+        x, y = L[-1]
+        if not f:                                   # hanging
+            c.E(x + 1, y + 16, 11, 14, SK[0]); c.E(x + 1, y + 15, 9, 12, SK[2]); c.E(x - 2, y + 11, 5, 7, SK[3]); c.P(x - 10, y + 5, 21, 4, '#8a3e1c')
+            for k in range(4): c.P(x - 8 + k * 5, y + 22, 5, 11 - abs(k - 1), SK[0]); c.P(x - 7 + k * 5, y + 21, 4, 10 - abs(k - 1), SK[2]); c.P(x - 7 + k * 5, y + 21, 1, 9 - abs(k - 1), SK[3])
+        else:                                       # out flat, palm down, at about the height of a dog's head
+            c.E(x + 15, y + 9, 15, 9, SK[0]); c.E(x + 15, y + 8, 13, 7, SK[2]); c.E(x + 13, y + 5, 9, 3, SK[3]); [c.P(x + 2 + q // 4, y - 4 + q, 6, 1, '#8a3e1c') for q in range(15)]
+            for k in range(4): c.P(x + 24, y + 3 + k * 4, 21 - abs(k - 1) * 3, 5, SK[0]); c.P(x + 24, y + 3 + k * 4, 20 - abs(k - 1) * 3, 4, SK[2]); c.P(x + 24, y + 3 + k * 4, 20 - abs(k - 1) * 3, 1, SK[3])
+            c.E(x + 12, y + 17, 5, 4, SK[0]); c.E(x + 12, y + 16, 4, 3, SK[2])
+        c.im.save(f'{OUT}/palm8{f}.png')
+def soup():                                         # it comes down the table from somebody, and he's got it
+    SK = ['#3a1c18', '#b87850', '#e0a87c', '#f4cca4']; S2 = ['#2a1410', '#7a4a30', '#a8704a', '#cc9468']; c = C(280, 272); P0 = c.P; c.P = lambda x, y, *q: P0(x + 10, y + 36, *q)
+    for s in (-1, 1):
+        for q in range(-40, 76): x = 130 + s * (104 - q * .5); c.P(x - 21, 198 - q, 42, 1, '#1a0e10'); c.P(x - 19, 198 - q, 38, 1, '#c4602c'); c.P(x - 19, 198 - q, 8, 1, '#e88a48' if s < 0 else '#a84e24')
+        for q in range(-36, 58): x = 130 + s * (78 - q * .42); c.P(x - 19, q, 38, 1, '#0e1020'); c.P(x - 17, q, 34, 1, '#4a6a8a'); c.P(x - 17, q, 7, 1, '#6a8cac' if s < 0 else '#36506e')
+    for s in (-1, 1): x = 130 + s * 52; c.E(x, 64, 15, 13, S2[0]); c.E(x, 63, 13, 11, S2[2]); c.E(x - 3, 60, 7, 5, S2[3])
+    c.E(130, 112, 72, 46, '#1a0e10'); c.E(130, 112, 70, 44, '#8a5a38'); c.E(130, 107, 70, 41, '#c08a58'); c.E(130, 105, 66, 37, '#e0b07c'); c.E(130, 107, 60, 32, '#5a3420'); c.E(130, 110, 58, 29, '#c87a34'); c.E(126, 107, 50, 23, '#dc9444')
+    for x, y, w, h, a in ((104, 104, 9, 5, '#f0d8a0'), (140, 98, 10, 6, '#e85c3c'), (152, 114, 9, 5, '#f0d8a0'), (120, 120, 10, 5, '#7aa04c'), (92, 114, 6, 4, '#7aa04c'), (134, 110, 7, 4, '#f8e8c0'), (112, 92, 6, 3, '#e85c3c')): c.E(x, y, w, h, '#8a4a20'); c.E(x, y - 1, w - 1, h - 1, a); c.P(x - w // 3, y - h + 1, w // 2, 1, '#fff0d0')
+    for q in range(70): c.P(150 + q, 100 - q * .62, 7, 5, '#1a0e10')
+    for q in range(70): c.P(151 + q, 101 - q * .62, 5, 3, '#c89a68')
+    for s in (-1, 1):
+        x = 130 + s * 74; c.E(x, 132, 16, 14, SK[0]); c.E(x, 131, 14, 12, SK[2]); c.E(x - 3, 127, 7, 6, SK[3])
+        for q in range(4): c.P(x - s * 7 - 8, 118 + q * 6, 16, 5, SK[0]); c.P(x - s * 7 - 7, 118 + q * 6, 14, 4, SK[2]); c.P(x - s * 7 - 7, 118 + q * 6, 14, 1, SK[3])
+    c.im.save(f'{OUT}/soup8.png')
+for f in (palm, soup, first, back, wide, marks, leaflet, crate, rocks): f()
 for k in range(3): paper(k)

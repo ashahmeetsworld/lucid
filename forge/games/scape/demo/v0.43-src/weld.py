@@ -3,7 +3,7 @@
 import sys, pathlib, re, json, base64
 src, out, ver, art = sys.argv[1:5]; D = pathlib.Path(__file__).parent; art = pathlib.Path(art)
 h = pathlib.Path(src).read_text(encoding='utf-8'); m = ''.join(p.read_text(encoding='utf-8') for p in sorted(D.glob('kr8?.js')))
-names = ['cove8', 'cove8n', 'first8', 'back8', 'land8', 'back8f', 'wide8', 'ship80', 'ship81', 'ship82', 'paper80', 'paper81', 'paper82', 'marks8', 'leaf8', 'crate8', 'rock80', 'rock81', 'rock82', 'rock83']
+names = ['cove8', 'cove8n', 'first8', 'back8', 'land8', 'back8f', 'wide8', 'ship80', 'ship81', 'ship82', 'paper80', 'paper81', 'paper82', 'marks8', 'leaf8', 'crate8', 'palm80', 'palm81', 'soup8', 'rock80', 'rock81', 'rock82', 'rock83']
 b = {n: base64.b64encode((art / f'{n}.png').read_bytes()).decode() for n in names}
 assert m.count('/*ART8*/{}') == 1 and m.count('/*COVE8*/{}') == 1; m = m.replace('/*ART8*/{}', json.dumps(b)).replace('/*COVE8*/{}', (art / 'cove8.json').read_text())
 def swap(a, b):
@@ -18,6 +18,7 @@ swap("const rampCache = {};", "const rampCache = {}, LIT18 = new Map();")
 # speed: the ship's warm night look was a live filter on every sail, every frame. Filter each picture once per step of the light and keep it.
 swap("g.save(); if (n > .05) g.filter = `brightness(${(1 - .3 * n).toFixed(2)}) saturate(${(1 - .08 * n).toFixed(2)})`;\n  g.drawImage(S.cv, Math.round(x - S.ax), Math.round(y - S.ay)); g.restore(); };", "const q = Math.round(n * 24) / 24; let C = S.cv; if (q > .05) { C = S.warm8 && S.wq8 === q ? S.warm8 : null; if (!C) { C = document.createElement('canvas'); C.width = S.cv.width; C.height = S.cv.height; const cg = C.getContext('2d'); cg.filter = `brightness(${(1 - .3 * q).toFixed(2)}) saturate(${(1 - .08 * q).toFixed(2)})`; cg.drawImage(S.cv, 0, 0); S.warm8 = C; S.wq8 = q; } }\n  g.drawImage(C, Math.round(x - S.ax), Math.round(y - S.ay)); };")
 swap("const spr47d = nt24(function (name, x, y, sy0, sy1) { const S = ART47[name]; if (!S) return; x = Math.round(x - S.ax); y = Math.round(y - S.ay);\n  if (sy0 == null) g.drawImage(S.cv, x, y); else g.drawImage(S.cv, 0,", "const spr47d = (function (name, x, y, sy0, sy1) { const S = ART47[name]; if (!S) return; x = Math.round(x - S.ax); y = Math.round(y - S.ay);\n  const q = Math.round(chNight() * 24) / 24; let C = S.cv; if (q > .05) { C = S.cool8 && S.cq8 === q ? S.cool8 : null; if (!C) { C = document.createElement('canvas'); C.width = S.cv.width; C.height = S.cv.height; const cg = C.getContext('2d'); cg.filter = `brightness(${(1 - .52 * q).toFixed(2)}) saturate(${(1 - .5 * q).toFixed(2)}) hue-rotate(${Math.round(18 * q)}deg)`; cg.drawImage(S.cv, 0, 0); S.cool8 = C; S.cq8 = q; } }\n  if (sy0 == null) g.drawImage(C, x, y); else g.drawImage(C, 0,")
+swap("glow(x, y, r, 'rgba(240,56,32,A)', a * k);", "glow(x, y, r, 'rgba(240,56,32,A)', a * k * (has8() ? .6 : 1));")
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'
 assert h.count(MARK) == 1 and 'kr8a.js' not in h; h = h.replace(MARK, '\n' + m + MARK)
 tag = re.findall(r'demo v[\d.]+</div>', h); assert len(tag) == 1, tag; h = h.replace(tag[0], f'demo v{ver}</div>')
