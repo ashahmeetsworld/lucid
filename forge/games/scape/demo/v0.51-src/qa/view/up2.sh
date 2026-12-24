@@ -1,0 +1,2 @@
+# up2.sh BASEPORT N BUILD: kill mine (by saved pid), start N on fresh ports
+cd /tmp/r8; export NODE_PATH=$(npm root -g); for f in pid7*; do kill -9 $(cat $f) 2>/dev/null; rm -f $f; done; pgrep -f 'drv.js /tmp/kv/b51' | xargs -r kill -9; for i in $(seq 0 $(($2-1))); do q=$(($1+i)); setsid node drv.js ${3:-/tmp/kv/b51.html} $q > d$q.log 2>&1 & echo $! > pid$q; done; sleep 3; for i in $(seq 0 $(($2-1))); do cat d$(($1+i)).log; done
