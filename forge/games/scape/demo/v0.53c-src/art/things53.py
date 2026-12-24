@@ -351,14 +351,13 @@ def sil(n, step=0, blow=0):                                                   # 
             elif m[y, x] and not m[y - 1, x] and x < 25 and y < 22: a[y, x] = O('goat', 3)
     T[n] = (a, [21, fy])
 sil('sil0'); sil('sil1', 0, 1); sil('silw0', 1, 0); sil('silw1', 2, 1)
-def bundle():                                                                 # five arrows held together, side by side, no two the same length; pale feathers, steel heads
-    a = cv(12, 24)
-    for i, (x, t) in enumerate([(1, 3), (3, 0), (5, 2), (7, 1), (9, 4)]):
-        for y in range(t + 1, t + 19): a[y, x] = O('wood', 5 if i % 2 else 4); a[y, x + 1] = O('wood', 0)
-        a[t+18, x] = O('salt', 1); a[t+19, x] = O('salt', 2)
-        for y in range(t, t + 6): a[y, x] = O('cloth', 8 if y % 2 else 7); a[y, x + 1] = O('cloth', 6 if y < t + 5 else 7)
-    a[12, 1:11] = O('wood', 2); a[13, 1:11] = O('wood', 1)
-    a = ink(np.pad(a, 1), O('wood', 0)); T['bundle5'] = (a, [6, 14])
+def bundle():                                                                 # a handful held together, side by side, no two the same length; pale feathers, steel heads. No taller than from his chin to his knees
+    a = cv(9, 18)
+    for i, (x, t) in enumerate([(1, 2), (3, 0), (5, 1), (7, 3)]):
+        for y in range(t + 1, t + 13): a[y, x] = O('wood', 5 if i % 2 else 4)
+        a[t+13, x] = O('salt', 1); a[t+14, x] = O('salt', 2)
+        for y in range(t, t + 5): a[y, x] = O('cloth', 8); a[y, x - 1] = O('cloth', 7 if y % 2 else 6) if a[y, x - 1] == 0 else a[y, x - 1]
+    a[9, 1:8] = O('wood', 2); a = ink(np.pad(a, 1), O('wood', 0)); T['bundle5'] = (a, [5, 11])
 bundle()
 b_ = cv(40, 30)                                                               # two split logs from the path across to where he stands
 for k in range(2):

@@ -8,7 +8,7 @@
 const PD53 = {src: 'data:image/png;base64,/*POND53*/', w: 96, h: 78, x: 274, y: 288, C: {}, ready: false, DRY: 14};
 { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d'); q.drawImage(im, 0, 0); PD53.C.day = c; PD53.id = q.getImageData(0, 0, c.width, c.height); PD53.ready = true; }; im.src = PD53.src; }
 const pond53C = m => PD53.C[m] || (PD53.C[m] = toCanvas(wlGrade(PD53.id, m, true)));
-const pond53Lay = (f, row, a, b, t) => { const D = m => g.drawImage(pond53C(m), f * PD53.w, row * PD53.h, PD53.w, PD53.h, PD53.x, PD53.y, PD53.w, PD53.h); g.globalAlpha = 1; D(a); if (t > 0) { g.globalAlpha = t; D(b); g.globalAlpha = 1; } };
+let pond53Lay = (f, row, a, b, t) => { const D = m => g.drawImage(pond53C(m), f * PD53.w, row * PD53.h, PD53.w, PD53.h, PD53.x, PD53.y, PD53.w, PD53.h); g.globalAlpha = 1; D(a); if (t > 0) { g.globalAlpha = t; D(b); g.globalAlpha = 1; } };
 const pond53At = L => Math.max(1, Math.min(13, Math.round(L) - 2));                                    // the picture for water L px down (3 = brim)
 // the fish the pond lost lie where the bed can be seen
 [[300, 328], [337, 340], [318, 321]].forEach(([x, y], i) => { const f = FISH37[i]; for (const q of INTERACT.haven) if (q.label === 'to scoop it up' && q.x === f[0] && q.y === f[1]) { q.x = x; q.y = y; q.badge = [x, y - 12]; } f[0] = x; f[1] = y; });

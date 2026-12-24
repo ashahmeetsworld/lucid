@@ -1,5 +1,5 @@
 {
- "updated": "25 Dec 2:23am AEDT",
+ "updated": "25 Dec 2:43am AEDT",
  "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
  "now_steps": [
   [
@@ -24,15 +24,15 @@
   ],
   [
    "todo",
-   "9:00am: ten new pictures for you to score (final calibration)"
+   "9:00am: ten new pictures for you to score: finish, plus 'could this be a 10?'"
   ],
   [
    "todo",
-   "Round 2 (~4:30-8am): lift every episode's 2-3 weakest moments to 8+, add depth to flat ground everywhere"
+   "Round 2 (~4:30-8am) \u00b7 POTENTIAL round: raise what the weakest moments could be"
   ],
   [
    "todo",
-   "Round 3 (~8-10:30am): polish and glitch sweep, beats book pictures swapped"
+   "Round 3 (~8-10:30am) \u00b7 FINISH round: polish to match, glitch sweep, beats book pictures swapped"
   ],
   [
    "todo",
@@ -87,6 +87,21 @@
    "Dungeons: shrine key rooms repainted as places (thunderhead, witch, barrier walk, skeleton king)",
    "v0.59",
    "place 7.5 / 8 / 6 / 8, finish 6.5; potential 8.5 to 9; last fixes not re-scored"
+  ],
+  [
+   "Port and ferry eps 20-21: the dog on the pier, one long supper table, port people with their own looks, deep water, the whole night crossing",
+   "v0.60",
+   "place 7 to 8, finish 5 to 7, potential about 8 (new scale), before its last fixes"
+  ],
+  [
+   "Kindlewick eps 14-19, second lift: rooms under town, tunnel to the sea, lamp field, the garden hill through the gap",
+   "v0.61",
+   "finish 6.6, potential about 7.5; last fixes not re-scored"
+  ],
+  [
+   "Dungeons: Hearing's second mini-boss: the great choir, a singing cave whose pipes and candles light as each voice comes home",
+   "v0.62",
+   "place 7.5, fight 5, finish 5 before its fixes, potential 7.5 on the new scale; fixes not re-scored"
   ]
  ],
  "next": [],

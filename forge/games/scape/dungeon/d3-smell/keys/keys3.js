@@ -2,7 +2,7 @@
 // Scape · Dungeon 3 · SMELL · the shrine's key rooms (24 Dec 2026, round 9). Sits on top of room 1, which plays exactly as before.
 // A room is data (lobes = the cave's shape, banks = where the stench lies, trail = the burned clean path); room 1's painter paints it.
 // =====================================================================================================================
-KORDER.push('r1', 'thunder', 'witch', 'veil', 'king');
+KORDER.push('r1', 'thunder', 'witch', 'veil', 'censer', 'king');
 KROOMS.r1 = {J: Object.assign({}, D3ROOM)};
 const CAVEOF = {}, FLOOROF = {};
 function kRoomIn(id) { if (K.id && CAVE.mask) CAVEOF[K.id] = {mask: CAVE.mask, walk: CAVE.walk, soft: CAVE.soft, inM: CAVE.inM}; if (D3ROOM.floorC) FLOOROF[K.id] = D3ROOM.floorC; const R = KROOMS[id]; K.id = id; K.R = R; for (const k in D3ROOM) delete D3ROOM[k]; Object.assign(D3ROOM, R.J); D3ROOM.floorC = FLOOROF[id] || null; Object.assign(CAVE, CAVEOF[id] || {mask: null, walk: null, soft: null}); }
@@ -15,7 +15,7 @@ function update(rdt) { kFadeStep(rdt); r1_update(rdt); if (mode === 'play' || mo
 function draw() { r1_draw(); kFadeDraw(); }
 function d3Script(rdt) { K.R.script ? K.R.script(rdt) : r1_d3Script(rdt); }
 function d3Walkable(x, y) { return r1_d3Walkable(x, y) && !(K.R && K.R.block && K.R.block(x, y)); }
-function d3Cam(dt) { if (K.id === 'r1') return r1_d3Cam(dt); const U = units[lead], R = D3.room, c = K.cam || [U.x, U.y - 14], mx = (a, b, v, V) => b - a < V ? (a + b - V) / 2 : clamp(v - V / 2, a, b - V), tx = mx(R.x0 - 24, R.x1 + 24, c[0], VW), ty = mx(R.y0 - 60, R.y1 + 34, c[1] - 26 * D3.exitK, VH);
+function d3Cam(dt) { if (K.id === 'r1') return r1_d3Cam(dt); const U = units[lead], R = D3.room, c = K.cam || [U.x, U.y - 14], mx = (a, b, v, V) => b - a < V ? (a + b - V) / 2 : clamp(v - V / 2, a, b - V), tx = mx(R.x0 - 24, R.x1 + 24, c[0], VW), ty = mx(R.y0 - (K.R.head || 60), R.y1 + 34, c[1] - 26 * D3.exitK, VH);
   if (CAM.snap) { CAM.x = tx; CAM.y = ty; CAM.snap = false; } else { const k = Math.min(1, dt * (K.cam ? K.camK : 6)); CAM.x += (tx - CAM.x) * k; CAM.y += (ty - CAM.y) * k; } }
 function d3Prop(o) { if (o[3] === 'brazier' && o.out > 0) { g.save(); g.beginPath(); g.rect(o[0] - 9, o[1] - 14, 18, 18); g.clip(); r1_d3Prop(o); g.restore(); return; }
   if (KPROP[o[3]]) return KPROP[o[3]](o); r1_d3Prop(o); if (o[3] === 'brazier' && o.hot > 0) { const X = o[0], Y = o[1], h = 8 * o.hot; for (let i = 0; i < 9; i++) { const q = Math.max(0, h - Math.abs(i - 4) * 1.5 + D2R(i)); g.fillStyle = '#4a86e0'; g.fillRect(X - 4 + i, Y - 17 - q, 1, q); if (q > 3) { g.fillStyle = '#bfe0ff'; g.fillRect(X - 4 + i, Y - 17 - q * .7, 1, q * .7); } } } }

@@ -49,6 +49,14 @@ def extra(p, rng, info):
                 if d < .9: im[y, x] = [[6, 10, 22], [9, 17, 34], [14, 30, 52]][int(np.clip((y - cy) / ry * 1.1 + .9 + (DITH[y, x] - .5) * .8, 0, 2))]
                 elif d < 1.02: im[y, x] = CAL[5 if y > cy else 2]
                 elif d < 1.1: im[y, x] = CAL[3 if y > cy else 1]
+    for i_ in range(7):   # seven runnels the water cut, one under each singer, all the way across the floor
+        x1, y1, x0, y0 = 226 + i_ * 58, 432, 400 + (i_ - 3) * 15, 262; L_ = np.hypot(x1 - x0, y1 - y0)
+        for d in np.arange(14, L_ - 2, .5):
+            X = int(round(x0 + (x1 - x0) * d / L_ + round(np.sin(d * .06 + i_ * 1.7) * 2.2))); Y = int(round(y0 + (y1 - y0) * d / L_))
+            if any(((X - a) / (c + 3)) ** 2 + ((Y - b) / (e_ + 3)) ** 2 < 1 for a, b, c, e_ in info['pw']) or im[Y, X].max() < 14: continue
+            im[Y, X - 2] = CAL[3 if d % 11 > 3 else 2]; im[Y, X - 1:X + 2] = [CAL[0], CAL[1], CAL[0]]; im[Y, X + 2] = CAL[4 if d % 7 > 2 else 3]
+            if int(d) % 23 < 3: im[Y, X] = [40, 78, 96]
+    m_ = 1 - np.clip((262 - YY) / 90, 0, 1) * np.clip((36 - np.abs(XX - 555 - (n_ := (noise(rng, 9, 7) - .5) * 14))) / 12, 0, 1) * np.clip((YY - 96 + n_) / 40, 0, 1) * .82; m_ = np.where(YY < 262, m_, 1); im[:] = (im * np.floor(m_ * 9 + DITH)[..., None].clip(0, 9) / 9).astype(np.uint8)   # the way on goes off into the dark
     # the breach: broken boards, a frame the miners put up, and a cart that never went back
     for x, h in ((364, 26), (430, 34)): p.shade(x - 2, 446, 20, 5, .55); post(p, rng, x, 448 - h, 448, 8); sideface(p, x + 8, 448 - h, 448)   # what's left of the frame they put up
     plank(p, rng, 376, 436, 352, 446, 6); plank(p, rng, 420, 428, 446, 440, 6)
