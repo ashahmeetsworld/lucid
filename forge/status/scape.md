@@ -659,3 +659,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - DRAFT for him: the line of people with a gap, the memories they invent, the dog moment and the empty crate, three marks, names on a washing line, supper on the pier, the bed over the shed, the little one taking the gap, steering by his lamp, the leaflet round the egg (the one hint), the witch not stepping away, the held look back, the final boat picture.
 - Learned: carried things sit at chest height so faces show; a gathering is an open ring with space round the hero; never relight a sprite every frame. Changed: CALIBRATION, the round 9 brief.
 - Source: games/scape/demo/v0.43-src/. Next = round 9 (games/scape/build/BRIEF-R9-dungeon-keys.md).
+
+## 24 Dec 2026, 3:15pm AEDT · Story beats v0.18.2
+- New pages: the hanging one (the mine's boss, p47) and the thunderhead (the shrine's first mini-boss "for now", p60). Boss steps 3 and 4 (stops dead, bites the last sound) stay DRAFT: they came after his yes to the phase plan.
+- Episodes 4 to 21 now carry what the live build did where a page was open, all DRAFT. Two diverged copies of the source (rounds 2 and 3) are merged.
+- check_fresh passes for every Act 1 section, d2, d3 and enemies at 2026-12-23T17:06. Deck unchanged: it names no boss.
