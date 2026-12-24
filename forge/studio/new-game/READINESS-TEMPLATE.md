@@ -1,8 +1,8 @@
-# <GAME> · build readiness pack (the game's WINDOW onto the Studio Book store) · template v1.0 (24 Dec 2026)
+# <GAME> · build readiness pack (the game's WINDOW onto the Studio Book store) · template v1.1 (24 Dec 2026)
 Copy to forge/games/<game>/build/READINESS.md on day one. Every build run reads it FIRST. Update it; never restart it. Proven on Scape Act 1 (24 Dec 2026). Scape's filled copy: forge/games/scape/build/READINESS-4am.md.
 
 ## 1 · Read first, in order
-1. forge/SYNC.md, then forge/studio/TRANSFER.md, PLAYBOOK.md, QUALITY-GATES.md, FLAGS.md.
+1. forge/SYNC.md, then forge/house/README.md (the house method: hard rules card, worker start map, crew pass and gates, slideshow rules, science library, the knot; open the files your job needs), then forge/studio/TRANSFER.md, PLAYBOOK.md, CAPTURE.md, QUALITY-GATES.md, FLAGS.md.
 2. This pack, then CALIBRATION.md (reviewer log) and PROGRESS.md (resume record, NEXT line).
 3. Run check_fresh.py against the newest lock. It must pass before anything is built.
 

@@ -1,0 +1,19 @@
+{
+ "updated": "24 Dec 11:45pm Melbourne time",
+ "now": "Readiness pack written · waiting on his calls before the big build",
+ "now_steps": [],
+ "done": [
+  ["Toy: Assassin + Rushdown tuned, x-ray from each rig, FINISHED text", "0.2.9", ""],
+  ["Combo decay, breakout, smarter bots", "0.2.10", "QA 3.4/5"],
+  ["All nine fighters in (seven on basic kits)", "0.2.11", "QA 3.0/5"],
+  ["Readiness pack (the game's window)", "", ""]
+ ],
+ "next": [
+  "R0 · Housekeeping: stale sources current, masher / spacer / edge bots",
+  "R1 · Core rules: abyss-only deaths, health drain, frenzy from getting hit, 3-5 min rounds, readability",
+  "R2 · The seven from their guides, fluid animation (rocket rider last, a flight test)",
+  "R3 · Depth: timing over mashing, block and punish, bot brains, edge-guarding",
+  "R4 · Balance + full QA",
+  "Later · 6-12 arenas that are the world, then the campaign"
+ ]
+}

@@ -1,6 +1,6 @@
-# As built · every moment back in the game's own view (v0.51, 24 Dec 2026). Add to the next beats book.
+# As built · every moment back in the game's own view (LIVE as v0.52, 24 Dec 2026). Add to the next beats book.
 Locked and spoken lines are unchanged, word for word. How each moment now plays is a DRAFT for Ashah, all of it. Module: demo/v0.51-src/kv1.js (parts A shared, B ranch, C Kindlewick, D port and crossing) + the mine's plant.js.
-- **Ep 3, the wick.** The lamp sits on the chopping block and he trims it in two goes. The crooked cut makes the light lean, stutter and smoke; the flat one stands up and warms that end of the yard.
+- **Ep 3, the wick.** She waits on the open grass by the stepping stones, the lamp goes down between them, and he trims it in two goes. The crooked cut makes the light lean, stutter and smoke; the flat one stands up and warms that end of the yard.
 - **Ep 3, the night after.** He lifts the lamp to its hook, can't, and it goes down on the boards. It stays there, lit, low.
 - **Ep 14, the packed lamp.** Its glass is full of moths. Three pours into a growing heap, a bit more clear glass each time, then it lights and the swarm comes straight back.
 - **Ep 15, the noticeboard.** Four festival bills peeled off the real board, one press each, down to the old brown notice. Then a new bill goes over it.
@@ -12,10 +12,12 @@ Locked and spoken lines are unchanged, word for word. How each moment now plays 
 - **Ep 19, the hollow.** He wipes the glass in three goes and the light climbs the wall. Then somebody takes both her hands, held in the lamp's light.
 - **Ep 20, the sea.** The view drifts from the lid over the town and pier, between the rocks and out, till there's only sea. The sun comes down the water.
 - **Ep 20, the washing line.** The paper he reads comes up off the line towards him.
-- **Ep 20, the dog.** The old sailor's hand goes down to where the dog's head would be. Then so does his. Full crates make his arms drop; the next one floats up, empty.
-- **Ep 20, three marks (now played).** He takes the paper round to three people and each presses a mark on it. Saves partway.
+- **Ep 20, the dog.** The old sailor's hand goes down to where the dog's head would be. Then he crouches and his does too. Full crates make his arms drop; the next one floats up, empty.
+- **Ep 20, three marks (now played).** He takes the paper round to three people and each presses a mark on it. The paper is a small slip held between the two of them, never a page across the screen. Saves partway.
 - **Ep 20, supper (now played).** The bowls come round like the crates did. He passes three on. The last one, everybody's got one already.
 - **Ep 21, the leaflet.** Held up to his lamp, its picture goes up the sails: a small person, and a big black shape.
 - **Ep 21, the look back.** The shore goes off into the dark over the stern. Its lamps go in one by one; the one on the point doesn't. Walking is what ends it.
-- **Ep 21, the last picture.** The boat sails right across the view and out of it. What's left is that one lamp on the water.
+- **Ep 21, the last picture.** The boat sails right across the view and out of it. What's left is that one lamp on the water, off to one side.
 - **The mine, the Ranger.** The dark closes to just him, the knock comes over the drop as a ring, reaches him, his head comes up and a ring settles on him. By the boy, later, it only goes soft.
+- **Fixed on the way.** The morning after the festival the camera stayed stuck at the wall; it follows him again (it was in the live game before this round).
+- **Still weakest (reviewer).** The dog moment, the crowded supper, the Ranger's change in the mine.

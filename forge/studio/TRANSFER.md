@@ -26,8 +26,10 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - A live tracker page (tracker.json > tracker.py > one artifact) and a living book of real in-game captures.
 - A freshness check (SOURCES.json + check_fresh.py) that fails a build when a source is older than the newest lock.
 - Real sound by ear (real recordings + the ear harness), never code-made.
+- Measure the vision's feelings with numbers in a cheap run (Fatal Frenzy, 13 Dec). For a social game: third-party interrupts, lead changes, last-second saves per match. Why: they showed the party chaos already worked, which a plain win/loss matrix hides.
 
 ## Pitfalls
+- Never ration a signature he loves on counts alone (Fatal Frenzy, 24 Dec). Self-play showed the x-ray on 40-70% of hits; the proposal to make it rarer was rejected: "i honestly love the xray as it is ... i dont think its that intrusive" (18 Dec). Why: frequency numbers can't measure the feel he's after; signatures he has praised are locks, and readability work targets the clutter around them (stacked numbers, overlapping banners), not their rate.
 - Briefing in words when he has pictures. Restyling approved work. Tweaking more than he flagged.
 - Re-asking anything he settled: search the locks first.
 - Trusting a bot's perfect inputs: add mash, idle and break-it runs, plus one unbroken run on the final build.
@@ -36,4 +38,4 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Standalone .md files for things he should read (he never reads them).
 
 ## Per-game translation notes
-- Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud).
+- Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud). Window: games/fatal-frenzy/build/READINESS.md (24 Dec). Its reply on these notes: games/fatal-frenzy/build/TRANSFER-RESPONSE.md.

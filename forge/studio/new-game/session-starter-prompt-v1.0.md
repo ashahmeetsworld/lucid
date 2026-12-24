@@ -1,4 +1,4 @@
-# Lucid game project · session starter prompt · v1.0 (12 Dec 2026)
+# Lucid game project · session starter prompt · v1.1 (24 Dec 2026; v1.0 12 Dec 2026)
 
 Written by the Scape project for Fatal Frenzy, and usable by any Lucid game. Paste it as the first message of a new working session. Swap `<GAME>` and `<game>` for the game's name and folder.
 
@@ -11,8 +11,8 @@ Best fit for this session: the flagship model at high effort. It's a catch-up an
 We're picking <GAME> back up. Since we last worked, the Scape project learned a lot about how I like to work: what landed, and what burned my time and usage. All of it is now in the Lucid Studio Book on forge. Get fully in step with it before we touch the game.
 
 ## Step 1 · Read, in this order
-1. `git pull origin forge` on ashahmeetsworld/lucid. Read `forge/SYNC.md`.
-2. `forge/studio/PLAYBOOK.md` (v0.4 or later), `forge/studio/CAPTURE.md`, `forge/house/slideshow-rules.md`. Every **Always** entry is a rule from now on, without me asking.
+1. `git pull origin forge` on ashahmeetsworld/lucid. Read `forge/SYNC.md`, then `forge/house/README.md` (the house method; open the files your job needs).
+2. `forge/studio/TRANSFER.md`, `forge/studio/PLAYBOOK.md` (v0.4 or later), `forge/studio/CAPTURE.md`, `forge/studio/QUALITY-GATES.md`, `forge/house/slideshow-rules.md`, and your game's window `forge/games/<game>/build/READINESS.md` (no window yet? build it first from `forge/studio/new-game/READINESS-TEMPLATE.md`). Every **Always** entry is a rule from now on, without me asking.
 3. Your own game's files: `forge/status/<game>.md` (latest entry first), `forge/games/<game>/` (project.json and everything else there).
 4. This project's files, memory and earlier chats, so you know what's already been decided.
 

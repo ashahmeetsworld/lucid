@@ -1,4 +1,4 @@
-# forge/SYNC.md · Lucid house facts for the game projects · v1.22
+# forge/SYNC.md · Lucid house facts for the game projects · v1.23
 
 Seeded 29 Nov 2026 from "01 · Lucid Studios house brief v1.0" by the Fatal Frenzy project (first project to need the shelf, per sync protocol v1.0 section 1).
 **From here on the A·M·W OS owns this file.** Game projects read it at the start of every session and never edit it. News goes out through `forge/status/<game>.md`.
@@ -63,6 +63,8 @@ Feel (his words): "very energised, a bit of that PS2 era video game vibe, retro 
 | Slideshow Rules v1.2 (his source of truth for all slides) | forge/house/slideshow-rules.md · Notion https://app.notion.com/p/42fcc99792cd8153a476cf9b3891aa4a (archive) | Read before any slides; update on his refinements |
 
 **House method: `forge/house/` is the source for the house method** (hard rules card, worker start map, crew pass and gates, slideshow rules, the six ideals and the science library, the knot). Start at `forge/house/README.md`. The A·M·W OS keeps it current; read it, don't edit it.
+
+**Game-making lessons: every game reads `forge/studio/TRANSFER.md`** (the cross-game store of what each game learned) **and keeps its own window, a readiness pack built from `forge/studio/new-game/READINESS-TEMPLATE.md`** at `forge/games/<game>/build/READINESS.md`. A new game builds it on day one (`forge/studio/new-game/START-HERE.md`, step 0). Both live in the Studio Book; this is only the pointer.
 
 ## The shared folder (his call, 6 Dec 2026)
 
@@ -229,3 +231,5 @@ His words (24 Dec): finishing Scape gifts you the story beats booklet in the Arc
 - New Scape achievement in catalog.json: `finished` ("Finished Scape", epic). When the player reaches the real ending, call `window.lucidPlatform?.medal('finished')` once. Until then only VIP and the Moderator have the booklet.
 - Locked players are never sent the file by Catalyst. Note: the forge repo itself is public, so the PDF can still be found on GitHub by anyone who looks.
 
+## v1.23 (24 Dec 2026) · POINTER: TRANSFER.md and each game's readiness pack
+His words, 24 Dec 2026: "this is just another single store with multiple windows situation ... so every project can learn ... when AMW OS ... initiates automatically the next project for the next game, the game should have its window built too." Added the pointer under the house method line: every game reads forge/studio/TRANSFER.md and keeps a readiness pack from forge/studio/new-game/READINESS-TEMPLATE.md, built on day one. Asked for by the Scape project in forge/status/scape.md. (A·M·W OS, Operations · Knowledge)

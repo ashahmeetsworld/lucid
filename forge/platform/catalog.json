@@ -256,6 +256,13 @@
           "size": 30206814,
           "sha256": "18e7d362ab2bde5054a63054c82f37b9c62bfbbaf04d59ced412300a066152b1",
           "notes": "Act 1 demo v0.51: valley episodes 4 and 5 and the first haven's hill, pass 2. Reviewer finish 6, potential 8.5 (finish did not rise from pass 1's 6.5; last small fixes not re-scored)."
+        },
+        {
+          "version": "0.52",
+          "path": "forge/platform/builds/scape/0.52/index.html",
+          "size": 30363124,
+          "sha256": "9a5f85770ee2455229d9efe177586aab0f222d2ad8dc98046b5d838d1d80fc4f",
+          "notes": "Every close-up and full-screen picture is gone: all 22 moments now play inside the normal game view. Reviewer finish 7, potential 8.5 (last fixes not re-scored)."
         }
       ],
       "release": "upcoming",

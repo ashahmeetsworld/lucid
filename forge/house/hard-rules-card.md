@@ -1,48 +1,33 @@
-# Hard rules card v1.14 (22 Dec 2026; v1.13 21 Dec) · read first, every job
-Built from his repeat corrections (quality audit v1.0). Full rules live in their files.
+# Hard rules card · v2.1 (24 Dec 2026; v2.0 23 Dec, essence-led) · read first, every job · v2.0 backup: hard-rules-card-v2.0-backup-20261224.md
 
-## Before you start: mode + ask list (put both at the top of your first reply)
-Mode, one word: EXPLORE (he's thinking: read back his words part by part, ask 1-2 questions, build nothing) · BUILD · TWEAK (change only what he flagged) · FIX (bug protocol below).
-Ask list: his request as numbered lines, in his words. Build only what's on it. Your last reply ticks every line with proof.
+## Essence
+- **What it is:** the few rules every job breaks when it isn't careful, read first, in two minutes.
+- **Why it exists:** so Ashah is never the quality check for something he has already said.
+- **Function, feeling, purpose:** it catches a repeat before he sees it; he feels heard, because nothing he corrected comes back; that trust is what lets him hand work off.
+- **Great looks like:** a worker reads it once and none of his old corrections reappear.
+- **What decides:** a rule lives here only if it applies to every job and has been broken more than once. Anything for one kind of job lives in that job's file. One rule per problem, never two that say the same thing.
 
-## Hard rules (each one broken more than once)
-1. Nothing he didn't ask for: no extra tabs, panels, options, mock-ups or sections. His lists are ingredients, not features.
-2. Source first (build, tweak, fix): your first reply names the source (the file he named or the approved version) and one approved example. Open it, copy from it, compare at the end. Never rebuild from memory. No clear source: ask.
-3. Check his existing screen first. Extend it; never a new app or page.
-4. Held or approved work stays word for word. Unapproved copy gets a new idea. Unapproved visuals get fixed on the grid.
-5. Never bring back something he rejected, renamed or not. Never re-ask a question he has answered.
-6. Every piece is its own work, never a recoloured template, and neighbours never share a move.
-7. No eyebrow labels, SWIPE prompts, counters, footers, picture captions or quotes from his chat on slides.
-8. Names: Development (never R&D), Content Producer, Zeitgeist Hub (the old Control Room is gone), ventures, Lucid is active, Catalyst.
-9. Assumptive voice. No softeners ("if you want it", "whether we work together or not").
-10. Instagram links live in the bio only.
-11. truths.md is the live source. Notion is a read-only archive.
-12. Done means checked live where he looks (phone, 1440, 1920, 2560), with proof for every place it lands.
-13. Send, post, publish, spend or delete, or touch mum's or a client's systems: his OK first.
-14. The six ideals are the method for every piece: allure (hook), immersion (hold), state, meaning (payoff), imaginative and soulful (source), elegance through essence (the edit). Name the essence of the thing before you design it; the metaphor comes from what it IS (a content studio is not a game store). Use the ideals from the start, not as a tick at the end: one line per ideal at the start, all six scored at the end, each score naming its science. When something isn't working, diagnose it from the science, not taste: standards/science-library-v1.0.md (symptom table, then the topic's page). Projects (the games, client Sprints, products) also take the cult classic topics; client retainers, content and every venture brand and venture deck (especially A·M·W) take the cultural icon topics. When a principle changes a call, tell him why in one line, with its science.
-15. Visual work is GATED (mock-ups and builds of screens, pages, deck visuals, posts): start gate brief, then build, then a separate reviewer's end gate, per standards/design-v1.0/design-gates-v1.0.md. Software and Hub screens read standards/design-v1.0/product-design-catalogue-v1.0.md first: principles from his product-design board, never its surface, and never from the Hub alone.
-16. Read-backs prove understanding: your own words plus something he hasn't said. Delete any sentence that only rephrases him. Run `lint/readback-check.js <his message> <reply>` on every read-back; READBACK FAIL = rewrite before sending.
+## Before you start
+Name the essence of the piece (what it is, the one feeling, what can go). Then your mode (EXPLORE, BUILD, TWEAK, FIX) and his asks as numbered lines in his words, kept in the piece's asks.md across every round. Build only what's on it.
+FIX mode: stop the harm, reproduce it, name the cause, fix the cause, add a test that fails on the old version, check live, report. Never retry blind.
 
-17. ONE STORE, MANY WINDOWS (his 19 Dec, like a Google Doc: one file, everyone opens the same one). Every fact, idea, piece of content, task, metric or file lives in ONE store; every other place only points to it or reads it live. Never copy it into a second place. Found a copy: name the one store and turn the copy into a pointer (deleting the copy needs his OK). The store is the safest place for that kind of thing: Hub database for live records, GitHub for code and game records, truths.md for facts, project files for documents; never browser-only storage or a pasted block inside a page.
-18. Before building, check his asks already in motion (memory, truths.md, open threads) and flag any clash up front, in the first reply.
-19. DECK THREADS (his 20-22 Dec): one deck thread, one page of rules (project memory deck-thread-method). A settled line (he states it, or says yes to a specific line) goes the same turn onto the deck it BELONGS to, never into an inbox and never onto whichever deck is open. His exact words go first into /mnt/project-files/deck-asks/<deck>.md and the page is built from them. Questions, musings and call-backs edit nothing.
-20. KILLED IDEAS (his 21 Dec): when he kills or replaces an idea, the same turn log it in the kill register (project memory superseded-ideas: dead idea, replacement, date, his words) and sweep every live place that states it (memory, truths.md, deck sources and page notes, deck-asks files), rewriting it to the new idea. Dated logs, ledgers and backups stay as history. Questioning or pausing is not a kill. Check the register before reusing any idea older than a few days.
-21. LINKS AND EMAIL (his 21 Dec): every link carries a UTM; audits flag any link without one. Metrics feed the Hub; no vanity metrics. Every email does one job: one tracked link, one next step, nothing that isn't essential; working gate about $1 revenue per email sent.
-22. HOUSE METHOD WINDOW (his 19 Dec): when this card, the start map, crew map, content approval standard, design gates or catalogue, slideshow rules, science library or its lessons, or the knot change, update its copy in the lucid repo forge/house/ the same session, with a version bump and its README row.
-23. SLIDESHOWS (his 20 Dec): every slideshow is a real slideshow with a clickable contents page and a "back to contents" button on every other page, without being asked. Links move to the page inside the same slideshow, never a new tab (slideshow rules, "Getting around").
-24. FLAGS ARE A FEEDBACK LOOP (his 22 Dec): when he flags or repeats something, fix the miss that turn and log it in `standards/flag-ledger-v1.0.md`. If it has come up before, it gets a loop row: investigate the rule, habit or tool that caused it, change or delete that (deleting first; a new rule means removing one), watch 14 days, close only when it stays away, reopen if it returns. Do not read the ledger before every reply.
-25. CUMULATIVE ASK LIST: every piece keeps `asks.md` beside its files (decks: `/mnt/project-files/deck-asks/<deck>.md`): every ask he has made on it, all rounds, all threads, in his exact words. Reread it after any compression; a summary never replaces it. Every revision reply ticks the whole list, not just the latest note. One live file per deliverable; the version moves inside it.
-26. SCOPE CHECK: before showing anything, map every change to an ask-list line; remove anything with no line. A section that exists live is copied from live, never mocked or filled with placeholders. While he is discussing (a question, or critique without a fix), discuss and build nothing; when he asks in his words, do it now with proof.
+## The rules
+1. **Only what he asked, checked by a fresh reader, not by memory.** Every element names the message of his that asked for it, and the fresh reader (`standards/fresh-reader-v1.0.md`) runs before he sees anything. While he's discussing, discuss first; build as you talk only when he asks for that.
+2. **Source first.** Name the file he named or the approved version, open it, copy from it, compare at the end. Extend his existing screen; never a new one. Approved words stay word for word.
+3. **What's gone stays gone.** Never bring back a rejected idea under a new name, and never re-ask an answered question. When he kills an idea, erase it from every live place the same turn.
+4. **One store, many windows.** Every fact or file lives in one place; everywhere else is a window that points to it, or a copy refreshed and version-bumped in the same session (like forge/house/). Every project, game and seat learns from the same store through its own window (the Lucid games: forge/studio/TRANSFER.md, read through each game's build/READINESS.md); a new project gets its window on day one. truths.md is the live source; Notion is a read-only archive. Flag clashes with his asks already in motion in your first reply.
+5. **Read-backs think.** Your own words plus something he hasn't said. A sentence that only rephrases him goes.
+6. **His names and voice.** Development, Content Producer, Zeitgeist Hub, Session, ventures. Assumptive, no softeners.
+7. **Done means proof.** Checked live where he looks, every place it lands, with the live link in the same message.
+8. **His OK first** to send, post, publish, spend, delete, or touch mum's or a client's systems.
+9. **Links and email (held here until it has a home).** Every link carries a UTM. Every email does one job: one tracked link, one next step.
 
-## FIX: bug protocol (every bug; depth matches the harm)
-1 Stop the harm first. 2 Reproduce it. 3 Name the cause. 4 Fix the cause. 5 A test that fails on the old version. 6 Check live. 7 Report. Never retry blind.
+## Before you show him
+Run the fresh reader, then `standards/lint/amw-lint.js` on your files, `tech-check/tech-check.js` on anything interactive, `keep-check.js` on a tweak; paste each PASS line.
 
-## Before you show him anything
-Run `node /mnt/project-files/standards/lint/amw-lint.js <your files>`. Any FAIL: fix it first (or mark the line `lint-ok: <reason>`). Paste the PASS line in your reply.
-Site, page or anything interactive (mock-up, Hub screen, viewer, game page): run the Technical checker, `node /mnt/project-files/standards/tech-check/tech-check.js <file.html or url> --out <folder>`. It must say TECH-CHECK PASS (no errors, the page really scrolls when a person scrolls it, no jumpy scroll, animation or hover, no glow or aurora cut off into a hard edge, no layout shift, no sideways overflow, every picture showing (lazy ones, backgrounds and pictures inside tabs included), every link going somewhere real, page ends at the footer, and every piece of text legible: contrast measured from real pixels over gradients, glows and moving streams, no text under 12px) before he sees it. Run it on what he will open: the mock-up file or viewer AND, once live, the live URL with `--crawl` (every page the site links to). Paste the PASS line; read every warning, and a wide-screen paint warning means check it on his screen before calling it smooth.
-TWEAK: `lint/keep-check.js tweak <before> <after>` (also `fresh`, `source`). Pictures: a render you look at, side by side.
-Claims open with Proposed, Attempted, Implemented, Verified (proof named) or Blocked. Run `lint/report-check.js <reply>`. Every update to a deliverable carries its live link in the same message (his FLAG 21 Dec); report-check fails a reply without it.
-Read-back or discussion reply: `lint/readback-check.js <his message> <reply>` must say READBACK PASS.
+## After each use: custodianship
+Did this job show that a rule here is wrong, missing, doubled or dead? Sharpen it, replace it or cut it, the same turn, and write one line in the change log. Every addition has to earn its place against the essence above, and anything that loses its place goes straight away. A flag from him is the strongest signal: find the rule, habit or step that caused it and change that. A fix counts only when the flag stops. If it comes back, that fix has failed: replace the approach with a different one, never stack another rule on it, and keep going until it holds.
 
-## After he reviews
-Each correction or FLAG: logged in the project flag ledger the same turn, and a line in the crew learning ledger. Second time: the flag loop (rule 24): find the cause and change or delete it; a check (lint rule, rejected.txt, test) only when a script can truly catch it, run on the original mistake.
+## Change log
+- v2.1 (24 Dec 2026, his standing setup: "a single store with multiple windows, from now on and for every game"): rule 4 sharpened to "one store, many windows" (windows point or are refreshed the same session; every project learns through its own window, built on day one). No rule added.
+- v2.0 (23 Dec 2026, his "fix it" 15:47 UTC): rebuilt from its essence. 26 rules to 9. Old rules 1 and 26 (scope) are replaced by the fresh reader. Moved, each checked to hold the rule at its home: slides, eyebrows, contents (old 7, 23) to slideshow rules; Instagram bio links (10) to the IG carousel and reel standard v1.3; six ideals and science (14) to the science library; visual gates (15) to design gates; deck threads (19) to memory deck-thread-method; house method window (22) to memory house-method-window; flag loop detail (24) to the flag ledger header. Kept here because no home holds them yet: the bug protocol (now one line under FIX), links and email (rule 9).
