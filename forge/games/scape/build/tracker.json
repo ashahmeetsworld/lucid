@@ -1,5 +1,5 @@
 {
- "updated": "25 Dec 3:20am AEDT",
+ "updated": "25 Dec 3:33am AEDT",
  "now": "Deadline build \u00b7 lift Act 1 towards 9 before you and your mum play at 12pm",
  "now_steps": [
   [
@@ -117,6 +117,16 @@
    "Dungeons: Smell's second mini-boss, the incense keeper; and the Ranger's moment in the mine: he hears the whole hollow, and at the end it answers",
    "v0.65",
    "keeper: place 8, fight 5.5, finish 6, potential 8; hollow mine: place 7.5, finish 6, potential 8 (new scale); fixes after both not re-scored"
+  ],
+  [
+   "Kindlewick eps 15, 16, 18, 19, potential round: houses wake as people get home, stars in the rain pools, the one house that keeps its light, the lamp handed back",
+   "v0.66",
+   "potential 8 to 8.5, finish 6 to 7 (stricter scale); ep 18 and last changes not reviewed"
+  ],
+  [
+   "Dungeons: The walk behind the witch's barrier: the gas rolls and closes behind her, robed stone pilgrims in the pool hold up bowls that flower as she passes",
+   "v0.67",
+   "place 7, finish 6, potential 8 (new scale) before its fixes, not re-scored"
   ]
  ],
  "next": [],
