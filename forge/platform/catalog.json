@@ -445,6 +445,13 @@
           "size": 38696873,
           "sha256": "14082408087f1bc2024d72f7814b697344445708102a8f87335cea8ff655ff23",
           "notes": "Cliff village: doors at a person's size, goats that live there (finish 7.5, potential 9)"
+        },
+        {
+          "version": "0.79",
+          "path": "forge/platform/builds/scape/0.79/index.html",
+          "size": 38712212,
+          "sha256": "76be6ef6067e6c0ec70482e9d8d84af00c85da0da22b9d88633c34af1b6b300a",
+          "notes": "Act 1 demo v0.79"
         }
       ],
       "release": "upcoming",
