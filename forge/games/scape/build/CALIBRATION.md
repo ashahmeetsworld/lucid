@@ -178,3 +178,10 @@ Reviewer questions learned (ask every time):
 - Valley lift 1 · v0.56 · camp 6.5 (potential 9), pond 7.5 (9), guard 7 (9), before the last fixes. WHY NOT HIGHER AT FIRST: the slip was five copies of one mound with cut joins and no source; the lamp beam was a flat wedge; the crack read as a branch. LESSONS: a big natural thing is ONE drawing with uneven height, never a repeated piece. Show where it came from. Real things have real sizes (a front door is taller than the boy). Paint light pixel by pixel with a ragged end, and let whoever stands in it cast a shadow. If a tall thing would hide the player, make it sink when they are behind it instead of drawing it short.
 
 - LESSON (25 Dec, v0.56 to v0.58): a pass that repaints ground colour can hit water, roads or another season without a single error. Before every ship that touches the ground, run demo/v0.53-valley-src/qa/chunks.js <live> <new> in spring and in autumn, and look at every square that changed where nothing was meant to.
+
+## Kindlewick lift (eps 14-19, 25 Dec)
+- Review 1: finish 6.8 / potential 9. Review 2 (rooms under town, field, gate, firefly only): 6.6 / 8.5, before its fixes.
+- WHY NOT 7+: floors drawn with the same upright brick as the wall make a room read as one flat sheet, however good the props are.
+- LESSON 1: floor = wider, paler, warmer slabs than the wall, rows growing towards the player, a dark line at the wall foot, a kerb with a face. One ground change lifted three rooms.
+- LESSON 2: when an act doesn't read, first move the people into open ground (bun cart, burnt hand). Redraw only after that.
+- LESSON 3: a round glow is not a tunnel. Openings need a thick inner side, courses that shrink, and something at the far end.
