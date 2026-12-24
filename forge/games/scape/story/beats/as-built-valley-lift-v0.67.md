@@ -1,4 +1,4 @@
-# As built · valley lift 2, v0.64 (25 Dec 2026)
+# As built · valley lift 2, v0.67 (25 Dec 2026)
 A POTENTIAL round on episodes 4 to 8. No story line, lock or save changed. Everything marked DRAFT is ours, for Ashah to judge.
 
 - Ep 4, the pond (DRAFT): when the crack comes through, the wishing coins on the pond floor slide into it one by one. One stops on the edge. The boy can catch it ("to catch it") and it goes into the tub with the fish.
