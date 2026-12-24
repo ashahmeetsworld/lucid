@@ -171,7 +171,7 @@ function wave8() { const Q = V51.back; if (!Q || Q.sail || P8.wave && P8.wave.t 
 { const p0 = pose8; pose8 = function (f) { return f.arm8 > .3 ? FKC8.up : p0(f); }; }
 // his arm, up, when the lamp is
 { const o0 = over21; over21 = function () { if (V51.back && CST51.who) CST51.who.forEach((f, i) => { if (f) f.arm8 = lampK51(i) > .3 ? up8(i) : 0; }); o0(); const k = P8.lift || 0; if (k > .15 && !hero.moving) { // sleeve from the shoulder up to the bottom of the lamp, his fist round the base of it
-    const d = hero.dir === 2 ? -1 : hero.dir === 1 ? -1 : 1, x0 = Math.round(hero.x + d * 4), y0 = Math.round(hero.y - 9), x1 = Math.round(hero.x + d * (d > 0 ? 11 : hero.dir === 2 ? 10 : 9)), y1 = Math.round((hero.dir === 3 && s21_() === 1 ? hero.y - 15 + (Xt8.lean || 0) * 7 : hero.y - 7) - 9 * k + 5), n = 7;
+    const d = hero.dir === 2 ? -1 : hero.dir === 1 ? -1 : 1, x0 = Math.round(hero.x + d * 4), y0 = Math.round(hero.y - 9), x1 = Math.round(hero.x + d * (d > 0 ? 11 : hero.dir === 2 ? 10 : 9)), y1 = Math.round((hero.dir === 3 && s21_() === 1 ? hero.y - 15 + (Xt8.lean || 0) * 7 : hero.y - 7) - (V51.back ? 17 : 9) * k + 5), n = 7;
     for (const [w, c] of [[5, '#241618'], [3, '#c8623a']]) for (let i = 0; i <= n; i++) { g.fillStyle = c; g.fillRect(Math.round(x0 + (x1 - x0) * i / n) - (w >> 1), Math.round(y0 + (y1 - y0) * i / n) - (w >> 1), w, w); }
     g.fillStyle = '#241618'; g.fillRect(x1 - 3, y1 - 2, 7, 5); g.fillStyle = '#edc196'; g.fillRect(x1 - 2, y1 - 1, 5, 3); } }; }
 // ---- the first look at it. The same water as the crossing, in the morning; the sun's road comes down it to meet him
@@ -184,7 +184,7 @@ const STK8 = [[5030, 3986, 2, 0], [5066, 3996, 2, 2], [5112, 3990, 2, 0], [5506,
 { const a0 = arrive8; arrive8 = function () { const p0 = runCut; a0(); if (cut) for (const st of cut.steps) if (st.at === 9.8) st.during = k => { X38.pan = [5304, 3910 + 204 * e51(k)]; }; }; }
 // the paper's never held over anybody's face: not at the end of the marks, not on the boat
 { const s0 = sheet51; sheet51 = function () { const S = V51.sh; if (S && S.x == null && port8()) { S.x = Math.round(hero.x) + 23; S.y = Math.round(hero.y) - 21; } return s0(); }; }
-{ const e0 = egg8; egg8 = function () { go6('hand8', [[428, 247]], 44, f => { f.face = -1; }); return e0(); }; }
+{ const e0 = egg8; egg8 = function () { go6('hand8', [[428, 247]], 44, f => { f.face = -1; }); send7('ranger', [[364, 258]], 44, 3); return e0(); }; }
 // boarding: whoever's above the gap holds the next crate out to where he was, and waits, until the little one takes it
 { const d0 = draw20; draw20 = function (items_, a, b, t, n) { d0(items_, a, b, t, n); if (!Xt8.line2) return; const f = X6t.crowd.filter(q => Math.abs(q.x - GAP8[0]) < 22 && q.y < GAP8[1] - 4).sort((p, q) => q.y - p.y)[0]; if (!f) return; const got = Math.hypot(F6.kid8.x - 5297, F6.kid8.y - 3611) < 4, y = got ? F6.kid8.y - 3 : f.y + 7 + Math.round(Math.sin(anim * 2.2)); items_.push({x: GAP8[0], y: got ? F6.kid8.y + .6 : f.y + 9, hw: 9, hh: 26, d: () => crateD8(GAP8[0], y)}); }; }
 // the headlands don't stop at a line: they break up into stacks, drawn over the end of the grass, and go on out for a bit
