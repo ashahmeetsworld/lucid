@@ -1,0 +1,6 @@
+// node walk.js file from to [leg ms]: real loop, long legs, one scene at a time
+const L=require('./perf-lib.js');(async()=>{const [,,f,a0,a1,leg='1800']=process.argv;const {b,p,E,errs}=await L.open(f);for(let i=+a0;i<=+a1;i++){await E(`localStorage.setItem(SAVE_KEY,JUMP27[${i}][2]);TITLE=true;0`);await p.waitForTimeout(150);await E('__slow.list().length=0;loadGame();slotClose();0');await p.waitForTimeout(3600);
+await p.evaluate(()=>{window.__g=[];let l=0;window.__go=true;const f=t=>{if(l)__g.push([t-l,__slot.ev('Math.round(hero.x)+","+Math.round(hero.y)+","+scene')]);l=t;if(__go)requestAnimationFrame(f)};requestAnimationFrame(f)});
+for(const k of ['ArrowRight','ArrowUp','ArrowLeft','ArrowDown','ArrowRight']){await p.keyboard.down('ShiftLeft');await p.keyboard.down(k);await p.waitForTimeout(+leg);await p.keyboard.up(k)}await p.keyboard.up('ShiftLeft');
+const g=await p.evaluate(()=>{__go=false;return __g}),a=g.map(x=>x[0]).sort((x,y)=>x-y),bad=g.filter(x=>x[0]>45).sort((x,y)=>y[0]-x[0]);console.log(i,(await E(`JUMP27[${i}][1]`)+'').slice(0,30).padEnd(30),'fps',(1000*a.length/a.reduce((x,y)=>x+y,0)).toFixed(0),'worst',a[a.length-1].toFixed(0),'over45:',bad.length,bad.slice(0,4).map(x=>x[0].toFixed(0)+'@'+x[1]).join(' '))}
+console.log('errs',errs.slice(0,4));await b.close()})()

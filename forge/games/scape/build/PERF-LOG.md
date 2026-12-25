@@ -75,10 +75,20 @@ perf-sweep.js (every screen of the map, who froze), perf-spikes.js (who froze), 
 - [live v0.99.18] F9 recorder, faster ground painting 2c (Act 1) · [live v0.99.19] LAG FIX G
 - [live v0.99.21] LAG FIX H: rain pools, big ground pictures unpacked while loading (root cause)
 - [live v0.99.24] LAG FIX I, no outdoor painting behind a dungeon · [live v0.99.25] LAG FIX J, the mine's dark (root cause). J must be welded again after any new mine page.
-- [open] the choir's biggest light: about 10 ms of dark a frame on this box
+- [live v0.99.38] LAG FIX L: the next light's ground painted ahead; Continue inside a haven under the dark hold; the painter follows the view in scenes (root cause)
+- [live v0.99.41] LAG FIX M: the choir's great light keeps its angles, 9.4 to 6.9 ms, same picture. Weld J then M again after any new mine page.
+- [closed] Kindlewick houses and the great animal: painted behind the title, all ready 1.4 s after it (checked on v0.99.35)
 4. v0.99.13 Continue hold (lag thread). Thought: prepare the save's ground on the title. Real: loading the save's story state (TURN38, C53, step39) wipes those pieces, so title prep was wasted in the valley. Fix: dark DOM hold up to 3 s after Continue while missing pieces paint at 45 ms/frame, then fade in. Worst 1717 -> 933 ms (rest = non-ground load work, hidden). Lesson: check what invalidates a cache before warming it.
 5. 2c palette (lag thread). v17Pal = 36% of painting: nine lookups + ~20 small arrays per pixel. Same maths, no throwaway arrays, single-biome fast path (9 equal ints / 9 is exact). Painting ~30% faster; pixel-identical vs old palette on 6 pieces.
 6. Haven edges (lag thread). The pass's single spikes (ep 1 haven 267-417, ep 4 383, ep 16 267 ms) were seamDraw: inside a haven the open map round its edge is drawn, and my pre-paint only ran when scene==='wild'. Fix: world pos = hero + SEAM[scene]. All three gone. Lesson: attribute each long frame (marker-calibrated profiler, /tmp/g/spikeprof.js idea: run a named busy-loop at a known performance.now() to align profile and frame clocks), don't guess from totals.
 
 ## Valley thread, 22 readings on v0.99.17 (25 Dec, one at a time)
 Script time per frame, middle value: ranch 5 ms, valley 7.6 to 10.1, camp at night 8.7 to 10.1, first haven 6.9 to 7.2, haven rooms 4.6 to 5, barn 6.1. Spirit wood 24.6 (colour pass, no graphics card here). Hitches traced with qa/hitch.js on v0.99.18: ep 4 square 200 ms (ground seen from inside the haven, SEAM fix waiting to ship) and 164 ms (post26Fix on the first outdoor draw, mid-walk after a save made inside a haven).
+
+## Round 13, lag guard (25 Dec, evening, v0.99.26 to v0.99.41)
+- New builds against v0.99.25, eps 1 to 21 walked. One new stutter: the lake trail's sunset. The ground's next colours were only asked for once the new light had begun, then finished in one go (7 frames of 50 to 80 ms).
+- Three causes, one place (the ground painter), all in weldL.py: it didn't look ahead in TIME (light), it only covered Continue OUTDOORS (first haven froze 583 + 550 ms), and it followed the BOY when a scene moved the view (ep 8's morning, 200 ms).
+- Lesson: anything prepared ahead has to look ahead along every axis that changes what's on screen: place, light and camera, and from every scene that shows it.
+- Lesson: measure the first six seconds after each start (perf-first.js), with the fade's darkness noted. Walk tests that wait for the load to settle miss exactly what a player meets on Continue.
+- Checked and clear: no per-frame pixel reads from the main picture (perf-reads.js, 17 scenes), so nothing here should stall a real graphics card in a way this box hides. Act 2 drafts (Taste, Touch, Thinking, city, Heart) hold 60.
+- The colour pass (ScapeGrade) also runs, faintly, at the mine's back door now; the spirit wood and there are the two slowest places on this box (52 and 36 to 54 fps) and should cost little on a real card.
