@@ -1,4 +1,4 @@
-/* Fatal Frenzy soundtrack player v1.0
+/* Fatal Frenzy soundtrack player v1.1 (v1.1: loops joined on load; sounds the same as v1.0)
    const m = FFMusic(audioCtx, destination, score, name => ArrayBuffer promise)
    await m.load('breaks'); m.play('breaks'); m.heat(0..1); m.frenzy(true); m.dip(3); m.stop()
    heat: how far gone the floor is. Under 1/3 whole, under 2/3 cracked, above that giving way.
@@ -20,8 +20,14 @@ function FFMusic(ctx, dest, score, fetchBuf) {
   const load = name => bufs[name] ? Promise.resolve(bufs[name]) : busy[name] = busy[name] || fetchAll(name).finally(() => { delete busy[name]; });
   const fetchAll = async name => {
     const want = [...Object.keys(score[name].stems), 'swell'], got = {};
-    await Promise.all(want.map(async k => { got[k] = await ctx.decodeAudioData(await fetchBuf(`${name}-${k}`)); }));
+    await Promise.all(want.map(async k => { got[k] = await ctx.decodeAudioData(await fetchBuf(`${name}-${k}`)); if (k !== 'swell') join(got[k], score[name], score[name].stems[k]); }));
     return bufs[name] = got;
+  };
+  // compression leaves the two sides of a join slightly different: melt the last 20 ms of the loop into the lead-in that
+  // sits just before its start, so the jump back carries straight on
+  const join = (b, sc, st) => {
+    const r = b.sampleRate, n = Math.round(.02 * r), a = Math.round(sc.pad * r), z = Math.round((sc.pad + st.bars * 4 * sc.beat) * r);
+    for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) { const w = i / n; d[z - n + i] = d[z - n + i] * (1 - w) + d[a - n + i] * w; } }
   };
   const free = name => { if (!cur || cur.name !== name) delete bufs[name]; };
 
