@@ -893,6 +893,13 @@
           "size": 43749289,
           "sha256": "59174a16b7d95fbb6c879d1594e865623a3d50f256c47ebf1d556a54a8640832",
           "notes": "Act 1 demo v0.99.43: morning sun on the port (put back on top of v0.99.42)"
+        },
+        {
+          "version": "0.99.44",
+          "path": "forge/platform/builds/scape/0.99.44/index.html",
+          "size": 43744062,
+          "sha256": "7d137d90d6ce7dbf302ca8e834a0ade805bea0fe72b32c3dd63767bdad392fa8",
+          "notes": "Act 1 demo v0.99.44: Kindlewick: street lanterns above heads, a clean cutaway house, the dome at the right angle"
         }
       ],
       "release": "upcoming",
