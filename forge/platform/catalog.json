@@ -1237,6 +1237,13 @@
           "size": 1192220,
           "sha256": "3fe44006b014b2008dbc0a996a1567f1716d7039a83e1d18ba216d0a4d043faf",
           "notes": "Effects back exactly as 0.2.11 and locked (his call). Easy bot fights, rocket rider out, bot tempers, shake WILD/SOFT/OFF."
+        },
+        {
+          "version": "0.2.40",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.40/index.html",
+          "size": 1198479,
+          "sha256": "c4a2ee3cfd5b3d391e6b5949d1634a4adf71dee7ea45c3e57158cd8fe2c46de0",
+          "notes": "Catalyst catch-up: smooth motion on fast screens, Normal bot recovers more, two draft rules off"
         }
       ]
     }
