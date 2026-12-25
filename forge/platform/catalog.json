@@ -1041,6 +1041,13 @@
           "size": 1184960,
           "sha256": "01a7f22f6b050df3b38fcea41287fb1f9ba3e2aeeb527c5c13c84679f2675ae6",
           "notes": "Normal balance: Grappler and Warden hit 10% harder (Normal 36-60% for all nine; Hard 38-57%)."
+        },
+        {
+          "version": "0.2.26",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.26/index.html",
+          "size": 1185358,
+          "sha256": "67b02c413369b40e9bff9f333a00b7ca553affd1d53a7ae6b71f77526ff6ac79",
+          "notes": "Weight in the dust: landing dust per fighter, heavy footfalls. Look only."
         }
       ]
     }
