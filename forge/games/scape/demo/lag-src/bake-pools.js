@@ -1,0 +1,3 @@
+const L=require('./perf-lib.js'),fs=require('fs');(async()=>{const {b,p,E}=await L.open('/tmp/w/g18.html');
+const r=await E(`(()=>{poolK('day','day',0);const L=['#5b4a30','#7d8a4a','#8fb7c8','#6f9db4','#4f7d98','#94a85a'].map(h=>parseInt(h.slice(1),16));const d=plC.day.getContext('2d').getImageData(0,0,320,132).data;let o='',last=null,n=0;const fl=()=>{if(last!==null)o+=(last<0?'x':last)+(n>1?n.toString(36)+'.':'.')};for(let i=0;i<320*132;i++){const k=d[i*4+3]?L.indexOf(d[i*4]<<16|d[i*4+1]<<8|d[i*4+2]):-1;if(d[i*4+3]&&k<0)throw 'bad';if(k!==last){fl();last=k;n=1}else n++}fl();return o})()`);
+fs.writeFileSync('/home/user/lucid/forge/games/scape/demo/lag-src/pool16.txt',r);console.log(r.length);await b.close()})()
