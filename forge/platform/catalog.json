@@ -1321,6 +1321,13 @@
           "size": 2657432,
           "sha256": "256b35f4b273824ca9d3e7e8a0757dc9fa6a6d4755431bb950628f341a38fdcf",
           "notes": "New match setup: fighters (Fault Line), arena (Skyline), then the intro"
+        },
+        {
+          "version": "0.2.53",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.53/index.html",
+          "size": 2657850,
+          "sha256": "f61d4a637c54f17d556c18f7a3528c2a27a1e913003974afff32d374ffa70059",
+          "notes": "Fix two loops: one yank per hook; no re-magnet for 4 s"
         }
       ]
     }
