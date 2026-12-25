@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.41';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.42';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -239,19 +239,28 @@ const LIVES=3, BROKEN_GRACE=90, MATCH_F=300*60, RESPAWN_F=120, SHIELD_F=90, BROK
 const CHARGE_FIRST=30*60, CHARGE_EVERY=40*60, CHARGE_GAIN=35;
 const MAIN={x0:-800,x1:800,depth:160};
 const PLATS_BASE=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-360,t:1}];
-/* v0.2.41 his 25 Dec 21:50 call: "A RISING FLOOR AND A TALL ARENA OF PLATFORMS!" The arena climbs to five tiers, and the abyss rises in three stages. Each stage glows 5 s ahead with a banner; the ground goes first, then the low platforms, so a long fight climbs and comes to a head. RULES.rise, a DRAFT, off until he agrees the arena logic (his 26 Dec 01:40: not discussed yet). It replaces the 0.2.37 draft where the ground broke away from the sides. */
-const PLATS_TALL=PLATS_BASE.concat([{x0:-560,x1:-300,y:-540},{x0:300,x1:560,y:-540},{x0:-130,x1:130,y:-720,t:1},{x0:-460,x1:-200,y:-900},{x0:200,x1:460,y:-900}]);
+/* DRAFT v0.2.42 the cracks climb (arena logic v1.1, central thread, 26 Dec; off until he agrees: RULES.rise, Settings row 9). The light stays far below; the city is a tower of three floors in play.
+   A floor goes whole > cracked and glowing (50) > giving way (100, flashes 5 s) > open. Only big slams crack it (a launch on a grounded fighter, a ground slam, landing hard), plus a slow creep on the lowest floor so hiding never works; ordinary hits don't.
+   Standing on a cracked floor fills frenzy. Fall in and the frenzy you held runs up the cracks into the lowest floor (capped). When a floor opens, a new one is built on top; the camera climbs, its size stays. */
 const PLATS=PLATS_BASE.slice();
-const RISE=[{at:75*60,y:300},{at:140*60,y:-250},{at:200*60,y:-430}],RISE_WARN=300,RISE_V=1.2;
+const TW_GAP=200,TW_W=520,TW_CRACK=50,TW_OPEN=100,TW_WARN=300,TW_CREEP=0.8/60,TW_CREEP_FROM=30*60,TW_FILL=3/60,TW_KO_CAP=30;
 function riseOn(S){return !!(RULES.rise&&S&&S.opts&&!S.opts.tutorial&&!S.opts.training);}
-function riseTo(S){let y=BLAST_DOWN;if(riseOn(S))for(const z of RISE)if(S.elapsed>=z.at)y=z.y;return y;}
-function riseNext(S){if(!riseOn(S))return null;for(const z of RISE)if(S.elapsed<z.at)return S.elapsed>=z.at-RISE_WARN?z:null;return null;}
-const abOf=S=>(S&&S.ab!=null)?S.ab:BLAST_DOWN;
-function floorGone(S){return abOf(S)<20;}
+function twNew(){return{v:1,fl:[{id:0,y:0,main:1,c:0,st:0,t:0},{id:1,y:-TW_GAP,c:0,st:0,t:0},{id:2,y:-2*TW_GAP,c:0,st:0,t:0}],nid:3};}
+const twLow=S=>Math.max(...S.tw.fl.map(f=>f.y)),twTop=S=>Math.min(...S.tw.fl.map(f=>f.y));
+const abOf=S=>(S&&S.tw&&!S.tw.fl.some(f=>f.main))?twLow(S)+420:BLAST_DOWN; // the light is far below the lowest floor
+function floorGone(S){return !!(S&&S.tw&&!S.tw.fl.some(f=>f.main));}
 function platLive(S,p){return p.y<abOf(S)-12;}
 function platBelow(S,x,y){return PLATS.some(p=>platLive(S,p)&&p.y>=y-2&&x>p.x0-6&&x<p.x1+6);}
-function homePlat(S,f){let h=null,bs=1e9;for(const p of PLATS){if(!platLive(S,p))continue;const sc=Math.abs((p.x0+p.x1)/2-f.x)+Math.abs(p.y-f.y)*0.8+(p.y<f.y-300?400:0);if(sc<bs){bs=sc;h=p;}}return h;}
-function setPlats(S){const k=riseOn(S)?1:0;if(PLATS._k===k)return;PLATS.length=0;for(const p of(k?PLATS_TALL:PLATS_BASE))PLATS.push(p);PLATS._k=k;}
+function homePlat(S,f){let h=null,bs=1e9;for(const p of PLATS){if(!platLive(S,p))continue;const cx=clamp(f.x,p.x0+60,p.x1-60),sc=Math.abs(cx-f.x)+Math.abs(p.y-f.y)*0.8+(p.y<f.y-300?400:0);if(sc<bs){bs=sc;h=p;}}return h;}
+function setPlats(S){const k=riseOn(S)&&S.tw?'t'+S.tw.v:'b';if(PLATS._k===k)return;PLATS.length=0;if(k==='b')for(const p of PLATS_BASE)PLATS.push(p);else for(const f of S.tw.fl)if(!f.main)PLATS.push({x0:-TW_W,x1:TW_W,y:f.y,t:1,fid:f.id});PLATS._k=k;}
+function twFloorOf(S,f){if(!S.tw||!f.ground)return null;if(f.plat===-1)return S.tw.fl.find(q=>q.main)||null;const p=PLATS[f.plat];return p&&p.fid!=null?S.tw.fl.find(q=>q.id===p.fid):null;}
+function twCrack(S,fl,n,why){if(!fl||fl.st===2||n<=0)return;const was=fl.c;fl.c=Math.min(TW_OPEN,fl.c+n);if(was<TW_CRACK&&fl.c>=TW_CRACK)ev(S,'floorcrack',{y:fl.y,why});if(fl.c>=TW_OPEN&&fl.st===0){fl.st=1;fl.t=TW_WARN;ev(S,'floorwarn',{y:fl.y});}}
+function twStep(S){const T=S.tw;
+  if(S.elapsed>=TW_CREEP_FROM){const lo=T.fl.reduce((a,b)=>a.y>b.y?a:b);twCrack(S,lo,TW_CREEP,'creep');}
+  for(const fl of T.fl){if(fl.st===1&&--fl.t<=0)fl.st=2;}
+  const open=T.fl.filter(f=>f.st===2);
+  for(const fl of open){T.fl=T.fl.filter(f=>f!==fl);const ny=twTop(S)-TW_GAP;T.fl.push({id:T.nid++,y:ny,c:0,st:0,t:0});T.v++;ev(S,'flooropen',{y:fl.y,main:fl.main?1:0});ev(S,'floorbuild',{y:ny});}
+  for(const f of S.F){if(f.out||f.respawn||f.fz>0)continue;const fl=twFloorOf(S,f);if(fl&&fl.c>=TW_CRACK)f.frenzy=Math.min(100,f.frenzy+TW_FILL);}}
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* DRAFT v0.2.37 the ground breaks away in three stages (RULES.shrink, off until he agrees): so a long fight has to come to a head. Each stage is shown first: the cracks over the doomed edge glow for 5 seconds, then it falls into the abyss. Platforms stay. Half-widths: 800 > 560 > 360 > one 200 island. */
 const SHRINK=[{at:120*60,w:560},{at:180*60,w:360},{at:240*60,w:200}],SHRINK_WARN=300;
@@ -307,7 +316,7 @@ function mkF(slot,kind,isBot,level,name){
 function botKindFor(p1,i){if(FT[p1]){const o=PLAY_SIM.filter(k=>k!==p1);return o.length?o[i%o.length]:p1;}return (i%2===0?(p1==='A'?'B':'A'):p1);}
 function newMatch(o){
   const S={v:VERSION,tick:0,elapsed:0,clock:MATCH_F,rs:(o.seed>>>0)||1,freeze:0,poster:null,ending:0,over:false,winner:-1,sd:false,
-    nextCharge:CHARGE_FIRST,charge:null,P:[],F:[],Z:[],G:[],H:[],lowG:0,dark:0,tide:null,close:null,raid:null,events:[],log:[],opts:JSON.parse(JSON.stringify(o)),mw:800,ab:BLAST_DOWN};MAIN.x0=-800;MAIN.x1=800;setPlats(S);
+    nextCharge:CHARGE_FIRST,charge:null,P:[],F:[],Z:[],G:[],H:[],lowG:0,dark:0,tide:null,close:null,raid:null,events:[],log:[],opts:JSON.parse(JSON.stringify(o)),mw:800};MAIN.x0=-800;MAIN.x1=800;if(riseOn(S))S.tw=twNew();setPlats(S);
   let slot=0;
   for(let i=0;i<o.players;i++){const f=mkF(slot,i===0?o.p1:o.p2,false,null,(o.names&&o.names[i])||('P'+(i+1)));f.prev=(o.prev0&&o.prev0[i])|0;S.F.push(f);slot++;}
   for(let i=0;i<o.bots;i++){const k=(o.botKinds&&o.botKinds[i])||botKindFor(o.p1,i);S.F.push(mkF(slot,k,true,o.level,'BOT '+(i+1)));slot++;}
@@ -349,7 +358,7 @@ function step(S,ins){
   if(S.ending>0){if(--S.ending===0) S.over=true; return;}
   S.elapsed++;
   {const nz=shrinkNext(S);if(nz&&S.elapsed===nz.at-SHRINK_WARN)ev(S,'crackwarn',{w:nz.w});const w=mainW(S);if(w!==(S.mw||800)){ev(S,'breakaway',{from:S.mw||800,w});S.mw=w;MAIN.x0=-w;MAIN.x1=w;}}
-  if(riseOn(S)){const nz=riseNext(S);if(nz&&S.elapsed===nz.at-RISE_WARN)ev(S,'risewarn',{y:nz.y,last:nz===RISE[RISE.length-1]?1:0});const to=riseTo(S);if(S.ab>to){if(!S.rising){S.rising=1;ev(S,'rise',{y:to});}S.ab=Math.max(to,S.ab-RISE_V);if(S.ab===to){S.rising=0;ev(S,'risen',{y:to});}}}
+  if(S.tw){twStep(S);setPlats(S);}
   if(!S.sd&&!S.opts.training&&--S.clock<=0){S.clock=0;bell(S);if(S.ending)return;}
   if(S.elapsed>=S.nextCharge){S.nextCharge+=CHARGE_EVERY;if(!S.charge){let cy=-70;if(floorGone(S)){const lp=PLATS.filter(p=>p.t&&platLive(S,p));cy=lp.length?lp[0].y-70:-70;}S.charge={x:0,y:cy};ev(S,'cspawn',{x:0,y:cy});}}
   for(const f of S.F) upd(S,f);
@@ -538,7 +547,7 @@ function spec9(S,f,m){
   if(m.whirl){const t=f.leash&&S.F[f.leash.t];if(t&&!t.out&&!t.respawn){f.whirl={t:t.slot,f:0,a0:Math.atan2(-(t.y-40-f.y),t.x-f.x),hm:0};t.st='stun';t.stun=m.whirl+6;t.mv=null;ev(S,'whirl',{s:f.slot,v:t.slot,x:f.x,y:f.y-60});}}
   if(m.magnet){for(const v of S.F){if(!v.mag||v.mag.by!==f.slot||v.out||v.respawn)continue;let to=null,bd=900;for(const r of S.F){if(r===f||r===v||r.out||r.respawn)continue;const d=Math.hypot(r.x-v.x,r.y-v.y);if(d<bd){bd=d;to=r;}}
       v.magT={to:to?to.slot:f.slot,home:to?0:1,t:to?50:36,by:f.slot};v.mag=null;v.st='stun';v.stun=Math.max(v.stun|0,40);v.mv=null;ev(S,'magnet',{s:f.slot,v:v.slot,x:v.x,y:v.y-60,home:to?0:1});}}
-  if(m.wave2){for(const d of[-1,1])S.P.push({o:f.slot,x:f.x+d*60,y:f.y-14,vx:d*10,vy:0,life:45,w:50,h:26,mv:'wave'});ev(S,'slam',{s:f.slot,x:f.x,y:f.y});}
+  if(m.wave2){if(S.tw)twCrack(S,twFloorOf(S,f),12,'slam');for(const d of[-1,1])S.P.push({o:f.slot,x:f.x+d*60,y:f.y-14,vx:d*10,vy:0,life:45,w:50,h:26,mv:'wave'});ev(S,'slam',{s:f.slot,x:f.x,y:f.y});}
   if(m.blink){const t=foeNear(S,f,m.blink);const ox=f.x,oy=f.y;
     if(t){f.x=t.x-t.face*(DIM[t.kind].w/2+26);f.y=t.y;f.face=t.face;}else f.x+=f.face*150;
     f.x=clamp(f.x,-BLAST_X+80,BLAST_X-80);ev(S,'blink',{s:f.slot,x:ox,y:oy,x2:f.x,y2:f.y});}
@@ -661,7 +670,7 @@ function physics(S,f,dir){
   }
   // v0.2.15 mantle: beside the stage at its lip, holding toward it, you climb up (no hanging). The Grappler's metal arm reaches from further down
   if(!f.ground&&!floorGone(S)&&f.st!=='stun'&&!f.broken&&f.y>-12&&f.y<(f.kind==='grap'?110:56)&&Math.abs(f.x)>MAIN.x1-10&&Math.abs(f.x)<MAIN.x1+hw+30&&(f.inp&(f.x<0?B.R:B.L))){f.y=0;f.vy=0;f.x=f.x<0?MAIN.x0+hw*0.6:MAIN.x1-hw*0.6;f.ground=true;f.plat=-1;if(f.st==='atk'){f.st='idle';f.mv=null;f.chain=0;}ev(S,'mantle',{s:f.slot,x:f.x,y:0});}
-  if(f.ground){if(!wasG){if(vy0>3)ev(S,'land',{s:f.slot,x:f.x,y:f.y,v:vy0});
+  if(f.ground){if(!wasG){if(vy0>3)ev(S,'land',{s:f.slot,x:f.x,y:f.y,v:vy0});if(S.tw&&vy0>12&&f.st==='stun')twCrack(S,twFloorOf(S,f),Math.min(15,(vy0-10)*2),'land'); // slammed into it, not an ordinary jump landing
       if(f.st==='adodge'||(f.st==='atk'&&(MOVES[f.mv].air||MOVES[f.mv].rise||MOVES[f.mv].rush))){f.st='idle';f.mv=null;f.chain=0;}}
     f.jumps=0;f.upUsed=false;f.sideUsed=false;f.adUsed=false;f.glide=0;f.gliding=0;}
   else if(wasG&&f.jumps===0) f.jumps=1;
@@ -762,6 +771,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   if(mv==='a_blade')a.thread={x:t.x+dir*-10,y:t.y-62,d:dir,l:45};
   if(a.kind==='ass'&&mv==='dair'&&!proj){a.vy=-15;a.jumps=1;a.upUsed=false;a.sideUsed=false;a.adUsed=false;ev(S,'pogo',{s:a.slot,x:a.x,y:a.y});}
   a.hits++;a.dmg+=dmg;
+  if(S.tw&&launch&&t.ground)twCrack(S,twFloorOf(S,t),8,'launch');
   ev(S,'hit',{s:a.slot,v:t.slot,m:m.cls,mv,x:hx,y:hy,d:dir,launch,broken:t.broken,fz:fr,dm:dmg,k:a.kind,c:t.cmb|0});
 }
 function ko(S,f){
@@ -770,12 +780,13 @@ function ko(S,f){
   f.lives--;f.falls++;
   if(f.lastHit>=0&&f.lastHit!==f.slot&&S.tick-f.lastHitF<300)S.F[f.lastHit].kos++;
   ev(S,'ko',{s:f.slot,x:clamp(f.x,-BLAST_X,BLAST_X),y:clamp(f.y,BLAST_UP,BLAST_DOWN),by:f.lastHit,ago:S.tick-f.lastHitF,mv:f.lastHitMv||'',br:f.broken?1:0});
+  if(S.tw){const lo=S.tw.fl.reduce((a,b)=>a.y>b.y?a:b);twCrack(S,lo,Math.min(TW_KO_CAP,(f.fz>0?100:f.frenzy)*0.4),'fall');ev(S,'pitfeed',{s:f.slot,y:lo.y});f.frenzy=0;}
   if(f.fz>0){f.fz=0;f.frenzy=0;}
   Object.assign(f,{finT:0,thread:null,chill:0,stick:null,echoCD:0,tr:null,fuel:60,curse:0,float:0,hide:0,cage:0,echo:null,dcw:0,st:'idle',mv:null,vx:0,vy:0,broken:false,sdBroken:false,mark:null,blocking:false,blockF:0,hs:0,lastHit:-1,x:0,y:-3000,hitBy:[]});
   if(f.lives<=0){f.lives=0;f.out=true;}else f.respawn=RESPAWN_F;
 }
 function respawnAt(S,f){
-  let rx=SPAWN[f.slot],ry=-520;if(floorGone(S)){const lp=PLATS.filter(p=>platLive(S,p));if(lp.length){const lo=Math.max(...lp.map(p=>p.y)),tier=lp.filter(p=>p.y<=lo+1&&p.y>=lo-190);const p=tier[f.slot%tier.length]||lp[0];rx=(p.x0+p.x1)/2;ry=p.y-220;}}
+  let rx=SPAWN[f.slot],ry=-520;if(floorGone(S)){const lp=PLATS.filter(p=>platLive(S,p));if(lp.length){const lo=Math.max(...lp.map(p=>p.y)),tier=lp.filter(p=>p.y<=lo+1&&p.y>=lo-190);const p=tier[f.slot%tier.length]||lp[0];rx=clamp(SPAWN[f.slot],p.x0+60,p.x1-60);ry=p.y-220;}}
   Object.assign(f,{x:rx,y:ry,vx:0,vy:0,ground:false,jumps:1,hp:100,broken:false,shield:SHIELD_F,st:'idle',upUsed:false,sideUsed:false,adUsed:false,dF:0,dodgeCD:0,conn:0,face:rx<0?1:-1,q:0});
   if(S.sd){f.hp=0;f.broken=true;f.sdBroken=true;}
   ev(S,'respawn',{s:f.slot,x:f.x,y:f.y});
@@ -888,6 +899,7 @@ function botThink(S,f){
       if((rec||tg.st==='stun'||S.tick-(f.blkT||-99)<10)&&tg.st!=='atk'||rec){if(f.face!==Math.sign(tdx))return faceT;b.hold=0;b.combo=2;return B.LIGHT;}
       if(rnd(S)<P.block+0.2){b.hold=blkTo(f,tdx);b.t=Math.max(b.t,5);return b.hold;}}}
   if(RULES.ghosts&&f.ground){const z=S.Z.find(z=>z.k==='erupt'&&z.arm>0&&z.arm<34&&Math.abs(z.x-f.x)<80);if(z&&rnd(S)<P.block+0.2){b.hold=(f.x>=z.x?B.R:B.L);b.t=Math.max(b.t,8);return b.hold;}} // a crack glowing under you: step off it
+  if(S.tw&&f.ground){const fl=twFloorOf(S,f);if(fl&&fl.st===1&&rnd(S)<P.escape+0.3){b.hold=0;b.t=Math.max(b.t,8);return B.JUMP;}} // v0.2.42 the floor under you is giving way: go up
   // defend
   if((tg.st==='atk'||(S.tick-(TUNE.anticE?(tg.lastAtkE||-99):(tg.lastAtkF||-99))<TUNE.antic&&P.block>=0.5))&&Math.abs(tdx)<150&&Math.abs(tdy)<100&&f.ground&&f.st==='idle'&&rnd(S)<P.block){ // v0.2.16 Hard bots read pressure: someone swinging nonstop gets blocked before the next swing
     b.hold=blkTo(f,tdx);b.t=Math.max(b.t,10);return b.hold;}
@@ -1350,9 +1362,11 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'drag':fx.beam(e.x,e.y,e.x+d*320,e.y+60,FT.anch.col,{w:14,ribbon:true,l:20});fx.kick(8,18);break;
     case 'magnet':fx.ring(e.x,e.y,FT.grap.col,e.home===2?36:60);if(e.home!==2)fx.prism(e.x,e.y,90,{n:10,l:18});fx.kick(5,12);break;
     case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
-    case 'risewarn':fx.kick(4,12);fx.banner={s:e.last?'THE ABYSS RISES · LAST TIME':'THE ABYSS RISES',c:'#9be8ff',t:110,m:110};break;
-    case 'rise':fx.kick(8,40);fx.flash(1,0);break;
-    case 'risen':for(let i=0;i<7;i++){const x=-900+i*300;fx.prism(x,e.y-10,60,{n:8,l:16});fx.ring(x,e.y-6,'#9be8ff',40);}fx.kick(6,16);break;
+    case 'floorcrack':for(let i=0;i<5;i++)fx.dust(-600+i*300,e.y,2,1);fx.kick(3,8);break;
+    case 'floorwarn':fx.kick(5,14);fx.banner={s:'THE FLOOR IS GIVING WAY',c:'#9be8ff',t:110,m:110};break;
+    case 'flooropen':for(let i=0;i<7;i++){const x=-900+i*300;fx.prism(x,e.y,90,{n:10,l:20});fx.dust(x,e.y,3,2);}fx.kick(10,22);fx.flash(2,0);fx.banner={s:'THE FLOOR OPENS',c:'#9be8ff',t:110,m:110};break;
+    case 'floorbuild':for(let i=0;i<5;i++)fx.ring(-560+i*280,e.y-6,'#9be8ff',40);break;
+    case 'pitfeed':fx.prism(0,e.y,120,{n:12,l:24});break;
     case 'crackwarn':fx.kick(4,12);fx.banner={s:e.w<=200?'THE LAST EDGES CRACK':'THE EDGES ARE CRACKING',c:'#9be8ff',t:110,m:110};break;
     case 'breakaway':for(const sd of[-1,1]){const x=sd*(e.w+e.from)/2;fx.prism(x,-20,120,{n:14,l:22});for(let i=0;i<6;i++)fx.dust(sd*(e.w+(e.from-e.w)*i/5),0,3,2);fx.ring(sd*e.w,-6,'#9be8ff',60);}fx.kick(10,22);fx.flash(2,0);fx.banner={s:e.w<=200?'ONE ISLAND LEFT':'THE GROUND GIVES WAY',c:'#9be8ff',t:110,m:110};break;
     case 'boom':fx.flame(e.x,e.y,70,0,CREAM,nc,{n:14,l:16});fx.prism(e.x,e.y-20,80,{n:10,l:16});break;
@@ -1399,7 +1413,7 @@ function camUpdate(){
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,n=0;
   for(const f of S.F){if(f.out||f.respawn)continue;n++;x0=Math.min(x0,f.x);x1=Math.max(x1,f.x);y0=Math.min(y0,f.y-100);y1=Math.max(y1,f.y);}
   let tx=0,ty=-150,tw=2000;
-  if(n){tx=clamp((x0+x1)/2,-700,700);ty=clamp((y0+y1)/2,PLATS.length>3?-820:-450,Math.min(60,abOf(S)-200));
+  if(n){tx=clamp((x0+x1)/2,-700,700);ty=S.tw?clamp((y0+y1)/2,twTop(S)-200,twLow(S)-40):clamp((y0+y1)/2,-450,60);
     const asp=ch/cw;tw=clamp(Math.max(x1-x0+700,(y1-y0+520)/asp),1100,2000);}
   let lr=0.1;if(fx.slowT>0&&fx.finZ&&fx.finP){tx=fx.finP[0];ty=fx.finP[1]-40;tw=680;lr=0.2;}
   cam.x+=(tx-cam.x)*lr;cam.y+=(ty-cam.y)*lr;cam.w+=(tw-cam.w)*(lr*0.8);
@@ -1527,9 +1541,19 @@ const AR=(()=>{
       {const gl=ctx.createRadialGradient(0,0,20,0,0,760);gl.addColorStop(0,'rgba('+gc+',0.5)');gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(-800,-2,1600,10);
        const g2=ctx.createRadialGradient(0,8,10,0,8,520);g2.addColorStop(0,'rgba('+gc+',0.14)');g2.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g2;ctx.fillRect(-800,8,1600,60);}
       ctx.globalCompositeOperation='source-over';},
-    plats(){const gc=A.gcNow||[110,190,255];PLATS.forEach((p,i)=>{const P=p.t?A.platT:A.plat;ctx.drawImage(P.c,p.x0,p.y-P.top*PX,P.c.width*PX,P.c.height*PX);
+    plats(){const gc=A.gcNow||[110,190,255];PLATS.forEach((p,i)=>{const P=p.t?A.platT:A.plat,tw=P.c.width*PX;if(p.x1-p.x0>tw+4){for(let x=p.x0;x<p.x1-2;x+=tw-2)ctx.drawImage(P.c,Math.min(x,p.x1-tw),p.y-P.top*PX,tw,P.c.height*PX);}else ctx.drawImage(P.c,p.x0,p.y-P.top*PX,tw,P.c.height*PX);
       ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+gc+',0.18)';ctx.fillRect(p.x0+12,p.y+28,p.x1-p.x0-24,3);ctx.globalCompositeOperation='source-over';});},
     /* v0.2.41 the rising abyss: the psychic glow itself, a wavering bright surface over deep violet; the band it will take next glows 5 s ahead */
+    tower(S){const T=S.tw,gc=A.gcNow||[110,190,255],t=S.tick,ys=T.fl.map(f=>f.y),top=Math.min(...ys),low=Math.max(...ys),gone=floorGone(S),lo=T.fl.reduce((a,b)=>a.y>b.y?a:b),kl=lo.c/TW_OPEN;
+      ctx.fillStyle='#0a0d18';for(const x of[-TW_W+24,TW_W-56])ctx.fillRect(x,top,32,low-top+(gone?420:160)); // the building's columns
+      ctx.save();ctx.globalCompositeOperation='lighter';
+      if(kl>0){ctx.strokeStyle='#bff4ff';ctx.lineWidth=2+2*kl;ctx.globalAlpha=0.25+0.6*kl;ctx.beginPath();for(const x of[-TW_W+40,TW_W-40]){const y0=low+(gone?420:160);let yy=y0;ctx.moveTo(x,yy);const end=y0-(y0-low)*Math.min(1,kl*1.6);while(yy>end){yy-=18;ctx.lineTo(x+((yy/18|0)%2?8:-8),yy);}}ctx.stroke();} // the cracks climb the columns toward the lowest floor
+      for(const fl of T.fl){const w=fl.main?800:TW_W,k=fl.c/TW_OPEN;if(k<=0)continue;const warn=fl.st===1,bl=warn?((t>>2)&1?1:0.45):1;
+        if(fl.c>=TW_CRACK){ctx.globalAlpha=(0.12+0.25*k)*bl;ctx.fillStyle='rgb('+gc+')';ctx.fillRect(-w,fl.y-10,2*w,28);}
+        ctx.strokeStyle='#bff4ff';ctx.lineWidth=2+3*k;ctx.globalAlpha=(0.35+0.6*k)*bl;ctx.beginPath();const n=Math.ceil(14*k);
+        for(let i=0;i<n;i++){const x=-w+40+((i*397+fl.id*131)%1000)/1000*(2*w-80);ctx.moveTo(x,fl.y-3);for(let j=1;j<=4;j++)ctx.lineTo(x+((j%2)?9:-7)*(1+k),fl.y-3+j*5*(0.6+k));}ctx.stroke();
+        if(warn){ctx.globalAlpha=0.7*bl;ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.setLineDash([16,10]);ctx.lineDashOffset=-t*2;ctx.beginPath();ctx.moveTo(-w,fl.y-8);ctx.lineTo(w,fl.y-8);ctx.stroke();ctx.setLineDash([]);}}
+      ctx.restore();if(gone)this.pit(abOf(S),t,null,0);},
     pit(ay,tick,wy,k){const gc=A.gcNow||[110,190,255],X0=-BLAST_X-500,X1=BLAST_X+500;
       if(wy!=null){const bl=(tick>>(k>0.7?1:2))&1?1:0.6,bot=Math.min(ay,BLAST_DOWN);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(0.1+0.25*k)*bl;ctx.fillStyle='#6a3cff';ctx.fillRect(X0,wy,X1-X0,Math.max(0,bot-wy));
         ctx.globalAlpha=(0.5+0.5*k)*bl;ctx.strokeStyle='#9be8ff';ctx.lineWidth=3+k*4;ctx.setLineDash([18,12]);ctx.lineDashOffset=-tick*2;ctx.beginPath();ctx.moveTo(X0,wy);ctx.lineTo(X1,wy);ctx.stroke();ctx.setLineDash([]);ctx.restore();}
@@ -1555,8 +1579,8 @@ function drawWorld(sil){
     worldXf();AR.back(fx.heat,fx.rt||0);
     AR.rainBack(fx.rt||0);worldXf();
     if(fx.heat>0.15){screenXf();ctx.fillStyle='rgba(120,10,24,'+(0.2*Math.max(0,fx.heat-0.15))+')';ctx.fillRect(0,0,cw,ch);worldXf();}
-    AR.floor();
-    if(fzF.length){const f=fzF[(S.tick>>3)%fzF.length],top=COLS[f.slot];
+    if(!floorGone(S))AR.floor();
+    if(fzF.length&&!floorGone(S)){const f=fzF[(S.tick>>3)%fzF.length],top=COLS[f.slot];
       ctx.globalAlpha=0.22+0.1*Math.sin(S.tick*0.5);ctx.fillStyle=top;
       for(let i=0;i<20;i++){const x=MAIN.x0+i*80,hh=30+((S.tick*7+i*53)%50);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+40,-hh);ctx.lineTo(x+80,0);ctx.fill();}
       ctx.globalAlpha=1;ctx.fillRect(MAIN.x0,-2,MAIN.x1-MAIN.x0,6);}
@@ -1566,7 +1590,7 @@ function drawWorld(sil){
         ctx.lineWidth=2;ctx.globalAlpha=(0.25+0.45*k)*bl;ctx.beginPath();for(let i=0;i<5;i++){const x=a+(b-a)*(i+0.5)/5;ctx.moveTo(x,-2);ctx.lineTo(x+((i%2)?14:-14),MAIN.depth*0.35);}ctx.stroke();}
       ctx.restore();}}
     AR.plats();
-    if(S&&riseOn(S)){const z=riseNext(S);AR.pit(abOf(S),S.tick,z?z.y:null,z?1-(z.at-S.elapsed)/RISE_WARN:0);}
+    if(S&&S.tw)AR.tower(S);
     ctx.strokeStyle='rgba(160,210,255,0.06)';ctx.lineWidth=2;ctx.setLineDash([12,14]);
     ctx.beginPath();ctx.moveTo(-BLAST_X,-900);ctx.lineTo(-BLAST_X,BLAST_DOWN);ctx.moveTo(BLAST_X,-900);ctx.lineTo(BLAST_X,BLAST_DOWN);ctx.stroke();ctx.setLineDash([]);
   }
@@ -2064,7 +2088,7 @@ function drawSelect(){
 function drawSettings(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);ctx.fillStyle=RED;ctx.fillRect(0,0,cw,8);const u=UIS();
   T('SETTINGS',cw*0.06,ch*0.16,Math.min(80*u,cw/12),CREAM,'left');
-  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['DRAFT · THE ABYSS RISES · TALL ARENA',RULES.rise?'ON':'OFF'],['DRAFT · RESULTS SHOW HOW YOU LOST',RULES.lossRep?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
+  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['DRAFT · THE CRACKS CLIMB · A TOWER OF FLOORS',RULES.rise?'ON':'OFF'],['DRAFT · RESULTS SHOW HOW YOU LOST',RULES.lossRep?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
   it.forEach(([l,v],i)=>{const y=ch*0.32+i*rh,on=i===setI;hitRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84,()=>{setI=i;},()=>setAct(i,true));if(on){ctx.fillStyle=RED;ctx.fillRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84);}
     T(l,cw*0.06,y,Math.min(30*u,rh*0.5),on?INK:CREAM,'left');if(v)T(v,cw*0.06+Math.min(860*u,cw*0.84),y,Math.min(22*u,rh*0.4),on?INK:'#aaa','right',false);});
   T('↑ ↓ or mouse choose · ← → Space or click change · Esc back',cw*0.06,ch-24,Math.min(13*u,cw/90),'#77777e','left',false);

@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~02:05 AEDT · Toy 0.2.42 (toy link only)
+- DRAFT, off: "the cracks climb" (his yes to the logic, 01:57). Three floors; slams and falls crack them; cracked floors feed frenzy; a floor opens and a new one is built on top. Settings row 9.
+- Catalyst stays on 0.2.41. Next: Hexer bolt spam fix, then the drafts behind switches.
+
 ## 26 Dec 2026 ~01:55 AEDT · Toy 0.2.41 (Catalyst + toy link)
 - Build run restarted (his 01:34 go). Catalyst first caught up to 0.2.40.
 - 0.2.41: Anchor's leash (Space hook, Space yank, E swing, Q drag over the edge), Grappler's magnet (Q after a throw), Hexer's bolt on Space (her jab on Q until he picks a new Q).
