@@ -1,0 +1,5 @@
+#### h
+S.adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',200); else await wait(300); if(fn) await fn(i);} return 'NO';};
+await S.jumpT('Ep 6 · Roots cut'); await E(`(()=>{const e=e37();delete S17().r3;e.done5=0;e.dawn=1;e.night=1;e.run=3;const o=E32();o.paid=0;S17().vouched=0;hour=6.4;hero.x=CAMP37.x+6;hero.y=CAMP37.y+26;snapCam();questSync();return 0})()`);
+await wait(1500); await shot('look1.jpg'); await wait(1200); await shot('look2.jpg'); await wait(2500); await shot('look3.jpg'); L(await st(), await E('JSON.stringify([ep5On(),e37().look53,!!P51.pan])'));
+await walk(1609,2896,{r:6,max:12000,until:'(()=>{const q=interactNear();return q&&q.label==="to look"})()'}); L(await st()); await press('Enter',250); for(let i=0;i<60&&!(await E('P51.pr&&P51.pr.k==="planks"'));i++){ if(await E('!!convo')) await press('Enter',200); else await wait(250);} for(let i=0;i<8;i++){ await shot('pl'+i+'.jpg'); await wait(650);} await S.adv('e37().done5&&!cut&&!convo',40); await wait(800); await shot('plend.jpg'); L(await st(), errs);
