@@ -68,3 +68,4 @@ Newest on top. `date · project · version · what changed`
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: a fixed-step game stutters on fast screens unless it draws between steps (how to measure it headless).
 - 2026-12-26 · Fatal Frenzy · TRANSFER.md: music that follows the fight (loops on a circle, bar-line swaps, the change-your-mind test).
 - 2026-12-26 · Fatal Frenzy · TRANSFER.md: test players must see what a person sees; report numbers from shipped defaults only, checked automatically.
+- 2026-12-26 · Fatal Frenzy · TRANSFER.md: measure "no two moves alike" by lining up every input slot across the cast, not by move lists.

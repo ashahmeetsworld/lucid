@@ -23,8 +23,11 @@ His direction (26 Dec 03:21): the moves on the nine-sets page go in; keep feel-t
 | 0.2.70 | Fix: "way home" shipped with only three of its four pieces in 0.2.67 to 0.2.69 (our mistake). New check of every shipped default |
 | 0.2.71 | Draft (off): a gentler Normal |
 | 0.2.72 | Test hook only: the player scripts can see the arena. Same fight as 0.2.71 |
+| 0.2.73 | No two fighters share a move any more: each has their own air attacks (seven of eight shared one set), six get their own up E launcher, and five E moves were reshaped. Full audit: qa/strings-audit-0.2.73/report.md |
 
-## Tests on the last build (0.2.72; toy link = 0.2.72 + drawings v1.3)
+## Tests on the last build (0.2.73; toy link = 0.2.73 + drawings v1.3)
+On 0.2.73: rules 17, keys 28, mouse 21, routes 16, combos 26, tutorial 10, look 19/19, defaults 24 (one new line), wide playtest 0 page errors. Toy link: rules 17, look 19/19, defaults 24. The table below is 0.2.72, for the record.
+
 | test | Catalyst build | toy link |
 |---|---|---|
 | rules | 17/17 | 17/17 |
@@ -38,6 +41,7 @@ His direction (26 Dec 03:21): the moves on the nine-sets page go in; keep feel-t
 | wide playtest, 144 fights | 0 page errors | |
 
 ## What we found
+- **Strings audit (0.2.73)**: every string of all eight fighters measured for rhythm, reach, where it sends you and who moves first. The worst twins were in the air (seven fighters, one set of air attacks) and on up E (six fighters, one launcher). Fixed from each fighter's hands in the approved move sets, with no new effects. Balance afterwards, 560 Hard fights: every fighter within 7 points of 0.2.72 (Bouncer 63% top, Hexer 34% bottom, up from 29%). Still shared: air up Space and air up or down E.
 - **Balance** (280 bot fights, full clock): win rates from Bouncer 60% to Assassin 41%; one draw. After 0.2.64 Anchor won 38 of 70.
 - **How often a fight turns** (full clock): the longest quiet stretch is 38 to 61 s; the first big moment comes at 42 to 52 s. The frenzy draft brings it to 21 to 49 s. Your call.
 - **Easy was losing first-timers** (7 in 10), 80% of it by being knocked off at full health and never getting back: they came out of hit-stun already below the stage. "Way home" (Easy only, people only, our call for you to confirm): the bot holds its swings while you climb back; a wider ledge catch, an extra jump and an arrow with the key; past the edge hit-stun lets go sooner; the first knock of a life near full health stops at the edge. A first-timer Rushdown now wins 47 of 64 Easy one-on-ones in the hall (was 19), fights as busy as before.

@@ -205,3 +205,9 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **Give test players the same senses the computer opponents have.** Ours had no arena sense, but the bots did, so every fight was tilted toward the bots.
 - **Report numbers from the shipped defaults only, and check them automatically.** We turned a feature on by hand in every test while the shipped file had part of it off. A small check that opens the shipped file fresh and compares every setting with the notes would have caught it at once.
 - **Before you tune a level for fairness, find out what actually ends the lives.** More warning before a floor broke changed nothing, because the test player didn't know to climb. It needed either a rule change or a player who can see, never more time.
+
+## 26 Dec 2026 · Fatal Frenzy · Measure "no two moves alike" by the slots, not the lists
+- **Line up the same input across the whole cast.** We had compared move lists by name and by drawing, and checked the ground strings. Measuring every input on every character (when each hit lands, how far each side travels, where the rival ends up, who moves first) found that seven of eight shared one set of air attacks, and six shared one launcher. Different names hid identical moves.
+- **The slots nobody looks at are where defaults hide.** The air and the launcher had fallen back to the generic set, so nobody had ever designed them. List every input slot and mark which ones each character actually owns.
+- **Shape the new moves from the character's rhythm, not new art or effects.** Changing only timing, travel, push direction and hit count was enough to separate them, and it can't break the look.
+- **Re-run balance after making things distinct, and undo the one change that moves someone too far.** One character jumped 19 points from two moves; putting those two back kept everyone else's new identity and brought him within 7.
