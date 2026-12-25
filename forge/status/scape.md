@@ -798,3 +798,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - v0.99.17 to v0.99.22 since the last entry: faster ground painting, F9 slow-moment list, first moments after loading, haven edges, rain pools, Kindlewick's first look, cliff mist strip, and the off-screen speech box that held Ashah at the goat climb.
 - Checked on v0.99.18, .19, .21 and .22: New Game, four older saves, 65 jump points, open and close inside a copy of Catalyst. Numbers: `games/scape/build/PERF-LOG.md`.
 - NOT known: how it runs on Ashah's own PC. The F9 list answers that.
+
+## 25 Dec 2026, 7:01pm AEDT · v0.99.32 LIVE: glints all game, Shift is taught, supper can be eaten
+- Ashah: "I think the glints on things u needed to interact with like at the start should go all game so u just know when to go up to something for the plot"; "with the rooster it needs to actually teach it like a cutscene, and in the dungeon it prompts u with keycaps".
+- `demo/v0.83-src/ks9.js` + `ks5.js`, welded by `weld9.py`. Glints follow the story's own Enter spots, plus a list of people and places (`at88`). New story spots need their label in `PLOT88`, or a line in `at88`.
+- Checked: New Game to the end of the first dungeon with real keys; the dam fight to taking the lamp in the morning; supper to day 2; every jump point's glints in eps 14 to 21; 66 jump starts; four saves; frame times with and without in five places, no difference.
+- NOT checked: eps 6 to 13 glints by eye on this build (the spots were listed, not looked at).
