@@ -3,15 +3,15 @@
     ST:[[-690,3],[-505,1],[-318,0],[-118,2],[118,4],[312,3],[498,0],[688,1]],
     back(heat,tick){const hb=heatOf(heat),c=this.gcNow=mix([130,170,255],[255,90,90],hb),P=pools(tick,hb,this.C,'m');AR_GC(c);
       pf('splits_far',320,236,.86,.86);
-      pool(P,cam.x*.8-1500,(cam.y+150)*.8+150,3000,640,0.5);core(cam.x*.8,(cam.y+150)*.8+760,1250,c,0.9);
+      light(()=>{pool(P,cam.x*.8-1500,(cam.y+150)*.8+150,3000,640,0.5);core(cam.x*.8,(cam.y+150)*.8+760,1250,c,0.9);this.strings(tick,true);});
       {const h=1200,y0=(cam.y+150)*.12-600;for(const k of[-1,0,1]){const y=y0+k*h;put('splits_sideL',-790-1200,y);put('splits_sideR',790,y);const f=0.55+0.08*Math.sin(tick*0.04);glow('splits_sideL_g',-790-1200,y,f);glow('splits_sideR_g',790,y,f*0.95);}}
       this.strings(tick);},
     /* bulbs on wires between the towers, swaying; and the cables that carry the awnings and the sign */
-    strings(t){const g=S&&S.gapR||0,L=[[-800,-330,800,-300,150,[255,190,110],26],[-800,-560,800,-600,190,[255,110,180],30],[-800,-820,800,-760,170,[90,225,215],30]];
-      ctx.fillStyle='#46389a';for(const[x,y]of[[-512,-190],[-268,-190],[268,-190],[512,-190],[-116,-360],[116,-360]])ctx.fillRect(snap(x-2),y-1400,4,1396);
-      for(const[x0,y0,x1,y1,sag,c,n]of L){const w=Math.sin(t*0.013+y0)*10;for(let i=0;i<=n*4;i++){const u=i/(n*4),x=x0+(x1-x0)*u,y=y0+(y1-y0)*u+4*sag*u*(1-u)+w*u*(1-u)*2;ctx.fillStyle='#120a26';ctx.fillRect(snap(x),snap(y),15,PX);
+    strings(t,soft){const g=S&&S.gapR||0,L=[[-800,-330,800,-300,150,[255,190,110],26],[-800,-560,800,-600,190,[255,110,180],30],[-800,-820,800,-760,170,[90,225,215],30]];
+      if(!soft)ctx.fillStyle='#46389a';if(!soft)for(const[x,y]of[[-512,-190],[-268,-190],[268,-190],[512,-190],[-116,-360],[116,-360]])ctx.fillRect(snap(x-2),y-1400,4,1396);
+      for(const[x0,y0,x1,y1,sag,c,n]of L){const w=Math.sin(t*0.013+y0)*10;if(!soft)for(let i=0;i<=n*4;i++){const u=i/(n*4),x=x0+(x1-x0)*u,y=y0+(y1-y0)*u+4*sag*u*(1-u)+w*u*(1-u)*2;ctx.fillStyle='#120a26';ctx.fillRect(snap(x),snap(y),15,PX);
           if(i%4===2){const b=0.75+0.25*Math.sin(t*0.05+i*1.7);ctx.fillStyle='rgb('+mix([30,16,40],c,0.75*b)+')';ctx.fillRect(snap(x),snap(y+4),8,8);}}
-        ctx.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const u=(i+0.5)/5,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u+4*sag*u*(1-u);const gr=ctx.createRadialGradient(x,y,0,x,y,190);gr.addColorStop(0,'rgba('+c+',0.1)');gr.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=gr;ctx.fillRect(x-190,y-190,380,380);}ctx.globalCompositeOperation='source-over';}},
+        if(soft){T.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const u=(i+0.5)/5,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u+4*sag*u*(1-u);const gr=T.createRadialGradient(x,y,0,x,y,190);gr.addColorStop(0,'rgba('+c+',0.1)');gr.addColorStop(1,'rgba('+c+',0)');T.fillStyle=gr;T.fillRect(x-190,y-190,380,380);}}}},
     rainBack(){},rainFront(){edges();},floor(){},tower(){},pit(){},
     /* clip to one side of a torn edge. sd -1 = the street left of x, 1 = right of x */
     side(x,sd,far){const J=META.splits.jag,y0=-32;ctx.beginPath();ctx.moveTo(far,y0);ctx.lineTo(x,y0);let y=0;ctx.lineTo(x,0);for(let j=0;j<J.length;j++){const q=x-sd*J[(sd>0?j:(j*7+3)%J.length)]*PX*(j<2?0:1);ctx.lineTo(q,y);y+=PX;ctx.lineTo(q,y);}ctx.lineTo(far,y);ctx.closePath();},
