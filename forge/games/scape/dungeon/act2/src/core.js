@@ -18,8 +18,9 @@ const SPR = {};
 function loadAll(done) {
   const all = {...ASSETS}; for (const k in A2ART) all['m:' + k] = A2ART[k];
   const ks = Object.keys(all); let n = ks.length;
-  for (const k of ks) { const im = new Image(); im.onload = () => { IMG[k] = im; if (--n === 0) { tintCrew(); for (const q of ks) if (q.startsWith('m:')) SPR[q.slice(2)] = sprOf(IMG[q]); IMG.strikerW = whiteSheet(IMG.striker); IMG.menderW = whiteSheet(IMG.mender); done(); } }; im.src = all[k]; }
+  for (const k of ks) { const im = new Image(); im.onload = () => { IMG[k] = im; if (--n === 0) { tintCrew(); for (const q of ks) if (q.startsWith('m:')) SPR[q.slice(2)] = sprOf(IMG[q]); IMG.strikerW = hurtSheet(IMG.striker); IMG.menderW = hurtSheet(IMG.mender); done(); } }; im.src = all[k]; }
 }
+function hurtSheet(im) { const c = cvs(im.width, im.height), x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(255,120,150,.62)'; x.fillRect(0, 0, c.width, c.height); return c; }   // hurt = a pink wash, so the figure still reads
 function sprOf(im) { const flip = c => { const o = cvs(c.width, c.height), x = o.getContext('2d'); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(c, 0, 0); return o; };
   const w = whiteSheet(im); return {n: im, f: flip(im), w, wf: flip(w), W: im.width, H: im.height}; }
 
@@ -161,7 +162,7 @@ function dark(col, Ls) { const cx = Math.floor(CAM.x) - 4, cy = Math.floor(CAM.y
 // ---- drawing ------------------------------------------------------------------------------------------------------------------------
 function camStep(dt) { const R = A2.R, U = units[lead], b = R.box, c = A2.cam || [U.x, U.y - 14], f = (lo, hi, v, n) => hi - lo <= n ? (lo + hi - n) / 2 : clamp(v - n / 2, lo, hi - n), tx = f(b[0], b[2], c[0], VW), ty = f(b[1], b[3], c[1], VH);
   if (CAM.snap) { CAM.x = tx; CAM.y = ty; CAM.snap = false; } else { const k = Math.min(1, dt * A2.camK); CAM.x += (tx - CAM.x) * k; CAM.y += (ty - CAM.y) * k; } }
-function eSpr(s, name, fr, dy = 0, al = 1) { const S = SPR[name + '-' + fr]; if (!S) return; const flip = s.face > 0 !== !!s.D.right, x = Math.round(s.x - S.W / 2), y = Math.round(s.y - S.H + 2 - s.z + dy); g.globalAlpha = al * (s.state === 'calm' ? Math.max(0, 1 - s.fade * 2) : 1); g.drawImage(flip ? S.f : S.n, x, y); if (s.flash > 0 || s.state === 'calm' && s.fade < .08) g.drawImage(flip ? S.wf : S.w, x, y); else if (s.dflash > 0) { g.globalAlpha *= .35; g.drawImage(flip ? S.wf : S.w, x, y); } g.globalAlpha = 1; }
+function eSpr(s, name, fr, dy = 0, al = 1) { const S = SPR[name + '-' + fr]; if (!S) return; const flip = s.face > 0 !== !!s.D.right, x = Math.round(s.x - S.W / 2), y = Math.round(s.y - S.H + 2 - s.z + dy); g.globalAlpha = al * (s.state === 'calm' ? Math.max(0, 1 - s.fade * 2) : 1); g.drawImage(flip ? S.f : S.n, x, y); if (s.flash > 0 || s.state === 'calm' && s.fade < .08) { g.globalAlpha *= .55; g.drawImage(flip ? S.wf : S.w, x, y); } else if (s.dflash > 0) { g.globalAlpha *= .35; g.drawImage(flip ? S.wf : S.w, x, y); } g.globalAlpha = 1; }
 function ePips(s) { if (s.steps >= s.start || s.state === 'calm' || s.D.pips === false) return; const n = s.start, w = n * 4 + 1, x = Math.round(s.x - w / 2), y = Math.round(s.y - (s.D.top || 34)); g.fillStyle = 'rgba(8,8,18,.85)'; g.fillRect(x - 1, y - 1, w + 1, 5); for (let i = 0; i < n; i++) { g.fillStyle = i < s.steps ? '#ffd9a0' : '#3a3450'; g.fillRect(x + i * 4, y, 3, 3); } }
 let g2 = null;
 function draw() {
