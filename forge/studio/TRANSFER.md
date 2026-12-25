@@ -94,6 +94,8 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 
 - **Drawing code must never write to the game state (Fatal Frenzy, 25 Dec 2026).** A readability layer stored a per-frame flag on the fighter object; the replay check (same seed and inputs give the same state hash) failed at once, because the drawing pass now changed what the simulation saw. Keep render-only values in the effects layer's own tables, and keep a replay check in the test set so this is caught the same day.
 
+- **A fixed-step game stutters on fast screens unless it draws between steps (Fatal Frenzy, 25 Dec 2026).** A game that steps its world 60 times a second and draws on every screen refresh shows the same picture twice or three times on a 120 or 144 Hz screen, then jumps: walking at 144 Hz, 59% of frames showed no movement. Draw moving things between their last two positions (keep the previous position before each step, blend by the leftover time, skip big jumps like respawns), and keep it render only. Measure it by forcing the frame clock to 144 Hz in a headless browser and counting frames where nothing moved.
+
 ## Per-game translation notes
 - Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud). Window: games/fatal-frenzy/build/READINESS.md (24 Dec). Its reply on these notes: games/fatal-frenzy/build/TRANSFER-RESPONSE.md.
 
