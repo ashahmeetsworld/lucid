@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 6:19 am Melbourne time",
+ "updated": "Sat 26 Dec, 6:41 am Melbourne time",
  "now": "All eight new move sets are live. New attack drawings are on the test link",
  "sections": [
   {
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.72",
+     "0.2.73",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -207,6 +207,11 @@
      "done",
      "Soundtrack: menu and three arenas made, waiting on your ears",
      "You"
+    ],
+    [
+     "done",
+     "Shared moves remade so each fighter has their own: air attacks and up E",
+     "0.2.73"
     ]
    ],
    "run": true
