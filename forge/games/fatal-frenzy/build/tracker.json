@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 3:22 am Melbourne time",
- "now": "New match setup and intro are live. Soundtrack and trailers next",
+ "updated": "Sat 26 Dec, 3:25 am Melbourne time",
+ "now": "New move sets, one fighter at a time, until 10 am",
  "sections": [
   {
    "title": "Play, watch and mark",
@@ -117,6 +117,51 @@
     ],
     [
      "doing",
+     "Rushdown: never stops, can't stop",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Echo: everything happens twice",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Anchor: can't be moved",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Grappler: never lets go",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Assassin: never seen",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Bouncer: nobody gets in",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Warden: walls anything off",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Hexer: passes the pain on",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Blind test: name every fighter from their first Space",
+     "You"
+    ],
+    [
+     "doing",
      "Playtest every arena: 1 to 3 bots, all difficulties, every kind of player",
      "You"
     ],
@@ -176,21 +221,6 @@
      "done",
      "A held breath before the big ones, silence after the last hit",
      "0.2.45"
-    ],
-    [
-     "todo",
-     "Rushdown's new move set: never stops, can't stop",
-     "Videos"
-    ],
-    [
-     "todo",
-     "Echo's new move set: everything happens twice",
-     "Videos"
-    ],
-    [
-     "todo",
-     "New move sets for Assassin, Bouncer, Warden, Hexer, Anchor and Grappler",
-     "Essence 2"
     ],
     [
      "todo",
