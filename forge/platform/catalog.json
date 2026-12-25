@@ -1391,6 +1391,13 @@
           "size": 2678694,
           "sha256": "efd5ea63364405b7bcfea50a4d225de6311ba72292e73780b0d4534f2d1b1d79",
           "notes": "move sheet near-twins: 14 new moves so no two fighters share an attack shape"
+        },
+        {
+          "version": "0.2.63",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.63/index.html",
+          "size": 2681116,
+          "sha256": "27fdf4497fc2d7bc1a60e8fa7520b7496ef6b272d1599a7350362763d1c9fdd9",
+          "notes": "signature shapes: each new move draws its own effect so first hits read apart"
         }
       ]
     }
