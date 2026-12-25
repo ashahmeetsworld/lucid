@@ -3,3 +3,8 @@ Feel test v1.2 (forge/studio/FEEL-TEST.md). No ships from these runs (Ashah 12:3
 One line per finding, newest last. Push after every run.
 Format: build | episode | profile | stage | marks (boredom/confusion/frustration/drift, wanted) | felt line | suggested fix
 
+## SPEED (Ashah 25 Dec 12:52pm: "everything optimised... nothing slogs"), measured on v0.99.2, headless, 4 CPU cores, no GPU
+- Shipped: v0.99.2 title fades in from black after load (clean, swift). Launch = ~4.4 s to parse the 39 MB single file (base64 art in script); the black covers it.
+- Frame rate after settling, walking: ep 5 camp 54 fps, ep 20 port 40, ep 18 canal 36, ep 1 house 26, ep 14 Kindlewick dusk 13, ep 12 war road 3-4. Worst frames 1-3 s.
+- Profile (ep 14, settled): per-pixel ground painting keeps running: segD, v17Pal, wlClass, wlChunkDay (+ its 5 wrapper patches), wlGrade/wlGradeCol, getImageData, cover26 (WL_OBJ.filter per call), glowAt. WL_CDAY / WL_CC read 0 entries from the top page even while wlChunkDay is hot, so the chunk cache is either bypassed or another copy is drawing: find out first.
+- AFTER RESET fix order: 1 find why the ground chunks aren't cached in eps 12/14 (likely the single biggest win); 2 cover26: index WL_OBJ by grid, not filter per call; 3 glowAt per pixel: bake lamp glow once per scene; 4 launch: split art out of the script or lazy-decode per area; 5 re-measure every episode on a real PC as well.
