@@ -9,7 +9,7 @@ parts = {f: rd(f'{S}/{f}.js') for f in ['base', 'pre2', 'act2', 'crew', 'team', 
 parts['act2'] = ren(parts['act2'], 'hurtHero'); parts['crew'] = ren(parts['crew'], 'drawCrew', 'drawArrow')
 post = parts['post2']; i = post.index('addEventListener(\'resize\', fit); fit();'); j = post.index('window.__dg'); boot = 'addEventListener(\'resize\', fit); loadAll(() => { buildPick(); requestAnimationFrame(frame); });\n'; parts['post2'] = post[:i]
 art = {os.path.basename(f)[:-4]: url(f) for f in sorted(glob.glob(f'{D}/art/{which}/*.png'))}; art['witch'] = url(D + '/../d3-smell/keys/art/witch.png')
-files = ['core', 'kits'] + [which]
+files = ['core', 'kits'] + {'taste': ['taste_street', 'taste'], 'touch': ['touch_place', 'touch'], 'thinking': ['thinking']}.get(which, [which])
 js = ''.join(parts[f] + '\n' for f in ['base', 'pre2', 'act2', 'crew', 'team', 'post2']) + 'const A2ART = ' + json.dumps(art) + ';\n' + ''.join(rd(f'{D}/src/{f}.js') + '\n' for f in files) + boot
 base = rd(S + '/base_assets.js') + '\nASSETS.ranger = "' + url(D + '/../keys/ranger.png') + '"; delete ASSETS.room2;\n'
 page = rd(S + '/page_smell.html').replace('Scape · Dungeon 3 · Smell · Room 1', f'Scape · Act 2 · {which} · draft'); assert '/*__GAME__*/' in page
