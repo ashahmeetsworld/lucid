@@ -648,6 +648,13 @@
           "size": 38996281,
           "sha256": "51c605b0dab75f1764a186d3bc01ef71550778770fa22d4823254893439304e5",
           "notes": "Act 1 demo v0.99.8: lit streets by the first haven no longer copy the whole picture every frame"
+        },
+        {
+          "version": "0.99.9",
+          "path": "forge/platform/builds/scape/0.99.9/index.html",
+          "size": 39003188,
+          "sha256": "277f6cf96a58c1c1cb3be9d369fa5395aa7436ed6b01d24e67f18a9fc44e7ba9",
+          "notes": "Act 1 demo v0.99.9: the valley at night runs about twice as fast and nothing looks different; Catalyst's page rests while you play"
         }
       ],
       "release": "upcoming",
