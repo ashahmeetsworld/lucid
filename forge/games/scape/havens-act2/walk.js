@@ -8,5 +8,6 @@ await p.keyboard.down('Shift');for(const t of T){const [x,y,e]=t.split(',');let 
   if(s==='there'){r='ok   ';break}if(!s){why='no way through';await hold([]);await p.waitForTimeout(300);continue}
   still=Math.hypot(s[2]-last[0],s[3]-last[1])<.6?still+1:0;last=[s[2],s[3]];const w=[];if(Math.abs(s[0])>1.6)w.push(s[0]>0?'ArrowRight':'ArrowLeft');if(Math.abs(s[1])>1.6)w.push(s[1]>0?'ArrowDown':'ArrowUp');if(still>12&&w.length>1){w.splice(still%2,1)}await hold(w);await p.waitForTimeout(24)}
  await hold([]);const at=await p.evaluate('[__h.id,Math.round(__h.hero.x),Math.round(__h.hero.y),__h.near&&__h.near.label]');console.log(r,t,at.join(' '),((Date.now()-t0)/1000).toFixed(1)+'s',why);
+ if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'-'+T.indexOf(t)+'.png'});
  if(e==='E'){await p.waitForTimeout(200);await p.keyboard.press('Enter');await p.waitForTimeout(1500);console.log('      now in',await p.evaluate('__h.id'))}}
 const r=await p.evaluate(()=>{const l=[...__h.T.log].sort((a,b)=>a-b);return [l[l.length>>1],l[l.length*.99|0],l[l.length-1]]});console.log('frame work ms median/p99/max',r.map(v=>v.toFixed(2)).join(' '),'errors',errs,'saves touched',await p.evaluate('Object.keys(localStorage).length'));await b.close()})()
