@@ -180,8 +180,11 @@ P.add(archive(R), 478, B3 + 58, roof=40, solid=(0, -62, 214, 2))
 for x, y in ((452, 616), (740, 716), (560, 716)): lamp(x, y, '#e8f0ff', .2)
 P.add(rope_post(), 776, 640, solid=(8, -5, 20, 1)); keep(crate(22, 13, 12, '#b0a08c', R), 752, 604)
 for x, w, h in ((16, 96, 84), (124, 82, 66), (222, 100, 92)): s = house(w, h, 40, R, c=mix('#dcdce0', R.choice(['#c8b8a8', '#c8d0dc']), .4), roof='#8a92a4', shop=None); P.add(s, x, B3 + 72, roof=40, solid=(0, -60, s.w, 2))
-t = seat(); keep(t, 640, 714); 
-for i, (x, y) in enumerate(((372, 590), (380, 724), (520, 722), (700, 722))): t = shrub(x, 34, 28, LEAF, '#f4f8fa'); keep(t, x, y)
+t = seat(); keep(t, 640, 714)
+s = Spr(48, 38); s.r(3, 14, 42, 4, '#a8744c'); s.r(3, 14, 42, 1, '#e0b080'); s.r(3, 26, 42, 4, '#8a5a40'); [s.r(x, 4, 3, 28, '#6a4434') for x in (2, 43)]; [s.r(6 + i * 4, y - 8 - i % 3, 3, 8 + i % 3, R.choice(['#c8a878', '#a86a4a', '#e0cc9c', '#5a7a80', '#8a4a40'])) for i in range(9) for y in (14, 26)]; s.ell(9, 34, 3.5, 3.5, '#4a3a40'); s.ell(38, 34, 3.5, 3.5, '#4a3a40'); keep(s.outline('#2c1a28'), 508, 642)      # books on their way back in
+for x, y, n in ((538, 654, 5), (650, 636, 4)): s = Spr(16, n * 4 + 3); [s.r(1 + i % 2, 1 + i * 4, 13, 4, q) or s.r(1 + i % 2, 1 + i * 4, 13, 1, lit(q, .4)) for i, q in enumerate(R.sample(['#c8a878', '#a86a4a', '#e0cc9c', '#5a7a80', '#8a4a40'], n))]; keep(s.outline('#2c1a28'), x, y)
+
+for i, (x, y) in enumerate(((372, 590), (380, 724), (412, 727), (700, 722))): t = shrub(x, 34, 28, LEAF, '#f4f8fa'); keep(t, x, y)
 def pool(cx, cy, rx, ry): G.ell(cx, cy, rx + 5, ry + 4, '#7f88ac'); G.ell(cx, cy - 2, rx + 5, ry + 3, '#f0f2f6'); G.ell(cx, cy, rx, ry, '#2f86a0'); G.ell(cx, cy + 2, rx - 1, ry - 2, '#4cc0c8'); P.walk[(((X - cx) / (rx + 4)) ** 2 + ((Y - cy) / (ry + 3)) ** 2) < 1] = False
 FALL = []
 def fall(x, y, h, w):

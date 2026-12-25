@@ -93,7 +93,10 @@ def archive(R, w=214, h=112, d=40):
     [(s.r(x, f - 90, 9, 86, '#d4cec0'), s.r(x, f - 90, 3, 86, '#f8f2e4'), s.r(x + 7, f - 90, 2, 86, '#8a8488'), s.r(x - 2, f - 93, 13, 4, '#ece6d8'), s.r(x - 2, f - 8, 13, 5, '#ece6d8')) for x in (2, 36 - 1, 68, w - 78, w - 44, w - 12)]; cx = w // 2; s.r(cx - 26, f - 82, 52, 82, '#dcd6c8'); s.r(cx - 26, f - 82, 52, 3, '#fffaea'); s.r(cx - 20, f - 74, 40, 74, '#3a3040'); [(s.r(x, f - 72, 18, 72, '#5a6a70'), s.r(x, f - 72, 1, 72, '#90a4a4'), [s.r(x + 3, f - 66 + j * 16, 12, 11, '#48565e') for j in range(4)]) for x in (cx - 19, cx + 1)]; s.r(cx - 5, f - 38, 3, 6, '#e0b868'); s.r(cx + 3, f - 38, 3, 6, '#e0b868')
     for x in (12, 46, w - 66, w - 32):
         s.r(x - 3, f - 74, 26, 56, '#dcd6c8'); s.r(x, f - 70, 20, 48, '#4a3a38'); [([s.r(x + 1 + i * 3, f - 60 + j * 12, 2, 9, R.choice(['#c8a878', '#a86a4a', '#e0cc9c', '#7a8078', '#8a4a40'])) for i in range(6)], s.r(x, f - 51 + j * 12, 20, 1, '#8a6a50')) for j in range(4)]; s.r(x + 9, f - 70, 2, 48, '#7a6a60'); s.r(x - 5, f - 18, 30, 3, '#f0eadc')
-    s.r(0, f - 7, w, 7, '#8a8488'); return s.outline('#26202e')
+    s.r(0, f - 7, w, 7, '#8a8488'); s.poly([(cx - 44, d + 10), (cx, d - 14), (cx + 44, d + 10)], '#8a8488'); s.poly([(cx - 41, d + 8), (cx, d - 12), (cx + 41, d + 8)], '#ece6d8'); s.poly([(cx - 30, d + 6), (cx, d - 7), (cx + 30, d + 6)], '#b0a89c'); s.r(cx - 9, d - 2, 9, 6, '#fffaea'); s.r(cx + 1, d - 2, 9, 6, '#f0eadc'); s.r(cx, d - 3, 1, 8, '#6a6470')
+    s.r(cx - 30, f - 9, 60, 4, '#f4eee0'); s.r(cx - 34, f - 5, 68, 5, '#dcd6c8'); s.r(cx - 34, f - 1, 68, 1, '#6a6470'); s.r(cx - 30, f - 5, 60, 1, '#9a948e')
+    from heartkit import ivy
+    ivy(s, -3, d + 2, 40, 74, 3, ('#2a4a44', '#3a6e50', '#5a9a5c', '#8cc070', '#c0dc90')); ivy(s, w - 24, d + 2, 26, 46, 8, ('#2a4a44', '#3a6e50', '#5a9a5c', '#8cc070', '#c0dc90')); return s.outline('#26202e')
 def whitewall(w, h, R, seed=1):
     """clean cut white stone, blue in the shade, green coming down over it"""
     s = Spr(w, h); masonry(s, R, 0, 0, w, h, '#d6dbe6', 14, 0); s.r(0, 0, w, 8, '#f2f4f6'); s.r(0, 0, w, 1, '#ffffff'); s.r(0, 8, w, 3, '#7f88ac'); [s.r(x, 0, 1, 8, '#c4cad8') for x in range(20, w, 34)]
