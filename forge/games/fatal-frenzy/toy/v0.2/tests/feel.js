@@ -9,8 +9,10 @@ const G={
  new:[['ass','new','easy','rush'],['ass','new','normal','rush'],['rush','new','easy','ass'],['rush','new','normal','ass']],
  exp:SEVEN.map((k,i)=>[k,'try','easy',i%2?'ass':'rush'])};
 const COUCH=[['ass','rush','grap','boun'],['ward','hex','echo','anch'],['echo','ass','hex','rush']],WHO=(process.env.WHO||'comp,mash,new,edge').split(',');
-(async()=>{const g=process.argv[2],seeds=+(process.argv[3]||1);const b=await chromium.launch(),p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto(process.env.FF_URL||'file://'+path.resolve(__dirname,'../index.html'));await p.waitForTimeout(300);await p.addScriptTag({path:path.join(__dirname,'feel-lib.js')});
+(async()=>{const g=process.argv[2],seeds=+(process.argv[3]||1);const b=await chromium.launch(),p=await b.newPage();if(process.env.FEEL_CAP)await p.addInitScript(c=>{window.FEEL_CAP=c;},+process.env.FEEL_CAP); // 0.2.64: 24000 plays the full 5:00 clock (default stops at 233 s)
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(process.env.FF_URL||'file://'+path.resolve(__dirname,'../index.html'));await p.waitForTimeout(300);await p.addScriptTag({path:path.join(__dirname,'feel-lib.js')});if(process.env.RULESJSON)await p.evaluate(j=>Object.assign(FF.rules,JSON.parse(j)),process.env.RULESJSON); // try a draft rule: RULESJSON='{"duel":1}'
+
  if(process.env.RULES)await p.evaluate(j=>Object.assign(FF.rules,JSON.parse(j)),process.env.RULES); // e.g. RULES='{"rise":1}' to feel-test a draft
  let res=[];
  if(g==='lab')res=await p.evaluate(ks=>Object.fromEntries(ks.map(k=>[k,FEEL.lab(k)])),NINE);

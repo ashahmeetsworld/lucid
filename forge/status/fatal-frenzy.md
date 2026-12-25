@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~05:00 AEDT · Toy 0.2.65 (Catalyst + toy link)
+- "Does the fight go anywhere?" rerun at the full 5:00 clock: the longest stretch with no frenzy, broken guard or lost life is 38 to 61 s (our line is 20 s, a guess). The first one comes at a median 42 to 52 s. New draft, off by default: frenzy fills 2.5 times faster until the fight's first big moment. Settings row 9 is now "FRENZY FILLS FASTER: OFF / IN A 1V1 / UNTIL THE FIRST BIG MOMENT / BOTH". Both together cut the stretches by about a third; nothing tried reaches 20 s. Report: qa/turns-0.2.65/report.md. How often a fight should turn is his call.
+- Toy link carries the new attack poses (switched on); Catalyst doesn't until he's seen them.
+
 ## 26 Dec 2026 ~04:53 AEDT · Toy 0.2.64 (Catalyst + toy link)
 - Anchor's whole move set (from the move-set page: "Can't be moved / The leash ties both ends / rides the chain"). Planted on the ground he takes about a quarter less knockback. The chain is his too: dash away hard on a tight chain and he's pulled off his feet (the chain drops); drop off a ledge on it and he's dragged after you. E on a tight chain while you run = he rides it in, with your speed added to his, and hits on arrival (Space, wait for them to run, E). Otherwise E still swings as before.
 - Balance after: Anchor 38 of 70 (was 36), the rest within noise; 1 draw in 280.
