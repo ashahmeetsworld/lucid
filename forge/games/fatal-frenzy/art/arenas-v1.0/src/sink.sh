@@ -1,2 +1,2 @@
 C(){ echo "S.F.forEach((f,i)=>{if(!f.out&&!f.respawn){f.x=[$1][i];f.vx*=.2}});cam.x=0;cam.y=$2;cam.w=$3"; }
-node shoot.js sinks /tmp/s "s1::420::::$(C -620,-210,250,560 -260 2000)" "s2::420::S.sink=640;S.tw.fl[1].c=70;S.tw.fl[2].c=60;S.F.forEach(f=>f.y=-430)::$(C -420,-150,180,430 -420 1900)" "s3::420::S.sink=1190;S.tw.fl[4].c=80;S.F.forEach(f=>f.y=-830)::$(C -420,-150,180,430 -800 1900)" "s4::700" "$@"
+node shoot.js sinks ${O:-/tmp/s} "s1::420::::$(C -620,-210,250,560 -260 2000)" "s2::420::S.sink=640;S.tw.fl[1].c=70;S.tw.fl[2].c=60;S.F.forEach(f=>f.y=-430)::$(C -420,-150,180,430 -420 1900)" "s3::420::S.sink=1190;S.tw.fl[4].c=80;S.F.forEach(f=>f.y=-830)::$(C -420,-150,180,430 -800 1900)" "s4::700" "$@"
