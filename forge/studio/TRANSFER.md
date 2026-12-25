@@ -118,6 +118,10 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **Check it's on in the build, not in the commit note** (25 Dec 2026, Scape beats book): before a document says a feature is live, look for its switch or its picture in the shipped file. A guide bird was named in a commit but switched off in the build, and nearly went into the book.
 
 - **Repaint a room without breaking it (Scape, 25 Dec 2026).** Keep the old footprint, doors and prompts and change only the picture. Build one shared kit (walls, windows, shelves, counters, light) first, so each later room takes minutes. The boxes that hide a person behind furniture must cover only the furniture: ours included the wall above the counter and hid every shopkeeper. Before painting, check that a door still opens onto the room.
+
+## 25 Dec 2026 · Scape · Look through the whole board before saying there is no picture
+- We told Ashah there were no pictures for a dungeon. The board had a crypt, two graveyards and a doorway that fitted. Open every picture on the board before you say one is missing, and before you draw from your own head.
+- Show the entrance and the room as separate things to judge. Ashah loved one and wanted the other designed together first.
 - (Scape, 25 Dec 2026) **Test the skip, not only the path.** For every story step, stand where the next one happens with this one undone. If the place is empty and the goal doesn't say where to go back to, the player is stranded. Best fix: the hero himself turns back towards the missed thing.
 - (25 Dec 2026, Scape) **Give a walk one feeling per stretch, and let the light change with it.** The road out of the mine went from a tidy path (reviewer's potential 5) to 8.5 by naming three feelings in order (forgotten, free, lived in), giving each its own ground, props and hour of the day, and asking nothing of the player.
 - (25 Dec 2026, Scape) **Reward standing still.** If the player stops somewhere beautiful, let the wind rise and the view open; moving hands control straight back. No prompt, no words.

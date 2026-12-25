@@ -879,6 +879,13 @@
           "size": 43743093,
           "sha256": "674ea2529f30021fa04eb75344398906e004ef895d04630176ee89eeb8762afb",
           "notes": "Act 1 demo v0.99.41: Grandma's paths join the roads smoothly, a fence and trees where the yard's edge was an unseen wall, the dog leads the way home on day 1, the choir's light is lighter to draw"
+        },
+        {
+          "version": "0.99.42",
+          "path": "forge/platform/builds/scape/0.99.42/index.html",
+          "size": 43746461,
+          "sha256": "36b51750ce843281bf082e270d2c75fec94f0b9fb9f9ce3e46db37d4336b7f97",
+          "notes": "Act 1 demo v0.99.42"
         }
       ],
       "release": "upcoming",
