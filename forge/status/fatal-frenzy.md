@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~03:35 AEDT · Toy 0.2.53 (Catalyst + toy link)
+- Fixes from wide bot tests: Anchor's yank and Grappler's magnet could each lock someone in a loop. Now one yank per hook, and no re-magnet for 4 s.
+
 ## 26 Dec 2026 ~03:20 AEDT · Toy 0.2.52 (Catalyst + toy link)
 - New match setup: choose fighters (Fault Line style, bots' fighters choosable), then the arena (Skyline style), then the intro.
 

@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.52';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.53';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -490,7 +490,7 @@ function idle(S,f,dir){
   else if(q&B.JUMP){f.q&=~B.JUMP;
     if(f.ground){f.st='jsq';f.js=3;return;}
     if(f.jumps<maxJ(f)){f.jumps=Math.max(2,f.jumps+1);f.vy=-JUMP2V;ev(S,'jump2',{s:f.slot,x:f.x,y:f.y});}}
-  if(f.kind==='anch'&&f.leash){if(q&B.LIGHT){f.q&=~B.LIGHT;startAtk(S,f,'n_yank');return;}if(q&B.HEAVY){f.q&=~B.HEAVY;startAtk(S,f,'n_whirl');return;}if(q&B.SPECIAL){f.q&=~B.SPECIAL;startAtk(S,f,'n_drag');return;}}
+  if(f.kind==='anch'&&f.leash){if((q&B.LIGHT)&&!f.leash.yk){f.q&=~B.LIGHT;startAtk(S,f,'n_yank');return;}/* v0.2.53 one yank per hook: a second Space is a normal jab, so hook, yank, yank... can no longer lock someone forever. E (swing) and Q (drag) still follow the yank */if(q&B.HEAVY){f.q&=~B.HEAVY;startAtk(S,f,'n_whirl');return;}if(q&B.SPECIAL){f.q&=~B.SPECIAL;startAtk(S,f,'n_drag');return;}}
   if(f.kind==='grap'&&(q&B.SPECIAL)&&!(f.inp&(B.JUMP|B.DOWN))&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)){f.q&=~B.SPECIAL;startAtk(S,f,'g_magnet');return;}
   if(f.kind==='hex'&&(q&B.LIGHT)&&f.ground&&!dir&&!(f.inp&(B.JUMP|B.DOWN))&&S.P.some(p=>p.o===f.slot&&p.mv==='h_bolt')){f.q&=~B.LIGHT;startAtk(S,f,'h_c1');return;} // v0.2.43 one bolt in the air at a time: Space while it flies swings her staff (stops the bolt spam)
   if(q&B.LIGHT){f.q&=~B.LIGHT;startAtk(S,f,pick(f,'L',dir));return;}
@@ -565,7 +565,7 @@ function spec9(S,f,m){
   if(m.shot){const sh=m.shot;S.P.push({o:f.slot,x:f.x+f.face*(DIM[f.kind].w/2+sh.w/2),y:f.y+sh.y,vx:f.face*sh.vx,vy:sh.vy||0,life:sh.life,w:sh.w,h:sh.h,mv:f.mv});
     ev(S,'shot',{s:f.slot,x:f.x+f.face*30,y:f.y+sh.y,d:f.face,mv:f.mv});}
   if(m.yank||m.drag){const t=f.leash&&S.F[f.leash.t];if(t&&!t.out&&!t.respawn){
-      if(m.yank){applyHit(S,f,t,'n_yank',Math.sign(f.x-t.x)||f.face,t.x,true);if(!(t.lastHit===f.slot&&t.lastHitF===S.tick)){f.leash=null;return;}t.yank={o:f.slot,t:12};f.leash.len=90;f.leash.l=Math.max(f.leash.l,90);ev(S,'yank',{s:f.slot,v:t.slot,x:t.x,y:t.y-60});}
+      if(m.yank){applyHit(S,f,t,'n_yank',Math.sign(f.x-t.x)||f.face,t.x,true);if(!(t.lastHit===f.slot&&t.lastHitF===S.tick)){f.leash=null;return;}t.yank={o:f.slot,t:12};f.leash.len=90;f.leash.yk=1;f.leash.l=Math.max(f.leash.l,90);ev(S,'yank',{s:f.slot,v:t.slot,x:t.x,y:t.y-60});}
       else{const ed=floorGone(S)?(Math.sign(t.x)||f.face):(Math.abs(MAIN.x1-t.x)<Math.abs(t.x-MAIN.x0)?1:-1);applyHit(S,f,t,'n_drag',ed,t.x,true);f.leash=null;ev(S,'drag',{s:f.slot,v:t.slot,x:t.x,y:t.y-60,d:ed});}}}
   if(m.whirl){const t=f.leash&&S.F[f.leash.t];if(t&&!t.out&&!t.respawn){f.whirl={t:t.slot,f:0,a0:Math.atan2(-(t.y-40-f.y),t.x-f.x),hm:0};t.st='stun';t.stun=m.whirl+6;t.mv=null;ev(S,'whirl',{s:f.slot,v:t.slot,x:f.x,y:f.y-60});}}
   if(m.magnet){for(const v of S.F){if(!v.mag||v.mag.by!==f.slot||v.out||v.respawn)continue;let to=null,bd=900;for(const r of S.F){if(r===f||r===v||r.out||r.respawn)continue;const d=Math.hypot(r.x-v.x,r.y-v.y);if(d<bd){bd=d;to=r;}}
@@ -606,7 +606,7 @@ function leashStep(S){
     if(v.yank){const o=S.F[v.yank.o];if(!o||o.out){v.yank=null;}else{const gx=o.x+o.face*70,gy=o.y;v.x+=(gx-v.x)*0.3;v.y+=(gy-v.y)*0.3;v.vx=0;v.vy=0;if(--v.yank.t<=0)v.yank=null;}}
     if(v.magT){const g=S.F[v.magT.to],gr=S.F[v.magT.by];if(!g||g.out||g.respawn||v.out||v.respawn||--v.magT.t<=0){v.magT=null;continue;}
       const tx=v.magT.home?g.x+g.face*70:g.x,ty=g.y-30,dx=tx-v.x,dy=ty-(v.y-30),d=Math.hypot(dx,dy)||1;v.vx=dx/d*20;v.vy=dy/d*20;v.st='stun';v.stun=Math.max(v.stun,6);
-      if(d<60){if(v.magT.home){v.vx=0;v.vy=0;v.stun=30;ev(S,'magnet',{s:v.magT.by,v:v.slot,x:v.x,y:v.y-60,home:2});}else{const dir=Math.sign(g.x-v.x)||1;applyHit(S,gr,g,'g_maghit',dir,g.x,true);applyHit(S,gr,v,'g_maghit',-dir,v.x,true);}v.magT=null;}}
+      if(d<60){if(v.magT.home){v.vx=0;v.vy=0;v.stun=30;v.magCD=S.tick+240;ev(S,'magnet',{s:v.magT.by,v:v.slot,x:v.x,y:v.y-60,home:2});}else{const dir=Math.sign(g.x-v.x)||1;applyHit(S,gr,g,'g_maghit',dir,g.x,true);applyHit(S,gr,v,'g_maghit',-dir,v.x,true);}v.magT=null;}}
   }
 }
 function world9(S){leashStep(S);
@@ -792,7 +792,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   if(m.cage){t.cage=m.stun;t.vx=0;t.vy=Math.min(t.vy,0)*0.2;}
   if(a.kind==='rush'&&!proj)a.dcw=24;
   if(m.hook&&a.kind==='anch'){a.leash={t:t.slot,l:180,len:Math.max(130,Math.min(320,Math.hypot(t.x-a.x,t.y-a.y)))};ev(S,'leash',{s:a.slot,v:t.slot,x:t.x,y:t.y-60});}
-  if(m.cls==='grab'&&a.kind==='grap')t.mag={by:a.slot,t:120};
+  if(m.cls==='grab'&&a.kind==='grap'&&!((t.magCD|0)>S.tick))t.mag={by:a.slot,t:120}; /* v0.2.53 someone the magnet has just brought home can't be charged again for 4 s, so grab, magnet home, grab... is no longer a loop in a 1v1 */
   if(mv==='a_blade')a.thread={x:t.x+dir*-10,y:t.y-62,d:dir,l:45};
   if(a.kind==='ass'&&mv==='dair'&&!proj){a.vy=-15;a.jumps=1;a.upUsed=false;a.sideUsed=false;a.adUsed=false;ev(S,'pogo',{s:a.slot,x:a.x,y:a.y});}
   a.hits++;a.dmg+=dmg;
@@ -887,7 +887,7 @@ function botThink(S,f){
   if(TUNE.arc&&P.cap&&tg.st==='stun'&&(tg.cmb|0)>=P.cap&&tg.lastHit===f.slot){b.hold=0;b.t=Math.max(b.t,10);return 0;} /* Easy lets a string go after 2 hits: you see its swings and get to answer */
   if(f.frenzy>=100&&f.fz===0&&best<420){b.hold=0;return B.FRENZY;}
   if(f.kind==='anch'&&f.leash&&f.st==='idle'){const t=S.F[f.leash.t];if(t){const nearEdge=!floorGone(S)&&Math.abs(t.x)>MAIN.x1-260,crowd=S.F.some(o=>o!==f&&o!==t&&!o.out&&!o.respawn&&Math.hypot(o.x-f.x,o.y-f.y)<240),r=rnd(S);b.hold=0;b.t=Math.max(b.t,4);
-    if(nearEdge&&r<0.7)return B.SPECIAL;if(crowd&&r<0.7)return B.HEAVY;return r<0.55?B.LIGHT:B.HEAVY;}}
+    if(nearEdge&&r<0.7)return B.SPECIAL;if(crowd&&r<0.7)return B.HEAVY;return (r<0.55&&!f.leash.yk)?B.LIGHT:(r<0.75?B.SPECIAL:B.HEAVY);}}
   if(f.kind==='grap'&&f.st==='idle'&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)&&rnd(S)<0.35){b.hold=0;return B.SPECIAL;}
   let gx=tg.x,gy=tg.y;
   if(S.charge&&f.fz===0&&f.frenzy<100){const dc=Math.abs(S.charge.x-f.x)+Math.abs(S.charge.y-f.y);if(dc<best*0.9){gx=S.charge.x;gy=S.charge.y+20;}}
