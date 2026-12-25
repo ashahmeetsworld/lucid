@@ -56,3 +56,7 @@ MPROF.swing per fighter: wind-up lean back, strike snap, follow-through settle (
 ## Changed in 0.2.25 · Normal balance
 
 Grappler (g_) and Warden (w_) move damage x1.1. Normal round robin now 36-60% for all nine.
+
+## DRAFT in 0.2.27 · faster frenzy in a 1v1
+
+RULES.duel: frenzy gains x1.6 when only two fighters started. Settings row.

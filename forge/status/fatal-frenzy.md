@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~18:42 AEDT · toy 0.2.27 shipped (DRAFT: faster frenzy in a 1v1)
+
+- In a 1v1 the first frenzy now comes at about 35 s (was 52); a 4-way stays about 27 s. A Settings switch, on; his call (discussion point 5).
+
+---
+
 ## 25 Dec 2026, ~18:33 AEDT · toy 0.2.26 shipped (weight in the dust)
 
 - Landing dust sized to each fighter; the heaviest three puff dust as they run, Assassin lands near silent. Look only.
