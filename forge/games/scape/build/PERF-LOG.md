@@ -11,3 +11,18 @@ Per round: what we thought, what it really was, before/after, what changes next 
 ## Rounds
 1. v0.99.4 (lag fix 1). Thought: ground chunks painted on view (200-360 ms each). Real: yes, but pre-paint only ran while he stood still, and only the day paint; the night/dusk grading still ran on view. Gain modest.
 2. v0.99.6 (lag fix 2). Pre-grade the ground in the lights it is drawn in, ahead of his walk, one piece per beat; lit cache 72 -> 150. Ep 5 stealth worst frame 783 -> 233 ms, ep 8 hill 867 -> 350 ms (single serial runs). Next: the first paint of any piece still costs a frame; bake or slice it.
+3. LAG FIX 3 (root-cause thread, Ashah's photo: haven street at night, wild about 1400,2550). Thought: too many night lights. Real: n18HavenEdge copied the main canvas onto itself twice and read it back with getImageData every frame near the haven (the copies also by day). In a profile that one call held 10 to 16 ms a frame, because each copy forces everything drawn so far to finish on the main thread. Fix: the join's colours are measured once and drawn as one strip. Per 20 frames: self copies 40 -> 0, reads of the main picture 20 -> 0. Honest limit: on this box frames per second hardly move (24.6 -> 25.4 still, 42.5 -> 39.9 and 35.1 -> 44.3 walking, single serial runs), since with no graphics card the same drawing still has to be done; the gain is on a real card, where the copy and the read have to wait for it.
+   The freezes that remain on that screen while standing still (6 to 8 frames over 50 ms in 4 s) are rounds 1 and 2 themselves: a whole 256 px piece is painted in one go, median 136 ms, max 229. Being sliced by the Act 1 thread.
+
+## Rules added by round 3
+- A fix that moves work earlier has not removed it. Ask where the cost went, then measure that moment too (standing still, talking).
+- drawImage or getImageData that takes the MAIN canvas (cv, g.canvas) as its source is banned in anything that runs every frame. Search for both before every ship.
+- A step that looks slow in a profile may only be where earlier drawing is forced to finish. Turn it off and time the whole frame before promising a number.
+- Tools: demo/lag-src/perf-lib.js (counts canvas calls per frame, traced to the function; frame times).
+
+## Shared list of causes (owner)
+- [fixed, shipping] haven edge screen copies (root-cause thread)
+- [building] ground painted and lit in whole pieces (Act 1 thread)
+- [building] Catalyst's library page keeps running under the game (ranch thread)
+- [open] n18Night, rampSprite: per-sprite pixel reads every frame at night near haven 1 (townsfolk, cat, hero)
+- [open] 4,300 to 6,700 fillRect calls a frame outdoors; which modules draw them pixel by pixel

@@ -3,7 +3,7 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
 (async()=>{
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
- await p.goto((process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'))+'');await p.waitForTimeout(400);
+ await p.goto((process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'))+'');await p.waitForTimeout(400);await p.evaluate(()=>{FF.rules.legacy=1;FF.rules.walls=0;}); /* 0.2.13: these check move data under the old rules; tests/rules.js checks his 18 Dec rules */
  const ev=(f,a)=>p.evaluate(f,a);
  await p.evaluate(()=>{window.__pads=[{id:'test pad',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))}];navigator.getGamepads=()=>window.__pads;});
  const padDown=i=>ev(i=>{window.__pads[0].buttons[i].pressed=true;},i),padUp=i=>ev(i=>{window.__pads[0].buttons[i].pressed=false;},i);
