@@ -697,6 +697,13 @@
           "size": 42100545,
           "sha256": "34b3734147fe379a144fc0127bed673a44351ae8968893f4443ce7c29a6d78a8",
           "notes": "Act 1 demo v0.99.15: Episodes 13, 15 and 16 no longer freeze when a companion gets stuck; the harbour no longer freezes the first time you see it"
+        },
+        {
+          "version": "0.99.16",
+          "path": "forge/platform/builds/scape/0.99.16/index.html",
+          "size": 42174494,
+          "sha256": "5806dc8a9f3b6eeed9f2650b2318102c0d937bf9204f80dc16efb88d1ede215b",
+          "notes": "Act 1 demo v0.99.16: No more freeze when you walk up to the ranch or the first haven"
         }
       ],
       "release": "upcoming",
