@@ -31,6 +31,12 @@ Per round: what we thought, what it really was, before/after, what changes next 
 6. LAG FIX F (weldF.py). Thought: walking up to the haven was the ground slices. Real: seamFeatherBuild painted every piece round the window at once, 1 to 2.4 s. Its result never changes, so it is stored.
 Checked and fine: 11 dungeon rooms (60 fps on this box), outdoor fights (4 to 11 ms a frame), 25 minutes of play squeezed together (heap 26 -> 28 MB, no slower), saving, and the main loop, which does stop behind a dungeon.
 
+## Rounds by the ranch thread, 25 Dec afternoon (launch, loading, saving, Catalyst)
+7. CATALYST QUIET (v0.99.9, lag-src/catquiet.js). Thought: Catalyst only shows the game. Real: its library page kept running under it: videos looping, the banner swapping to a new video every 7 s, a redraw on every cloud save. About 6% more page work here; the cost on a graphics card is not measured. The page is now hidden while a game is open and comes back on close. This lives in Scape's build; Catalyst itself should do it for every game.
+8. LAG FIX 5 and 6 (v0.99.10, v0.99.15). Kindlewick's and the harbour's ground were painted pixel by pixel on first sight. Kindlewick's first freeze 5.4 -> 2 s (the rest was open ground, since sliced); harbour 1.4 s -> under 1 ms. Stored as lossless pictures, compared pixel for pixel. If the streets, walls or boats change, take them again with lag-src/kwground/grab.js or grab2.js.
+Checked and NOT causes: saving (0.1 ms), unpacking songs (2 to 7 ms), unpacking the dungeons (behind a black screen).
+Test Catalyst's own cost with lag-src/catalyst-copy (its real page code, a made-up account, nothing sent anywhere): testing the build file alone never shows it.
+
 ## Rules added by rounds 4 to 6
 - ctx.filter on the main picture is banned. Work the colour out instead, or bake the sprite.
 - In any test that runs per person or per object, put the cheap position check first and the story question last.
@@ -46,6 +52,6 @@ perf-spikes.js (who froze), perf-census.js (cost per frame per jump), perf-same-
 - [live v0.99.8] haven edge screen copies (root cause) · [live v0.99.9] filters on the main picture (root cause)
 - [live v0.99.11] ground painted in whole pieces (Act 1) · [live v0.99.12] characters lit every frame at night (valley) · Kindlewick ground (ranch)
 - [live v0.99.15] companion search, crowd checks, Kindlewick lists (root cause) · harbour ground (ranch)
-- [tested, to ship] window edges painted on first look (root cause)
+- [live v0.99.16] window edges painted on first look (root cause)
 - [open] dream and bad-land colour grade copies the picture to a second graphics surface every frame (ScapeGrade.apply): heavy here without a graphics card, should be cheap with one. Ask the F9 list first.
 - [open] entering the cliffs clears every lit ground piece at once (step39, WL_CC.clear)

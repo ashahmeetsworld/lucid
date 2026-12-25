@@ -63,6 +63,8 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - "Removed" means searched for by what makes the thing appear, not by its name: the night enemies had two makers, and only reading the code that spawns them found both.
 - When testing a build on a fake clock, let the clock still move inside a frame. Work that is cut off after a few milliseconds never stops if time stands still, and every frame looks fifty times too slow.
 - Check a pixel font's digits side by side before a number carries meaning. In ours 2, 5 and 8 look alike, so the episode number is drawn by hand.
+- Test speed where the player really plays, not only the game file on its own (Scape, 25 Dec 2026). Our launcher's page kept its videos and banner running under the open game, and no test of the build could show it. Fatal Frenzy runs in the same launcher and has the same cost; Scape's build switches the page off itself (scape/demo/lag-src/catquiet.js).
+- A picture that always comes out the same should be stored in the build, not painted on first sight. Compare it with the painted one pixel for pixel, and keep the painter as the fallback.
 
 ## Per-game translation notes
 - Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud). Window: games/fatal-frenzy/build/READINESS.md (24 Dec). Its reply on these notes: games/fatal-frenzy/build/TRANSFER-RESPONSE.md.
