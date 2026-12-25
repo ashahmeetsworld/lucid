@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.42';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.43';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -243,23 +243,25 @@ const PLATS_BASE=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:13
    A floor goes whole > cracked and glowing (50) > giving way (100, flashes 5 s) > open. Only big slams crack it (a launch on a grounded fighter, a ground slam, landing hard), plus a slow creep on the lowest floor so hiding never works; ordinary hits don't.
    Standing on a cracked floor fills frenzy. Fall in and the frenzy you held runs up the cracks into the lowest floor (capped). When a floor opens, a new one is built on top; the camera climbs, its size stays. */
 const PLATS=PLATS_BASE.slice();
-const TW_GAP=200,TW_W=520,TW_CRACK=50,TW_OPEN=100,TW_WARN=300,TW_CREEP=0.8/60,TW_CREEP_FROM=30*60,TW_FILL=3/60,TW_KO_CAP=30;
+const TW_GAP=200,TW_W=520,TW_CRACK=50,TW_OPEN=100,TW_WARN=300,TW_CREEP=0.8/60,TW_CREEP_FROM=30*60,TW_FILL=3/60,TW_KO_CAP=30,TW_DUEL=1.6,TW_PIT=360;
 function riseOn(S){return !!(RULES.rise&&S&&S.opts&&!S.opts.tutorial&&!S.opts.training);}
 function twNew(){return{v:1,fl:[{id:0,y:0,main:1,c:0,st:0,t:0},{id:1,y:-TW_GAP,c:0,st:0,t:0},{id:2,y:-2*TW_GAP,c:0,st:0,t:0}],nid:3};}
 const twLow=S=>Math.max(...S.tw.fl.map(f=>f.y)),twTop=S=>Math.min(...S.tw.fl.map(f=>f.y));
-const abOf=S=>(S&&S.tw&&!S.tw.fl.some(f=>f.main))?twLow(S)+420:BLAST_DOWN; // the light is far below the lowest floor
+const abOf=S=>(S&&S.tw&&!S.tw.fl.some(f=>f.main))?twLow(S)+TW_PIT:BLAST_DOWN; // the light is far below the lowest floor
 function floorGone(S){return !!(S&&S.tw&&!S.tw.fl.some(f=>f.main));}
 function platLive(S,p){return p.y<abOf(S)-12;}
 function platBelow(S,x,y){return PLATS.some(p=>platLive(S,p)&&p.y>=y-2&&x>p.x0-6&&x<p.x1+6);}
 function homePlat(S,f){let h=null,bs=1e9;for(const p of PLATS){if(!platLive(S,p))continue;const cx=clamp(f.x,p.x0+60,p.x1-60),sc=Math.abs(cx-f.x)+Math.abs(p.y-f.y)*0.8+(p.y<f.y-300?400:0);if(sc<bs){bs=sc;h=p;}}return h;}
+function twLowPlat(S){let b=null;for(const p of PLATS)if(platLive(S,p)&&(!b||p.y>b.y))b=p;return b;}
 function setPlats(S){const k=riseOn(S)&&S.tw?'t'+S.tw.v:'b';if(PLATS._k===k)return;PLATS.length=0;if(k==='b')for(const p of PLATS_BASE)PLATS.push(p);else for(const f of S.tw.fl)if(!f.main)PLATS.push({x0:-TW_W,x1:TW_W,y:f.y,t:1,fid:f.id});PLATS._k=k;}
 function twFloorOf(S,f){if(!S.tw||!f.ground)return null;if(f.plat===-1)return S.tw.fl.find(q=>q.main)||null;const p=PLATS[f.plat];return p&&p.fid!=null?S.tw.fl.find(q=>q.id===p.fid):null;}
-function twCrack(S,fl,n,why){if(!fl||fl.st===2||n<=0)return;const was=fl.c;fl.c=Math.min(TW_OPEN,fl.c+n);if(was<TW_CRACK&&fl.c>=TW_CRACK)ev(S,'floorcrack',{y:fl.y,why});if(fl.c>=TW_OPEN&&fl.st===0){fl.st=1;fl.t=TW_WARN;ev(S,'floorwarn',{y:fl.y});}}
+const twMul=S=>S.F.filter(f=>!f.out).length<=2?TW_DUEL:1; // two left: the floors crack faster, so a 1v1 still climbs as often as a four-way
+function twCrack(S,fl,n,why){if(!fl||fl.st===2||n<=0)return;n*=twMul(S);const was=fl.c;fl.c=Math.min(TW_OPEN,fl.c+n);if(was<TW_CRACK&&fl.c>=TW_CRACK)ev(S,'floorcrack',{y:fl.y,why});if(fl.c>=TW_OPEN&&fl.st===0){fl.st=1;fl.t=TW_WARN;ev(S,'floorwarn',{y:fl.y});}}
 function twStep(S){const T=S.tw;
   if(S.elapsed>=TW_CREEP_FROM){const lo=T.fl.reduce((a,b)=>a.y>b.y?a:b);twCrack(S,lo,TW_CREEP,'creep');}
   for(const fl of T.fl){if(fl.st===1&&--fl.t<=0)fl.st=2;}
   const open=T.fl.filter(f=>f.st===2);
-  for(const fl of open){T.fl=T.fl.filter(f=>f!==fl);const ny=twTop(S)-TW_GAP;T.fl.push({id:T.nid++,y:ny,c:0,st:0,t:0});T.v++;ev(S,'flooropen',{y:fl.y,main:fl.main?1:0});ev(S,'floorbuild',{y:ny});}
+  for(const fl of open){T.fl=T.fl.filter(f=>f!==fl);T.v++;ev(S,'flooropen',{y:fl.y,main:fl.main?1:0});if(twMul(S)>1&&T.fl.length>=2)continue; /* two left: the city stops building, the tower shrinks to two floors, the fight comes to a head */const ny=twTop(S)-TW_GAP;T.fl.push({id:T.nid++,y:ny,c:0,st:0,t:0});ev(S,'floorbuild',{y:ny});}
   for(const f of S.F){if(f.out||f.respawn||f.fz>0)continue;const fl=twFloorOf(S,f);if(fl&&fl.c>=TW_CRACK)f.frenzy=Math.min(100,f.frenzy+TW_FILL);}}
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* DRAFT v0.2.37 the ground breaks away in three stages (RULES.shrink, off until he agrees): so a long fight has to come to a head. Each stage is shown first: the cracks over the doomed edge glow for 5 seconds, then it falls into the abyss. Platforms stay. Half-widths: 800 > 560 > 360 > one 200 island. */
@@ -470,6 +472,7 @@ function idle(S,f,dir){
     if(f.jumps<maxJ(f)){f.jumps=Math.max(2,f.jumps+1);f.vy=-JUMP2V;ev(S,'jump2',{s:f.slot,x:f.x,y:f.y});}}
   if(f.kind==='anch'&&f.leash){if(q&B.LIGHT){f.q&=~B.LIGHT;startAtk(S,f,'n_yank');return;}if(q&B.HEAVY){f.q&=~B.HEAVY;startAtk(S,f,'n_whirl');return;}if(q&B.SPECIAL){f.q&=~B.SPECIAL;startAtk(S,f,'n_drag');return;}}
   if(f.kind==='grap'&&(q&B.SPECIAL)&&!(f.inp&(B.JUMP|B.DOWN))&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)){f.q&=~B.SPECIAL;startAtk(S,f,'g_magnet');return;}
+  if(f.kind==='hex'&&(q&B.LIGHT)&&f.ground&&!dir&&!(f.inp&(B.JUMP|B.DOWN))&&S.P.some(p=>p.o===f.slot&&p.mv==='h_bolt')){f.q&=~B.LIGHT;startAtk(S,f,'h_c1');return;} // v0.2.43 one bolt in the air at a time: Space while it flies swings her staff (stops the bolt spam)
   if(q&B.LIGHT){f.q&=~B.LIGHT;startAtk(S,f,pick(f,'L',dir));return;}
   if(q&B.HEAVY){f.q&=~B.HEAVY;startAtk(S,f,pick(f,'H',dir));return;}
   if((q&B.SPECIAL)&&f.kind==='ass'&&zipTo(S,f))return;
@@ -663,6 +666,7 @@ function physics(S,f,dir){
       if(oy<=p.y&&f.y>=p.y&&f.x>p.x0-hw*0.6&&f.x<p.x1+hw*0.6){f.y=p.y;f.vy=0;f.ground=true;f.plat=i;break;}}
       if(!f.ground)for(const z of S.Z){if(z.k!=='ledge'||z.life<=0)continue;if(oy<=z.y&&f.y>=z.y&&Math.abs(f.x-z.x)<z.w/2+hw*0.5){f.y=z.y;f.vy=0;f.ground=true;f.plat=-2;break;}}}
   }
+  if(S.tw&&floorGone(S)&&f.vy<0){const lp=twLowPlat(S);if(lp&&oy-d.h>=lp.y+14-0.01&&f.y-d.h<lp.y+14&&f.x+hw>lp.x0&&f.x-hw<lp.x1){f.y=lp.y+14+d.h;f.vy=0;}} // v0.2.43 the floor over the pit is solid from below, as the ground was: come back round its edge
   if(!f.ground&&!floorGone(S)&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1&&f.y>0&&f.y-d.h<MAIN.depth){
     if(oy-d.h>=MAIN.depth-0.01){f.y=MAIN.depth+d.h;if(f.vy<0)f.vy=0;}
     else if(f.y<(f.kind==='grap'?110:40)&&f.st!=='stun'&&(f.inp&(ox<0?B.R:B.L))){ /* the Grappler's metal arm reaches the lip from much further down */f.y=0;f.vy=0;f.x=ox<0?MAIN.x0+hw*0.6:MAIN.x1-hw*0.6;f.ground=true;f.plat=-1;ev(S,'mantle',{s:f.slot,x:f.x,y:0});} // v0.2.14 mantle: hold toward the stage at its lip and you climb up (no hanging)
@@ -823,7 +827,8 @@ function botThink(S,f){
   if(f.ground)b.flub=null;
   /* v0.2.41 once the abyss has the ground, home is the nearest platform still above it: drift to it, use every jump from below, then the up special */
   if(floorGone(S)&&!f.ground&&f.st!=='stun'){const h=homePlat(S,f);if(h&&(f.y>h.y-24||!platBelow(S,f.x,f.y))){
-    const cx=(h.x0+h.x1)/2,dxh=cx-f.x,mj=maxJ(f),below=f.y>h.y-30;let hd=Math.abs(dxh)>24?(dxh>0?B.R:B.L):0,tp=0;
+    const lp=S.tw?twLowPlat(S):null,under=lp&&f.y>lp.y+4&&f.x>lp.x0-DIM[f.kind].w/2-6&&f.x<lp.x1+DIM[f.kind].w/2+6;
+    const cx=under?(f.x<(lp.x0+lp.x1)/2?lp.x0-60:lp.x1+60):(h.x0+h.x1)/2,dxh=cx-f.x,mj=maxJ(f),below=f.y>h.y-30;let hd=Math.abs(dxh)>24?(dxh>0?B.R:B.L):0,tp=0; // under the floor over the pit: drift out past its edge first
     if(TUNE.flub&&b.flub==null)b.flub=rnd(S)<(f.level==='easy'?0.4:f.level==='normal'?0.04:0);
     if(b.flub){b.hold=hd;b.t=Math.min(b.t,6);return (f.vy>2&&f.jumps<mj&&f.y<h.y-40)?hd|B.JUMP:hd;}
     if(below&&f.vy>-1&&f.jumps<mj)tp=B.JUMP;
@@ -1545,9 +1550,9 @@ const AR=(()=>{
       ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+gc+',0.18)';ctx.fillRect(p.x0+12,p.y+28,p.x1-p.x0-24,3);ctx.globalCompositeOperation='source-over';});},
     /* v0.2.41 the rising abyss: the psychic glow itself, a wavering bright surface over deep violet; the band it will take next glows 5 s ahead */
     tower(S){const T=S.tw,gc=A.gcNow||[110,190,255],t=S.tick,ys=T.fl.map(f=>f.y),top=Math.min(...ys),low=Math.max(...ys),gone=floorGone(S),lo=T.fl.reduce((a,b)=>a.y>b.y?a:b),kl=lo.c/TW_OPEN;
-      ctx.fillStyle='#0a0d18';for(const x of[-TW_W+24,TW_W-56])ctx.fillRect(x,top,32,low-top+(gone?420:160)); // the building's columns
+      ctx.fillStyle='#0a0d18';for(const x of[-TW_W+24,TW_W-56])ctx.fillRect(x,top,32,low-top+(gone?TW_PIT:160)); // the building's columns
       ctx.save();ctx.globalCompositeOperation='lighter';
-      if(kl>0){ctx.strokeStyle='#bff4ff';ctx.lineWidth=2+2*kl;ctx.globalAlpha=0.25+0.6*kl;ctx.beginPath();for(const x of[-TW_W+40,TW_W-40]){const y0=low+(gone?420:160);let yy=y0;ctx.moveTo(x,yy);const end=y0-(y0-low)*Math.min(1,kl*1.6);while(yy>end){yy-=18;ctx.lineTo(x+((yy/18|0)%2?8:-8),yy);}}ctx.stroke();} // the cracks climb the columns toward the lowest floor
+      if(kl>0){ctx.strokeStyle='#bff4ff';ctx.lineWidth=2+2*kl;ctx.globalAlpha=0.25+0.6*kl;ctx.beginPath();for(const x of[-TW_W+40,TW_W-40]){const y0=low+(gone?TW_PIT:160);let yy=y0;ctx.moveTo(x,yy);const end=y0-(y0-low)*Math.min(1,kl*1.6);while(yy>end){yy-=18;ctx.lineTo(x+((yy/18|0)%2?8:-8),yy);}}ctx.stroke();} // the cracks climb the columns toward the lowest floor
       for(const fl of T.fl){const w=fl.main?800:TW_W,k=fl.c/TW_OPEN;if(k<=0)continue;const warn=fl.st===1,bl=warn?((t>>2)&1?1:0.45):1;
         if(fl.c>=TW_CRACK){ctx.globalAlpha=(0.12+0.25*k)*bl;ctx.fillStyle='rgb('+gc+')';ctx.fillRect(-w,fl.y-10,2*w,28);}
         ctx.strokeStyle='#bff4ff';ctx.lineWidth=2+3*k;ctx.globalAlpha=(0.35+0.6*k)*bl;ctx.beginPath();const n=Math.ceil(14*k);

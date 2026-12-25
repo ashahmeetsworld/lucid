@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~02:40 AEDT · Toy 0.2.43 (Catalyst + toy link)
+- Hexer can't spam her bolt: one in the air at a time; Space while it flies swings her staff.
+- Tower draft (off) tuned so a 1v1 lasts about as long as on today's arena (240 v 232 s average, 12 bot matches each).
+
 ## 26 Dec 2026 ~02:05 AEDT · Toy 0.2.42 (toy link only)
 - DRAFT, off: "the cracks climb" (his yes to the logic, 01:57). Three floors; slams and falls crack them; cracked floors feed frenzy; a floor opens and a new one is built on top. Settings row 9.
 - Catalyst stays on 0.2.41. Next: Hexer bolt spam fix, then the drafts behind switches.
