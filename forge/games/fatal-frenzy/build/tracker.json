@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 3:12 am Melbourne time",
- "now": "New match setup and intro are live. Soundtrack and trailers next",
+ "updated": "Sat 26 Dec, 4:06 am Melbourne time",
+ "now": "New move sets, one fighter at a time, until 10 am",
  "sections": [
   {
    "title": "Play, watch and mark",
@@ -9,14 +9,26 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.52",
+     "0.2.61",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
      "wait",
-     "Watch the trailers: two 30 second drafts",
-     "Drafts",
-     "https://claude.ai/artifact/KeGRqMdiBzbnwVwJ5XM93K"
+     "Listen: the soundtrack, menu and three arenas",
+     "Headphones",
+     "https://claude.ai/artifact/RKGgpa1kMVypSS2yqEQz7h"
+    ],
+    [
+     "wait",
+     "Listen: one real fight with realistic sound, 10 seconds",
+     "Headphones",
+     "https://claude.ai/artifact/VLAZHAi5gwZr9dCVKkafDe"
+    ],
+    [
+     "wait",
+     "Watch the trailers, recut to the beat",
+     "v0.2",
+     "https://claude.ai/artifact/85e5cRC9q5hCcGwHCZgv48"
     ],
     [
      "wait",
@@ -110,6 +122,51 @@
      "0.2.49"
     ],
     [
+     "done",
+     "Rushdown: never stops, can't stop",
+     "0.2.55"
+    ],
+    [
+     "done",
+     "Echo: everything happens twice",
+     "0.2.55"
+    ],
+    [
+     "todo",
+     "Anchor: can't be moved",
+     "Move set"
+    ],
+    [
+     "done",
+     "Grappler: never lets go",
+     "0.2.57"
+    ],
+    [
+     "done",
+     "Assassin: never seen",
+     "0.2.57"
+    ],
+    [
+     "done",
+     "Bouncer: nobody gets in",
+     "0.2.60"
+    ],
+    [
+     "done",
+     "Warden: walls anything off",
+     "0.2.60"
+    ],
+    [
+     "done",
+     "Hexer: passes the pain on",
+     "0.2.60"
+    ],
+    [
+     "todo",
+     "Blind test: name every fighter from their first Space",
+     "You"
+    ],
+    [
      "doing",
      "Playtest every arena: 1 to 3 bots, all difficulties, every kind of player",
      "You"
@@ -130,8 +187,8 @@
      "About 8 am"
     ],
     [
-     "doing",
-     "Soundtrack: title menu and the three arenas, evolving with the fight",
+     "done",
+     "Soundtrack: menu and three arenas made, waiting on your ears",
      "You"
     ]
    ],
@@ -173,21 +230,6 @@
     ],
     [
      "todo",
-     "Rushdown's new move set: never stops, can't stop",
-     "Videos"
-    ],
-    [
-     "todo",
-     "Echo's new move set: everything happens twice",
-     "Videos"
-    ],
-    [
-     "todo",
-     "New move sets for Assassin, Bouncer, Warden, Hexer, Anchor and Grappler",
-     "Essence 2"
-    ],
-    [
-     "todo",
      "Hexer's new Q, our best guess",
      "Essence 2"
     ],
@@ -198,7 +240,7 @@
     ],
     [
      "doing",
-     "Sound, restarted: one real fight, realistic and in sync, for your ears",
+     "Sound, restarted: one real fight is ready, waiting on your ears",
      "You"
     ]
    ],

@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v2.6, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.8, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -100,3 +100,16 @@ Sheets: each creature appears once (frames + one in-game panel), no self-awarded
 - Hearing's wheel: "cool" = KEEP. Hearing's juggler: "i like it" = KEEP. Smell's doctor: "dope af" = KEEP. Taste's diver: "keep it but needs work cool idea" = redrawn, sheet-r1/diver-v0.3.png, NOT JUDGED (reviewer 7/9 on the try before; the wave was redrawn after).
 - No comment = OFF the full sheet (drawings kept): runner, whisper, ribbon, wings, bearer, cupper, echo, stack, palm, doorway, bath, hats, carrier, chair, plinth, and from v0.1 breath, moth, queue, brim. Our reading of Ashah's 25 Dec rule; told to Ashah.
 - Full sheet = monster-sheet-3x3-v0.9.png. Our note, not Ashah's: both Hearing keeps are many faces acting as one.
+
+## 26 Dec 2026, 3:33am AEDT (Ashah, pins on the reference row of sheet v0.9)
+- "remove image", "removei mage", "remove" = three pictures off the row: the hooded figures, the tiny-sprites sheet, the temple guardian. 15 pictures left. Our reading: off the row only; Ashah's 1:45am words about variety and strangeness still guide the monsters.
+- With-pictures sheet is now v0.10 (project files only). No monster changed, so the plain sheet stays v0.9.
+
+## 26 Dec 2026, 3:34am AEDT (Ashah)
+- "can u generate 5 more sprites each for hearing, smell, taste, ego and memory", inspired collectively by the remaining pictures: "mix and match the styles and ideas into unique ideas that feel cohesive across the game but individualised for the dungeon itself".
+- "remove image" on the night market picture: off the row, 14 left. Not used for any of the 25.
+- DRAWN, NOT JUDGED: sheet-r1/new-25-v0.2.png (frames in sheet-r1/mix/, code mix_*.py). Hearing: hymnal, drummer, vigil, seat, skyline. Smell: sitter, chimney, bouquet, coil, gardener. Taste: menu, waiter, cake, gobstopper, ladle. Ego: crown (file: castle), admired, knight, stage, climb. Memory: music box, clock, fort, snow globe, ferry.
+- Our shared rule for them (draft): shut or asleep at rest, the attack opens it and shows what's inside.
+- Reviewer, finish/potential, on v0.1 BEFORE fixes, not rescored: hymnal 7/8, drummer 6/7, vigil 8/8, seat 6/8, skyline 8/9; sitter 6/8, chimney 7/8, bouquet 8/8, coil 5/8, gardener 7/7; menu 7/7, waiter 7/8, cake 8/8, gobstopper 7/8, ladle 7/7; crown 8/9, admired 7/7, knight 8/8, stage 8/9, climb 7/8; music box 8/8, clock 8/9, fort 6/9, globe 8/9, ferry 7/8.
+- Redrawn after it: fort opening, sitter's smoke, coil, admired's faces, menu's lines, gardener's coat, climb's door, plus small fixes. Known weak spot: too many attacks throw up extra arms.
+- The hollow's attack, tried again without horns or fangs: its face opens and something small is in there. sheet-r1/hollow-before-after-v0.1.png. DRAFT, not judged, not reviewed. The old attack is kept and the full sheet still shows it.

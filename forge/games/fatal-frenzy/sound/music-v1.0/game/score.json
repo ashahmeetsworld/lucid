@@ -1,0 +1,544 @@
+{
+ "menu": {
+  "beat": 0.5333333333333333,
+  "bpm": 112.5,
+  "pad": 0.1,
+  "stems": {
+   "pad": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "arp": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "tune": {
+    "bars": 32,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "heart": {
+    "bars": 1,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "kick": {
+    "bars": 8,
+    "g": 1.1484,
+    "bus": "beat",
+    "hold": false
+   },
+   "perc": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "bass": {
+    "bars": 16,
+    "g": 1.3435,
+    "bus": "low",
+    "hold": false
+   },
+   "bassL": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "low",
+    "hold": false
+   },
+   "steel": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "lead": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   }
+  },
+  "mix": [
+   {
+    "pad": 1,
+    "arp": 0.55,
+    "tune": 1,
+    "heart": 0.8
+   },
+   {
+    "pad": 1,
+    "arp": 1,
+    "tune": 0.75,
+    "kick": 1,
+    "perc": 1,
+    "bass": 1
+   },
+   {
+    "pad": 0.75,
+    "arp": 0.8,
+    "kick": 1,
+    "perc": 0.9,
+    "bassL": 1,
+    "steel": 0.9,
+    "lead": 0.85,
+    "tune": 0.35
+   }
+  ],
+  "frz": [
+   null,
+   null,
+   null
+  ],
+  "trim": [
+   1.55,
+   1.09,
+   1.34
+  ],
+  "land": 1.0666666666666667
+ },
+ "breaks": {
+  "beat": 0.46875,
+  "bpm": 128.0,
+  "pad": 0.1,
+  "stems": {
+   "pad": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "kick0": {
+    "bars": 8,
+    "g": 1.1024,
+    "bus": "beat",
+    "hold": false
+   },
+   "kick1": {
+    "bars": 8,
+    "g": 1.1509,
+    "bus": "beat",
+    "hold": false
+   },
+   "kick2": {
+    "bars": 8,
+    "g": 1.1301,
+    "bus": "beat",
+    "hold": false
+   },
+   "steel0": {
+    "bars": 2,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "steel1": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "steel2": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "perc": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "perc1": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "back2": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "bass0": {
+    "bars": 16,
+    "g": 1.2153,
+    "bus": "low",
+    "hold": false
+   },
+   "bass1": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "low",
+    "hold": false
+   },
+   "bass2": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "low",
+    "hold": false
+   },
+   "tune": {
+    "bars": 32,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "groan": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "frz": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "open",
+    "hold": true
+   }
+  },
+  "mix": [
+   {
+    "pad": 1,
+    "kick0": 1,
+    "steel0": 1,
+    "perc": 0.8,
+    "bass0": 1,
+    "tune": 0.8
+   },
+   {
+    "pad": 0.9,
+    "kick1": 1,
+    "steel1": 0.95,
+    "perc1": 0.9,
+    "bass1": 1,
+    "tune": 1.2,
+    "groan": 0.5
+   },
+   {
+    "pad": 0.8,
+    "kick2": 1.05,
+    "steel2": 1,
+    "back2": 0.9,
+    "bass2": 1,
+    "tune": 1.45,
+    "groan": 1
+   }
+  ],
+  "frz": [
+   "frz",
+   "frz",
+   "frz"
+  ],
+  "trim": [
+   0.95,
+   1.28,
+   1.7
+  ],
+  "land": 0.9375
+ },
+ "sinks": {
+  "beat": 0.5625,
+  "bpm": 106.7,
+  "pad": 0.1,
+  "stems": {
+   "lounge0": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "lounge1": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "lounge2": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "pad0": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "pad2": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "dust": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "kick0": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "kick2": {
+    "bars": 8,
+    "g": 1.1096,
+    "bus": "beat",
+    "hold": false
+   },
+   "brush0": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "brush1": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "brush2": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "bass0": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "low",
+    "hold": false
+   },
+   "bass1": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "low",
+    "hold": false
+   },
+   "bass2": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "low",
+    "hold": false
+   },
+   "deep": {
+    "bars": 4,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "frz": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "open",
+    "hold": true
+   },
+   "frz2": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "open",
+    "hold": true
+   }
+  },
+  "mix": [
+   {
+    "lounge0": 1.15,
+    "dust": 1,
+    "pad0": 0.7,
+    "kick0": 0.95,
+    "brush0": 1,
+    "bass0": 1
+   },
+   {
+    "lounge1": 1,
+    "dust": 0.8,
+    "pad0": 1,
+    "kick0": 1.1,
+    "brush1": 1,
+    "bass1": 1,
+    "deep": 0.6
+   },
+   {
+    "lounge2": 1,
+    "dust": 0.5,
+    "pad2": 1,
+    "kick2": 1,
+    "brush2": 1,
+    "bass2": 1,
+    "deep": 1
+   }
+  ],
+  "frz": [
+   "frz",
+   "frz",
+   "frz2"
+  ],
+  "trim": [
+   1.17,
+   1.26,
+   1.31
+  ],
+  "land": 1.125
+ },
+ "splits": {
+  "beat": 0.5,
+  "bpm": 120.0,
+  "pad": 0.1,
+  "stems": {
+   "pad": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "street0": {
+    "bars": 1,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "street1": {
+    "bars": 2,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "street2": {
+    "bars": 4,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "tune0": {
+    "bars": 32,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "tune1": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "tune2": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "arp": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "air",
+    "hold": true
+   },
+   "kick": {
+    "bars": 8,
+    "g": 1.1024,
+    "bus": "beat",
+    "hold": false
+   },
+   "kick2": {
+    "bars": 8,
+    "g": 1.1509,
+    "bus": "beat",
+    "hold": false
+   },
+   "perc": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "perc2": {
+    "bars": 8,
+    "g": 1.0,
+    "bus": "beat",
+    "hold": false
+   },
+   "bass0": {
+    "bars": 16,
+    "g": 1.1191,
+    "bus": "low",
+    "hold": false
+   },
+   "bass1": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "low",
+    "hold": false
+   },
+   "bass2": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "low",
+    "hold": false
+   },
+   "halves": {
+    "bars": 16,
+    "g": 1.1528,
+    "bus": "beat",
+    "hold": false
+   },
+   "frz": {
+    "bars": 16,
+    "g": 1.0,
+    "bus": "open",
+    "hold": true
+   }
+  },
+  "mix": [
+   {
+    "pad": 1,
+    "street0": 1,
+    "tune0": 1,
+    "kick": 1,
+    "perc": 0.75,
+    "bass0": 1
+   },
+   {
+    "pad": 1,
+    "street1": 1.1,
+    "tune1": 1,
+    "arp": 0.8,
+    "kick": 1,
+    "perc": 1,
+    "bass1": 1
+   },
+   {
+    "pad": 0.55,
+    "street2": 1.15,
+    "tune2": 1,
+    "halves": 1,
+    "kick2": 1,
+    "perc2": 1,
+    "bass2": 1
+   }
+  ],
+  "frz": [
+   "frz",
+   "frz",
+   "frz"
+  ],
+  "trim": [
+   0.93,
+   1.06,
+   1.17
+  ],
+  "land": 1.0
+ }
+}

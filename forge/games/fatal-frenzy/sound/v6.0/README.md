@@ -6,9 +6,9 @@ Videos (project files): `fatal-frenzy/sound-v6.0/`. Light, heavy and finisher fr
 ## The recipe, four parts to every hit
 | Part | Made from | When |
 |---|---|---|
-| Breath | bamboo and soft air, pulled inward | stops as the flash lands |
-| Crunch | celery, bark, packed snow, crushed cabbage, leather, a little low weight | first break on the flash frame, smaller breaks after it |
-| Crackle | embers, ice, twigs, fine grit | fills the freeze, thins out after the launch |
+| Breath | a heavy stick through air, plus a soft flame on the big ones, played inward | stops as the flash lands |
+| Crunch | celery, tree bark, packed snow, crushed cabbage, a little low weight | first break on the flash frame, smaller breaks after it |
+| Crackle | wood fire pops, icicles, walnut, crumbling stone, sugar | fills the freeze, thins out after the launch |
 | Glow | bowed glass and singing bowls, tuned to F# minor | barely there on lights, opens at the launch on heavies, blooms on the finisher |
 
 One room for everything. Louder hits are longer hits: more small breaks, more crackle, more glow.

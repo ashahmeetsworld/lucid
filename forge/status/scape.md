@@ -919,3 +919,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 
 ## 26 Dec 2026 · Scape · keeps from the new monsters (drawing only, nothing in the game changed)
 - Ashah kept Hearing's wheel and juggler, Smell's plague doctor and Taste's diver ("keep it but needs work cool idea"); the diver is redrawn, not judged yet. Unpinned ones are off the sheet. `games/scape/art/enemies/sheet-r1/monster-sheet-3x3-v0.9.png`; verdicts in `art/enemies/SOURCE.md` v2.6.
+
+## 26 Dec 2026 · Scape · twenty-five new monster drafts (drawing only, nothing in the game changed)
+- Ashah, 3:34am AEDT: five more each for Hearing, Smell, Taste, Ego and Memory, mixing the reference pictures, "cohesive across the game but individualised for the dungeon itself".
+- DRAFT, not judged: `games/scape/art/enemies/sheet-r1/new-25-v0.2.png`, plus the hollow's attack redrawn without horns or fangs (`hollow-before-after-v0.1.png`). Verdicts and scores: `art/enemies/SOURCE.md` v2.8.

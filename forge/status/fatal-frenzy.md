@@ -4,6 +4,33 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~04:30 AEDT · Toy 0.2.62 (Catalyst + toy link)
+- Whole move sheet measured with names hidden (10 inputs x 8 fighters: Space 1-2-3, E, down/forward/up Space, Q, forward E, down E). Up-Space was one template on six fighters and down-Space on five; Echo's second and third hit and her low heavy matched Assassin's. 14 new moves under the new sets, each in the fighter's own grain: Echo's rise floats you for her shadow, Warden lifts a tall shield wall, Hexer raises a curse pillar away from her, Anchor's rise drags you in on the chain, Grappler hugs and lifts, Hexer's low hex creeps along the floor, Assassin slides under, Echo's sweep pops you up, Echo's string steps back then rises, Echo's forward fades then flies, Grappler's forward is a slow body charge, Echo's low heavy bursts tall both ways, Hexer's sinking heavy lands far from her, Warden's first Space is now a tall overhead. No pair left closer than our near-twin line; closest first hits are Rushdown and Assassin (both step in; his tuning pair).
+- The effects-lock test held (1v1 flash 32.5 a minute, floor 24.3). Note: that count swings 22 to 37 from one move's push alone (4 fights, one matchup), so it is a noisy guard.
+
+## 26 Dec 2026 ~04:10 AEDT · Toy 0.2.61 (Catalyst + toy link)
+- First-Space test with names hidden: Rushdown, Assassin, Warden, Echo and Grappler all opened with the same jab (same timing, same reach, no step). Four now open with their own shape: Rushdown a snap step-in (fastest in the game), Assassin a dash cut, Warden a slow shield shove that knocks you back, Grappler a long reach that drags you in. Echo keeps hers (the shadow doubles it), Anchor hooks, Hexer curses, Bouncer pokes from far. Old sets still in Settings.
+- Fix: a Space pressed during a hit's freeze is no longer lost (it ran out the 6-frame buffer before the freeze ended, so long strings sometimes stopped short).
+- Times on the last six entries corrected to when they really shipped (03:27 to 03:56).
+
+## 26 Dec 2026 ~03:56 AEDT · Toy 0.2.60 (Catalyst + toy link)
+- Hexer's move set: hurt, her curse flips your controls; hold Space to curse herself, then E hands it to everyone. All eight fighters now have their new sets on.
+
+## 26 Dec 2026 ~03:52 AEDT · Toy 0.2.59 (Catalyst + toy link)
+- Warden's move set: up to three solid walls (they box him in too), slams crack them, E smashes his own wall for his biggest hit.
+
+## 26 Dec 2026 ~03:47 AEDT · Toy 0.2.58 (Catalyst + toy link)
+- Bouncer's move set: each clean tip makes his reach grow; get deep inside it and his hits go soft.
+
+## 26 Dec 2026 ~03:42 AEDT · Toy 0.2.57 (Catalyst + toy link)
+- Assassin's move set: cuts leave wounds hanging, E opens them all (twice as hard up close), one clean hit on her closes them.
+
+## 26 Dec 2026 ~03:35 AEDT · Toy 0.2.56 (Catalyst + toy link)
+- Grappler's move set: grabs take hold; Space headbutts charge you, E throws, Q magnet; break out with E on a headbutt; his back is open while he holds.
+
+## 26 Dec 2026 ~03:27 AEDT · Toy 0.2.55 (Catalyst + toy link)
+- His go: the new move sets are ON (Settings row 11 brings back the old). Rushdown's gears and Echo's following shadow (high and low at once). Faster arena art.
+
 ## 26 Dec 2026 ~03:50 AEDT · Toy 0.2.54 (Catalyst + toy link)
 - Draft, off in Settings: Rushdown's move set (three gears, can't brake in top gear, the dead stop into E).
 
@@ -485,6 +512,15 @@ For the A·M·W OS / Zeitgeist Hub:
 - His call: v4.0 is turned down. "ground them first in making them realistic", "not at all abrasive", "out of sync".
 - Done: one ten second Grappler fight with real free recordings on its own frames, plus the silent twin. Games/fatal-frenzy/sound/v5.0/ holds the map, tools and sources. Two separate reviews.
 - Waiting on his ear. Nothing in the toy, nothing shipped. No other fighters until he has heard it.
+
+---
+
+## 26 Dec 2026 · soundtrack v1.0, title menu and three arenas
+- His ask: the trailer music is "the kind of music hte game needs to have"; a soundtrack for the title menu and each of the three arenas, "same exact vibe", slightly different to suit, maybe evolving with the gameplay or the setting.
+- Done: https://claude.ai/artifact/RKGgpa1kMVypSS2yqEQz7h. Four tracks in one key with one shared tune. Each moves from calm to chaos as the floor goes; frenzy opens the arenas up. Source and hand-over: games/fatal-frenzy/sound/music-v1.0/.
+- Overnight: phone sizes checked, a game-ready set at 11.3 MB (was 24), and levels for playing under the hits. All in the README there.
+- DRAFT: all of it, until he has heard it. Not in the toy, nothing shipped.
+- For the A·M·W OS / Zeitgeist Hub: nothing yet.
 
 ---
 

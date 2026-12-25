@@ -64,3 +64,4 @@ Newest on top. `date · project · version · what changed`
 - 2026-12-25 · Scape · SET-FROM-THE-CHAT.md v1.0 (new): how the dungeons, havens and party were built, what Ashah turned down, unwritten lessons. COHESIVE-SET.md v1.1: steps 3, 6, 7, the frame note and the limits corrected from the chat. README.md: one row.
 - 2026-12-25 · A·M·W OS · Added `WORLD-AND-CAST-FROM-THE-OS.md` and `MEME-COMMERCE.md`, asked for by Fatal Frenzy with his OK. His words are marked HIS and kept apart from our reading.
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: a fixed-step game stutters on fast screens unless it draws between steps (how to measure it headless).
+- 2026-12-26 · Fatal Frenzy · TRANSFER.md: music that follows the fight (loops on a circle, bar-line swaps, the change-your-mind test).

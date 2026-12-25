@@ -1335,6 +1335,62 @@
           "size": 2659655,
           "sha256": "c487005b625b38461753bf875a09197b42524ad0130f75a2a7a16e70abf50946",
           "notes": "Draft (off): Rushdown's three gears, can't brake, the dead stop"
+        },
+        {
+          "version": "0.2.55",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.55/index.html",
+          "size": 2661979,
+          "sha256": "2bf066c97e95613f7cc73b36bd86a0ccff27c22bca0f862b8ffbebc8b8440ad2",
+          "notes": "Move sets ON (his go): Rushdown's gears, Echo's following shadow; old sets in Settings"
+        },
+        {
+          "version": "0.2.56",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.56/index.html",
+          "size": 2665593,
+          "sha256": "c11a3c4ff2050a270be77986df71b09d2872e61bb45ee1c16f67ed04893ecac9",
+          "notes": "Grappler's move set: hold, headbutts charge, E throw, Q magnet, break out on the headbutt"
+        },
+        {
+          "version": "0.2.57",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.57/index.html",
+          "size": 2668072,
+          "sha256": "55a8f1f1a9fa7c0728a0db4b21fb2693ad6329e8900db792e74fc3a661c9124a",
+          "notes": "Assassin's move set: wounds hang, E opens them, one clean hit closes them"
+        },
+        {
+          "version": "0.2.58",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.58/index.html",
+          "size": 2668936,
+          "sha256": "c81639f2c9b13d07fa9e339aebe9c1ea780761fa5a1d8192da06cbea8ced6e5b",
+          "notes": "Bouncer's move set: reach grows with every clean tip; soft inside it"
+        },
+        {
+          "version": "0.2.59",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.59/index.html",
+          "size": 2671534,
+          "sha256": "04fe75837cafb8ae774bb85ea59a3a7d5eafb65305882e6a9fd1e0faa4e9cf4d",
+          "notes": "Warden's move set: three solid walls, slams crack them, E smashes his own wall"
+        },
+        {
+          "version": "0.2.60",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.60/index.html",
+          "size": 2674132,
+          "sha256": "ede7f9dd1ef1649d00dd2e7582c9d65b6d957318e4919d4f1cbd9481daec0111",
+          "notes": "Hexer's move set: hurt curse flips you; hold Space to curse herself, E hands it out"
+        },
+        {
+          "version": "0.2.61",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.61/index.html",
+          "size": 2675426,
+          "sha256": "95a88b09bbe003fde939275a6008a22f41549471d61fd2bf65fd526ada260fad",
+          "notes": "first-Space signatures: four fighters get their own first hit; presses no longer lost during a hit's freeze"
+        },
+        {
+          "version": "0.2.62",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.62/index.html",
+          "size": 2678694,
+          "sha256": "efd5ea63364405b7bcfea50a4d225de6311ba72292e73780b0d4534f2d1b1d79",
+          "notes": "move sheet near-twins: 14 new moves so no two fighters share an attack shape"
         }
       ]
     }
