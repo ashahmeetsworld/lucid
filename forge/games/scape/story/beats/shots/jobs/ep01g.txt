@@ -1,0 +1,2 @@
+#### dusk
+await S.jumpT('Ep 1 · Day 1 · home at dusk'); await wait(700); L(await st()); if(await E('scene')!=='out'){ L(await S.door('d.side==="e" && d.to==="out"')); await wait(800); } await drain(); L(await st()); await walk(160,await E('hero.y|0'),{r:6,max:12000}); L(await st()); for(let i=0;i<14;i++){ await wait(1000); if(await E('!!convo')) await press('Enter',200); } L(await st()); S.err();

@@ -10,9 +10,9 @@
 TITLE = "Scape · Story beats"
 VERSION = "v0.23"
 DATE = "25 Dec 2026"
-BUILT_NOTE = "All 21 episodes of Act 1 play through in the live game, and every episode has had its second pass. The pictures on their pages come from v0.82 to v0.89. The old build at the back shows v0.29 to v0.32."
+BUILT_NOTE = "All 21 episodes of Act 1 play through in the live game, and every episode has had its second pass. The pictures on their pages come from v0.82 to v0.90. The old build at the back shows v0.29 to v0.32."
 
-AS_OF = "Current to 25 Dec, morning, and with the live build to v0.89: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
+AS_OF = "Current to 25 Dec, morning, and with the live build to v0.90: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
 
 CHANGES = [
     ("All of Act 1, second pass", "Every episode and both dungeons were lifted overnight. The pictures are new, and each episode has a line on what changed. All drafts."),
@@ -513,7 +513,7 @@ SEASON = [
 # (n, name, what arrives, state)  state: playable / next / waiting
 # the live game's pictures: shots/picks.txt is the one list (episode, place, frame, caption); shots/place.py makes the files
 import os as _os
-LIVE_BUILD = "v0.89"
+LIVE_BUILD = "v0.90"
 LIVE = {}
 for _l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "shots", "picks.txt")):
     if _l.strip() and _l[0] != "#":
