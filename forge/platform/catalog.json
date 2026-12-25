@@ -942,6 +942,13 @@
           "size": 46159733,
           "sha256": "36f72b3e7e690115b0ac3277bac767b60e71eb39653c69ee44571aa27f443d8c",
           "notes": "Act 1 demo v0.99.50: the crossing's own ship waits at the city pier with everyone beside it, the corner shop rebuilt, Continue lights up for a save in any slot"
+        },
+        {
+          "version": "0.99.51",
+          "path": "forge/platform/builds/scape/0.99.51/index.html",
+          "size": 46159953,
+          "sha256": "32b42f6049bfd986e99626fb7a74dedff33bff09ee00f351dc6ec1ab13c7ccb0",
+          "notes": "Act 1: a New Game played in one sitting no longer freezes on the west road in ep 4"
         }
       ],
       "release": "upcoming",
