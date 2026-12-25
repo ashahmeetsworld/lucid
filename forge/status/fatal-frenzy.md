@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~03:10 AEDT · Toy 0.2.51 (Catalyst + toy link)
+- The match intro: Fault Line VS for a 1v1, the match-up for three and four; skippable, short on a rematch.
+
 ## 26 Dec 2026 ~03:00 AEDT · Toy 0.2.50 (Catalyst + toy link)
 - Readability in the new arenas: the camera keeps players clear of the health cards; lighter air behind fighters in the skyscraper and the hotel.
 
