@@ -2,7 +2,7 @@
 His words, 26 Dec: three ways of giving way: it breaks, it sinks, it splits, "set in unqiue places within the setting that each shwocase the world and city at alrge".
 The places are DRAFTS he hasn't picked: skyscraper being built (breaks), grand old hotel (sinks), night market on a bridge street (splits). Labels are working names.
 
-- `arenas.js`: the drop-in for the toy. Draws only; reads S, cam, MAIN, PLATS, clamp, abOf, floorGone. Same hooks as AR plus name(). Don't edit by hand.
+- `arenas.js`: the drop-in for the toy. Draws only; reads S, cam, MAIN, PLATS, clamp, abOf, floorGone. Defines ARENA_ART (breaks, sinks, splits), same hooks as AR plus name(). Don't edit by hand.
 - `out/`: every layer and floor state as PNG. 1 art pixel = 4 world units.
 - `src/`: the painting code. Repaint and photograph one arena: `cd src && bash go.sh breaks`. `perf.js` compares the cost of a frame with today's arena.
 - Floors: `_whole`, `_cracked` (from 50), `_broken` (giving way), `_g1/_g2` soft light, `_bits` the falling pieces. The break always follows the crack.
