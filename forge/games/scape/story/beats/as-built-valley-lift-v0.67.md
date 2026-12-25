@@ -22,3 +22,12 @@ DRAFT, for Ashah to judge. valley scale fix = Catalyst v0.80, 25 Dec 5:28am AEDT
 
 # The tree and the camp at night, v0.84 and v0.87 (25 Dec 2026)
 DRAFT, for Ashah to judge. valley, last two pieces before the freeze, 25 Dec. v0.84 (10:49am AEDT): the tree in the broken wall redrawn as a real old tree in flower, the town's blossom and light through the gap (one review before the redraw: finish 6, potential 7; the new tree not scored). v0.87 (11:10am AEDT): the camp at night, town lanterns behind the boards, long fire shadows, sparks (not scored). Real keys: eps 5, 6, 7 on the tree build, eps 5 and 8 on the night build; 64 story jumps open. The root's flowers turn amber once it is sawn. Source: demo/v0.53-valley-src (kc1.js parts H and I, art/wall53.py grip()). Left: beats-book pictures for eps 4 to 8.
+
+# Feel test, episodes 4 to 8 (25 Dec 2026)
+SHIPPED v0.92: episode 6's three goals say which way to go.
+PARKED, on forge, NOT shipped (source demo/v0.53-valley-src/kc1.js):
+- Part K, tested by a full run of episode 8: holding the hill, the mud comes on a little slower each time it gets past him (down to 45%). Ship first.
+- Part L, NOT finished: a small blue bird that flies ahead, lands, looks back and waits (ep 6, ep 8 morning), so the way reads without words. First test: it appears and waits; the test walker stopped at (1556, 2871) while following it, so check what blocks him by the tree. Not tried in episode 8.
+To re-weld on a newer build, the strip pair is the v0.92 build and the live build it was welded on.
+Read with all text hidden: episodes 4, 5 and the night camp read; episode 6's start is the worst (nothing on screen says west), then the ep 8 morning (nothing points to the note by the gate).
+Every nearby prompt at seven story points answers, and pick-ups give something.

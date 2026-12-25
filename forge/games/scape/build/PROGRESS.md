@@ -111,3 +111,5 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - WORST LEFT, ep 17's start: with the words covered, nothing at the gate says "up the hill"; about 42 s walk to the square. Idea, not built: the same guide by day (pale butterflies) to the old man, the ivy wall, then the gap.
 - Slow but alive: ep 18, about 35 s from the gap to the first moment; no prompts beyond the canal on the way.
 - With words covered, eps 14, 18 and 19 read from light and people (judged from opening frames, with the text still on screen: my hide-text switch did not work; fix that first next time). Ep 15 not looked at this way.
+
+- Valley feel test (25 Dec, 12:26pm AEDT): v0.92 shipped (episode 6 goals say where). Parked on forge, not shipped: easier hill hold (tested), guide bird (unfinished). Worst spot left: with text hidden, nothing at the start of episode 6 says to go west. Details: as-built-valley-lift-v0.67.md.
