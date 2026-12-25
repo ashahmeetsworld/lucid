@@ -847,3 +847,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Ashah on the city and Heart, 7:31 to 7:34pm: "absolutely stunning", and the standard is set; the Act 2 full build waits for the plot.
 - Reviewer, finish / potential, last scores: city approach 7.5/9, city streets 7/8.5, dead street + lab 6.5/8.5, shop 6/8; Heart approach 7/8.5, lanes 6.5/8.5, fountain 7.5/8.5, hall 7/8.5; Throat lower streets 7/9, top 6.5/8.5, opening + ledge 6.5/8.5, passage 7.5/8.5, long-table hall 6/8.5. Main faults in those under 7 fixed after, not re-scored.
 - Walked with real keys, no errors, about 0.3 to 0.5 ms of work a frame. NOT checked: sound by ear.
+
+## 25 Dec 2026, 8:40pm AEDT · Scape · builds can't drop each other's work any more
+- What happened: two builds went up as v0.99.41 twenty seconds apart (the port's morning sun, then the ranch's paths), and the second replaced the first. The port's part came back in v0.99.43.
+- Checked every build from v0.99.26 to v0.99.45: nothing that shipped is missing from v0.99.45, lag fixes included.
+- `forge/platform/ship.py` v0.4 now stops a Scape build that reuses a number, was made on an older copy, or lost anything live. Fatal Frenzy gets the same report as a warning only.
