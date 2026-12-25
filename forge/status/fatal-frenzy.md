@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~03:00 AEDT · Toy 0.2.50 (Catalyst + toy link)
+- Readability in the new arenas: the camera keeps players clear of the health cards; lighter air behind fighters in the skyscraper and the hotel.
+
 ## 26 Dec 2026 ~03:10 AEDT · Toy 0.2.49 (Catalyst + toy link)
 - The three main arenas are painted: a skyscraper being built (breaks), a grand old hotel (sinks), a night market on a bridge street (splits). Places are drafts.
 
@@ -438,3 +441,20 @@ For the A·M·W OS / Zeitgeist Hub:
 
 For the A·M·W OS / Zeitgeist Hub:
 - The Value and Strategy dividers (your chapters) now carry the kit's crack and chapter words. The words on them are unchanged.
+
+---
+
+## 26 Dec 2026 · match intro v0.2, ready for the next toy build
+- His ask: every match should start like the match-up clip. His split: "do fault line for 1v1, and match up 3 and 4 players". After the first clip: "looks fkn dope af".
+- Done: games/fatal-frenzy/design/match-intro/ (intro.js, add_intro.py, README). About 2 seconds, any key skips, rematches get a shorter one. Silent. Passed a separate reviewer in round two; tested inside toy 0.2.48.
+- Not in the live game yet: the build thread puts it in.
+- For the A·M·W OS / Zeitgeist Hub: he asked for the title maker and the fighter move sets page in the Lucid Studios section. The project chat passed it on.
+
+---
+
+## 26 Dec 2026 · sound round v4.0, a voice for every fighter
+- His ask: each fighter their own sound, arena audio that lives and changes, sound as a language (who, good or bad, what's coming).
+- Done: https://claude.ai/artifact/HRBUHvJYg6my2JzF3jv8wM. 21 fighter sets across eight fighters, three pit voices, three arenas with a crack slider, a demo fight and an ear test. His seven earlier picks are untouched at the top. Source: games/fatal-frenzy/sound/v4.0/.
+- DRAFT: the language and every set, until he picks by ear.
+- Nothing in the toy, nothing shipped. Ninth fighter, runes and music not started.
+- Studio Book: one line in TRANSFER.md on sound as a language.

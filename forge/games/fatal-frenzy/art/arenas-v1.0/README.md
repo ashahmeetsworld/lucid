@@ -8,4 +8,5 @@ The places are DRAFTS he hasn't picked: skyscraper being built (breaks), grand o
 - Floors: `_whole`, `_cracked` (from 50), `_broken` (giving way), `_g1/_g2` soft light, `_bits` the falling pieces. The break always follows the crack.
 - Light rule: one light, from far below. Crack glow stays under the floor line so it never covers a fighter.
 - Splits: `split(S)` draws the whole street, both torn edges, the next piece and the falling bits from S.gapL, S.gapR and S.sp; `floor()` is empty on purpose. Nothing in the far layer may sit at floor height, or it reads as a place to land.
+- Air behind fighters (v1.0.1): `air()` hangs soft light above each floor in breaks and sinks, so dark fighters read. Behind them it's about 45% brighter; it costs roughly 1.5 to 3 ms a frame in headless Chrome without a graphics card.
 - Checks, 26 Dec: frame cost breaks 15.4 ms v 14.2 for the old hall, sinks 14.0 v 14.4, splits 14.9 v 15.0. Motion was judged from stills only.

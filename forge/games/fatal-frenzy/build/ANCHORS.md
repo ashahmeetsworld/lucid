@@ -15,6 +15,7 @@ Make them with `toy/v0.2/tests/blind.js` (two builds) and `lineup.js` (the fight
 |---|---|---|
 | "1v1 easy bot is insanely boring and goes nowhere" (25 Dec) | BOREDOM at 2+ on 0.2.27 | Old sign (5 s with no contact): didn't lead anyone to it. New sign (`turns.js`): yes, 42 s flat on 0.2.27 |
 | "all the attacks feel the same" (25 Dec) | the wind-up silhouette sheet, or the Reader | The sheet shows it (made after his note). Judges on the line-up named which attacks feel alike, and agreed with each other; Reader not run yet |
+| "the gameplay feels way smoother btw rn...so whatever youve done is really good...and its quite readable so far too" (26 Dec 02:27, playing a build from 0.2.44 to 0.2.46: 0.2.39's in-between drawing on fast screens, effects as 0.2.36) | KEEP, not fire: every build holds keys.js frame rate (55+ headless, four fighters), the four-bot Hard frame rate in each arena (0.2.49: hall 59, breaks 55, sinks 57, splits 57) and look.js 19/19. A draft that slows frames or covers fighters stays off until he sees it | Guarded from 0.2.49 on |
 | Loves the x-ray as it is (18 Dec) | nothing. A judge who calls it "too often" is noted, never followed | Both new judges still raised it as a risk, so the brief now says "including how often it shows" |
 
 ## C · The crew's own score
