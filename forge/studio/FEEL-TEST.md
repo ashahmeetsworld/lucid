@@ -11,7 +11,7 @@ Claude does not feel boredom or wonder the way a person does. It reads the signa
 ## Each game sets its own wanted feelings
 The UNWANTED list is the same for every game. The WANTED list is the game's own north star:
 - Scape: wonder (with intrigue, immersion, wanderlust, surrealism, whimsy, and a felt state change at key moments).
-- Fatal Frenzy: adrenaline. Its team writes its own wanted list in its window (for example: rush, hype, the comeback, the shared laugh). Import the METHOD, never another game's mood.
+- Fatal Frenzy: adrenaline, in eight feelings: excitement, tension, surprise, satisfaction, competitive obsession, social energy, unpredictability, spectacle (his vision list). Its list, players and stages: forge/games/fatal-frenzy/build/FEEL-TEST.md. Import the METHOD, never another game's mood.
 
 ## Marks
 Each feeling gets 0 to 3 at every stage (0 = absent, 3 = strong). Unwanted feelings target 0. Wanted feelings should be present where they belong. Any unwanted mark of 2 or more is fixed before any polish.
@@ -37,7 +37,7 @@ Each feeling gets 0 to 3 at every stage (0 = absent, 3 = strong). Unwanted feeli
 - The fighter: wants action. Tests frustration and long quiet stretches.
 - The feeler: lingers in moments. Tests whether key moments land and scenes are frame-worthy.
 - The newcomer (e.g. a parent new to games): tests readability, controls and confusion.
-(A fighting game would add e.g. the masher, the edge player, the couch group.)
+(Fatal Frenzy adds the masher, the competitor, the edge player, the experimenter and the couch group.)
 
 ## How a run works
 Play each episode or mode as each profile, with real keys, from the way a player really arrives. Per stage log: time to read the goal, dead time, payoffs per poke, fails, the 0-3 marks, then one honest line on what it felt like. Then one line for the whole: the arc of feeling across it. Log the felt read beside the pass/fail.
