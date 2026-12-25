@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.27';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.28';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -1872,6 +1872,9 @@ cv.addEventListener('pointermove',e=>{if(screen==='play')return;const h=hitAt(e)
 cv.addEventListener('pointerdown',e=>{if(screen==='play'||e.button>0)return;const h=hitAt(e);if(!h)return;if(h.hover)h.hover();if(h.click)h.click();});
 function botKinds(){const p1=sel.pick[0]||settings.p1;const a=[];for(let i=0;i<settings.bots;i++)a.push(botKindFor(p1,i));return a;}
 function drawToast(){if(!toast)return;screenXf();const u=UIS();ctx.globalAlpha=Math.min(1,toast.t/20);ctx.fillStyle=INK;const w=Math.min(640,cw*0.8);ctx.fillRect(cw/2-w/2,ch/2-28,w,46);ctx.strokeStyle=RED;ctx.lineWidth=3;ctx.strokeRect(cw/2-w/2,ch/2-28,w,46);T(toast.s,cw/2,ch/2+3,Math.min(18*u,cw/40),CREAM,'center');ctx.globalAlpha=1;}
+const OWNS={rush:['EVERY HIT OPENS','A DASH CANCEL'],grap:['GRABS BEAT BLOCK','HEAVIES TAKE A HIT'],ass:['HITS AND IS GONE','BREAKS IF CAUGHT'],
+  anch:['THE CHAIN DRAGS YOU IN','EVEN THROUGH A GUARD'],boun:['THE TIP OF THE REACH','HITS HARDEST'],ward:['WALLS AND CHILL','BLOCKS HOLD TWICE AS LONG'],
+  hex:['CURSES: LEFT IS RIGHT,','LIMBS GO HEAVY'],echo:['A SHADOW REPEATS','EVERY HIT'],rock:['HOLD JUMP TO FLY','ON SHORT FUEL']};
 function drawSelect(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);const u=UIS(),t=performance.now()/1000;
   ctx.fillStyle=RED;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(cw,0);ctx.lineTo(cw,ch*0.1);ctx.lineTo(0,ch*0.13);ctx.fill();
@@ -1890,7 +1893,7 @@ function drawSelect(){
       inkSplat(x+w*0.72+sk*0.6,top+hgt*0.2,Math.min(w,hgt)*0.13,i+3,INK);
       drawMini(r.k,i?COLS[1]:COLS[0],x+w*0.5+sk*0.2,top+hgt*0.84,hgt*0.62/100,false);
       ctx.fillStyle=INK;ctx.fillRect(x-2,bot-hgt*0.14,w+sk+4,hgt*0.14);
-      T(r.name,x+w*0.5,bot-hgt*0.055,Math.min(22*u,w/6),CREAM,'center');{const rs=Math.min(13*u,w/9);ctx.font='900 '+rs+'px '+FONT;const rw=ctx.measureText(r.role).width+rs*1.2,rx=x+sk*0.85+w*0.08;ctx.fillStyle=INK;ctx.fillRect(rx,top+hgt*0.05,rw,rs*1.7);T(r.role,rx+rs*0.6,top+hgt*0.05+rs*1.25,rs,CREAM,'left',false);}}
+      T(r.name,x+w*0.5,bot-hgt*0.055,Math.min(22*u,w/6,w*1.1/r.name.length),CREAM,'center');{const rs=Math.min(13*u,w/9);ctx.font='900 '+rs+'px '+FONT;const rw=ctx.measureText(r.role).width+rs*1.2,rx=x+sk*0.85+w*0.08;ctx.fillStyle=INK;ctx.fillRect(rx,top+hgt*0.05,rw,rs*1.7);T(r.role,rx+rs*0.6,top+hgt*0.05+rs*1.25,rs,CREAM,'left',false);}}
     else{T('?',x+w*0.5+sk*0.5,top+hgt*0.58,Math.min(w*0.8,hgt*0.3),'#2a2a31','center');}
     ctx.restore();
     let ring=null;for(const pq of [1,0]){if(pq===1&&!sel.p2on)continue;if(sel.cur[pq]===i&&!(pq===0&&sel.row===1))ring=pq;}
@@ -1906,10 +1909,13 @@ function drawSelect(){
     T(sl.t,x+12,py+30,Math.min(20*u,pw/9),sl.c,'left');
     if(sl.k===undefined&&!sl.cpu){if(i===1){const fs=Math.min(15*u,pw/12),c=(t*2|0)%2?CREAM:'#777';T('CONTROLLER',x+pw/2,py+ph*0.5,fs,c,'center');T('PRESS START',x+pw/2,py+ph*0.5+fs*1.4,fs,c,'center');}return;}
     if(sl.k){drawMini(sl.k,sl.c,x+pw/2,py+ph*0.78,ph/170,false);T(kName(sl.k),x+pw/2,py+ph*0.93,Math.min(16*u,pw/11),CREAM,'center');}
-    else T('CHOOSING…',x+pw/2,py+ph*0.55,Math.min(16*u,pw/11),'#777','center');
+    else{const r=ROSTER[sel.cur[i]],fs=Math.min(14*u,pw/13);
+      /* v0.2.28 while you choose, your card says what the fighter under your cursor owns */
+      if(sel.row===0&&r&&OWNS[r.k]){T(r.name,x+pw/2,py+ph*0.36,Math.min(18*u,pw/9,pw*1.2/r.name.length),CREAM,'center');OWNS[r.k].forEach((l,j)=>T(l,x+pw/2,py+ph*0.55+j*fs*1.45,fs,'#9a9aa2','center',false));T('CHOOSING…',x+pw/2,py+ph*0.9,Math.min(12*u,pw/15),'#555','center');}
+      else T('CHOOSING…',x+pw/2,py+ph*0.55,Math.min(16*u,pw/11),'#777','center');}
     if(sl.cpu)T(settings.level.toUpperCase(),x+pw-12,py+30,Math.min(12*u,pw/14),'#888','right',false);});
   // extras along the bottom right
-  const cx=cw*0.68,cy=py,cwd=cw*0.29,items=[['P2',sel.p2on?'ON':'OFF'],['BOTS',String(settings.bots)],['BOT LEVEL',settings.level.toUpperCase()],['LIVES','3'],['TIME','3:00']],rh=Math.min(40*u,ph/5.4);
+  const cx=cw*0.68,cy=py,cwd=cw*0.29,items=[['P2',sel.p2on?'ON':'OFF'],['BOTS',String(settings.bots)],['BOT LEVEL',settings.level.toUpperCase()],['LIVES',String(LIVES)],['TIME',(MATCH_F/3600|0)+':'+String((MATCH_F/60|0)%60).padStart(2,'0')]],rh=Math.min(40*u,ph/5.4);
   ctx.fillStyle='#16161a';ctx.fillRect(cx,cy,cwd,ph);
   items.forEach(([l,v],i)=>{const y=cy+rh*(i+0.95),on=sel.row===1&&sel.cfg===i,lock=i>2;
     if(i<3)hitRect(cx,y-rh*0.7,cwd,rh*0.92,()=>{sel.row=1;sel.cfg=i;},()=>{sel.row=1;sel.cfg=i;selOpt(i,1);});
