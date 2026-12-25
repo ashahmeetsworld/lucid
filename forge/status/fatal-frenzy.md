@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~07:26 AEDT · Toy link: 0.2.73 with the final attack drawings
+- The toy link now has 0.2.73 with the final drawing set (forge e0a8f659: rolls and air dodges drawn, weak poses redrawn). Catalyst stays clean.
+- Checks: rules 17, look 19/19, defaults 24 (toy link), routes 16, same fight tick for tick. Keys 27/28 (four-fighter frame rate 53 on this machine).
+
 ## 26 Dec 2026 · Attack drawings: every direction in motion, rolls and air dodges, matched to toy 0.2.73
 - Second film per fighter on the review page (E and Q on every direction, air attacks, dash, roll, air dodge; full speed, then half speed): https://claude.ai/artifact/FELecnKBTW1kLDBvr8BNRg. Films also in the shared folder, attack-poses-v1.3/films/.
 - 0.2.73's new air attacks and up E all have a drawing; 15 new ones where a move changed shape. Rolls and air dodges drawn for all eight.
