@@ -89,8 +89,8 @@ def under(w=420,h=260):
     l.tint(np.clip(yy/h,0,1)**1.3*.8,'#4a9cff',l.a,n=8,d=.6);return l
 if __name__=='__main__':
     meta={}
-    for nm,w,mn,n in(('main',400,True,8),('floor',260,False,6)):
-        s,top=slab(w,mn);im,mt=states(s,top,np.random.default_rng(3 if mn else 8),n);meta[nm]=mt
+    for nm,w,mn,n in(('main',400,True,8),('floor',260,False,6),('floorb',260,False,5)):
+        s,top=slab(w,mn);im,mt=states(s,top,np.random.default_rng({'main':3,'floor':8,'floorb':29}[nm]),n);meta[nm]=mt
         for k,i in im.items():i.save(f'{OUT}{nm}_{k}.png')
     b,t=slab(65,seed=6);b.img().save(OUT+'beam.png');hook().img().save(OUT+'hook.png');crownstorey().img().save(OUT+'crown.png');under().img().save(OUT+'under.png')
     for v in range(4):storey(v).img().save(f'{OUT}storey{v}.png')
