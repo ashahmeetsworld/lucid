@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.55';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.56';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -63,6 +63,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_slide:{cls:'special',sp:1,su:5,ac:14,re:14,dmg:7,kb:7,stun:18,hs:4,bx:null,reach:62,top:-30,h:30,kx:0.3,ky:1.05,slide:15},
   r_launch:{cls:'heavy',su:8,ac:4,re:16,dmg:9,kb:10,stun:28,hs:6,bx:-24,reach:96,top:-160,h:120,kx:0.2,ky:1.2,jc:1},
   /* v0.2.41 the magnet as one of Grappler's moves (his 25 Dec 18:55): anyone he has thrown stays charged for 2 s; his Q then flings them into the nearest rival, or calls them back to him in a 1v1 */
+  g_butt:{cls:'heavy',su:0,ac:0,re:0,dmg:4,kb:0,stun:22,hs:5,reach:0,top:0,h:0,kx:0,ky:0},
   g_magnet:{cls:'special',su:6,ac:0,re:16,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,magnet:1},
   g_maghit:{cls:'special',su:0,ac:0,re:0,dmg:9,kb:10,stun:26,hs:7,reach:0,top:0,h:0,kx:0.9,ky:0.55},
   g_cgrab:{cls:'grab',sp:1,su:8,ac:4,re:26,dmg:16.5,kb:10,stun:24,hs:8,bx:null,reach:74,top:-92,h:70,kx:0.9,ky:0.6},
@@ -492,6 +493,7 @@ function idle(S,f,dir){
   else if(q&B.JUMP){f.q&=~B.JUMP;
     if(f.ground){f.st='jsq';f.js=3;return;}
     if(f.jumps<maxJ(f)){f.jumps=Math.max(2,f.jumps+1);f.vy=-JUMP2V;ev(S,'jump2',{s:f.slot,x:f.x,y:f.y});}}
+  if(f.hold!=null&&RULES.sets){holdAct(S,f,q);return;}
   if(f.kind==='anch'&&f.leash){if((q&B.LIGHT)&&!f.leash.yk){f.q&=~B.LIGHT;startAtk(S,f,'n_yank');return;}/* v0.2.53 one yank per hook: a second Space is a normal jab, so hook, yank, yank... can no longer lock someone forever. E (swing) and Q (drag) still follow the yank */if(q&B.HEAVY){f.q&=~B.HEAVY;startAtk(S,f,'n_whirl');return;}if(q&B.SPECIAL){f.q&=~B.SPECIAL;startAtk(S,f,'n_drag');return;}}
   if(f.kind==='grap'&&(q&B.SPECIAL)&&!(f.inp&(B.JUMP|B.DOWN))&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)){f.q&=~B.SPECIAL;startAtk(S,f,'g_magnet');return;}
   if(f.kind==='hex'&&(q&B.LIGHT)&&f.ground&&!dir&&!(f.inp&(B.JUMP|B.DOWN))&&S.P.some(p=>p.o===f.slot&&p.mv==='h_bolt')){f.q&=~B.LIGHT;startAtk(S,f,'h_c1');return;} // v0.2.43 one bolt in the air at a time: Space while it flies swings her staff (stops the bolt spam)
@@ -597,6 +599,20 @@ function spec9(S,f,m){
 function ghostBox(g){const m=MOVES[g.mv];if(g.mf<m.su||g.mf>=m.su+m.ac)return null;const d=DIM.echo;
   if(m.around)return[g.x-d.w/2-m.reach*0.5,g.y+m.top,d.w+m.reach,m.h];const bx=m.bx==null?d.w/2-8:m.bx;return[g.face>0?g.x+bx:g.x-bx-m.reach,g.y+m.top,m.reach,m.h];}
 function zoneHit(S,z,t,mv,dir){if(z.hm&(1<<t.slot))return;z.hm|=1<<t.slot;applyHit(S,S.F[z.o],t,mv,dir,t.x,true);}
+/* v0.2.56 Grappler's move set (design/move-sets-v1.0, his go 26 Dec): never lets go. A grab takes hold and he keeps you: Space headbutts (each one charges you like a magnet), E throws, Q is the magnet, let go and you drop still charged. While he holds one person his back is wide open (x1.5, and he lets go). On your own, hit E just as a headbutt lands and you burst out with his arms still spread. RULES.sets */
+const HOLD_MAX=110,HOLD_IDLE=45,HOLD_BACK=1.5,HOLD_BREAK=8;
+function holdStart(S,a,t){a.hold=t.slot;a.holdT=0;a.holdI=0;a.st='idle';a.mv=null;a.vx=0;t.held={by:a.slot,n:0,bT:-99};t.st='stun';t.stun=999;t.mv=null;t.blocking=false;t.q=0;t.lastHit=a.slot;t.lastHitF=S.tick;ev(S,'hold',{s:a.slot,v:t.slot,x:t.x,y:t.y-60});}
+function holdEnd(S,a,how){const t=S.F[a.hold];a.hold=null;if(t&&t.held){const n=t.held.n;t.held=null;if(t.st==='stun')t.stun=Math.min(t.stun,how===2?2:18);if(how!==2&&n>0&&!((t.magCD|0)>S.tick))t.mag={by:a.slot,t:120+40*n};}}
+function holdAct(S,a,q){const t=S.F[a.hold];if(!t){a.hold=null;return;}
+  if(q&B.LIGHT){a.q&=~B.LIGHT;a.holdI=0;if(t.held.n<3&&S.tick-t.held.bT>14){t.held.n++;t.held.bT=S.tick;applyHit(S,a,t,'g_butt',a.face,t.x,true);t.stun=999;ev(S,'butt',{s:a.slot,v:t.slot,x:(a.x+t.x)/2,y:t.y-90,n:t.held.n});}return;}
+  if(q&B.HEAVY){a.q&=~B.HEAVY;const n=t.held.n;holdEnd(S,a,1);t.mag=null;t.stun=0;S._throw=1;applyHit(S,a,t,'g_clutch',a.face,t.x,false);S._throw=0;if(n>0&&!((t.magCD|0)>S.tick))t.mag={by:a.slot,t:120+40*n};return;}
+  if(q&B.SPECIAL){a.q&=~B.SPECIAL;holdEnd(S,a,1);if(S.F.some(v=>v.mag&&v.mag.by===a.slot))startAtk(S,a,'g_magnet');return;}
+  if(q&B.JUMP){a.q&=~B.JUMP;holdEnd(S,a,1);}}
+function holdStep(S){if(!RULES.sets)return;for(const a of S.F){if(a.hold==null)continue;const t=S.F[a.hold];
+  if(!t||t.out||t.respawn||a.out||a.respawn||a.st==='stun'||!t.held){if(t&&t.held)t.held=null;a.hold=null;continue;}
+  a.holdT++;a.holdI++;a.vx*=0.5;t.x=a.x+a.face*58;t.y=a.y;t.vx=0;t.vy=0;t.face=-a.face;t.st='stun';t.stun=Math.max(t.stun,2);
+  if((t.q&B.HEAVY)&&S.tick-t.held.bT<=HOLD_BREAK){t.q&=~B.HEAVY;holdEnd(S,a,2);a.st='stun';a.stun=26;a.mv=null;a.vx=-a.face*4;t.vx=-a.face*-6;ev(S,'breakout',{s:t.slot,v:a.slot,x:t.x,y:t.y-60});continue;}
+  if(a.holdT>HOLD_MAX||a.holdI>HOLD_IDLE)holdEnd(S,a,0);}}
 function leashStep(S){
   for(const f of S.F){
     if(f.leash){const t=S.F[f.leash.t];if(!t||t.out||t.respawn||f.out||f.respawn||f.st==='stun'||--f.leash.l<=0){f.leash=null;ev(S,'unleash',{s:f.slot});}
@@ -614,7 +630,7 @@ function leashStep(S){
       if(d<60){if(v.magT.home){v.vx=0;v.vy=0;v.stun=30;v.magCD=S.tick+240;ev(S,'magnet',{s:v.magT.by,v:v.slot,x:v.x,y:v.y-60,home:2});}else{const dir=Math.sign(g.x-v.x)||1;applyHit(S,gr,g,'g_maghit',dir,g.x,true);applyHit(S,gr,v,'g_maghit',-dir,v.x,true);}v.magT=null;}}
   }
 }
-function world9(S){leashStep(S);
+function world9(S){leashStep(S);holdStep(S);
   if(S.lowG>0)S.lowG--;if(S.dark>0)S.dark--;
   if(S.opts.training)for(const f of S.F)if(!f.isBot&&f.fz===0&&f.frenzy<100)f.frenzy=Math.min(100,f.frenzy+0.5); // training: frenzy refills in ~3 s
   // history for the replay shake: one point every 10 frames, 12 kept
@@ -774,6 +790,8 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   // v0.2.10 combo decay: a string keeps its bite for a few hits, then damage and hit-stun fade, and hit 13 breaks you out
   {const gap=S.tick-(t.cmbF||-999),cont=(t.st==='stun'&&gap<=45)||gap<=TUNE.cmbGap; /* v0.2.16 a hit within cmbGap frames of the last one still counts as the same string, so a 1-frame gap no longer resets decay and the breakout */t.cmb=cont?(t.cmb||0)+1:1;t.cmbS=cont?(t.cmbS||0)+(m.multi?0.34:1):1;t.cmbF=S.tick;if(t.cmbS>3&&!m.sp)dmg*=Math.max(0.45,1-0.06*(t.cmbS-3));} // stun fades per hit; damage fades per move (a multi-hit counts a third a hit)
   if(!RULES.legacy)dmg*=RULES.dmg;a.conn=1;
+  if(RULES.sets&&a.kind==='grap'&&m.cls==='grab'&&!proj&&!S._throw&&a.hold==null&&t.hold==null&&!t.held&&a!==t){holdStart(S,a,t);return;}
+  if(RULES.sets&&t.hold!=null&&a!==t&&a.slot!==t.hold&&Math.sign(a.x-t.x)===-t.face){dmg*=HOLD_BACK;holdEnd(S,t,0);ev(S,'holdback',{s:a.slot,v:t.slot,x:hx,y:t.y-60});}
   /* DRAFT v0.2.54 Rushdown's move set (design/move-sets-v1.0): never stops. Every two hits that land shift up a gear (three gears, faster wind-up and recovery each time); in top gear a miss can't brake and they skid past; let go for a beat at full speed and the next E carries all that speed (x1.6). RULES.gears, Settings row 11 */
   if(RULES.gears&&a.kind==='rush'&&!proj&&a!==t){if(S.tick-(a.gearT|0)>GEAR_KEEP){a.gearN=0;a.gear=0;}a.gearT=S.tick;a.gearN=(a.gearN|0)+1;const g0=a.gear|0;a.gear=Math.min(3,a.gearN>>1);if(a.gear>g0)ev(S,'gear',{s:a.slot,g:a.gear,x:a.x,y:a.y-70});if(a.dstop&&m.cls==='heavy'){dmg*=1.6;kb*=1.35;a.dstop=0;ev(S,'deadstop',{s:a.slot,v:t.slot,x:hx,y:t.y-60});}}const lost=100-t.hp,wasBroken=t.broken;let launch=false;
   t.hp-=dmg;
@@ -844,6 +862,8 @@ const BPERS={grap:{h:0.4,s:0.25,f:0.1},anch:{h:0.25,s:0.15,f:0.3},ward:{h:0.3,s:
 function blkTo(f,dx){const d=dx>0?1:-1;return f.face===d?B.BLOCK:(d>0?B.R:B.L);}
 function botThink(S,f){
   if(f.level==='idle'||f.respawn>0)return 0;
+  if(f.hold!=null&&RULES.sets){const t=S.F[f.hold],r=rnd(S);f.bot.hold=0;f.bot.t=0;if(!t||!t.held)return 0;if(f.holdI<10)return 0;if(t.held.n<1)return B.LIGHT;const crowd=S.F.some(o=>o!==f&&o!==t&&!o.out&&!o.respawn);return t.held.n<3&&r<0.45?B.LIGHT:(crowd&&r<0.7?B.SPECIAL:B.HEAVY);}
+  if(f.held&&RULES.sets){const lv=S.opts.level,h=f.held;if(h.rl!==h.bT){h.rl=h.bT;h.go=rnd(S)<(lv==='hard'?0.18:lv==='normal'?0.08:0.02);}if(h.go&&S.tick-h.bT>=2&&S.tick-h.bT<=5)return B.HEAVY;return 0;}
   const b=f.bot;let P=BOT[f.level]||BOT.normal;
   /* v0.2.23 DRAFT the first fight is a lesson: on Easy and Normal a bot that is clearly beating a player eases off (slower, fewer swings, no punishes) until the player catches up. Hard never eases. Switch: RULES.ease */
   if(RULES.ease&&EASED[f.level]&&(S.tick&15)===0){f.eased=0;for(const h of S.F)if(!h.isBot&&!h.out&&(h.lives<f.lives||(h.lives===f.lives&&f.hp-h.hp>35)))f.eased=1;}
@@ -1438,6 +1458,10 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'drag':fx.beam(e.x,e.y,e.x+d*320,e.y+60,FT.anch.col,{w:14,ribbon:true,l:20});fx.kick(8,18);break;
     case 'magnet':fx.ring(e.x,e.y,FT.grap.col,e.home===2?36:60);if(e.home!==2)fx.prism(e.x,e.y,90,{n:10,l:18});fx.kick(5,12);break;
     case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
+    case 'hold':fx.ring(e.x,e.y,FT.grap.col,44);fx.kick(4,8);break;
+    case 'butt':fx.flame(e.x,e.y,40+e.n*10,0,CREAM,FT.grap.col,{n:8+e.n*3});fx.ring(e.x,e.y+30,FT.grap.col,20+e.n*14);fx.kick(3+e.n,8);break;
+    case 'breakout':fx.crescents(e.x,e.y,1,CREAM,3,{r:46,l:12});fx.crescents(e.x,e.y,-1,CREAM,3,{r:46,l:12});break;
+    case 'holdback':fx.flame(e.x,e.y,60,0,CREAM,RED,{n:12});break;
     case 'esplit':{const f=S&&S.F[e.s];fx.crescents(e.x,e.y-30,1,f?pcol(f):CREAM,2,{r:40,l:12});fx.crescents(e.x,e.y+30,-1,CREAM,2,{r:40,l:12});break;}
     case 'gear':{const f=S&&S.F[e.s];if(f)fx.ring(e.x,e.y,pcol(f),20+e.g*12);if(e.g===3&&f)fx.beam(f.x-f.face*160,f.y-60,f.x,f.y-60,pcol(f),{w:6,ribbon:true,l:12});break;}
     case 'skid':fx.dust(e.x,e.y,14,2.5);fx.crescents(e.x+e.d*30,e.y-30,e.d,CREAM,2,{r:34,l:12});break;
