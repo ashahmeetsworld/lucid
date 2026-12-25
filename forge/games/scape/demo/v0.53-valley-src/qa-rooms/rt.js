@@ -1,0 +1,15 @@
+// rt.js build : each new haven room with real keys: in through its door, talk to everyone, a save made in the old room, out again; then script time
+const {chromium}=require('playwright');(async()=>{const [,,F,OLD]=process.argv;const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720}});const er=[];p.on('pageerror',e=>er.push(e.message.slice(0,150)));
+await p.addInitScript(()=>{const r=window.requestAnimationFrame.bind(window);window.__T=[];window.requestAnimationFrame=f=>r(t=>{const a=performance.now();f(t);__T.push(performance.now()-a)})});
+const E=s=>p.evaluate(s=>window.__slot.ev(s),s),w=ms=>p.waitForTimeout(ms),R=()=>p.waitForFunction('window.__scape&&window.__scape.wlReady&&window.__slot',null,{timeout:60000});const go=async()=>{await p.keyboard.press('Enter');await w(500);if(await E('TITLE'))await E('loadGame();0');await E('try{slotClose()}catch(e){};0');await w(1500)};
+await p.goto('file://'+F);await R();await E(`localStorage.setItem(SAVE_KEY,JUMP27.find(j=>j[1]==='Ep 9 · Up out of the valley')[2]);0`);await p.reload();await R();await go();
+const tap=async(k,ms)=>{await p.keyboard.down(k);await w(ms);await p.keyboard.up(k);await w(60)};
+const to=async(x,y,n=60)=>{for(let i=0;i<n;i++){const [hx,hy]=await E('[hero.x,hero.y]');const dx=x-hx,dy=y-hy;if(Math.abs(dx)<4&&Math.abs(dy)<4)return 'ok';const h=Math.abs(dx)>=4&&(i%2||Math.abs(dy)<4);await tap(h?(dx>0?'ArrowRight':'ArrowLeft'):(dy>0?'ArrowDown':'ArrowUp'),Math.min(200,Math.max(30,Math.abs(h?dx:dy)*9)))}return 'NOT there '+await E('[hero.x|0,hero.y|0]+""')};
+const clr=async()=>{let n=0;while(await E('!!(talk.on||convo)')&&n<30){await p.keyboard.press('Enter');await w(300);n++}return n};
+for(const n of ['store','inn','library','cafe']){const outer=n==='cafe'?'haven':'wild';
+await E(`cut=null;convo=null;scene='${outer}';{const d=SCENES['${outer}'].doors.find(d=>d.to==='${n}');hero.x=(d.x0+d.x1)/2;hero.y=d.y1+10;}snapCam();0`);await w(900);await tap('ArrowUp',500);if(await E(`scene`)!==n)await p.keyboard.press('Enter');await w(1500);const inn=await E('scene+" "+[hero.x|0,hero.y|0]');
+const I=JSON.parse(await E(`JSON.stringify(INTERACT['${n}'].map(q=>[q.x,q.y].map(v=>typeof v==='function'?v():v)))`));const res=[];for(const [x,y] of I){await to(160,n==='inn'?115:118,25);const r=await to(x,y+ (y>140?4:6),40);await w(150);const near=await E('!!interactNear()');await p.keyboard.press('Enter');await w(700);const t=await E('!!(talk.on||convo)');res.push([r,near,t,await clr()].join('/'))}
+await p.evaluate('__T.length=0');await w(2500);const T=await p.evaluate('[...__T].sort((a,b)=>a-b)');
+await E(`saveGame('t');0`);await p.reload();await R();await go();const back=await E('scene+" "+[hero.x|0,hero.y|0]');await clr();await E('hero.x=160;hero.y=160;0');await tap('ArrowDown',900);await w(1500);
+console.log(n,'| in',inn,'| talks',res.join(' ; '),'| reload',back,'| out',await E('scene'),'| ms med',T[T.length>>1].toFixed(1),'p95',T[T.length*.95|0].toFixed(1))}
+console.log('errors',er.length,er[0]||'');await b.close()})()

@@ -3,6 +3,7 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-25 · Fatal Frenzy · PLAYLIST-STUDY.md v1.0 (new): 25 first principles and the game theory behind dull fights, from his two game design playlists. Covers Scape's scheduled study too. Linked from README and TRANSFER.
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: build a cast as a grid, then look for the empty square (draft method).
 - 2026-12-25 · Fatal Frenzy · COHESIVE-SET.md v1.0 (new): how Scape tied its dungeons, havens and party into one set, from the story bible, with a recipe and tests for the next cast. Linked from README.
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: compare every character's most-pressed button; a pull has to scale with distance.
@@ -44,3 +45,5 @@ Newest on top. `date · project · version · what changed`
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: seven lessons from the balance and performance run (way home before damage; check bot intentions produce their state; combo counters on time between hits; draw every sim object; 70+ games a cell; invert without a canvas filter; cap the canvas backing store).
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: three lessons from the motion and balance builds (identity through motion before frames; don't judge a build on real-time input tests; A/B rules by serving two copies).
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: three lessons from his play notes (key spectacle to meaning and count it per minute; readability as a layer, not a cut; an easy opponent is weak, not idle).
+- 2026-12-25 · Fatal Frenzy · TRANSFER.md: drawing code must never write to the game state (a replay check catches it).
+- 2026-12-25 · Scape · SET-FROM-THE-CHAT.md v1.0 (new): how the dungeons, havens and party were built, what Ashah turned down, unwritten lessons. COHESIVE-SET.md v1.1: steps 3, 6, 7, the frame note and the limits corrected from the chat. README.md: one row.
