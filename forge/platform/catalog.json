@@ -1426,6 +1426,13 @@
           "size": 2691815,
           "sha256": "0ea9de6055d91831621e615ceb0de87c2477e77a57bc4f25c8f8abb2471d2eff",
           "notes": "Easy lets a first-timer get home (our call, switchable); hooked bots run on Anchor's chain; draft keys Q-then-W = frenzy"
+        },
+        {
+          "version": "0.2.68",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.68/index.html",
+          "size": 2692041,
+          "sha256": "62a5d5397c93e266697810eee50c24c640bc056f6a2732ef0379e751fb11350e",
+          "notes": "Rushdown and Assassin up Space no longer the same move (jumping knee; rising needle)"
         }
       ]
     }
