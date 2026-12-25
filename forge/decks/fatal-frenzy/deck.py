@@ -1,6 +1,6 @@
 import sys; import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','tools'))
 from base import brush, page
-V='v2.3'
+V='v2.4'
 CH={'I':('Value','#3df0ff'),'II':('Product','#ff2fb4'),'III':('World','#a66bff'),'IV':('Strategy','#ffc83d')}
 CSS='''
 :root{--ink:#06040b;--cream:#f4eee0;--pink:#ff2fb4;--cy:#3df0ff;--vio:#a66bff;--gold:#ffc83d;--lime:#c8ff3d;--red:#f0123f;--mut:#a9a2c0}
@@ -21,27 +21,50 @@ pages=[]; titles=[]
 def P(title,html,ch=None,toc=True):
     c=CH[ch][1] if ch else '#ff2fb4'
     pages.append(f'<div style="display:none"></div><style>#p{len(pages)+1}{{--c:{c}}}</style>'+html); titles.append((title,ch,toc))
-def h(t): return f'<div class="h">{t}</div>'
+def seam(y,v=1,op=1,thin=False):
+    """kit crack, centred on y (content style kit v1.0: seam-1/seam-2 slope, seam-flat level)"""
+    if thin:  # the quiet one: same crack, two thirds the height
+        return f'<img src="img/kit/seam-{v}.png" style="left:0;top:{y-80}px;width:1920px;height:160px;opacity:{op};z-index:2">'
+    top={1:158,2:160,'flat':120}[v]
+    return f'<img src="img/kit/seam-{v}.png" style="left:0;top:{y-top}px;width:1920px;opacity:{op};z-index:2">'
+def h(t,quiet=True):
+    q=seam(222,'flat',.75,True) if quiet and len(t)<=21 else ''
+    return f'<div class="h">{t}</div>'+q
+KITW={'I':'value','II':'product','III':'world','IV':'strategy'}
+STONE='linear-gradient(180deg,#0b1024,#07060c 70%)'
+
 
 # 1 cover
-P('Cover',f'''<img src="img/city.jpg" style="inset:0;width:1920px;height:1080px;object-fit:cover;opacity:.9">
-<div style="inset:0;background:linear-gradient(90deg,#06040bf2 0%,#06040bb0 38%,#06040b00 70%)"></div>
+P('Cover',f'''<img src="img/kit/skyline-backdrop.png" style="inset:0;width:1920px;height:1080px">
+<img src="img/kit/skyline-street.png" style="left:0;top:820px;width:1920px">
+<div style="inset:0;background:linear-gradient(90deg,#07060cd8 0%,#07060c90 38%,#07060c00 66%)"></div>
 <div style="left:110px;top:96px;display:flex;align-items:center;font-family:Unbounded;font-weight:800;font-size:30px;color:#fff;letter-spacing:.02em">LUC<i style="display:inline-block;width:6px;height:56px;margin:0 3px;background:linear-gradient(180deg,#7cf7ff00,#7cf7ff 14%,#8f7bff 42%,#ff6bd6 70%,#ff6bd600);box-shadow:0 0 18px #8f7bffaa"></i>D</div>
 <img src="img/title.png" style="left:70px;top:250px;width:860px;filter:drop-shadow(0 0 40px #ff2fb488)">
 <div class="l" style="left:116px;top:740px;width:760px;font-size:40px;line-height:1.3">The project deck. What the game gives, what it is, what it stands for, and how it reaches people.</div>
 <div class="mono" style="left:116px;top:960px;font-size:24px;letter-spacing:.14em;color:#fff">PROJECT DECK · {V}</div>''',toc=False)
 P('Contents','',toc=False); P('Contents','',toc=False)
 
-def divider(rn,line,img='city.jpg'):
+def divider(rn,line,img=None):
     name,c=CH[rn]
-    P(name,f'''<img src="img/{img}" style="inset:0;width:1920px;height:1080px;object-fit:cover;opacity:.35;filter:saturate(1.3)">
-<div style="right:-260px;top:140px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,{c}cc,{c}33 45%,transparent 70%);filter:blur(10px)"></div>
-<div style="left:96px;top:330px">{brush(1180,210,'#ff2fb4',seed=len(pages),op=.92)}</div>
-<div class="big" style="left:110px;top:310px;font-size:200px;white-space:nowrap;color:#fff;text-shadow:10px 10px 0 #000">{name}</div>
-<div class="big" style="left:118px;top:150px;font-size:110px;color:{c};opacity:.9">{rn}</div>
-<div class="l" style="left:118px;top:640px;width:1100px;font-size:44px;font-style:italic;color:#fff">{line}</div>''',rn)
+    if rn=='III':  # Skyline: the word is the city
+        P(name,f'''<img src="img/kit/skyline-backdrop.png" style="inset:0;width:1920px;height:1080px">
+<img src="img/kit/skyline-world-crew.png" style="left:0;top:-10px;width:1920px">
+<img src="img/kit/skyline-street.png" style="left:0;top:650px;width:1920px">
+<div class="big" style="left:118px;top:70px;font-size:90px;color:#fff;opacity:.9;text-shadow:6px 6px 0 #07060c">{rn}</div>
+<div style="left:0;top:950px;width:1920px;height:130px;background:linear-gradient(180deg,#07060c00,#07060c 40%)"></div>
+<div class="l" style="left:0;top:995px;width:1920px;text-align:center;font-size:40px;font-style:italic;color:#fff">{line}</div>''',rn)
+        return
+    cap={'I':'match.jpg','II':'clash.jpg','IV':'hall.jpg'}[rn]
+    tint={'I':'#1fb6ff','II':'#e0162b','IV':'#ffc83d'}[rn]
+    P(name,f'''<img src="img/{cap}" style="left:0;top:0;width:1920px;height:640px;object-fit:cover;filter:saturate(1.2) brightness(.8)">
+<div style="left:0;top:0;width:1920px;height:640px;background:{tint};mix-blend-mode:multiply;opacity:.75"></div>
+<div style="left:0;top:0;width:1920px;height:640px;background:linear-gradient(90deg,#07060ccc,#07060c33 60%,#07060c00)"></div>
+<div style="left:0;top:600px;width:1920px;height:480px;background:{STONE}"></div>
+{seam(610,1)}
+<img src="img/kit/word-{KITW[rn]}.png" style="left:90px;top:170px;width:{ {'I':966,'II':1399,'IV':1549}[rn] }px;z-index:3">
+<div class="big" style="left:118px;top:70px;font-size:90px;color:{c};text-shadow:6px 6px 0 #07060c;z-index:3">{rn}</div>
+<div class="l" style="left:118px;top:780px;width:1600px;font-size:44px;font-style:italic;color:#fff">{line}</div>''',rn)
 
-# ---------- VALUE
 divider('I','Why anyone wants this, before a single frame is drawn.')
 P('UVP',h('The value line')+'''
 <div style="left:660px;top:300px;width:600px;height:600px;border-radius:50%;border:4px dashed var(--c);box-shadow:0 0 80px #3df0ff44 inset"></div>
@@ -111,7 +134,8 @@ P('Three games in one',h('Fighter. Party. Cult art.')+v+'''<div class="l" style=
 P('The match',f'''<img src="img/match.jpg" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:.9">
 <div style="inset:0;background:linear-gradient(180deg,#06040bee 0%,#06040b55 35%,#06040b00 60%,#06040bdd 100%)"></div>
 <div class="h" style="font-size:84px">Knock them into the glow</div>
-<div class="l" style="left:110px;top:900px;width:1700px">Two to four fighters over the abyss. Hits drain the bar, a broken fighter flies, and the abyss takes them.</div>''','II')
+<div style="left:0;top:820px;width:1920px;height:260px;background:#07060cee;z-index:1"></div>{seam(822,1)}
+<div class="l" style="left:110px;top:930px;width:1700px;z-index:3">Two to four fighters over the abyss. Hits drain the bar, a broken fighter flies, and the abyss takes them.</div>''','II')
 
 import random as _r
 rr=_r.Random(4)
@@ -158,12 +182,14 @@ P('The X-RAY',f'''<div style="inset:0;background:#f0123f"></div>
 <div class="l" style="left:1180px;top:640px;width:640px;color:#fff;font-size:36px;font-weight:600">Frenzy, then a finisher on a broken fighter. The screen cuts in, the bones flash, the room loses it.</div>
 <div class="l" style="left:1180px;top:900px;width:640px;color:#06040b;font-weight:800;font-size:30px">No gore. Just the flash.</div>''','II')
 
-shouts=[('HOW DID YOU SURVIVE THAT?',60,110,290,-3,'#fff'),('RUN THAT BACK.',112,260,400,-5,'#ff2fb4'),('DID YOU SEE THAT?',60,820,610,3,'#fff'),('I&#8217;M NOT LOSING TO YOU AGAIN.',50,110,750,-2,'#3df0ff')]
+shouts=[('HOW DID YOU SURVIVE THAT?',60,110,356,-3,'#fff'),('RUN THAT BACK.',112,260,440,-5,'#ff2fb4'),('DID YOU SEE THAT?',60,820,640,3,'#fff'),('I&#8217;M NOT LOSING TO YOU AGAIN.',50,110,750,-2,'#3df0ff')]
 sh=''.join(f'<div class="big" style="left:{x}px;top:{y}px;font-size:{s}px;color:{c};transform:rotate({r}deg);text-shadow:6px 6px 0 #000;white-space:nowrap">{t}</div>' for t,s,x,y,r,c in shouts)
 P('Every match is an event',f'''<img src="img/clash.jpg" style="inset:0;width:1920px;height:1080px;object-fit:cover;opacity:.42">
 <div style="inset:0;background:linear-gradient(180deg,#06040bee 0%,#06040b66 30%,#06040b88 70%,#06040bf0 100%)"></div>
-{h('Every match is an event')}{sh}
-<div class="l" style="left:110px;top:900px;width:1700px">Comebacks, finishers cut off mid-swing, one player nobody can put away. The best fights are the ones the room makes together.</div>''','II')
+<div style="left:0;top:0;width:1920px;height:262px;background:#e0162b;mix-blend-mode:multiply;opacity:.55"></div>
+<div style="left:0;top:872px;width:1920px;height:208px;background:#07060c;opacity:.85"></div>
+{seam(262,2)}{seam(872,1)}{h('Every match is an event',False)}{sh}
+<div class="l" style="left:110px;top:950px;width:1700px;z-index:3">Comebacks, finishers cut off mid-swing, one player nobody can put away. The best fights are the ones the room makes together.</div>''','II')
 
 P('Easy to start, deep to master',h('Mash today. Master for years.')+'''
 <svg style="left:110px;top:330px" width="1700" height="520"><path d="M0,500 C300,480 420,120 900,90 S1500,40 1700,20" fill="none" stroke="#ff2fb4" stroke-width="8"/><path d="M0,500 L1700,500" stroke="#ffffff44" stroke-width="3"/></svg>
@@ -194,7 +220,7 @@ for i,(a,b) in enumerate(pairs):
 P('Seven pairs',h('Seven pairs')+pt+'<div class="l" style="left:110px;top:830px;width:1700px">Every call has to make the match stronger.</div>','II')
 
 lines=[('Spectacle never costs readability.','Even at full frenzy, you can read the fight.'),('Easy never costs depth.','Mashing is fun. On hard it is never the best plan.'),('More never beats better.','Fewer outstanding fighters and arenas, never many average ones.')]
-ln=''.join(f'<div style="left:110px;top:{340+i*200}px;width:1700px;height:8px;background:#f0123f;box-shadow:0 0 24px #f0123f"></div><div class="big" style="left:110px;top:{366+i*200}px;font-size:52px;color:#fff">{a}</div><div class="l" style="left:110px;top:{432+i*200}px;width:1700px;font-size:30px">{b}</div>' for i,(a,b) in enumerate(lines))
+ln=''.join(seam(344+i*200,'flat',1,True)+f'<div class="big" style="left:110px;top:{378+i*200}px;font-size:52px;color:#fff">{a}</div><div class="l" style="left:110px;top:{444+i*200}px;width:1700px;font-size:30px">{b}</div>' for i,(a,b) in enumerate(lines))
 P('Three lines',h('Three lines we never cross')+ln,'II')
 
 steps=[('Brief','in progress',1),('Toy','0.2.11 · nine in',1),('First playable','one match + rematch',0),('Vertical slice','10 minutes, real look',0),('MVP','5 new players, 3 ask again',0)]
@@ -245,7 +271,7 @@ P('The sound',h('Turn it up')+bars+'<div class="l" style="left:110px;top:900px;w
 rings=[('The match',85),('The fighters',150),('The arenas',215),('The sound',280),('The secrets',345),('The city',410)]
 rg=''.join(f'<div style="left:{660-r}px;top:{630-r}px;width:{2*r}px;height:{2*r}px;border-radius:50%;border:3px solid {"var(--c)" if i==0 else "#a66bff"+("aa" if i<3 else "55")};{"background:#a66bff55;" if i==0 else ""}"></div>' for i,(t,r) in enumerate(rings))
 rg+=''.join(f'<div class="big" style="left:510px;top:{(614 if i==0 else 630-r+20)}px;width:300px;white-space:nowrap;text-align:center;font-size:{30 if i==0 else 24}px;color:{"#fff" if i==0 else "#d8cfff"}">{t}</div>' for i,(t,r) in enumerate(rings))
-P('Bigger than the match',h('Bigger than the match')+rg+'''
+P('Bigger than the match','<img src="img/kit/skyline-backdrop.png" style="inset:0;width:1920px;height:1080px;opacity:.3">'+h('Bigger than the match')+rg+'''
 <div class="l" style="left:1190px;top:380px;width:620px">A screenshot, a bar of music or one silhouette should read as Fatal Frenzy with no logo.</div>
 <div class="l" style="left:1190px;top:660px;width:620px;font-weight:800;color:#fff">The world grows out of the game. Nothing gets bolted on.</div>''','III')
 
@@ -291,13 +317,13 @@ P('One store',h('One store, many windows')+'''
 <div class="l" style="left:110px;top:900px;width:1700px">The game project writes every decision to one place. The deck, the platform and the Hub only read it.</div>''','IV')
 loop=[('Sign up',960,300),('Bracket',1330,470),('Clips',1240,800),('Medals',680,800),('Merch',590,470)]
 lp='<svg style="left:0;top:0" width="1920" height="1080"><circle cx="960" cy="580" r="300" fill="none" stroke="#c8ff3d55" stroke-width="4" stroke-dasharray="14 12"/></svg>'+''.join(f'<div style="left:{x-130}px;top:{y-50}px;width:260px;height:100px;background:#06040b;border:4px solid var(--c);display:flex;align-items:center;justify-content:center" class="big"><span style="font-size:38px;color:#fff">{n}</span></div>' for n,x,y in loop)
-P('The tournament loop',h('The tournament loop')+lp+'<div class="l" style="left:110px;top:960px;width:1700px;text-align:center">Each lap pulls the next player in. Medals carry over to every Lucid game on Catalyst.</div>','IV')
+P('The tournament loop',h('The tournament loop',False)+lp+'<div class="l" style="left:110px;top:960px;width:1700px;text-align:center">Each lap pulls the next player in. Medals carry over to every Lucid game on Catalyst.</div>','IV')
 opener('Communicating value',[('01','Made for the clip'),('02','Two clubs, one launch')])
 P('Made for the clip',h('Built for twelve seconds')+'''
 <div style="left:110px;top:310px;width:340px;height:604px;border:4px solid #fff;border-radius:28px;overflow:hidden;background:#000"><img src="img/target.png" style="left:-240px;top:120px;height:360px"><div class="big" style="left:24px;top:480px;font-size:30px;color:#fff">RUN THAT BACK</div></div>
 <div class="l" style="left:540px;top:330px;width:1270px"><b>Clips</b> of matches that erupt. <b>Tournament</b> highlights. <b>Fighter edits</b> with the fighters as mascots. <b>Dev notes</b> from the open build.</div>
 <div class="l" style="left:540px;top:600px;width:1270px">World posts lead with image and feeling first. Lucid content starts in week three of January, opening with a seven-day stream.</div>''','IV')
-P('Two clubs, one launch',h('Two clubs, one launch')+'''
+P('Two clubs, one launch',h('Two clubs, one launch',False)+'''
 <div style="left:220px;top:300px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,#ff2fb455,transparent 68%);border:3px solid #ff2fb4"></div>
 <div style="left:1000px;top:300px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,#ffd27a44,transparent 68%);border:3px solid #ffd27a"></div>
 <div class="big" style="left:320px;top:520px;font-size:64px;color:#fff">Fatal Frenzy</div><div class="l" style="left:320px;top:610px;width:500px">The club you <b>support</b>. Your main, your crew, friendly rivals.</div>
@@ -311,10 +337,12 @@ opn=['Why do they fight?','Original names for all nine before anyone outside see
 oo=''.join(f'<div class="l dash" style="left:{110+(i%2)*860}px;top:{300+(i//2)*190}px;width:820px;height:160px;padding:30px 34px;font-size:33px">{t}</div>' for i,t in enumerate(opn))
 P('Still open',h('Still open')+oo,'IV')
 
-P('End',f'''<img src="img/city.jpg" style="inset:0;width:1920px;height:1080px;object-fit:cover;opacity:.55">
+P('End',f'''<img src="img/kit/skyline-backdrop.png" style="inset:0;width:1920px;height:1080px">
+<img src="img/kit/skyline-street.png" style="left:0;top:660px;width:1920px">
 <img src="img/title.png" style="left:530px;top:250px;width:860px;filter:drop-shadow(0 0 40px #ff2fb488)">
 <div class="big" style="left:0;top:770px;width:1920px;text-align:center;font-size:72px;color:#fff;text-shadow:6px 6px 0 #ff2fb4">One more match.</div>
-<div class="mono" style="left:0;top:960px;width:1920px;text-align:center;font-size:24px;letter-spacing:.14em;color:#fff">PROJECT DECK · {V} · 21 DEC 2026</div>''',toc=False)
+<div style="left:0;top:930px;width:1920px;height:150px;background:linear-gradient(180deg,#07060c00,#07060c 45%)"></div>
+<div class="mono" style="left:0;top:1000px;width:1920px;text-align:center;font-size:24px;letter-spacing:.14em;color:#fff">PROJECT DECK · {V} · 26 DEC 2026</div>''',toc=False)
 
 # contents
 items=[(i+1,t,ch) for i,(t,ch,toc) in enumerate(titles) if toc]
