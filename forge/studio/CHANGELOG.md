@@ -3,6 +3,7 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-25 · Fatal Frenzy · ESSENCE.md v1.0 (new): his essence definition and tests, how a line should read (from Scape's flags), and a draft method for dissecting a fighter. Linked from README.
 - 2026-12-25 · Fatal Frenzy · FEEL-TEST.md: the village child profile written out (v1.2 had only its name) and how to run it, after Fatal Frenzy's first run.
 - 2026-12-25 · Fatal Frenzy · FEEL-TEST.md: "Lessons from the runs" added after its first run (repeat seeds, separate reviewer, script or game?).
 - 2026-12-25 · Scape + Fatal Frenzy · FEEL-TEST.md v1.1 (Scape wrote the method). Fatal Frenzy added its own feelings, players and stages in games/fatal-frenzy/build/FEEL-TEST.md, and linked the test from README and READINESS-TEMPLATE so every new game gets it. His words: "make sure this feel test stuff is in the store so all windows can see".
