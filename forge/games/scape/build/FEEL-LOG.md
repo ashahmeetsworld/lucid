@@ -60,3 +60,11 @@ Ashah: "boring confusing and frustrating all at once"; "the worst moment in the 
 - Paths that snapped: the road up and right from Grandma's now carries on and curves into the crossroads; the west gate's trail meets the yard's own path (v0.99.41).
 - Unseen walls: only the edge of the yard's picture was one. A fence along the top, bushes and an oak in the gaps. Cliffs, water and props block where they look like they do across the ranch valley. NOT checked the same way: the land past the first haven.
 - NOT checked: by a person. Hard seams where two ground colours meet and the zigzag cliffs are left for the outlands rebuild, which waits for Ashah's picks from the reference sheet.
+
+## Port and crossing, eps 20-21 (25 Dec 2026, evening, live by v0.99.43)
+- Runs: one unbroken real-key run of both episodes on v0.99.30, again with all words hidden, 2.5 min of random held-direction walking on the quay (v0.99.33: no snaps back, no frame over 50 ms, 60 fps on the test machine).
+- Words hidden, worst spot: the next person was often off screen, so only the goal line said where. Fixed: gulls fly over him towards whoever GL88 (ks9) is waiting on. Reusable anywhere: LEAD8 in demo/v0.53-port/kp8.js.
+- Poking: both canals answer a pebble now, as well as the quay's edge. Boats, basket and stalls still don't answer.
+- Plainest view was the morning street: flat light, no direction. Now low sun from the sea on the house fronts, panes catching it, chimney smoke, light on the water. NOT reviewed or scored. DRAFT for Ashah.
+- Test lesson: the title's slot menu can sit over a jump-start test; close #slot49 or the pictures are useless even though the run passes.
+- Ship lesson: v0.99.42 was built on .40 and dropped .41. Re-read the newest version right before shipping, every lane.
