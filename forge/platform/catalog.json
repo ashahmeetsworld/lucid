@@ -851,6 +851,27 @@
           "size": 43638417,
           "sha256": "9f050c75af7709a6c48a0549c2b39cf0acfcb1dace2e91e6af640e2c93edd85e",
           "notes": "Act 1 demo v0.99.37: the port shows the way without words (gulls fly towards whoever's next) and both canals answer a pebble"
+        },
+        {
+          "version": "0.99.38",
+          "path": "forge/platform/builds/scape/0.99.38/index.html",
+          "size": 43643147,
+          "sha256": "b24cbb484c6ca43e24c944e441ae613fecbdde2196d4a616af709460bd36cd5c",
+          "notes": "Act 1 demo v0.99.38: Days 2 and 3: the dog leads the walks home and to the dam; three stutters gone"
+        },
+        {
+          "version": "0.99.39",
+          "path": "forge/platform/builds/scape/0.99.39/index.html",
+          "size": 43644577,
+          "sha256": "103a05b0aebd57dd09ff6e9b884412b8be87d0150eebe2c6a558cc01b51caae8",
+          "notes": "Ep 9: walk past the two seats and the fire calls you back"
+        },
+        {
+          "version": "0.99.40",
+          "path": "forge/platform/builds/scape/0.99.40/index.html",
+          "size": 43738952,
+          "sha256": "43ad59447be53cb16e54d30b0bebee7fd9f6f8fc87678c3e6c80ae9319652dba",
+          "notes": "Act 1 demo v0.99.40: the road to Kindlewick: old stone, wind in the grass, a home by the gate"
         }
       ],
       "release": "upcoming",
