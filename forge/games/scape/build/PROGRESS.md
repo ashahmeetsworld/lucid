@@ -112,4 +112,10 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - Slow but alive: ep 18, about 35 s from the gap to the first moment; no prompts beyond the canal on the way.
 - With words covered, eps 14, 18 and 19 read from light and people (judged from opening frames, with the text still on screen: my hide-text switch did not work; fix that first next time). Ep 15 not looked at this way.
 
+## Cliffs lane feel test, 25 Dec 2026 12:25pm AEDT (eps 9-13; wanderer, plus a quick no-text look)
+- LIVE v0.93: the two reachable village goats answer "say hello" (hop, follow, go home). v0.96: the goal thought drifts back once per stop, or after 40 s roaming, whole game (kd6.js).
+- PARKED, tested, not shipped: ep 9 goat that climbs the great stair, waits and looks back, so the way up reads without words (end of kd4.js). 65 jumps ok, objects unchanged, real-key run clean through ep 9. Another lane shipped 0.98 at the same minute, and there was no time to re-weld. Just weld onto the newest build and ship.
+- WORST LEFT: ep 10 at night with text hidden: the arrows you must collect are nearly invisible in the dark. Give each a glint or a firefly.
+- Also: west of the ep 9 stair is empty; the start of the war road has one thing to do. Ep 13's mine opening not looked at with text hidden.
+- Lesson: a creature that goes the right way, waits and looks back is a goal marker nobody has to read.
 - Valley feel test (25 Dec, 12:26pm AEDT): v0.92 shipped (episode 6 goals say where). Parked on forge, not shipped: easier hill hold (tested), guide bird (unfinished). Worst spot left: with text hidden, nothing at the start of episode 6 says to go west. Details: as-built-valley-lift-v0.67.md.
