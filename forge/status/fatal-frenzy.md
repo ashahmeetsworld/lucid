@@ -255,3 +255,12 @@ For the A·M·W OS / Zeitgeist Hub:
 For the A·M·W OS / Zeitgeist Hub:
 - The playlist study is done for every Lucid game, so Scape's scheduled one doesn't need to run again. Source: forge/studio/PLAYLIST-STUDY.md.
 - Open: nothing about meme commerce is written in forge. If it was worked out in the OS chat, that chat should write the lesson into forge/studio.
+
+---
+
+## 25 Dec 2026 · learning report done again in full (v2.0)
+- His ask: the lessons from the videos, the A·M·W OS and Scape, all at once and with the detail, to read and then discuss.
+- Done: https://claude.ai/artifact/6PMnRJYJSNLaMMGpPHJxuJ (replaces v1.0). It uses SET-FROM-THE-CHAT.md, WORLD-AND-CAST-FROM-THE-OS.md and MEME-COMMERCE.md, which those projects wrote from their own chats.
+- DRAFT for him: one line per fighter, a gift and too much of it; a rising abyss; moves in layers and a replay of the loss; one fighter all the way, then equal rounds for the rest.
+- No game code changed, nothing shipped. Waiting on his reactions.
+- Studio Book: PLAYLIST-STUDY.md v1.1.
