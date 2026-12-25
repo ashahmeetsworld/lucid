@@ -4,6 +4,14 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~18:55 AEDT · fighter essence v1.0, options for him to score (DRAFT)
+
+- A review page with 15 moving sketches: three new fighters for the open Twister spot (rocket rider is out), three pulls for Anchor, three Qs for Hexer, one change each for the other six, and nine questions. He scores potential and execution; it saves by itself.
+- Draft rule: Space is who they are. One thing per fighter, always on Space. Not in the toy; nothing gets built until he picks.
+- Files: games/fatal-frenzy/design/essence-v1.0/
+
+---
+
 ## 25 Dec 2026, ~19:05 AEDT · toy 0.2.29 (toy link only): the explosiveness comes back
 
 - His 18:37 play notes (Echo best, rocket rider out, spectacle lost, animation, controls, combos, Easy bot boring). Shipping rule changed: Catalyst only gets monumental builds now.
