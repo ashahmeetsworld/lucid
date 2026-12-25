@@ -863,3 +863,11 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 
 ## 25 Dec 2026, 8:45pm AEDT · Scape · v0.99.49 LIVE
 - Birds, rabbits and butterflies past the first haven; a stray green strip on the empty beach gone. Moving daylight is a draft for the 9am session, not live.
+
+## 25 Dec 2026, 8:56pm AEDT · Scape · the end of Act 1 now carries on to Act 2's city pier (LIVE v0.99.48, then v0.99.50)
+- After "End of Act 1" the black opens on the water and skyline, then the pier. Back by the prompt at the boat or Esc; go ashore again from the front of the boat. Jump start: "Act 2 · The city pier".
+- The city loads only when the boat sails off, runs in its own frame and never writes to the Act 1 save. Where he stands is kept in a separate key per slot.
+- v0.99.50: the same ship waits at the pier, the other two stand there on arrival, the corner shop is rebuilt, and Continue lights up for a save in any slot.
+- TESTED with real keys: ep 20 supper to the pier (v0.99.45 base), look back to pier, reload, back to the boat, ashore again, shop in and out; all 67 jumps open. NOT checked: by ear, or by a person.
+- DRAFT for Ashah: the goal line after the end; the older boy isn't drawn.
+- Source: games/scape/demo/act2-join/ (weld.py joins a build, update.py refreshes one that's already joined).
