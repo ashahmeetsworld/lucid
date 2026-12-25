@@ -73,3 +73,11 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 
 ## Per-game translation notes
 - Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud). Window: games/fatal-frenzy/build/READINESS.md (24 Dec). Its reply on these notes: games/fatal-frenzy/build/TRANSFER-RESPONSE.md.
+
+## Performance lessons (Scape lag hunt, 25 Dec 2026), for every game
+- Never do big per-pixel work on the frame it's needed. Slice it into ~3 ms pieces (a generator copy of the same function keeps pixels identical) AND keep a deadline fallback that finishes one piece just before it's on screen; slicing alone only moved the spike.
+- Attribute each long frame, don't guess from totals: align the profiler to frame times with a named busy-loop at a known performance.now(). Tools: forge/games/scape/build/perf-tools/.
+- Check what wipes a cache before warming it (story-state changes wiped our pre-painted ground).
+- Canvas readbacks (getImageData, drawing the canvas onto itself) and canvas filters on the main picture stall the whole frame, worse on a real GPU.
+- Measure every scene type, day and night, from the way the player arrives; "no spikes in havens" was wrong because we only probed the outlands.
+- Shared log per game: thought vs real cause, before/after, next (Scape: games/scape/build/PERF-LOG.md).
