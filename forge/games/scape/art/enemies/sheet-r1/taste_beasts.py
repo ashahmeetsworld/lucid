@@ -91,27 +91,46 @@ def crane(rise, b=0):
 def rabbitsign(s, x, y):
     e = [curve([(x-5, y-20), (x-8, y-30), (x-4, y-35), (x-2, y-21)], 5), curve([(x+2, y-21), (x+5, y-34), (x+9, y-29), (x+5, y-20)], 5)]; h = curve([(x-5, y-20), (x-7, y-15), (x, y-11), (x+7, y-15), (x+5, y-20)], 5); b = curve([(x-5, y-12), (x-10, y-5), (x-8, y), (x+8, y), (x+10, y-5), (x+5, y-12)], 5)
     sign(s, [(b, LI, WH, 5), (h, PK, PKL, 5), (e[0], PK, PKL, 5), (e[1], PK, PKL, 5), ([(x-2, y-21), (x+2, y-21)], PK, PK, 1), (curve([(x-3, y), (x-3, y-4), (x+3, y-4), (x+3, y)], 4), LID, LI, 5)], PKK, [b, h, *e]); [s.rect(x+d-1, y-18, 2, 2, GO) for d in (-3, 4)]; s.px(x, y-15, PKL)
+def tumble(s, x, y, k, a, c, hot):                         # the same little sign again, falling, smaller each time
+    P = [[(-5, 2), (-4, -4), (4, -4), (5, 2), (3, 6), (-3, 6), (-5, 2)], [(-3, -4), (-5, -11), (-2, -12), (-1, -4)], [(1, -4), (3, -12), (6, -10), (3, -4)]]
+    ca, sa = math.cos(a), math.sin(a); z = L(s.w, s.h)
+    Q = [[(x + k * (px * ca - py * sa), y + k * (px * sa + py * ca)) for px, py in p] for p in P]; f = L(s.w, s.h); [f.poly(q, N0) for q in Q]; f.outline(N0); s.add(f)
+    for q in Q: z.line(q, c); [z.px(*v, hot) for v in q[::2]]
+    z.halo(PKK, 3, .7); s.add(z)
+def hole(s, cx, cy, rx, ry, deep_, n):                      # a well of lit rings. it goes down further than the street does
+    ramp = ((LI, LID), (LI, LID), (PK, PKD), (PK, PKD), (GO, GOD), (GO, GOD), (CR, GO)); m = L(s.w, s.h); m.ell(cx, cy, rx, ry, K); w = L(s.w, s.h); w.ell(cx, cy, rx, ry, N0)
+    for i in range(1, n):
+        t = i / n; k = (1 - t) ** 1.25; y = cy + deep_ * (1 - k); c, cd = ramp[min(6, int(t * 7))]; X, Y = rx * k, ry * k
+        if X < 2: break
+        f = L(s.w, s.h); f.ell(cx, y, X, Y, (N0, N1)[i % 2]); f.clip(m); w.add(f); w.ring(cx, y, X, Y, cd, 0, 360, 1, 0 if i % 2 else 3); w.ring(cx, y, X, Y, c, 200 + i * 9, 262 + i * 9)
+    s.add(w); return m
 def rabbit(rise, b=0):
-    W, H = 236, 284; s = L(W, H); gy = 266; cx = 118; x = 60 if rise else cx; cs = CS['pk']; lu = (x, gy-20)
+    W, H = 296, 240; s = L(W, H); cs = CS['li']
     if not rise:
-        pool(s, x, gy, 30, 7, LI, LID, b); wrong(s, x, gy, [[(x-3, gy+4), (x-14, gy+1), (x-26, gy-2)], [(x+3, gy+4), (x+14, gy+2), (x+20, gy-3)]], LID); eclipse(s, x+16, gy+3, 4, .4, PKL, PKD); rabbitsign(s, x, gy); return s
-    pool(s, cx, gy, 108, 13, LI, LID); mx, my = 74, 176; lm = (mx, my); go = CS['go']
-    def ear(P, w):                                           # an ear is a long leaf: narrow, wide, then soft at the end
-        E = curve(P, 22); n = len(E); R = lambda t: 4 + w * math.sin(min(1, t * 1.06) ** .8 * math.pi * .74) ** .8 if t < .93 else (4 + w * .84) * math.sqrt(max(.04, 1 - ((t - .93) / .08) ** 2)) * .92
-        part(s, lambda m: [m.ell(px, py, R(i / n), R(i / n), K) for i, (px, py) in enumerate(E)], lu, cs, 90, .014, 30)
-        q = L(W, H); [q.ell(px, py, R(i / n) * .5, R(i / n) * .5, K) for i, (px, py) in enumerate(E) if .2 < i / n < .92]; q.im = deep(q, None, stars=.03, gap=50).im; s.add(q); i_ = L(W, H); i_.im = q.im.copy(); i_.rim(PKK, 1, 0); s.add(i_)      # the soft inside
-    E = ear([(100, 70), (114, 42), (142, 24), (178, 34), (200, 76), (204, 128), (212, 172)], 11)                                    # it goes up, thinks better of it, and comes all the way down
-    part(s, lambda m: (m.poly(curve([(104, 84), (128, 78), (150, 104), (166, 150), (190, 190), (199, 230), (182, gy+2), (112, gy+3), (104, 220), (112, 170), (104, 130), (94, 104), (104, 84)], 10), K), m.limb(curve([(166, 256), (136, 256), (106, 259), (84, 264)]), 10, 5, K), m.ell(84, 263, 9, 4.6, K)), lu, cs, 150, .014, 10)                    # a long back, bent over, all one piece
-    q = L(W, H); q.line(curve([(130, 250), (128, 222), (142, 196), (166, 188), (184, 200)], 12), VIO); q.line(curve([(131, 250), (129, 222), (143, 197), (166, 189)], 12), N3); q.clip(s); s.add(q)
-    eclipse(s, 166, 218, 7, .34, PKL, PKD); eclipse(s, 146, 148, 6, .34, PKL, PKD)
-    F = ear([(82, 72), (70, 46), (50, 32), (30, 46), (22, 84), (26, 122)], 10)
-    part(s, lambda m: m.limb(curve([(126, 124), (112, 152), (106, 178), (mx+20, my+17), (mx+4, my+20)]), 8, 1.8, K), lm, go, 56, .012, 7)
-    glow(s, mx, my, 27, GOD, .6); s.ell(mx, my, 19, 19, N0); g = L(W, H); g.ring(mx, my, 18, 18, GO); g.ring(mx, my, 17, 17, GO); g.ring(mx, my, 16, 16, GOD); g.ring(mx, my, 18, 18, CR, 190, 300); s.add(g)          # a moon with nothing in it, held out
-    for px, py, c in ((-6, -4, CR), (5, 3, LIL), (-2, 8, PKL), (8, -7, '#7fd8dc'), (0, -10, LIL), (-10, 4, CR)): s.px(mx+px, my+py, c)
-    part(s, lambda m: m.limb(curve([(112, 118), (88, 134), (56, 148), (46, 170), (mx-19, my+13), (mx-5, my+20)]), 8, 1.8, K), lm, go, 56, .012, 7)
-    part(s, lambda m: m.poly(curve([(80, 66), (92, 60), (107, 64), (119, 82), (116, 103), (105, 121), (91, 135), (80, 139), (71, 132), (65, 116), (62, 98), (67, 78), (80, 66)], 9), K), lm, go, 92, .008, 9)
-    eclipse(s, 74, 101, 6, .9); eclipse(s, 99, 97, 6, .9); s.line([(77, 131), (81, 131)], PKD); s.line([(79, 132), (79, 135)], PKK)
-    rabbitsign(s, x, gy); return s
+        x, gy = 40, 188; pool(s, x + 14, gy, 40, 10, LI, LID, b); hole(s, x + 32, gy, 15, 6, 4, 4); s.ring(x + 32, gy, 15, 6, LI); eclipse(s, x + 32, gy + 1, 4, .4, PKL, PKD); rabbitsign(s, x, gy); return s
+    cx, cy, rx, ry = 158, 154, 70, 45; lm = (cx, cy + 22); go = CS['li']; pool(s, cx - 6, 176, 134, 58, LID, VK)
+    A = lambda d, k=1.: (cx + rx * 1.2 * k * math.cos(math.radians(d)), cy + ry * 1.2 * k * math.sin(math.radians(d)))
+    def ring_body(m):                                        # one long rabbit, lying most of the way round, looking in
+        for i in range(0, 226):
+            d = 172 + i; t = i / 225; r = 16 + 11 * math.sin(min(1, t * 1.2) * math.pi * .62) + 8 * math.exp(-((t - .8) / .14) ** 2) - 16 * max(0, t - .88) / .12; px, py = A(d, 1.06); m.ell(px, py - r * .35, r, r * .92, K)
+    def ear(P, w, light, c):
+        E = curve(P, 20); n = len(E); R = lambda t: 4 + w * math.sin(min(1, t * 1.06) ** .8 * math.pi * .74) ** .8 if t < .92 else (4 + w * .84) * math.sqrt(max(.04, 1 - ((t - .92) / .085) ** 2)) * .92
+        part(s, lambda m: [m.ell(px, py, R(i / n), R(i / n), K) for i, (px, py) in enumerate(E)], light, cs, 90, .014, 30); q = L(W, H); q.line(E[n//5:-n//7], c); s.add(q)
+    part(s, ring_body, lm, go, 122, .012, 10)
+    q = L(W, H); q.line(curve([(236, 138), (217, 146), (210, 166), (217, 186)], 12), VIO); q.clip(s); s.add(q)
+    part(s, lambda m: (m.limb(curve([(228, 188), (212, 210), (186, 217), (164, 215)]), 13, 7, K), m.ell(165, 214, 10, 7, K)), lm, go, 90, .01, 9)
+    for d, r in ((262, 7), (302, 7), (340, 6)): x, y = A(d, 1.12); eclipse(s, x, y - 10, r, .34, PKL, PKD)
+    hole(s, cx, cy, rx, ry, 35, 13); s.ring(cx, cy, rx, ry, LI); s.ring(cx, cy, rx, ry, WH, 190, 260); glow(s, cx, cy + 34, 6, GO, .8)
+    [tumble(s, *v) for v in ((178, 138, 1.25, .8, PK, PKL), (148, 158, .85, 2.6, PK, PKL), (163, 173, .5, 4.2, GO, CR))]
+    # chest and shoulders, one paw over the edge
+    part(s, lambda m: (m.poly(curve([(66, 104), (90, 108), (98, 130), (92, 150), (96, 176), (84, 194), (62, 190), (50, 166), (52, 134), (66, 104)], 9), K),), lm, go, 104, .014, 10)
+    part(s, lambda m: m.limb(curve([(70, 182), (86, 202), (110, 206), (124, 190)]), 11, 6, K), lm, go, 84, .01, 9)
+    ear([(88, 82), (100, 50), (126, 38), (146, 56), (150, 88)], 8, None, N3)
+    # a hare's head, side on, bowed: brow, long nose, soft cheek
+    part(s, lambda m: m.poly(curve([(62, 88), (70, 74), (86, 71), (99, 80), (112, 96), (121, 110), (119, 119), (109, 123), (95, 122), (80, 119), (66, 107), (62, 88)], 10), K), lm, go, 104, .008, 30)
+    ear([(72, 80), (58, 48), (34, 42), (18, 72), (20, 116), (28, 146)], 9, None, PKK)
+    eclipse(s, 90, 95, 7, .52); s.line([(82, 91), (98, 91)], N0); s.line([(82, 92), (85, 91), (95, 91), (98, 92)], GO); s.line([(119, 111), (120, 114)], PKL); s.line([(110, 118), (116, 118)], PKD)
+    rabbitsign(s, 34, 236); return s
 
 # ------------------------------------------------ the umbrella: shelter, if you come under it
 def brollysign(s, x, y):

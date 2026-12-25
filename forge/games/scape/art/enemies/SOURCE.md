@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v2.2, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.3, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -26,6 +26,8 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Smell may be built first (his lean, 23 Dec: "its already a 9").
 
 ## His verdicts (newest first)
+- FULL SHEET v0.6 (26 Dec, sheet-r1/monster-sheet-3x3-v0.6.png): Taste is now cat, umbrella, rabbit hole, crane (a maybe). Ashah asked for a wide row of all their monster references at the bottom: that version (monster-sheet-3x3-with-refs-v0.6.png) holds other artists' work and lives in the project files ONLY, never in this repo.
+- 26 Dec 2026, 1:20am AEDT, pins on taste-beasts-v0.2: umbrella "this" (KEEP); crane "maybe"; rabbit "kinda cool idea like the rabbit hole...lets play into the rabbit hole idea but this rabbit looks idk kinda crazy" (redrawn: calm, half asleep, curled round a well of lit rings with the little sign falling down it; not judged, not reviewed). Koi: no comment, off the sheet, drawing kept.
 - TASTE REBUILT (26 Dec, sheet-r1/taste-beasts-v0.2.png, code taste_beasts.py, drawing only, Ashah hasn't judged it). Cat untouched + four new DRAFTS: koi (standing still hurts), crane (windows that close), rabbit (the offer, an empty moon), umbrella (shelter as the lure). From Ashah's Taste pictures: black streets drawn in neon lines, the lit ring in the ground, small spirits at a night market. Rule: a small neon sign, and the dream it casts. Reviewer finish / potential on v0.1, before one fix round, not scored again: koi 6.5/8.5, crane 5.5/8.5, rabbit 5/7.5, umbrella 6/8; one family, yes; weakest the rabbit.
 - 26 Dec 2026, 1:12am AEDT, pins on smell-ghost-every-version-v0.1: "this and" (8, barely touched) "this" (11, mean eyes, cracked) "are decent". The approved Smell ghost (12:42am) is unchanged; whether either replaces or joins it is OPEN. 11 has red angry eyes, which rubs against "never demonic".
 - 26 Dec 2026, 1:07am AEDT, pinned on the shadow cat (taste-shadow-v0.3): "lets make htis one the onyl one ands crap the rest...then start building them again...refer back to the references and discusisosn and notes and what not for this dungeon and capture the vibe". THE CAT IS THE ONLY TASTE KEEPER. Off: the sweet, the machine, the dealer's shadow. New ones built from Taste's own pictures and notes. (The dealer himself, not an enemy, wasn't mentioned.)

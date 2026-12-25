@@ -1,7 +1,8 @@
-"""The one sheet: nine dungeons, three by three, every monster Ashah kept. python3 sheet.py <lucid root> <out dir> <version>"""
+"""The one sheet: nine dungeons, three by three, every monster Ashah kept. python3 sheet.py <lucid root> <out dir> <version> [closeups | refs.txt]
+refs.txt (path|label|crop per line) adds a wide row of reference pictures. Those are other people's art: that version goes to the project files only, NEVER into this repo."""
 import sys, os
 from PIL import Image, ImageDraw, ImageFont
-ROOT, OD, VER = sys.argv[1:4]; H = os.path.dirname(os.path.abspath(__file__)); sys.argv = [sys.argv[0], ROOT]
+ROOT, OD, VER = sys.argv[1:4]; EXTRA = (sys.argv + [''])[4]; H = os.path.dirname(os.path.abspath(__file__)); sys.argv = [sys.argv[0], ROOT]
 exec(open(H + '/../master/draw_master.py').read().split("c=section('D1")[0])
 FD = '/mnt/skills/examples/canvas-design/canvas-fonts/'; FN = lambda n, f='JetBrainsMono-Regular': ImageFont.truetype(FD + f + '.ttf', n)
 Z = 3; RW, RH = 1620, 1210; GAP = 24; BGC = (14, 12, 24, 255)
@@ -11,17 +12,17 @@ def old(lst, n, ks=(0, 2)): f = {a: b for a, b, *_ in lst}[n]; return [f[k] for 
 R = [('1', 'Sight', D1BG, [], [('pip', old(D1, 'pip')), ('moss', old(D1, 'moss')), ('elder', old(D1, 'elder'))]),
  ('2', 'Hearing', (46, 52, 96, 255), [('the bell, mini boss', old(D2, 'great skull-flame: the bell', (0,))), ('the choir, mini boss', old(D2, 'great skull-flame: the choir', (0,))), ('the hanging one, boss', old(D2, 'THE HANGING ONE (boss), lifted', (0,)))], [('grunt', old(D2, 'shadow grunt')), ('masks', old(D2, 'masks')), ('hollow', old(D2, 'hollow (new tell)')), ('skull-flame', old(D2, 'skull-flame: lantern', (0, 1)))]),
  ('3', 'Smell', D3BG, [('acid rain, mini boss', mine('smell', 'rain', ('tell',))), ('the skeleton king, boss', mine('smell', 'king'))], [('the grin', mine('smell', 'grin')), ('the mourner', mine('smell', 'mourner')), ('the reek', mine('smell', 'reek'))]),
- ('4', 'Taste', D4BG, [('the vending machine', mine('taste', 'vend')), ('the dealer, opening his coat', mine('taste', 'dealer', ('tell',)))], [('the lurker', mine('taste', 'lurk')), ('the cat', mine('taste', 'cat', ('idle1', 'tell')))]),
+ ('4', 'Taste', D4BG, [('the umbrella', mine('taste-beasts', 'brolly', ('rest', 'rise'))), ('the crane, a maybe', mine('taste-beasts', 'crane', ('rest', 'rise')))], [('the cat', mine('taste-shadow', 'cat', ('rest', 'rise'))), ('the rabbit hole', mine('taste-beasts', 'rabbit', ('rest', 'rise')))]),
  ('5', 'Touch', D5BG, None, None), ('6', 'Thinking', D6BG, None, None),
  ('7', 'Ego', D7BG, [('the mirror, mini boss', mine('ego', 'mirror', ('tell',))), ('the judge, boss', mine('ego', 'judge'))], [('the archer', mine('ego', 'archer')), ('the champion', mine('ego', 'champion')), ('the leaner', mine('ego', 'leaner', ('idle0', 'tell')))]),
  ('8', 'Memory', D8BG, [('the dreamer, mini boss', mine('memory', 'dreamer', ('idle0',))), ('the way home, boss', mine('memory', 'wayhome'))], [('sitting sun', mine('memory', 'sunsit')), ('little door', mine('memory', 'step')), ('heat: old friends, remembered wrong', [mine('memory', n, ('idle0',))[0] for n in ('h1-moss', 'h2-flame', 'h3-mourner', 'h4-cat')])]),
  ('9', 'Awareness', (18, 18, 34, 255), None, None)]
 def trim(i): return i.crop(i.getbbox())
-ZOOM = {'Sight': 14, 'Taste': 4}                             # these two are small, so they're brought closer
+ZOOM = {'Sight': 14, 'Taste': 2}                             # Sight is small, so it's brought closer; Taste is big, so it's stood back
 def region(no, name, bg, back, front):
     Z = ZOOM.get(name, 3)
     t = Image.new('RGBA', (RW, RH), bg); d = ImageDraw.Draw(t); d.text((30, 18), no, font=FN(60, 'JetBrainsMono-Bold'), fill=(255, 214, 120)); d.text((92, 18), name, font=FN(60, 'JetBrainsMono-Bold'), fill=(255, 246, 228))
-    if name in ZOOM: d.text((RW - 30, 42), 'zoomed in', font=FN(29), fill=(200, 194, 214), anchor='ra')
+    if name in ZOOM: d.text((RW - 30, 42), 'zoomed in' if Z > 3 else 'shown smaller, they are huge', font=FN(29), fill=(200, 194, 214), anchor='ra')
     if back is None:
         return t
     def row(items, base):
@@ -35,11 +36,27 @@ def region(no, name, bg, back, front):
             for f in fr:
                 u = up(f, Z); (base - u.height < 60) and print('TOO TALL', name, n, base - u.height); t.alpha_composite(u, (int(q), int(base - u.height))); q += u.width + 22
             d.text((x + ww / 2, base + 10), n, font=FN(29), fill=(226, 220, 238), anchor='ma'); x += ww + g
-    row(back, 740 if name == 'Taste' else 756); row(front, RH - 66 if back else 780); return t
-W = 3 * RW + 4 * GAP; HD = 150; Hh = HD + 3 * RH + 3 * GAP + 20; o = Image.new('RGBA', (W, Hh), BGC); d = ImageDraw.Draw(o)
+    row(back, 640 if name == 'Taste' else 756); row(front, RH - 66 if back else 780); return t
+def refrow(path, W):                                        # one wide box: every picture whole, never cropped to fit, rows filled edge to edge
+    items = []
+    for l in open(path).read().strip().split('\n'):
+        f, lab, box = (l.split('|') + ['', ''])[:3]; i = Image.open(f).convert('RGB'); items.append((i.crop(tuple(map(int, box.split(',')))) if box else i, lab))
+    g, lh, tot = 20, 50, sum(i.width / i.height for i, _ in items); n = 3; rows = [[] for _ in range(n)]; acc = 0
+    for it in items: rows[min(n - 1, int(acc / tot * n))].append(it); acc += it[0].width / it[0].height
+    hs = [min(620, (W - 60 - g * (len(q) - 1)) / sum(i.width / i.height for i, _ in q)) for q in rows]; o = Image.new('RGBA', (W, int(130 + sum(h + lh + 16 for h in hs) + 10)), (24, 22, 38, 255)); d = ImageDraw.Draw(o)
+    d.text((30, 24), 'The pictures behind them', font=FN(60, 'JetBrainsMono-Bold'), fill=(255, 246, 228)); d.text((W - 30, 46), 'your references, other artists\' work, private to this project', font=FN(29), fill=(200, 194, 214), anchor='ra'); y = 130
+    for q, h in zip(rows, hs):
+        x = (W - sum(i.width / i.height * h for i, _ in q) - g * (len(q) - 1)) / 2
+        for i, lab in q:
+            w = i.width / i.height * h; o.paste(i.resize((int(w), int(h)), Image.NEAREST if h > 1.8 * i.height else Image.LANCZOS), (int(x), int(y))); d.text((x + w / 2, y + h + 8), lab, font=FN(29), fill=(226, 220, 238), anchor='ma'); x += w + g
+        y += h + lh + 16
+    return o
+W = 3 * RW + 4 * GAP; HD = 150; ref = refrow(EXTRA, W - 2 * GAP) if EXTRA.endswith('.txt') else None; Hh = HD + 3 * RH + 3 * GAP + 20 + (ref.height + GAP if ref else 0); o = Image.new('RGBA', (W, Hh), BGC); d = ImageDraw.Draw(o)
 d.text((GAP + 6, 26), 'SCAPE, EVERY MONSTER', font=FN(88, 'PixelifySans-Medium'), fill=(255, 246, 228), features=['-liga']); d.text((W - GAP - 6, 60), f'Three acts down, nine dungeons. Pairs are resting, then attacking. v{VER}', font=FN(32), fill=(200, 194, 214), anchor='ra')
 for i, r in enumerate(R): o.alpha_composite(region(*r), (GAP + (i % 3) * (RW + GAP), HD + (i // 3) * (RH + GAP)))
-o.convert('RGB').save(f'{OD}/monster-sheet-3x3-v{VER}.png'); print(o.size)
+if ref: o.alpha_composite(ref, (GAP, HD + 3 * (RH + GAP)))
+o.convert('RGB').save(f'{OD}/monster-sheet-3x3{"-with-refs" if ref else ""}-v{VER}.png'); print(o.size)
+if EXTRA != 'closeups': sys.exit()
 # close-ups: before, resting, attacking, and healed where a dungeon has healed ones
 def closeup(d_, title, line, lst, items, bg, cols, CWS, out):
     rows = [(t, z, [trim(old(lst, o_, (1 if d_ == 'taste' else 0,))[0])] + [trim(f) for f in mine(d_, n, cols)]) for n, o_, t, z in items]; W2 = sum(CWS) + 80; hs = [max(f.height * z for f in fr) + 130 for _, z, fr in rows]

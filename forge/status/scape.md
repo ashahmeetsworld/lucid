@@ -905,3 +905,6 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 26 Dec 2026 · Scape · Taste rebuilt around the cat (drawing only, nothing in the game changed)
 - Ashah, 1:07am AEDT: only the cat stays, build the rest again from Taste's own pictures and notes. 1:08am: monsters are never demonic, "its cosmic hororr, its spirtual dream like beings".
 - DRAFT, not judged: koi, crane, rabbit, umbrella beside the cat. `games/scape/art/enemies/sheet-r1/taste-beasts-v0.2.png`. Verdicts and scores: `art/enemies/SOURCE.md` v2.2.
+
+## 26 Dec 2026 · Scape · full monster sheet v0.6 (drawing only, nothing in the game changed)
+- Taste now shows the cat, the umbrella (Ashah: "this"), the crane ("maybe") and the rabbit redrawn as a rabbit hole. `games/scape/art/enemies/sheet-r1/monster-sheet-3x3-v0.6.png`; verdicts in `art/enemies/SOURCE.md` v2.3. A copy with Ashah's reference pictures stays in the private project files.
