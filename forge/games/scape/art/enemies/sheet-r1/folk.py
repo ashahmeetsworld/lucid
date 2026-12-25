@@ -24,7 +24,8 @@ def doctor(t):
     if t:                                                    # and there is only fire holding it up
         m = L(s.w, s.h); m.poly(P([(cx, 72), (cx-13, 84), (cx-15, 112), (cx-21, 144), (cx, 138), (cx+21, 144), (cx+15, 112), (cx+13, 84)]), INK); s.add(m)
         for q, w in (([(cx-9, 142), (cx-12, 120), (cx-4, 104), (cx-8, 86)], 5), ([(cx+10, 142), (cx+6, 122), (cx+11, 104), (cx+4, 88)], 5), ([(cx, 140), (cx+3, 116), (cx-3, 98), (cx+1, 78)], 7)): fire(s, q, w, GF)
-        for i, y in enumerate((88, 98, 108)): [s.line([(cx+d*2, y), (cx+d*(9+i), y-3), (cx+d*(12+i), y+3)], INK, 2) for d in (-1, 1)]
+        body(s, lambda m: m.ell(cx, 88, 8, 9, K), GF, band=0); [s.ell(cx+d*3, 87, 2, 2.6, INK) for d in (-1, 1)]; s.ell(cx, 93, 1.6, 2, INK); [limb(s, [(cx+d*7, 104), (cx+d*13, 98), (cx+d*17, 88)], 3, 2, GF, band=0) or [limb(s, [(cx+d*17, 88), (cx+d*(15+q*3), 80+q)], 1.6, 1, GF, band=0) for q in (0, 1, 2)] for d in (-1, 1)]
+        for i, y in enumerate((88, 98, 108)): 0 and [s.line([(cx+d*2, y), (cx+d*(9+i), y-3), (cx+d*(12+i), y+3)], INK, 2) for d in (-1, 1)]
     else:
         lines(s, [[(cx, 72), (cx-1, 104), (cx-4, 142)]], INK, 2); [s.ell(cx+4, y, 1.6, 1.6, BR[4]) for y in (80, 91, 102)]; lines(s, [[(cx-13, 78), (cx-17, 108), (cx-25, 140)], [(cx+14, 80), (cx+18, 110), (cx+24, 138)]], SM[0], 2)
     # shoulder cape
@@ -44,42 +45,66 @@ def doctor(t):
     # a hat as wide as a table
     shape(s, [(cx-34, hy-13), (cx-12, hy-18), (cx+14, hy-18), (cx+36, hy-12), (cx+14, hy-8), (cx-14, hy-8)], SM, band=.1, dim=.04); shape(s, [(cx-14, hy-15), (cx-13, hy-32), (cx-4, hy-36), (cx+11, hy-33), (cx+14, hy-15), (cx, hy-12)], SM, band=.18, gap=6); s.line(curve([(cx-13, hy-18), (cx, hy-15), (cx+14, hy-18)], 6), GF[2], 2)
     return s
-# ------------------------------------------------ HEARING: the tuner. it is looking for the one note that is wrong, and it thinks it is you
-def tuner(t):
-    s = L(190, 162); cx = 78; g = 154; floor(s, cx, g, 32); d0 = 0 if not t else -6
-    def fork(x0, y0, a, ring):                                # a tuning fork, twice as tall as it needs to be
-        R = lambda x, y: (x0 + x*math.cos(a) - y*math.sin(a), y0 + x*math.sin(a) + y*math.cos(a)); m = L(s.w, s.h); m.limb([R(0, 62), R(0, -20)], 2, 2, K); m.limb(curve([R(-11, -70), R(-11, -34), R(0, -22), R(11, -34), R(11, -70)], 10), 3.4, 3.4, K)
-        s.add(lit(m, TE, band=0, stars=0, wide=3).outline(INK))
-        if ring: [s.line(curve([R(q, -72), R(q*1.25, -52), R(q, -32)], 8), TE[c]) for q, c in ((-18, 4), (-24, 3), (18, 4), (24, 3), (30, 2), (-30, 2))]; glow(s, *map(int, R(0, -56)), 14, TE[3], .8); eclipse(s, *R(0, -56), 4, 1, TE[5], TE[3])
-    if not t: fork(cx+40, 90, 0, False)
-    shape(s, [(cx-7, 46), (cx-22, 58), (cx-24, 96), (cx-33, 154), (cx+31, 154), (cx+20, 96), (cx+20, 58), (cx+7, 46)], BL, tear=(112, 151, 5, 4), band=.26, gap=9, wide=14); lines(s, [[(cx-9, 66), (cx-12, 104), (cx-18, 140)], [(cx+6, 66), (cx+6, 104), (cx+11, 142)]], '#20284a', 2)
-    # scarf of pages of sound
-    shape(s, [(cx-16, 50), (cx+15, 49), (cx+18, 60), (cx, 67), (cx-19, 61)], TE, band=.25, gap=5, dim=.06); [limb(s, [(cx-13, 58), (cx-28+d0, 60+q), (cx-42+d0*2, 54+q*2+d0*2), (cx-54+d0*2, 64+q*2.4+d0*3), (cx-66+d0*2, 58+q*3+d0*3)], 5, 1, TE, band=.2, gap=5, dim=.1) for q in (0, 5)]
-    # bald pale head tipped, listening: no face but a keyhole ear
-    hx, hy = cx + (6 if t else -2), 34; shape(s, [(hx-14, hy+8), (hx-17, hy-6), (hx-9, hy-20), (hx+6, hy-22), (hx+17, hy-10), (hx+15, hy+7), (hx+5, hy+19), (hx-7, hy+17)], TE, band=.13, gap=8, dim=-.04); r = 8 if t else 5.5; [s.ell(hx+1, hy-2, q, q*1.15, c) for q, c in ((r+2, TE[1]), (r, INK))]; s.poly([(hx-2, hy+2), (hx+4, hy+2), (hx+6, hy+13 + (3 if t else 0)), (hx-4, hy+13 + (3 if t else 0))], INK); t and (s.ring(hx+1, hy-2, 5, 6, TE[4], 0, 360), s.ell(hx+1, hy-2, 1.5, 1.8, TE[5]))
-    if t:
-        limb(s, [(cx+18, 62), (cx+34, 50), (cx+50, 60)], 8, 4, BL, band=.24, gap=6); limb(s, [(cx-20, 64), (cx-2, 86), (cx+32, 84)], 8, 4, BL, band=.24, gap=6); fork(cx+56, 72, .42, True); [body(s, lambda m: m.ell(x, y, 5, 5, K), TE, band=0) for x, y in ((cx+52, 62), (cx+36, 84))] if False else [s.ell(x, y, 4, 4, INK) or s.ell(x, y, 3, 3, TE[4]) for x, y in ((cx+56, 64), (cx+44, 88))]
-    else: limb(s, [(cx+19, 62), (cx+34, 78), (cx+38, 92)], 8, 4, BL, band=.24, gap=6); s.ell(cx+40, 94, 4, 4, INK); s.ell(cx+40, 94, 3, 3, TE[4]); limb(s, [(cx-20, 62), (cx-32, 84), (cx-27, 106)], 8, 4, BL, band=.24, gap=6); s.ell(cx-26, 108, 4, 4, INK); s.ell(cx-26, 108, 3, 3, TE[4])
-    return s
-# ------------------------------------------------ TASTE: the diver. it went down into the black street for something shiny, and is still going
+# ------------------------------------------------ TASTE: the diver. it went down into the black street for something shiny. nobody ever came back up in the suit
+SU = ('#06040e', '#120c28', '#241850', '#43289a', '#6f5ae0', '#a9b8ff'); WA = ('#05040c', '#0c0a22', '#1a1448', '#3a2196', '#5b5cf0', '#8fe0ff')      # the suit, and the street
 def diver(t):
-    s = L(214, 164); cx = 92; g = 156; s.ell(cx, g, 58, 6, '#0a0616'); s.ring(cx, g, 58, 6, VR[4]); s.ring(cx, g, 44, 4, VR[2], 0, 360, 1, 5)
-    hose = [(cx-20, 40), (cx-46, 22), (cx-66, 44), (cx-60, 90), (cx-76, 122), (cx-72, 156)]; limb(s, hose, 3.4, 3.4, VR, band=.1, dim=.1); H = curve(hose, 10); [s.line([(x-3, y), (x+3, y+1)], VR[1]) for x, y in H[::3]]
-    for d in (-1, 1): limb(s, [(cx+d*17, 108), (cx+d*21, 128), (cx+d*22, 146)], 14, 12, VR, band=.24, gap=8, dim=.06, stars=.01); shape(s, [(cx+d*8, 142), (cx+d*36, 142), (cx+d*42, 155), (cx+d*6, 155)], EM, 4, band=.1, dim=.05)
-    shape(s, [(cx-26, 60), (cx-39, 82), (cx-36, 112), (cx-18, 124), (cx+18, 124), (cx+36, 112), (cx+39, 82), (cx+26, 60)], VR, band=.24, gap=11, dim=.05, stars=.012); shape(s, [(cx-34, 106), (cx, 114), (cx+34, 106), (cx+35, 114), (cx, 123), (cx-35, 114)], EM, 5, band=.1); body(s, lambda m: m.rect(cx-7, 108, 14, 13, K), EM, band=0); s.rect(cx-3, 112, 6, 5, INK)
-    limb(s, [(cx-34, 74), (cx-50, 96), (cx-46, 118)], 12, 9, VR, band=.24, gap=7, dim=.05); body(s, lambda m: m.ell(cx-45, 124, 9, 8, K), EM, band=.1)
-    def lamp(x, y, r, on):                                   # what it is holding
-        glow(s, x, y, r+16, EM[2], .8); s.ell(x, y, r+2, r+2, INK); s.ell(x, y, r+1, r+1, EM[3]); s.ell(x, y, r-1, r-1, EM[4]); s.ell(x-1, y-1, r-5, r-5, CR); [s.ell(x+a, y+b, 1.6, 1.4, EM[3]) for a, b in ((5, 3), (-3, 6), (3, -5))]
-    if not t: limb(s, [(cx+34, 74), (cx+54, 90), (cx+62, 74)], 12, 9, VR, band=.24, gap=7, dim=.05); lamp(cx+66, 52, 10, True); body(s, lambda m: m.ell(cx+64, 68, 9, 8, K), EM, band=.1)
-    else: limb(s, [(cx+34, 74), (cx+62, 78), (cx+86, 90)], 12, 10, VR, band=.24, gap=7, dim=.05); [limb(s, [(cx+88, 90), (cx+100, 90+q), (cx+112, 92+q*1.7)], 5, 3, EM, band=.05) for q in (-9, 0, 9)]; body(s, lambda m: m.ell(cx+88, 91, 11, 10, K), EM, band=.1)
-    shape(s, [(cx-30, 62), (cx-20, 54), (cx+20, 54), (cx+30, 62), (cx+24, 72), (cx, 76), (cx-24, 72)], EM, band=.16, gap=6); [s.ell(cx+q, 66 + (3 if abs(q) < 12 else 0), 2, 2, EM[1]) or s.px(cx+q, 65 + (3 if abs(q) < 12 else 0), EM[5]) for q in (-20, -8, 8, 20)]
-    y = 34; body(s, lambda m: (m.ell(cx, y, 28, 27, K), m.rect(cx-6, y-32, 12, 8, K)), EM, band=.12, gap=9); [body(s, lambda m: m.ell(cx+d*26, y+1, 5, 8, K), EM, band=0) for d in (-1, 1)]
-    s.ell(cx, y+1, 20, 19, EM[1]); s.ell(cx, y+1, 18, 17, INK); s.ring(cx, y+1, 20, 19, EM[5], 190, 290)
-    for i in range(26): a = i * 2.4; r = (i * 7 % 16); s.px(cx + r*math.cos(a), y+1 + r*.92*math.sin(a), (VR[3], VR[4], PKL, CR)[i % 4])
-    if not t: eclipse(s, cx, y+2, 6, .5, GO, GOD); s.line([(cx-11, y-7), (cx-6, y-11)], '#dfe6ff', 2)
-    else:                                                    # the glass is open, and the street it fell into comes out
-        for q, a, b in (([(cx-4, y+8), (cx-18, y+34), (cx-6, y+54), (cx-24, y+74), (cx-14, y+92)], 6, 1), ([(cx+6, y+8), (cx+22, y+30), (cx+14, y+52), (cx+32, y+72), (cx+24, y+96)], 6, 1), ([(cx+10, y+2), (cx+36, y+12), (cx+48, y-6), (cx+72, y+2), (cx+84, y-14)], 6, 1), ([(cx-10, y), (cx-34, y+10), (cx-44, y-8), (cx-64, y-2)], 5, 1)): limb(s, q, a, b, ('#07050f', '#0e0a1c', '#1b1332', '#4a1478', '#6a35cc', VR[4]), band=.3, gap=5, stars=.03)
-        eclipse(s, cx, y+2, 10, 1, GO, GOD); shape(s, [(cx-22, y-14), (cx-46, y-26), (cx-54, y-6), (cx-34, y+4)], EM, 6, band=.1); s.poly(P([(cx-26, y-12), (cx-43, y-20), (cx-49, y-7), (cx-34, y-1)], 5), '#3a2a6a'); s.line([(cx-42, y-15), (cx-36, y-10)], '#dfe6ff', 2)
+    s = L(300, 196); g = 186; cx = 82; Rr = lambda x, y, a, px, py: (px + (x-px)*math.cos(a) - (y-py)*math.sin(a), py + (x-px)*math.sin(a) + (y-py)*math.cos(a))
+    def pool(x, r):
+        s.ell(x, g, r, 6, '#07050f')
+        for q, c, k in ((1, VR[4], 0), (.8, MG[3], 40), (.6, WA[5], 160)): s.ring(x, g, r*q, 6*q, c, k, k+(360 if q == 1 else 170), 1, 0 if q == 1 else 6)
+    pool(cx + (68 if t else 0), 142 if t else 60)
+    T = (lambda x, y: Rr(x, g-(g-y)*.86, -.17+.1*math.sin(y*.035), cx, g)) if t else (lambda x, y: (x, y)); Q = lambda pts: [T(*p) for p in pts]; f = 1 if t else 0
+    # the air line. it was cut a long time ago
+    hose = Q([(cx-20, 48), (cx-44, 30), (cx-60, 58), (cx-52, 98), (cx-66, 132), (cx-58, 160)]); limb(s, hose, 3.2, 3, SU, band=.1); H = curve(hose, 12); [s.line([(x-2, y), (x+3, y+1)], SU[1]) for x, y in H[::3]]; x, y = hose[-1]; [s.line([(x, y), (x+a, y+9+b)], c) for a, b, c in ((-4, 0, SU[4]), (0, 4, EM[4]), (4, -1, SU[4]))]
+    # legs and lead boots: at rest they plant, empty they fold
+    for d in (-1, 1):
+        kn = (cx+d*(23+f*13), 146+f*8); limb(s, [T(cx+d*15, 124), kn, (cx+d*21, 168)], 13-f*4, 10-f*3, SU, band=.24, gap=6, stars=.008); [s.line(curve([(kn[0]-9, kn[1]+q), (kn[0], kn[1]+q+3), (kn[0]+9, kn[1]+q)], 6), SU[0]) for q in (-5, 1, 7)]
+        b = cx+d*24; shape(s, [(b-14, 164), (b+12, 164), (b+15+d*5, 178), (b+15+d*6, 187), (b-15+d*6, 187), (b-15+d*3, 176)], EM, 3, band=.12, dim=.12); s.rect(b-15+d*6, 183, 31, 3, EM[1]); s.line([(b-10, 171), (b+10, 171)], EM[1], 2); s.rect(b-3, 169, 6, 5, EM[4])
+    # the suit: heavy canvas, creased at the belt; it hangs like a coat once it's empty
+    shape(s, Q([(cx-24, 72), (cx-38+f*10, 88), (cx-36+f*19, 110), (cx-27+f*2, 132), (cx, 137), (cx+27-f*2, 132), (cx+36-f*20, 110), (cx+38-f*11, 88), (cx+24, 72)]), SU, band=.22, gap=9, dim=.02, stars=.012)
+    lines(s, [Q(q) for q in ([(cx-26, 92), (cx-17, 98), (cx-20, 112)], [(cx+27, 94), (cx+20, 102), (cx+22, 114)], [(cx-8, 100), (cx-4, 112)], [(cx+10, 98), (cx+7, 114)])], SU[0], 2)
+    shape(s, Q([(cx-33, 118), (cx, 125), (cx+33, 118), (cx+33, 126), (cx, 134), (cx-33, 126)]), EM, 4, band=.1, dim=.1); [body(s, lambda m: m.poly(P(Q([(cx+q-5, 122+k), (cx+q+5, 122+k), (cx+q+5, 137+k), (cx+q-5, 137+k)]), 1), K), EM, band=0, dim=.05) for q, k in ((-22, 0), (-8, 3), (8, 3), (22, 0))]
+    body(s, lambda m: m.poly(Q([(cx-9, 92), (cx+9, 92), (cx+6, 109), (cx-6, 109)]), K), EM, band=0, dim=.1); lines(s, [Q([(cx-9, 92), (cx-22, 76)]), Q([(cx+9, 92), (cx+22, 76)])], EM[2], 2)      # chest weight on its rope
+    def glove(x, y, a, open_):
+        body(s, lambda m: m.ell(x-math.cos(a)*7, y-math.sin(a)*7, 7, 7, K), EM, band=0, dim=.15)
+        for q in (-.75, -.25, .25, .75): e = a+q*(1.05 if open_ else .5); limb(s, [(x, y), (x+math.cos(e)*8, y+math.sin(e)*8), (x+math.cos(e+(.2 if open_ else .9))*14, y+math.sin(e+(.2 if open_ else .9))*14)], 3, 2, EM, band=0, dim=.05)
+        body(s, lambda m: m.ell(x, y, 6, 6, K), EM, band=0, dim=.05)
+    a0 = Q([(cx-31, 84), (cx-47, 104), (cx-45, 126)]); limb(s, a0, 11-f*4, 8-f*3, SU, band=.22, gap=6); glove(a0[-1][0], a0[-1][1]+9, 1.6, False)
+    if not t:
+        limb(s, [(cx+31, 84), (cx+50, 104), (cx+66, 90)], 11, 8, SU, band=.22, gap=6); x, y = cx+74, 64; glow(s, x, y, 30, EM[2], .75); [limb(s, [(cx+70, 84), (x+q*1.1, 77), (x+q, 70)], 3.2, 2, EM, band=0) for q in (-9, -3, 4, 9)]; body(s, lambda m: m.ell(cx+69, 85, 7, 6, K), EM, band=0)
+        s.ell(x, y, 10, 10, INK); s.ell(x, y, 9, 9, EM[3]); s.ell(x, y, 7.5, 7.5, EM[4]); s.ell(x-1, y-1, 4.5, 4.5, CR); [s.line([(x+math.cos(q)*14, y+math.sin(q)*14), (x+math.cos(q)*18, y+math.sin(q)*18)], EM[4]) for q in (-2.6, -1.9, -1.2, -.5)]
+    # collar and helmet
+    shape(s, Q([(cx-29, 74), (cx-19, 64), (cx+19, 64), (cx+29, 74), (cx+23, 85), (cx, 90), (cx-23, 85)]), EM, band=.16, gap=6); [s.ell(*T(cx+q, 79 + (3 if abs(q) < 12 else 0)), 2, 2, EM[1]) or s.px(T(cx+q, 0)[0] if 0 else T(cx+q, 78 + (3 if abs(q) < 12 else 0))[0], T(cx+q, 78 + (3 if abs(q) < 12 else 0))[1], EM[5]) for q in (-20, -8, 8, 20)]
+    hx, hy = T(cx+2, 44); body(s, lambda m: (m.ell(hx, hy, 27, 26, K), m.ell(hx-4, hy-27, 6, 5, K)), EM, band=.13, gap=8, dim=-.02)
+    s.line(curve([(hx-23, hy-9), (hx-14, hy-19), (hx, hy-23), (hx+13, hy-20)], 8), EM[1]); [s.ell(hx+math.cos(q)*24, hy+math.sin(q)*23, 1.3, 1.3, EM[0]) for q in (2.6, 3.1, 3.6, 4.2)]; body(s, lambda m: m.ell(hx-22, hy+4, 6, 8, K), EM, band=0, dim=.05); s.ell(hx-22, hy+4, 3, 5, INK); s.line([(hx-23, hy+1), (hx-23, hy+6)], WA[4])
+    wx, wy = hx+6, hy+2; s.ell(wx, wy, 19, 18, INK); s.ell(wx, wy, 18, 17, EM[2]); s.ring(wx, wy, 18, 17, EM[5], 190, 300, 1, 0); s.ell(wx, wy, 15, 14, INK); [s.ell(wx+math.cos(q*1.047)*16.5, wy+math.sin(q*1.047)*15.5, 1.4, 1.4, EM[0]) for q in range(6)]
+    if not t:                                                # the street is in there, up to the brim, and it's looking at the shiny thing
+        for x in range(int(wx-14), int(wx+15)):
+            for y in range(int(wy-3), int(wy+14)):
+                if ((x+.5-wx)/14)**2 + ((y+.5-wy)/13)**2 <= 1: e = y - wy + 2 - 1.4*math.sin(x*.5); e >= 0 and s.px(x, y, WA[5] if e < 1 else WA[3] if e < 3 else WA[2] if (x+y) % 2 and e < 7 else WA[1])
+        s.ell(wx+3, wy-1, 9.5, 7.5, INK); s.ell(wx+3, wy-1, 8.5, 6.5, GO); s.ell(wx+3, wy-1, 7, 5.2, INK); s.ell(wx+7, wy-1, 2.6, 2.6, EM[4]); s.px(wx+7, wy-2, CR); s.line([(wx-10, wy-6), (wx-5, wy-10)], '#dfe6ff', 2); [s.rect(int(wx+q), int(wy+8), 3, 2, c) for q, c in ((-6, MG[3]), (1, GF[3]))]; [s.ell(wx+q, wy+17+k, 1.4, 2, WA[5]) for q, k in ((-7, 0), (-7, 9))]
+        return s
+    # the window swings off its hinge
+    m = [(wx-16, wy-12), (wx-22, wy-34), (wx-6, wy-44), (wx+6, wy-24)]; shape(s, m, EM, 6, band=.1); s.poly(P([(wx-13, wy-17), (wx-16, wy-31), (wx-6, wy-37), (wx+1, wy-25)], 5), WA[2]); s.line([(wx-11, wy-29), (wx-7, wy-32)], '#dfe6ff', 2)
+    # and it all comes out: one wave that stands up, curls over and looks down at you
+    s.ell(wx, wy, 15, 14, INK); ox, oy = wx+100, wy+40                               # ox, oy: the middle of the curl
+    limb(s, [T(cx+26, 88), (cx+36, 122), (cx+33, 146)], 7, 5, SU, band=.22, gap=6); glove(cx+33, 154, 1.5, False)      # the arm that held it up, let go
+    back = [(ox-66, oy+10), (ox-46, oy-34), (ox, oy-48), (ox+44, oy-30), (ox+56, oy+8), (ox+40, oy+44), (ox+6, oy+58), (ox-40, g), (ox-74, g-2)]; shape(s, back, (WA[0], WA[0], WA[1], WA[2], WA[3], WA[3]), 9, band=.3, gap=10, stars=.02, dim=.2)      # inside the barrel
+    for i, r in enumerate((44, 36, 28)): s.ring(ox, oy, r, r*.92, (WA[2], WA[3], WA[4])[i], 20+i*50, 300+i*50, 1, 6)
+    crest = [(wx+3, wy-10), (wx+30, wy-26), (wx+66, wy-40), (wx+106, wy-44), (wx+142, wy-30), (wx+166, wy), (wx+170, wy+30), (wx+158, wy+46), (wx+148, wy+30), (wx+134, wy+36), (wx+130, wy+14), (wx+114, wy+18), (wx+106, wy-2), (wx+88, wy+4), (wx+72, wy+14), (wx+62, wy+38), (wx+64, wy+66), (wx+82, wy+92), (wx+118, wy+108), (wx+150, wy+116), (wx+154, g+1), (wx+10, g+1), (wx+24, wy+112), (wx+28, wy+76), (wx+16, wy+40), (wx+4, wy+12)]
+    shape(s, crest, WA, 9, band=.2, gap=9, stars=.02, wide=24, dim=.08)
+    C = curve(crest, 9)
+    for q, c, a, b in ((5, WA[5], 0, 62), (13, MG[3], 6, 50), (20, WA[4], 14, 44)):                          # lines of light running along with it
+        o = [(x + (ox-x)*q/70, y + (oy-y)*q/70) for x, y in C[a:b]]; s.line(o, c)
+    o = [(wx+8, wy+14), (wx+24, wy+44), (wx+36, wy+78), (wx+34, wy+112), (wx+22, g-4)]; [s.line(curve([(x+q*(1+i*.12), y) for i, (x, y) in enumerate(o)], 12), c) for q, c in ((0, WA[5]), (9, GF[2]), (17, MG[2]))]
+    for x, y, h in ((160, 45, 13), (151, 36, 6), (169, 36, 8)):       # the lip comes down in fingers of foam
+        limb(s, [(wx+x, wy+y-6), (wx+x+1, wy+y), (wx+x-1, wy+y+h)], 4.5, 1.2, (WA[2], WA[3], WA[4], WA[5], '#d8fbff', '#ffffff'), band=0, dim=-.1); s.ell(wx+x-2, wy+y+h+6, 1.6, 2.2, WA[5])
+    for i, (x, y) in enumerate(C[6:62]): i % 6 == 0 and (s.ell(x+1, y-4-(i*7 % 5), 1.8, 1.8, WA[5]), s.px(x+6, y-11-(i*5 % 7), WA[4]))
+    # it has the shiny thing now. it wears it
+    glow(s, int(ox), int(oy), 30, EM[2], .7); s.ell(ox, oy, 21, 16, INK); s.ell(ox, oy, 19.5, 14.5, GO); s.ell(ox, oy, 17, 12, INK); s.ell(ox, oy, 9, 9, EM[3]); s.ell(ox, oy, 7.5, 7.5, EM[4]); s.ell(ox-1, oy-1, 4.5, 4.5, CR)
+    for x, y, w, c in ((60, -14, 9, MG[3]), (120, -26, 7, GF[3]), (46, 60, 8, EM[4]), (54, 96, 12, MG[4]), (100, 112, 10, GF[3]), (30, 100, 7, WA[5]), (142, 116, 8, EM[3])):        # shop signs, broken up on the water
+        glow(s, int(wx+x), int(wy+y), 8, c, .5); [s.rect(int(wx+x-w/2+q*2 % 5), int(wy+y+q*3), max(2, w-q*3), 1 + (q == 0), c) for q in range(3)]
+    [s.ring(cx+q, g+1, r, 2, WA[5], 180, 360) for q, r in ((-20, 9), (184, 9))]
     return s
 # ------------------------------------------------ MEMORY: the carrier. it is bringing the whole house with it, in case you want to go back
 def carrier(t):
@@ -90,7 +115,6 @@ def carrier(t):
         for a, b, o in win: s.rect(x+a-1, y+b-1+u, 9, 11, INK); s.rect(x+a, y+b+u, 7, 9, OR[4]); s.rect(x+a+3, y+b+u, 1, 9, OR[2]); s.rect(x+a, y+b+4+u, 7, 1, OR[2]); o and t and (s.rect(x+a, y+b+u, 7, 9, INK), eclipse(s, x+a+3, y+b+4+u, 3, 1, OR[5], OR[2]))
     box(68, 44, 46, 40, TL, ((8, 10, 1), (28, 10, 0))); box(112, 36, 42, 48, OR, ((8, 14, 0), (24, 14, 1))); box(84, 16, 40, 30, PU, ((8, 9, 1), (24, 9, 1)))
     shape(s, [(76, 18+u), (104, -4+u+4), (132, 18+u), (128, 23+u), (80, 23+u)], OR, 0, band=.1); shape(s, [(110, 38+u), (134, 24+u), (160, 38+u), (156, 43+u), (114, 43+u)], TL, 0, band=.1); body(s, lambda m: m.rect(116, 2+u+2, 8, 12, K), OR, band=0)
-    fire(s, [(120, 3+u), (124, -4+u), (118, -12+u+4)], 3, PU) if False else None
     s.ell(166, 58+u, 11, 11, INK); s.ell(166, 58+u, 9, 9, OR[5]); s.line([(166, 58+u), (166, 52+u)], INK); s.line([(166, 58+u), (171, 60+u)], INK)       # the hall clock
     # the bearer: one long back, long arms, head hung low
     for x, w in ((82, 13), (134, 14)): limb(s, [(x, 112), (x-3, 138), (x-1, 160)], w, w-1, TL, band=.24, gap=9, dim=.1); shape(s, [(x-16, 158), (x+10, 156), (x+13, 168), (x-19, 168)], TL, 5, band=.1, dim=.06)
@@ -102,10 +126,10 @@ def carrier(t):
     else: limb(s, [(62, 102), (40, 122), (44, 148)], 13, 9, TL, band=.24, gap=8); [limb(s, [(44+q, 152), (43+q*1.4, 164)], 4, 3, TL, band=0) for q in (-6, 0, 6)]
     hx, hy = 60, 112 + (-8 if t else 0); shape(s, [(hx-21, hy-2), (hx-14, hy-19), (hx+6, hy-22), (hx+20, hy-8), (hx+17, hy+12), (hx, hy+21), (hx-17, hy+14)], TL, band=.14, gap=9, dim=-.06)
     # a door where a face goes
-    s.poly(P([(hx-9, hy+15), (hx-10, hy-4), (hx-2, hy-13), (hx+7, hy-4), (hx+7, hy+15)], 5), OR[3]); q = P([(hx-7, hy+14), (hx-7, hy-3), (hx-2, hy-10), (hx+4, hy-3), (hx+4, hy+14)], 5); s.poly(q, INK if t else OR[1])
+    s.rect(hx-12, hy-12, 21, 28, INK); s.rect(hx-11, hy-11, 19, 27, OR[4]); s.rect(hx-9, hy-9, 15, 25, INK if t else TL[1])
     if t: eclipse(s, hx-2, hy+2, 4, 1, OR[5], OR[2]); [s.poly([(hx-7, hy+13), (hx+4, hy+13), (hx-6, 168), (hx-46, 168)], OR[4])] and [s.line([(hx-7+11*k/4, hy+13), (hx-46+40*k/4, 168)], OR[2]) for k in range(5)]; m = None
-    else: s.line([(hx-2, hy-9), (hx-2, hy+13)], INK); s.px(hx+1, hy+4, OR[5]); s.px(hx-4, hy+4, OR[5])
+    else: [s.rect(hx-7+a*7, hy-7+b*11, 5, 9, TL[3]) or s.rect(hx-6+a*7, hy-6+b*11, 4, 8, TL[2]) for a in (0, 1) for b in (0, 1)]; s.ell(hx+4, hy+4, 1.6, 1.6, OR[5]); s.rect(hx-13, hy+16, 23, 3, OR[3])
     return s
-ALL = dict(doctor=doctor, tuner=tuner, diver=diver, carrier=carrier)
+ALL = dict(doctor=doctor, diver=diver, carrier=carrier)
 if __name__ == '__main__':
     for n in sys.argv[1:] or ALL: ALL[n](False).im.save(f'{OUT}{n}-rest.png'); ALL[n](True).im.save(f'{OUT}{n}-rise.png')

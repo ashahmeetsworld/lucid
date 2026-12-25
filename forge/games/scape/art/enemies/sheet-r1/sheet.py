@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT, OD, VER = sys.argv[1:4]; EXTRA = (sys.argv + [''])[4]; H = os.path.dirname(os.path.abspath(__file__)); sys.argv = [sys.argv[0], ROOT]
 exec(open(H + '/../master/draw_master.py').read().split("c=section('D1")[0])
 FD = '/mnt/skills/examples/canvas-design/canvas-fonts/'; FN = lambda n, f='JetBrainsMono-Regular': ImageFont.truetype(FD + f + '.ttf', n)
-Z = 3; RW, RH = 1790, 1210; GAP = 24; BGC = (14, 12, 24, 255)
+Z = 3; RW, RH = 2200, 1210; GAP = 24; BGC = (14, 12, 24, 255)
 def mine(d, n, fr=('idle0', 'tell')): return [Image.open(f'{H}/{d}/{n}-{f}.png').convert('RGBA') for f in fr]
 def old(lst, n, ks=(0, 2)): f = {a: b for a, b, *_ in lst}[n]; return [f[k] for k in ks if k < len(f)]
 # each dungeon: number, name, ground colour, back row (bosses), front row (everyone else). (name, frames)
@@ -17,11 +17,12 @@ R = [('1', 'Sight', D1BG, [], [('pip', old(D1, 'pip')), ('moss', old(D1, 'moss')
  ('7', 'Ego', D7BG, [('the mirror, mini boss', mine('ego', 'mirror', ('tell',))), ('the judge, boss', mine('ego', 'judge'))], [('the archer', mine('ego', 'archer')), ('the champion', mine('ego', 'champion')), ('the leaner', mine('ego', 'leaner', ('idle0', 'tell')))]),
  ('8', 'Memory', D8BG, [('the dreamer, mini boss', mine('memory', 'dreamer', ('idle0',))), ('the way home, boss', mine('memory', 'wayhome'))], [('sitting sun', mine('memory', 'sunsit')), ('little door', mine('memory', 'step')), ('heat: old friends, remembered wrong', [mine('memory', n, ('idle0',))[0] for n in ('h1-moss', 'h2-flame', 'h3-mourner', 'h4-cat')])]),
  ('9', 'Awareness', (18, 18, 34, 255), None, None)]
-# drawn from Ashah's pins, not judged yet: they get their own rows under the kept ones. {dungeon: [row, row]}
-P2 = ('rest', 'rise'); NEW = {'Hearing': [[('the listener', mine('spirits', 'listener', P2)), ('the hush', mine('spirits', 'hush', P2)), ('the wail', mine('spirits', 'wail', P2))]],
- 'Smell': [[('the wick', mine('spirits', 'wick', P2)), ('the drape', mine('spirits', 'drape', P2)), ('the breath', mine('spirits', 'breath', P2))]],
- 'Taste': [[('the wish', mine('taste-beasts', 'wish', P2)), ('the kite', mine('taste-beasts', 'kite', P2))], [('the moth', mine('spirits', 'moth', P2)), ('the queue', mine('spirits', 'queue', P2)), ('the brim', mine('spirits', 'brim', P2))]]}
-NH = {'Hearing': [480], 'Smell': [480], 'Taste': [650, 420]}; RHS = [RH + 480, RH + 1070, RH]      # how tall each new row is, and each line of the 3x3
+# extra rows under the first two: (label, items, height). 'new' = drawn from Ashah's pins, not judged yet
+P2 = ('rest', 'rise'); two = lambda d, *q: [(n, mine(d, f, P2)) for n, f in q]
+NEW = {'Hearing': [('', two('families', ('the wheel', 'wheel'), ('the juggler', 'juggler')), 620)],
+ 'Smell': [('', two('spirits', ('the wick', 'wick'), ('the drape', 'drape')) + two('folk', ('the doctor', 'doctor')), 620)],
+ 'Taste': [('', two('taste-beasts', ('the wish', 'wish'), ('the kite', 'kite')), 650), ('new: redrawn', two('folk', ('the diver', 'diver')), 560)]}
+RHS = [RH + 620, RH + 1210, RH]      # how tall each line of the 3x3 is
 def trim(i): return i.crop(i.getbbox())
 ZOOM = {'Sight': 14, 'Taste': 2}                             # Sight is small, so it's brought closer; Taste is big, so it's stood back
 def region(no, name, bg, back, front, TALL):
@@ -42,7 +43,9 @@ def region(no, name, bg, back, front, TALL):
                 u = up(f, Z); (base - u.height < 60) and print('TOO TALL', name, n, base - u.height); t.alpha_composite(u, (int(q), int(base - u.height))); q += u.width + 22
             d.text((x + ww / 2, base + 10), n, font=FN(29), fill=(226, 220, 238), anchor='ma'); x += ww + g
     row(back, 640 if name == 'Taste' else 756); row(front, RH - 66 if back else 780); y = RH
-    for items, h in zip(NEW.get(name, []), NH.get(name, [])): d.line((30, y, RW - 30, y), fill=(255, 214, 120, 255), width=2); d.text((30, y + 10), 'new', font=FN(34, 'JetBrainsMono-Bold'), fill=(255, 214, 120)); row(items, y + h - 66); y += h
+    for lab, items, h in NEW.get(name, []):
+        if lab: d.line((30, y, RW - 30, y), fill=(255, 214, 120, 255), width=2); d.text((30, y + 10), lab, font=FN(34, 'JetBrainsMono-Bold'), fill=(255, 214, 120))
+        row(items, y + h - 66); y += h
     return t
 def refrow(path, W):                                        # one wide box: every picture whole, never cropped to fit, rows filled edge to edge
     items = []
@@ -50,7 +53,7 @@ def refrow(path, W):                                        # one wide box: ever
         f, lab, box = (l.split('|') + ['', ''])[:3]; i = Image.open(f).convert('RGB'); items.append((i.crop(tuple(map(int, box.split(',')))) if box else i, lab))
     g, lh, tot = 20, 50, sum(i.width / i.height for i, _ in items); n = 3; rows = [[] for _ in range(n)]; acc = 0
     for it in items: rows[min(n - 1, int(acc / tot * n))].append(it); acc += it[0].width / it[0].height
-    hs = [min(900, (W - 60 - g * (len(q) - 1)) / sum(i.width / i.height for i, _ in q)) for q in rows]; o = Image.new('RGBA', (W, int(130 + sum(h + lh + 16 for h in hs) + 10)), (24, 22, 38, 255)); d = ImageDraw.Draw(o)
+    hs = [min(1150, (W - 60 - g * (len(q) - 1)) / sum(i.width / i.height for i, _ in q)) for q in rows]; o = Image.new('RGBA', (W, int(130 + sum(h + lh + 16 for h in hs) + 10)), (24, 22, 38, 255)); d = ImageDraw.Draw(o)
     d.text((30, 24), 'The pictures behind them', font=FN(60, 'JetBrainsMono-Bold'), fill=(255, 246, 228)); d.text((W - 30, 46), 'your references, other artists\' work, private to this project', font=FN(29), fill=(200, 194, 214), anchor='ra'); y = 130
     for q, h in zip(rows, hs):
         x = (W - sum(i.width / i.height * h for i, _ in q) - g * (len(q) - 1)) / 2
