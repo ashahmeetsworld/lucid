@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 2:48 am Melbourne time",
+ "updated": "Sat 26 Dec, 2:50 am Melbourne time",
  "now": "Painted arenas are live. Match setup and intro next",
  "sections": [
   {
@@ -23,6 +23,12 @@
      "Judge ten clips of real fights",
      "Marks save",
      "https://claude.ai/artifact/AYJx7idU7ZBjsjvTHcaN4o"
+    ],
+    [
+     "wait",
+     "Listen: sounds for each fighter, the pit and the arenas",
+     "Headphones",
+     "https://claude.ai/artifact/HRBUHvJYg6my2JzF3jv8wM"
     ],
     [
      "wait",
@@ -186,8 +192,8 @@
      "Essence 3"
     ],
     [
-     "todo",
-     "Sound as a language, on the sound page for your ears first",
+     "done",
+     "Sound as a language: ready to hear, not in the game until you pick",
      "Essence 5"
     ]
    ],
