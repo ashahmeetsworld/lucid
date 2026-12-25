@@ -28,6 +28,7 @@ The second counts are starting guesses. Adjust them against his own play notes.
 | Player | Plays like | Tests |
 |---|---|---|
 | Newcomer | first time, reads the screen, arrows and Space only, starts at the title | confusion, first five minutes |
+| Village child | never seen a game, can't read it, every word hidden, pokes and repeats what answers (feel-child.js) | whether the game explains itself: who am I, what can I do, what just happened |
 | Masher | Space nonstop, odd heavy | satisfaction on easy; whether mashing gets stale or wins too much |
 | Competitor | spaces, blocks, punishes, runs routes, hard bots | depth, tension, obsession |
 | Edge player | lives at the sides, knocks people off, recovers late | tension, cheap deaths, drift |

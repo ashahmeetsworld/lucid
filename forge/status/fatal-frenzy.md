@@ -79,3 +79,11 @@ For the A·M·W OS / Zeitgeist Hub:
 - Result: games/fatal-frenzy/qa/feel-test-0.2.11/report-v1.0.md (board, players, bugs, limits). Best: the finisher with the x-ray. Worst: being knocked out (boredom 3 of 3). Bug S2: Assassin's Lights Out hides the x-ray.
 - No game code changed, nothing shipped. Waiting on his calls on the discussion points.
 - Studio Book: lessons from the run added to FEEL-TEST.md.
+
+---
+
+## 25 Dec 2026 12:30 AEDT · village child test on toy 0.2.11
+- His ask: "do the village child test and lmk what that means for this game".
+- Result: games/fatal-frenzy/qa/feel-test-0.2.11/village-child-v1.0.md. The hits read with no words. Who you are, frenzy being ready and the way into a fight all need reading.
+- DRAFT for him: bar and glow always match; full frenzy sets the fighter alight; the first fight is the lesson.
+- No game code changed, nothing shipped. Studio Book: the profile and how to run it are written into FEEL-TEST.md.

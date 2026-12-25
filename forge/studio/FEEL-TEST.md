@@ -37,6 +37,7 @@ Each feeling gets 0 to 3 at every stage (0 = absent, 3 = strong). Unwanted feeli
 - The fighter: wants action. Tests frustration and long quiet stretches.
 - The feeler: lingers in moments. Tests whether key moments land and scenes are frame-worthy.
 - The newcomer (e.g. a parent new to games): tests readability, controls and confusion.
+- The village child: from a remote village, has never seen a game and can't read it. Every word is hidden. Tests whether the game explains itself through picture, light, movement and reaction alone. (Written down by Fatal Frenzy from the v1.2 title and Scape's port notes; Scape, correct it if his words were different.)
 (Fatal Frenzy adds the masher, the competitor, the edge player, the experimenter and the couch group.)
 
 ## How a run works
@@ -44,6 +45,7 @@ Play each episode or mode as each profile, with real keys, from the way a player
 
 ## Lessons from the runs
 - (Fatal Frenzy, 25 Dec 2026) Repeat each scripted match on about 12 seeds: single runs swing too much to mark. Have a separate reviewer recompute the numbers; it changed 8 marks. Before calling something a game problem, ask whether the script caused it (two scripts swung at each other through a floor for two minutes), and rerun without the suspect player. Film stills with every frame drawn, or the camera lags and the picture lies.
+- (Fatal Frenzy, 25 Dec 2026) The village child, two halves: (1) film each screen with its words off beside the normal one; (2) let a poking player loose from the title and log what it learns. To hide words in a canvas game, replace fillText and strokeText with empty functions BEFORE the page loads (Playwright addInitScript). Then ask of every blank screen: who am I, what can I do, what just happened? If only a label answered, move the answer onto the character.
 
 ## What it gets us
 Finds where the game loses people, the biggest real-world failure. Turns feel into numbers tracked round to round. Aims fixes at pace and clarity before pixels. Makes the undercurrent (wonder for Scape, adrenaline for Fatal Frenzy) something measured, not hoped for.
