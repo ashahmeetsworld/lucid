@@ -16,7 +16,8 @@ const {chromium} = require('playwright'); (async () => { const [F, ST, O] = proc
     if (ST === 'good' && s.stage === 2 && s.who !== 'hustler') { await p.keyboard.press('Tab'); await p.waitForTimeout(80); continue; }
     const es = s.en.map(e => ({...e, d: Math.hypot(e.x - s.x, e.y - s.y)})).sort((a, b) => (b.on - a.on) * 200 + a.d - b.d), e = es[0];
     if (!e) { await go(Math.sin(i / 8) * 20, 0); await p.waitForTimeout(50); continue; }
+    if (es.some(q => q.k === 'strider')) { if (s.who !== 'hustler') { if (ST !== 'boy' || i % 40 === 0) await p.keyboard.press('Tab', {delay: 50}); await p.waitForTimeout(60); continue; } const M = es.filter(q => q.k === 'strider').sort((a, b) => a.x - b.x)[0]; if (!e.on) { await go(M.x - 26 - s.x, M.y - s.y, 6); await p.waitForTimeout(40); continue; } const n = es.filter(q => q.on).sort((a, b) => a.d - b.d)[0]; await go(n.x - s.x, n.y - s.y, 8); await p.keyboard.press('KeyQ', {delay: 45}); await p.waitForTimeout(60); continue; }
     if (!e.on) { await go(Math.sin(i / 6) * 30, Math.cos(i / 6) * 30); await p.waitForTimeout(ST === 'slow' ? 200 : 60); continue; }
-    if (ST === 'good' && s.who === 'hustler' && e.d > 45 && i % 4 === 0) { await go(e.x - s.x, e.y - s.y, 8); await p.keyboard.press('KeyQ'); continue; }
+    if (ST === 'good' && s.who === 'hustler' && e.d > 45 && i % 4 === 0) { await go(e.x - s.x, e.y - s.y, 8); await p.keyboard.press('KeyQ', {delay: 45}); continue; }
     if (e.d > 20) { await go(e.x - s.x, e.y - s.y, 4); await p.waitForTimeout(ST === 'slow' ? 120 : 35); } else { await go(e.x - s.x, 0, 14); await p.keyboard.press('Space', {delay: 30}); await p.waitForTimeout(ST === 'slow' ? 420 : 110); } }
   const s = await st(); console.log(ST, '\n ', log.join('\n  '), '\n  end', JSON.stringify({id: s.id, m: s.m, hp: s.party, retry: s.retry, tries: s.tries, stats: s.stats}), 'errors', er.length, er.slice(0, 3)); await b.close(); })();

@@ -92,13 +92,13 @@ function eMake(kind, x, y, o = {}) { const D = EK[kind], s = {kind, D, i: spawnN
 function eHit(s, u, n = 1, kind = 'light') {
   if (s.state === 'calm') return false; const prev = hero, ex = s.x - u.x, ey = s.y - u.y, d = hyp(ex, ey) || 1, cy = s.y - (s.D.mid || 12); hero = u; stats.hits++;
   if (!s.D.open(s, u, kind)) { s.dflash = .2; clinkFx(s, s.x - ex / d * 6, cy); snd('clink', s.x, s.y); stats.deflects++; hitstop = Math.max(hitstop, .03); if (s.D.shut) s.D.shut(s, u, kind); if (A2.R.shut) A2.R.shut(s, u); hero = prev; return false; }
-  s.steps = Math.max(0, s.steps - n); s.flash = .1; sparks(s, s.x - ex / d * 5, cy, n > 1 ? 12 : 7); hitstop = Math.max(hitstop, n > 1 ? .06 : .035); if (n > 1) shakeT = Math.max(shakeT, .12); snd('hit', s.x, s.y); stats.calmHits++;
+  s.steps = Math.max(0, s.steps - n); s.flash = .05; sparks(s, s.x - ex / d * 5, cy, n > 1 ? 12 : 7); hitstop = Math.max(hitstop, n > 1 ? .06 : .035); if (n > 1) shakeT = Math.max(shakeT, .12); snd('hit', s.x, s.y); stats.calmHits++;
   const pw = (n > 1 ? 120 : 45) * (s.D.weight == null ? 1 : s.D.weight); s.kx = ex / d * pw; s.ky = ey / d * pw * .7; if (u === BOY) gainSlip(); else if (isLead(u)) u.alt.meter = Math.min(1, u.alt.meter + .09);
   if (s.D.hit) s.D.hit(s, u, n, kind); if (A2.R.onHit) A2.R.onHit(s, u, n);
   if (s.steps <= 0) eGone(s); hero = prev; return true; }
 function eGone(s) { s.state = 'calm'; s.fade = 0; stats.calmed++; snd('gone', s.x, s.y); shakeT = Math.max(shakeT, .1); if (s.D.die) s.D.die(s); if (A2.R.onGone) A2.R.onGone(s);
   const c = s.K.glow.join(','); for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283; puff(s.x, s.y - 10, Math.cos(a) * 60, Math.sin(a) * 36, i % 2 ? 'rgba(255,240,214,A)' : `rgba(${c},A)`, 0, 0, .8, 1); }
-  if (Math.random() < (s.D.heart || .12)) orbs.push({x: s.x, y: s.y + 2, tx: s.x, ty: s.y + 4, z: 6, vz: 50, t: 0, taken: false, col: [255, 120, 110], kind: 'heart'}); }
+  if (Math.random() < (s.D.heart || .12) * (units.some(u => !u.down && u.hearts <= 3) ? 2.2 : 1)) orbs.push({x: s.x, y: s.y + 2, tx: s.x, ty: s.y + 4, z: 6, vz: 50, t: 0, taken: false, col: [255, 120, 110], kind: 'heart'}); }
 function landOnSpirit(s, P) { eHit(s, hero, hero.move === 'heavy' || hero.move === 'kick' ? 2 : 1, hero.move); }
 function strike(u, s, kind) { return eHit(s, u, kind === 'big' || kind === 'fin' ? 2 : 1, kind); }
 // something swings at everyone near a point: a dodge slips it
@@ -132,7 +132,7 @@ function update(rdt) {
     if (me && mode === 'play') { ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); iy = (keys.down ? 1 : 0) - (keys.up ? 1 : 0); run = !!keys.run; } else if (!u.down && mode === 'play') { const q = allyAI(u, udt); ix = q[0]; iy = q[1]; run = !!q[2]; }
     hero = u; if (u === BOY) { IN = me ? PIN : u.ain; attackStep(rdt, udt, ix, iy); graceStep(udt); IN = PIN; } else kitStep(u, udt, rdt, ix, iy);
     if (!u.rush) bodyStep(u, udt, ix, iy, run); }
-  hero = BOY; const up = units.filter(u => !u.down);
+  for (const u of units) u.flash = Math.min(u.flash, .07); hero = BOY; const up = units.filter(u => !u.down);
   for (let i = 0; i < up.length; i++) for (let j = i + 1; j < up.length; j++) { const a = up[i], b = up[j]; if (a.grp !== b.grp || a.rush || b.rush) continue; let ex = b.x - a.x, ey = (b.y - a.y) * .95, d = hyp(ex, ey); if (d >= 13) continue; if (d < .01) { ex = 1; ey = 0; d = 1; }
     const p = (13.5 - d) / 2, nx = ex / d, ny = ey / d, la = isLead(a) ? .15 : 1, lb = isLead(b) ? .15 : 1; hero = a; moveBy2(a, -nx * p * la, -ny * p * la); hero = b; moveBy2(b, nx * p * lb, ny * p * lb); }
   hero = BOY; spiritStep(wdt); arrowStep(wdt);
@@ -144,7 +144,7 @@ function allyAI(u, dt) { const q = A2.R.ally && A2.R.ally(u, dt); if (q) return 
 function aFollow(u, dt, L = A2.R.lead ? A2.R.lead(u) : units[lead]) { const A = u.ai, I = u.ain; A.cd -= dt; I.punch = false; if (A.hold > 0) { A.hold -= dt; I.punch = A.hold > 0; }
   if (L === u) L = units.find(q => q !== u && q.grp === u.grp) || u; const mates = units.filter(q => q.grp === u.grp), i = mates.indexOf(u), far = u.id === 'ranger' || u.id === 'witch', t = nearestSpirit(u.x, u.y, far ? 120 : 70, s => (s.grp == null || s.grp === u.grp) && s.D.touch !== false && s.D.open(s, u, 'ai'));
   let gx = L.x + (i % 2 ? 1 : -1) * (17 + i * 4), gy = L.y + 7 + (i % 3) * 5, want = 7, run = false;
-  if (t && hyp(t.x - L.x, t.y - L.y) < 130) { const ex = u.x - t.x, ey = u.y - t.y, d = hyp(ex, ey) || 1, k = far ? 66 : t.K.r + 10; if (d < k + 8 && A.cd <= 0) { u.dir = dirOf(t.x - u.x, (t.y - u.y) * 1.2); I.tap = true; A.cd = far ? rnd(.9, 1.3) : rnd(.7, 1.1); } if (!far || d > 120) { gx = t.x + ex / d * k; gy = t.y + ey / d * k * .8; want = 4; } }
+  if (t && hyp(t.x - L.x, t.y - L.y) < 130) { let ex = u.x - t.x, ey = u.y - t.y; if (!far && hyp(t.x - L.x, t.y - L.y) < 34) { ex = (t.x - L.x) || 1; ey = (t.y - L.y) * .5; } const d = hyp(ex, ey) || 1, du = hyp(u.x - t.x, u.y - t.y), k = far ? 66 : t.K.r + 10; if (du < k + 8 && A.cd <= 0) { u.dir = dirOf(t.x - u.x, (t.y - u.y) * 1.2); I.tap = true; A.cd = far ? rnd(.9, 1.3) : rnd(.7, 1.1); } if (!far || du > 120) { gx = t.x + ex / d * k; gy = t.y + ey / d * k * .8; want = 4; } }
   const D = hyp(gx - u.x, gy - u.y); if (hyp(L.x - u.x, L.y - u.y) > 70) run = true; if (hyp(L.x - u.x, L.y - u.y) > 190 && !t && !onScreen({x: u.x, y: u.y, z: 0}) && L !== u) { u.x = L.x; u.y = L.y; }
   if (!A.mv && D > want + 8) A.mv = true; else if (A.mv && D < want) A.mv = false; if (!A.mv) return [0, 0]; const [sx, sy] = steer(u, gx, gy), d8 = dirOf(sx, sy);
   if (d8 !== A.wd) { A.wt += dt; if (A.wt > .14 || !u.moving) { A.wd = d8; A.wt = 0; } } else A.wt = 0; return [...DIRV[A.wd], run]; }
