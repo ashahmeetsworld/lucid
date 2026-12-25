@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 6:50 am Melbourne time",
- "now": "All eight new move sets are live. New attack drawings are on the test link",
+ "updated": "Sat 26 Dec, 9:31 am Melbourne time",
+ "now": "Tonight's run is finished: 0.2.73 is live",
  "sections": [
   {
    "title": "Play, watch and mark",
@@ -311,6 +311,11 @@
      "wait",
      "Runes: yours to choose, so not in this build",
      "30 Dec"
+    ],
+    [
+     "wait",
+     "Yes or no: own up and down air attacks for every fighter (built, one hair under the effects check)",
+     "0.2.74 draft"
     ]
    ]
   },
