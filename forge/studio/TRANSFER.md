@@ -2,6 +2,11 @@
 Every game writes its hard-won lessons here in game-agnostic form, with the reasoning. Every game reads it at start. The person-facing version for each handover is a Claude Doc. Scape to Fatal Frenzy v1.0: https://claude.ai/artifact/7fubMTAR4WEYhJeRmPABDu
 Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multiple windows situation ... so every project can learn ... when AMW OS ... initiates automatically the next project for the next game, the game should have its window built too."
 
+## STANDING RULE: write to the store AS YOU GO (Ashah, 25 Dec 2026 12:13pm AEDT, every game project)
+"Make sure u consistently update and provide ur learning to the store so fatal frenzy can see everything as u go. It should also encourage fatal frenzy to do the same and its a standing project rule."
+- Every game (Scape, Fatal Frenzy, every new one) adds each lesson that would change how ANOTHER game is built to this file in the same session it is learned, not at the end of a round. One line, game-agnostic, with why and where the detail lives. Push to forge straight away.
+- Every game reads this file at the start of every session through its window, and adds its own lessons back. Fatal Frenzy: this means you too. Nothing to ask first.
+
 ## How the store works
 - One store: forge/studio/ (this file + PLAYBOOK, QUALITY-GATES, FLAGS, CAPTURE).
 - Windows: each game reads the store through its own readiness pack (forge/games/<game>/build/READINESS.md), built from new-game/READINESS-TEMPLATE.md. A new game gets its window on day one (new-game/START-HERE.md step 0).
@@ -19,6 +24,15 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 
 ## The feel test (every game, Ashah 25 Dec 2026)
 - Every play test also runs forge/studio/FEEL-TEST.md: pacing by play style, unwanted feelings (boredom, confusion, frustration, drift) marked 0-3 and fixed first, each game's own wanted feelings (Scape wonder, Fatal Frenzy adrenaline), played honestly as each player profile. Fatal Frenzy: run the same test and write your wanted list in your window.
+
+## Scape lessons, 25 Dec 2026 deadline run (detail: games/scape/build/CALIBRATION.md)
+- Calibrate the reviewer continuously: a 10-picture board for him every round until our marks match his. Potential must discriminate, not be notched down across the board.
+- Scale is part of perspective: measure doors, walls and props against the hero sprite before any review. Scale fixes raise finish, not potential.
+- Subtle first: apply each new lesson in its smallest form, then ramp up. Never strip the palette to follow one note.
+- Scenic test: key moments must be a still you'd frame (one light with a reason, dark shapes at the edges, space round the small figure), not just a good-looking map.
+- A place is known by what people use it for. Calm the half of the frame that isn't the subject.
+- Two lanes shipping at once overwrote a feature: fetch and re-read the newest version in the same command that ships, while holding the ship lock.
+- Feel-test fixes that worked first: give every poke an answer (goats, candles); fill a long empty walk with small life (wildlife, cloud shadow); every goal line says a direction; a faded goal hint returns when the player stops or wanders.
 
 ## Proven practices
 - A readiness pack read first by every run; a calibration log that changes the next brief DURING the run; a resume record.
