@@ -31,6 +31,8 @@ Per round: what we thought, what it really was, before/after, what changes next 
 6. LAG FIX F (weldF.py). Thought: walking up to the haven was the ground slices. Real: seamFeatherBuild painted every piece round the window at once, 1 to 2.4 s. Its result never changes, so it is stored.
 9. FINAL WALK (perf-final-walk.js, on 0.99.15 + F + recorder). All 65 jumps through the real loop, one at a time, no errors. Three frames over 50 ms: ep 1 at dusk 150 ms once, ep 20 "A borrowed name" 67 ms twice. Both are the first frame after a load (init53, then join51's getImageData). Lowest averages here: Outlander Law 36 fps, ep 16 and ep 18 about 41. In Outlander Law and ep 16 the colour grade alone is 12 ms of the 24 to 32, because this box has no graphics card.
 10. LAG FIX G (weldG.py). A guess, not a measured freeze: some graphics drivers finish building a shader on its first real draw, so the dream look's shaders are now drawn once at the title. Same picture to the pixel. Judge it by the F9 list.
+11. LAG FIX H (weldH.py). Thought: the final walk was clean, so the freezes were gone. Real: its legs were one second long. The recorder caught two freezes six seconds into a walk in ep 16. New test, perf-sweep.js: puts the player on every screen of the whole map with the ground stubbed out, 46 story stages, some at night and some at midday. Found: ep 16's rain pools worked out dot by dot (177 ms -> 2.5), Kindlewick's stored ground unpacking on first sight (about 200 ms -> 3; now unpacked while loading). Both identical dot for dot.
+Left, each about 45 ms once on its own: Kindlewick's house sprites built several at a time (only when a whole screen appears at once), the great animal in the grass by the mine (ART43 paint). openMine40 is about 0.5 s but sits behind a black screen.
 Checked and fine: 11 dungeon rooms (60 fps on this box), outdoor fights (4 to 11 ms a frame), 25 minutes of play squeezed together (heap 26 -> 28 MB, no slower), saving, and the main loop, which does stop behind a dungeon.
 
 ## Rounds by the ranch thread, 25 Dec afternoon (launch, loading, saving, Catalyst)
@@ -48,11 +50,12 @@ Launch: the title is up about 1.1 s after the file is there (this box). Catalyst
 - In any test that runs per person or per object, put the cheap position check first and the story question last.
 - Never loop over WL_OBJ (30,753 things) per frame. Use WL_BUCK, or a kept list.
 - "First time you see X" work is a freeze waiting to happen. If the answer never changes, store it; if it does, slice it.
+- Short walks hide freezes too. Sweep every screen of the map (perf-sweep.js) before calling a build clean.
 - Averages hide freezes. perf-spikes.js walks from each jump and names the function behind every slow frame. It found in 20 minutes what the averages had missed all day.
 - Time the same walk in old builds before blaming the newest one.
 
 ## Tools (demo/lag-src)
-perf-spikes.js (who froze), perf-census.js (cost per frame per jump), perf-same-picture.js + .py (did it change the look), lagrec.js (F9 list of slow moments on the real PC).
+perf-sweep.js (every screen of the map, who froze), perf-spikes.js (who froze), perf-census.js (cost per frame per jump), perf-same-picture.js + .py (did it change the look), lagrec.js (F9 list of slow moments on the real PC).
 
 ## Shared list of causes (owner)
 - [live v0.99.8] haven edge screen copies (root cause) · [live v0.99.9] filters on the main picture (root cause)
