@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.39';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.40';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -755,8 +755,8 @@ function botThink(S,f){
   const off=f.x<MAIN.x0+12||f.x>MAIN.x1-12;
   if(f.ground)b.flub=null;
   if(!f.ground&&(off||f.y>0)&&f.st!=='stun'){
-    /* v0.2.32 an Easy bot sometimes botches its way home (4 in 10 falls), a Normal one now and then (1 in 8): knock-offs land, and a fight goes somewhere */
-    if(TUNE.flub&&b.flub==null)b.flub=rnd(S)<(f.level==='easy'?0.4:f.level==='normal'?0.12:0);
+    /* v0.2.32 an Easy bot sometimes botches its way home (4 in 10 falls), a Normal one rarely (1 in 25, was 1 in 8 until 0.2.40: an edge-guarding player beat Normal 12 of 12): knock-offs land, and a fight goes somewhere */
+    if(TUNE.flub&&b.flub==null)b.flub=rnd(S)<(f.level==='easy'?0.4:f.level==='normal'?0.04:0);
     if(b.flub){const h=f.x<0?B.R:B.L;b.hold=h;b.t=Math.min(b.t,6);return (f.vy>2&&f.jumps<maxJ(f)&&f.y<-40)?h|B.JUMP:h;}
     // v0.2.14 every fighter recovers the same smart way: below the lip, drift out to the side first; use every jump, then the up special; fliers and gliders hold jump
     const under=f.y>-10&&Math.abs(f.x)<MAIN.x1+DIM[f.kind].w/2+6,mj=maxJ(f);

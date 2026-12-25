@@ -1,0 +1,20 @@
+===== 0.2.27
+new easy n 12 p1wins 1 medSec 233 
+new normal n 12 p1wins 1 medSec 233 
+mash easy n 8 p1wins 7 medSec 158 
+mash hard n 8 p1wins 6 medSec 219 
+mash normal n 8 p1wins 7 medSec 200 
+comp hard n 12 p1wins 2 medSec 231 
+comp normal n 12 p1wins 9 medSec 188 
+edge normal n 12 p1wins 6 medSec 162 
+couch normal n 36 p1wins 2 medSec 233  finishers/match 1.5 leadChanges 5.1 winnerWasBehind 12/36
+===== 0.2.39
+new easy n 12 p1wins 4 medSec 231 
+new normal n 12 p1wins 2 medSec 233 
+mash easy n 12 p1wins 11 medSec 150 
+mash hard n 12 p1wins 7 medSec 214 
+mash normal n 12 p1wins 8 medSec 183 
+comp hard n 12 p1wins 0 medSec 233 
+comp normal n 12 p1wins 10 medSec 154 
+edge normal n 12 p1wins 12 medSec 125 
+couch normal n 18 p1wins 2 medSec 233  finishers/match 1.2 leadChanges 4.9 winnerWasBehind 7/18

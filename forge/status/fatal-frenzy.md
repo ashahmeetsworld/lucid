@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~20:15 AEDT · toy 0.2.40 (toy link only): Normal holds its ground
+
+- Full feel test on 0.2.39: Normal bots botched too often, so an edge-guarder won 12 of 12. Now rarer. Flag for him: on Hard, mashing beats a timing player's script (7 of 12 v 0 of 12).
+
+---
+
 ## 25 Dec 2026, ~20:25 AEDT · toy 0.2.39 (toy link only): smooth on 120/144 Hz screens
 
 - Fighters are drawn between ticks, so motion glides on fast screens (frozen frames while walking at 144 Hz: 59% to 0). Catalyst shows 0.2.36 (checked in his Chrome).
