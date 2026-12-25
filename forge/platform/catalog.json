@@ -872,6 +872,13 @@
           "size": 43738952,
           "sha256": "43ad59447be53cb16e54d30b0bebee7fd9f6f8fc87678c3e6c80ae9319652dba",
           "notes": "Act 1 demo v0.99.40: the road to Kindlewick: old stone, wind in the grass, a home by the gate"
+        },
+        {
+          "version": "0.99.41",
+          "path": "forge/platform/builds/scape/0.99.41/index.html",
+          "size": 43743093,
+          "sha256": "674ea2529f30021fa04eb75344398906e004ef895d04630176ee89eeb8762afb",
+          "notes": "Act 1 demo v0.99.41: Grandma's paths join the roads smoothly, a fence and trees where the yard's edge was an unseen wall, the dog leads the way home on day 1, the choir's light is lighter to draw"
         }
       ],
       "release": "upcoming",
