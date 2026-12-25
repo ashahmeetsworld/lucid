@@ -4,7 +4,14 @@
 // through the same touch-ups, then lights it in the light it is drawn in; first the ring round him (ahead of his
 // walk), then, while nothing is left near, the rest of the outlands' plain day ground, so later walks are free.
 (() => { let LM = ['day', null], job = null, jb = null, bg = null, need = 0, lx = null, ly = null, vx = 0, vy = 0, lastT = 0; const BUD = 3;
-  const wc0 = wlChunk; wlChunk = function (ci, cj, m) { if (m !== LM[0] && m !== LM[1]) LM = [m, LM[0]]; return wc0(ci, cj, m); };
+  // Continue: the save's story state repaints the ground round him, which froze the first frames (1-3 s). For up to 3 s after
+  // Continue, the screen holds dark while missing ground is painted at full speed, then fades in; no frame waits on it.
+  let HOLD = 0, holdT = 0, blanks = 0, inDW = 0, wasT = true, ov = null; const BLANK = document.createElement('canvas'); BLANK.width = BLANK.height = 256;
+  try { const dwx = drawWorld; drawWorld = function () { inDW++; try { return dwx.apply(this, arguments); } finally { inDW--; } }; } catch (e) { }
+  const wc0 = wlChunk; wlChunk = function (ci, cj, m) { if (m !== LM[0] && m !== LM[1]) LM = [m, LM[0]];
+    if (HOLD && inDW && !WL_CC.has(ci + ',' + cj + ',' + m)) { blanks++; return BLANK; } return wc0(ci, cj, m); };
+  const cover = on => { if (!ov) { ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;background:#000;z-index:25;pointer-events:none;opacity:0;transition:opacity .45s cubic-bezier(.4,0,.2,1)'; document.body.appendChild(ov); }
+    if (on) { ov.style.transition = 'none'; ov.style.opacity = '1'; } else { ov.style.transition = 'opacity .45s cubic-bezier(.4,0,.2,1)'; ov.style.opacity = '0'; } };
   function* gradeGen(id, m) { if (m === 'day') return id; const o = new ImageData(id.width, id.height), s = id.data, d = o.data;
     for (let i = 0; i < s.length; i += 4) { if ((i & 16383) === 0 && performance.now() > WL_DL) yield 0; if (!s[i + 3]) continue; const c = wlGradeCol(s[i], s[i + 1], s[i + 2], m); d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = s[i + 3]; }
     return o; }
@@ -17,23 +24,31 @@
     if (!m) return; const k = dk + ',' + m; if (WL_CC.has(k)) return;
     const g1 = m === 'night' ? WL_GEN_NIGHT(day, i, j) : gradeGen(day, m); let r; while (!(r = g1.next()).done) yield 0;
     if (!WL_CC.has(k)) { WL_CC.set(k, toCanvas(r.value)); if (WL_CC.size > 150) WL_CC.delete(WL_CC.keys().next().value); } }
-  const pick = () => { const S_ = WL.CH, NI = Math.ceil(WL.w / S_), NJ = Math.ceil(WL.h / S_), wild = scene === 'wild' && typeof hero !== 'undefined';
-    if (wild) { const px = hero.x + vx * .9, py = hero.y + vy * .9;
-      const x0 = Math.floor((Math.min(hero.x, px) - 300) / S_), x1 = Math.floor((Math.max(hero.x, px) + 300) / S_), y0 = Math.floor((Math.min(hero.y, py) - 210) / S_), y1 = Math.floor((Math.max(hero.y, py) + 210) / S_);
+  // on the title, the ground round the save Continue will load comes first (Continue froze ~3 s painting it on one frame)
+  let SV = null, svT = 0; const saved = () => { const t = performance.now(); if (t - svT > 2000) { svT = t; SV = null;
+      try { if (typeof TITLE !== 'undefined' && TITLE) { const o = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (o && o.scene === 'wild' && isFinite(o.x)) { let q = ['day', 'day', 0]; try { q = mixAt(+o.hour || 12); } catch (e) { }
+            SV = {x: o.x, y: o.y, m: q[2] > 0 && q[1] !== q[0] ? [q[0], q[1]] : [q[0], null]}; } } } catch (e) { SV = null; } } return SV; };
+  const pick = () => { const S_ = WL.CH, NI = Math.ceil(WL.w / S_), NJ = Math.ceil(WL.h / S_), sv = scene !== 'wild' ? saved() : null, wild = (scene === 'wild' && typeof hero !== 'undefined') || !!sv;
+    if (sv) { vx = vy = 0; }
+    const HX = sv ? sv.x : wild ? hero.x : 0, HY = sv ? sv.y : wild ? hero.y : 0, MS = sv ? sv.m : LM;
+    if (wild) { const px = HX + vx * .9, py = HY + vy * .9;
+      const x0 = Math.floor((Math.min(HX, px) - 300) / S_), x1 = Math.floor((Math.max(HX, px) + 300) / S_), y0 = Math.floor((Math.min(HY, py) - 210) / S_), y1 = Math.floor((Math.max(HY, py) + 210) / S_);
       let best = null, bd = 1e9;
-      for (let j = Math.max(0, y0); j <= Math.min(NJ - 1, y1); j++) for (let i = Math.max(0, x0); i <= Math.min(NI - 1, x1); i++) for (const m of LM) { if (!m || WL_CC.has(i + ',' + j + ',' + m)) continue;
-        const d = Math.hypot((i + .5) * S_ - px, ((j + .5) * S_ - py) * 1.4) + (m === LM[0] ? 0 : 60); if (d < bd) { bd = d; best = [i, j, m]; } }
+      for (let j = Math.max(0, y0); j <= Math.min(NJ - 1, y1); j++) for (let i = Math.max(0, x0); i <= Math.min(NI - 1, x1); i++) for (const m of MS) { if (!m || WL_CC.has(i + ',' + j + ',' + m)) continue;
+        const d = Math.hypot((i + .5) * S_ - px, ((j + .5) * S_ - py) * 1.4) + (m === MS[0] ? 0 : 60); if (d < bd) { bd = d; best = [i, j, m]; } }
       need = best ? bd : 0; if (best) return best; }
-    if (WL_CDAY.size >= NI * NJ) return null; const cx = wild ? hero.x : WL.w / 2, cy = wild ? hero.y : WL.h / 2; let best = null, bd = 1e9;
+    if (WL_CDAY.size >= NI * NJ) return null; const cx = wild ? HX : WL.w / 2, cy = wild ? HY : WL.h / 2; let best = null, bd = 1e9;
     for (let j = 0; j < NJ; j++) for (let i = 0; i < NI; i++) { if (WL_CDAY.has(i + ',' + j)) continue; const d = Math.hypot((i + .5) * S_ - cx, (j + .5) * S_ - cy); if (d < bd) { bd = d; best = [i, j, null]; } }
     return best; };
   const tick = now => { requestAnimationFrame(tick); const dt = lastT ? Math.min(.1, (now - lastT) / 1000) : 0; lastT = now;
     try { if (typeof WL === 'undefined' || !WL.w || typeof scene === 'undefined' || !window.__scape || !__scape.wlReady) return;
       if (scene === 'wild' && typeof hero !== 'undefined') { if (lx !== null && dt > 0) { vx = vx * .8 + .2 * (hero.x - lx) / dt; vy = vy * .8 + .2 * (hero.y - ly) / dt; } lx = hero.x; ly = hero.y; } else lx = null;
+      const tl = typeof TITLE !== 'undefined' && !!TITLE; if (wasT && !tl && scene === 'wild') { HOLD = 1; holdT = now; blanks = 1; cover(true); } wasT = tl;
+      if (HOLD) { if ((blanks === 0 && now - holdT > 120) || now - holdT > 3000) { HOLD = 0; cover(false); } blanks = 0; }
       const b = pick(); if (b && b[2] && !job) { job = make(b[0], b[1], b[2]); jb = b; } else if (b && !b[2] && !job && !bg) bg = make(b[0], b[1], null);
-      const urgent = job && jb && scene === 'wild' && Math.abs((jb[0] + .5) * WL.CH - hero.x) < 128 + 240 + 40 && Math.abs((jb[1] + .5) * WL.CH - hero.y) < 128 + 135 + 40;
+      const urgent = !HOLD && job && jb && scene === 'wild' && Math.abs((jb[0] + .5) * WL.CH - hero.x) < 128 + 240 + 40 && Math.abs((jb[1] + .5) * WL.CH - hero.y) < 128 + 135 + 40;
       if (urgent) { while (!job.next().done); job = null; jb = null; return; }
-      WL_DL = performance.now() + (job && need < 420 ? 8 : BUD);
+      WL_DL = performance.now() + (HOLD ? 45 : job && need < 420 ? 8 : BUD);
       while (performance.now() < WL_DL) { const J = job || bg; if (!J) break; if (J.next().done) { if (J === job) job = null; else bg = null; const n = pick(); if (n && n[2]) { job = make(n[0], n[1], n[2]); jb = n; } else if (n && !bg && !job) bg = make(n[0], n[1], null); } }
-    } catch (e) { job = null; } };
+    } catch (e) { job = null; if (HOLD) { HOLD = 0; cover(false); } } };
   window.__lagfix = '2b'; requestAnimationFrame(tick); })();
