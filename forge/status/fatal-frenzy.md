@@ -60,3 +60,22 @@ For the A·M·W OS / Zeitgeist Hub:
 ## 2026-12-16 09:15 AEDT · impact/sound thread · sound v3.0 round
 - Sound design resumed on his schedule (Wed 9 AM). Sound test v3.0 published (claude.ai/artifact/HRBUHvJYg6my2JzF3jv8wM): 23 new ambient, wet, F# minor sounds across 8 moments incl. a new Swing on attack start; his 7 last-round picks first, untouched. Ear gate + separate reviewer, 6 cut. Picks now save to the artifact database automatically (no copy-paste). Source: forge/games/fatal-frenzy/sound/v3.0/.
 - Waiting on his picks by ear. Nothing shipped to Catalyst (his rule: sound builds wait for his test).
+
+---
+
+## 25 Dec 2026 12:06 AEDT · feel test written for Fatal Frenzy (not run yet)
+- His ask: a feel test like Scape's, explained first, kept in the store so every window sees it. Scape's method was already in forge/studio/FEEL-TEST.md v1.1.
+- Added: games/fatal-frenzy/build/FEEL-TEST.md v1.0 (eight adrenaline feelings from his vision, seven players, eight stages, 18-match run). Linked from READINESS, the Studio Book README and the new-game template.
+- Waiting on his go to run it on toy 0.2.11 as the baseline.
+- Studio Book: FEEL-TEST links, README row, template lines, CHANGELOG line.
+
+For the A·M·W OS / Zeitgeist Hub:
+- Every Lucid game now runs the feel test beside pass/fail. Source: forge/studio/FEEL-TEST.md.
+
+---
+
+## 25 Dec 2026 12:25 AEDT · feel test run on toy 0.2.11 (baseline)
+- His go: "Run it and go thoroughly give me ur read back and suggestions and some good discussion points".
+- Result: games/fatal-frenzy/qa/feel-test-0.2.11/report-v1.0.md (board, players, bugs, limits). Best: the finisher with the x-ray. Worst: being knocked out (boredom 3 of 3). Bug S2: Assassin's Lights Out hides the x-ray.
+- No game code changed, nothing shipped. Waiting on his calls on the discussion points.
+- Studio Book: lessons from the run added to FEEL-TEST.md.

@@ -755,3 +755,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 
 ## 25 Dec 2026, 11:52am AEDT · Scape · demo v0.91 LIVE (one fix on day 3)
 - Trimming the wick could leave him stuck inside the chopping block if Grandma was spoken to before she reached her spot. He is now put back on open ground. Tested with real keys before and after. Source: games/scape/demo/v0.83-src/ks3.js. Nothing else changed since v0.90.
+
+## 25 Dec 2026, 12:13pm AEDT · Scape · demo v0.95 LIVE (feel test, episode 1)
+- Wandering player, episodes 1 to 3. About 40 things poked round the ranch road: nearly all answer, most people have a second line. Boredom was worst on the first errand: about 25 seconds of the same paddock. Quail, a rabbit, butterflies and cloud shadow now answer as he and the dog cross it (days 1 to 3, by day; nothing gets up once the dog is gone). Source: demo/v0.83-src/ks4.js.
+- Marks (0 to 3, my own guess, nobody else has scored them): boredom 2 before; confusion 1 (the dog leads both errands, which works); frustration 1.
+- DRAFT for Ashah: the animals, and that the land goes still after the loss.

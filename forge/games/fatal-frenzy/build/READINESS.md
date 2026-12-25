@@ -8,7 +8,7 @@ Built from forge/studio/new-game/READINESS-TEMPLATE.md v1.1. Every Fatal Frenzy 
 
 ## 1 · Read first, in order (no building before it)
 1. The thread since the last run. His newest instruction overrides this file's ORDER.
-2. forge/SYNC.md, forge/house/README.md (hard rules card, science library: the six ideals + cult classics), forge/studio/TRANSFER.md, PLAYBOOK.md, CAPTURE.md, QUALITY-GATES.md, FLAGS.md.
+2. forge/SYNC.md, forge/house/README.md (hard rules card, science library: the six ideals + cult classics), forge/studio/TRANSFER.md, PLAYBOOK.md, CAPTURE.md, QUALITY-GATES.md, FEEL-TEST.md, FLAGS.md.
 3. Project memory IN FULL with memory_read (reminders truncate): fatal-frenzy-world.md (locks: look, world, hit feel, sound, 18 Dec win rules), fatal-frenzy-project-state.md, fatal-frenzy-dec12-log.md. Never ask him something they answer (he was angry 18 Dec: "we already discussed this omg").
 4. This pack, then CALIBRATION.md and PROGRESS.md (this folder; resume at the NEXT line, never redo a shipped piece).
 5. FRESHNESS: `python3 build/check_fresh.py <newest lock UTC> [sections]`. FAIL = update the stale source first. Newest lock = the latest "HIS CALLS" stamp in fatal-frenzy-world.md (now 2026-12-17T13:47).
@@ -20,6 +20,7 @@ Built from forge/studio/new-game/READINESS-TEMPLATE.md v1.1. Every Fatal Frenzy 
 | Vision v1.1 | games/fatal-frenzy/vision/cult-classic-vision-v1.1.md (benchmarks lettered; names only in the private project-files copy) | the bar: six pillars, three dangers, the five-minute / five-hour test. A lens, never a redesign order. |
 | Six ideals + cult classics | forge/house/science/six-ideals-v2.0.md, cultural-icons-and-cult-classics-v2.0.md, house/science-library.md | job card line 5b and end gate 1b: essence + one line per ideal at the start, six ideal scores (8+ to pass, each with its science) at the end. His 18 Dec ask. |
 | QA framework | games/fatal-frenzy/qa/master-qa-framework-v1.0.md | the 100 questions: pick the ones that fit the round, never run all 100 except a release candidate. |
+| Feel test | method forge/studio/FEEL-TEST.md; ours games/fatal-frenzy/build/FEEL-TEST.md | wanted feelings, players, stages, the 18-match run. Runs with every round (loop step 5). |
 | Fighter lines | project.json brief.cast_group (his words, word for word) | each fighter's essence. Never reword. |
 | Feel guides | PRIVATE /mnt/project-files/fatal-frenzy/design/fighter-sources-v1.0.md (locked 12 Dec 23:33) | where each of the nine STARTS. Names never in forge, deck, game or brand text. |
 | Kits | games/fatal-frenzy/design/fighter-kits-v1.0.md, assassin-kit-v2.0.md | moves (drafts). |
@@ -44,7 +45,7 @@ Pass 1 must reach: no progression or rule breaks, every lock honoured. Pass 2 li
 2. Start gate (job card): essence in one line; locks with dates; reference pictures; how it plays IN the match view at 4 fighters; one line per ideal. Pre-score; don't build under the bar.
 3. From pass 2: play it first (deterministic replay of a real match is the review medium).
 4. Build small, welded onto the newest live toy.
-5. Tests: keys, combos, mouse, routes, fighter suites; masher, idle and break-it runs; one unbroken 4-way match on the final build.
+5. Tests: keys, combos, mouse, routes, fighter suites; masher, idle and break-it runs; one unbroken 4-way match on the final build; then the feel test (build/FEEL-TEST.md): any unwanted feeling at 2+ is fixed before polish.
 6. Separate reviewer briefed with his refs, the vision and the rules: finish and potential scored separately; off-view or style-breaking work fails.
 7. Fix (bug-fixing capped at a third of the round), re-score, ship (forge/platform/ship.py fatal-frenzy <ver> ... ; sound builds excepted), publish the toy artifact, update tracker.json, PROGRESS, CALIBRATION, notes, status, dev-notes capture log, and the deck if it changed.
 8. Report to him: version, honest score, the lesson, the build attached. One short message.

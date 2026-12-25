@@ -13,3 +13,11 @@ function shaft6() { const w = 300, h = 300, c = document.createElement('canvas')
   for (let i = 0; i < 5; i++) glow(X - 190 + i * 95 + Math.sin(anim * .1 + i) * 18, Y + 96 + (i % 2) * 14, 58, 'rgba(96,124,190,A)', .1); }; }
 // dark pines close to you on both sides, the way you'd look in from the edge of the trees
 { const v0 = v17WildItems; v17WildItems = function (items_, a, b, t, n) { v0(items_, a, b, t, n); if (scene !== 'wild' || !inYard40() || cut) return; if (!SHAFT6.fg) SHAFT6.fg = [[104, 881], [66, 1203], [120, 377], [72, 5501]].map(([h, s]) => fgPine5(h, s)); items_.push({x: hero.x, y: 9e6, hw: 900, hh: 900, keep39: 1, d: () => { const X = Math.floor(cam.x), Y = Math.floor(cam.y); [[-196, 104], [-158, 66], [204, 120], [166, 72]].forEach(([dx, h], i) => { const sx = (DOOR40[0] + dx - X - W / 2) * 1.2 + W / 2, e = Math.max(0, Math.min(1, (Math.abs(sx - W / 2) - 80) / 90)); if (e > .02 && sx > -50 && sx < W + 50) g.drawImage(SHAFT6.fg[i], Math.round(X + sx) - (SHAFT6.fg[i].width >> 1), Y + H - Math.round((h - 8) * e)); }); }}); }; }
+
+// The top-left thought used to fade for good, so somebody who wandered off forgot what they were doing. Now it drifts back:
+// when the boy stands still for a bit, or after 40 s of roaming. Never in a talk, a scene or a fight. Same words, same fade.
+{ const W = {x: 0, y: 0, still: 0, gone: 0, told: 0}, st = story13After; story13After = function (dt) { st(dt);
+    const moved = Math.hypot(hero.x - W.x, hero.y - W.y) > 2; if (moved) { W.x = hero.x; W.y = hero.y; W.still = W.told = 0; } else W.still += dt;
+    if (!questEl.classList.contains('q23hide') || cut || convo || FIGHTSC.has(scene) || blackout > 0) { W.gone = 0; return; }
+    if (W.told) return; W.gone += dt; // once each time he stops, so it never blinks at somebody enjoying the view
+    if (W.gone > 40 || W.gone > 12 && W.still > 5) { W.told = W.still > 5 ? 1 : 0; Q23.shown = 0; questEl.classList.remove('q23hide'); } }; }

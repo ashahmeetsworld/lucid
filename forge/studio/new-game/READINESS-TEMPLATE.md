@@ -2,7 +2,7 @@
 Copy to forge/games/<game>/build/READINESS.md on day one. Every build run reads it FIRST. Update it; never restart it. Proven on Scape Act 1 (24 Dec 2026). Scape's filled copy: forge/games/scape/build/READINESS-4am.md.
 
 ## 1 · Read first, in order
-1. forge/SYNC.md, then forge/house/README.md (the house method: hard rules card, worker start map, crew pass and gates, slideshow rules, science library, the knot; open the files your job needs), then forge/studio/TRANSFER.md, PLAYBOOK.md, CAPTURE.md, QUALITY-GATES.md, FLAGS.md.
+1. forge/SYNC.md, then forge/house/README.md (the house method: hard rules card, worker start map, crew pass and gates, slideshow rules, science library, the knot; open the files your job needs), then forge/studio/TRANSFER.md, PLAYBOOK.md, CAPTURE.md, QUALITY-GATES.md, FEEL-TEST.md, FLAGS.md.
 2. This pack, then CALIBRATION.md (reviewer log) and PROGRESS.md (resume record, NEXT line).
 3. Run check_fresh.py against the newest lock. It must pass before anything is built.
 
@@ -17,7 +17,7 @@ The rounds, in play order, each small and each shipped. Name what pass 1 must re
 2. Start gate: the essence in one line, locks with dates, reference pictures (place or craft-only), and how each beat plays IN the game view. Pre-score the brief; don't build under the bar.
 3. From pass 2: a personal playthrough with real keys before changing anything.
 4. Build small, welded on the newest live build.
-5. Glitch, route and break-it checks, plus one unbroken run on the final build.
+5. Glitch, route and break-it checks, plus one unbroken run on the final build, plus the feel test (studio/FEEL-TEST.md with this game's own wanted feelings and players, written in the window on day one).
 6. Separate reviewer (REVIEWER RULE): finish and potential, off-view scenes fail.
 7. Fix, re-score, ship (forge/platform/ship.py), then update the tracker, PROGRESS, CALIBRATION (lesson), and the book captures that changed.
 8. Report: version, score, lesson, the thing attached.
