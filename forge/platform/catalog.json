@@ -1377,6 +1377,13 @@
           "size": 2674132,
           "sha256": "ede7f9dd1ef1649d00dd2e7582c9d65b6d957318e4919d4f1cbd9481daec0111",
           "notes": "Hexer's move set: hurt curse flips you; hold Space to curse herself, E hands it out"
+        },
+        {
+          "version": "0.2.61",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.61/index.html",
+          "size": 2675426,
+          "sha256": "95a88b09bbe003fde939275a6008a22f41549471d61fd2bf65fd526ada260fad",
+          "notes": "first-Space signatures: four fighters get their own first hit; presses no longer lost during a hit's freeze"
         }
       ]
     }
