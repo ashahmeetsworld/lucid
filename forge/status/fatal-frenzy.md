@@ -485,3 +485,11 @@ For the A·M·W OS / Zeitgeist Hub:
 - His call: v4.0 is turned down. "ground them first in making them realistic", "not at all abrasive", "out of sync".
 - Done: one ten second Grappler fight with real free recordings on its own frames, plus the silent twin. Games/fatal-frenzy/sound/v5.0/ holds the map, tools and sources. Two separate reviews.
 - Waiting on his ear. Nothing in the toy, nothing shipped. No other fighters until he has heard it.
+
+---
+
+## 26 Dec 2026 · sound v6.0, THE CRACK
+- His notes on v5.0: "an improvement", "dont sync too great", "less of a thwakc and more crunchy, warm crackles". On the new direction: "that sounds great".
+- Done: a light hit, a heavy hit, a finisher and the same ten second fight, each raw and with a soft glow. games/fatal-frenzy/sound/v6.0/ has the recipe, tools and sources. Every recording is CC0 with its page read, and v5.0's licence rechecks are finished too.
+- Waiting on his ear. Nothing in the toy, nothing shipped.
+- For the A·M·W OS / Zeitgeist Hub: nothing.
