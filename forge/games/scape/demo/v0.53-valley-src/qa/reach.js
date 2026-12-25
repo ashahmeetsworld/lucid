@@ -1,0 +1,8 @@
+// reach.js build jumps... : at a jump, which outdoor doors can be walked to (flood fill over the game's own walls), and what the door says
+const {chromium}=require('playwright');(async()=>{const [,,F,...J]=process.argv;const b=await chromium.launch(),p=await b.newPage({viewport:{width:480,height:270}});
+const E=s=>p.evaluate(s=>window.__slot.ev(s),s);await p.goto('file://'+F);await p.waitForFunction('window.__scape&&window.__scape.wlReady&&window.__slot',{timeout:60000});await E('drawWorld=()=>{};0').catch(()=>{});
+for(const T of J){await E(`localStorage.setItem(SAVE_KEY,JUMP27.find(j=>j[1]===${JSON.stringify(T)})[2]);cut=null;convo=null;loadGame();try{slotClose()}catch(e){};0`);await p.waitForTimeout(1500);
+console.log('## '+T+'\n'+await E(`(()=>{if(scene!=='wild')return 'indoors '+scene;const G=8,W_=Math.ceil(WL.w/G),H_=Math.ceil(WL.h/G),S=new Uint8Array(W_*H_),q=[[hero.x/G|0,hero.y/G|0]];S[q[0][1]*W_+q[0][0]]=1;const t0=performance.now();let n=0;
+while(q.length&&performance.now()-t0<25000){const [x,y]=q.pop();n++;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||Y<0||X>=W_||Y>=H_||S[Y*W_+X])continue;S[Y*W_+X]=1;if(!wlBlock(X*G+4,Y*G+4)&&!wlBlock((x+X)*G/2+4,(y+Y)*G/2+4))q.push([X,Y]);else S[Y*W_+X]=2}}
+return 'cells '+n+(q.length?' (stopped early)':'')+' '+SCENES.wild.doors.filter(d=>!d.when||d.when()).map(d=>{let r=0;for(let y=d.y0-G;y<=d.y1+G;y+=4)for(let x=d.x0-G;x<=d.x1+G;x+=4)if(S[(y/G|0)*W_+(x/G|0)]===1)r=1;let g='';try{g=d.gate&&d.gate()||''}catch(e){g='ERR'}return r?d.to+'@'+Math.round(d.x0)+(g?' SHUT':' OPEN'):0}).filter(Boolean).join(', ')})()`))}
+await b.close()})()
