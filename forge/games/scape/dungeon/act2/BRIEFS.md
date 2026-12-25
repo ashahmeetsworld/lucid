@@ -1,4 +1,4 @@
-# Act 2 dungeons · briefs v0.3 (25 Dec 2026)
+# Act 2 dungeons · briefs v0.4 (25 Dec 2026)
 NOW (Ashah, 25 Dec 3:45pm AEDT: "just do the entrance first rook before anything else and then as much of the havens as u can do. Don't forget to use my references and relevant sources of truth"): build the ENTRANCE and ROOM 1 of each only. Taste, Touch, then Thinking. Rooms 2 and 3 below wait until Ashah has seen these.
 Ashah, 25 Dec: "try and do the first 3 rooms of all the dungeons ... just get the first draft down and then share the sprite sheet you have used for each (all one image)".
 Reached from Dungeon Mode only. Nothing here touches the Act 1 story. LOCKED = Ashah's call. DRAFT = filled in here, for Ashah to change. OPEN = not decided, left alone.
@@ -12,6 +12,17 @@ Read the lessons page in forge/studio before building. What it means here (DRAFT
 4. TEACH THE SWAP. Every dungeon has the player take over another party member in room 1, with the key shown once over that person's head, and a reason to do it at once.
 5. A Q MOMENT. Room 1 has one safe chance to use Q where it plainly beats tapping. Later: every boss ends on a blow two of the party land together.
 6. THE WAY OUT IS A JOURNEY. A dungeon never opens at a haven's door. Leave space for a path between (exits here stay plain and marked draft).
+
+7. A LADDER, NOT ONE LESSON. Ashah liked the mine's opening ("dark and spooky anD YOU DONT REALLY know whats next", then sudden adrenaline, "you also learn the mechanics super quick which is great") but "it doesnt feel like each room you expand on your learning and learn sometihng new". So: a quiet, dark walk in, a sudden first fight, the basics learnt fast in room 1, then every later room adds one new thing and needs the old ones too. If a room teaches nothing new, cut it or change it.
+   Entrance feel: hold the quiet for a few seconds with something you can hear or half see, then break it.
+
+## The ladders (DRAFT; only step 1 gets built now)
+| | Room 1 learns | Room 2 adds | Room 3 adds |
+|---|---|---|---|
+| Taste | Don't stand still, and strike while it's lit | The gap: timing, crossing by Rush from lantern to lantern before the shutter drops | The offer: choosing against a clock, keep it or risk it on a streak |
+| Touch | Press here, and it shows there; swap and answer it | The worn hands: find the right spot yourself, and strike one half to open the other | The long way round: one group runs while the Mender holds them through the wall, then all press together |
+| Thinking | Be still and you can see | Leave things alone: thoughts split when struck and drift off when ignored | Listen: many doors, one hums, only when you're still |
+The barker comes in after Taste's room 1 as its own short room: it is lit only while it attacks, so you have to go towards the danger.
 
 Everything stays in the normal top-down view. Party sprites are the Act 1 looks: the aged Act 2 versions are locked as an idea and not drawn yet.
 
