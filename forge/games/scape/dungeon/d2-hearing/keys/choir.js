@@ -49,7 +49,7 @@ KB.choir = {
     } },
   scatter(s) { const k = [2, 2, 3][s.rd], A = chIn(s), P = []; for (let i = 0; i < k && A.length; i++) P.push(A.splice(Math.floor(Math.random() * A.length), 1)[0]); const S = chSpots.filter(q => hyp(q[0] - BOY.x, q[1] - BOY.y) > 66).sort(() => Math.random() - .5);
     P.forEach((v, i) => { v.out = true; const q = d2Make('voice', S[i][0], S[i][1], {}); q.v = v; q.steps = q.start = 2; q.air = 0; q.from = [CHX[0] - 46 + CHH[v.i][0], 256 - 84 + CHH[v.i][1]]; q.to = S[i].slice(); d3Snd('sweep', q.x, q.y, .5); });
-    s.dark = true; d3Snd('snuff', s.x, s.y); s.tk = 1.5; s.qn = 0; s.tt = 0; chMode(s, 'out', 0); for (let i = 0; i < 26; i++) puff(s.x + rnd(-30, 30), s.y - rnd(10, 70), rnd(-10, 10), -rnd(8, 26), 'rgba(110,130,140,A)', 0, 0, 1, 2); if (s.rd) chMasks(s.rd); },
+    s.dark = true; d3Snd('snuff', s.x, s.y); s.tk = 1.5; s.qn = 0; s.tt = 0; chMode(s, 'out', 0); for (let i = 0; i < 26; i++) puff(s.x + rnd(-30, 30), s.y - rnd(10, 70), rnd(-10, 10), -rnd(8, 26), 'rgba(110,130,140,A)', 0, 0, 1, 2); if (s.rd) chMasks(1); },
   hit(s, u, P) { if (s.dark || s.m === 'hold') return; const open = !s.V.some(v => !v.gone), wide = s.m === 'open', mv = P ? hero.move : 'arrow'; if (!open) { if (P) { clinkFx(s, s.x, s.y - 14); sfx.clink(); hitstop = Math.max(hitstop, .03); } return; }   // they hold it up: while one of them can sing you can't touch it
     kLand(s, u, P ? (wide ? KHIT[mv] || 1 : 1) : wide ? 1 : .25, CHC, wide); if (s.steps <= 0) choirEnd(s); },
   draw(s) { if (s.dark && s.lit < .08) { return; } const x = Math.round(s.x) - 46, y = Math.round(s.y) - 84, f = Math.floor(anim * 5) % 2, a = s.al == null ? 1 : s.al, gut = s.m === 'gutter' ? 1 - s.mt / s.mT : 0, one = !s.V.some(v => !v.gone);

@@ -138,8 +138,9 @@ function d3Common(rdt) {
   const B = BOY; for (const r of D2.rings) r.t += rdt; D2.rings = D2.rings.filter(r => r.t < r.max + .75);
   D2.lamp += (D2.lampTo - D2.lamp) * Math.min(1, rdt * 1.2);
   if ((D2.drip -= rdt) <= 0) { D2.drip = rnd(4, 8); d3Snd('drip', B.x + rnd(-160, 160), B.y - 80, .5); }
-  if (D3.won && !D3.exitOpen) { D3.quiet += rdt; if (D3.quiet > .9 && !D3.s.dr) { D3.s.dr = 1; D2.lampTo = 46; d3Snd('drain', 471, 180); } if (D3.quiet > 2.2) D3.exitOpen = true; }   // the dark lets go of the way on: the lamp gets its reach back
-  if (D3.exitOpen) { D3.exitK = Math.min(1, D3.exitK + rdt * .6); const [ex, ey] = D3.room.exit; if (mode === 'play' && B.y < ey + 14) { mode = 'ending'; later(1.0, d3Over); } }
+  if (D3.won && !D3.exitOpen) { D3.quiet += rdt; if (D3.quiet > .2 && !D3.s.dr) { D3.s.dr = 1; D2.lampTo = 46; d3Snd('drain', 471, 180); } if (D3.quiet > .9) { D3.exitOpen = true; D3.s.dc = .5; } }   // the dark lets go of the way on: the lamp gets its reach back
+  // the way on is the one thing still making a sound: a drip in the doorway, then its ring
+  if (D3.exitOpen) { D3.exitK = Math.min(1, D3.exitK + rdt * .6); const [ex, ey] = D3.room.exit; if (mode === 'play' && (D3.s.dc -= rdt) <= 0) { D3.s.dc = 2.4; const y = ey + 72; d3Snd('drip', ex, y, 1.2); later(BEAT, () => D2.rings.push({x: ex, y, t: 0, max: 1.5, r: 110})); } if (mode === 'play' && B.y < ey + 14) { mode = 'ending'; later(1.0, d3Over); } }
   if (B.hearts < D3.prevH) { D3.hurtN += D3.prevH - B.hearts; d3Snd('hurt', B.x, B.y); } D3.prevH = B.hearts;
   const Rg = units[1]; if (Rg && Rg.down) { if (!B.down && hyp(B.x - Rg.x, B.y - Rg.y) < 20) { D3.revT += rdt; if (D3.revT > 1.3) { Rg.down = 0; Rg.hearts = 3; Rg.inv = 2; D3.revT = 0; if (D2.plant) D2.plant.h = 3; } } else D3.revT = Math.max(0, D3.revT - rdt); }
 }
@@ -185,7 +186,7 @@ function d2Over(u) { const ox = Math.round(u.x) - 48, oy = Math.round(u.y) - 64,
   for (const s of spirits) if (!s.rv && d2SY(s) > u.y && s.y - u.y < 60 && Math.abs(s.x - u.x) < 60) d3DrawSpirit(s); OVX.globalCompositeOperation = 'source-over'; g = G; g.drawImage(OVC, ox, oy); }
 function d2Prop(o) { const [x, y, , k] = o, im = IMG[k === 'cart' ? 'd2:r1-cart' : 'd2:r1-prop']; g.drawImage(im, x - (k === 'cart' ? 32 : 12), y - (k === 'cart' ? 43 : 58)); }
 function d2Clot() {   // the dark standing in the way on, until the room is quiet: a wall of it, folding over itself
-  const k = 1 - clamp((D3.quiet - .9) / 1.6, 0, 1); if (!D3.won || k > 0) { g.fillStyle = '#050509'; for (let i = 0; i < 30; i++) { const x = 445 + i * 1.75, h = (50 + D2N(i * .4, anim * .7) * 22) * k; g.fillRect(Math.round(x), Math.round(196 - h), 2, Math.round(h + D2N(i * .5 + 9, anim * .5) * 9 * k)); } } }
+  const k = 1 - clamp((D3.quiet - .2) / .8, 0, 1); if (!D3.won || k > 0) { g.fillStyle = '#050509'; for (let i = 0; i < 30; i++) { const x = 445 + i * 1.75, h = (50 + D2N(i * .4, anim * .7) * 22) * k; g.fillRect(Math.round(x), Math.round(196 - h), 2, Math.round(h + D2N(i * .5 + 9, anim * .5) * 9 * k)); } } }
 function d3Cam(dt) { const U = units[lead], tx = clamp(U.x - VW / 2, 150, Math.max(150, 625 - VW)), ty = clamp(U.y - 12 - VH / 2 - 20 * D3.exitK, 84, Math.max(84, 484 - VH));
   if (CAM.snap) { CAM.x = tx; CAM.y = ty; CAM.snap = false; } else { const k = Math.min(1, dt * 7); CAM.x += (tx - CAM.x) * k; CAM.y += (ty - CAM.y) * k; } }
 function d3Draw() {
