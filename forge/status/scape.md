@@ -766,3 +766,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - PARKED, NOT SHIPPED: `ks5.js` (supper on day 1 can be eaten; `sup` run passed, 65 jump starts with 0 errors on an earlier base) and `ks6.js` (episode 1 without words: arrow keys drawn beside him until he walks, daylight at the door, a glint on whatever is next). Both in `games/scape/demo/v0.83-src/`. ks6 was played from New Game into day 2 on v0.95 + ks5; its 65 jump starts were NOT run, and neither module has been tested on v0.98.
 - TO SHIP: weld ks5 then ks6 on the newest live build, run all 65 jump starts, play New Game into day 2, ship.
 - WORST SPOT LEFT: with the words hidden, the opening room of the live build shows no way to move and no way out (ks6 is the fix). After that, days 2 and 3 have not been played with the words hidden.
+
+## 25 Dec 2026, 12:44pm AEDT · v0.99 LIVE: the opening room without words
+- Ashah: "Fix the opening room now". ks6.js alone on v0.98 (no ks5): arrow keys drawn beside him until he walks, daylight filling the doorway, a glint on whatever is next in the yard, on the porch lamp and on the bed.
+- Checked: all 65 jump starts, 0 errors; four v0.98 saves continue; New Game with real keys and the words hidden, out of the room, through the chores and the errand. The night and bed were played on the build just before the doorway was brightened; the test walker strayed back out of the gate on the last one, so that stretch wasn't repeated.
+- STILL PARKED: ks5.js (day 1 supper). `ks6.js` already copes with it being added later.
