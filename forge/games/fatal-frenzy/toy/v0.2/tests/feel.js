@@ -1,14 +1,14 @@
 // Fatal Frenzy feel test: the 18-match plan + repeat seeds to see which marks are luck. node feel.js <group> [seeds]
 // groups: new mash comp edge exp couch lab (the newcomer's real-key run and feeler: feel-newcomer.js, feel-shots.js)
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-const NINE=['ass','rush','grap','anch','boun','ward','hex','echo','rock'],SEVEN=NINE.slice(2);
+const NINE=['ass','rush','grap','anch','boun','ward','hex','echo'],SEVEN=NINE.slice(2);
 const G={
  mash:[['ass','mash','easy','rush'],['rush','mash','easy','ass'],['ass','mash','normal','rush'],['rush','mash','normal','ass'],['ass','mash','hard','rush'],['rush','mash','hard','ass']],
  comp:[['ass','comp','normal','rush'],['rush','comp','normal','ass'],['ass','comp','hard','rush'],['rush','comp','hard','ass']],
  edge:[['ass','edge','normal','rush'],['rush','edge','normal','ass']],
  new:[['ass','new','easy','rush'],['ass','new','normal','rush'],['rush','new','easy','ass'],['rush','new','normal','ass']],
  exp:SEVEN.map((k,i)=>[k,'try','easy',i%2?'ass':'rush'])};
-const COUCH=[['ass','rush','grap','boun'],['ward','hex','echo','anch'],['rock','ass','hex','rush']],WHO=(process.env.WHO||'comp,mash,new,edge').split(',');
+const COUCH=[['ass','rush','grap','boun'],['ward','hex','echo','anch'],['echo','ass','hex','rush']],WHO=(process.env.WHO||'comp,mash,new,edge').split(',');
 (async()=>{const g=process.argv[2],seeds=+(process.argv[3]||1);const b=await chromium.launch(),p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(process.env.FF_URL||'file://'+path.resolve(__dirname,'../index.html'));await p.waitForTimeout(300);await p.addScriptTag({path:path.join(__dirname,'feel-lib.js')});
  let res=[];

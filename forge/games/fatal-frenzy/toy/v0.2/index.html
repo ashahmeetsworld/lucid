@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.30';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.31';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -248,7 +248,7 @@ const FT={
   echo:{n:'ECHO',b:'TWISTERS',col:'#ff3ad0',w:40,h:98,wt:1,walk:7.2,jumps:3,grav:1,sp:{n:'e_place',s:'e_swap',u:'e_jump',d:'e_recall'},end:'e_double',shake:'replay',fzn:'FEEDBACK',shn:'REPLAY'},
   rock:{n:'ROCKET RIDER',b:'TWISTERS',col:'#ff7a2a',w:72,h:72,wt:1.15,walk:7.6,jumps:2,grav:0.88,sp:{n:'k_rocket',s:'k_ride',u:'k_launch',d:'k_bomb'},end:'k_ram',shake:'raid',fzn:'AFTERBURNER',shn:'AIR RAID'}
 };
-const PLAY_SIM=['ass','rush','grap','anch','boun','ward','hex','echo','rock']; // 0.2.11 all nine in (his call 13 Dec 03:04); seven of them on basic kits // fighters that are built (sim side: bots pick from these)
+const PLAY_SIM=['ass','rush','grap','anch','boun','ward','hex','echo']; // 0.2.11 all nine in (his call 13 Dec 03:04); seven of them on basic kits // fighters that are built (sim side: bots pick from these)
 const NINE=['rush','grap','ass','anch','boun','ward','hex','echo','rock'];
 for(const k of NINE)DIM[k]={w:FT[k].w,h:FT[k].h};
 const ftOf=f=>FT[f.kind]||null;
@@ -739,7 +739,7 @@ function botThink(S,f){
   if(RULES.ease&&EASED[f.level]&&(S.tick&15)===0){f.eased=0;for(const h of S.F)if(!h.isBot&&!h.out&&(h.lives<f.lives||(h.lives===f.lives&&f.hp-h.hp>35)))f.eased=1;}
   if(RULES.ease&&f.eased&&EASED[f.level])P=EASED[f.level];
   /* v0.2.30 Easy is a fighter with a weak guard, not a punching bag: it moves, swings and uses its specials from the start, and an Easy or Normal fight builds (the bot presses harder over the first 2.5 minutes). Ease-off now makes it sloppier, never passive. */
-  if(TUNE.arc&&(f.level==='easy'||f.level==='normal')){const k=0.8+0.4*Math.min(1,S.elapsed/(150*60));if(k!==1)P=Object.assign({},P,{aggr:Math.min(1,P.aggr*k)});}
+  if(TUNE.arc&&f.level==='easy'){const k=0.8+0.4*Math.min(1,S.elapsed/(150*60));if(k!==1)P=Object.assign({},P,{aggr:Math.min(1,P.aggr*k)});}
   // v0.2.16 Hard bots see a swing coming: a rival starting an attack in reach interrupts whatever they were about to do (after their reaction time)
   if(b.t>0&&TUNE.see&&P.block>=0.5&&f.st==='idle'&&f.ground&&!(b.hold&B.BLOCK)){for(const t of S.F){if(t===f||t.out||t.respawn||t.st!=='atk'||t.mf!==P.react)continue;const m=MOVES[t.mv];if(!m||!m.reach||m.sp)continue;if(Math.abs(t.x-f.x)<reachOf(t.kind)+40&&Math.abs(t.y-f.y)<100&&rnd(S)<P.block){b.hold=blkTo(f,t.x-f.x);b.t=8;return b.hold;}}}
   if(TUNE.bufBot&&f.st==='stun'&&f.ground&&P.block>=0.5){let near=0;for(const t of S.F)if(t!==f&&!t.out&&!t.respawn&&Math.abs(t.x-f.x)<220&&Math.abs(t.y-f.y)<110&&f.face===Math.sign(t.x-f.x))near=1;if(near){if(b.t<=0){b.t=P.react;b.stunBlk=rnd(S)<P.block;}else b.t--;if(b.stunBlk){b.hold=B.BLOCK;return B.BLOCK;}}}
@@ -851,7 +851,7 @@ const Q=new URLSearchParams(location.search);
 function load(k,d){try{const v=localStorage.getItem(k);return v?Object.assign({},d,JSON.parse(v)):d;}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 const DEF={players:1,p1:'ass',p2:'rush',bots:1,level:'easy'};
-const settings=load('ff.settings',DEF);
+const settings=load('ff.settings',DEF);if(settings.p1==='rock')settings.p1='echo';if(settings.p2==='rock')settings.p2='hex';
 /* v0.2.20 the undecided rules are DRAFTS he can switch in Settings (saved with the settings) */
 function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;}
 const stats=load('ff.stats',{matches:0,wins:0,kos:0,falls:0,finishers:0});
@@ -907,7 +907,7 @@ let resT=0,screen='title',S=null,menuI=0,pauseI=0,lastOpts=null,savedThisMatch=f
 if(settings.shake===undefined)settings.shake=true;if(settings.rumble===undefined)settings.rumble=true;if(settings.fps===undefined)settings.fps=false;
 let showFps=Q.get('fps')==='1'||settings.fps;applyDrafts();
 /* fighter select (his flow, 12 Dec): title > Brawl > choose fighters, extras along the bottom > FIGHT when everyone is set */
-const ROSTER=[{k:'ass',name:'ASSASSIN',role:'HUNTER'},{k:'rush',name:'RUSHDOWN',role:'HUNTER'},{k:'grap',name:'GRAPPLER',role:'HUNTER'},{k:'anch',name:'ANCHOR',role:'HOLDER'},{k:'boun',name:'BOUNCER',role:'HOLDER'},{k:'ward',name:'WARDEN',role:'HOLDER'},{k:'hex',name:'HEXER',role:'TWISTER'},{k:'echo',name:'ECHO',role:'TWISTER'},{k:'rock',name:'ROCKET RIDER',role:'TWISTER'}];
+const ROSTER=[{k:'ass',name:'ASSASSIN',role:'HUNTER'},{k:'rush',name:'RUSHDOWN',role:'HUNTER'},{k:'grap',name:'GRAPPLER',role:'HUNTER'},{k:'anch',name:'ANCHOR',role:'HOLDER'},{k:'boun',name:'BOUNCER',role:'HOLDER'},{k:'ward',name:'WARDEN',role:'HOLDER'},{k:'hex',name:'HEXER',role:'TWISTER'},{k:'echo',name:'ECHO',role:'TWISTER'},null]; /* 0.2.31 rocket rider is out (his 25 Dec 18:37 call); the slot waits for the new Twister. Their code stays in the engine for now. */
 const PLAYABLE=PLAY_SIM; // one fighter at a time: the next joins after he has played this one
 const kName=k=>FT[k]?FT[k].n:k==='A'?'GREY A':'GREY B';
 const sel={cur:[0,1],pick:[null,null],p2on:false,row:0,cfg:0,prev:[0,0]};
@@ -1899,7 +1899,7 @@ function drawSelect(){
       drawMini(r.k,i?COLS[1]:COLS[0],x+w*0.5+sk*0.2,top+hgt*0.84,hgt*0.62/100,false);
       ctx.fillStyle=INK;ctx.fillRect(x-2,bot-hgt*0.14,w+sk+4,hgt*0.14);
       T(r.name,x+w*0.5,bot-hgt*0.055,Math.min(22*u,w/6,w*1.1/r.name.length),CREAM,'center');{const rs=Math.min(13*u,w/9);ctx.font='900 '+rs+'px '+FONT;const rw=ctx.measureText(r.role).width+rs*1.2,rx=x+sk*0.85+w*0.08;ctx.fillStyle=INK;ctx.fillRect(rx,top+hgt*0.05,rw,rs*1.7);T(r.role,rx+rs*0.6,top+hgt*0.05+rs*1.25,rs,CREAM,'left',false);}}
-    else{T('?',x+w*0.5+sk*0.5,top+hgt*0.58,Math.min(w*0.8,hgt*0.3),'#2a2a31','center');}
+    else{T('?',x+w*0.5+sk*0.5,top+hgt*0.5,Math.min(w*0.8,hgt*0.3),'#2a2a31','center');T('NEW TWISTER',x+w*0.5+sk*0.3,bot-hgt*0.12,Math.min(15*u,w*1.1/11),'#4a4a52','center');T('COMING',x+w*0.5+sk*0.25,bot-hgt*0.05,Math.min(13*u,w/7),'#3a3a42','center');}
     ctx.restore();
     let ring=null;for(const pq of [1,0]){if(pq===1&&!sel.p2on)continue;if(sel.cur[pq]===i&&!(pq===0&&sel.row===1))ring=pq;}
     poly();ctx.strokeStyle=ring!=null?COLS[ring]:INK;ctx.lineWidth=ring!=null?6:4;ctx.stroke();
