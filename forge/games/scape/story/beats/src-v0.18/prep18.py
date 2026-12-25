@@ -31,12 +31,13 @@ bg.resize((bg.width * 6, bg.height * 6), Image.NEAREST).save(f'{OUT}/pt_ranger18
 # the Hearing boss (his pick 24 Dec 4:02am): only the -flare frames, how one flare catches it in play. Never the -lit ones.
 for k, p in {'seam': 'great-shadow-seam', 'hang': 'hanging-swingR', 'heard': 'hanging-heard', 'bite': 'hanging-bite', 'in': 'hanging-in1', 'end': 'hanging-end'}.items():
     im = Image.open(A + f'bosses-r5/{p}-flare.png').convert('RGB'); im.resize((im.width * 5, im.height * 5), Image.NEAREST).save(f'{OUT}/ho_{k}.jpg', quality=90)
-# round 9 rooms, straight from the live build (v0.49): shots/dungeons.sh plays them, shots/rooms/ holds the frames
+# round 9 rooms, straight from the live build (v0.88): shots/dungeons.sh plays them, shots/rooms/ holds the frames
+CB = (360, 40, 1000, 600)
 for k, (p, box) in {'r9_bell': ('bell', (260, 60, 980, 640)), 'r9_bellend': ('bellend', (330, 60, 1010, 640)), 'r9_rain': ('rain', (330, 60, 1010, 620)), 'r9_calm': ('calm', (300, 20, 980, 680)),
                     'r9_heard': ('heard', (100, 0, 760, 590)), 'r9_eye': ('eye', (230, 130, 980, 720)), 'r9_dawn': ('dawn', (300, 60, 980, 680)),
-                    'r9_wall': ('wall', (200, 10, 900, 590)), 'r9_burn': ('burn', (240, 60, 1000, 660)), 'r9_cross': ('cross', (300, 10, 980, 600)),
+                    'r9_wall': ('wall', (200, 10, 900, 590)), 'r9_burn': ('burn', (240, 0, 920, 590)), 'r9_cross': ('cross', (300, 10, 980, 600)),
                     'r9_heart': ('heart', (330, 90, 950, 630)), 'r9_hears': ('hears', (330, 150, 950, 690)), 'r9_him': ('him', (290, 60, 970, 650)),
-                    'r9_seat': ('seat', (290, 0, 990, 610)), 'r9_blaze': ('blaze', (290, 60, 990, 670)), 'r9_blue': ('blue', (290, 0, 990, 610))}.items():
+                    'r9_seat': ('seat', (290, 0, 990, 610)), 'r9_blaze': ('blaze', (290, 60, 990, 670)), 'r9_blue': ('blue', (290, 0, 990, 610)), 'r9_choir': ('choir', CB), 'r9_voice': ('voice', (230, 90, 870, 650)), 'r9_choirend': ('choirend', CB), 'r9_keeper': ('keeper', CB), 'r9_flame': ('flame', CB), 'r9_keeperend': ('keeperend', CB)}.items():
     Image.open(os.path.join(HERE, '..', 'shots', 'rooms', p + '.jpg')).convert('RGB').crop(box).save(f'{OUT}/{k}.jpg', quality=92)
 import glob
 for p in glob.glob(os.path.join(HERE, '..', 'shots', 'live', '*.jpg')): Image.open(p).save(f'{OUT}/lv_{os.path.basename(p)}', quality=80)   # the live game, picked in shots/picks.txt

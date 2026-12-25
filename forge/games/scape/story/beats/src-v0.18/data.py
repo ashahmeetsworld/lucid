@@ -8,18 +8,18 @@
 # Keep the hidden layer OUT of titles, lines and webs. It lives only in HIDDEN_OVERVIEW (overview page, marked internal).
 
 TITLE = "Scape · Story beats"
-VERSION = "v0.22"
-DATE = "24 Dec 2026"
-BUILT_NOTE = "All 21 episodes of Act 1 play through in the live game, v0.50. Episodes 1 to 3 have had their second pass; their pictures are from v0.50, the rest look the same as in v0.49. The old build at the back shows v0.29 to v0.32."
+VERSION = "v0.23"
+DATE = "25 Dec 2026"
+BUILT_NOTE = "All 21 episodes of Act 1 play through in the live game, and every episode has had its second pass. The pictures on their pages come from v0.82 to v0.90. The old build at the back shows v0.29 to v0.32."
 
-AS_OF = "Current to 24 Dec, evening, and with the live build to v0.52: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
+AS_OF = "Current to 25 Dec, morning, and with the live build to v0.90: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
 
 CHANGES = [
+    ("All of Act 1, second pass", "Every episode and both dungeons were lifted overnight. The pictures are new, and each episode has a line on what changed. All drafts."),
+    ("Two new mini-bosses, as built", "The great choir in the mine, and the incense keeper in the shrine. Drafts."),
     ("The ranch, second pass", "Episodes 1 to 3, lifted. New pictures: the violet light past the windmill, now seen on screen, and the lamp he can't hang up on the last night. That lamp moment is a draft."),
-    ("Every episode, in the live game", "All 21 episodes of Act 1 now have a page of six pictures in play order, all from the live game, v0.49. After each round, only the ones that changed get swapped."),
+    ("Every episode, in the live game", "All 21 episodes of Act 1 now have a page of six pictures in play order, all from the live game. After each round, only the ones that changed get swapped."),
     ("Each with their own light", "A new page on light, the spine of the whole game, and each of the crew's own light."),
-    ("The skeleton king, as built", "How the shrine ends, with pictures from the live game. Draft."),
-    ("The broken crossing, as built", "The Ranger's moment in the mine, and the first time you play as him. Draft."),
     ("Act 1, re-shaped", "Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back."),
     ("Dungeon 2 is the mine", "The old dark is gone. New pages: the place, its three key rooms, why it matters."),
     ("Dungeon 3 is the golden shrine", "Two halves, her burn-clean loop, and the king who makes the stench."),
@@ -513,7 +513,7 @@ SEASON = [
 # (n, name, what arrives, state)  state: playable / next / waiting
 # the live game's pictures: shots/picks.txt is the one list (episode, place, frame, caption); shots/place.py makes the files
 import os as _os
-LIVE_BUILD = "v0.52"
+LIVE_BUILD = "v0.90"
 LIVE = {}
 for _l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "shots", "picks.txt")):
     if _l.strip() and _l[0] != "#":
