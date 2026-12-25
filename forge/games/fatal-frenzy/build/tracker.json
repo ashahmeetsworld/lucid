@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 2:15 am Melbourne time",
+ "updated": "Sat 26 Dec, 2:18 am Melbourne time",
  "now": "Everything here by 10 am: arenas first",
  "sections": [
   {
@@ -23,8 +23,8 @@
     ],
     [
      "done",
-     "Hexer's old Q moves to her Space",
-     "0.2.41"
+     "Hexer's old Q moves to her Space, and can't be spammed",
+     "0.2.43"
     ],
     [
      "doing",
