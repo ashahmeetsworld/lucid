@@ -34,4 +34,4 @@ for (const q of INTERACT.sea8) if (q.x === BOW8[0] && q.y === BOW8[1]) { const l
   // the headings had slipped one row (Ep 14 · The show sat under episode 15): every start goes back under its own episode, and empty headings go
   const ix = f => JUMP27.map((j, k) => f(j[1]) ? k : -1).filter(k => k >= 0);
   for (const m of JG28) for (const e of m[2]) { if (typeof e[0] === 'number') e[2] = ix(t => t.startsWith('Ep ' + e[0] + ' ·')); else if (e[0] === 'old') e[2] = ix(t => t === 'Older ep · ' + e[1]); }
-  for (const m of JG28) m[2] = m[2].filter(e => e[2].length); for (let k = JG28.length - 1; k >= 0; k--) if (!JG28[k][2].length) JG28.splice(k, 1); } }
+  for (const m of JG28) m[2] = m[2].filter(e => e[2].length); for (let k = JG28.length - 1; k >= 0; k--) if (!JG28[k][2].length) JG28.splice(k, 1); }
