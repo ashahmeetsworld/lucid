@@ -1,0 +1,54 @@
+{
+ "A": "0.2.11",
+ "B": "0.2.28",
+ "seeds": [
+  17,
+  17
+ ],
+ "rows": {
+  "A": [
+   [
+    614,
+    "special",
+    "r_rail"
+   ],
+   [
+    1485,
+    "heavy",
+    "e_double"
+   ],
+   [
+    1923,
+    "special",
+    "r_tornado"
+   ],
+   [
+    2420,
+    "grab",
+    "g_cgrab"
+   ]
+  ],
+  "B": [
+   [
+    635,
+    "special",
+    "a_blink"
+   ],
+   [
+    1210,
+    "heavy",
+    "g_hcharge"
+   ],
+   [
+    1847,
+    "special",
+    "g_beam"
+   ],
+   [
+    2523,
+    "special",
+    "r_rush"
+   ]
+  ]
+ }
+}

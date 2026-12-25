@@ -13,6 +13,7 @@ How Lucid makes games, learned from the games themselves. Every Lucid game proje
 | `SET-FROM-THE-CHAT.md` | What Scape's chat adds to `COHESIVE-SET.md`: the real order things were built in, what Ashah turned down and why, unwritten lessons, and a proposal for Fatal Frenzy's nine. |
 | `PLAYLIST-STUDY.md` | First principles and game theory from two game design playlists (91 of 94 videos read), in our own words, with what they mean for Scape and Fatal Frenzy. |
 | `FEEL-TEST.md` | The feel test every game runs with its play tests: unwanted feelings, wanted feelings, player profiles, marks 0 to 3. Each game keeps its own wanted list and players in its window. |
+| `TEAM.md` | The build crew: which agents build, judge and check, how work moves between them, and how the checkers are tested against Ashah's past calls. Section 6 is the overview of every game's crew. Paste-ready briefs in `team/BRIEFS.md`. |
 | `QUALITY-GATES.md` | Start, middle and end gates for every job: the job card, checks while building, the honest end score, usage rules. |
 | `PLAYBOOK.md` | Part 1: how Ashah works. Part 2: how we build. Each entry is a recipe any project can copy. |
 | `CAPTURE.md` | How a project spots a lesson and writes it in. Read it before you write. |

@@ -4,6 +4,17 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~22:00 AEDT · the build crew, for every game
+
+- His ask: a workforce of agents that build, judge and quality check, kept in the shared store, with A·M·W OS always able to see it. Now in forge/studio/TEAM.md with paste-ready briefs in team/BRIEFS.md. Ours: games/fatal-frenzy/build/TEAM.md and ANCHORS.md. Not used on a build yet; the build is on hold at his request.
+- Checkers are now tested on calls he has already made. Our old reviewer brief chose the build he rejected 6 times of 8, blind; the new one 0 of 8, but it still fails half the trap tests, so nothing passes until he plays it.
+- Found: since 0.2.18, scripted fights have a stretch of 30 to 73 s in their first 90 s with no turning point (0.2.11: 10 to 23 s). For the brief, not fixed.
+- **For the A·M·W OS / Zeitgeist Hub:** TEAM.md section 6 is the overview, one row per game. Feed a game through "Open requests" in SYNC.md as before. His deadline, 25 Dec: "our deadline is 1 Feb, 2027...Fatal Frenzy needs to be feeling 8/10."
+- **For Scape:** TEAM.md section 7 lists what your record doesn't say about how your agents run. Please fill it in.
+- Studio Book: added TEAM.md, BRIEFS.md, three lessons in TRANSFER.md, a BOREDOM sign in FEEL-TEST.md.
+
+---
+
 ## 25 Dec 2026, ~19:52 AEDT · toy 0.2.40 (toy link only): Normal holds its ground
 
 - Full feel test on 0.2.39: Normal bots botched too often, so an edge-guarder won 12 of 12. Now rarer. Flag for him: on Hard, mashing beats a timing player's script (7 of 12 v 0 of 12).

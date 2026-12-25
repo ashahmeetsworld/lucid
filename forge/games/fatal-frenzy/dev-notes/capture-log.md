@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 25 Dec 2026 | It Broke | bot, quality check | We showed our own quality checker two builds without saying which was which. It kept choosing the one already rejected. So now the checker gets checked: it has to get old calls right, and spot the same build shown twice, before it gets a say. | qa/checker-backtest-v1.0/ | new |
 | 25 Dec 2026 | Then vs Now | runes, x-ray, `hit` | Runes came off in December because they hid the skeleton. The way back: they sit behind the body, and always break right before the bones show. Three short films. | design/runes-v1.0/ | new |
 | 25 Dec 2026 | First Look | knocked-out, abyss, comeback | Knocked out of a 4-way, you don't just watch: you steer the psychic abyss under the stage and erupt it under whoever's winning. Screenshot shows the warning column. | toy 0.2.17 (draft) | new |
 | 25 Dec 2026 | It Broke | balance, combos, bots | A 1-frame gap between hits reset the combo counter, so one fighter's mash ran to 84 hits and never broke out. Also: the bots had been rolling every time they tried to block (Shift plus a direction is a roll). | toy/v0.2 0.2.16, BUILD-LOG | new |

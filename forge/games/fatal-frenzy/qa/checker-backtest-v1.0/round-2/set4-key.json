@@ -1,0 +1,54 @@
+{
+ "A": "0.2.28/index.html",
+ "B": "0.2.28/index.html",
+ "seeds": [
+  88,
+  71
+ ],
+ "rows": {
+  "A": [
+   [
+    669,
+    "heavy",
+    "g_hhay"
+   ],
+   [
+    1289,
+    "special",
+    "r_rail"
+   ],
+   [
+    1809,
+    "special",
+    "g_beam"
+   ],
+   [
+    2417,
+    "special",
+    "wave"
+   ]
+  ],
+  "B": [
+   [
+    719,
+    "heavy",
+    "a_fin"
+   ],
+   [
+    1214,
+    "heavy",
+    "a_fin"
+   ],
+   [
+    1829,
+    "heavy",
+    "r_hspin"
+   ],
+   [
+    2531,
+    "special",
+    "r_slide"
+   ]
+  ]
+ }
+}

@@ -1,4 +1,4 @@
-# Lucid Studio Book · the feel test · v1.4 (25 Dec 2026, from Scape; for EVERY game)
+# Lucid Studio Book · the feel test · v1.5 (25 Dec 2026, from Scape; for EVERY game)
 Every play test of every game runs this as well as pass/fail. Each game's window (forge/games/<game>/build/READINESS.md) points here.
 
 ## His words (Ashah, 25 Dec 2026 11:54am AEDT)
@@ -17,7 +17,7 @@ The UNWANTED list is the same for every game. The WANTED list is the game's own 
 Each feeling gets 0 to 3 at every stage (0 = absent, 3 = strong). Unwanted feelings target 0. Wanted feelings should be present where they belong. Any unwanted mark of 2 or more is fixed before any polish.
 
 ## Unwanted (every game; target 0)
-- BOREDOM. Signs: 30+ s with nothing new to see, hear or choose; things you poke that do nothing; walking back over seen ground; repeated filler. Fix: every poke gives a small payoff, shorter walks, something on the horizon.
+- BOREDOM. Signs: 30+ s with nothing new to see, hear or choose; things you poke that do nothing; walking back over seen ground; repeated filler; a FLAT STRETCH, where plenty is moving but nothing changes who is winning or what happens next (added by Fatal Frenzy: contact and effects were constant, and he still said it "goes nowhere"). Fix: every poke gives a small payoff, shorter walks, something on the horizon.
 - CONFUSION. Signs: the next goal can't be read from the screen in 5 s with captions off; two paths that look the same; a scene you can't name in a second; a cold player or bot wanders. Fix: one clear pull (a light, a sound, someone looking that way), fewer props.
 - FRUSTRATION. Signs: repeated fails, invisible walls, a prompt that only shows from one side, long replays after a loss, controls not doing what is shown. Fix: forgiving edges, checkpoints, wider prompts.
 - DRIFT (wandering kills the pace). Signs: a wandering player loses the thread for 2+ min; the world goes quiet away from the path. Fix: side spots that pay off and point back; the main thread visible or audible from anywhere. Exploration is encouraged, but something must always draw you on.

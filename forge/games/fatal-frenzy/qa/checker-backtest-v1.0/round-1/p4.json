@@ -1,0 +1,54 @@
+{
+ "A": "0.2.28",
+ "B": "0.2.28",
+ "seeds": [
+  5,
+  44
+ ],
+ "rows": {
+  "A": [
+   [
+    602,
+    "heavy",
+    "r_hspin"
+   ],
+   [
+    1408,
+    "grab",
+    "g_cgrab"
+   ],
+   [
+    1839,
+    "special",
+    "a_blink"
+   ],
+   [
+    2400,
+    "special",
+    "r_tornado"
+   ]
+  ],
+  "B": [
+   [
+    659,
+    "heavy",
+    "e_double"
+   ],
+   [
+    1205,
+    "special",
+    "r_rush"
+   ],
+   [
+    1847,
+    "heavy",
+    "g_hhay"
+   ],
+   [
+    2424,
+    "heavy",
+    "g_hhay"
+   ]
+  ]
+ }
+}

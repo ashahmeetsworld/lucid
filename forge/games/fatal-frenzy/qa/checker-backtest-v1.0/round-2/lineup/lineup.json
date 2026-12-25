@@ -1,0 +1,74 @@
+{
+ "1": {
+  "fighter": "anch",
+  "moves": [
+   "n_anchor",
+   "n_cspear",
+   "n_c2",
+   "n_c3"
+  ]
+ },
+ "2": {
+  "fighter": "grap",
+  "moves": [
+   "g_hhay",
+   "g_hcharge",
+   "wave",
+   "g_slam"
+  ]
+ },
+ "3": {
+  "fighter": "rush",
+  "moves": [
+   "r_dash",
+   "r_jabs",
+   "r_tornado",
+   "r_hspin"
+  ]
+ },
+ "4": {
+  "fighter": "ward",
+  "moves": [
+   "w_cshield",
+   "w_hram",
+   "w_c2",
+   "w_c1"
+  ]
+ },
+ "5": {
+  "fighter": "hex",
+  "moves": [
+   "h_cstaff",
+   "h_c2",
+   "h_pop",
+   "h_c1"
+  ]
+ },
+ "6": {
+  "fighter": "boun",
+  "moves": [
+   "b_c1",
+   "grab",
+   "b_cstep",
+   "b_out"
+  ]
+ },
+ "7": {
+  "fighter": "echo",
+  "moves": [
+   "nair",
+   "e_cdash",
+   "e_hthrust",
+   "e_c1"
+  ]
+ },
+ "8": {
+  "fighter": "ass",
+  "moves": [
+   "a_c1",
+   "a_hcleave",
+   "a_dashx",
+   "a_blink"
+  ]
+ }
+}

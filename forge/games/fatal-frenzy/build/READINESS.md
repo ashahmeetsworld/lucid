@@ -8,7 +8,7 @@ Built from forge/studio/new-game/READINESS-TEMPLATE.md v1.1. Every Fatal Frenzy 
 
 ## 1 · Read first, in order (no building before it)
 1. The thread since the last run. His newest instruction overrides this file's ORDER.
-2. forge/SYNC.md, forge/house/README.md (hard rules card, science library: the six ideals + cult classics), forge/studio/TRANSFER.md, PLAYBOOK.md, CAPTURE.md, QUALITY-GATES.md, FEEL-TEST.md, FLAGS.md.
+2. forge/SYNC.md, forge/house/README.md (hard rules card, science library: the six ideals + cult classics), forge/studio/TRANSFER.md, PLAYBOOK.md, CAPTURE.md, QUALITY-GATES.md, TEAM.md, FEEL-TEST.md, FLAGS.md. Then our crew: build/TEAM.md and ANCHORS.md.
 3. Project memory IN FULL with memory_read (reminders truncate): fatal-frenzy-world.md (locks: look, world, hit feel, sound, 18 Dec win rules), fatal-frenzy-project-state.md, fatal-frenzy-dec12-log.md. Never ask him something they answer (he was angry 18 Dec: "we already discussed this omg").
 4. This pack, then CALIBRATION.md and PROGRESS.md (this folder; resume at the NEXT line, never redo a shipped piece).
 5. FRESHNESS: `python3 build/check_fresh.py <newest lock UTC> [sections]`. FAIL = update the stale source first. Newest lock = the latest "HIS CALLS" stamp in fatal-frenzy-world.md (now 2026-12-17T13:47).
@@ -45,8 +45,8 @@ Pass 1 must reach: no progression or rule breaks, every lock honoured. Pass 2 li
 2. Start gate (job card): essence in one line; locks with dates; reference pictures; how it plays IN the match view at 4 fighters; one line per ideal. Pre-score; don't build under the bar.
 3. From pass 2: play it first (deterministic replay of a real match is the review medium).
 4. Build small, welded onto the newest live toy.
-5. Tests: keys, combos, mouse, routes, fighter suites; masher, idle and break-it runs; one unbroken 4-way match on the final build; then the feel test (build/FEEL-TEST.md): any unwanted feeling at 2+ is fixed before polish.
-6. Separate reviewer briefed with his refs, the vision and the rules: finish and potential scored separately; off-view or style-breaking work fails.
+5. Tests: keys, combos, mouse, routes, fighter suites; masher, idle and break-it runs; one unbroken 4-way match on the final build; then the feel test (build/FEEL-TEST.md) and tests/turns.js on its output: any unwanted feeling at 2+ is fixed before polish.
+6. Separate judges, blind, old build against new (tests/blind.js, brief "Eye" in forge/studio/team/BRIEFS.md), tested on ANCHORS.md first. Potential and execution scored separately, as a guess of HIS marks. Off-view or style-breaking work fails. Then the Reader for any fighter work.
 7. Fix (bug-fixing capped at a third of the round), re-score, ship (forge/platform/ship.py fatal-frenzy <ver> ... ; sound builds excepted), publish the toy artifact, update tracker.json, PROGRESS, CALIBRATION, notes, status, dev-notes capture log, and the deck if it changed.
 8. Report to him: version, honest score, the lesson, the build attached. One short message.
 
@@ -54,7 +54,7 @@ Pass 1 must reach: no progression or rule breaks, every lock honoured. Pass 2 li
 Big builds run in their own threads with 12-minute timeboxed steps; this thread stays free to talk. STOP means stop. Hard stop at the usage limit; never continue after a reset unless he says so. Lean test runs (his 13 Dec: "dont do too many playtests").
 
 ## 6 · Reviewer calibration
-His 9 ≈ the reviewer's 7-8. Finish and potential scored separately, never raised to ship. Every miss goes in CALIBRATION.md with its cause and changes the next brief during the run.
+"His 9 ≈ the reviewer's 7-8" is retired (25 Dec): Scape's boards showed the gap runs both ways. Use known answers (ANCHORS.md). Finish and potential scored separately, never raised to ship. Every miss goes in CALIBRATION.md with its cause and changes the next brief during the run.
 
 ## 7 · Open calls (his; build around them, never decide them for him)
 1. At zero health: straight out, or "broken" until one more big hit lands the x-ray finisher? (asked 18 Dec; my lean: keep broken)

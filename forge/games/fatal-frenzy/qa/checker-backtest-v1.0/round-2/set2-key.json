@@ -1,0 +1,54 @@
+{
+ "A": "0.2.11/index.html",
+ "B": "0.2.28/index.html",
+ "seeds": [
+  63,
+  63
+ ],
+ "rows": {
+  "A": [
+   [
+    676,
+    "special",
+    "r_rush"
+   ],
+   [
+    1202,
+    "heavy",
+    "r_hthrust"
+   ],
+   [
+    1899,
+    "heavy",
+    "a_hcleave"
+   ],
+   [
+    2400,
+    "heavy",
+    "e_double"
+   ]
+  ],
+  "B": [
+   [
+    601,
+    "heavy",
+    "r_hspin"
+   ],
+   [
+    1311,
+    "grab",
+    "g_clutch"
+   ],
+   [
+    1960,
+    "special",
+    "r_tornado"
+   ],
+   [
+    2540,
+    "special",
+    "a_blink"
+   ]
+  ]
+ }
+}

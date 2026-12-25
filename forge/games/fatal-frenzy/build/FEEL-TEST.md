@@ -1,4 +1,4 @@
-# Fatal Frenzy · the feel test · v1.0 (25 Dec 2026)
+# Fatal Frenzy · the feel test · v1.1 (25 Dec 2026)
 The METHOD lives in the store: forge/studio/FEEL-TEST.md (marks 0-3, how a run works, the honest line). Read it first. This file holds only what is Fatal Frenzy's own: its wanted feelings, how the shared unwanted ones show up in a fight, its players and its stages.
 Ask (Ashah, 25 Dec 2026): do a feel test, say exactly what it covers, keep it in the store so every window sees it.
 Status: approved by him 25 Dec 2026 12:09pm ("Run it"). First run = baseline on toy 0.2.11: qa/feel-test-0.2.11/report-v1.0.md. Scripts: toy/v0.2/tests/feel.js (groups), feel-newcomer.js (real keys), feel-shots.js (stills).
@@ -18,7 +18,7 @@ The eight are his own list (vision v1.1, section 02). The signs are drafts.
 STATE CHANGE (from the store) is checked at three turns: frenzy popping, a fighter breaking, the finisher.
 
 ## Unwanted: the store's four, as they look in a fight (target 0; 2+ is fixed before polish)
-- BOREDOM: 5+ s with no contact or threat; the same move over and over; matches that end the same way.
+- BOREDOM: a flat stretch of 20+ s with no frenzy, broken guard, finisher or life lost (tests/turns.js; v1.1, from his "goes nowhere"; the 20 is a guess until he marks it); 5+ s with no contact or threat; the same move over and over; matches that end the same way.
 - CONFUSION: can't find your fighter in a still within a second; can't say what hit you; can't tell what wins the match.
 - FRUSTRATION: long stretches with no control (stuck in a string); presses that do nothing; deaths with no visible cause; bots that never miss.
 - DRIFT: the fight comes apart: fighters on opposite sides, chasing or running, nobody engaging for 8+ s.

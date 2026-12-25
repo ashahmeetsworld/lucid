@@ -2,7 +2,7 @@
 Copy to forge/games/<game>/build/READINESS.md on day one. Every build run reads it FIRST. Update it; never restart it. Proven on Scape Act 1 (24 Dec 2026). Scape's filled copy: forge/games/scape/build/READINESS-4am.md.
 
 ## 1 · Read first, in order
-1. forge/SYNC.md, then forge/house/README.md (the house method: hard rules card, worker start map, crew pass and gates, slideshow rules, science library, the knot; open the files your job needs), then forge/studio/TRANSFER.md, PLAYBOOK.md, CAPTURE.md, QUALITY-GATES.md, FEEL-TEST.md, FLAGS.md.
+1. forge/SYNC.md, then forge/house/README.md (the house method: hard rules card, worker start map, crew pass and gates, slideshow rules, science library, the knot; open the files your job needs), then forge/studio/TRANSFER.md, PLAYBOOK.md, CAPTURE.md, QUALITY-GATES.md, TEAM.md (the agent crew and its briefs), FEEL-TEST.md, FLAGS.md.
 2. This pack, then CALIBRATION.md (reviewer log) and PROGRESS.md (resume record, NEXT line).
 3. Run check_fresh.py against the newest lock. It must pass before anything is built.
 
@@ -26,4 +26,5 @@ The rounds, in play order, each small and each shipped. Name what pass 1 must re
 Builds run in separate threads, with 12-minute timeboxed agent steps. Hard stop: fail gracefully at the usage limit and never continue after a reset unless he says so.
 
 ## 6 · Reviewer calibration
-His 9 is roughly the reviewer's 7-8. Score finish and potential separately. Every miss is logged with its cause and changes the next brief during the run.
+Keep build/ANCHORS.md: his past calls as known answers. A judge is tested on them before it votes (TEAM.md section 5). Add your row to TEAM.md section 6.
+Score finish and potential separately. Every miss is logged with its cause and changes the next brief during the run.
