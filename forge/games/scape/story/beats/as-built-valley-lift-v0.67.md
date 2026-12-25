@@ -19,3 +19,6 @@ Weld onto any newer build: demo/v0.53-valley-src/strip.py then weld.py. Play tes
 
 # Valley scale fix, v0.80 (25 Dec 2026)
 DRAFT, for Ashah to judge. valley scale fix = Catalyst v0.80, 25 Dec 5:28am AEDT. Castle wall over four people tall, towers and gatehouse to match; the ep 6 gap reads: one unbroken root, boarded shut, clutter gone. Reviewer finish/potential: wall 7/8.5, camp at dawn 7/9, gap 5/7 before it was rebuilt, not re-scored. Real keys eps 4 to 8, no errors; 64 story jumps open. Left: beats-book pictures for eps 4 to 8.
+
+# The tree and the camp at night, v0.84 and v0.87 (25 Dec 2026)
+DRAFT, for Ashah to judge. valley, last two pieces before the freeze, 25 Dec. v0.84 (10:49am AEDT): the tree in the broken wall redrawn as a real old tree in flower, the town's blossom and light through the gap (one review before the redraw: finish 6, potential 7; the new tree not scored). v0.87 (11:10am AEDT): the camp at night, town lanterns behind the boards, long fire shadows, sparks (not scored). Real keys: eps 5, 6, 7 on the tree build, eps 5 and 8 on the night build; 64 story jumps open. The root's flowers turn amber once it is sawn. Source: demo/v0.53-valley-src (kc1.js parts H and I, art/wall53.py grip()). Left: beats-book pictures for eps 4 to 8.
