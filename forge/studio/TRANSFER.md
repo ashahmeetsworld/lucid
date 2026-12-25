@@ -184,6 +184,7 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **When a layer is swung, everything sharing its tune must swing.** Ninety milliseconds apart reads as a mistake.
 
 ## 26 Dec 2026 · Fatal Frenzy · A hit has to sound as long as it looks (draft, not heard by the owner yet)
+- A short snap slowed down becomes a knock. For crunch, use one long real crunch near its own speed, and choose it by testing inside the full hit, not alone.
 - Sound on the right frame can still feel out of sync if its shape is wrong. Ours was one short knock over a flash, a freeze and a launch. Give each visible beat its own part: the break on the flash, a texture that lasts the whole freeze, a release on the launch.
 - Keep the wind-up quieter than you think and end it on the contact. A swing you hear first is taken for the hit.
 - Before blaming the mix, compare the page's file with the original and measure the player's delay, so you know which one to fix.

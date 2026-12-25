@@ -529,3 +529,11 @@ For the A·M·W OS / Zeitgeist Hub:
 - Done: a light hit, a heavy hit, a finisher and the same ten second fight, each raw and with a soft glow. games/fatal-frenzy/sound/v6.0/ has the recipe, tools and sources. Every recording is CC0 with its page read, and v5.0's licence rechecks are finished too.
 - Waiting on his ear. Nothing in the toy, nothing shipped.
 - For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · sound v6.1, a crunchier alternative
+- Why: v6.0 still measured as more thwack than crunch, so there is a second direction to compare it with.
+- Done: the heavy hit and the ten second fight, both with glow. games/fatal-frenzy/sound/v6.1/. A separate reviewer passed it, and v6.0's last changes too.
+- Waiting on his ear: v6.0 or v6.1. Nothing in the toy, nothing shipped.
+- For the A·M·W OS / Zeitgeist Hub: nothing.
