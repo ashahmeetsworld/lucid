@@ -1370,6 +1370,13 @@
           "size": 2671534,
           "sha256": "04fe75837cafb8ae774bb85ea59a3a7d5eafb65305882e6a9fd1e0faa4e9cf4d",
           "notes": "Warden's move set: three solid walls, slams crack them, E smashes his own wall"
+        },
+        {
+          "version": "0.2.60",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.60/index.html",
+          "size": 2674132,
+          "sha256": "ede7f9dd1ef1649d00dd2e7582c9d65b6d957318e4919d4f1cbd9481daec0111",
+          "notes": "Hexer's move set: hurt curse flips you; hold Space to curse herself, E hands it out"
         }
       ]
     }
