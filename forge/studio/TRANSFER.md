@@ -140,3 +140,10 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - (Scape, 25 Dec 2026) **Walk both ways through every gap.** A flood-fill check passed a gap a real-key walk got stuck in on the way back. Leave at least three body widths beside furniture, and put a door's prompt where the player naturally stops.
 
 - (Scape, 25 Dec 2026) **When several people ship one game, the shipping step itself must refuse a build that lost something.** Two builds took the same version number 20 seconds apart, so the second wiped out the first; a lock file on a shared drive didn't stop it. Now the ship command compares the new build with the newest live one, piece by piece, and stops if anything is gone, went back to an older form, or the number is taken (`forge/platform/keepall.py`, works for any game).
+
+- **Measure what your maths pays for, then read it as a sentence (Fatal Frenzy, 25 Dec 2026).** Count where a meter's points really come from over many matches, and write what that says to the player. Ours paid 56% (one-on-one) to 76% (four-way) for getting hurt, nothing for variety, and nothing was lost by hiding. Why: a formula teaches players what matters whether you meant it or not, and the numbers show it faster than arguing about rules. Detail: games/fatal-frenzy/brief/README.md.
+
+## 25 Dec 2026 · Fatal Frenzy · Mastery is learning what the character can't do (draft, not played yet)
+- Give each character a gift that grows as you use it and leaves them more open as it grows. Mashing then plays the character, and the opponent, not a rule, is what punishes it.
+- Make the top-level skill the opposite of the gift: the one who never stops learns to stop. The player acts out the character's change with their hands, and nothing has to be written on screen.
+- Before drawing new moves, write each character's button rhythm as a strip of presses and waits. If two strips match, those two characters will feel the same whatever the animation does.

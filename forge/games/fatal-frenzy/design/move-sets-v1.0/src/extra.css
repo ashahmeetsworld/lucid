@@ -1,0 +1,13 @@
+
+.same{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.same table{border-collapse:collapse;width:100%;font-size:16px}.same td{padding:7px 10px 7px 0;border-top:1px solid var(--line)}.same td:first-child{font-weight:600;color:var(--c);width:7em}.same p+p{margin-top:12px}
+.lay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:4px}.lay div{border-top:4px solid var(--red);padding-top:14px}.lay h3{margin-bottom:8px}
+.rows a{display:grid;grid-template-columns:84px minmax(0,1.1fr) minmax(0,1.3fr);gap:18px;align-items:center;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);padding:0 0 0 0}.rows canvas{width:84px;aspect-ratio:84/72}.rows b{font:800 italic 28px/1 "Barlow Condensed",sans-serif;color:var(--c);display:block}.rows a:hover{background:var(--card)}
+.beat{position:relative;height:34px;display:block}.beat i{position:absolute;top:4px;height:26px;background:var(--c);font:700 15px/26px "Barlow Condensed",sans-serif;color:#0b0910;text-align:center;overflow:hidden;min-width:3px}.beat i.w{background:none;border-bottom:3px dotted var(--c)}.beat i.s{background:none;border:2px solid var(--c)}.beat i.x{background:#0b0910;height:14px;top:10px}
+.beat.sm{height:24px}
+.brief .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#0b0910}.tabs button{border:0;background:#211c2c;font-size:16px;text-align:center;padding:12px 6px}.tabs button[aria-pressed=true]{background:var(--c);color:#0b0910}
+.brief .now{font-size:20px;line-height:1.35;font-weight:500;min-height:5.4em}
+.combo li{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.combo span{font-weight:400;color:var(--dim)}.combo{gap:10px}
+.gx{font-size:22px;font-weight:600;line-height:1.3}.gx span{display:block;color:var(--dim);font-size:18px}
+.bd{display:grid;gap:4px 16px}
+@media(max-width:900px){.brief>div:last-child{order:0}.same,.lay{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rows a{grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding:8px 0}.rows canvas{width:64px;grid-row:1/3}.rows .beat{grid-column:2}.brief .now{min-height:0}}

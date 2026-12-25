@@ -15,6 +15,20 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+
+## 25 Dec 2026, ~22:00 AEDT · move sets v1.0, all nine (DRAFT on paper)
+
+- He asked what a totally unique move set looks like. Draft answer: you master a fighter by learning the one thing they can't do. Each of the nine has a gift, a way it goes too far, a way to be beaten and a hand rhythm of their own.
+- Why the attacks feel the same: today nearly every fighter's direction + Space is one step in, one up, one low.
+- Files: games/fatal-frenzy/design/move-sets-v1.0/. Not in the toy. The build is on hold for the brief.
+
+---
+
+## 25 Dec 2026 ~21:55 AEDT · Toy build HELD (his call 21:50)
+- His words: "hold whatever you're currently doing with the Fatal Frnezyb uild so we can figure it out." The brief comes first, layer by layer.
+- Stopped at a clean point: toy link 0.2.40, Catalyst 0.2.36 (effects lock, guarded by tests/look.js). Nothing half built. Drafts shrink and lossRep stay OFF by default.
+- Loop check-in cancelled. Keys as built: games/fatal-frenzy/design/keys-in-toy-0.2.40.md.
+
 ## 25 Dec 2026, ~19:52 AEDT · toy 0.2.40 (toy link only): Normal holds its ground
 
 - Full feel test on 0.2.39: Normal bots botched too often, so an edge-guarder won 12 of 12. Now rarer. Flag for him: on Hard, mashing beats a timing player's script (7 of 12 v 0 of 12).
@@ -299,3 +313,14 @@ For the A·M·W OS / Zeitgeist Hub:
 - DRAFT for him: one line per fighter, a gift and too much of it; a rising abyss; moves in layers and a replay of the loss; one fighter all the way, then equal rounds for the rest.
 - No game code changed, nothing shipped. Waiting on his reactions.
 - Studio Book: PLAYLIST-STUDY.md v1.1.
+
+---
+
+## 25 Dec 2026 · the game brief started, layer 1
+- His ask: hold the build and work out the brief as a discussion, big picture first, then layer by layer. Deadline 1 Feb 2027: "Fatal Frenzy needs to be feeling 8/10".
+- Done: layer 1, the big picture, v0.1: https://claude.ai/artifact/RkHQsVcLAzejwPSqBnLshx. What is settled and what is draft: games/fatal-frenzy/brief/README.md.
+- No game code changed, nothing shipped. Layer 2 waits on his three calls in the brief.
+- Studio Book: one lesson in TRANSFER.md (measure what your maths pays for).
+
+For the A·M·W OS / Zeitgeist Hub:
+- Fatal Frenzy has a date: 1 February 2027, feeling 8/10 (his words, 25 Dec 2026). Not a public release date.
