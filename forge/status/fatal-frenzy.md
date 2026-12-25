@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~02:45 AEDT · Toy 0.2.46 (Catalyst + toy link)
+- Fault Line is the main menu (his pick 02:12). The fight is unchanged.
+
 ## 26 Dec 2026 ~02:35 AEDT · Toy 0.2.45 (Catalyst + toy link)
 - Drafts, off by default in Settings: a last-moment block steals frenzy; a held breath on the big moments (last hit, frenzy, floor gives way) with quiet after the last hit.
 
