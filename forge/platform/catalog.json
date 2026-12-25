@@ -788,6 +788,13 @@
           "size": 42445055,
           "sha256": "fbdd4f7dbba1ecbbbb8752e6fcc0282e068216676982f991a8f2c73ed609078d",
           "notes": "Act 1 demo v0.99.28: a real way out of the mine to Kindlewick"
+        },
+        {
+          "version": "0.99.29",
+          "path": "forge/platform/builds/scape/0.99.29/index.html",
+          "size": 42445065,
+          "sha256": "fd2c50e70d55776e2eac498d4e139c0472fba5fd71fd9f91f0b8a7ca19ec7c16",
+          "notes": "Act 1 demo v0.99.29: words right after the mine"
         }
       ],
       "release": "upcoming",
