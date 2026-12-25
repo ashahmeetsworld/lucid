@@ -1440,6 +1440,13 @@
           "size": 2692872,
           "sha256": "d98dfb62293f23c401489391685b156324d4c6763611a37e80c5798bd68eaf53",
           "notes": "Bots show their signatures: Hexer curses herself, Anchor rides the chain when you run"
+        },
+        {
+          "version": "0.2.70",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.70/index.html",
+          "size": 2692874,
+          "sha256": "95bbd850debfd0e6e19362308b34ec4ba6b52e0e5e37e7cf88bcfaef7d89718c",
+          "notes": "Fix: Easy way home now ships with all four pieces on; new check of every shipped default"
         }
       ]
     }
