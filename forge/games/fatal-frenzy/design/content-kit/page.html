@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fatal Frenzy title maker</title>
+<meta name="claude:search" content="A title maker for the pixel-art fighting game Fatal Frenzy. Type a title and it appears moving in one of two looks: Skyline, where the letters are lit city towers, or Fault Line, where the frame cracks and bright colour comes through. Choose the shape, colour and fighters, then save a picture or a short loop.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07060c;--ink:#f2e8d5;--dim:#b3abba;--red:#e0162b;--field:#1a1626}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 36px;align-items:start}
+h1{grid-column:1/-1;font-size:clamp(26px,3.4vw,38px);font-weight:900;font-stretch:115%;line-height:1.05;margin:0}
+#stage{position:sticky;top:12px;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);height:calc(100vh - 100px)}canvas{max-width:100%;max-height:100%;display:block}
+fieldset{border:0;margin:0 0 18px;padding:0}legend,label.t{display:block;font-weight:800;margin:0 0 6px;padding:0}.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--field);border:0;min-height:44px;padding:8px 14px;cursor:pointer}button:hover{background:#2b2440}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid #7cf7ff;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+input{width:100%;font:inherit;font-size:20px;font-weight:700;color:var(--ink);background:var(--field);border:0;padding:12px;min-height:48px;margin-bottom:18px}#kicker{font-size:16px}
+#save button{background:var(--red);color:#fff;font-size:18px;padding:12px 20px}#say{min-height:3em;margin:10px 0 0;color:var(--dim)}#say.bad{color:#ff9a86}
+[hidden]{display:none!important}@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#stage{position:static;height:62vh}}
+</style></head><body><main>
+<h1>Fatal Frenzy title maker</h1>
+<div id="stage"><canvas id="out" width="1080" height="1350" role="img" aria-label="Your title, moving"></canvas></div>
+<form id="f">
+<fieldset><legend>Start from a sample</legend><div class="row" id="samples"></div></fieldset>
+<label class="t" for="title">Title</label><input id="title" maxlength="60" autocomplete="off">
+<label class="t" for="kicker">Small line (optional)</label><input id="kicker" maxlength="40" autocomplete="off">
+<fieldset><legend>Look</legend><div class="row" id="style"></div></fieldset>
+<fieldset><legend>Shape</legend><div class="row" id="size"></div></fieldset>
+<fieldset id="cbox"><legend>Colour</legend><div class="row" id="colour"></div></fieldset>
+<fieldset><legend id="wl">Fighters</legend><div class="row" id="who"></div></fieldset>
+<div id="save" class="row"><button type="button" id="pic" disabled>Save picture</button><button type="button" id="vid" disabled>Save loop</button></div>
+<p id="say" role="status">Loading…</p>
+</form></main>
+<script>var ASSETS=@@ASSETS@@;</script>
+<script>@@KIT@@</script>
+<script>{
+const $=i=>document.getElementById(i),out=$('out'),ox=out.getContext('2d'),mid=document.createElement('canvas'),mx=mid.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SAMPLES=@@SAMPLES@@,LOOK={skyline:'Skyline',fault:'Fault Line',versus:'Match-up'},SIZE={post:'Post',story:'Story',wide:'Wide'},COL={red:'Red',blue:'Blue',violet:'Violet'},WHO={rush:'Rushdown',grap:'Grappler',ass:'Assassin',anch:'Anchor',boun:'Bouncer',ward:'Warden',hex:'Hexer',echo:'Echo'};
+let s={...SAMPLES[0]},sc=null,dl=null,rec=false,t0=0;const say=(m,b)=>{$('say').textContent=m;$('say').classList.toggle('bad',!!b);};
+const chips=(id,map,on,go)=>{for(const k in map){const b=document.createElement('button');b.type='button';b.textContent=map[k];b.dataset.k=k;b.onclick=()=>{if(!rec)go(k);};$(id).append(b);}};
+const limit=()=>s.style==='skyline'?4:2;
+function build(){for(const[id,v]of[['style',s.style],['size',s.size],['colour',s.colour]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k===v);for(const b of $('who').children)b.setAttribute('aria-pressed',s.who.includes(b.dataset.k));$('cbox').hidden=s.style==='versus';$('wl').textContent=s.style==='skyline'?'Fighters, up to four':s.style==='versus'?'Fighters, pick two':'Fighters, one for a reveal, two for a fight';
+ try{sc=Kit.scene({...s,style:s.style==='versus'?'fault':s.style,versus:s.style==='versus',who:s.who.slice()});say(sc.warn||(s.style==='versus'?'Fighter names are working names, so keep them out of anything public.':''));}catch(e){say(e.message,true);if(s.title.trim()&&!/two fighters/.test(e.message))return;sc=null;}
+ if(sc){out.width=sc.W*2;out.height=sc.H*2;mid.width=sc.W;mid.height=sc.H;paintAt(sc.still);}$('pic').disabled=$('vid').disabled=!sc||!dl;}
+function paintAt(ph){sc.draw(mx,ph);ox.imageSmoothingEnabled=false;ox.drawImage(mid,0,0,out.width,out.height);sc.finish(ox);}
+function set(o){s={...s,...o};if(s.style!=='skyline')s.who=s.who.slice(0,2);build();}
+const fill=()=>{$('title').value=s.title;$('kicker').value=s.kicker||'';};
+function loop(t){requestAnimationFrame(loop);if(sc&&!rec&&!calm&&t-t0>30){t0=t;paintAt(t/1000/sc.T%1);}}
+const name=x=>'fatal-frenzy-'+(s.title||'match-up').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+s.size+'.'+x;
+async function give(data,ext){try{await dl.save({filename:name(ext),data});say('Saved.');}catch(e){if(e.code==='declined')say('Not saved.');else say('That didn’t save here. Opening this page in a browser on a computer usually fixes it.',true);}}
+$('pic').onclick=()=>{paintAt(sc.still);out.toBlob(b=>give(b,'png'),'image/png');};
+$('vid').onclick=async()=>{const type=['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));if(!type)return say('This browser can’t record a loop. Save picture still works.',true);rec=true;$('pic').disabled=$('vid').disabled=true;const cur=sc,parts=[],r=new MediaRecorder(out.captureStream(30),{mimeType:type,videoBitsPerSecond:16e6}),end=new Promise(q=>r.onstop=q);r.ondataavailable=e=>e.data.size&&parts.push(e.data);
+ paintAt(0);r.start();const a=performance.now();await new Promise(q=>{const f=()=>{const k=(performance.now()-a)/1000/cur.T;if(k>=1)return q();paintAt(k);say('Recording, '+Math.ceil(cur.T*(1-k))+' seconds left');requestAnimationFrame(f);};f();});r.stop();await end;rec=false;$('pic').disabled=$('vid').disabled=false;await give(new Blob(parts,{type}),type.includes('mp4')?'mp4':'webm');};
+SAMPLES.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o.style==='versus'?'Match-up':o.title.charAt(0)+o.title.slice(1).toLowerCase();b.onclick=()=>{if(rec)return;s={...o};fill();build();};$('samples').append(b);});
+chips('style',LOOK,0,k=>{const o={style:k};if(k==='versus'){if(s.who.length<2)o.who=[...new Set([...s.who,'grap','ass'])].slice(0,2);if(s.style!=='versus'){o.title='VS';$('title').value='VS';}}set(o);});chips('size',SIZE,0,k=>set({size:k}));chips('colour',COL,0,k=>set({colour:k}));
+chips('who',WHO,0,k=>{let w=s.who.includes(k)?s.who.filter(q=>q!==k):[...s.who,k];while(w.length>limit())w.shift();set({who:w});});
+$('title').oninput=()=>{if(!rec)set({title:$('title').value});};$('kicker').oninput=()=>{if(!rec)set({kicker:$('kicker').value});};$('f').onsubmit=e=>e.preventDefault();
+const hot=window.claude&&window.claude.hot;hot?.snapshot?.(()=>({s}));
+const start=d=>{if(d&&d.s)s={...s,...d.s};fill();Kit.init(ASSETS).then(()=>{build();requestAnimationFrame(loop);},e=>say(e.message,true));};
+hot?.ready?hot.ready(start):start(hot?.data);
+(async()=>{dl=window.claude?.use?await claude.use('downloads'):null;$('pic').disabled=$('vid').disabled=!sc||!dl;if(!dl)$('save').hidden=true;})();
+}</script></body></html>

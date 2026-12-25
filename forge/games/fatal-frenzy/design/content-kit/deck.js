@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+/* Cuts the project deck's pieces into deck/. Run: node deck.js */
+const {open}=require('./make.js'),fs=require('fs'),path=require('path'),D=path.join(__dirname,'deck');
+const P=[['word-value','word',['VALUE']],['word-product','word',['PRODUCT']],['word-world','word',['WORLD']],['word-strategy','word',['STRATEGY',{seed:27}]],
+['skyline-world','towers',['WORLD',{colour:'red'}]],['skyline-world-crew','towers',['WORLD',{colour:'red',who:['ward','anch','rush','ass']}]],
+['seam-1','seam',[0]],['seam-2','seam',[1,{gap:13}]],['seam-flat','seam',[2,{flat:true,gap:8}]],['skyline-backdrop','backdrop',[]],['skyline-street','street',[]]];
+(async()=>{fs.mkdirSync(D,{recursive:true});const{b,p}=await open();for(const[n,f,a]of P){const r=await p.evaluate(([f,a])=>{const c=Kit.piece[f](...a),o=document.createElement('canvas');o.width=c.width*2;o.height=c.height*2;const x=o.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c,0,0,o.width,o.height);return[o.toDataURL('image/png'),o.width,o.height];},[f,a]);fs.writeFileSync(path.join(D,n+'.png'),Buffer.from(r[0].split(',')[1],'base64'));console.log(n+'.png',r[1]+'x'+r[2]);}
+const t=await p.evaluate(()=>({ink:'#07060c',cream:'#f2e8d5',red:'#e0162b',crackEdge:'#e8fbff',wordSplit:{red:Kit.HEAT.red.split,blue:Kit.HEAT.blue.split,violet:Kit.HEAT.violet.split},paint:Kit.PAL,towers:Kit.TOWER,sky:['#0c0830','#130d45','#1a1360','#241c80','#3029a0','#3b45c4','#3f6fdc','#49a4ea'],moon:['#8f8be6','#726dd0'],stone:['#17070d','#0b1024','#130b24'],quietWord:'#8d8794',fighters:Object.fromEntries(Object.entries(Kit.fighters).map(([k,v])=>[k,v.col]))}));fs.writeFileSync(path.join(D,'palette.json'),JSON.stringify(t,null,1));await b.close();})();

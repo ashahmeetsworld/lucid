@@ -1,0 +1,94 @@
+{
+ "ink": "#07060c",
+ "cream": "#f2e8d5",
+ "red": "#e0162b",
+ "crackEdge": "#e8fbff",
+ "wordSplit": {
+  "red": "#ffd05a",
+  "blue": "#7cf7ff",
+  "violet": "#ff8be8"
+ },
+ "paint": {
+  "blood": [
+   "#1a040b",
+   "#5c0716",
+   "#c10f24",
+   "#f0283c",
+   "#ff9a5a"
+  ],
+  "abyss": [
+   "#101050",
+   "#2b2ac8",
+   "#1fb6ff",
+   "#5dffb0",
+   "#f4fff0"
+  ],
+  "violet": [
+   "#160a3a",
+   "#4a1fa8",
+   "#9a4bff",
+   "#ff5ad0",
+   "#7a2fe0"
+  ],
+  "prism": [
+   "#1a0f5c",
+   "#3a2be0",
+   "#2ec8ff",
+   "#ff4fb8",
+   "#fffbe8"
+  ]
+ },
+ "towers": {
+  "red": {
+   "face": "#e0162b",
+   "side": "#5c0716",
+   "hi": "#ff8a6a",
+   "lit": "255,214,140",
+   "glow": "#ff7a3a"
+  },
+  "blue": {
+   "face": "#2a4be8",
+   "side": "#101c70",
+   "hi": "#8fe6ff",
+   "lit": "170,255,230",
+   "glow": "#2ee6ff"
+  },
+  "violet": {
+   "face": "#a03cf5",
+   "side": "#3a1078",
+   "hi": "#ffa0f0",
+   "lit": "255,200,250",
+   "glow": "#e05aff"
+  }
+ },
+ "sky": [
+  "#0c0830",
+  "#130d45",
+  "#1a1360",
+  "#241c80",
+  "#3029a0",
+  "#3b45c4",
+  "#3f6fdc",
+  "#49a4ea"
+ ],
+ "moon": [
+  "#8f8be6",
+  "#726dd0"
+ ],
+ "stone": [
+  "#17070d",
+  "#0b1024",
+  "#130b24"
+ ],
+ "quietWord": "#8d8794",
+ "fighters": {
+  "rush": "#b6ff3a",
+  "ass": "#3ae8ff",
+  "grap": "#ff2a4a",
+  "anch": "#2affc0",
+  "boun": "#ffc02a",
+  "ward": "#4a8aff",
+  "hex": "#b066ff",
+  "echo": "#ff3ad0"
+ }
+}
