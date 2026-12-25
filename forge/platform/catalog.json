@@ -550,6 +550,13 @@
           "size": 38926360,
           "sha256": "e8caafe7056db2b44356cffa55fbf1eda54a0d8ca07649e5a1d65227f37c6572",
           "notes": "Act 1 demo v0.93: the cliff village goats answer when you say hello"
+        },
+        {
+          "version": "0.94",
+          "path": "forge/platform/builds/scape/0.94/index.html",
+          "size": 38927022,
+          "sha256": "c84c524e3645c16cc36b670b113851fd24822d1b65525cc404316aa9f0923ff8",
+          "notes": "Act 1 demo v0.94"
         }
       ],
       "release": "upcoming",
