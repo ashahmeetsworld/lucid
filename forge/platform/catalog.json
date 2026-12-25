@@ -1307,6 +1307,13 @@
           "size": 2506460,
           "sha256": "1abd03dc6ef3cba631598997d959fe1cebb9f2eeb76fa9b1ff233eff963b42db",
           "notes": "Readability in the new arenas: camera clear of the health cards, lighter air behind fighters"
+        },
+        {
+          "version": "0.2.51",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.51/index.html",
+          "size": 2521873,
+          "sha256": "284d294d3669b97f8de0d8ce6b673805bba55261a8d235e319443e6a1e162898",
+          "notes": "Match intro: Fault Line VS for 1v1, match-up for 3 and 4"
         }
       ]
     }
