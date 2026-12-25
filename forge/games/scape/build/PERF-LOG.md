@@ -20,10 +20,29 @@ Per round: what we thought, what it really was, before/after, what changes next 
 - A step that looks slow in a profile may only be where earlier drawing is forced to finish. Turn it off and time the whole frame before promising a number.
 - Tools: demo/lag-src/perf-lib.js (counts canvas calls per frame, traced to the function; frame times).
 
-## Shared list of causes (owner)
-- [fixed, shipping] haven edge screen copies (root-cause thread)
-- [building] ground painted and lit in whole pieces (Act 1 thread)
-- [building] Catalyst's library page keeps running under the game (ranch thread)
-- [open] n18Night, rampSprite: per-sprite pixel reads every frame at night near haven 1 (townsfolk, cat, hero)
-- [open] 4,300 to 6,700 fillRect calls a frame outdoors; which modules draw them pixel by pixel
 3. v0.99.11 (lag fix 2b, lag thread). Thought (after root-cause thread's proof): our own pre-paint froze frames 136-229 ms per piece. Real: yes. Slicing alone (3 ms/frame) was WORSE on the worst frame (783 vs 250 ms): too slow to keep up, so the view still painted several pieces at once. What passed: slices + ring pre-empts background + finish one piece on the spot when it is about to scroll in. Stealth worst 250 -> 33 ms, hill 283 -> 50, 0 lag frames; pixel-identical (generator copies of the live painter + night light, touch-ups run unchanged). Lesson: a budgeted background job needs a deadline fallback, or it moves the spike instead of removing it; measure worst frame AND count.
+
+## Rounds by the root-cause thread, 25 Dec afternoon
+4. LAG FIX 4 (v0.99.9). Thought: the valley at night has too many lights. Real: ctx.filter on the main picture gives EVERY small rectangle its own full-screen layer, about 25 a frame in eps 5, 7 and 8. Ep 8 by the fire 28 -> 60 fps, ep 5 12 -> 33. The same walks in old builds show it was there in v0.49, long before anybody complained.
+5. LAG FIX K (v0.99.15). Thought: Kindlewick is slow because of its lamps. Real: the freezes were the companion looking for a way round. Each step asked all 186 people a story question ("are you here?") before looking at where they stood, tens of thousands of times in a frame: up to 0.4 s, 26 frames out of 420 in ep 16. Putting the position test first gives the same answer for almost nothing. The search is also spread over frames. Nine smaller ones went with it (see weldK.py).
+6. LAG FIX F (weldF.py). Thought: walking up to the haven was the ground slices. Real: seamFeatherBuild painted every piece round the window at once, 1 to 2.4 s. Its result never changes, so it is stored.
+Checked and fine: 11 dungeon rooms (60 fps on this box), outdoor fights (4 to 11 ms a frame), 25 minutes of play squeezed together (heap 26 -> 28 MB, no slower), saving, and the main loop, which does stop behind a dungeon.
+
+## Rules added by rounds 4 to 6
+- ctx.filter on the main picture is banned. Work the colour out instead, or bake the sprite.
+- In any test that runs per person or per object, put the cheap position check first and the story question last.
+- Never loop over WL_OBJ (30,753 things) per frame. Use WL_BUCK, or a kept list.
+- "First time you see X" work is a freeze waiting to happen. If the answer never changes, store it; if it does, slice it.
+- Averages hide freezes. perf-spikes.js walks from each jump and names the function behind every slow frame. It found in 20 minutes what the averages had missed all day.
+- Time the same walk in old builds before blaming the newest one.
+
+## Tools (demo/lag-src)
+perf-spikes.js (who froze), perf-census.js (cost per frame per jump), perf-same-picture.js + .py (did it change the look), lagrec.js (F9 list of slow moments on the real PC).
+
+## Shared list of causes (owner)
+- [live v0.99.8] haven edge screen copies (root cause) · [live v0.99.9] filters on the main picture (root cause)
+- [live v0.99.11] ground painted in whole pieces (Act 1) · [live v0.99.12] characters lit every frame at night (valley) · Kindlewick ground (ranch)
+- [live v0.99.15] companion search, crowd checks, Kindlewick lists (root cause) · harbour ground (ranch)
+- [tested, to ship] window edges painted on first look (root cause)
+- [open] dream and bad-land colour grade copies the picture to a second graphics surface every frame (ScapeGrade.apply): heavy here without a graphics card, should be cheap with one. Ask the F9 list first.
+- [open] entering the cliffs clears every lit ground piece at once (step39, WL_CC.clear)
