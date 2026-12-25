@@ -37,7 +37,7 @@ KB.bell = {
     if (!s.dark) for (const q of spirits) if (q.kind === 'masks' && q.state !== 'attack') { const ex = q.x - s.x, ey = q.y - s.y, e = hyp(ex, ey) || 1; if (e < 38) moveSpirit(q, ex / e * 50 * dt, ey / e * 50 * dt); }   // they keep off its light
     if (s.dark) for (const q of spirits) if (q.kind === 'masks' && q.state === 'notice') q.hop = Math.max(q.hop, .7);   // when its flame is out the shadows hold their breath: the only thing to hear is the clapper
     K.cam = s.dark ? [BOY.x, BOY.y - 12] : [BOY.x * .55 + s.x * .45, Math.max(BOY.y - VH / 2 + 34, (BOY.y + s.y) / 2 - 46)]; K.camK = 4;
-    if (half && !s.call1) { s.call1 = 1; bellMasks(2); } if (s.steps < s.start * .22 && !s.call2) { s.call2 = 1; bellMasks(2); }
+    if (half && !s.call1) { s.call1 = 1; bellMasks(1); } if (s.steps < s.start * .22 && !s.call2) { s.call2 = 1; bellMasks(1); }
     switch (s.m) {
       case 'idle': { const w = d > 66 ? 1 : d < 40 ? -.6 : 0, k = 30 * dt * w, nx = s.x + dx / d * k, ny = s.y + dy / d * k * .8; if (bellFree(nx, ny)) { s.x = nx; s.y = ny; } else if (bellFree(nx, s.y)) s.x = nx; else if (bellFree(s.x, ny)) s.y = ny; s.face = dx > 0 ? 1 : -1; s.z = 3 + Math.sin(anim * 2.2) * 2;
         s.hug = d < 30 ? (s.hug || 0) + dt : 0; if (s.hug > 1.1) { s.hug = 0; bellMode(s, 'swingtell', .6); d3Snd('tink', s.x, s.y); later(.15, () => d3Snd('tink', s.x, s.y)); break; }
