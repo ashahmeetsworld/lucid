@@ -41,10 +41,9 @@ def half(f, right=False):                                                # one b
         for x in range(c, 30): s.p[x, yy] = T
     s.outline('#1d1a33')
     for yy in range(38): s.p[c, yy] = T
-    for yy in range(y + 1, y + 30):                                      # the cut edge: raw, warm, thread hanging off it
+    for yy in range(y + 1, y + 30):                                      # the cut edge: warm light, coming loose in threads
         if s.on(c - 1, yy): s.px(c - 1, yy, WA if (yy + b) % 3 else WAL); s.px(c - 2, yy, WAD)
     s.rect(c - 9, y + 5, 5, 5, '#1d1a33'); s.rect(c - 8, y + 6, 3, 3, '#f4f0ff'); s.rect(c - 6, y + 7, 1, 2, '#1d1a33')
-    m = 5 if t else 2; s.rect(c - 8, y + 12, 7, m, '#1d1a33'); [s.rect(c - 8 + i * 3, y + 12, 2, 2, '#f4f0ff') for i in range(2 if not t else 3)]
     if t: s.curve([(c - 11, y + 18), (c - 17, y + 14), (c - 20, y + 9)], '#a8a4cc', 3); hand(s, c - 24, y + 3, '#f4f0ff', '#a8a4cc')
     else: s.curve([(c - 11, y + 17), (c - 15, y + 20), (c - 15, y + 24)], '#6f6a9c', 2); hand(s, c - 18, y + 24, '#a8a4cc', '#4a4570', False)
     for i in range(4): s.curve([(c, y + 6 + i * 6), (c + 2 + (i + b) % 2, y + 8 + i * 6), (c + 1, y + 11 + i * 6)], WAD)
