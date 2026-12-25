@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~02:55 AEDT · Toy 0.2.47 (Catalyst + toy link)
+- Skyline menu added, with a small button by the gear to switch looks. Fault Line stays the default; the third look comes next.
+
 ## 26 Dec 2026 ~02:45 AEDT · Toy 0.2.46 (Catalyst + toy link)
 - Fault Line is the main menu (his pick 02:12). The fight is unchanged.
 

@@ -8,7 +8,7 @@ const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+' 
  const hits=()=>p.evaluate(()=>FF.hits());
  const mid=P=>{const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]);return[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];};
  const M=()=>p.evaluate(()=>FF.menu());const scr=()=>p.evaluate(()=>FF.screen);
- let H=await hits();ok('title registers 4 targets (3 bands + gear)',H.length===4,{n:H.length});
+ let H=await hits();ok('title registers 5 targets (3 bands + gear + menu look)',H.length===5,{n:H.length});
  let c=mid(H[1]);await p.mouse.move(c[0],c[1]);await W();let m=await M();ok('hover CAMPAIGN highlights it',m.menuI===1,m);
  c=mid(H[2]);await p.mouse.move(c[0],c[1]);await W();m=await M();ok('hover TUTORIAL highlights it',m.menuI===2,m);
  c=mid(H[3]);await p.mouse.click(c[0],c[1]);await W();ok('click the gear opens settings',await scr()==='settings',{});
