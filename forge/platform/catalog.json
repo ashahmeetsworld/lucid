@@ -1013,6 +1013,13 @@
           "size": 1183382,
           "sha256": "ad530da66e535b47d7223723028a0d2cf97d68c43d32417fe0603c97b68b7e55",
           "notes": "Hit weight per fighter: heavies from heavy fighters shake harder and longer, swift fighters crisp. Look only."
+        },
+        {
+          "version": "0.2.23",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.23/index.html",
+          "size": 1184146,
+          "sha256": "002f9ac68ce5ae233a14f0135408fc152fafd1f9ac478ae0c1b01277e9f8fbc7",
+          "notes": "DRAFT: Easy and Normal bots ease off when clearly winning (Settings switch, on). Hard never eases."
         }
       ]
     }
