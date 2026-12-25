@@ -1433,6 +1433,13 @@
           "size": 2692041,
           "sha256": "62a5d5397c93e266697810eee50c24c640bc056f6a2732ef0379e751fb11350e",
           "notes": "Rushdown and Assassin up Space no longer the same move (jumping knee; rising needle)"
+        },
+        {
+          "version": "0.2.69",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.69/index.html",
+          "size": 2692872,
+          "sha256": "d98dfb62293f23c401489391685b156324d4c6763611a37e80c5798bd68eaf53",
+          "notes": "Bots show their signatures: Hexer curses herself, Anchor rides the chain when you run"
         }
       ]
     }
