@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~06:10 AEDT · Toy 0.2.71 (Catalyst + toy link)
+- The step from Easy to Normal, measured (qa/normal-0.2.70/report.md). In the hall it's only a cliff for a first-timer (wins 75% on Easy, 16% on Normal); a careful player still wins 30 of 32 on Normal. In the main arenas the scripts walk into gaps and off broken floors that a person would see, so those numbers say more about the scripts than the game.
+- Draft, off: a gentler Normal (Settings row 7 > ALL THREE ON). Normal bots see a bit slower, block and punish less, let a string go after 3 hits, and botch their way home a little more; the person gets Easy's "hit-stun lets go past the edge". A first-timer wins 41% (halfway between Normal and Easy), fights just as busy. Normal itself is unchanged.
+
 ## 26 Dec 2026 ~06:02 AEDT · Toy 0.2.70 (Catalyst + toy link)
 - Fix (our mistake): Easy "way home" shipped in 0.2.67 to 0.2.69 with three of its four pieces on. The piece left off, "hit-stun lets go past the edge", does most of the work, so in those builds a first-timer did no better than before (18 of 64). Our tests had set the switch by hand and never saw the default. Now all four are on: 42 of 64 in the hall, measured on the shipped file with nothing set by hand.
 - New check, tests/defaults.js: opens the shipped file with nothing saved and compares every Settings default with what the notes say is on (move sets on, way home on, every draft off, no drawings on Catalyst). It fails on 0.2.69, as it should.
