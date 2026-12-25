@@ -811,3 +811,10 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Checked: every mine and smell room opened in the built game; won with real keys by a test player; a second feel test passed the mine from stills with the sound off. NOT checked: by ear, or by a person.
 - Shared lessons: `studio/DUNGEON-ROOMS.md`.
 - WAITING for Ashah's Act 1 notes and Saturday's review: new mine rooms, longer bosses, the shadow boss, the shared last blow.
+
+## 25 Dec 2026, 7:35pm AEDT · Act 2 dungeons: entrance and first room of all three, as a separate draft (v0.2)
+- Page (private to Ashah, NOT in the game): https://claude.ai/artifact/58da9CNKPvehas1V2AqF8u. Source: `games/scape/dungeon/act2/`.
+- Ashah on Taste, 7:18pm: entrance potential 10, execution 8; overall so far "potential is high execution is meidum"; loves the monster designs. Notes on the inside to come, so Taste is unchanged.
+- Reviewer, finish / potential, before the last fixes: Touch entrance 6.5 / 8.5, room 5 / 9; Thinking entrance 5 / 7.5, room 4 / 7. Main faults fixed after, not re-scored.
+- Checked: each plays start to finish with real keys, no page errors. NOT checked: sound by ear, a person's hands, the hosted page.
+- Open: hustler's hold, aged Act 2 looks, no pictures for Touch or Thinking, shopfront mouth or roller door.

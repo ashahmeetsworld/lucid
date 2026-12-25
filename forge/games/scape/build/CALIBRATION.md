@@ -2,6 +2,15 @@
 
 **LASTING TREASURES (Ashah, A·M·W OS, 25 Dec 2026, project-wide; full text in the shared store on forge, use beside the cult classic standard):** nothing that is only good enough; elegance and essence; nothing we do not need to be doing; nothing missed that we should be. Tonight: a change that does not earn its place does not ship.
 
+**TASTE DUNGEON, ENTRANCE (Act 2 draft), NOW THE BAR FOR EVERY ACT 2 DUNGEON (Ashah, after playing it, 25 Dec 2026 7:18pm AEDT): potential 10 / execution 8. "the etnrance to the dungeon is so peak i love it fr...like hard to fautl entirely".** Of the whole draft so far: "potential is high execution is meidum", and "i love the monster deisgns". Reviewer had the entrance at 9 / 7, so 1 low on both. Ashah has only played a little of the inside; notes to come.
+What made it land (our read, not Ashah's words):
+- It is Ashah's own picture made walkable: the open-mouth shopfront was kept as drawn, not tidied into a safer door.
+- One big strange thing at the end of a quiet dark street, seen from far off, and you walk towards it.
+- The street's own signs are the light, so light has a reason and leads you in.
+- Dread through shadow and flicker, never flesh.
+- One thing to do, understood without words.
+To reach it elsewhere: one unforgettable thing per entrance, one light with a reason, one action, and nothing else competing.
+
 **CLIFF COUNTRY, eps 9-13, NOW A BENCHMARK beside the ranch and Kindlewick (Ashah, having played all of it, 25 Dec 2026 5:27pm AEDT): "ALL of cliff country is like potential 10 and finish like 8-9/10!"** Reviewer's last scores, finish / potential: ep 9 7.5 / 9, ep 10 8.5 / 10, ep 11 7.5 / 10, ep 12 8 / 9.5, ep 13 7 / 9 (last fixes never re-scored). So the reviewer was about 1 low on finish and 0.5 low on potential, most of all on eps 9 and 13. Played beats stills: weight how a place feels to walk through.
 What other places can copy (our read, not Ashah's words):
 - One huge thing per place, seen by a small figure: the drop, the great stair, the sea of cloud, the sealed mine. The rest stays calm round it.

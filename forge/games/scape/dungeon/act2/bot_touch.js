@@ -1,5 +1,5 @@
 // plays Touch with real keys, following only what's on screen. node bot_touch.js page.html style out-prefix   (good | nobond | still | mash)
-const {chromium} = require('playwright'); (async () => { const [F, ST, O] = process.argv.slice(2), b = await chromium.launch(), p = await b.newPage({viewport: {width: 1280, height: 760}}); const er = []; p.on('pageerror', e => er.push(e.message.slice(0, 200)));
+const {chromium} = require('playwright'); (async () => { const [F, ST, O] = process.argv.slice(2), b = await chromium.launch(), p = await b.newPage({viewport: {width: 1280, height: 720}, deviceScaleFactor: +(process.env.DSF || 1)}); const er = []; p.on('pageerror', e => er.push(e.message.slice(0, 200)));
   await p.route(/fonts\./, r => r.abort()); await p.goto('file://' + F); await p.waitForFunction(() => typeof kStart === 'function' && !!D3.room); const T0 = Date.now(), held = new Set(), log = [];
   const hold = async (k, on) => { if (on && !held.has(k)) { held.add(k); await p.keyboard.down(k); } else if (!on && held.has(k)) { held.delete(k); await p.keyboard.up(k); } };
   const go = async (dx, dy, m = 4) => { await hold('ArrowRight', dx > m); await hold('ArrowLeft', dx < -m); await hold('ArrowDown', dy > m); await hold('ArrowUp', dy < -m); };
