@@ -29,6 +29,12 @@
      "The three menu looks, all playable",
      "Marks save",
      "https://claude.ai/artifact/4DwLyKDxMh9L6GGGkHQFBV"
+    ],
+    [
+     "wait",
+     "The style kit: make a post, story or loop",
+     "New",
+     "https://claude.ai/artifact/R4Gc2srmnQ5HjwDP2aGMGa"
     ]
    ]
   },
@@ -45,6 +51,11 @@
      "doing",
      "Menu switch button: Skyline is in, the in-between look is next",
      "0.2.47"
+    ],
+    [
+     "doing",
+     "Match setup: fighters in Fault Line, then arena in Skyline, pick the bots too",
+     "You"
     ],
     [
      "done",
@@ -92,9 +103,9 @@
      "You"
     ],
     [
-     "todo",
+     "done",
      "Skyline and Fault Line as a style kit for posts, clips and the deck",
-     "After 10 am"
+     "Style kit"
     ],
     [
      "todo",
