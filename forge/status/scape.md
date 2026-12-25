@@ -897,3 +897,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 26 Dec 2026 · Scape · Taste monsters redrawn, Sight and Taste scaled up (drawing only, nothing in the game changed)
 - Ashah, 12:43am AEDT: Smell, Ego and Memory are the best so far, Hearing just after, Sight is as it should be, Taste needs to come up.
 - `games/scape/art/enemies/sheet-r1/`: monster-sheet-3x3-v0.4.png and taste-redrawn-v0.4.png. Scores and verdicts are in `art/enemies/SOURCE.md` v1.8. Ashah hasn't judged this round.
+
+## 26 Dec 2026 · Scape · Taste: one look for the whole dungeon, a first test (drawing only, nothing in the game changed)
+- Ashah, 12:57am AEDT: Taste falls flat on cohesion; Act 2 is where cosmic horror comes in, Act 1 leans spirits; "jungian a ltitle bit, maybe slightly lovecrafitan", surreal and dreamy.
+- DRAFT: the lit thing is a lure, its far-too-big shadow is the monster. `games/scape/art/enemies/sheet-r1/taste-shadow-v0.2.png`. Ashah hasn't judged it. Verdicts: `art/enemies/SOURCE.md` v2.0.

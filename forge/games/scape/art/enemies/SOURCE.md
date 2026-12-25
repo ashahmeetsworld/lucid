@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v1.9, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.0, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -25,6 +25,9 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Smell may be built first (his lean, 23 Dec: "its already a 9").
 
 ## His verdicts (newest first)
+- TASTE LOOK TEST (26 Dec, sheet-r1/taste-shadow-v0.2.png, drawing only, Ashah hasn't judged it). DRAFT idea: the lit thing is a harmless lure, its far-too-big shadow is the monster. One material for all four: black water with ripples, slow lights far down, a ring of light round nothing for an eye. OPEN (Ashah's): whether the four shadows are one thing. Reviewer finish / potential on v0.1, before one fix round, not scored again: sweet 6.5/9, cat 5.5/8.5, machine 7/8.5, dealer 7/8.5; reads as one family, finish not yet at the Smell/Ego bar.
+- 26 Dec 2026, 12:57am AEDT, all of Taste (Ashah): "all of the taste is cool but needs work.....i really dont know where these need to go to feel more cohesive...thats where it falls flat...i think stlyistically the deisgn qality is much lower thant he others....theres some decent dieas but i feel like the setting is a little mroe where the comsic horror vbes come in while act 1 is where it leans mostly spriits." Then: "its gotta feel jungian a ltitle bit, maybe slightly lovecrafitan, but with that surreal, dreamy, spirt vibes with it too."
+- 26 Dec 2026, 12:55am AEDT, pins on taste-redrawn-v0.4: cat "these ar ecool just need work"; lurker "cool i like it needs work tho"; dealer's open coat "cool needs work".
 - 26 Dec 2026, 12:54am AEDT, Taste's vending machine, open frame (taste-redrawn-v0.4, pinned on the eyes inside): "cool idea needs work but its cool af". Keep the idea, lift the drawing.
 - 26 Dec 2026, 12:54am AEDT: "we dont need the boy as a monster sprite". The boy is off the 3x3 sheet from v0.5; don't put him back on monster sheets.
 - TASTE ROUND (26 Dec, sheet-r1 v0.4, drawing only, Ashah hasn't judged it): DRAFT rule "everything here offers you something; the light is the lure". Lurker = a sweet over a puddle that is a hand; cat = the neon was keeping the cat in; vending machine = the front is a door; dealer unchanged at rest, opens his coat (NOT an enemy). Reviewer finish / potential on v0.3, before one fix round, not scored again: lurker 7/9, cat 6.5/9, vending machine 7/9, dealer 6.5/8. The dealer's hat, black face and yellow eyes recall a known game character: flagged to Ashah, not changed. Sight and Taste are zoomed in on the 3x3 sheet, the boy with them.
