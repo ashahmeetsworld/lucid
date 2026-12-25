@@ -5,6 +5,11 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 25 Dec 2026, 11:58pm AEDT · Scape · one 3x3 sheet of every monster, Smell redrawn (drawing only, nothing in the game changed)
+- Ashah commented on each monster; the ones without a comment came off. What's left is on one landscape sheet, nine dungeons, with Touch, Thinking and Awareness blank.
+- New drawings: all of Smell, three in Ego, the Memory boss and heat figures, Taste's cat and a vending machine in place of the shopfront. NOT APPROVED: Ashah hasn't seen them yet.
+- Source: games/scape/art/enemies/sheet-r1/ (decisions in ../SOURCE.md v1.6).
+
 ## 25 Dec 2026, 11:30pm AEDT · Scape · Ego and Memory monster mock-ups, all three acts lined up (drawing only, nothing in the game changed)
 - Three directions each for dungeon 7 and dungeon 8, in the game's own view and pixel style, plus one line-up of the family. NOT APPROVED: Ashah hasn't picked.
 - Monster master sheet is now v0.9 and covers dungeons 1 to 8.
