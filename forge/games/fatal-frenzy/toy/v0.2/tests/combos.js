@@ -52,7 +52,7 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  await setup(solo,'S.F[1].x=600;S.F[0].x=-900;S.F[0].y=100;S.F[0].vy=4;S.F[0].ground=false;S.F[0].jumps=2;S.F[0].plat=-1;');
  await p.keyboard.down('ArrowRight');await p.keyboard.down('ArrowUp');await p.waitForTimeout(30);await tap('KeyQ');await frames(25);await p.keyboard.up('ArrowUp');m=await M();
  await frames(40);await p.keyboard.up('ArrowRight');a=await F(0);
- ok('↑ + Q = rising strike: recovers from below the stage',m.mvs[0]==='uspec'&&m.minY0<-60,{mvs:m.mvs,rise:Math.round(m.minY0)});
+ ok('↑ + Q = rising strike: recovers from below the stage (0.2.15: or mantles onto the lip)',m.mvs[0]==='uspec'&&(m.minY0<-60||(a.y<=0&&Math.abs(a.x)<=800)),{mvs:m.mvs,rise:Math.round(m.minY0),x:Math.round(a.x),y:Math.round(a.y)});
  // A down special wave
  await setup(solo,'S.F[1].x=S.F[0].x+300;S.F[0].face=1');await p.keyboard.down('ArrowDown');await tap('KeyQ');await p.keyboard.up('ArrowDown');await frames(70);t=await F(1);m=await M();
  ok('↓ + Q (grey A) = ground wave, 6 damage',m.mvs[0]==='dspecA'&&Math.abs(t.hp-94)<0.01,{mvs:m.mvs,hp:t.hp});
