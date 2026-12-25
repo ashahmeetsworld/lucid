@@ -4,7 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
-## 25 Dec 2026, ~19:05 AEDT · toy 0.2.29 (toy link only): the explosiveness comes back
+## 25 Dec 2026, ~19:00 AEDT · toy 0.2.30 (toy link only): the Easy bot fights
+
+- Easy now moves and swings from the start and builds over the match, but lets strings go after two hits. The faster 1v1 frenzy draft starts off: it let mashers beat Hard.
+
+---
+
+## 25 Dec 2026, ~18:47 AEDT · toy 0.2.29 (toy link only): the explosiveness comes back
 
 - His 18:37 play notes (Echo best, rocket rider out, spectacle lost, animation, controls, combos, Easy bot boring). Shipping rule changed: Catalyst only gets monumental builds now.
 - Found why the effects felt smaller: the 0.2.13 rules cut launches, heat and number size. 0.2.29 brings them back without changing the rules, and keeps fighters readable by drawing them on top of the burst for a beat.
