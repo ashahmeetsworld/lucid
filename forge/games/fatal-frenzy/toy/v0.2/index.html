@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.31';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.32';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -232,7 +232,7 @@ const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
-const TUNE={arc:1,hold:1,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
+const TUNE={flub:1,arc:1,hold:1,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
 const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
@@ -747,7 +747,11 @@ function botThink(S,f){
   b.t=P.react-1+((rnd(S)*3)|0);
   let hold=0,tap=0;
   const off=f.x<MAIN.x0+12||f.x>MAIN.x1-12;
+  if(f.ground)b.flub=null;
   if(!f.ground&&(off||f.y>0)&&f.st!=='stun'){
+    /* v0.2.32 an Easy bot sometimes botches its way home (4 in 10 falls), a Normal one now and then (1 in 8): knock-offs land, and a fight goes somewhere */
+    if(TUNE.flub&&b.flub==null)b.flub=rnd(S)<(f.level==='easy'?0.4:f.level==='normal'?0.12:0);
+    if(b.flub){const h=f.x<0?B.R:B.L;b.hold=h;b.t=Math.min(b.t,6);return (f.vy>2&&f.jumps<maxJ(f)&&f.y<-40)?h|B.JUMP:h;}
     // v0.2.14 every fighter recovers the same smart way: below the lip, drift out to the side first; use every jump, then the up special; fliers and gliders hold jump
     const under=f.y>-10&&Math.abs(f.x)<MAIN.x1+DIM[f.kind].w/2+6,mj=maxJ(f);
     hold=under?(f.x<0?B.L:B.R):(f.x<0?B.R:B.L);

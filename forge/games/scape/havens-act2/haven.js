@@ -46,7 +46,14 @@ function folkDraw(f) { const im = IMG[S.id + '-folk']; if (!im) return; let c, f
 const UMB = {}; function umb(c) { if (UMB[c]) return UMB[c]; const k = document.createElement('canvas'); k.width = 32; k.height = 20; const q = k.getContext('2d'); q.drawImage(IMG.umbrella, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = c; q.fillRect(0, 0, 32, 20); q.globalCompositeOperation = 'destination-in'; q.drawImage(IMG.umbrella, 0, 0); k.src = c; UMB[c] = k; return k; }
 
 // ---- moving
-function step(o, nx, ny) { if (free(nx, ny)) { o.x = nx; o.y = ny; return 1; } if (free(nx, o.y)) { o.x = nx; return 1; } if (free(o.x, ny)) { o.y = ny; return 1; } return 0; }
+function step(o, nx, ny) { if (free(nx, ny)) { o.x = nx; o.y = ny; return 1; } if (free(nx, o.y)) { o.x = nx; return 1; } if (free(o.x, ny)) { o.y = ny; return 1; }
+  // caught on a corner: slip round it
+  const dx = nx - o.x, dy = ny - o.y, v = Math.min(1, Math.hypot(dx, dy));
+  for (let d = 2; d <= 8; d += 2) for (const s of [1, -1]) {
+    if (Math.abs(dx) >= Math.abs(dy) ? free(nx, o.y + s * d) && free(o.x, o.y + s * v) : false) { o.y += s * v; return 1; }
+    if (Math.abs(dy) > Math.abs(dx) && free(o.x + s * d, ny) && free(o.x + s * v, o.y)) { o.x += s * v; return 1; }
+  }
+  return 0; }
 const d8 = (dx, dy) => { const a = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)); return {0: 3, 1: 5, 2: 0, 3: 4, 4: 2, '-4': 2, '-3': 6, '-2': 1, '-1': 7}[a] ?? 0; };
 function update(dt) {
   anim += dt; mode.t += dt; if (going) { fade = Math.min(1, fade + dt * 3.4); if (fade >= 1) { const [id, a, then] = going; going = 'wait'; Promise.resolve(id && enter(id, a)).then(() => { going = null; then && then(); }); } if (going === 'wait') return; } else if (fade > 0) fade = Math.max(0, fade - dt * 2.6);
@@ -60,7 +67,9 @@ function update(dt) {
     if (d < 2) { f.n = (f.n + 1) % f.path.length; f.wait = f.rest ?? 1.2; f.d = f.h; continue; } const v = Math.min(d, f.v * dt); f.x += dx / d * v; f.y += dy / d * v; f.mv = true; }
   window.HAVEN_FX[P.fx || S.id]?.step?.(api, dt);
   const [tx, ty] = camT(), e = look ? look.e ?? 1 : Math.min(1, dt * 4.2); if (look) { look.t += dt; if (look.t > look.d) { look = null; } } cam.x += (tx - cam.x) * e; cam.y += (ty - cam.y) * e; }
-function camT() { let x = hero.x, y = hero.y - 14; const hx = P.w <= W ? (P.w - W) / 2 : clamp(x - W / 2, 0, P.w - W), hy = P.h <= H ? (P.h - H) / 2 : clamp(y - H / 2, 0, P.h - H); if (P.cam && !look) { const c = P.cam(hero, W, H, hx, hy); return c; }
+// where a place asks for it, the view leans ahead: [y0, y1, how much of the screen]
+function lead(x, y) { let v = 0; for (const [a, b, k, x0, x1] of P.lead || []) if ((x0 === undefined || x > x0 && x < x1)) v = Math.max(v, k * clamp(Math.min(y - a, b - y) / 60, 0, 1)); return v; }
+function camT() { let x = hero.x, y = hero.y - 14; const hx = P.w <= W ? (P.w - W) / 2 : clamp(x - W / 2, 0, P.w - W), hy = P.h <= H ? (P.h - H) / 2 : clamp(y - H / 2 - lead(hero.x, hero.y) * H, 0, P.h - H); 
   if (look) { const k = clamp(look.t / look.d, 0, 1), s = k * k * (3 - 2 * k), a = look.from, b = look.to || [hx, hy]; return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s]; } return [hx, hy]; }
 
 // ---- drawing
