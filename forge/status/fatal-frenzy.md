@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~20:25 AEDT · toy 0.2.39 (toy link only): smooth on 120/144 Hz screens
+
+- Fighters are drawn between ticks, so motion glides on fast screens (frozen frames while walking at 144 Hz: 59% to 0). Catalyst shows 0.2.36 (checked in his Chrome).
+
+---
+
 ## 25 Dec 2026, ~20:10 AEDT · toy 0.2.38 (toy link only): draft, how you lost
 
 - New draft switch, off by default: the results screen shows one picture of your last chance to get home and one thing to try. Waits on his call.

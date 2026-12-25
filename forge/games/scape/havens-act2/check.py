@@ -5,6 +5,7 @@ for n in sys.argv[1:]:
     seen = np.zeros_like(w); q = deque([(m['start'][0] // 4, m['start'][1] // 4)]); 
     if not ok[q[0][1], q[0][0]]: print(n, 'START BLOCKED')
     seen[q[0][1], q[0][0]] = 1
+    for a in m.get('acts_from', []): q.append((a[0] // 4, a[1] // 4)); seen[a[1] // 4, a[0] // 4] = 1
     while q:
         x, y = q.popleft()
         for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):

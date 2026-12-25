@@ -159,3 +159,9 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - Hall, office, curio shop and bar have no open door in the new story; the last three were left as they are. Kindlewick's pub, records, bakery and guard room do open and are still the old look: waiting for Ashah's word.
 - weld.py now puts the rooms in by default (ROOMS=0 leaves them out). Strip pair: valley-strip-pair/before-v0.99.36.html and v0.99.36.html.
 - WALK-PAST CHECK, all of Act 1 (v0.99.35): from every story jump, stood at the next two story spots with the step undone and read the goal, then read the step code for eps 9-13. Eps 10-13: nothing to fix. Eps 14-21: goals still tell you where to go (goal lines only, not walked). Sent on: ep 4 crack (outside the gate nothing leads back; the house isn't placed) to valley; ep 1 dusk walk home to ranch.
+
+## 25 Dec 2026, 7:44pm AEDT · v0.99.40 LIVE · the road to Kindlewick (forgotten, free, lived in)
+- Ashah's note at 6:58pm and go at 7:02pm. Pillars and arch, fallen rail bridge in the lake, long grass moving in the wind, wild flowers, cloud under the cliff, clouds and sun in the water, cottage with garden, smoke and washing. Stand still on the hillside and the view opens. Light runs from hour 16 to 19.65.
+- Reviewer (stills, beside the pins and cliff country): potential 8.5, finish 6.5; old walk 5 / 6. Main fixes made after it, not re-scored. DRAFT for Ashah.
+- Played from the jump and (one build earlier) the real end of the mine; save and reload; old save; 66 jumps, no errors. Test machine without a graphics card: about 30 ms a frame on the hillside (22 before).
+- Finish round open: cloud reflections, river banks above the falls, garden at dusk, terrace tint.
