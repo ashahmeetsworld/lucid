@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.47';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.48';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -2208,39 +2208,42 @@ function skyline(x,o){const t=M.t,fit=Math.min(1,W/800),X=v=>W<800?v*fit:W-800+v
 
 
 /* ================= Between them: the splits of Fault line are the glowing streets, and the words are the blocks standing on them. The chosen street breaks its own block in two ================= */
-const glowC={};function glowRow(i){if(glowC[i])return glowC[i];const R=row(i,true),m=mk(R.w,R.h);m.x.drawImage(R.c,0,0);m.x.globalCompositeOperation='source-in';m.x.fillStyle=['#ffe9a0','#c8fbff','#ffc4f2'][i];m.x.fillRect(0,0,R.w,R.h);return glowC[i]={...R,c:m.c};}
+const SEAM=['#3a2be0','#5a4bff','#2ec8ff','#ff4fb8','#fffbe8'],HOT=['#ff4fb8','#2ec8ff','#fffbe8','#ffd36b','#fffbe8'];let cutC=null;/* a word filled with live paint, for the light inside its break */
 function cityFault(x,o){const t=M.t,sl=62,fit=Math.min(1,W/800),X=v=>W<800?v*fit:W-800+v,vp=400*fit,cam=M.h[1]*8+M.h[2]*16,HIT=[],bands=[],SK=sl/W;
-  x.drawImage(paint({t:t*.8,pal:PAL.prism,sc:3.2,st:.3,an:-.08,ink:.12,seed:4}),0,0,W,H);
-  const top=84,av=H-6-top,wt=M.h.map(v=>.25+v*.3),tot=wt[0]+wt[1]+wt[2];let y=top;for(let i=0;i<3;i++){const h=av*wt[i]/tot;bands.push([y,y+h]);y+=h;}
+  x.drawImage(paint({t:t*.8,pal:SEAM,sc:3.2,st:.3,an:-.08,ink:.05,seed:4}),0,0,W,H);
+  const top=84,av=H-20-top,wt=M.h.map(v=>.25+v*.3),tot=wt[0]+wt[1]+wt[2];let y=top;for(let i=0;i<3;i++){const h=av*wt[i]/tot;bands.push([y,y+h]);y+=h;}
   const edge=(k,yy,amp)=>jag(40+k,30,amp).map(p=>[p[0]*W,yy+sl*(1-p[0])-sl*.62+p[1]]),breathe=1+Math.sin(t*1.6)*.25;
   const g=k=>{const a=k>0?M.h[k-1]:0,b=k<3?M.h[k]:0,m=Math.max(a,b);return 3+m*4.5*breathe+M.pulse*6*m+M.hit*9*m;};
   /* open night above the first street */
   const topE=edge(0,bands[0][0]-g(0),7);x.save();poly(x,[[0,0],[W,0],...topE.slice().reverse()]);x.clip();x.drawImage(sky(),0,0);x.drawImage(far(0),-140,-6-cam*.4);x.fillStyle='rgba(8,6,26,.34)';x.fillRect(0,0,W,150);x.restore();line(x,topE,'#e8fbff',1.5);
   const LIGHT=['#ff3a4a','#5a8cff','#b05aff'];
-  for(let i=0;i<3;i++){const[a,b]=bands[i],on=M.h[i],lit=on>.35,E1=edge(i,a+g(i),7),E2=edge(i+1,b-g(i+1),7),shape=[...E1,...E2.slice().reverse()],h=b-a,floor=b-g(i+1)-sl*.62+sl;/* street height at the left edge */
+  for(let i=0;i<3;i++){const[a,b]=bands[i],on=M.h[i],lit=on>.35,mx=X([640,590,610][i]),R0=[74,62,74][i]*fit,E1=edge(i,a+g(i),7),E2=edge(i+1,b-g(i+1),7),shape=[...E1,...E2.slice().reverse()],h=b-a,floor=b-g(i+1)-sl*.62+sl;/* street height at the left edge */
     HIT.push([i,shape]);x.save();poly(x,shape);x.clip();
     x.drawImage(sky(),0,a-150);
-    if(on>.02){x.globalAlpha=clamp(on*1.3);const mx=X([640,470,610][i]),my=a+h*.44;glow(x,mx,my,230*fit,LIGHT[i],.55);x.fillStyle=['#ff8a72','#a9c4ff','#d9a0ff'][i];const R=74*fit;x.beginPath();x.arc(mx,my,R,0,7);x.fill();
-      x.save();x.beginPath();x.arc(mx,my,R,0,7);x.clip();x.fillStyle=['#e8503f','#7f9df0','#b574f0'][i];for(let v=-80;v<84;v+=4)for(let q=-80;q<84;q+=4)if((q+v)*.006+.25+Math.sin(q*.05+v*.03)*.16+Math.sin(v*.07-q*.02)*.14>(((q>>2)+(v>>2))&1?.45:.62))x.fillRect(mx+q|0,my+v|0,4,4);x.restore();x.globalAlpha=1;}
+    if(on>.02){x.globalAlpha=clamp(on*1.3);const my=a+h*.44;glow(x,mx,my,230*fit,LIGHT[i],.55);x.fillStyle=['#ff8a72','#a9c4ff','#d9a0ff'][i];x.beginPath();x.arc(mx,my,R0,0,7);x.fill();
+      x.save();x.beginPath();x.arc(mx,my,R0,0,7);x.clip();x.fillStyle=['#e8503f','#7f9df0','#b574f0'][i];for(let v=-80;v<84;v+=4)for(let q=-80;q<84;q+=4)if((q+v)*.006+.25+Math.sin(q*.05+v*.03)*.16+Math.sin(v*.07-q*.02)*.14>(((q>>2)+(v>>2))&1?.45:.62))x.fillRect(mx+q|0,my+v|0,4,4);x.restore();x.globalAlpha=1;}
     /* the city behind, standing on the same slant */
-    x.save();x.transform(1,-SK,0,1,0,0);x.drawImage(far(0),-330+i*150-cam,floor-[176,168,182][i]+16*(1-on));x.drawImage(far(1),-60-i*130-cam*1.6,floor-128+22*(1-on));x.restore();
+    x.save();x.transform(1,-SK,0,1,0,0);const towers=dy=>{x.drawImage(far(0),[-292,-180,-30][i]-cam,floor-[176,168,182][i]+16*(1-on)+dy);x.drawImage(far(1),-60-i*130-cam*1.6,floor-128+22*(1-on)+dy*.45);};
+      /* low roofs in front of the moon, so nothing cuts it */
+      const l=mx-R0*1.12,q=mx+R0*1.12;for(const[a0,b0,dy]of[[-9,l,0],[l,q,84],[q,W+9,0]]){x.save();x.beginPath();x.rect(a0,-60,b0-a0,H+200);x.clip();towers(dy);x.restore();}x.restore();
     x.fillStyle=`rgba(8,6,26,${.66*(1-on)})`;x.fillRect(0,0,W,H);
     /* light of the abyss climbing out of the street */
     {const fx=X([640,1200,640][i]),fl=()=>flames(x,120+i,23,u=>floor-u*sl+4,u=>Math.max(.22,1.05-Math.abs(u*W-fx)/(230*fit)*.85)*h*lerp(.3,1.05,on)*(1+M.pulse*on*.3),t);
       x.save();fl();x.clip();x.drawImage(paint({t:t*(.5+on*.5),pal:[PAL.blood,PAL.abyss,PAL.violet][i],sc:2.6,st:.6,an:1.45,ink:.2,seed:11+i*12}),0,0,W,H);if(on<.98){x.fillStyle=`rgba(10,8,34,${.6*(1-on)})`;x.fillRect(0,0,W,H);}x.restore();if(lit){fl();x.strokeStyle=['#ffd9b0','#c8fbff','#e6b8ff'][i];x.lineWidth=1.5;x.stroke();}}
     x.restore();
     /* the block. It may stand taller than its street, so only the street below cuts it */
-    const R=row(i,on>.5),z=lerp(.265,[.64,.66,.66][i],on)*fit,zx=lerp(1.12,[.98,1.1,1.1][i],on),wy=floor-3,th=(R.h-R.oy)*z,lx=(40+i*5)*fit;
-    const block=(Q=R)=>{x.save();x.transform(zx,-SK*zx,0,1,lx-lx*zx,0);lean(x,Q,lx-Q.P*z,wy,z,vp,.0009);x.restore();};
+    const R=row(i,on>.5),z=lerp(.265,[.64,.66,.66][i],on)*fit,zx=lerp(1.3,[.98,1.1,1.1][i],on),wy=floor-3,th=(R.h-R.oy)*z,lx=(40+i*5)*fit;
+    const block=(x)=>{x.save();x.transform(zx,-SK*zx,0,1,lx-lx*zx,0);lean(x,R,lx-R.P*z,wy,z,vp,.0009);x.restore();};
     x.save();poly(x,[[0,-40],[W,-40],...E2.slice().reverse()]);x.clip();
-    const ww=R.ww*z*zx,gap=on*(3.6+M.pulse*6+M.hit*14),J=jag(20+i,15,th*.1).map(p=>[lx-20+p[0]*(ww+60),wy-SK*(lx+p[0]*ww)-th*(.36+.2*p[0])+p[1]]);
-    if(on<.12)block();else{
-      block(glowRow(i));/* the light inside the break shows only through the letters */
-      const half=(up,dx,dy)=>{x.save();x.translate(dx,dy);const e=up?-60:H+60;poly(x,[...J,[W+80,J[15][1]],[W+80,e],[-60,e],[-60,J[0][1]]]);x.clip();block();x.restore();};
+    const ww=R.ww*z*zx,gap=on*(5+M.pulse*6+M.hit*14),J=jag(20+i,15,th*.1).map(p=>[lx-20+p[0]*(ww+60),wy-SK*(lx+p[0]*ww)-th*(.36+.2*p[0])+p[1]]);
+    if(on<.12)block(x);else{
+      {/* the street's own paint, seen only through the break in the letters */
+        if(!cutC||cutC.c.width!==W)cutC=mk(W,H);const q=cutC.x;q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);block(q);q.globalCompositeOperation='source-in';q.drawImage(paint({t:t*1.2,pal:HOT,sc:4.2,st:.4,an:-.1,ink:.02,seed:40+i}),0,0,W,H);x.drawImage(cutC.c,0,0);}
+      const half=(up,dx,dy)=>{x.save();x.translate(dx,dy);const e=up?-60:H+60;poly(x,[...J,[W+80,J[15][1]],[W+80,e],[-60,e],[-60,J[0][1]]]);x.clip();block(x);x.restore();};
       half(true,gap*.5,-gap*.75);half(false,-gap*.5,gap*.75);
 }
     x.restore();
-    if(i===1)soon(x,lx+ww*.9+20,wy-SK*(lx+ww)-th*.93-lerp(2,12,on),lerp(10,16,on)*fit,-.1,on>.4?RED:'#5a1630',on>.4?CREAM:'#c0b8d4');
+    if(i===1)soon(x,lx+ww*.93+lerp(20,56,on)*fit,wy-SK*(lx+ww)-th*.93-lerp(2,12,on),lerp(10,16,on)*fit,-.1,on>.4?RED:'#5a1630',on>.4?CREAM:'#c0b8d4');
     line(x,E1,lit?'#ffffff':'#8fa6d8',lit?2:1);
     /* who is out tonight, big against the light */
     const by=b-sl*.36,fz=lerp(1.2,2.3,on)*fit;x.save();poly(x,[[0,-20],[W,-20],...E2.slice().reverse()]);x.clip();
@@ -2248,14 +2251,14 @@ function cityFault(x,o){const t=M.t,sl=62,fit=Math.min(1,W/800),X=v=>W<800?v*fit
       if(lit){burst(x,cx,cy,28*fit,(180*on+M.pulse*60)*fit,18,INK,9+(o.calm?0:t*6|0),0);burst(x,cx,cy,12*fit,110*on*fit,20,CREAM,5+(o.calm?0:t*7|0),0);burst(x,cx,cy,8*fit,64*on*fit,14,'#fff',2+(o.calm?0:t*9|0),0);}
       fighter(x,'grap','slash',cx-78*fit-lung,by+20,fz,1,lit?{rim:'#ff5a6a',rw:2}:{sil:'#050310',rim:'#5a4bb0',rw:1});fighter(x,'ass','hcut',cx+104*fit+lung,by+4,fz,-1,lit?{rim:1,rw:2}:{sil:'#050310',rim:'#5a4bb0',rw:1});}
     if(i===1)fighter(x,'anch',idle(t*.4),X(690),by+20,fz,-1,lit?{rim:'#99ffff',rw:1.5}:{sil:'#04060f',rim:'#3f5ab8',rw:1});
-    if(i===2){const seq=['idle0','wind','slash','blink'],n=(t*3|0)%6;if(lit)seq.forEach((f,k)=>{if(k<3)fighter(x,'rush',f,X(570+k*46),by+12,fz,1,{sil:['#2c1470','#4f27b8','#7a45ea'][k]});});
-      fighter(x,'rush',lit?seq[Math.min(3,n)]:'idle0',X(722),by+12,fz,1,lit?{rim:1,rw:2}:{sil:'#07040f',rim:'#64409c',rw:1});}
+    if(i===2){const seq=['idle0','wind','slash','blink'],n=(t*3|0)%6;if(lit)seq.forEach((f,k)=>{if(k<3)fighter(x,'rush',f,X(532+k*46),by+12,fz,1,{sil:['#2c1470','#4f27b8','#7a45ea'][k]});});
+      fighter(x,'rush',lit?seq[Math.min(3,n)]:'idle0',X(682),by+12,fz,1,lit?{rim:1,rw:2}:{sil:'#07040f',rim:'#64409c',rw:1});}
     x.restore();line(x,E2,lit?'#ffffff':'#8fa6d8',lit?2:1);}
   /* windows and street thrown up out of the open split */
   const r=rng(77),sel=Math.min(2,M.i);for(let k=0;k<44;k++){const sp=.1+r()*.22,ph=(t*sp+r())%1,px=r()*W,yy=bands[sel][1]+sl*(1-px/W)-sl*.45-ph*120,s=(1-ph)*(2+r()*5);if(k%3){x.fillStyle=['#7cf7ff','#ff6bd6','#ffd36b'][k%3];x.globalAlpha=1-ph;x.fillRect(px&~1,yy&~1,2,k%2?4:2);x.globalAlpha=1;}else{poly(x,[[px,yy],[px+s,yy-s*.6],[px+s*1.4,yy+s*.5],[px+s*.3,yy+s]]);x.fillStyle=INK;x.fill();}}
-  M.top=topE;M.logo=[10,7,94];return HIT.map(h=>h[1]);}
+  M.top=topE;/* the logo rides on the street: only its cut foot is ever hidden */{const E=edge(0,84-3-M.h[0]*4.5,7).filter(p=>p[0]>15&&p[0]<70).map(p=>p[1]);M.logo=[10,Math.min(...E)+3-88,88];}return HIT.map(h=>h[1]);}
 
-const LOOKS=[faultLine,skyline];
+const LOOKS=[faultLine,skyline,cityFault];
 let back=null,dead=0;
 function draw(ctx,o){if(!glc&&!dead)try{initGL();if(!gl)dead=1;glc.addEventListener('webglcontextlost',e=>{e.preventDefault();glc=gl=null;});}catch(e){gl=null;dead=1;}
   const now=performance.now()/1000,gap=now-M.last;M.last=now;if(gap>.6){M.i=o.i;M.h=[0,1,2].map(k=>k===o.i?1:0);M.pulse=.6;M.hit=0;}const dt=o.dt!=null?o.dt:Math.min(.05,gap);o.k=o.calm?.35:1;
