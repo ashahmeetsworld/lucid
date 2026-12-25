@@ -50,6 +50,7 @@ Play each episode or mode as each profile, with real keys, from the way a player
 ## Calibrating the testers on his notes (Ashah, 25 Dec 2026 1:27pm: "we can learn through my notes to make the testers better and better and more insightful and calibrate the standards and expectations")
 - Every play note he gives is checked against the test logs: did a tester catch it? If not, say why (e.g. the test player followed a computed path and slid round walls) and add a detector or a profile behaviour that would have caught it, then re-run it to prove it does.
 - Keep a hit rate: his notes caught by the testers before he found them / all his notes. The goal is that the testers find what he would, before he plays.
+- Second case (25 Dec, Scape, 1:33pm): stuck at home on day 2 after the first dungeon, Shift jolts him randomly. Our checks jumped to story starts and loaded saves, so the real walk home from the dungeon into that night was never played on the new build. Rule: every ship also plays the hand-overs between story beats from the beat before (arrive the way a player arrives), at least once per day/night turn, and the walker presses every key, Shift included, at each arrival.
 - First case (25 Dec, Scape): he hit lag spikes, hard walls and paths that suddenly change direction; the path-following bot missed all three. Added: a human-style walker that holds directions on the roads and logs walls (pressing, not moving), snaps (moving against the key held) and frames over 60 ms.
 
 ## What it gets us
