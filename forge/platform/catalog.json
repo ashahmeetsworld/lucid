@@ -1279,6 +1279,13 @@
           "size": 1772056,
           "sha256": "a8ab53b948072efc8947a21fe820a895dcd380c90acc3341ae673868e7353ca7",
           "notes": "Fault Line is the main menu"
+        },
+        {
+          "version": "0.2.47",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.47/index.html",
+          "size": 1787335,
+          "sha256": "b08b19aa274429a4ad1dfad34a4821c11d6828ec388c8255de5179a9941c60a7",
+          "notes": "Skyline menu + a small button to switch menu looks (Fault Line default)"
         }
       ]
     }
