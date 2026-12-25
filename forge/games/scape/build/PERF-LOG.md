@@ -39,6 +39,10 @@ Checked and fine: 11 dungeon rooms (60 fps on this box), outdoor fights (4 to 11
 Checked and NOT causes: saving (0.1 ms), unpacking songs (2 to 7 ms), unpacking the dungeons (behind a black screen).
 Test Catalyst's own cost with lag-src/catalyst-copy (its real page code, a made-up account, nothing sent anywhere): testing the build file alone never shows it.
 
+9. LAG FIX 7 (v0.99.19). First moment after a load: iw31Fix runs behind the title (same land from all 65 starts; WL_CG hashed), init53's light copies are painted there a piece at a time (69 -> 5 ms). About 310 -> 60 ms on the first frame outdoors.
+10. LAG FIX 8 (v0.99.21). post26Fix waited for the first sight of the open map, so a save that loads indoors or in a haven froze mid-walk (164 ms frame in the ep 4 square). Now 12 ticks after the load, in the dark. Same people moved to the same spots on a New Game.
+Launch: the title is up about 1.1 s after the file is there (this box). Catalyst keeps a build in the browser by version and Play always fetches the newest first. A NEW build is a full 42 MB download; gzip would make it 29 MB. That is Catalyst's side.
+
 ## Rules added by rounds 4 to 6
 - ctx.filter on the main picture is banned. Work the colour out instead, or bake the sprite.
 - In any test that runs per person or per object, put the cheap position check first and the story question last.
@@ -57,7 +61,7 @@ perf-spikes.js (who froze), perf-census.js (cost per frame per jump), perf-same-
 - [live v0.99.16] window edges painted on first look (root cause)
 - [open, low] dream and bad-land colour grade (ScapeGrade.apply): 12 ms here without a graphics card, should be cheap with one. Ask the F9 list first. LAG FIX G to ship.
 - [closed] entering the cliffs clears the lit ground: happens on a story change, not on foot; measured, worst frame 9 ms against a usual 8.
-- [open] first frame after loading a save: init53, join51, iw31Fix, post26Fix (ranch)
+- [live v0.99.19, rest v0.99.21] first frame after loading a save: init53, iw31Fix, post26Fix (ranch). join51 checked: already in small slices, 12 ms at most.
 - [to ship, v0.99.18] F9 recorder, faster ground painting 2c (Act 1)
 4. v0.99.13 Continue hold (lag thread). Thought: prepare the save's ground on the title. Real: loading the save's story state (TURN38, C53, step39) wipes those pieces, so title prep was wasted in the valley. Fix: dark DOM hold up to 3 s after Continue while missing pieces paint at 45 ms/frame, then fade in. Worst 1717 -> 933 ms (rest = non-ground load work, hidden). Lesson: check what invalidates a cache before warming it.
 5. 2c palette (lag thread). v17Pal = 36% of painting: nine lookups + ~20 small arrays per pixel. Same maths, no throwaway arrays, single-biome fast path (9 equal ints / 9 is exact). Painting ~30% faster; pixel-identical vs old palette on 6 pieces.

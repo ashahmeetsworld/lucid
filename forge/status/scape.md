@@ -791,3 +791,5 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Checked on each one this thread put live: New Game, four older saves, 65 jump points. v0.99.12 and v0.99.14 reached Catalyst before this check; the builds after them passed it.
 - For the A·M·W OS (Catalyst): its library page keeps running behind an open game (videos, a banner swap every 7 seconds, redraws on cloud saves). Scape's build now hides it while playing. The proper fix belongs in Catalyst, for every game.
 - PARKED until lag is solved: glints all game + rooster and dodge lessons (`demo/v0.83-src/ks9.js`, tested on v0.99.7); ks5.js (day 1 supper).
+
+- For the A·M·W OS (Catalyst), 25 Dec 5:20pm AEDT: every new Scape build is a full 42 MB download, because the game is one file. If the chunk route doesn't already gzip its answers (not checked, it needs a sign-in), doing so would cut that to about 29 MB with no change to the game.
