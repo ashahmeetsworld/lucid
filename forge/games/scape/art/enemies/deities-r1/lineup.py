@@ -6,17 +6,16 @@ src = open(H + '/../master/draw_master.py').read().split("c=section('D1")[0]; ex
 FD = '/mnt/skills/examples/canvas-design/canvas-fonts/'; FT = lambda n, b=0: ImageFont.truetype(FD + ('PixelifySans-Medium.ttf' if b else 'JetBrainsMono-Regular.ttf'), n)
 def pick(lst, names): 
     d = {n: f for n, f, *_ in lst}; return [d[n][k] for n, k in names]
+E3 = lambda p: Image.open(f'{H}/{p}.png').convert('RGBA')
 G = [('ACT 1', 'spirits', [
   ('1 Sight', D1BG, pick(D1, [('pip', 0), ('moss', 0), ('elder', 0)]), 'the cute, friendly start'),
   ('2 Hearing', D2BG, pick(D2, [('shadow grunt', 0), ('masks', 0), ('hollow (new tell)', 2), ('skull-flame: lantern', 0), ('great skull-flame: the bell', 0), ('great skull-flame: the choir', 0), ('THE HANGING ONE (boss), lifted', 0)]), 'part of the dark'),
-  ('3 Smell', D3BG, pick(D3, [('grinning', 0), ('mourner', 0), ('bloom', 0), ('pufflings', 0), ('reek', 0), ('THE THUNDERHEAD (first mini-boss), lifted', 0), ('skeleton king (boss)', 0)]), 'the one you want to rethink')]),
+  ('3 Smell', D3BG, pick(D3, [('grinning', 0), ('mourner', 0), ('reek', 0), ('THE THUNDERHEAD (first mini-boss), lifted', 0), ('skeleton king (boss)', 0)]), 'all being redrawn')]),
  ('ACT 2', 'dream beasts', [
-  ('4 Taste', D4BG, pick(D4, [('lurk', 0), ('long lurk', 0), ('flicker', 1), ('barker', 1), ('lantern', 0), ('the dealer (not an enemy)', 2)]), 'dark with the signs still on'),
-  ('5 Touch', D5BG, pick(D5, [('pall', 0), ('effigy', 1), ('half, left', 0), ('half, right', 0), ('hand moth', 0)]), 'first draft'),
-  ('6 Thinking', D6BG, pick(D6, [('murmur', 0), ('tangle', 0)]), 'first draft, thin')]),
+  ('4 Taste', D4BG, pick(D4, [('lurk', 0), ('flicker', 1), ('barker', 1), ('the dealer (not an enemy)', 2)]), 'shopfront to be made our own')]),
  ('ACT 3', 'deities', [
-  ('7 Ego, A', D7BG, [f[k] for n, f, *_ in D7[0:3] for k in (0,)], 'drawn in stars'), ('7 Ego, B', D7BG, [f[0] for n, f, *_ in D7[3:6]], 'statues'), ('7 Ego, C', D7BG, [f[0] for n, f, *_ in D7[6:9]], 'mirrors'),
-  ('8 Memory, A', D8BG, [f[0] for n, f, *_ in D8[0:3]], 'the sleepers'), ('8 Memory, B', D8BG, [f[0] for n, f, *_ in D8[3:6]], 'the heat'), ('8 Memory, C', D8BG, [f[0] for n, f, *_ in D8[6:9]], 'the doorways')])]
+  ('7 Ego', D7BG, [E3(p) for p in ('ego/a-archer-idle0', 'ego/c-leaner-tell', 'ego/b-champion-idle0', 'ego/c-judge-idle0', 'ego/a-judge-idle0')], 'the archer is locked, the rest need work'),
+  ('8 Memory', D8BG, [E3(p) for p in ('memory/a-sunsit-idle0', 'memory/c-step-idle0', 'memory/b-moss-idle0', 'memory/b-mourner-idle0', 'memory/a-dreamer-idle0', 'memory/c-wayhome-idle0')], 'the way home could be the final boss')])]
 NB = ImageFont.truetype(FD + 'JetBrainsMono-Bold.ttf', 42); NA = ImageFont.truetype(FD + 'JetBrainsMono-Bold.ttf', 64); Zl = 4; W = 3400
 def panel(name, bg, ims, note):
     ims = [i.crop(i.getbbox()) for i in ims]; u = [up(i, Zl) for i in ims]; h = max(max(i.height for i in u), up(BOY, Zl).height); w = max(sum(i.width + 34 for i in u) + 70 + BOY.width * Zl, len(name) * 34 + len(note) * 17 + 80)
@@ -35,7 +34,7 @@ for act, line, ps in G:
         for p in r: bgc = Image.new('RGBA', (p.width, mh), p.getpixel((1, p.height - 1))); bgc.alpha_composite(p.crop((0, 0, p.width, 90)), (0, 0)); bgc.alpha_composite(p.crop((0, 90, p.width, p.height)), (0, mh - p.height + 90)); im.alpha_composite(bgc, (x, y)); x += p.width + 20
         y += mh + 20
     acts.append(im)
-head = Image.new('RGBA', (W, 150), (14, 12, 24, 255)); d = ImageDraw.Draw(head); d.text((40, 20), 'THE WHOLE FAMILY', font=FT(84, 1), fill=(255, 246, 228), features=['-liga']); d.text((42, 112), 'The main monsters from all three acts, at one size beside the boy. Dungeon 9 is not drawn yet. v0.2', font=FT(28), fill=(200, 194, 214))
+head = Image.new('RGBA', (W, 150), (14, 12, 24, 255)); d = ImageDraw.Draw(head); d.text((40, 20), 'THE ONES YOU KEPT', font=FT(84, 1), fill=(255, 246, 228), features=['-liga']); d.text((42, 112), 'Only what you commented on. Everything else is off the line-up. v0.3', font=FT(28), fill=(200, 194, 214))
 o = Image.new('RGBA', (W, 150 + sum(i.height + 20 for i in acts)), (14, 12, 24, 255)); o.alpha_composite(head); y = 150
 for i in acts: o.alpha_composite(i, (0, y)); y += i.height + 20
 o.convert('RGB').save(OUTP); print('lineup', o.size)

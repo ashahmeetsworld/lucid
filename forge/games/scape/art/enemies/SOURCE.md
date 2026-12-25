@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v1.4, 25 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v1.5, 25 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -25,6 +25,14 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Smell may be built first (his lean, 23 Dec: "its already a 9").
 
 ## His verdicts (newest first)
+- 25 Dec 2026, 11:39 to 11:45pm AEDT, Ashah's pinned comments on deities-r1 and the family line-up (their rule: no comment = comes off):
+  - EGO: A archer "these archers are dope" (LOCKED as drawn). A judge "cool start needs work". B champion "cool start needs work". C judge "cool start for a mini boss needs work". C leaner, leaning-out frame "theres somehing here but idk how it would work".
+  - MEMORY: B the heat "i love the idea of bringing them back but in this desert form...i dont think the min ibosses so much as the other enemies" (small ones only). C little door "this is dope". C way home "this is insane...might need some work tho..has final boss potential". A dreamer "so dope yes...another mini boss". A sitting sun "i fw this hard".
+  - HEARING "KEEP". SIGHT "keep".
+  - SMELL (all to be redone, base kept): skeleton king "keep, but needs work"; gas mound "potentially keep"; mourner "potentially keep"; thunderhead "could be cool as an acid rain vibe but needs more work for sure and might not pass"; grinning ghost "has potential, i preferred some of the other vairations of this one" (all 14 versions: deities-r1/smell_versions.py; pick pending).
+  - TASTE: neon cat "keep but needs work"; puddle lurker "probably keep"; dealer "keep"; shopfront: leans too close to a known film, "good reference to buidl from to honour instead" (redesign as our own).
+  - OFF (no comment): Ego pair, half face, stone judge, hand glass; Memory jars, washing line, big heat boss; Smell bloom, pufflings; Taste long lurker, lantern; all of Touch and Thinking. Asked Ashah to say if the two Taste ones should come back.
+  - NEXT (Ashah): one landscape sheet, 3x3, a region per dungeon, blanks where nothing exists. Smell first, all redone.
 - 25 Dec 2026, 11:39pm AEDT, Ego A's archer (deities-r1): "these archers are dope". Keep as drawn. No direction picked yet.
 - 25 Dec 2026, 11:06pm AEDT, whole family (Ashah's words): wants the monsters "more cohesive", "spirits + cosmic horror vibe...surreal, dreamy, etehreal"; the smell set "was a good start but it hardly obeys this theme and so i want to rethink it"; mine, shadow and cliff country "perfect"; early dungeon + valley "cute firendly" start stays; likes the Taste sprites. On the shrine: "should feel dangerous, not disgusting" = "couldnt have said it better".
 - DEITIES ROUND 1 (25 Dec, deities-r1/, v0.2, drawing only, no direction picked yet). Dungeon 7 Ego: A drawn in stars, B statues with nobody in them, C the beautiful mirrors. Dungeon 8 Memory: A the sleepers, B the heat (earlier monsters remembered wrong; warm on water = fake, cold with a shadow = real), C the doorways. The Memory big ones are not a boss pick; that stays open. Blind reviewer on v0.1, finish / potential, BEFORE one fix round (not scored again): Ego A 6.5/8.5, B 6/7.5, C 6.5/7.5; Memory A 7/7.5, B 5.5/7.5, C 7/8.5; line-up as one family 6.5. Maker and reviewer both back Ego A + Memory C. Family thread the reviewer found: a dark body with light inside it.
