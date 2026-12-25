@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~02:35 AEDT · Toy 0.2.45 (Catalyst + toy link)
+- Drafts, off by default in Settings: a last-moment block steals frenzy; a held breath on the big moments (last hit, frenzy, floor gives way) with quiet after the last hit.
+
 ## 26 Dec 2026 ~02:20 AEDT · Toy 0.2.44 (Catalyst + toy link)
 - Arena select (fighter select, ARENA row): the hall (default) plus DRAFTS it breaks, it sinks, it splits. Rough drawing until the painted arenas land.
 
