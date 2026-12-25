@@ -208,7 +208,7 @@ function d3Draw() {
   for (const s of spirits) if (s.kind === 'gathering' && s.gs === 'tell') { const k = 1 - s.gt / .8; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + s.i, L = (9 + D2N(i * 3, s.i) * 12) * Math.min(1, k * 1.8); for (let q = 4; q < L + 4; q++) { g.fillStyle = q > L ? '#3c4a6c' : '#8fa2c8'; g.fillRect(Math.round(s.x + Math.cos(a + Math.sin(q * .7 + i) * .1) * q), Math.round(s.y + Math.sin(a) * q * .6), 1, 1); } } }   // the floor cracks under your feet first
   for (const o of orbs) it2.push({y: o.y, d: () => { g.globalAlpha = hyp(o.x - BOY.x, o.y - BOY.y) < D2.lamp ? 1 : .4; drawOrb(o); g.globalAlpha = 1; }}); it2.sort((a, b) => a.y - b.y); for (const i of it2) i.d();
   drawParts(); for (const o of arrows) drawArrow(o); drawFx(false);
-  const Rg = units[1]; if (Rg && Rg.down) { g.globalAlpha = .4 + .3 * Math.sin(anim * 4); pixEllipse(Rg.x, Rg.y, 10, 4, `rgb(${AMBER})`); g.globalAlpha = 1; if (D3.revT > 0) for (let i = 0; i < 24 * D3.revT / 1.3; i++) { const a = i / 24 * 6.283 - 1.57; g.fillStyle = `rgb(${AMBER})`; g.fillRect(Math.round(Rg.x + Math.cos(a) * 12), Math.round(Rg.y - 6 + Math.sin(a) * 6), 1, 1); } }
+  const Rg = units[1]; if (Rg && Rg.down && typeof gKeys !== 'function') { g.globalAlpha = .4 + .3 * Math.sin(anim * 4); pixEllipse(Rg.x, Rg.y, 10, 4, `rgb(${AMBER})`); g.globalAlpha = 1; if (D3.revT > 0) for (let i = 0; i < 24 * D3.revT / 1.3; i++) { const a = i / 24 * 6.283 - 1.57; g.fillStyle = `rgb(${AMBER})`; g.fillRect(Math.round(Rg.x + Math.cos(a) * 12), Math.round(Rg.y - 6 + Math.sin(a) * 6), 1, 1); } }
   dreamOverlay(); altOverlay(); g.restore(); d2Hud(); present();
 }
 let HUK = '', HUT = 0;   // the hearts sink back into the dark when nothing is happening to them

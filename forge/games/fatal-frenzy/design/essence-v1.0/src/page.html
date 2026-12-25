@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Frenzy fighter essence v1.0</title>
+<meta name="claude:search" content="A review board for the nine fighters of a noir pixel-art arena fighter. Each fighter has a short essence line, a button plan, combos and a looping animated demo of the idea. The reader scores each idea for potential and execution, picks between options for three fighters and answers design questions; every answer saves by itself.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0910;--ink:#f2e9d8;--dim:#b0a7b6;--red:#ff2a4a;--card:#15121d;--line:#2d2838}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(34px,4.6vw,50px)}h3{font-size:32px}
+p{margin:0;max-width:66ch}.in{max-width:1240px;margin:auto;padding:0 20px}
+canvas{display:block;width:100%;image-rendering:pixelated;background:#0c0a1c;cursor:pointer}
+header{background:var(--red);color:#0b0910}header .in{padding-block:36px 30px;display:grid;gap:14px}header p{font-weight:500;font-size:19px}
+#hero{aspect-ratio:1240/300;cursor:default}
+nav{position:sticky;top:0;z-index:5;background:#0b0910f2;border-bottom:1px solid var(--line)}nav .in{display:flex;gap:4px 20px;align-items:center;min-height:52px;overflow-x:auto}
+nav a,#save{flex:none}nav a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;padding:12px 0}nav a:hover{color:var(--red)}
+#save{margin-left:auto;white-space:nowrap;color:var(--dim);font-size:15px}#save.bad{color:#0b0910;background:#ffd23a;padding:4px 10px;font-weight:600}
+section{padding:60px 0}section.alt{background:#120e19}.head{display:grid;gap:12px;margin-bottom:28px}
+.quote{color:var(--c,var(--ink));font-size:20px;font-weight:500}
+.rule{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:26px 0}.rule div{background:var(--card);padding:18px}.rule b,.k b{font-family:"Barlow Condensed",sans-serif;font-weight:700}.rule b{font-size:26px;display:block;color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--card);display:flex;flex-direction:column}.card.on{outline:3px solid var(--c)}
+.cardb{padding:18px;display:flex;flex-direction:column;gap:14px;flex:1}.tag{color:var(--dim);font-weight:500}.title{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.title h3{color:var(--c)}
+.verb{font-weight:600}.ess{font-size:22px;line-height:1.25;font-weight:500}
+.k{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 12px;margin:0}.k dt b,kbd{display:inline-block;background:var(--ink);color:#0b0910;font:700 16px/1 "Barlow Condensed",sans-serif;padding:6px 8px;white-space:nowrap}.k dd{margin:0;font-size:16px;line-height:1.4}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:16px}.say span,.lab{display:block;color:var(--dim);font-size:14px}
+.combo{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;font-weight:600;font-size:16px}.small{font-size:16px}
+.score{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.sl{display:grid;grid-template-columns:84px minmax(0,1fr) 42px 58px;gap:10px;align-items:center;font-size:15px}.sl output{font:700 24px/1 "Barlow Condensed",sans-serif;text-align:right}.sl i{font-style:normal;color:var(--dim);font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:#3a3446}input[type=range]::-moz-range-track{height:6px;background:#3a3446}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:-11px;background:var(--c)}input[type=range]::-moz-range-thumb{width:16px;height:28px;border:0;border-radius:0;background:var(--c)}
+.unset input::-webkit-slider-thumb{background:#6d6678}.unset input::-moz-range-thumb{background:#6d6678}
+textarea,.txt{width:100%;background:#0b0910;color:var(--ink);border:1px solid #4a4358;padding:10px;font:16px/1.4 Barlow,sans-serif;resize:vertical;min-height:46px}
+button{font:600 17px/1.2 Barlow,sans-serif;min-height:46px;padding:10px 14px;background:transparent;color:var(--ink);border:2px solid #5b5369;cursor:pointer;text-align:left}button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--c,var(--red));border-color:var(--c,var(--red));color:#0b0910}.pick{text-align:center;width:100%}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-bottom:28px}.btns div{background:var(--card);padding:16px;font-size:16px;line-height:1.45}.btns b{display:block;color:var(--c);font-size:18px}
+.none{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.q{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 32px;padding:22px 0;border-top:1px solid var(--line)}.q h3{font-size:27px}.q p{color:var(--dim);font-size:16px;margin-top:8px}.ch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.ch small{display:block;font-weight:500;font-size:14px;opacity:.8}
+footer{background:var(--red);color:#0b0910;padding:36px 0}
+@media(max-width:1000px){.opts{grid-template-columns:minmax(0,1fr)}.rule,.btns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.q,.none{grid-template-columns:minmax(0,1fr)}section{padding:44px 0}#hero{aspect-ratio:620/300}nav .in{padding-bottom:4px}#save{order:-1}}
+@media(max-width:420px){.sl{grid-template-columns:74px minmax(0,1fr) 34px;}.sl i{grid-column:2/4;margin-top:-10px}}
+</style></head><body>
+<header><div class="in"><h1>Space is who they are</h1><p>Eight fighters, one open spot. Each gets one thing they’re always doing, and it lives on the button you press most. Watch, score, pick. Everything saves by itself.</p></div></header>
+<canvas id="hero" role="img" aria-label="The eight fighters standing in a line with one empty spot"></canvas>
+<nav><div class="in"><a href="#rule">The idea</a><a href="#new">New fighter</a><a href="#anchor">Anchor</a><a href="#hexer">Hexer</a><a href="#rest">The other six</a><a href="#talk">To talk about</a><span id="save" role="status">Loading your answers…</span></div></nav>
+<main>
+<section id="rule"><div class="in"><div class="head"><h2>Why the attacks feel the same</h2>
+<p>I checked the moves in the toy. Six of the fighters open with almost the same first hit: ready within two frames of each other, out for the same three frames, straight ahead. Only the reach and damage change.</p>
+<p>Echo has that same first hit, but the shadow repeats it. The idea shows every single time you press Space. That’s my read of why Echo is winning, so I gave the others the same deal.</p></div>
+<div class="rule"><div><b>Space</b>Who they are. Mash it for ten seconds and you should know them.</div><div><b>E or Ctrl</b>The payoff. It cashes in whatever Space set up.</div><div><b>Q</b>The big twist. It changes the fight for everyone.</div><div><b>Tab</b>Frenzy. The same idea, as big as the arena.</div></div>
+<div id="rulecard"></div>
+<p style="margin-top:24px"><b>How to score.</b> Potential is how great this could get. Execution is how well this version of the idea lands right now. My marks sit beside yours. These are sketches of the moves, so nothing here is in the toy yet.</p></div></section>
+<div id="groups"></div>
+<section id="rest"><div class="in"><div class="head"><h2>The other six</h2><p>Your approved lines stay word for word. Under each is the essence I think sits beneath it, and one main change. Score them, and tell me where I’ve read someone wrong.</p></div><div class="two" id="restc"></div></div></section>
+<section id="talk" class="alt"><div class="in"><div class="head"><h2>To talk about</h2><p>Nine calls that shape more than one fighter. My pick is marked. Tap yours, or argue with me in the box.</p></div><div id="qs"></div></div></section>
+</main>
+<footer><div class="in"><p style="font-weight:600;font-size:19px">When you’re done, say so in the thread. I’ll read your scores straight from here.</p></div></footer>
+<script>
+/*SPR*/
+/*ENGINE*/
+/*DEMOS*/
+/*DATA*/
+{
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a){if(n==='on')for(const v in a.on)e.addEventListener(v,a.on[v]);else if(n==='text')e.textContent=a.text;else if(a[n]!=null)e.setAttribute(n,a[n]);}for(const x of k)if(x)e.append(x);return e;};
+/* ---- saving: one document per thing scored. An edit made before the first read waits for it, then lands on top of what was stored. ---- */
+const local={},remote={},timers={},busy={},views={};let db=null,ready=false,failed=0;const saveEl=document.getElementById('save');
+const get=(p,f)=>(local[p]&&f in local[p])?local[p][f]:(remote[p]||{})[f];
+const status=(s,bad)=>{saveEl.textContent=s;saveEl.classList.toggle('bad',!!bad);};
+const total=()=>{const r=[...GROUPS.flatMap(g=>g.items),...REST,{id:'rule'}].filter(i=>get('ratings/'+i.id,'potential')!=null).length,p=GROUPS.filter(g=>get('picks/'+g.id,'pick')).length,q=QS.filter(q=>get('answers/'+q[0],'choice')||get('answers/'+q[0],'note')).length;return r+p+q;};
+const ALL=16+3+9,done=()=>status(total()+' of '+ALL+' answered · saved');
+function put(p,f,v){(local[p]=local[p]||{})[f]=v;(views[p]||[]).forEach(fn=>fn());status(ready?'Saving…':db===false?'Not saved: sign in to save':'Waiting to save…',db===false);clearTimeout(timers[p]);timers[p]=setTimeout(()=>flush(p),f==='note'?700:350);}
+async function flush(p){if(!ready||!local[p])return;if(busy[p]){busy[p]=2;return;}busy[p]=1;const sent={...local[p]},body={...(remote[p]||{}),...sent,at:new Date().toISOString()};
+  try{await db.doc(p).set(body);remote[p]=body;for(const f in sent)if(local[p][f]===sent[f])delete local[p][f];failed=0;const again=busy[p]===2;busy[p]=0;if(again||Object.keys(local[p]).length)flush(p);else if(!Object.values(local).some(o=>Object.keys(o).length))done();}
+  catch(e){busy[p]=0;status('Not saved yet, trying again…',true);if(failed++<8)setTimeout(()=>flush(p),3000+Math.random()*2000);else status('Couldn’t save. Reload and try again',true);}}
+function view(p,fn){(views[p]=views[p]||[]).push(fn);fn();}
+(async()=>{try{db=await claude.use('db');}catch(e){db=null;}if(!db){db=false;status('Not saving: open this signed in',true);return;}
+  const seen={};const slow=setTimeout(()=>{if(!ready)status('Can’t reach your saved answers yet',true);},10000);
+  for(const c of['ratings','picks','answers'])db.collection(c).onSnapshot(s=>{for(const d of s.docs){const p=c+'/'+d.id;if(!busy[p])remote[p]={...d.data()};(views[p]||[]).forEach(fn=>fn());}
+    if(!s.metadata.fromCache){seen[c]=1;if(!ready&&Object.keys(seen).length===3){ready=true;clearTimeout(slow);done();Object.keys(local).forEach(flush);}}},()=>{clearTimeout(slow);ready=false;status('Lost the connection. Reload to keep saving',true);});})();
+/* ---- pieces ---- */
+function note(p,ph){const t=el('textarea',{rows:1,placeholder:ph,'aria-label':ph,maxlength:4000,on:{input:()=>put(p,'note',t.value)}});view(p,()=>{const v=get(p,'note')||'';if(document.activeElement!==t&&t.value!==v)t.value=v;});return t;}
+function slider(p,f,name,who,mine){const o=el('output',{text:'–'}),i=el('input',{type:'range',min:1,max:10,step:.5,value:5.5,'aria-label':name+' for '+who}),row=el('label',{class:'sl unset'},el('span',{text:name}),i,o,el('i',{text:mine==null?'':'mine '+mine}));
+  const set=()=>put(p,f,+i.value);i.addEventListener('input',set);i.addEventListener('click',()=>{if(get(p,f)==null)set();});view(p,()=>{const v=get(p,f);row.classList.toggle('unset',v==null);o.textContent=v==null?'–':v;if(v!=null&&+i.value!==v)i.value=v;});return row;}
+const score=(id,name,me)=>{const p='ratings/'+id;return el('div',{class:'score'},slider(p,'potential','Potential',name,me&&me[0]),slider(p,'execution','Execution',name,me&&me[1]),note(p,'What’s right, what’s wrong'));};
+const stages=[];
+function stage(d,label){const c=el('canvas',{role:'img',tabindex:0,'aria-label':label+'. Press to pause or play.',style:'aspect-ratio:300/140'});const s={d:DEMO[d],s:new Stage(c),t:0,on:false,play:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+  if(!s.play)s.t=s.d.keys[0][0]+.12;const tog=()=>{s.play=!s.play;};c.addEventListener('click',tog);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});c._s=s;stages.push(s);io.observe(c);return c;}
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._s.on=e.isIntersecting;e.target._s.dirty=1;}),{threshold:.15});
+function card(x,col,g){const keys=el('dl',{class:'k'});for(const[k,v]of x.keys)keys.append(el('dt',{},el('b',{text:k})),el('dd',{text:v}));
+  const a=el('article',{class:'card',style:'--c:'+col,id:x.id},stage(x.demo,x.name+': '+x.keys.map(k=>k.join(', ')).join(' ')),el('div',{class:'cardb'},
+    el('div',{class:'title'},el('h3',{text:x.name}),el('span',{class:'verb',text:x.verb})),
+    x.line?el('p',{class:'small'},el('span',{class:'lab',text:'Your line'}),x.line):el('p',{class:'tag',text:x.tag+(x.best?' · my pick':'')}),
+    el('p',{class:'ess',text:x.ess}),
+    el('div',{class:'say'},el('div',{},el('span',{text:'Playing them'}),x.hold),el('div',{},el('span',{text:'Facing them'}),x.face)),keys,
+    el('div',{},el('span',{class:'lab',text:x.combos.length>2?'Combos, easy to show-off':'Combos'}),el('ul',{class:'combo'},...x.combos.map(c=>el('li',{text:c})))),
+    x.moves?el('p',{class:'small'},el('span',{class:'lab',text:'How they move'}),x.moves):null,
+    el('p',{class:'small'},el('span',{class:'lab',text:'Why it could be great'}),x.why),el('p',{class:'small'},el('span',{class:'lab',text:x.line?'How you beat them':'The catch'}),x.cost),
+    score(x.id,x.name,x.me)));
+  if(g){const b=el('button',{class:'pick',on:{click:()=>put('picks/'+g.id,'pick',get('picks/'+g.id,'pick')===x.id?null:x.id)}});a.lastChild.append(b);view('picks/'+g.id,()=>{const on=get('picks/'+g.id,'pick')===x.id;b.setAttribute('aria-pressed',on);b.textContent=on?'Your pick':'Pick '+x.name;a.classList.toggle('on',on);});}
+  return a;}
+document.getElementById('rulecard').append(el('div',{style:'--c:#ff2a4a;max-width:620px'},score('rule','Space is who they are',[9,7])));
+GROUPS.forEach((g,n)=>{const c=COL[g.col],none=el('button',{on:{click:()=>put('picks/'+g.id,'pick',get('picks/'+g.id,'pick')==='none'?null:'none')}});view('picks/'+g.id,()=>{const on=get('picks/'+g.id,'pick')==='none';none.setAttribute('aria-pressed',on);none.textContent='None of these';});
+  document.getElementById('groups').append(el('section',{id:g.id,class:n%2?'':'alt',style:'--c:'+c},el('div',{class:'in'},el('div',{class:'head'},el('h2',{text:g.title}),g.line?el('p',{class:'quote',text:g.line}):null,el('p',{text:g.intro})),
+    g.btn?el('div',{class:'btns'},...g.btn.map(b=>el('div',{},el('b',{text:b[0]}),b[1]))):null,el('div',{class:'opts'},...g.items.map(x=>card(x,c,g))),
+    el('div',{class:'none'},none,note('picks/'+g.id,g.id==='new'?'Mix them, add your own, name them':'Mix them, or add your own')))));});
+REST.forEach(x=>document.getElementById('restc').append(card(x,COL[x.col])));
+QS.forEach(([id,q,ch,mine,why])=>{const p='answers/'+id,box=el('div',{class:'ch'});ch.forEach((o,i)=>{const b=el('button',{on:{click:()=>put(p,'choice',get(p,'choice')===o?null:o)}},o,i===mine?el('small',{text:'my pick'}):null);view(p,()=>b.setAttribute('aria-pressed',get(p,'choice')===o));box.append(b);});
+  document.getElementById('qs').append(el('div',{class:'q'},el('div',{},el('h3',{text:q}),el('p',{text:why})),el('div',{},box,note(p,'Your take'))));});
+/* ---- the line-up ---- */
+const hero=document.getElementById('hero'),HC=hero.getContext('2d');
+function drawHero(t){const w=Math.max(310,Math.min(620,Math.round(innerWidth/2))),small=innerWidth<=760,H2=small?Math.round(w*300/620):Math.round(w*300/1240);if(hero.width!==w*2){hero.width=w*2;hero.height=H2*2;}
+  HC.setTransform(1,0,0,1,0,0);HC.imageSmoothingEnabled=false;HC.drawImage(BG,0,0,600,244,0,0,w*2,H2*2);HC.scale(2,2);HC.fillStyle='#07060c';HC.fillRect(0,H2-14,w,20);HC.fillStyle='#6a5cff';HC.fillRect(0,H2-14,w,1);
+  const L=['rush','grap','ass','anch','boun','ward','hex','echo'],z=Math.min(1,w/560,(H2-20)/76)*(small?.8:1.25);
+  for(let i=0;i<9;i++){const x=w*(i+.6)/9.2,k=L[i];if(!k){HC.save();HC.translate(x,H2-14);HC.fillStyle='#ff7a2a';HC.font='italic 800 '+Math.round(54*z)+'px "Barlow Condensed",sans-serif';HC.textAlign='center';HC.globalAlpha=.75+.25*Math.sin(t*2);HC.fillText('?',0,-6*z);HC.restore();continue;}
+    const S=SPR[k],n=S.fr[((t*1.1+i*.31)%1)<.5?'idle0':'idle1'];HC.save();HC.translate(x,H2-14);HC.scale(z,z);if(IMG[k])HC.drawImage(IMG[k],n*S.fw,0,S.fw,S.fh,-S.ax,-(S.foot[n]??S.foot[0]),S.fw,S.fh);HC.restore();}}
+let last=0;function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;for(const s of stages)if(s.on&&(s.play||s.dirty)){if(s.play)s.t=(s.t+dt)%s.d.dur;s.dirty=0;render(s);}if(scrollY<innerHeight&&(!still||!tick.h)){tick.h=1;drawHero(now/1000);}requestAnimationFrame(tick);}
+function render(s){s.s.begin(s.d.edge);s.d.draw(s.s,s.t);s.s.key(s.t,s.d.keys);}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;window.__demo={stages,render};
+makeBG();loadSprites().then(()=>{window.__ready=1;requestAnimationFrame(tick);});
+}
+</script></body></html>
