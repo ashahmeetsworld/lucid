@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~05:21 AEDT · Toy 0.2.66 (Catalyst + toy link)
+- Wide playtest (144 matches, every arena, 1 to 3 bots, every level, four kinds of player) and an Easy one-on-one pass: report qa/wide-0.2.65/report.md. No crashes. Easy bots show their new moves, but a first-timer loses about 7 in 10 on Easy, mostly knocked off at full health and not getting back. Softer Easy hits didn't change that, so they're out; on Easy the Grappler now headbutts once and throws.
+- Fix: in Settings, up/down now reaches CONTROLS and BACK (the count was two rows short).
+- Draft, off: Hexer's new Q, "the doll" (Settings > MOVE SETS: NEW + DRAFT HEXER DOLL ON Q). Q drops a little doll of whoever she has cursed; anyone can hit it and the cursed one feels it wherever they are (60%); hit it yourself and it breaks. Three hits and it's gone, or 7 s.
+- Draft, off: second key layout, Space Q W E (Settings > CONTROLS, left or right): Space attack, W heavy, Q special, E block, Q and W together = frenzy; arrows move and jump. Shift still blocks.
+
 ## 26 Dec 2026 ~05:00 AEDT · Toy 0.2.65 (Catalyst + toy link)
 - "Does the fight go anywhere?" rerun at the full 5:00 clock: the longest stretch with no frenzy, broken guard or lost life is 38 to 61 s (our line is 20 s, a guess). The first one comes at a median 42 to 52 s. New draft, off by default: frenzy fills 2.5 times faster until the fight's first big moment. Settings row 9 is now "FRENZY FILLS FASTER: OFF / IN A 1V1 / UNTIL THE FIRST BIG MOMENT / BOTH". Both together cut the stretches by about a third; nothing tried reaches 20 s. Report: qa/turns-0.2.65/report.md. How often a fight should turn is his call.
 - Toy link carries the new attack poses (switched on); Catalyst doesn't until he's seen them.
