@@ -44,3 +44,7 @@ Draw-only weight and grace per fighter (MPROF in the toy): Holders heavy (small 
 ## Added in 0.2.22 · hit weight
 
 HITW per fighter scales screen shake (size and length) and burst on heavies and specials: Grappler 1.4 down to Assassin 0.8. Lights never shake more than before. Switch: TUNE.hitW.
+
+## DRAFT in 0.2.23 · bots ease off when winning
+
+EASED bot profiles for Easy and Normal, used while a bot is a life up or 35 health up on a human. Hard never eases. Settings row, RULES.ease.
