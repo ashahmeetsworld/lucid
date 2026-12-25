@@ -71,7 +71,7 @@ def bank(w, h, R, c=STONE2, seed=1):
 def steps(w, n, sh=8, c=STONE, side=True):
     """a stair straight up the screen. Treads pale, risers dark, both getting smaller and paler towards the top"""
     hs = [max(5, round(sh - 2.4 * i / max(1, n))) for i in range(n)][::-1]; s = Spr(w, sum(hs)); y = 0
-    for i, h in enumerate(hs): k = mix(c, '#fff4e0', .34 * (1 - i / n)); s.r(0, y, w, h - 3, lit(k, .22)); s.r(0, y, w, 1, lit(k, .5)); s.r(0, y + h - 3, w, 3, dim(k, .42)); s.r(0, y + h - 1, w, 1, dim(k, .6)); [s.r(x, y, 1, h - 3, dim(k, .12)) for x in range((i * 17) % 31, w, 31)]; y += h
+    for i, h in enumerate(hs): u = i / n; k = mix(mix(c, '#fff4e0', .4 * (1 - u)), '#8a7a80', .22 * u); r_ = 3 if h > 6 else 2; s.r(0, y, w, h - r_, lit(k, .2)); s.r(0, y, w, 1, lit(k, .5)); s.r(0, y + h - r_, w, r_, dim(k, .44 + .18 * u)); s.r(0, y + h - 1, w, 1, dim(k, .6 + .15 * u)); [s.r(x, y, 1, h - 3, dim(k, .12)) for x in range((i * 17) % 31, w, 31)]; y += h
     return s
 def slate(s, x, y, w, h, c=SLATE, hip=0):
     """a slate roof leaning towards us"""
@@ -88,7 +88,11 @@ def archwin(s, x, y, w, h, on=False, fr='#e8b890'):
     if not on: s.line(x + 2, y - 4, x + w - 4, y - 4 - (w - 6), '#8ab8d0', w=2); s.line(x + 3, y - 12, x + w - 4, y - 12 - (w - 7), '#5a88a8')
     s.r(x + w // 2 - 1, y - h, 2, h, dim(fr, .3)); s.r(x, y - h // 2, w, 1, dim(fr, .3))
 def ivy(s, x, y, w, h, seed, pal=('#1f3a3a', '#35603f', '#5a8a44', '#94ac4a', '#c0cc60')):
-    r = random.Random(seed); [s.line(x + w // 2, y, x + r.randrange(w), y - r.randrange(h // 2, h), '#4a2c38') for _ in range(4)]; t = Spr(s.w, s.h); lob = [(x + r.random() * w, y - r.random() ** 1.3 * h, 4 + r.random() * 6, 3.5 + r.random() * 4) for _ in range(max(5, w * h // 210))]; leaves(t, lob, pal, seed, 4, .3); t.a &= s.a; s.c[t.a] = t.c[t.a]; s.e[t.a] = 0
+    r = random.Random(seed); t = Spr(s.w, s.h); lob = []
+    for b in range(max(1, w // 13)):                                              # each stem starts in the ground and climbs without a gap
+        a = x + 5 + b * 13 + r.random() * 3; p = r.random() * 6; top = h * (.55 + r.random() * .45); z = 0
+        while z < top: k = 1 - z / h; lob.append((a + math.sin(z * .09 + p) * 5, y - z, 4.2 + 4 * k + r.random() * 2, 3.6 + 2 * k)); z += 5
+    leaves(t, lob, pal, seed, 4, .34); sh = np.roll(t.a, (3, 3), (0, 1)) & s.a & ~t.a & (s.e < 100); s.tint(sh, '#1c1030', .42); t.a &= s.a; s.c[t.a] = t.c[t.a]; s.e[t.a] = 0
 def cottage(w, h, R, on=True, c=BRICK, d=46, chim=True):
     """a brick house kept perfectly"""
     s = Spr(w + 6, h + d + 12); b = Spr(w, h); wall(b, 0, 0, w, h, 'brick', c, R); s.put(b, 3, d + 12); slate(s, 0, 12, w + 6, d, mix(SLATE, '#4a5a70', R.random() * .5), 7); f = h + d + 12
@@ -96,7 +100,7 @@ def cottage(w, h, R, on=True, c=BRICK, d=46, chim=True):
     if chim: s.r(w - 24, 1, 14, 24, dim(c, .1)); s.r(w - 24, 1, 14, 4, '#d8b8a0'); s.r(w - 14, 5, 4, 20, dim(c, .4)); s.r(w - 22, 0, 10, 2, '#3a2a3a')
     s.r(dx - 4, f - 46, 27, 46, '#e0b894'); s.r(dx - 4, f - 46, 27, 2, '#fbe0c0'); s.r(dx, f - 41, 19, 41, '#6a4030'); s.r(dx + 1, f - 40, 17, 40, '#9a5a38'); s.r(dx + 9, f - 40, 1, 40, '#5a3428'); s.r(dx + 3, f - 36, 13, 9, '#ffd890', 210) if on else s.r(dx + 3, f - 36, 13, 9, '#33506a'); s.r(dx + 15, f - 20, 2, 2, '#f0d080')
     for x in ([14, w - 28] if w > 90 else [w - 32]): archwin(s, x + 3, f - 14, 15, 24, on and R.random() < .6); s.r(x - 1, f - 11, 23, 6, '#7a4a38'); [s.r(x + i, f - 14, 3, 4, R.choice(['#e8586a', '#f4e0c0', '#5a9a50', '#f0a050'])) for i in range(0, 21, 4)]
-    ivy(s, 3 if R.random() < .5 else w - 22, f - 6, 24, h + 6, R.randrange(999)); return s.outline('#2a1428')
+    ivy(s, w - 15, f - 2, 15, h + 2, R.randrange(999)); return s.outline('#2a1428')
 def lantern(h=54):
     s = Spr(18, h); s.r(7, 16, 3, h - 18, '#4a3444'); s.r(7, 16, 1, h - 18, '#8a6a70'); s.r(4, h - 6, 9, 5, '#4a3444'); s.r(4, h - 6, 9, 1, '#9a7a78'); s.poly([(8, 1), (14, 6), (3, 6)], '#4a3444'); s.r(4, 7, 9, 9, '#ffdf98', 240); s.r(4, 7, 9, 2, '#fff8dc', 255); s.r(8, 7, 1, 9, '#7a5a50'); s.r(3, 15, 11, 2, '#4a3444'); return s.outline('#22122a')
 def urn(c='#c0b09c', f='#e8586a'):
@@ -137,7 +141,7 @@ def manor(R):
     for yy in range(f - 76, f - 6, 12): s.r(cx - 46, yy, 10, 9, '#f0c09c'); s.r(cx + 36, yy, 10, 9, '#c88a7c')
     s.r(cx - 33, f - 76, 66, 76, '#4a2830'); [(s.r(x, f - 74, 30, 74, '#a8642f'), s.r(x, f - 74, 2, 74, '#d8985a'), s.r(x + 28, f - 74, 2, 74, '#6a3828'), s.r(x + 6, f - 68, 18, 24, '#7a4428'), s.r(x + 8, f - 66, 14, 20, '#b8743a'), s.r(x + 6, f - 38, 18, 28, '#7a4428'), s.r(x + 8, f - 36, 14, 24, '#b8743a')) for x in (cx - 31, cx + 1)]; [s.ell(cx + q, f - 38, 2, 2.4, '#f8dc90') for q in (-5, 5)]
     s.r(X, f - 9, cx - 50 - X, 9, '#8a8490'); s.r(cx + 50, f - 9, X + w - cx - 50, 9, '#8a8490'); s.r(X, f - 9, cx - 50 - X, 2, '#c0b8bc'); s.r(cx + 50, f - 9, X + w - cx - 50, 2, '#c0b8bc')
-    for i, (a, b_, q) in enumerate(((52, 30, 96), (150, 26, 70))): ivy(s, X + a, f - 8, b_, q, 11 + i); ivy(s, X + w - a - b_, f - 8, b_, q, 11 + i)                 # even the ivy matches
+    for i, (a, b_, q) in enumerate(((56, 27, 104), (158, 14, 74))): ivy(s, X + a, f - 8, b_, q, 11 + i); ivy(s, X + w - a - b_, f - 8, b_, q, 11 + i)                 # even the ivy matches
     return s.outline('#2a1024'), d
 def gatehouse(R):
     w, h, d = 176, 104, 34; s = Spr(w + 2, h + d + 12); f = h + d + 12
@@ -169,5 +173,6 @@ def monarchs():
     s.r(cx - 5, by - 37, 10, 46, '#7cc8e8'); s.r(cx - 5, by - 37, 2, 46, '#d8f4fc'); s.r(cx + 1, by - 37, 2, 46, '#b0e4f4'); s.ell(cx, by + 10, 13, 4, '#d8f4fc'); s.ell(cx, by + 11, 8, 2, '#58b4dc')
     for i in range(12): a = i / 11 * math.pi; x, y = cx - math.cos(a) * 86, by - 1 + math.sin(a) * 37; s.r(x - 1, y, 1, 13, X) if 0 < i < 11 else None
     Y, X_ = np.mgrid[:H, :W]; m = (((X_ - cx) / 86.) ** 2 + ((Y - by - 13) / 38.) ** 2 <= 1) & (((X_ - cx) / 86.) ** 2 + ((Y - by + 1) / 37.) ** 2 > 1) & (Y > by); s.c[m] = C(D); s.a |= m; m2 = m & (X_ < cx - 20); s.c[m2] = C(c); [s.r(cx + math.cos(a) * 82, by + math.sin(a) * 36, 1, 13, X) for a in np.linspace(.3, 2.84, 11)]
+    for m in (-1, 1): x = cx + m * 52; s.r(x - 7, by + 25, 14, 5, L); s.r(x - 5, by + 26, 10, 20, '#58b4dc'); s.r(x - 5, by + 26, 2, 20, '#d8f4fc'); s.r(x + 1, by + 26, 1, 20, '#d8f4fc'); s.r(x - 7, by + 30, 2, 14, X); s.r(x + 5, by + 30, 2, 14, X)
     for i, (x, y) in enumerate(((cx - 34, by - 6), (cx + 32, by - 7), (cx - 38, by - 52), (cx + 30, by - 60), (cx - 80, by + 2))): [s.r(x + (j * 5) % 9, y + j % 3, 3, 2, ['#5a8a4c', '#7aa850'][j % 2]) for j in range(4)]
     return s.outline('#26303a')
