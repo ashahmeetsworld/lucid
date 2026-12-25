@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.38';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.39';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -237,7 +237,7 @@ function shrinkNext(S){if(!RULES.shrink||S.opts.tutorial||S.opts.training)return
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
 /* 25 Dec 19:15 his call: the effects stay exactly as 0.2.11. Layers that sat over or toned the effects are OFF (danger, pops, hold), and per-fighter weight can only add, never shrink. Locked by tests/look.js */
-const TUNE={mood:1,danger:0,pops:0,flub:1,arc:1,hold:0,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
+const TUNE={lerp:1,mood:1,danger:0,pops:0,flub:1,arc:1,hold:0,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
 const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0,shrink:0,lossRep:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
@@ -2116,7 +2116,13 @@ function render(){lrShot();HIT=[];if(screen==='play')cv.style.cursor='default';
 }
 let acc=0,last=performance.now();const DT=1000/60;
 function timeScale(){if(fx.slowT<=0)return 1;const k=fx.slowT/fx.slowM;return k>0.3?0.26:0.26+(1-k/0.3)*0.74;}
-function frame(now){acc+=Math.min(250,now-last)*timeScale();if(fx.slowT>0)fx.slowT--;last=now;let n=0;while(acc>=DT&&n<8){tick();acc-=DT;n++;}if(n>=8)acc=0;render();requestAnimationFrame(frame);}
+/* v0.2.39 smooth on fast screens: the fight steps 60 times a second, but a 120 or 144 Hz screen draws more often. Fighters are drawn between their last two positions (render only: real positions are put back straight after drawing), so motion glides instead of stuttering. Switch TUNE.lerp */
+const RP={};
+function frame(now){acc+=Math.min(250,now-last)*timeScale();if(fx.slowT>0)fx.slowT--;last=now;let n=0;const live=TUNE.lerp&&S&&screen==='play';
+  while(acc>=DT&&n<8){if(live)for(const f of S.F)RP[f.slot]=[f.x,f.y,S];tick();acc-=DT;n++;}if(n>=8)acc=0;
+  const al=acc/DT,keep=[];if(live&&S&&screen==='play'&&al>0&&al<1)for(const f of S.F){const p=RP[f.slot];if(!p||p[2]!==S)continue;const dx=f.x-p[0],dy=f.y-p[1];if(dx*dx+dy*dy>200*200)continue;keep.push([f,f.x,f.y]);f.x=p[0]+dx*al;f.y=p[1]+dy*al;}
+  if(FF.dbg.rec&&S&&S.F[0])FF.dbg.rec.push([performance.now(),S.F[0].x]);
+  try{render();}finally{for(const [f,x,y] of keep){f.x=x;f.y=y;}}requestAnimationFrame(frame);}
 
 /* ---------- test and network hooks ---------- */
 const FF=window.FF={version:VERSION,B,MOVES,w2s:(x,y)=>w2s(x,y),dbg:{ctx,cv,drawSprite},sprFrame:f=>sprFrame(f),roster:()=>ROSTER,hits:()=>HIT.map(h=>h.poly),menu:()=>({menuI,setI,pauseI,cur:sel.cur[0],pick:sel.pick[0],row:sel.row,cfg:sel.cfg}),fps:60,fx,sfx:SFX,
