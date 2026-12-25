@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~05:32 AEDT · Toy 0.2.67 (Catalyst + toy link)
+- Easy "way home" (our call, for Ashah to confirm; ON for Easy, Settings row 7 turns it off): on Easy a person gets back to the stage. The bot doesn't swing at you while you climb back; a wider ledge catch, one extra jump and an arrow with the key; the first knock of a life near full health stops at the edge; past the edge, hit-stun lets go sooner. A first-timer now wins about 6 in 10 Easy one-on-ones in the hall (was 3 in 10), fights just as lively. In the three main arenas it's 3 to 5 in 10 (was about 1 in 10): those arenas are much harder on a first-timer. Report: qa/easy-home-0.2.67/report.md. Normal, Hard and bots unchanged.
+- Hooked bots (Normal and Hard) now sometimes run on Anchor's chain, so his "run hard on it and he comes with you" shows up in bot fights.
+- Space-Q-W-E draft keys: Q waits 4 frames for W, so Q-then-W is a frenzy, not a special.
+
 ## 26 Dec 2026 ~05:21 AEDT · Toy 0.2.66 (Catalyst + toy link)
 - Wide playtest (144 matches, every arena, 1 to 3 bots, every level, four kinds of player) and an Easy one-on-one pass: report qa/wide-0.2.65/report.md. No crashes. Easy bots show their new moves, but a first-timer loses about 7 in 10 on Easy, mostly knocked off at full health and not getting back. Softer Easy hits didn't change that, so they're out; on Easy the Grappler now headbutts once and throws.
 - Fix: in Settings, up/down now reaches CONTROLS and BACK (the count was two rows short).

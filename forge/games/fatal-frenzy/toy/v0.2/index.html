@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.66';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.67';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -320,7 +320,7 @@ function shrinkNext(S){if(!RULES.shrink||RULES.rise||S.opts.tutorial||S.opts.tra
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
 /* 25 Dec 19:15 his call: the effects stay exactly as 0.2.11. Layers that sat over or toned the effects are OFF (danger, pops, hold), and per-fighter weight can only add, never shrink. Locked by tests/look.js */
 const TUNE={lerp:1,mood:1,danger:0,pops:0,flub:1,arc:1,hold:0,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
-const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0,shrink:0,lossRep:0,rise:0,steal:0,breath:0,gears:1,echo2:1,sets:1,warm:0,doll:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
+const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0,shrink:0,lossRep:0,rise:0,steal:0,breath:0,gears:1,echo2:1,sets:1,warm:0,doll:0,home:7} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
@@ -339,7 +339,11 @@ const PLAY_SIM=['ass','rush','grap','anch','boun','ward','hex','echo']; // 0.2.1
 const NINE=['rush','grap','ass','anch','boun','ward','hex','echo','rock'];
 for(const k of NINE)DIM[k]={w:FT[k].w,h:FT[k].h};
 const ftOf=f=>FT[f.kind]||null;
-function maxJ(f){const t=FT[f.kind];return (t?t.jumps:2)+(f.kind==='rock'&&f.fz>0?1:0);}
+function maxJ(f){const t=FT[f.kind];return (t?t.jumps:2)+(f.kind==='rock'&&f.fz>0?1:0)+(f.hx1|0);}
+/* v0.2.67 DRAFT, our call for him to confirm (RULES.home; Settings row 7): on Easy a person gets the way home. 1 = the bot backs off while you're off the stage and for a second after you're back; 2 = a wider ledge catch, one extra jump while off the stage, and an arrow over you that says which key; 4 = the first knock of a life that would carry you off near full health stops at the edge. Bots, Normal and Hard: unchanged. */
+const HOME_STUN=8; /* 8 = once you're past the edge, hit-stun lets go after 8 frames, so you can still steer and jump while you're near the lip */
+const homeOn=(S,f,b)=>(RULES.home&b)&&S.opts.level==='easy'&&!f.isBot&&!S.opts.training&&!S.opts.tutorial;
+function offMain(S,f){if(f.ground)return false;if(floorGone(S))return !platBelow(S,f.x,f.y);const hw=DIM[f.kind].w/2;return f.y>0||!mainSpans(S).some(([a,b])=>f.x+hw>a&&f.x-hw<b);}
 function walkOf(S,f){const t=FT[f.kind];let w=t?t.walk:WALK;if(f.kind==='rush'&&f.fz>0)w*=1.3;if(f.curse>0)w*=0.8;if(f.chill>0)w*=0.6;return w;}
 function gravOf(S,f){const t=FT[f.kind];let g=t?t.grav:1;if(S.lowG>0)g*=0.45;if(f.float>0)g*=0.25;if(f.curse>0&&TUNE.heavyLimb)g*=1.2;return g;}
 const SPAWN=[-360,360,-130,130];
@@ -398,7 +402,7 @@ function step(S,ins){
   for(const f of S.F){
     if(f.st==='atk')f.lastAtkE=S.tick;
     if(f.out){if(RULES.ghosts&&!S.ending&&!S.over)ghostStep(S,f,f.isBot?ghostBot(S,f):(ins[f.slot]|0));f.inp=0;f.prev=0;continue;}
-    let inp=f.isBot?botThink(S,f):(ins[f.slot]|0);
+    let inp=f.isBot?botThink(S,f):(ins[f.slot]|0);if(f.isBot&&f.level==='easy'&&(RULES.home&1)&&f.ground&&S.F.some(h=>h!==f&&homeOn(S,h,1)&&!h.out&&!h.respawn&&Math.abs(h.x-f.x)<340&&(offMain(S,h)||(h.homeT&&S.tick-h.homeT<40))))inp&=~(B.LIGHT|B.HEAVY|B.SPECIAL|B.FRENZY); /* v0.2.67 RULES.home 1: an Easy bot doesn't swing at you while you climb back, or for 2/3 s after */
     if((f.curse>0&&TUNE.flip&&(f.ground||TUNE.flipAir))||(f.flip>0&&RULES.sets))inp=(inp&~(B.L|B.R))|((inp&B.L)?B.R:0)|((inp&B.R)?B.L:0); // the Hexer's curse: left is right for a few seconds
     const pr=inp&~f.prev; f.prev=inp; f.inp=inp;
     if(pr){f.q|=pr;f.qT=6;} else if(f.qT>0&&!(f.hs>0&&RULES.sets)&&--f.qT===0) f.q=0; // v0.2.61 a press made during a hit's freeze waits it out (it was lost when the freeze outlasted the 6-frame buffer)
@@ -782,11 +786,14 @@ function physics(S,f,dir){
   else if(f.st!=='dash'){f.vx*=f.ground?(f.st==='atk'?0.85:0.75):0.98;}
   const oy=f.y,ox=f.x; f.x+=f.vx; f.y+=f.vy;
   const d=DIM[f.kind],hw=d.w/2;
+  if(f.keep>0){f.keep--;const k=f.keepS;if(k&&f.x<k[0]+hw+4&&f.vx<0){f.x=k[0]+hw+4;f.vx=0;f.k1=1;}else if(k&&f.x>k[1]-hw-4&&f.vx>0){f.x=k[1]-hw-4;f.vx=0;f.k1=1;}}
+  if(RULES.home&&!f.isBot){const o=offMain(S,f);if(o)f.wasOff=1;else if(f.ground&&f.wasOff){f.wasOff=0;f.homeT=S.tick;}f.hx1=(o&&homeOn(S,f,2))?1:0;if(o&&f.st==='stun'&&f.stun>HOME_STUN&&f.stun<900&&!f.held&&homeOn(S,f,8))f.stun=HOME_STUN;}
   for(const z of S.Z){if(z.k!=='wall'||z.o===f.slot)continue;const zx0=z.x-z.w/2,zx1=z.x+z.w/2;
     if(f.x+hw>zx0&&f.x-hw<zx1&&f.y>z.y-z.h&&f.y-d.h<z.y){if(ox<=z.x){f.x=zx0-hw;if(f.vx>0)f.vx=0;}else{f.x=zx1+hw;if(f.vx<0)f.vx=0;}}}
   f.ground=false;
   if(f.vy>=0){
     if(oy<=0&&f.y>=0&&mainSpans(S).some(([a,b])=>f.x+hw>a&&f.x-hw<b)){f.y=0;f.vy=0;f.ground=true;f.plat=-1;}
+    else if(f.y>=0&&oy<=40&&f.y<=48&&homeOn(S,f,2)&&f.st!=='stun'){const sp=mainSpans(S).find(([a,b])=>f.x+hw>a-44&&f.x-hw<b+44);if(sp){f.x=clamp(f.x,sp[0]+hw*0.4,sp[1]-hw*0.4);f.y=0;f.vy=0;f.vx=0;f.ground=true;f.plat=-1;ev(S,'catch',{s:f.slot,x:f.x,y:0});}} /* v0.2.67 RULES.home 2: the wider ledge catch */
     else if(f.dropT===0){for(let i=0;i<PLATS.length;i++){const p=PLATS[i];if(!platLive(S,p))continue;
       if(oy<=p.y&&f.y>=p.y&&f.x>p.x0-hw*0.6&&f.x<p.x1+hw*0.6){f.y=p.y;f.vy=0;f.ground=true;f.plat=i;break;}}
       if(!f.ground)for(const z of S.Z){if(z.k!=='ledge'||z.life<=0)continue;if(oy<=z.y&&f.y>=z.y&&Math.abs(f.x-z.x)<z.w/2+hw*0.5){f.y=z.y;f.vy=0;f.ground=true;f.plat=-2;break;}}}
@@ -890,6 +897,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   if(ky<0&&t.ground)ky=0.5; // a spike on the ground just pops them up
   if(a.kind==='boun'&&!t.ground&&!t.broken&&m.cls!=='grab'&&Math.abs(t.x)>MAIN.x1-30&&t.y>-140){dir=Math.sign(t.x);kx=0.55;ky=-0.55;ev(S,'edge',{s:a.slot,x:t.x,y:t.y-50,d:dir});} // waits at the edge so you never get back in
   t.vx=dir*k*kx;t.vy=(m.jab&&!t.broken)?-k*0.25:ky>=0?-(k*ky+2):-k*ky;
+  if(a.isBot&&!t.k1&&t.hp>=70&&t.y<=2&&homeOn(S,t,4)){const hw=DIM[t.kind].w/2,sp=mainSpans(S).find(([p,q])=>t.x+hw>p&&t.x-hw<q);if(sp){t.keep=70;t.keepS=sp;}} /* v0.2.67 RULES.home 4 */
   if(m.jab&&!proj&&!t.broken&&a.ground)a.vx=dir*k; // step in with the push so the light chain stays together
   t.st='stun';t.stun=(t.broken&&((TUNE.brokeLock&&(TUNE.brokeLock===3?a.kind==='echo':(m.cls!=='light'||a.kind==='echo'||TUNE.brokeLock>1)))||launch))?40:m.stun+(stuff?8:0)+(t.broken?6:0);if((!t.broken||!TUNE.brokeLock)&&t.stun<40&&t.cmb>TUNE.decayFrom)t.stun=Math.max(3,Math.round(t.stun*Math.max(0.3,1-TUNE.decay*(t.cmb-TUNE.decayFrom))));t.mv=null;t.dF=0;t.blocking=false;t.blockF=0;t.chain=0;t.brokenT=0;
   const hs=launch?8:m.hs;t.hs=hs;if(!proj)a.hs=Math.max(a.hs,hs); // impact stop on the two fighters only; everyone else keeps going
@@ -919,7 +927,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
 function ko(S,f){
   if(f.out||f.respawn>0)return;
   if(S.opts.training)f.lives++; // training: nobody runs out
-  f.lives--;f.falls++;
+  f.lives--;f.falls++;f.k1=0;f.keep=0;f.wasOff=0;f.hx1=0;
   if(f.lastHit>=0&&f.lastHit!==f.slot&&S.tick-f.lastHitF<300)S.F[f.lastHit].kos++;
   ev(S,'ko',{s:f.slot,x:clamp(f.x,-BLAST_X,BLAST_X),y:clamp(f.y,BLAST_UP,BLAST_DOWN),by:f.lastHit,ago:S.tick-f.lastHitF,mv:f.lastHitMv||'',br:f.broken?1:0});
   if(S.sp){gapCrack(S,S.gapR,Math.min(TW_KO_CAP,(f.fz>0?100:f.frenzy)*0.4),'fall');ev(S,'pitfeed',{s:f.slot,y:0});f.frenzy=0;}
@@ -952,6 +960,7 @@ function blkTo(f,dx){const d=dx>0?1:-1;return f.face===d?B.BLOCK:(d>0?B.R:B.L);}
 function botThink(S,f){
   if(f.level==='idle'||f.respawn>0)return 0;
   if(f.hold!=null&&RULES.sets){const t=S.F[f.hold],r=rnd(S);f.bot.hold=0;f.bot.t=0;if(!t||!t.held)return 0;if(f.holdI<10)return 0;if(t.held.n<1)return B.LIGHT;if(f.level==='easy')return B.HEAVY; /* v0.2.66 Easy shows the hold (one headbutt, then the throw) instead of three */const crowd=S.F.some(o=>o!==f&&o!==t&&!o.out&&!o.respawn);return t.held.n<3&&r<0.45?B.LIGHT:(crowd&&r<0.7?B.SPECIAL:B.HEAVY);}
+  if(RULES.sets&&f.ground&&f.st==='idle'&&f.level!=='easy'){const an=S.F.find(a=>a.kind==='anch'&&a.leash&&a.leash.t===f.slot);if(an&&Math.hypot(f.x-an.x,f.y-an.y)>an.leash.len-20&&(S.tick&7)===0&&rnd(S)<(f.level==='hard'?0.35:0.15)){f.bot.hold=0;return (f.x>an.x?B.R:B.L)|B.DASH;}} /* v0.2.67 hooked bots try to run on the chain (it can pull Anchor off his feet) */
   if(f.held&&RULES.sets){const lv=S.opts.level,h=f.held;if(h.rl!==h.bT){h.rl=h.bT;h.go=rnd(S)<(lv==='hard'?0.18:lv==='normal'?0.08:0.02);}if(h.go&&S.tick-h.bT>=2&&S.tick-h.bT<=5)return B.HEAVY;return 0;}
   const b=f.bot;let P=BOT[f.level]||BOT.normal;
   /* v0.2.23 DRAFT the first fight is a lesson: on Easy and Normal a bot that is clearly beating a player eases off (slower, fewer swings, no punishes) until the player catches up. Hard never eases. Switch: RULES.ease */
@@ -1118,7 +1127,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 const DEF={players:1,p1:'ass',p2:'rush',bots:1,level:'easy',arena:'hall',botK:[null,null,null]};
 const settings=load('ff.settings',DEF);if(settings.p1==='rock')settings.p1='echo';if(settings.p2==='rock')settings.p2='hex';
 /* v0.2.20 the undecided rules are DRAFTS he can switch in Settings (saved with the settings) */
-function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;RULES.warm=settings.dWarm===true?1:0;RULES.shrink=0;RULES.steal=settings.dSteal===true?1:0;RULES.breath=settings.dBreath===true?1:0;/* v0.2.55 his go (26 Dec 03:21, "im happy with all the moves in here"): the 26 Dec move sets are ON; Settings row 11 brings back the old ones */RULES.sets=settings.dOldSets===true?0:1;RULES.doll=RULES.sets&&settings.dDoll===true?1:0;RULES.gears=RULES.sets;RULES.echo2=RULES.sets;setsRoutes();RULES.lossRep=settings.dLoss===true?1:0;}
+function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.home=settings.dHome===false?0:7;RULES.duel=settings.dDuel===true?1:0;RULES.warm=settings.dWarm===true?1:0;RULES.shrink=0;RULES.steal=settings.dSteal===true?1:0;RULES.breath=settings.dBreath===true?1:0;/* v0.2.55 his go (26 Dec 03:21, "im happy with all the moves in here"): the 26 Dec move sets are ON; Settings row 11 brings back the old ones */RULES.sets=settings.dOldSets===true?0:1;RULES.doll=RULES.sets&&settings.dDoll===true?1:0;RULES.gears=RULES.sets;RULES.echo2=RULES.sets;setsRoutes();RULES.lossRep=settings.dLoss===true?1:0;}
 const stats=load('ff.stats',{matches:0,wins:0,kos:0,falls:0,finishers:0});
 if(Q.get('players'))settings.players=clamp(+Q.get('players'),1,2);
 if(Q.get('bots'))settings.bots=clamp(+Q.get('bots'),0,3);
@@ -1137,7 +1146,11 @@ const keys=new Set();
 const K1={ArrowLeft:B.L,ArrowRight:B.R,ArrowUp:B.JUMP,ArrowDown:B.DOWN,KeyA:B.L,KeyD:B.R,KeyW:B.JUMP,KeyS:B.DOWN,Space:B.LIGHT,KeyE:B.HEAVY,ControlLeft:B.HEAVY,ControlRight:B.HEAVY,KeyQ:B.SPECIAL,ShiftLeft:B.BLOCK,Tab:B.FRENZY};
 /* v0.2.66 DRAFT second key layout (tracker: "New keys as a second layout: Space, Q, W and E"; our guess, his call). Left hand only: Space attack, W heavy, Q special, E block, Q+W together = frenzy; arrows move, jump and aim (WASD off). Shift still blocks. Switch: Settings > CONTROLS, left/right. Off by default */
 const K1B={ArrowLeft:B.L,ArrowRight:B.R,ArrowUp:B.JUMP,ArrowDown:B.DOWN,Space:B.LIGHT,KeyW:B.HEAVY,KeyQ:B.SPECIAL,KeyE:B.BLOCK,ShiftLeft:B.BLOCK};
-function keyBits1(){if(!settings.keysB)return keyBits(K1);let b=keyBits(K1B);if(keys.has('KeyQ')&&keys.has('KeyW'))b=(b&~(B.SPECIAL|B.HEAVY))|B.FRENZY;return b;}
+let kbQ=0,kbFz=0;
+function keyBits1(){if(!settings.keysB)return keyBits(K1);let b=keyBits(K1B);const q=keys.has('KeyQ'),w=keys.has('KeyW');
+  if(q&&w){kbFz=1;kbQ=99;return (b&~(B.SPECIAL|B.HEAVY))|B.FRENZY;}if(kbFz){if(!q&&!w)kbFz=0;return b&~(B.SPECIAL|B.HEAVY);} /* after a frenzy, nothing fires until both keys are up */
+  if(q){if(kbQ<4){kbQ++;b&=~B.SPECIAL;}}else if(kbQ>0&&kbQ<4){kbQ=0;b|=B.SPECIAL;}else kbQ=0; /* Q waits 4 frames for W, so Q-then-W is a frenzy, not a special; a quick tap still fires */
+  return b;}
 const GAMEKEYS=new Set([...Object.keys(K1),'Enter','Escape','Backspace','KeyP']);
 addEventListener('keydown',e=>{if(GAMEKEYS.has(e.code))e.preventDefault();keys.add(e.code);});
 addEventListener('keyup',e=>{keys.delete(e.code);});
@@ -1310,7 +1323,7 @@ function simStep(ins){S.log.push(ins.slice());step(S,ins);if(S.opts.tutorial)tut
 /* v0.2.5 menu actions shared by keys and mouse */
 function titleAct(i){menuI=i;if(i===0)enterSelect();else if(i===1)FL.slam(),toast={s:'CAMPAIGN COMES AFTER BRAWL IS PERFECT',t:120};else if(i===2)enterSelect('training');else if(i===4)nextLook();else{screen='settings';setI=0;}}
 function setAct(i,ok){setI=i;if(i===0)settings.shake=settings.shake===true?'soft':settings.shake==='soft'?false:true; /* v0.2.35 WILD (default) / SOFT / OFF */else if(i===1)settings.rumble=!settings.rumble;else if(i===2){settings.fps=!settings.fps;showFps=settings.fps;}
-  else if(i===3)settings.flash=settings.flash===false;else if(i===4)settings.dGhost=!RULES.ghosts;else if(i===5)settings.dBlue=!RULES.blue;else if(i===6)settings.dLock=((TUNE.brokeLock|0)+1)%3;else if(i===7)settings.dEase=!RULES.ease;else if(i===8){const k=(RULES.duel?1:0)+(RULES.warm?2:0),n=(k+1)%4;settings.dDuel=!!(n&1);settings.dWarm=!!(n&2);}else if(i===9)settings.dSteal=!RULES.steal;else if(i===10)settings.dBreath=!RULES.breath;else if(i===11){if(RULES.sets&&!RULES.doll){settings.dDoll=true;}else if(RULES.sets){settings.dDoll=false;settings.dOldSets=true;}else settings.dOldSets=false;}else if(i===12)settings.dLoss=!RULES.lossRep;else if(i===13&&ok)screen='controls';else if(i===13)settings.keysB=!settings.keysB;else if(i===14&&ok)screen='title';applyDrafts();save('ff.settings',settings);}
+  else if(i===3)settings.flash=settings.flash===false;else if(i===4)settings.dGhost=!RULES.ghosts;else if(i===5)settings.dBlue=!RULES.blue;else if(i===6)settings.dLock=((TUNE.brokeLock|0)+1)%3;else if(i===7){const k=(RULES.ease?1:0)+(RULES.home?2:0),n=(k+3)%4;settings.dEase=!!(n&1);settings.dHome=!!(n&2);}else if(i===8){const k=(RULES.duel?1:0)+(RULES.warm?2:0),n=(k+1)%4;settings.dDuel=!!(n&1);settings.dWarm=!!(n&2);}else if(i===9)settings.dSteal=!RULES.steal;else if(i===10)settings.dBreath=!RULES.breath;else if(i===11){if(RULES.sets&&!RULES.doll){settings.dDoll=true;}else if(RULES.sets){settings.dDoll=false;settings.dOldSets=true;}else settings.dOldSets=false;}else if(i===12)settings.dLoss=!RULES.lossRep;else if(i===13&&ok)screen='controls';else if(i===13)settings.keysB=!settings.keysB;else if(i===14&&ok)screen='title';applyDrafts();save('ff.settings',settings);}
 function pauseAct(i){pauseI=i;if(i===0)screen='play';else if(i===1)rematch();else screen='title';}
 function tick(){
   const ub=uiBits(),ue=ub&~uPrev;uPrev=ub;
@@ -2322,6 +2335,7 @@ function drawHUD(){
     if(f.broken&&!f.out&&!f.respawn){ctx.save();ctx.translate(x+wc-58,y0-8);ctx.rotate(-0.08);ctx.fillStyle=RED;ctx.fillRect(-46,-16,96,26);T('BROKEN',2,4,16,CREAM,'center');ctx.restore();}
     if(f.respawn)T('BACK IN '+Math.ceil(f.respawn/60),x+wc-12,y0+24,11,'#aaa','right');
   });
+  for(const f of S.F){if(!f.hx1||f.out||f.respawn)continue;const L=f.jumps<maxJ(f)?'↑  JUMP':!f.upUsed?'↑ + Q':null;if(!L)continue;const [X,Y]=w2s(f.x,f.y-DIM[f.kind].h-30),c=pcol(f);T(L,X,Y-30,13,c,'center');T('▲',X,Y-48,18,c,'center');} /* v0.2.67 RULES.home 2: which key brings you back */
   // timer
   const s=Math.ceil(S.clock/60),txt=S.sd?'SUDDEN DEATH':Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   const big=S.sd?34:52;if(S.opts.tutorial)drawTut();else if(fx.slowT<=0){T(txt,cw/2+3,62+3,big,RED,'center');T(txt,cw/2,62,big,(!S.sd&&s<=10)?RED:CREAM,'center');}
@@ -2935,7 +2949,7 @@ function drawArena(){const cur=Math.max(0,ARENAS.indexOf(settings.arena)),places
 function drawSettings(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);ctx.fillStyle=RED;ctx.fillRect(0,0,cw,8);const u=UIS();
   T('SETTINGS',cw*0.06,ch*0.16,Math.min(80*u,cw/12),CREAM,'left');
-  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER',['OFF','IN A 1V1','UNTIL THE FIRST BIG MOMENT','BOTH'][(RULES.duel?1:0)+(RULES.warm?2:0)]],['DRAFT · A LAST-MOMENT BLOCK STEALS FRENZY',RULES.steal?'ON':'OFF'],['DRAFT · A HELD BREATH ON THE BIG MOMENTS',RULES.breath?'ON':'OFF'],['MOVE SETS',RULES.sets?(RULES.doll?'NEW + DRAFT HEXER DOLL ON Q':'NEW (26 DEC)'):'OLD'],['DRAFT · RESULTS SHOW HOW YOU LOST',RULES.lossRep?'ON':'OFF'],['CONTROLS',settings.keysB?'DRAFT KEYS: SPACE Q W E ▸':'▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
+  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · BOTS EASE OFF WHEN WINNING · EASY LETS YOU HOME',['BOTH OFF','EASE OFF ONLY','WAY HOME ONLY','BOTH ON'][(RULES.ease?1:0)+(RULES.home?2:0)]],['DRAFT · FRENZY FILLS FASTER',['OFF','IN A 1V1','UNTIL THE FIRST BIG MOMENT','BOTH'][(RULES.duel?1:0)+(RULES.warm?2:0)]],['DRAFT · A LAST-MOMENT BLOCK STEALS FRENZY',RULES.steal?'ON':'OFF'],['DRAFT · A HELD BREATH ON THE BIG MOMENTS',RULES.breath?'ON':'OFF'],['MOVE SETS',RULES.sets?(RULES.doll?'NEW + DRAFT HEXER DOLL ON Q':'NEW (26 DEC)'):'OLD'],['DRAFT · RESULTS SHOW HOW YOU LOST',RULES.lossRep?'ON':'OFF'],['CONTROLS',settings.keysB?'DRAFT KEYS: SPACE Q W E ▸':'▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
   it.forEach(([l,v],i)=>{const y=ch*0.32+i*rh,on=i===setI;hitRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84,()=>{setI=i;},()=>setAct(i,true));if(on){ctx.fillStyle=RED;ctx.fillRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84);}
     T(l,cw*0.06,y,Math.min(30*u,rh*0.5),on?INK:CREAM,'left');if(v)T(v,cw*0.06+Math.min(860*u,cw*0.84),y,Math.min(22*u,rh*0.4),on?INK:'#aaa','right',false);});
   T('↑ ↓ or mouse choose · ← → Space or click change · Esc back',cw*0.06,ch-24,Math.min(13*u,cw/90),'#77777e','left',false);

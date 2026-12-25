@@ -48,6 +48,8 @@ A new separate reviewer each round: black shapes, names hidden, shuffled, whole 
 - Toy 0.2.65 with everything on: rules 17/17, look 19/19, keys 27/28. The one that fails is the four-fighter frame rate, which fails the same way on the untouched 0.2.65 in this machine (54 a second clean, 52 with the poses).
 - The same bot fight on and off matches tick for tick.
 
+- Fixed after hand-over (18:40 UTC, before any build used it): a throw at the end of one match could flash its pose early in the next. The weld now forgets moments when a new match starts.
+
 ## Known
 - Closest pairs left: Echo's and Bouncer's forward lunges (7 out of 10 alike), Assassin's and Rushdown's flat air dives (7), Hexer's and Bouncer's air dives (7). Costume and weapon separate them.
 - Each fighter's four air strikes share one tuck and one landing pose.

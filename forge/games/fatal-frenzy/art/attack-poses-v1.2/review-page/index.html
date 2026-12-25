@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fighter attack drawings</title>
+<meta name="claude:search" content="Review board for new attack drawings in a noir pixel-art arena fighter. For each of eight fighters it plays a short film and shows every move before and after; the viewer marks yes, close or no, leaves a note, or says yes to all eight at once. Marks save.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0910;--ink:#f2e9d8;--dim:#b0a7b6;--red:#ff2a4a;--card:#15121d;--line:#2d2838}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:800;line-height:1;margin:0}h1{font-size:clamp(38px,6vw,52px)}h2{font-size:42px;color:var(--c)}
+p{margin:0;max-width:64ch}.in{max-width:1240px;margin:auto;padding:0 20px}
+header{background:var(--red);color:#0b0910}header .in{padding-block:30px 26px;display:grid;gap:14px;justify-items:start}header p{font-weight:500;font-size:18px}
+.all{display:flex;flex-wrap:wrap;gap:10px}.all button{border-color:#0b0910;color:#0b0910}#all{background:#0b0910;color:var(--ink);font-size:19px;min-height:54px;padding:10px 24px}
+nav{position:sticky;top:0;z-index:5;background:#0b0910f5;border-bottom:1px solid var(--line)}nav .in{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;min-height:56px;padding-block:6px}
+#dots{display:flex;flex-wrap:wrap;gap:4px 14px}#dots a{min-height:40px;display:flex;align-items:center;font:700 19px/1 "Barlow Condensed",sans-serif;color:var(--dim);text-decoration:none;border-bottom:3px solid var(--line)}#dots a.on{color:var(--c);border-color:var(--c)}
+#save{margin-left:auto;color:var(--dim);font-size:15px}#save.bad{color:#0b0910;background:#ffd23a;padding:4px 10px;font-weight:600}
+main{padding-block:28px 48px;display:grid;gap:32px}
+article{background:var(--card);scroll-margin-top:76px}.top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer}
+.bar{display:flex;gap:8px;padding:10px;flex-wrap:wrap}.r{padding:20px;display:grid;gap:14px;align-content:start}.r>p{color:var(--dim);font-size:16px}
+.v{display:grid;gap:8px}.v button{text-align:left;font-size:17px;min-height:48px}
+textarea{width:100%;background:#0b0910;color:var(--ink);border:1px solid #4a4358;padding:10px;font:16px/1.4 Barlow,sans-serif;resize:vertical;min-height:76px}
+button{font:600 15px/1.2 Barlow,sans-serif;min-height:44px;padding:8px 14px;background:transparent;color:var(--ink);border:2px solid #5b5369;cursor:pointer}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#0b0910}button[hidden]{display:none}
+.m{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px 8px;padding:6px 14px 18px}
+figure{margin:0;display:grid;gap:6px;align-content:end}figcaption{font-size:15px;line-height:1.25;font-weight:500}.pic{position:relative;aspect-ratio:236/392;background-repeat:no-repeat}
+.pic i{position:absolute;left:0;font:600 13px/1 Barlow,sans-serif;padding:4px 6px;background:#0b0910cc;color:var(--dim)}.pic i:first-child{top:0}.pic i:last-child{top:50%;color:#0b0910;background:var(--c)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}header :focus-visible{outline-color:#0b0910}
+.last{padding:20px;background:var(--card);display:grid;gap:10px;--c:var(--ink)}label{font-weight:600}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}#save{order:-1;margin-left:0;width:100%}}@media(max-width:420px){.m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="in"><h1>Do the new attack drawings go in?</h1><p>Each fighter now has their own body for almost every move, in place of one shared swing. These are drafts and they aren’t in the live game. The fighters’ designs, the fight and the effects are unchanged.</p><div class="all"><button id="all">Yes to all eight</button><button id="undo" hidden>Undo</button></div></div></header>
+<nav aria-label="Fighters"><div class="in"><div id="dots"></div><span id="save" role="status">Loading your marks…</span></div></nav>
+<main class="in" id="list"></main>
+<script>
+{
+const F=[["echo", "Echo", "#ff4fc8", "Every hit leaves a copy behind, and the copy does it again a beat late.", ["Space", "Second Space", "Third Space", "E", "Q, leaves a copy", "Down and Space", "Forward and Space", "Up and Space", "Air", "Air, forward", "Air, up", "Air, down"]], ["rush", "Rushdown", "#b8ff3c", "Never stops. One fist is out before the other is back.", ["Space", "Second Space", "Third Space", "E", "Q, spin", "Down and Space", "Forward and Space", "Up and Space", "Air", "Air, forward", "Air, up", "Air, down"]], ["ass", "Assassin", "#4fe3ff", "Cuts, passes, and puts the blade away behind you.", ["Space", "Second Space", "Third Space", "E", "E after a cut", "Down and Space", "Forward and Space", "Up and Space", "Air", "Air, forward", "Air, up", "Air, down"]], ["grap", "Grappler", "#ff4a4a", "Takes hold of you, keeps hold, then throws you with his whole back. His film is Space until he has you, headbutts, then the throw.", ["Space", "Second Space, and each headbutt", "Holds you", "E, throws you", "E", "Q, magnet", "Down and Space", "Forward and Space", "Up and Space", "Air", "Air, forward", "Air, up", "Air, down"]], ["ward", "Warden", "#6f9bff", "The barrier does the talking: slab, plough, board, tower.", ["Space", "Second Space", "Third Space", "E", "E at his own wall", "Down and Space", "Forward and Space", "Up and Space", "Air", "Air, forward", "Air, up", "Air, down"]], ["anch", "Anchor", "#3fe0b0", "Hooks you, sits down on the chain, then swings you. Run, and he comes with you.", ["Space, hooks you", "Second Space, yanks", "E, swings you", "E", "You ran, he came too", "E while you run", "Q, drags you", "Down and Space", "Forward and Space", "Up and Space", "Air", "Air, forward", "Air, up", "Air, down"]], ["boun", "Bouncer", "#ffc23a", "Hardly moves. One hand behind his back, one shoe out for you to trip on.", ["Space", "Second Space", "Third Space", "E", "Q, rope", "Down and Space", "Forward and Space", "Up and Space", "Air", "Air, forward", "Air, up", "Air, down"]], ["hex", "Hexer", "#b98aff", "Throws curses, hooks you with the staff, and hurts herself when she holds one too long.", ["Space", "Second Space", "Third Space", "E", "Hold Space, takes the curse", "Carries it", "Down and Space", "Forward and Space", "Up and Space", "Air", "Air, forward", "Air, up", "Air, down"]]];
+const V=[['yes','Yes, put it in'],['close','Close, needs work'],['no','No']];
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a){if(n==='on')for(const v in a.on)e.addEventListener(v,a.on[v]);else if(n==='text')e.textContent=a.text;else if(a[n]!=null)e.setAttribute(n,a[n]);}for(const x of k)if(x)e.append(x);return e;},$=i=>document.getElementById(i);
+/* saving: one document per fighter, plus ratings/overall. A mark made before the first read waits for it, then lands on top of what was stored. */
+const local={},remote={},timers={},busy={},views={};let db=null,ready=false,failed=0;const saveEl=$('save'),P=F.map(f=>'ratings/'+f[0]);
+const get=(p,f)=>(local[p]&&f in local[p])?local[p][f]:(remote[p]||{})[f];
+const status=(s,bad)=>{saveEl.textContent=s;saveEl.classList.toggle('bad',!!bad);},done=()=>{const n=P.filter(p=>get(p,'verdict')).length;status(n===8?'All eight marked, saved':n+' of 8 marked, saved');};
+function put(p,f,v){(local[p]=local[p]||{})[f]=v;(views[p]||[]).forEach(fn=>fn());status(ready?'Saving…':db===false?'Not saved: sign in to save':'Waiting to save…',db===false);clearTimeout(timers[p]);timers[p]=setTimeout(()=>flush(p),f==='note'?700:250);}
+async function flush(p){if(!ready||!local[p])return;if(busy[p]){busy[p]=2;return;}busy[p]=1;const sent={...local[p]},body={...(remote[p]||{}),...sent,build:'attack-poses-v1.2',at:new Date().toISOString()};
+  try{await db.doc(p).set(body);remote[p]=body;for(const f in sent)if(local[p][f]===sent[f])delete local[p][f];failed=0;const again=busy[p]===2;busy[p]=0;if(again||Object.keys(local[p]).length)flush(p);else if(!Object.values(local).some(o=>Object.keys(o).length))done();}
+  catch(e){busy[p]=0;status('Not saved yet, trying again…',true);if(failed++<8)setTimeout(()=>flush(p),3000+Math.random()*2000);else status('Couldn’t save. Reload and try again',true);}}
+function view(p,fn){(views[p]=views[p]||[]).push(fn);fn();}
+(async()=>{try{db=window.claude&&await claude.use('db');}catch(e){db=null;}if(!db){db=false;status('Not saving: open this signed in',true);return;}
+  const slow=setTimeout(()=>{if(!ready)status('Can’t reach your saved marks yet',true);},10000);
+  db.collection('ratings').onSnapshot(s=>{for(const d of s.docs){const p='ratings/'+d.id;if(!busy[p])remote[p]={...d.data()};(views[p]||[]).forEach(fn=>fn());}
+    if(!s.metadata.fromCache&&!ready){ready=true;clearTimeout(slow);done();Object.keys(local).forEach(flush);}},()=>{clearTimeout(slow);ready=false;status('Lost the connection. Reload to keep saving',true);});})();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!v._off)v.play().catch(()=>{});}else v.pause();}),{threshold:.5});
+const note=(p,id,hint,label)=>{const t=el('textarea',{id,rows:3,placeholder:hint,'aria-label':label,maxlength:4000,on:{input:()=>put(p,'note',t.value)}});view(p,()=>{const x=get(p,'note')||'';if(document.activeElement!==t&&t.value!==x)t.value=x;});return t;};
+F.forEach(([id,name,col,what,moves],n)=>{const p=P[n],N=moves.length,v=el('video',{'data-src':id+'.mp4',poster:id+'.jpg',playsinline:'',loop:'',preload:'none',tabindex:0,'aria-label':name+' film. Press to play or pause.'});v.muted=true;v._off=calm;
+  const tog=()=>{v._off=!v.paused;if(!v.src)v.src=v.dataset.src;v.paused?v.play().catch(()=>{}):v.pause();};v.addEventListener('click',tog);v.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog();}});
+  const pl=el('button',{text:'Play',on:{click:tog}}),big=el('button',{text:'Full screen',on:{click:()=>{const f=v.requestFullscreen||v.webkitEnterFullscreen;try{const r=f&&f.call(v);if(r&&r.catch)r.catch(()=>{});}catch(e){}}}});
+  v.addEventListener('play',()=>pl.textContent='Pause');v.addEventListener('pause',()=>pl.textContent='Play');
+  const bs=V.map(([k,t])=>{const b=el('button',{id:id+'-'+k,text:t,on:{click:()=>put(p,'verdict',get(p,'verdict')===k?null:k)}});view(p,()=>b.setAttribute('aria-pressed',get(p,'verdict')===k));return b;});
+  const pics=moves.map((m,i)=>el('figure',{},el('figcaption',{text:m}),el('div',{class:'pic',role:'img','aria-label':name+', '+m+': old drawing above, new below',style:'background-image:url('+id+'-moves.jpg);background-size:'+N*100+'% 100%;background-position:'+(i/(N-1)*100)+'% 0'},el('i',{text:'before'}),el('i',{text:'after'}))));
+  $('list').append(el('article',{id,style:'--c:'+col},el('div',{class:'top'},el('div',{},v,el('div',{class:'bar'},pl,big)),el('div',{class:'r'},el('h2',{text:name}),el('p',{text:what}),el('div',{class:'v',role:'group','aria-label':'Your call on '+name},...bs),note(p,id+'-note','What’s right, what’s off','Note on '+name))),el('div',{class:'m'},...pics)));
+  const d=el('a',{href:'#'+id,text:name,style:'--c:'+col});view(p,()=>{d.className=get(p,'verdict')?'on':'';});$('dots').append(d);seen.observe(v);});
+$('list').append(el('div',{class:'last'},el('label',{for:'overall-note',text:'Anything about all of them'}),note('ratings/overall','overall-note','A word or a rant','Note on all of them')));
+let before=null;$('all').addEventListener('click',()=>{const b=P.map(p=>get(p,'verdict')||null);if(b.every(x=>x==='yes'))return;before=b;P.forEach(p=>put(p,'verdict','yes'));$('undo').hidden=false;});
+$('undo').addEventListener('click',()=>{if(before)P.forEach((p,i)=>put(p,'verdict',before[i]));before=null;$('undo').hidden=true;});
+P.forEach(p=>view(p,()=>{$('all').textContent=P.every(q=>get(q,'verdict')==='yes')?'Yes to all eight, marked':'Yes to all eight';}));
+}
+</script></body></html>

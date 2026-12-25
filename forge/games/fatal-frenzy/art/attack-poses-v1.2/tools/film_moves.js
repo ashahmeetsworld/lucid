@@ -1,4 +1,4 @@
-// node film_moves.js build.html out.jpg [low,fwd,up,air,sig] [strikes.json] : real in-game frames of every direction on Space, every air hit and each fighter's signatures, one frame per pose, effects included. The json also holds the old drawing of the same tick, for before_after_moves.py.
+// node film_moves.js build.html out.jpg [space,low,fwd,up,air,sig] [strikes.json] : real in-game frames of every direction on Space, every air hit and each fighter's signatures, one frame per pose, effects included. The json also holds the old drawing of the same tick, for before_after_moves.py.
 const {chromium}=require('playwright');const [file,out,want,js]=process.argv.slice(2);const W=(want||'low,fwd,up,air,sig').split(',');const K=['echo','rush','ass','grap','ward','anch','boun','hex'];
 (async()=>{const b=await chromium.launch();const rows=await Promise.all(K.map(async k=>{const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log(k,'ERROR',e.message));await p.addInitScript(()=>{window.requestAnimationFrame=f=>{window.__raf=f;return 1;};});await p.goto('file://'+file);await p.waitForTimeout(900);
  const r=await p.evaluate(([k,W])=>{const B=FF.B,cv=document.querySelector('canvas'),fr=[];let S,f,t,seen;
@@ -6,6 +6,10 @@ const {chromium}=require('playwright');const [file,out,want,js]=process.argv.sli
   const shot=(tag,rival)=>{const n=FF.sprFrame(f);if(/^(idle|run|jump|block|hurt|blink)\d?$/.test(n)&&FF.__skip!==0)return;const s=tag+' '+(f.mv||'')+' '+n;seen[s]=(seen[s]||0)+1;if(seen[s]!==2)return;const u=[0,1].map(old=>{const was=FF.tune.poses;if(old)FF.tune.poses=0;const c=FF.dbg.ctx;c.setTransform(1,0,0,1,0,0);c.fillStyle='#39417e';c.fillRect(0,0,cv.width,cv.height);c.save();c.translate(520,560);c.scale(1.7,1.7);c.translate(-f.x,-f.y);if(rival)FF.dbg.drawSprite(t,false);FF.dbg.drawSprite(f,false);c.restore();const q=document.createElement('canvas');q.width=300;q.height=236;q.getContext('2d').drawImage(cv,250,150,630,496,0,0,300,236);FF.tune.poses=was;return q.toDataURL('image/jpeg',.9);});fr.push([s,u[0],u[1]]);};
   const go=(tag,n,ins,rival)=>{for(let i=0;i<n;i++){FF.run(1,[ins(i)|0,0]);shot(tag,rival);}};
   const press=btn=>i=>i<2?btn:0,near=k==='hex'?700:-90,dirs={low:B.DOWN,fwd:B.R,up:B.JUMP};
+  /* the first Space string into the heavy, at arm's length from a rival who isn't drawn */
+  if(W.includes('space')){start(k==='hex'?110:k==='anch'?60:-95);const n=[];let end=0,h=0;for(let i=0;i<260&&!(end&&i>end+40);i++){const mv=f.st==='atk'?f.mv:'';if(mv&&n[n.length-1]!==mv)n.push(mv);if(f.hold!=null)h++;const m=mv&&FF.MOVES[mv];if((m&&m.cls==='heavy')||h>3)end=end||i;
+    const at=i%5===0,b=end?0:k==='anch'?(at?(n.length>1?B.HEAVY:B.LIGHT):0):k==='hex'&&n.length===1&&i<40?(i===0?B.LIGHT:0):at?(n.length<3?B.LIGHT:!mv||f.mf>m.su+1?B.HEAVY:0):0;FF.run(1,[b,0]);shot('space');}
+    if(k==='grap'||k==='anch'){start(700);go('space',50,press(B.HEAVY));}}
   for(const d in dirs)if(W.includes(d)){start(700);if(dirs[d]!==B.JUMP)FF.run(1,[dirs[d],0]);go(d,45,press(B.LIGHT|dirs[d]));}
   if(W.includes('air')){for(const [d,btn] of [['air',0],['air fwd',B.R],['air up',B.JUMP],['air down',B.DOWN]]){start(700,1);if(btn&&btn!==B.JUMP)FF.run(1,[btn,0]);go(d,38,k==='ass'&&d==='air'?i=>i%4===0?B.LIGHT:0:press(B.LIGHT|btn));}}
   if(W.includes('sig')){

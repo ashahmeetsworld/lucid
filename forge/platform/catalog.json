@@ -1419,6 +1419,13 @@
           "size": 2688459,
           "sha256": "ca31cdae20b0c84f08ca0da8d320ead1ba2023f07a79a4e81451e72954c67765",
           "notes": "Hexer doll and Space-Q-W-E keys as drafts (off); settings keys reach every row; Easy Grappler hold shorter; wide playtest report"
+        },
+        {
+          "version": "0.2.67",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.67/index.html",
+          "size": 2691815,
+          "sha256": "0ea9de6055d91831621e615ceb0de87c2477e77a57bc4f25c8f8abb2471d2eff",
+          "notes": "Easy lets a first-timer get home (our call, switchable); hooked bots run on Anchor's chain; draft keys Q-then-W = frenzy"
         }
       ]
     }
