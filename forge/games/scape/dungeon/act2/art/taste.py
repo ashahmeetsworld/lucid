@@ -1,4 +1,4 @@
-"""TASTE monster drafts v0.2: shadow and light, no mouths, teeth or tongues (Ashah, 25 Dec 2026: spirit or shadow, never physical). Two families: LURKS come up through the floor where you stop; SIGNS are shop signs that got up and walked."""
+"""TASTE monster drafts v0.2: shadow and light (Ashah, 25 Dec 2026: spirit or shadow, never physical). The barker keeps its open mouth, faithful to Ashah's own picture; barkerdoor is the alternative to show beside it. Two families: LURKS come up through the floor where you stop; SIGNS are shop signs that got up and walked."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from px import *
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/taste/'; os.makedirs(OUT, exist_ok=True)
@@ -58,7 +58,23 @@ def flicker(f):                                                         # a stra
     s.line(14, 13, 16, 11, CR if o else AD)                             # the bracket it tore off the wall
     s.rect(18, 9 + t, 1, 3, GOD); s.rect(17, 8 + t, 3, 1, GOD)
     return s
-def barker(f):                                                          # a shopfront that walks: awning for a hat, windows for eyes, a roller door it throws up
+def teeth(s, x, y, n, c=CR, h=2, w=2):
+    for i in range(n): s.rect(x + i * (w + 1), y, w, h + (i % 2), c)
+def barker(f):                                                          # a shopfront that walks: awning for a hat, door for a mouth, the mat is its tongue
+    s = S(50, 60); b = f == 'idle1'; t = f == 'tell'; y = 6 + b; B = [hx('#1a1228'), hx('#2c1f42'), hx('#45305f'), hx('#64468a')]
+    s.body([13 + min(4, j * .3) for j in range(38)], 25, y + 11, B, folds=9)
+    s.rect(12, 54, 5, 3, INK); s.rect(33, 54, 5, 3, INK); s.rect(11, 57, 7, 2, IN2); s.rect(32, 57, 7, 2, IN2)
+    for i in range(-20, 20):                                            # awning: stripes, scalloped hem
+        for j in range(10):
+            if abs(i) < 13 + j * .75: c = ('#cdbfa2', '#fff0d4') if (i + 40) // 5 % 2 else ('#1c5a6a', '#2f8a94'); s.px(25 + i, y + 4 + j, c[1] if j < 3 else c[0])
+        if (i + 40) % 5 not in (0, 4) and abs(i) < 20: s.px(25 + i, y + 14, '#cdbfa2' if (i + 40) // 5 % 2 else '#1c5a6a')
+    s.rect(29, y - 2, 2, 6, VIO); s.rect(25, y - 4, 10, 5, PK if b or t else PKD); s.rect(27, y - 3, 6, 1, PKL if b or t else PK); s.rect(27, y - 1, 4, 1, PKL if b or t else PK); s.outline(INK)
+    for x in (15, 29): s.rect(x - 1, y + 16, 8, 7, INK); s.rect(x, y + 17, 6, 5, GO); s.rect(x + (3 if b else 2), y + 17, 2, 5, INK); s.px(x, y + 17, CR)
+    if t: s.rect(14, y + 25, 22, 20, INK); s.rect(16, y + 27, 18, 17, '#ff8a3a'); s.rect(18, y + 30, 14, 14, GO); s.rect(19, y + 34, 12, 13, PKD); s.rect(20, y + 34, 10, 20 - b, PK); s.rect(24, y + 36, 1, 16, PKD); teeth(s, 15, y + 25, 7, h=3)
+    else: s.rect(15, y + 26, 20, 8, INK); s.rect(17, y + 29, 16, 4, '#7a2c1c'); s.rect(19, y + 31, 12, 2, PKD); teeth(s, 16, y + 26, 6, h=2); s.rect(20, y + 33, 10, 3, PK); s.rect(20, y + 36, 10, 1, PKD)
+    for i in range(6): s.px(14 + i * 4, y + 15 + (i % 2), GO if (i + b) % 2 else CR)      # bulbs
+    return s
+def barkerdoor(f):                                                          # a shopfront that walks: awning for a hat, windows for eyes, a roller door it throws up
     s = S(50, 60); b = f == 'idle1'; t = f == 'tell'; y = 6 + b; B = [hx('#1a1228'), hx('#2c1f42'), hx('#45305f'), hx('#64468a')]
     s.body([13 + min(4, j * .3) for j in range(38)], 25, y + 11, B, folds=9)
     s.rect(12, 54, 5, 3, INK); s.rect(33, 54, 5, 3, INK); s.rect(11, 57, 7, 2, IN2); s.rect(32, 57, 7, 2, IN2)
@@ -97,7 +113,7 @@ def dealer(f):                                                          # not an
         hy += y - 7 - (t and i < 2) * 3 + (b and i % 2); s.ell(hx_, hy, 3, 3, [hx(c)], 0, False); s.px(hx_ - 1, hy - 1, '#ffffff'); s.ring(hx_, hy, 4.5, 4.5, c + '66' if False else c, None) if t else None
     for x in range(18, 49, 6): s.rect(x, y + 48, 1, 3, C[3])
     return s
-ALL = {'lurk': lurk, 'longlurk': longlurk, 'flicker': flicker, 'barker': barker, 'lantern': lantern, 'dealer': dealer}
+ALL = {'lurk': lurk, 'longlurk': longlurk, 'flicker': flicker, 'barker': barker, 'barkerdoor': barkerdoor, 'lantern': lantern, 'dealer': dealer}
 if __name__ == '__main__':
     for n, fn in ALL.items():
         for f in ('idle0', 'idle1', 'tell'): fn(f).im.save(f'{OUT}{n}-{f}.png')
