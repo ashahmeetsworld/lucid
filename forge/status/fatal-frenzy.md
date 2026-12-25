@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~18:10 AEDT · toy 0.2.21 shipped (the motion pass)
+
+- Each fighter now moves like who they are: Grappler, Anchor and Warden heavy and slow to settle with deep landings; Assassin and Rushdown swift, tipping into motion and snapping back; the rocket pitches with its flight. Draw-only, the fight itself is unchanged. Answers his 17 Dec animation note (grace and flow, identity through motion).
+
+---
+
 ## 25 Dec 2026, ~18:05 AEDT · toy 0.2.20 shipped (drafts as Settings switches)
 
 - Settings now holds the three open rules as switches: knocked-out players steer the abyss; the abyss hunts the leader; what pins a broken fighter. He can feel each way without code.

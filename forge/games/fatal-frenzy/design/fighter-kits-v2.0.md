@@ -35,3 +35,8 @@ cmbGap 20 (hits within 20 frames are one string, so decay and the breakout alway
 
 ## Not yet
 Own animation frames for the seven (they share 10 frames each: idle, run, jump, wind, slash, blink, hurt, block); his 18 Dec animation note waits for its own pass.
+
+
+## Added in 0.2.21 · motion profiles
+
+Draw-only weight and grace per fighter (MPROF in the toy): Holders heavy (small lean, slow settle, deep squash, camera jolt on big landings), Hunters swift (big lean, fast settle; Assassin trails at full speed), Hexer slow and deliberate, Echo and Bouncer light and quick, the rocket pitches with its flight. Switch: TUNE.motion.

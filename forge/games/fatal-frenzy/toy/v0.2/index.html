@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.20';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.21';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -232,7 +232,7 @@ const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
-const TUNE={invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
+const TUNE={motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
 const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
@@ -1547,6 +1547,31 @@ function sprFrame(f){const t=S?S.tick:0;
   return((t/30|0)&1)?'idle1':'idle0';}
 function sprBlit(sp,src,i,face,sx,sy,dx,dy){ctx.save();ctx.scale(face*sx,sy);ctx.imageSmoothingEnabled=false;ctx.drawImage(src,i*sp.fw,0,sp.fw,sp.fh,-sp.ax+(dx||0),-sp.foot[i]+(dy||0),sp.fw,sp.fh);ctx.restore();}
 function tagOk(f,d){if(fx.slowT>0)return false;const ty=f.y-d.h-22;for(const p of fx.pops)if(p.l>6&&Math.abs(p.x-f.x)<110&&Math.abs(p.y-ty)<90)return false;return true;}
+/* v0.2.21 the motion pass: weight and grace drawn on top of the frames (draw-only, the fight itself is untouched).
+   Each fighter moves like who they are: lean into motion, squash on landing, stretch on take-off, breathe at rest, lean back into a heavy wind-up.
+   lean = how far they tip into their run (radians) · ease = how fast they settle · squash/rec = landing give and recovery · stretch = take-off · breath = rest tempo
+   kick = heavy landings jolt the camera · trail = afterimages at speed · pitch = the rocket tips nose up and down */
+const MPROF={_:{lean:0.12,ease:0.18,squash:0.16,rec:0.08,stretch:0.06,breath:0.08},
+  grap:{lean:0.06,ease:0.09,squash:0.26,rec:0.045,stretch:0.03,breath:0.05,kick:1},
+  anch:{lean:0.07,ease:0.11,squash:0.22,rec:0.055,stretch:0.04,breath:0.055,kick:1},
+  ward:{lean:0.05,ease:0.12,squash:0.2,rec:0.06,stretch:0.03,breath:0.06,kick:1},
+  boun:{lean:0.08,ease:0.2,squash:0.12,rec:0.1,stretch:0.05,breath:0.07},
+  ass:{lean:0.2,ease:0.3,squash:0.1,rec:0.16,stretch:0.1,breath:0.11,trail:1},
+  rush:{lean:0.17,ease:0.26,squash:0.14,rec:0.12,stretch:0.09,breath:0.12},
+  hex:{lean:0.1,ease:0.1,squash:0.12,rec:0.045,stretch:0.05,breath:0.045},
+  echo:{lean:0.14,ease:0.22,squash:0.12,rec:0.1,stretch:0.08,breath:0.09},
+  rock:{lean:0.1,ease:0.2,squash:0.14,rec:0.1,stretch:0.04,breath:0.08,pitch:1}};
+const MO={};
+function motionOf(f,wu){const P=MPROF[f.kind]||MPROF._;let M=MO[f.slot];if(!M||M.k!==f.kind)M=MO[f.slot]={k:f.kind,lean:0,land:0,g:f.ground,vy:0,rot:0,mx:1,my:1};
+  if(f.ground&&!M.g&&M.vy>4){M.land=Math.min(1,M.vy/16);if(P.kick&&M.vy>11&&fx.kick)fx.kick(2,5);}M.g=f.ground;M.vy=f.vy;
+  let tl=(f.st==='stun'||f.st==='crack')?0:clamp(f.vx*P.lean/9,-P.lean,P.lean)*(f.ground?1:0.6);
+  if(wu>0)tl=-f.face*P.lean*0.9*wu;
+  M.lean+=(tl-M.lean)*P.ease;let rot=M.lean,mx=1,my=1;
+  if(M.land>0){my*=1-P.squash*M.land;mx*=1+P.squash*0.8*M.land;M.land=Math.max(0,M.land-P.rec);}
+  if(!f.ground&&f.vy<-5&&f.st!=='stun'){my*=1+P.stretch;mx*=1-P.stretch*0.7;}
+  if(f.st==='idle'&&f.ground&&Math.abs(f.vx)<0.5){const b=Math.sin(S.tick*P.breath+f.slot*1.7)*0.013;my*=1+b;mx*=1-b*0.5;}
+  if(P.pitch&&!f.ground)rot+=clamp(f.vy*0.02,-0.24,0.24)*f.face;
+  M.rot=rot;M.mx=mx;M.my=my;return M;}
 function drawSprite(f,sil,mode){
   const sp=SPR[f.kind],d=DIM[f.kind],col=pcol(f),nc=rimOf(f),gl=glowOf(f),t=S.tick;
   if(f.shield&&((t>>2)&1)&&!sil)return;
@@ -1558,9 +1583,10 @@ function drawSprite(f,sil,mode){
   let sx=sc,sy=sc;const m=f.st==='atk'?MOVES[f.mv]:null,act=m&&f.mf>=m.su&&f.mf<m.su+m.ac;
   if(act){const hv=m.cls==='heavy';sx*=hv?1.16:1.08;sy*=hv?0.9:0.96;}
   const wu=!sil&&!mode&&m&&m.cls==='heavy'&&f.mf<m.su?f.mf/m.su:0;if(wu>0.7)ctx.translate((Math.random()-0.5)*3,0);if(f.st==='jsq'){sy*=0.92;sx*=1.06;}
+  if(TUNE.motion&&!sil&&!xr){const M=mode?MO[f.slot]:motionOf(f,wu);if(M){ctx.rotate(M.rot);sx*=M.mx;sy*=M.my;}}
   if(mode==='rim'&&!xrOn(f)){ctx.globalAlpha=0.95;sprBlit(sp,gl,i,f.face,sx,sy,1,0);sprBlit(sp,gl,i,f.face,sx,sy,0,-1);sprBlit(sp,gl,i,f.face,sx,sy,-1,0);sprBlit(sp,sp.img,i,f.face,sx,sy);ctx.restore();ctx.font='italic 900 20px '+FONT;ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(f.name,f.x,f.y-d.h-22-(labelUp[f.slot]||0));return;}
   // afterimages: dash, blink, and the Ghost frenzy
-  if(!sil&&(f.st==='dash'||(m&&(m.blink||m.rush))||(f.fz>0&&Math.abs(f.vx)>2))){const dd=-(f.st==='dash'?f.dashDir:Math.sign(f.vx)||f.face);
+  if(!sil&&(f.st==='dash'||(m&&(m.blink||m.rush))||(f.fz>0&&Math.abs(f.vx)>2)||(TUNE.motion&&(MPROF[f.kind]||{}).trail&&Math.abs(f.vx)>6.5))){const dd=-(f.st==='dash'?f.dashDir:Math.sign(f.vx)||f.face);
     for(let k=1;k<=3;k++){ctx.globalAlpha=al*0.32/k;ctx.save();ctx.translate(dd*k*22,0);sprBlit(sp,gl,i,f.face,sx,sy);ctx.restore();}}
   if(wu>0){ctx.globalAlpha=al*(0.25+0.6*wu);const o=1+2*wu;for(const[o1,o2]of[[-o,0],[o,0],[0,-o],[0,o]])sprBlit(sp,sp.hot||gl,i,f.face,sx,sy,o1,o2);}
   ctx.globalAlpha=al;
@@ -2013,7 +2039,7 @@ function timeScale(){if(fx.slowT<=0)return 1;const k=fx.slowT/fx.slowM;return k>
 function frame(now){acc+=Math.min(250,now-last)*timeScale();if(fx.slowT>0)fx.slowT--;last=now;let n=0;while(acc>=DT&&n<8){tick();acc-=DT;n++;}if(n>=8)acc=0;render();requestAnimationFrame(frame);}
 
 /* ---------- test and network hooks ---------- */
-const FF=window.FF={version:VERSION,B,MOVES,sprFrame:f=>sprFrame(f),roster:()=>ROSTER,hits:()=>HIT.map(h=>h.poly),menu:()=>({menuI,setI,pauseI,cur:sel.cur[0],pick:sel.pick[0],row:sel.row,cfg:sel.cfg}),fps:60,fx,sfx:SFX,
+const FF=window.FF={version:VERSION,B,MOVES,w2s:(x,y)=>w2s(x,y),sprFrame:f=>sprFrame(f),roster:()=>ROSTER,hits:()=>HIT.map(h=>h.poly),menu:()=>({menuI,setI,pauseI,cur:sel.cur[0],pick:sel.pick[0],row:sel.row,cfg:sel.cfg}),fps:60,fx,sfx:SFX,
   get rules(){return RULES;},get tune(){return TUNE;},get state(){return S;},get sel(){return sel;},get tut(){return tut;},tutSkip(i){if(tut){tut.i=i;tut.ok=0;const n=TUT[i];if(n&&n.enter)n.enter();}},get screen(){return screen;},get settings(){return settings;},
   start(o){return startMatch(o);},
   /* run n frames at full speed. ins = array of input bitmasks per human slot (held the whole time) */
