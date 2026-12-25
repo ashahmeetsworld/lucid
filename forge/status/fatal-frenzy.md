@@ -4,7 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
-## 25 Dec 2026, ~18:10 AEDT · toy 0.2.21 shipped (the motion pass)
+## 25 Dec 2026, ~18:05 AEDT · toy 0.2.22 shipped (hit weight per fighter)
+
+- Heavy fighters' heavies now shake the room harder and longer; swift fighters hit crisp and short. Look only. Pairs with 0.2.21's motion pass.
+
+---
+
+## 25 Dec 2026, ~17:57 AEDT · toy 0.2.21 shipped (the motion pass)
 
 - Each fighter now moves like who they are: Grappler, Anchor and Warden heavy and slow to settle with deep landings; Assassin and Rushdown swift, tipping into motion and snapping back; the rocket pitches with its flight. Draw-only, the fight itself is unchanged. Answers his 17 Dec animation note (grace and flow, identity through motion).
 
