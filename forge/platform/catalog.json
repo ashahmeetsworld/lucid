@@ -929,6 +929,13 @@
           "size": 1169823,
           "sha256": "314f4d50420cf337b13b1133ec28925ce4f8cab4373e78f6f445e51073c58c05",
           "notes": "balance pass 2: 3 jumps for all, mantle, block recoil, Holders stuff, Grappler armour bug, smarter bots"
+        },
+        {
+          "version": "0.2.16",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.16/index.html",
+          "size": 1174064,
+          "sha256": "f92690449eeaabd73b14e2fcb391bdf1d992eaf5172fc0af6a76e280f21a02dc",
+          "notes": "balance pass 3: endless-string fix, bots block properly, masher read, Anchor chain wraps guard, Grappler heavier"
         }
       ]
     }
