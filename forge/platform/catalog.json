@@ -964,6 +964,13 @@
           "size": 1179385,
           "sha256": "b3f022f8808b041c8b1734fb1d8228ce8ad6d5b80d5c632854df6b5701ca53fb",
           "notes": "performance: 1440p pixel budget on big screens; Grappler throws hit harder"
+        },
+        {
+          "version": "0.2.19",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.19/index.html",
+          "size": 1179792,
+          "sha256": "3a2a0b68a8bffdc2ee94ca861f6cc9a62a458c01e9ea4493e340d85ea50688b1",
+          "notes": "invert flash via blend modes (no canvas filter); feel test 0.2.18; studio lessons"
         }
       ]
     }

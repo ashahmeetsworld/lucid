@@ -71,6 +71,14 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Before blaming the newest build for lag, time the same walk in old builds. One of Scape's worst was there 50 versions earlier.
 - Give the player's own PC a way to report slow moments. A test machine without a graphics card can't stand in for it (scape/demo/lag-src/lagrec.js: F9 shows and copies the list; nothing leaves the PC).
 
+- Fighting and action games (Fatal Frenzy, 25 Dec 2026): when only one thing kills (falling off), getting home decides most fights. Fix the way home first (same jumps for all, a ledge climb) and only then tune damage, or every damage change is noise.
+- Check that each bot intention produces the state it means (Fatal Frenzy, 25 Dec 2026). Our bots pressed block plus a direction, which the game reads as a roll: for weeks they rolled instead of blocking, and every balance number was measured on that. One bot threw away its fighter's signature tool. Log the bot's resulting state per intention before trusting a round robin.
+- Key a combo counter on time between hits, not on "still stunned" (Fatal Frenzy, 25 Dec 2026). A 1-frame gap reset ours, so decay and the breakout never fired and one string ran to 84 hits.
+- Draw every simulated object. Tools that exist only in the sim (walls, traps, a shadow copy) read as bugs to a player (Fatal Frenzy, 25 Dec 2026).
+- Small samples lie: 27 games a cell swung by 3-5 wins between identical builds. Use 70+ games a cell before calling a change better (Fatal Frenzy, 25 Dec 2026).
+- A brightness invert that keeps the hue needs no canvas filter: fill white with 'difference', then draw the original back with 'color' (hue and saturation from the original, brightness from the negative). Same look, no full-screen filter (Fatal Frenzy, 25 Dec 2026).
+- Cap the canvas backing store (we use 2560x1440 total) and let the browser scale up on big or high-density screens. For pixel art it holds, and every full-canvas copy gets cheaper (Fatal Frenzy, 25 Dec 2026).
+
 ## Per-game translation notes
 - Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud). Window: games/fatal-frenzy/build/READINESS.md (24 Dec). Its reply on these notes: games/fatal-frenzy/build/TRANSFER-RESPONSE.md.
 
