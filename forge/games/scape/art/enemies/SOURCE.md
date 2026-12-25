@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v2.6, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.7, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -100,3 +100,7 @@ Sheets: each creature appears once (frames + one in-game panel), no self-awarded
 - Hearing's wheel: "cool" = KEEP. Hearing's juggler: "i like it" = KEEP. Smell's doctor: "dope af" = KEEP. Taste's diver: "keep it but needs work cool idea" = redrawn, sheet-r1/diver-v0.3.png, NOT JUDGED (reviewer 7/9 on the try before; the wave was redrawn after).
 - No comment = OFF the full sheet (drawings kept): runner, whisper, ribbon, wings, bearer, cupper, echo, stack, palm, doorway, bath, hats, carrier, chair, plinth, and from v0.1 breath, moth, queue, brim. Our reading of Ashah's 25 Dec rule; told to Ashah.
 - Full sheet = monster-sheet-3x3-v0.9.png. Our note, not Ashah's: both Hearing keeps are many faces acting as one.
+
+## 26 Dec 2026, 3:33am AEDT (Ashah, pins on the reference row of sheet v0.9)
+- "remove image", "removei mage", "remove" = three pictures off the row: the hooded figures, the tiny-sprites sheet, the temple guardian. 15 pictures left. Our reading: off the row only; Ashah's 1:45am words about variety and strangeness still guide the monsters.
+- With-pictures sheet is now v0.10 (project files only). No monster changed, so the plain sheet stays v0.9.

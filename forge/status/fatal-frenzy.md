@@ -491,3 +491,12 @@ For the A·M·W OS / Zeitgeist Hub:
 - His call: v4.0 is turned down. "ground them first in making them realistic", "not at all abrasive", "out of sync".
 - Done: one ten second Grappler fight with real free recordings on its own frames, plus the silent twin. Games/fatal-frenzy/sound/v5.0/ holds the map, tools and sources. Two separate reviews.
 - Waiting on his ear. Nothing in the toy, nothing shipped. No other fighters until he has heard it.
+
+---
+
+## 26 Dec 2026 · soundtrack v1.0, title menu and three arenas
+- His ask: the trailer music is "the kind of music hte game needs to have"; a soundtrack for the title menu and each of the three arenas, "same exact vibe", slightly different to suit, maybe evolving with the gameplay or the setting.
+- Done: https://claude.ai/artifact/RKGgpa1kMVypSS2yqEQz7h. Four tracks in one key with one shared tune. Each moves from calm to chaos as the floor goes; frenzy opens the arenas up. Source and hand-over: games/fatal-frenzy/sound/music-v1.0/.
+- Overnight: phone sizes checked, a game-ready set at 11.3 MB (was 24), and levels for playing under the hits. All in the README there.
+- DRAFT: all of it, until he has heard it. Not in the toy, nothing shipped.
+- For the A·M·W OS / Zeitgeist Hub: nothing yet.

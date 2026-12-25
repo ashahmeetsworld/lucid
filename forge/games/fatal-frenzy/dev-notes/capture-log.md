@@ -78,6 +78,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 | 2026-12-25 | First Look | fighters, new character | Three candidates for the empty ninth spot, each shown as a moving sketch | design/essence-v1.0/src/new3.png | new |
 | 2026-12-25 | Why We Chose | controls | Why the fighters felt alike: the button you press most did the same thing for six of them | design/essence-v1.0/README.md | new |
 | 2026-12-26 | First Look | arenas, world | Three places, three ways to lose the floor: a skyscraper that breaks, a hotel that sinks, a market street that splits | art/arenas-v1.0/proof/ | new |
+| 2026-12-26 | First Look | music, arenas | One tune, three places: struck on steel beams, played by a lounge band that slides down with its hotel, thrown from ear to ear across a splitting street | sound/music-v1.0/README.md | new |
 | 2026-12-26 | It Broke | arena, readability | A pretty bridge in the background sat right at floor height behind the gap, so it looked like somewhere to land; it moved down and went dark | art/arenas-v1.0/README.md | new |
 
 ## Saved references (inspiration, not our moments)

@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 3:25 am Melbourne time",
+ "updated": "Sat 26 Dec, 3:30 am Melbourne time",
  "now": "New move sets, one fighter at a time, until 10 am",
  "sections": [
   {
@@ -9,8 +9,14 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.52",
+     "0.2.55",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
+    ],
+    [
+     "wait",
+     "Listen: the soundtrack, menu and three arenas",
+     "Headphones",
+     "https://claude.ai/artifact/RKGgpa1kMVypSS2yqEQz7h"
     ],
     [
      "wait",
@@ -116,14 +122,14 @@
      "0.2.49"
     ],
     [
-     "doing",
+     "done",
      "Rushdown: never stops, can't stop",
-     "Move set"
+     "0.2.55"
     ],
     [
-     "todo",
+     "done",
      "Echo: everything happens twice",
-     "Move set"
+     "0.2.55"
     ],
     [
      "todo",
@@ -181,8 +187,8 @@
      "About 8 am"
     ],
     [
-     "doing",
-     "Soundtrack: title menu and the three arenas, evolving with the fight",
+     "done",
+     "Soundtrack: menu and three arenas made, waiting on your ears",
      "You"
     ]
    ],
