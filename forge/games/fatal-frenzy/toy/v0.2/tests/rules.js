@@ -25,5 +25,10 @@ const h1=r.hp;r=await ghostRun(1,1);
 ok('the eruption hits the clear leader harder (blue draft)',r.hp<h1,{lead:r.hp,plain:h1});
 r=await ghostRun(0,0);
 ok('ghosts off: the knocked-out only watch',r.out&&r.hp===100&&r.gx==null,r);
+// 0.2.23 DRAFT: an Easy or Normal bot that is clearly winning eases off (FF.rules.ease); Hard never does
+const easeRun=(E,lv)=>ev(([E,lv])=>{FF.rules.ease=E;FF.start({players:1,bots:1,level:lv,p1:'ass',seed:5});const S=FF.state,me=S.F[0],bot=S.F[1];me.lives=1;FF.run(40);const r={eased:!!bot.eased};FF.rules.ease=1;return r;},[E,lv]);
+r=await easeRun(1,'normal');ok('a Normal bot a life up on you eases off (draft)',r.eased,r);
+r=await easeRun(1,'hard');ok('a Hard bot never eases off',!r.eased,r);
+r=await easeRun(0,'normal');ok('ease off switched off: the bot keeps pressing',!r.eased,r);
 ok('no page errors',errs.length===0,errs);
 console.log(pass+'/'+n+' passed');await b.close();})();

@@ -40,3 +40,19 @@ Own animation frames for the seven (they share 10 frames each: idle, run, jump, 
 ## Added in 0.2.21 · motion profiles
 
 Draw-only weight and grace per fighter (MPROF in the toy): Holders heavy (small lean, slow settle, deep squash, camera jolt on big landings), Hunters swift (big lean, fast settle; Assassin trails at full speed), Hexer slow and deliberate, Echo and Bouncer light and quick, the rocket pitches with its flight. Switch: TUNE.motion.
+
+## Added in 0.2.22 · hit weight
+
+HITW per fighter scales screen shake (size and length) and burst on heavies and specials: Grappler 1.4 down to Assassin 0.8. Lights never shake more than before. Switch: TUNE.hitW.
+
+## DRAFT in 0.2.23 · bots ease off when winning
+
+EASED bot profiles for Easy and Normal, used while a bot is a life up or 35 health up on a human. Hard never eases. Settings row, RULES.ease.
+
+## Added in 0.2.24 · swing body
+
+MPROF.swing per fighter: wind-up lean back, strike snap, follow-through settle (heavies 1.7x, specials 1.3x). Switch: TUNE.swing.
+
+## Changed in 0.2.25 · Normal balance
+
+Grappler (g_) and Warden (w_) move damage x1.1. Normal round robin now 36-60% for all nine.

@@ -4,13 +4,15 @@ import os, sys
 from PIL import Image, ImageDraw, ImageFont
 D = os.path.dirname(os.path.abspath(__file__)) + '/'; FONT, HERO, OUT = sys.argv[1:4]; Z = 6
 F = lambda n: ImageFont.truetype(FONT, n)
+V = {'taste': 'v0.3', 'touch': 'v0.2', 'thinking': 'v0.2'}
 SETS = {
  'taste': ('TASTE', 'Dungeon 4', (30, 22, 48), (255, 92, 168), [
-   ('lurk', 'Lurk', 'Comes up through the floor where you stop.', 'About to grab'),
-   ('longlurk', 'Long lurk', 'The bigger one. Reaches further.', 'About to grab'),
+   ('lurk', 'Lurk', 'Comes up through the floor where you stop.', 'Rising'),
+   ('longlurk', 'Long lurk', 'A long shadow nobody threw.', 'Leaning over you'),
    ('flicker', 'Flicker', 'A shop sign that got up. Only hurt while lit.', 'Lit, about to rush'),
-   ('barker', 'Barker', 'A whole shopfront. Snaps shut on you.', 'Mouth open, lit'),
-   ('hangeye', 'Hanging eye', 'Floats over gaps. For room 2.', 'Looking at you'),
+   ('barker', 'Barker', 'A whole shopfront, as in your picture. Snaps shut.', 'Mouth open, lit'),
+   ('barkerdoor', 'Barker, other option', 'The same shop with a roller door, no mouth.', 'Door up, lit'),
+   ('lantern', 'Lantern', 'Floats over gaps. For room 2.', 'Looking at you'),
    ('dealer', 'The dealer', 'Not an enemy. Makes offers. For room 3.', 'Offer on the table')]),
  'touch': ('TOUCH', 'Dungeon 5', (34, 34, 46), (255, 176, 104), [
    ('pall', 'Pall', 'A burial cloth with nobody under it.', 'About to wrap'),
@@ -32,7 +34,7 @@ for key, (name, sub, bg, ac, mons) in SETS.items():
     cols = 2; cw = max(c[4] for c in cards); rows = [cards[i:i + cols] for i in range(0, len(cards), cols)]
     H = 190 + sum(max(c[5] for c in r) + 230 for r in rows) + 30; W = cols * (cw + 40) + 40
     im = Image.new('RGBA', (W, H), bg + (255,)); d = ImageDraw.Draw(im)
-    d.text((44, 34), name, font=F(84), fill=ac); d.text((48, 126), sub + ' · every monster so far · first draft v0.1 · the boy is there for size', font=F(30), fill=(220, 216, 232))
+    d.text((44, 34), name, font=F(84), fill=ac); d.text((48, 126), sub + ' · every monster so far · first draft ' + V[key] + ' · the boy is there for size', font=F(30), fill=(220, 216, 232))
     y = 190
     for r in rows:
         rh = max(c[5] for c in r)
@@ -46,4 +48,4 @@ for key, (name, sub, bg, ac, mons) in SETS.items():
                 if lab: d.text((px, base + 22), lab, font=F(26), fill=ac if k == 3 else (170, 166, 190))
                 px += b.width + 8 * Z
         y += rh + 230
-    im.convert('RGB').save(f'{OUT}/monsters-{key}-v0.1.png'); print(key, im.size)
+    im.convert('RGB').save(f'{OUT}/monsters-{key}-{V[key]}.png'); print(key, im.size)
