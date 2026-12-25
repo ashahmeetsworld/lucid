@@ -860,3 +860,6 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 25 Dec 2026, evening AEDT · Scape · mine choir and boss v0.99.47 live
 - Help once you're lost in both fights, and damage to the boss stays after a fall. Feel test cleared it on results (test player: choir 78 s, boss 140 s with 2 falls). Not judged: how the shove and the arrows feel, by a person.
 - Still open: the boss's last part is still inside the mouth Ashah called too nightmarish. The shadow boss replaces it after the notes and Saturday's review.
+
+## 25 Dec 2026, 8:45pm AEDT · Scape · v0.99.49 LIVE
+- Birds, rabbits and butterflies past the first haven; a stray green strip on the empty beach gone. Moving daylight is a draft for the 9am session, not live.
