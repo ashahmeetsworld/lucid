@@ -1244,6 +1244,13 @@
           "size": 1198479,
           "sha256": "c4a2ee3cfd5b3d391e6b5949d1634a4adf71dee7ea45c3e57158cd8fe2c46de0",
           "notes": "Catalyst catch-up: smooth motion on fast screens, Normal bot recovers more, two draft rules off"
+        },
+        {
+          "version": "0.2.41",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.41/index.html",
+          "size": 1212011,
+          "sha256": "c3bba50c990143ba82284c9c308f2da3aeefa71876b237e481ac559ebabbe7d2",
+          "notes": "Anchor's leash, Grappler's magnet, Hexer's bolt on Space; rising abyss draft off"
         }
       ]
     }
