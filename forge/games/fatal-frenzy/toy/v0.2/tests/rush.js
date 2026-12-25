@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+'  '+JSON.stringify(i));};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});
  const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto(process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(500);
+ await p.goto(process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(500);await p.evaluate(()=>{FF.rules.legacy=1;FF.rules.walls=0;}); /* 0.2.13: these check move data under the old rules; tests/rules.js checks his 18 Dec rules */
  const run=fn=>p.evaluate(fn=>new Function('FF','B',fn)(FF,FF.B),fn);
  const setup="FF.start({players:2,bots:0,seed:4,p1:'rush',p2:'ass'});FF.run(150);const S=FF.state,a=S.F[0],t=S.F[1];a.x=-200;t.x=-120;a.face=1;t.face=-1;const P=(bits,n)=>FF.run(n,[bits,0]);";
  let r=await run(setup+"const h0=t.hp;P(B.SPECIAL,1);P(0,50);return{dmg:h0-t.hp,hits:a.hits};");

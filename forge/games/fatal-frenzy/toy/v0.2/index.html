@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.12';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.13';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -146,11 +146,14 @@ const DASH_LEN=10, DASH_WAIT=30, DASHV=16, DASH_INV=4;
 const BLOCK_CRACK=120, CRACK_STUN=40, BLOCK_CUT=0.8;
 const FZ_LEN=480, FZ_MULT=1.25, FZ_BURN=4/60;
 const COMBO_BREAK=16;
-const LIVES=3, BROKEN_GRACE=90, MATCH_F=180*60, RESPAWN_F=120, SHIELD_F=90, BROKEN_BACK=30;
+const LIVES=3, BROKEN_GRACE=90, MATCH_F=300*60, RESPAWN_F=120, SHIELD_F=90, BROKEN_BACK=45;
 const CHARGE_FIRST=30*60, CHARGE_EVERY=40*60, CHARGE_GAIN=35;
 const MAIN={x0:-800,x1:800,depth:160};
 const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-360}];
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
+/* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
+   DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
+const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzHurt:0.4,fzGive:1,walls:1,legacy:0}; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
@@ -226,7 +229,10 @@ function step(S,ins){
   for(const f of S.F){if(f.fz>0&&!f.out&&!f.respawn)for(const t of S.F){
     if(t!==f&&!t.out&&!t.respawn&&t.ground&&t.plat===-1&&!t.shield&&!t.broken) t.hp=Math.max(1,t.hp-FZ_BURN);}}
   for(const f of S.F){if(f.out||f.respawn)continue;
-    if(f.x<-BLAST_X||f.x>BLAST_X||f.y>BLAST_DOWN||f.y<BLAST_UP) ko(S,f);}
+    if(!RULES.walls&&(f.x<-BLAST_X||f.x>BLAST_X||f.y<BLAST_UP)){ko(S,f);continue;}
+    if(f.x<-BLAST_X){f.x=-BLAST_X;if(f.vx<0)f.vx=-f.vx*0.25;}else if(f.x>BLAST_X){f.x=BLAST_X;if(f.vx>0)f.vx=-f.vx*0.25;}
+    if(f.y<BLAST_UP){f.y=BLAST_UP;if(f.vy<0)f.vy=0;}
+    if(f.y>BLAST_DOWN) ko(S,f);}
   checkEnd(S); // after all KOs this frame, so a double KO is a draw, not slot order
 }
 
@@ -318,7 +324,7 @@ function atk(S,f){
   const dir=((f.inp&B.R)?1:0)-((f.inp&B.L)?1:0),done=f.mf>=m.su+m.ac;
   if(m.lunge&&f.mf===m.su&&f.ground)f.vx=f.face*m.lunge;
   if(m.rush&&f.mf>=m.su&&f.mf<m.su+m.ac){f.vx=f.face*m.rush;f.vy=-GRAV;}
-  if(m.rise&&f.mf===m.su){f.vy=-m.rise;f.ground=false;f.upUsed=true;if(m.float)f.float=m.float;}
+  if(m.rise&&f.mf===m.su){f.vy=-m.rise*(f.broken&&!f.ground&&!RULES.legacy?RULES.brokenUp:1);f.ground=false;f.upUsed=true;if(m.float)f.float=m.float;}
   if(m.slide&&f.mf>=m.su&&f.mf<m.su+m.ac&&f.ground)f.vx=f.face*m.slide;
   if(m.tornado&&f.mf>=m.su&&f.mf<m.su+m.ac){f.vx=clamp(f.vx+dir*1.2,-8,8)*0.96;if(f.q&B.JUMP){f.q&=~B.JUMP;f.vy=Math.min(f.vy,-7);f.ground=false;}else if(!f.ground)f.vy=Math.min(f.vy,2);if(S.tick%6===0)ev(S,'spin',{s:f.slot,x:f.x,y:f.y});}
   if(m.loop&&f.mf===m.su+m.ac){f.glide=1;ev(S,'loop',{s:f.slot,x:f.x,y:f.y});}
@@ -482,9 +488,10 @@ function hits(S){
     for(const t of S.F){if(t.slot===p.o||!hittable(t))continue;
       if(ov([p.x-p.w/2,p.y-p.h/2,p.w,p.h],body(t))){applyHit(S,S.F[p.o],t,p.mv||'special',Math.sign(p.vx)||(t.x<p.x?-1:1),p.x,true);p.life=0;break;}}}
   S.P=S.P.filter(p=>p.life>0);
-  for(const a of S.F){const hb=activeBox(a);if(!hb)continue;
-    for(const t of S.F){if(t===a||!hittable(t)||(a.hitIds&(1<<t.slot)))continue;
-      if(ov(hb,body(t))){a.hitIds|=1<<t.slot;const m=MOVES[a.mv];applyHit(S,a,t,a.mv,m.around?(Math.sign(t.x-a.x)||a.face):a.face,hb[0]+hb[2]/2);}}}
+  for(const a of S.F){const hb=activeBox(a);if(!hb)continue;const mv=a.mv,m=MOVES[mv];if(!m)continue;
+    for(const t of S.F){if(a.mv!==mv)break; // a counter can end the move mid-loop
+      if(t===a||!hittable(t)||(a.hitIds&(1<<t.slot)))continue;
+      if(ov(hb,body(t))){a.hitIds|=1<<t.slot;applyHit(S,a,t,mv,m.around?(Math.sign(t.x-a.x)||a.face):a.face,hb[0]+hb[2]/2);}}}
 }
 function applyHit(S,a,t,mv,dir,hx,proj){
   const m=MOVES[mv];let dmg=m.dmg,kb=m.kb,kx=m.kx,ky=m.ky;
@@ -523,11 +530,11 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   if(a.kind==='boun')kx*=1.25;
   // v0.2.10 combo decay: a string keeps its bite for a few hits, then damage and hit-stun fade, and hit 13 breaks you out
   {const cont=t.st==='stun'&&S.tick-(t.cmbF||-999)<=45;t.cmb=cont?(t.cmb||0)+1:1;t.cmbS=cont?(t.cmbS||0)+(m.multi?0.34:1):1;t.cmbF=S.tick;if(t.cmbS>3&&!m.sp)dmg*=Math.max(0.45,1-0.06*(t.cmbS-3));} // stun fades per hit; damage fades per move (a multi-hit counts a third a hit)
-  a.conn=1;const lost=100-t.hp,wasBroken=t.broken;let launch=false;
+  if(!RULES.legacy)dmg*=RULES.dmg;a.conn=1;const lost=100-t.hp,wasBroken=t.broken;let launch=false;
   t.hp-=dmg;
   if(!t.broken&&t.hp<=0){t.hp=0;t.broken=true;t.brokenT=0;launch=true;}
   if(t.broken)t.hp=0;
-  const k=kb*(wasBroken?2.5:1)*(1+0.01*lost)*(FT[t.kind]?FT[t.kind].wt:1)*(a.kind==='hex'&&a.fz>0&&t.curse>0?1.3:1);
+  const k=kb*(RULES.legacy?1+0.01*lost:RULES.kb)*(wasBroken?2.5:1)*(FT[t.kind]?FT[t.kind].wt:1)*(a.kind==='hex'&&a.fz>0&&t.curse>0?1.3:1);
   if(m.jab&&t.broken)ky=0.55;
   if(ky<0&&t.ground)ky=0.5; // a spike on the ground just pops them up
   t.vx=dir*k*kx;t.vy=(m.jab&&!t.broken)?-k*0.25:ky>=0?-(k*ky+2):-k*ky;
@@ -536,10 +543,10 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   const hs=launch?8:m.hs;t.hs=hs;if(!proj)a.hs=Math.max(a.hs,hs); // impact stop on the two fighters only; everyone else keeps going
   t.lastHit=a.slot;t.lastHitF=S.tick;
   if(t.cmb>=COMBO_BREAK&&!t.broken){t.stun=2;t.shield=Math.max(t.shield,18);t.vx=dir*Math.max(Math.abs(t.vx),9);t.vy=Math.min(t.vy,-5);t.cmb=0;t.cmbS=0;ev(S,'breakout',{s:t.slot,x:t.x,y:hy});}
-  if(a.fz===0&&a!==t)a.frenzy=Math.min(100,a.frenzy+3);
+  if(a.fz===0&&a!==t)a.frenzy=Math.min(100,a.frenzy+(RULES.legacy?3:RULES.fzGive));
   t.hitBy=t.hitBy.filter(h=>S.tick-h.f<180&&h.s!==a.slot);t.hitBy.push({s:a.slot,f:S.tick});
   const n=t.hitBy.length,gm=n>=3?3:n===2?2:1;
-  if(t.fz===0)t.frenzy=Math.min(100,t.frenzy+5*gm);
+  if(t.fz===0)t.frenzy=Math.min(100,t.frenzy+(RULES.legacy?5:(1+dmg*RULES.fzHurt))*gm);
   if(mv==='special'&&a.kind==='B')t.mark={by:a.slot,t:300};
   if(m.curse)t.curse=Math.max(t.curse,m.curse);
   if(m.cage){t.cage=m.stun;t.vx=0;t.vy=Math.min(t.vy,0)*0.2;}
@@ -1780,7 +1787,7 @@ function frame(now){acc+=Math.min(250,now-last)*timeScale();if(fx.slowT>0)fx.slo
 
 /* ---------- test and network hooks ---------- */
 const FF=window.FF={version:VERSION,B,MOVES,sprFrame:f=>sprFrame(f),roster:()=>ROSTER,hits:()=>HIT.map(h=>h.poly),menu:()=>({menuI,setI,pauseI,cur:sel.cur[0],pick:sel.pick[0],row:sel.row,cfg:sel.cfg}),fps:60,fx,sfx:SFX,
-  get state(){return S;},get sel(){return sel;},get tut(){return tut;},tutSkip(i){if(tut){tut.i=i;tut.ok=0;const n=TUT[i];if(n&&n.enter)n.enter();}},get screen(){return screen;},get settings(){return settings;},
+  get rules(){return RULES;},get state(){return S;},get sel(){return sel;},get tut(){return tut;},tutSkip(i){if(tut){tut.i=i;tut.ok=0;const n=TUT[i];if(n&&n.enter)n.enter();}},get screen(){return screen;},get settings(){return settings;},
   start(o){return startMatch(o);},
   /* run n frames at full speed. ins = array of input bitmasks per human slot (held the whole time) */
   run(n,ins){for(let i=0;i<n&&S&&!S.over;i++){simStep(ins||[0,0]);fx.update();}if(S&&S.over&&screen==='play'){endMatch();screen='results';}return S;},
