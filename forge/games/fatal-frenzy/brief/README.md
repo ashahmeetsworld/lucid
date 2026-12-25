@@ -20,3 +20,8 @@ Order: 1 the big picture · 2 the fight · 3 the nine · 4 the hands · 5 the wo
 
 ## Measured on toy 0.2.40 (bots, Normal, 60 matches each)
 Share of frenzy earned from being hit: 56% one-on-one, 76% four-way. From landing hits: 24% and 17%. From the charge-up pickup: 21% and 7%. Per hit taken 0.94 and 1.70; per hit landed 0.40. The meter never drops outside frenzy, so hiding is free.
+
+## Parked for layer 2 (the fight)
+- Turning points: scripted fights go 30 to 73 s in the first 90 without one (a frenzy, a guard broken, a finisher, a life lost) on every full feel test from 0.2.18 on; it was 10 to 17 s on 0.2.11 (23 for the experimenter). Partly the longer rounds since 18 Dec. Ask him: how often should a fight turn? (20 s is only a guess.) Check: toy/v0.2/tests/turns.js; detail: build/TEAM.md, "Open right now". From the build and quality team thread.
+- Our own finding: on Hard, mashing beats timing (7 of 12 v 0 of 12).
+- Still open from before: zero health, being knocked out, the blue shell.
