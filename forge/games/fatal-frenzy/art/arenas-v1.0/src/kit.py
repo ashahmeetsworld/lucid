@@ -196,5 +196,6 @@ def states(base,top,rng,n,core='#f4ffff',hot='#5fd8ff',edge='#ff6bd0',core1='#a6
     g1*=low;g2*=low
     # falling pieces, side by side on one sheet
     sw=sum(q[1][2]-q[1][0]+1 for q in pieces);sheet=Image.new('RGBA',(sw,H));x=0;boxes=[]
+    for pc,_ in pieces:pc.c*=.66                                    # a falling piece is dim, so nobody tries to land on it
     for pc,(x0,y0,x1,y1) in pieces:sheet.paste(pc.img().crop((x0,y0,x1,y1)),(x,0));boxes.append([int(x),0,int(x1-x0),int(y1-y0),int(x0),int(y0)]);x+=x1-x0+1
     return dict(whole=base.img(),cracked=c.img(),broken=b.img(),g1=light(g1,hot1),g2=light(g2,hx(hot)*(1-np.clip(blur((gap&solid&(np.sin(xx*.05)>0)).astype(np.float32),9)*2.4,0,1)[...,None])+hx(edge)*np.clip(blur((gap&solid&(np.sin(xx*.05)>0)).astype(np.float32),9)*2.4,0,1)[...,None]),bits=sheet),dict(top=top,boxes=boxes)

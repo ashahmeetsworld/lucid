@@ -4,6 +4,8 @@
 Newest on top. `date · project · version · what changed`
 
 - 2026-12-26 · Fatal Frenzy · TRANSFER.md: sound as a language (one material per character, the same hit opened or closed by who it helps, warnings as the voice backwards), and a safe way for review pages to save (draft method).
+- 2026-12-26 · Fatal Frenzy · TRANSFER.md: make content from the game's own drawing code, and how to close a loop exactly.
+- 2026-12-26 · Fatal Frenzy · TRANSFER.md: judge a background with the floor gone (from three painted arenas).
 - 2026-12-25 · Scape · games/scape/dungeon/FIGHTING-CALLS-CHECK.md v1.0 (new): every settled fighting call against the live code. Lesson for every game: a system that only runs in a test mode doesn't count as built; check calls against the place people play.
 - 2026-12-25 · Scape · PLAYLIST-STUDY.md v1.2: both playlists read again for party fights and dungeons (92 of 94 have words). New section, all draft. Its old line telling Scape not to run the study again is gone.
 - 2026-12-25 · Fatal Frenzy · forge/platform/ship.py: Fatal Frenzy added to STRICT, so a build that lost something live, reuses a number or is older than the newest is refused, as for Scape. Nothing shipped.

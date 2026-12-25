@@ -218,13 +218,15 @@ function cityFault(x,o){const t=M.t,sl=62,fit=Math.min(1,W/800),X=v=>W<800?v*fit
   /* open night above the first street */
   const topE=edge(0,bands[0][0]-g(0),7);x.save();poly(x,[[0,0],[W,0],...topE.slice().reverse()]);x.clip();x.drawImage(sky(),0,0);x.drawImage(far(0),-140,-6-cam*.4);x.fillStyle='rgba(8,6,26,.34)';x.fillRect(0,0,W,150);x.restore();line(x,topE,'#e8fbff',1.5);
   const LIGHT=['#ff3a4a','#5a8cff','#b05aff'];
-  for(let i=0;i<3;i++){const[a,b]=bands[i],on=M.h[i],lit=on>.35,E1=edge(i,a+g(i),7),E2=edge(i+1,b-g(i+1),7),shape=[...E1,...E2.slice().reverse()],h=b-a,floor=b-g(i+1)-sl*.62+sl;/* street height at the left edge */
+  for(let i=0;i<3;i++){const[a,b]=bands[i],on=M.h[i],lit=on>.35,mx=X([640,590,610][i]),R0=[74,62,74][i]*fit,E1=edge(i,a+g(i),7),E2=edge(i+1,b-g(i+1),7),shape=[...E1,...E2.slice().reverse()],h=b-a,floor=b-g(i+1)-sl*.62+sl;/* street height at the left edge */
     HIT.push([i,shape]);x.save();poly(x,shape);x.clip();
     x.drawImage(sky(),0,a-150);
-    if(on>.02){x.globalAlpha=clamp(on*1.3);const mx=X([640,552,610][i]),my=a+h*.44;glow(x,mx,my,230*fit,LIGHT[i],.55);x.fillStyle=['#ff8a72','#a9c4ff','#d9a0ff'][i];const R=74*fit;x.beginPath();x.arc(mx,my,R,0,7);x.fill();
-      x.save();x.beginPath();x.arc(mx,my,R,0,7);x.clip();x.fillStyle=['#e8503f','#7f9df0','#b574f0'][i];for(let v=-80;v<84;v+=4)for(let q=-80;q<84;q+=4)if((q+v)*.006+.25+Math.sin(q*.05+v*.03)*.16+Math.sin(v*.07-q*.02)*.14>(((q>>2)+(v>>2))&1?.45:.62))x.fillRect(mx+q|0,my+v|0,4,4);x.restore();x.globalAlpha=1;}
+    if(on>.02){x.globalAlpha=clamp(on*1.3);const my=a+h*.44;glow(x,mx,my,230*fit,LIGHT[i],.55);x.fillStyle=['#ff8a72','#a9c4ff','#d9a0ff'][i];x.beginPath();x.arc(mx,my,R0,0,7);x.fill();
+      x.save();x.beginPath();x.arc(mx,my,R0,0,7);x.clip();x.fillStyle=['#e8503f','#7f9df0','#b574f0'][i];for(let v=-80;v<84;v+=4)for(let q=-80;q<84;q+=4)if((q+v)*.006+.25+Math.sin(q*.05+v*.03)*.16+Math.sin(v*.07-q*.02)*.14>(((q>>2)+(v>>2))&1?.45:.62))x.fillRect(mx+q|0,my+v|0,4,4);x.restore();x.globalAlpha=1;}
     /* the city behind, standing on the same slant */
-    x.save();x.transform(1,-SK,0,1,0,0);x.drawImage(far(0),[-292,-180,-30][i]-cam,floor-[176,168,182][i]+16*(1-on));x.drawImage(far(1),-60-i*130-cam*1.6,floor-128+22*(1-on));x.restore();
+    x.save();x.transform(1,-SK,0,1,0,0);const towers=dy=>{x.drawImage(far(0),[-292,-180,-30][i]-cam,floor-[176,168,182][i]+16*(1-on)+dy);x.drawImage(far(1),-60-i*130-cam*1.6,floor-128+22*(1-on)+dy*.45);};
+      /* low roofs in front of the moon, so nothing cuts it */
+      const l=mx-R0*1.12,q=mx+R0*1.12;for(const[a0,b0,dy]of[[-9,l,0],[l,q,84],[q,W+9,0]]){x.save();x.beginPath();x.rect(a0,-60,b0-a0,H+200);x.clip();towers(dy);x.restore();}x.restore();
     x.fillStyle=`rgba(8,6,26,${.66*(1-on)})`;x.fillRect(0,0,W,H);
     /* light of the abyss climbing out of the street */
     {const fx=X([640,1200,640][i]),fl=()=>flames(x,120+i,23,u=>floor-u*sl+4,u=>Math.max(.22,1.05-Math.abs(u*W-fx)/(230*fit)*.85)*h*lerp(.3,1.05,on)*(1+M.pulse*on*.3),t);
@@ -255,7 +257,7 @@ function cityFault(x,o){const t=M.t,sl=62,fit=Math.min(1,W/800),X=v=>W<800?v*fit
     x.restore();line(x,E2,lit?'#ffffff':'#8fa6d8',lit?2:1);}
   /* windows and street thrown up out of the open split */
   const r=rng(77),sel=Math.min(2,M.i);for(let k=0;k<44;k++){const sp=.1+r()*.22,ph=(t*sp+r())%1,px=r()*W,yy=bands[sel][1]+sl*(1-px/W)-sl*.45-ph*120,s=(1-ph)*(2+r()*5);if(k%3){x.fillStyle=['#7cf7ff','#ff6bd6','#ffd36b'][k%3];x.globalAlpha=1-ph;x.fillRect(px&~1,yy&~1,2,k%2?4:2);x.globalAlpha=1;}else{poly(x,[[px,yy],[px+s,yy-s*.6],[px+s*1.4,yy+s*.5],[px+s*.3,yy+s]]);x.fillStyle=INK;x.fill();}}
-  M.top=topE;M.logo=[10,7,94];return HIT.map(h=>h[1]);}
+  M.top=topE;/* the logo rides on the street: only its cut foot is ever hidden */{const E=edge(0,84-3-M.h[0]*4.5,7).filter(p=>p[0]>15&&p[0]<70).map(p=>p[1]);M.logo=[10,Math.min(...E)+3-88,88];}return HIT.map(h=>h[1]);}
 
 const LOOKS=[faultLine,skyline,cityFault];
 let back=null,dead=0;

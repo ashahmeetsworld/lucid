@@ -3,7 +3,7 @@ const{chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const[,,id,out,...shots]=process.argv;const D=__dirname,toy=path.resolve(D,'../../../toy/v0.2');
 let h=fs.readFileSync(toy+'/index.html','utf8');const a=fs.readFileSync(D+'/../arenas.js','utf8');
 const wrap=`\n{ARENA_ART.preload();for(const k of['back','rainBack','rainFront','floor','plats','tower','pit','split']){if(!AR[k])continue;const o=AR[k].bind(AR);AR[k]=(...x)=>{const A=ARENA_ART[window.__AR];return A&&A[k]?A[k](...x):o(...x);};}window.__cam=cam;window.__R=RULES;window.__fn={setPlats:s=>setPlats(s)};}\n`;
-h=h.replace('function drawWorld(sil){',()=>a+wrap+'function drawWorld(sil){');fs.mkdirSync(out,{recursive:true});const f='/tmp/toy-'+id+'.html';fs.writeFileSync(f,h);
+h=h.replace(/\/\*ARENA_ART>\*\/[\s\S]*?\/\*<ARENA_ART\*\//,'');h=h.replace('function drawWorld(sil){',()=>a+wrap+'function drawWorld(sil){');fs.mkdirSync(out,{recursive:true});const f='/tmp/toy-'+id+'.html';fs.writeFileSync(f,h);
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1600,height:900}});p.on('pageerror',e=>console.log('ERR',e.message));
 await p.addInitScript(()=>{window.__raf=null;window.requestAnimationFrame=f=>{window.__raf=f;return 1;};});
 await p.goto('file://'+f);await p.waitForTimeout(700);await p.addScriptTag({path:toy+'/tests/feel-lib.js'});

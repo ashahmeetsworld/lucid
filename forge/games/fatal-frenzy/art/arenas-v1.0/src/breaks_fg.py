@@ -33,7 +33,7 @@ def hook(w=80,h=46):
     l=L(w,h);c=w//2
     for a,y in((12,31),(w-13,26)):l.line([(c,12),(a,y)],'#3a3f98')
     for k,(dx,dy) in enumerate(((0,0),(3,4),(-2,8))):
-        l.poly([(8+dx,30+dy),(w-10+dx,25+dy),(w-10+dx,28+dy),(8+dx,33+dy)],OX if k!=1 else D);l.line([(8+dx,30+dy),(w-10+dx,25+dy)],OXL if k!=1 else M)
+        l.poly([(8+dx,30+dy),(w-10+dx,25+dy),(w-10+dx,28+dy),(8+dx,33+dy)],'#1c0818' if k!=1 else D);l.line([(8+dx,30+dy),(w-10+dx,25+dy)],'#42142a' if k!=1 else M)
         l.rect(w-11+dx,25+dy,2,3,'#6a3a8c')
     for x in(20,w-22):l.line([(x,28),(x,40)],E)
     l.rect(c-4,4,8,9,K);l.rect(c-4,4,8,1,E);l.rect(c-1,0,2,5,K);l.rect(c-2,8,4,2,'#ff3a4a');return l

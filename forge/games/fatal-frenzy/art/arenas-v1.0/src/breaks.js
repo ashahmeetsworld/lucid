@@ -17,6 +17,7 @@
       if(gone||!fl)for(let k=1;k<=4;k++){const y=low+k*200;if(vis(y))put('breaks_storey3',-632,y-200);}
       else put('breaks_under',-840,150);
       for(let y=low;y>=top+1;y-=200){if(!vis(y))continue;const v=((y/200)%3+3)%3;put('breaks_storey'+v,-632,y-200);lamp(v===1?152:-160,y-200+46,170,[255,190,100],0.2+0.03*Math.sin(tick*0.07+y));}
+      if(fl)for(const f of fl)if(f.st!==2&&vis(f.y))air(0,f.y,f.main?820:560,[74,96,215],0.36);
       put('breaks_crown',-632,top-176);
       {const w=fl?fl.reduce((m,f)=>f.st===1?Math.max(m,1-f.t/300):m,0):0,hx=cam.x*.4-250+Math.sin(tick*0.012)*16,hy=cy-960+68*PX;this.w=(this.w||0)+(w-(this.w||0))*0.05;const y=Math.min(hy+60+this.w*90,top-250); // the next piece of floor hangs from the crane and comes down as one gives way
         ctx.fillStyle='#0d0a26';ctx.fillRect(snap(hx-4),hy,8,Math.max(0,y-hy+4));put('breaks_hook',hx-160,y);}
@@ -26,6 +27,6 @@
     floor(){const f=S&&S.tw?S.tw.fl.find(q=>q.main):null;slab('breaks','main',-800,0,f?f.c:0,f?f.st:0,f?f.t:0,S?S.tick:0);},
     plats(){PLATS.forEach(p=>{if(p.fid!=null){const f=S.tw&&S.tw.fl.find(q=>q.id===p.fid);if(f){const s=seen&&seen.get(f.id),k=s?clamp((S.tick-s.b)/18,0,1):1;slab('breaks',fv(f.id),-520,f.y-(1-k)*(1-k)*160,f.c,f.st,f.t,S.tick,f.id%2);}}else put('breaks_beam',p.x0,p.y-8*PX);});},
     tower(S){const t=S.tick,T=S.tw,low=Math.max(...T.fl.map(f=>f.y)),lo=T.fl.find(f=>f.y===low),gone=floorGone(S),k=clamp(lo.c/100,0,1);
-      climb('breaks',low,gone?low+800:low+560,k,t,[-512,-300,304,504]);dust(T,t);
+      climb('breaks',low+(gone?60:150),gone?low+800:low+560,k,t,[-512,-300,304,504]);dust(T,t);
       if(gone){if(this.gS!==S){this.gS=S;this.gT=t;}deep(this,abOf(S),t,clamp((t-this.gT)/90,0,1));}fall(t);},
     pit(){}};

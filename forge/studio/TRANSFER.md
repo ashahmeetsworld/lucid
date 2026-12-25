@@ -154,6 +154,16 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Test each enemy in its own room, not on a plain sheet. Our orange heat monsters looked great alone and vanished on orange sand.
 - When you brief a reviewer, mark which rules are the owner's and which are yours. Ours scored against a rule the maker had only guessed.
 
+## 26 Dec 2026 · Fatal Frenzy · Make content from the game's own drawing code
+- When a screen in the game gets loved, turn its drawing code into a tool that takes a title and a size. Posts, covers and deck pages then match the game by construction, and nobody redraws the look by eye. Ours: games/fatal-frenzy/design/content-kit/.
+- To close a loop exactly, make every moving part a function of how far through the loop you are, never of the clock. For flowing noise, make the noise itself repeat along the flow and travel a whole number of repeats. Crossfading the ends always shows.
+- Ask a reviewer about feet and hands at every size. Poses that read in one shape lose a leg behind the title in another.
+
+## 26 Dec 2026 · Fatal Frenzy · Judge a background with the floor gone
+- Art that looks fine behind a whole floor can turn into a false landing spot once a hole opens. Take a frame of every broken state and ask what in the gap looks solid. Keep background ledges off the floor line, and dimmer than anything you can stand on.
+- Give falling pieces less light than standing ones, so nobody tries to land on them.
+- Keep glow on the material that glows. Clip it to the broken edge; a glow that spills into open air shows its box.
+
 ## 26 Dec 2026 · Fatal Frenzy · Sound as a language (draft, not heard by the owner yet)
 - Give each character one material, not one set of effects. Then treat the same recording live for who it matters to: open when it helps the player, closing and sinking when it hurts. One set of files says two things, and the player learns one voice.
 - Make every warning the character's own sound played backwards, and tie its length to the size of the hit. Players can hear who and how big before it lands.

@@ -35,6 +35,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
 | 26 Dec 2026 | Why We Chose | `sound`, `hit` | Every fighter gets one material, and the same hit sounds different depending on who it lands on: it opens up when it's yours and sinks when it hits you. Warnings are the fighter's own sound played backwards. | sound/v4.0/ | new |
+| 26 Dec 2026 | First Look | art, `ui` | Any title can now be a city: the letters are lit towers and the fighters scrap on the roofs. Built from the menu's own drawing code, and it loops. | design/content-kit/samples/ | new |
 | 25 Dec 2026 | It Broke | bot, quality check | We showed our own quality checker two builds without saying which was which. It kept choosing the one already rejected. So now the checker gets checked: it has to get old calls right, and spot the same build shown twice, before it gets a say. | qa/checker-backtest-v1.0/ | new |
 | 25 Dec 2026 | Why We Chose | fighters, `hit` | Every fighter has a gift, and too much of it is how they lose. You get good by learning the one thing they can't do. | design/move-sets-v1.0/ | new |
 | 25 Dec 2026 | Then vs Now | runes, x-ray, `hit` | Runes came off in December because they hid the skeleton. The way back: they sit behind the body, and always break right before the bones show. Three short films. | design/runes-v1.0/ | new |
@@ -75,6 +76,8 @@ Status: `new` → `picked` → `posted` (with the post link).
 | 2026-12-12 | It Broke | bug, knockback | The bar-breaking hit launched fighters off from anywhere; the checker caught it, now only a second hit on a broken fighter sends them flying | toy v0.1 checker round 1 | new |
 | 2026-12-25 | First Look | fighters, new character | Three candidates for the empty ninth spot, each shown as a moving sketch | design/essence-v1.0/src/new3.png | new |
 | 2026-12-25 | Why We Chose | controls | Why the fighters felt alike: the button you press most did the same thing for six of them | design/essence-v1.0/README.md | new |
+| 2026-12-26 | First Look | arenas, world | Three places, three ways to lose the floor: a skyscraper that breaks, a hotel that sinks, a market street that splits | art/arenas-v1.0/proof/ | new |
+| 2026-12-26 | It Broke | arena, readability | A pretty bridge in the background sat right at floor height behind the gap, so it looked like somewhere to land; it moved down and went dark | art/arenas-v1.0/README.md | new |
 
 ## Saved references (inspiration, not our moments)
 
