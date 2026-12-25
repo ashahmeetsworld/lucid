@@ -71,3 +71,11 @@ For the A·M·W OS / Zeitgeist Hub:
 
 For the A·M·W OS / Zeitgeist Hub:
 - Every Lucid game now runs the feel test beside pass/fail. Source: forge/studio/FEEL-TEST.md.
+
+---
+
+## 25 Dec 2026 12:25 AEDT · feel test run on toy 0.2.11 (baseline)
+- His go: "Run it and go thoroughly give me ur read back and suggestions and some good discussion points".
+- Result: games/fatal-frenzy/qa/feel-test-0.2.11/report-v1.0.md (board, players, bugs, limits). Best: the finisher with the x-ray. Worst: being knocked out (boredom 3 of 3). Bug S2: Assassin's Lights Out hides the x-ray.
+- No game code changed, nothing shipped. Waiting on his calls on the discussion points.
+- Studio Book: lessons from the run added to FEEL-TEST.md.

@@ -571,6 +571,13 @@
           "size": 38934150,
           "sha256": "9dc215027ee97217cabce62bdc27c79d1757c89b9a8f8eee5232971c6522be18",
           "notes": "Act 1 demo v0.96: the goal thought drifts back when you stop or wander"
+        },
+        {
+          "version": "0.97",
+          "path": "forge/platform/builds/scape/0.97/index.html",
+          "size": 38936699,
+          "sha256": "c9b5ad15d467a3991d93a027113d8fe675e33021ecac71286dc3e46398410113",
+          "notes": "Act 1 demo v0.97"
         }
       ],
       "release": "upcoming",

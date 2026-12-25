@@ -1,7 +1,7 @@
 # Fatal Frenzy · the feel test · v1.0 (25 Dec 2026)
 The METHOD lives in the store: forge/studio/FEEL-TEST.md (marks 0-3, how a run works, the honest line). Read it first. This file holds only what is Fatal Frenzy's own: its wanted feelings, how the shared unwanted ones show up in a fight, its players and its stages.
 Ask (Ashah, 25 Dec 2026): do a feel test, say exactly what it covers, keep it in the store so every window sees it.
-Status: DRAFT for his go. No run has been done yet.
+Status: approved by him 25 Dec 2026 12:09pm ("Run it"). First run = baseline on toy 0.2.11: qa/feel-test-0.2.11/report-v1.0.md. Scripts: toy/v0.2/tests/feel.js (groups), feel-newcomer.js (real keys), feel-shots.js (stills).
 
 ## Wanted: ADRENALINE, in eight feelings
 The eight are his own list (vision v1.1, section 02). The signs are drafts.
