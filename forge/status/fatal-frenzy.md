@@ -4,6 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026, ~00:35 AEDT · essence 1, the law
+- He likes all five essences and wants them one at a time, on a clock. The law's sentence is nearly locked, with his caveat that the pit is both death and the energy source. He agrees 15 January is the check-in.
+- Sound moves up: he calls it half the experience. Campaign idea (up to four players, side-scrolling between arena fights) is parked until after 1 February; its menu page stays, locked.
+- Build still on hold. Detail: forge/games/fatal-frenzy/brief/README.md
+
+---
+
 ## 25 Dec 2026, ~23:35 AEDT · one central thread until 1 February
 - His call: everything is now run from one central thread until 1 Feb, and builds get their own threads. The brief page carries the catch-up, the five essences and layer 1: https://claude.ai/artifact/RkHQsVcLAzejwPSqBnLshx
 - Five areas picked where finding the essence settles the most: the law, the people, the conversation, the breath, the soul. Drafts, waiting on him. He is also gathering ten outside references for the cult classic side.

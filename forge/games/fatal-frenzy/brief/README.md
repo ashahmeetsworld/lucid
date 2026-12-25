@@ -11,6 +11,13 @@ The five essences (our pick, DRAFT except where marked): 1 the law (closer to fa
 
 Found in toy 0.2.40: a block stops the attacker's string but pays the blocker no frenzy, and timing it well pays nothing extra. Probably part of why mashing beats timing on Hard. Not tested.
 
+## Now: the law (26 Dec 2026, 00:21 AEDT)
+One essence at a time, each with an end date (HIS: "lets do them one by one"; "keep us on track so we dont jsut go infintiely into one idea"). Order (ours): law 26-27 Dec, soul 28-29, people 30 Dec-2 Jan, conversation 3-5, breath 6, build plan 7-8, check-in 15 Jan (his OK). New first tab on the page: "Now: the law".
+- HIS, nearly locked: "the closer you are to falling, the more dangerous you are", with a caveat: "you fall into the psychic pit which is ur death but also the energy source...so thats gotta mean soemtihng".
+- DRAFT reason under it: the pit gives you your power, and it always wants it back. Draft rules: cracks let the pit in · charge low, leak high · fall holding frenzy and the glow jumps by that much · a knockout raises the floor for everyone · the pit gives you back empty, then keeps you on your last life.
+- HIS on sound: every character their own sound vibe; the arena's audio evolves with it; "the sound should have a language, so u know who it comes from, positive or negative, and u can anticipate stuff". Comes back with the soul. The v3.0 picks wait for that.
+- HIS on the campaign (parked until after 1 Feb): page there but locked; up to 4 players, "almost sdie scrolelr meets the arena toruanmetn mode".
+
 ## Settled (his, 25 Dec 2026, 21:50 AEDT)
 - "A gift, and too much of it" for each fighter: he backs it.
 - The abyss rises, and arenas get taller: "A RISING FLOOR AND A TALL ARENA OF PLATFORMS!"
