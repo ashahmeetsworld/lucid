@@ -543,6 +543,13 @@
           "size": 38924772,
           "sha256": "fbd72c3faff645971753f98e679695d86328340d61b804090b1d119694173d7b",
           "notes": "Act 1 demo v0.92: episode 6's three errands now say which way to go (feel test: a wanderer could head the wrong way). Wording only, nothing re-scored"
+        },
+        {
+          "version": "0.93",
+          "path": "forge/platform/builds/scape/0.93/index.html",
+          "size": 38926360,
+          "sha256": "e8caafe7056db2b44356cffa55fbf1eda54a0d8ca07649e5a1d65227f37c6572",
+          "notes": "Act 1 demo v0.93: the cliff village goats answer when you say hello"
         }
       ],
       "release": "upcoming",
