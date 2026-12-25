@@ -461,3 +461,11 @@ For the A·M·W OS / Zeitgeist Hub:
 - DRAFT: the language and every set, until he picks by ear.
 - Nothing in the toy, nothing shipped. Ninth fighter, runes and music not started.
 - Studio Book: one line in TRANSFER.md on sound as a language.
+
+---
+
+## 26 Dec 2026 · match setup v1.0, ready for the next toy build
+- His ask: the fighter select and match setup get the menu's new look, "use both styles in the one", arena after the fighters, bots' fighters pickable, settings easy. After the stills: "yeh i like all of these make sure it all goes live".
+- Done: games/fatal-frenzy/design/match-setup-v1.0/ (weld.py, update_tests.py, README). Fighters in Fault Line, arena in Skyline. Two rounds with a separate reviewer; 41 checks pass on toy 0.2.50, and the fight is unchanged.
+- Not live yet: handed to the build thread. Arena names stay draft.
+- For the A·M·W OS / Zeitgeist Hub: nothing.
