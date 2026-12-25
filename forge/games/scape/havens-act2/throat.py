@@ -10,15 +10,24 @@ def hue(y, lo, hi): return mix(hi, lo, min(1, max(0, (y - 420) / 900)))         
 def box(x0, x1, y0, y1): return (X >= x0) & (X < x1) & (Y >= y0) & (Y < y1)
 # ==== the drop ====================================================================================================
 for y in range(0, H, 6): G.r(0, y, W, 6, mix(hue(y, '#a88478', '#8fb4c8'), '#6a5a78', .28))
-riv0 = np.array([906 + 26 * math.sin(y * .006 + 1) + 9 * math.sin(y * .021) for y in range(H)])[:, None]
-jag = noise(H, W, 46, 12, 3); rows = Y // 1; DEEP = 7
+riv0 = np.array([906 + 26 * math.sin(y * .006 + 1) + 9 * math.sin(y * .021) for y in range(H)])[:, None]; DEEP = 6
 near = np.interp(np.arange(H), [0, B3, B3 + 1, B2, B2 + 1, B1, B1 + 1, LEDGE, LEDGE + 1, H], [800, 800, 806, 806, 838, 838, 866, 866, 822, 822])[:, None]
-for side in (-1, 1):                                                               # the rock goes down in steps, each one further off, paler, and smaller
-    lim = near if side < 0 else np.full((H, 1), 1010.)
+faces = []
+for side in (-1, 1):                                                               # the rock goes down in broken shelves, each further off, darker at its root, then lost in haze
+    lim = near if side < 0 else np.full((H, 1), 1004.)
     for i in range(DEEP):
-        f = i / DEEP; e = lim + (riv0 - lim) * f + (jag - .5) * 34 * (1 - f * .6) * (-side); m = (X >= e) if side < 0 else (X <= e); m &= (X < riv0) if side < 0 else (X >= riv0)
+        f = i / DEEP; q = np.random.RandomState(40 + i * 2 + (side > 0)); cuts = np.cumsum(q.randint(16, 46, 200)); j = q.rand(201)[np.searchsorted(cuts, np.arange(H))][:, None]; e = np.round(lim + (riv0 - lim) * (f + (.04 if i else 0)) - (j - .5) * 30 * (1 - f * .5) * side) if i else lim
+        m = ((X >= e) & (X < riv0)) if side < 0 else ((X <= e) & (X >= riv0)); fh = int(17 - i * 2); up = np.zeros_like(m); hi = ~m & ((X < riv0) if side < 0 else (X >= riv0))
+        for z in range(1, fh + 1): up |= np.roll(hi, z, 0)
         for y0 in range(0, H, 60):
-            q = m & box(0, W, y0, y0 + 60); far_ = hue(y0, '#e8b888', '#bfe0ec'); c = mix(mix(hue(y0, '#7a5058', '#5c6c90'), '#2c2450', .30 - f * .2), far_, f * .62); G.c[q] = C(c); r = q & ~np.roll(m, 2, 0) | q & ~np.roll(m, 1 if side < 0 else -1, 1); G.c[r] = C(mix(c, far_, .42 - f * .2)); r = q & (n3 > .8); G.c[r] = C(mix(c, far_, .09))
+            r = m & box(0, W, y0, y0 + 60); far_ = hue(y0, '#e0a880', '#b4d4e4'); c = mix(mix(hue(y0, '#8a5c58', '#66789a'), '#2c2450', .22 - f * .14), far_, f * .66); G.c[r] = C(c)
+            G.c[r & (n3 > .74)] = C(mix(c, far_, .10)); G.c[r & (n1 < .42)] = C(mix(c, '#2c2450', .07 * (1 - f)))
+            r2 = r & (np.roll(hi, 5 if side < 0 else -5, 1)); G.c[r2] = C(mix(c, '#2c2450', .24 * (1 - f)))                                    # what the shelf above keeps from the light
+            faces.append((r & up, mix(c, '#2c2450', .40 * (1 - f * .7)), mix(c, '#2c2450', .28 * (1 - f * .7))))
+            r3 = (hi & ~np.roll(hi, -2, 1) if side < 0 else hi & ~np.roll(hi, 2, 1)) & box(0, W, y0, y0 + 60) & ((X >= near) & (X < 1004)); i and faces.append((r3 & (n3 > .45), mix(c, far_, .2), None))
+for m, c, c2 in faces:
+    G.c[m] = C(c)
+    if c2: G.c[m & (noise(1, W, 9, 3)[0][None, :] > .52)] = C(c2)
 riv = [int(906 + 26 * math.sin(y * .006 + 1) + 9 * math.sin(y * .021)) for y in range(H)]                    # the river, a long way down
 for y in range(150, H): w = 6 + int(2 * math.sin(y * .013)); G.r(riv[y], y, w, 1, hue(y, '#8fa8a0', '#7cc8d4')); G.r(riv[y] - 1, y, 1, 1, hue(y, '#8a6a6a', '#6a90ac')); (y * 7) % 23 < 4 and G.r(riv[y] + 2 + y % 5, y, 2, 1, hue(y, '#d8d0b0', '#d8f6f6'))
 for _ in range(330):                                                              # roofs and trees down there, no bigger than crumbs
@@ -37,23 +46,37 @@ for a in ((120, 58, 1.1, 1), (330, 30, .7, 2), (520, 78, .8, 9), (860, 52, 1.2, 
 for base, amp, c, c2, sd in ((150, 34, '#a4bcd4', '#b8ccde', 5), (172, 26, '#86a4c0', '#98b4ca', 6)):
     q = noise(1, W + 40, 60, sd, 3)[0]
     for x in range(W): t = int(base - amp * q[x] * 1.4); G.r(x, t, 1, 200 - t, c); G.r(x, t, 1, 3, c2)
-for y in range(178, 330, 3):                                                        # far off, the gorge goes into the haze
-    k = max(0, 1 - (y - 178) / 150) ** 1.3; m = box(EDGE[4], W, y, y + 3); G.tint(m, '#a8c4d8', k)
+for y in range(178, 420, 3):                                                        # far off, the gorge goes into the haze
+    k = max(0, 1 - (y - 178) / 230) ** 1.2 * .95; m = box(EDGE[4], W, y, y + 3); G.tint(m, '#a8c4d8', k)
+q = noise(1, W + 9, 13, 21, 2)[0]
+for x in range(EDGE[4], W): k = abs((x - 905) / 100.); y = int(222 - 44 * min(1, k) ** 1.4 + q[x] * 16); G.r(x, 170, 1, y - 170, '#86a4c0'); G.r(x, y - 3, 1, 3, '#a4bcd0'); G.r(x, y, 1, 7, '#7c98b4')
 # ==== the streets =================================================================================================
 def street(x0, x1, y0, y1, c, size, moss, seed=0): m = box(x0, x1, y0, y1); flags(G, R, x0, y0, x1, y1, c, m, size, moss); return m
 m = box(0, EDGE[4], TOP, T4); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6cab60'); G.c[m & (n3 > .84)] = C('#86c070'); G.c[m & (n1 < .4)] = C('#4a864f')
 ter = box(300, EDGE[4], TOP + 20, T4) & (((X - 560) / 262.) ** 2 + ((Y - 330) / 128.) ** 2 < 1 + (n1 - .5) * .12) | box(560, EDGE[4], TOP + 34, T4) | box(300, 800, T4 - 44, T4); flags(G, R, 280, TOP, EDGE[4], T4, '#dde2ea', ter, 15, .05); free |= ter & box(312, EDGE[4] - 6, TOP + 40, T4 - 6)
 e = ter & ~np.roll(ter, 2, 0); G.c[e] = C('#ffffff'); e = ter & ~np.roll(ter, 2, 1); G.c[e] = C('#f4f6fa')
 m = box(0, 400, B3, T3); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6cab60'); G.c[m & (n1 < .4)] = C('#4a864f')
-street(352, EDGE[3], B3, T3, '#ccccd0', 15, .1); street(0, EDGE[2], B2, T2, '#c4ac8a', 13, .06); street(0, EDGE[1], B1, T1, '#c89868', 12, .04)
+street(352, EDGE[3], B3, T3, '#ccccd0', 15, .1); m = box(340, 440, B3, T3) & (X < 356 + 70 * noise(H, W, 22, 77, 2)); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6cab60'); e = m & ~np.roll(m, -2, 1); G.c[e] = C('#3f7a4c'); street(0, EDGE[2], B2, T2, '#c4ac8a', 13, .06); street(0, EDGE[1], B1, T1, '#c89868', 12, .04)
 street(0, EDGE[0], LEDGE, LOW, '#a8927c', 14, .12)
 free |= box(360, EDGE[3] - 6, B3 + 6, T3 - 6) | box(0, EDGE[2] - 6, B2 + 4, T2 - 6) | box(6, EDGE[1] - 6, B1 + 4, T1 - 6) | box(330, EDGE[0] - 6, LEDGE + 4, LOW - 8)
 G.c[box(0, EDGE[1], B1, T1) & (n1 > .6) & (n3 > .3)] = (G.c[box(0, EDGE[1], B1, T1) & (n1 > .6) & (n3 > .3)] * np.array([.93, .88, .86])).astype(np.uint8)
-for x, y, w, h, c in ((90, 1246, 58, 22, '#a8503c'), (330, 1250, 70, 24, '#b88a4a'), (180, 1480, 64, 22, '#7a8a6a'), (440, 1494, 76, 24, '#a8503c'), (560, 960, 60, 24, '#b88a4a')):      # rugs laid out in the road
+for k, c, y0, y1 in ((2, '#c4ac8a', B2, T2), (1, '#c69a6c', B1, T1), (0, '#a28c7a', LEDGE, LOW)):                          # worn by feet: the joints fade, whole patches are just trodden ground
+    m = box(0, EDGE[k], y0, y1); base = np.array(C(c), np.float32); f = np.where(n1 > .55, .88, np.where(n1 > .47, .72, .5))[..., None]; G.c[m] = (G.c * (1 - f) + base * f)[m].astype(np.uint8); G.c[m & (n1 > .55) & (n3 > .78)] = C(lit(c, .14)); G.c[m & (n1 > .55) & (n3 < .16)] = C(dim(c, .10))
+for x, y, w, h, c in ((90, 1246, 58, 22, '#a8503c'), (330, 1250, 70, 24, '#b88a4a'), (180, 1480, 64, 22, '#7a8a6a'), (440, 1494, 76, 24, '#a8503c'), (560, 960, 60, 24, '#b88a4a')):
     G.r(x, y, w, h, c); G.r(x + 3, y + 3, w - 6, h - 6, lit(c, .25)); G.r(x + 6, y + 6, w - 12, h - 12, dim(c, .12)); [G.r(x + i, y - 2 if j else y + h, 1, 2, '#e8d0a0') for i in range(0, w, 3) for j in (0, 1)]; [G.r(x + i, y + h // 2 - 2, 5, 5, '#e8c880') for i in range(12, w - 14, 14)]
+for x in range(0, 560, 17): G.r(x, B1 + 60, 16, 19, mix('#a4887c', R.choice(['#7a7a88', '#c8a078']), R.random() * .5)); G.r(x, B1 + 60, 16, 1, '#c8ac98'); G.r(x, B1 + 78, 17, 2, '#6a4c50')
+for x in range(0, 400, 17): G.r(x, B2 + 44, 16, 15, mix('#a89c90', R.choice(['#8a8a94', '#c8b49a']), R.random() * .5)); G.r(x, B2 + 44, 16, 1, '#d0c4b0'); G.r(x, B2 + 58, 17, 2, '#6e5e60')
+for cx_, cy_ in ((470, 1400), (690, 1330), (250, 1500), (110, 1290), (780, 1530), (540, 1230), (440, 930), (660, 980)):
+    for _ in range(15): a, b = cx_ + R.randrange(-4, 5) * 11, cy_ + R.randrange(-2, 3) * 8; c = R.choice(['#7a9490', '#5f8088', '#c87a54', '#d8c09a', '#a8605a']); G.r(a, b, 10, 7, mix(c, '#b8906c', .35)); G.r(a, b, 10, 1, lit(c, .25)); G.r(a, b + 6, 10, 1, dim(c, .3))
 # the lip of every street: one hard bright edge, then nothing
 for k, y0, y1 in ((4, TOP + 34, T4), (3, B3, T3), (2, B2, T2), (1, B1, T1), (0, LEDGE, LOW)):
     c = hue(y0, '#d8b888', '#f6f8fa'); G.r(EDGE[k] - 7, y0, 7, y1 - y0, c); G.r(EDGE[k] - 7, y0, 1, y1 - y0, lit(c, .5)); G.r(EDGE[k] - 1, y0, 1, y1 - y0, dim(c, .3)); [G.r(EDGE[k] - 7, y, 7, 1, dim(c, .28)) for y in range(y0 + 9, y1, 17)]
+for k, y0, y1 in ((4, 192, T4 + 60), (3, B3 + 8, T3 + 60), (2, B2 + 8, T2 + 50), (1, B1 + 8, T1 + 160), (0, LEDGE + 8, LOW + 40)):
+    y = y0
+    while y < y1:
+        h = R.randrange(9, 26); o = R.choice([3, 5, 8, 12, 17]) if not (k == 4 and y < 290) else 4; c = mix(hue(y, '#a07866', '#b8c0d0'), R.choice(['#fff0d8', '#4a3a5a']), R.random() * .15); x = EDGE[k]
+        if o > 6: G.r(x + o, y + 4, 5, h + 8, dim(c, .62))
+        G.r(x, y, o, h, c); G.r(x, y, o, 2, lit(c, .4)); G.r(x + o - 2, y, 2, h, lit(c, .2)); G.r(x, y + h, o, 11, dim(c, .34)); [G.r(x + i, y + h, 1, 11, dim(c, .5)) for i in range(2, o, 4)]; o > 9 and y < 1100 and (G.r(x + 2, y - 1, o - 4, 3, '#4a8a52'), G.r(x + 3, y - 1, o - 7, 1, '#8ac070')); y += h + R.choice([0, 3, 11])
 # ==== what holds them up ==========================================================================================
 def flight(x, w, y0, y1, n, c):
     s = steps(w, n, max(5, (y1 - y0) / n + 1)); t = Spr(w, y1 - y0); k = s.h / t.h
@@ -75,20 +98,25 @@ def keep(s, x, y, d=8, **k): return P.add(s, x, y, solid=(2, -d, s.w - 2, 1), **
 def lamp(x, y, c='#ffc878', k=.3, r=46): t = lantern(); keep(t, x - t.w // 2, y, 5); P.light(x, y + 2, 38, r, c, k)
 # ==== the far cliff: sheer, and the whole height of the place ======================================================
 y, i = 330, 0
+def rock(s, w, hh, c):
+    """big slanting breaks across the columns, so it is stone and not timber"""
+    for _ in range(hh // 46):
+        a, b, q, z = R.randrange(-10, w - 20), R.randrange(16, hh - 30), R.randrange(24, 70), R.randrange(10, 26); k = R.choice([-1, 1]); s.poly([(a, b), (a + q, b + k * 7), (a + q - 6, b + z + k * 5), (a + q // 2, b + z + 8), (a + 5, b + z)], dim(c, .13)); s.line(a, b, a + q, b + k * 7, lit(c, .34), w=2); s.line(a + 5, b + z, a + q // 2, b + z + 8, dim(c, .34)); s.line(a + q // 2, b + z + 8, a + q - 6, b + z + k * 5, dim(c, .34))
 while y < H + 420:                                                                 # great slabs, hundreds of feet each, never a neat stack
     for x, dy, hh in ((1066 + R.randrange(-14, 14), 0, 470), (990 + R.randrange(-18, 16), 70 + R.randrange(-20, 30), 330)):
-        yy = y + dy; c = hue(yy - 160, '#a07c70', '#b4bed0'); w = min(W - x, 96 if x < 1040 else 200) + 6; s = crag(w, hh, R, c, foot=.1, cap=hue(yy - 160, '#c89c74', '#e4eaf0'), calm=.72)
+        yy = y + dy; c = hue(yy - 160, '#977684', '#b4bed0'); w = min(W - x, 96 if x < 1040 else 200) + 6; s = crag(w, hh, R, c, foot=.1, cap=hue(yy - 160, '#d0a080', '#e4eaf0'), calm=.6); rock(s, w, hh, c)
         for _ in range(9 if yy < 1100 else 4): z = R.randrange(20, hh - 10); s.poly([(0, z), (R.randrange(4, 14), z + R.randrange(8, 20)), (0, z + R.randrange(24, 50))], dim(c, .3))                          # bites out of its edge
         for _ in range(4): z = R.randrange(0, w - 12); q = R.randrange(3, 10); s.clear(z, 0, R.randrange(8, 20), q)
         m = s.a.copy(); m[:, 9:] = False; s.tint(m, hue(yy, '#ffe0a8', '#ffffff'), .25)
-        if yy < 1500: leaves(s, [(R.randrange(4, w), R.randrange(2, 120), 10, 7) for _ in range(9 if yy < 800 else 4)], LEAF, i, 4, .3)
+        if yy < 1500: leaves(s, [(R.randrange(4, w), R.randrange(0, 9), 11, 6) for _ in range(9 if yy < 800 else 5)], LEAF, i, 4, .3)
         if i % 5 == 1 and yy < 1500: s.r(40, 10, 8, hh - 10, '#a4dce4'); s.r(41, 10, 2, hh - 10, '#f0fcfb')
+        for _ in range(3): z, q = R.randrange(24, hh - 60), R.randrange(16, 40); a = R.randrange(2, max(3, w - q)); s.r(a, z, q, 3, lit(c, .4)); s.r(a, z + 3, q, 5, dim(c, .38)); R.random() < .6 and [s.r(a + 4 + k * 7, z - 6, 3, 5, '#ffd890' if k % 2 else '#4a3c50', 200 if k % 2 else 0) for k in range(q // 8)]
         P.add(s, x, yy, key=yy, mirror=0); i += 1
     y += 250
 # ==== the ledge, and the way in underneath =========================================================================
 for i, (x, l, w, h) in enumerate(((6, 250, 236, 74), (330, 262, 178, 66), (640, 236, 212, 78), (66, 142, 236, 72), (704, 132, 150, 68), (-8, 34, 196, 70), (262, 40, 214, 76), (430, 156, 176, 64))):
     s = gallery(w, h, R); P.add(s, x, LEDGE - 2, lift=l, key=LEDGE - 2 - (260 - l) * .001, mirror=.01)
-for x, l, h in ((232, 172, 104), (76, 66, 100), (440, 72, 110), (586, 188, 104), (800, 160, 100), (706, 26, 128)): P.add(ladder(h), x, LEDGE - 2, lift=l, key=LEDGE - 1.8, mirror=.01)
+for x, l, h in ((232, 172, 104), (76, 66, 100), (440, 72, 110), (586, 188, 104), (800, 160, 100), (706, 0, 152)): P.add(ladder(h), x, LEDGE - 2, lift=l, key=LEDGE - 1.8, mirror=.01)
 for x, l, w in ((196, 196, 250), (470, 118, 250), (560, 330, 130), (180, 100, 130)): P.add(hangings(w, 16, R, big=True), x, LEDGE - 2, lift=l, key=LEDGE - 1.6, mirror=.01, tag='cl')
 def mouth():
     s = Spr(138, 126); s.r(0, 14, 138, 112, '#a08a6a'); s.r(0, 14, 5, 112, '#d0b88c'); s.r(130, 14, 8, 112, '#6a5850'); s.r(0, 14, 138, 4, '#e0c890'); s.r(18, 0, 102, 22, '#efe2bc'); s.r(18, 0, 102, 1, '#ffffff'); s.r(18, 20, 102, 3, '#7a5a48'); [glyph(s, 28 + i * 23, 4, 13, '#4a5a48', R, 0, 2) for i in range(4)]
@@ -96,7 +124,7 @@ def mouth():
     for x in (8, 116): [s.r(x + i % 2 * 7, 40 + i // 2 * 7, 6, 6, R.choice(['#b89a70', '#d8b070', '#8a9a88', '#c8a878'])) for i in range(22)]
     s.ell(69, 39, 9, 3, '#ffd890', 245); return s.outline('#22141f')
 P.add(mouth(), 520, LEDGE + 6, solid=(0, -20, 138, 0)); P.open(562, LEDGE - 2, 616, LEDGE + 12); P.light(589, LEDGE + 10, 60, 130, '#ffc070', .55)
-s = Spr(204, 150); copper(s, 0, 0, [(0, 92, 118, 0), (114, 20, 76, 1), (114, 20, 210, 0), (0, 104, 204, 0), (196, 24, 84, 1), (40, 92, 58, 1)]); [s.r(x, 108, 6, 42, '#7a4c38') for x in (60, 180)]; P.add(s.outline('#2c1a28'), 660, LEDGE - 1, key=LEDGE - 1.7, mirror=.01)
+s = Spr(204, 150); copper(s, 0, 0, [(76, 86, 128, 0), (100, 0, 88, 1), (112, 90, 60, 1), (168, 90, 60, 1), (180, 0, 88, 1)]); P.add(s.outline('#2c1a28'), 660, LEDGE - 1, key=LEDGE - 1.7, mirror=.01)
 t = seat(42, '#a8683c'); keep(t, 698, LEDGE + 26); keep(barrel_(), 752, LEDGE + 20); keep(barrel_(), 770, LEDGE + 26); keep(crate(26, 15, 18, '#a87048', R), 800, LEDGE + 22) if 0 else None
 G.r(700, LEDGE + 50, 64, 26, '#a8503c'); G.r(703, LEDGE + 53, 58, 20, '#c87850'); [G.r(700 + i, LEDGE + (48 if j else 76), 1, 2, '#e8d0a0') for i in range(0, 64, 3) for j in (0, 1)]
 for x in (670, 800): lamp(x, LEDGE + 16 if x < 700 else LOW - 14, k=.42)
@@ -108,12 +136,12 @@ x = -8
 for w, h in ((96, 128), (78, 98), (112, 150), (70, 104), (98, 134), (86, 112)): s = house(w, h, 32, R, c=mix(BONE, R.choice(['#d89a58', '#c87a50', '#e0b878', '#a88a78']), .4), shop=R.choice(CLOTH)); P.add(s, x, B1 + 62 + (x % 3) * 3, roof=32, solid=(0, -70, s.w, 2)); x += w + (0 if w != 70 else 22)
 s = house(120, 118, 32, R, c='#c89a78', door_x=94, shop='#b8483c'); P.add(s, 716, B1 + 50, roof=32, solid=(0, -60, 120, 2))
 x = -20
-for w, h in ((104, 74), (86, 88), (116, 70), (92, 84)): s = house(w, h, 40, R, c=mix(BONE, R.choice(['#d89a58', '#c87a50', '#e0b878', '#a88a78']), .4), shop=R.choice(CLOTH)); P.add(s, x, 1452 + (x % 3) * 2, roof=40, solid=(0, -52, s.w, 2)); x += w + (30 if w == 86 else 3)
+for w, h in ((104, 74), (86, 88), (116, 70), (92, 84)): s = house(w, h, 58, R, c=mix(BONE, R.choice(['#d89a58', '#c87a50', '#e0b878', '#a88a78']), .4), shop=R.choice(CLOTH)); P.add(s, x, 1452 + (x % 3) * 2, roof=58, solid=(0, -70, s.w, 2)); G.r(x - 3, 1452 + (x % 3) * 2 - 1, s.w + 8, 9, '#b08c6c'); G.r(x - 3, 1452 + (x % 3) * 2 + 7, s.w + 8, 2, '#6a4a44'); x += w + (30 if w == 86 else 3)
 KX = 566; P.add(kiosk(R), KX, 1452, solid=(4, -62, 108, 0)); P.open(KX + 36, 1440, KX + 76, 1456); P.light(KX + 56, 1462, 50, 90, '#ffc070', .4)
 for x, y, w in ((440, 1302, 104), (454, 1328, 96), (468, 1354, 84), (716, 1300, 78), (150, 1552, 96), (268, 1554, 82), (366, 1552, 110), (484, 1530, 74), (690, 1400, 64), (700, 1424, 64)): keep(notices(w, 46, R), x, y, 6)
-for x, y, w, l, sg in ((-10, 1262, 150, 118, 10), (130, 1268, 170, 116, 12), (292, 1264, 150, 122, 10), (420, 1276, 170, 118, 12), (40, 1296, 190, 62, 10), (270, 1300, 160, 62, 10), (20, 1330, 180, 92, 14), (240, 1334, 200, 96, 18), (-10, 1504, 170, 112, 12), (150, 1510, 190, 114, 14), (330, 1506, 220, 112, 16), (690, 1240, 150, 96, 14)): P.add(hangings(w, sg, R, big=y > 1300), x, y, lift=l, key=y + 8, mirror=.6, tag='cl')
+for x, y, w, l, sg in ((-10, 1262, 150, 118, 10), (130, 1268, 170, 116, 12), (292, 1264, 150, 122, 10), (420, 1276, 160, 118, 12), (-10, 1504, 170, 112, 12), (150, 1510, 190, 114, 14), (330, 1506, 240, 112, 16), (690, 1240, 150, 96, 14)): P.add(hangings(w, sg, R, big=y > 1300), x, y, lift=l, key=y + 8, mirror=0, tag='cl')
 for x, y, c, i in ((44, 1236, '#c04a3a', 0), (262, 1238, '#3a7a78', 1), (412, 1240, '#c88a30', 2), (200, 1452, '#a83c48', 1)): s = dayblade(13, 48, c, '#fff0d0', R); P.add(s, x, y, lift=58, key=y + 1, mirror=0)
-for x, y, c, k in ((750, 1362, '#c8703c', 0), (752, 1492, '#a83c34', 1), (606, 1346, '#d8a040', 1), (196, 1322, '#7a8a5a', 0)): s = tent(74, c, R, k); keep(s, x, y, 16)
+for x, y, c, k in ((750, 1362, '#c8703c', 0), (752, 1492, '#a83c34', 1), (196, 1322, '#7a8a5a', 0)): s = tent(74, c, R, k); keep(s, x, y, 16)
 for x, y in ((820, 1240), (820, 1420), (540, 1470), (700, 1552), (120, 1330)): lamp(x, y, k=.4)
 for x, y in ((806, 1290), (826, 1300), (700, 1470), (520, 1556), (14, 1548), (330, 1300), (346, 1306)): keep(crate(20, 12, 14, R.choice(['#a87048', '#8a6a50', '#b8843c']), R), x, y)
 for x, y in ((560, 1556), (690, 1240), (490, 1246), (830, 1546)): t = shrub(x, 30, 26, LEAF); keep(t, x, y)
@@ -130,18 +158,19 @@ x = 6
 for w, h in ((98, 112), (84, 90), (106, 120), (92, 96)): s = house(w, h, 30, R, c=mix('#d4c0a0', R.choice(['#c8a078', '#e0d0b0']), .4), shop=R.choice(CLOTH) if w > 95 else None); P.add(s, x, B2 + 46, roof=30, solid=(0, -56, s.w, 2)); x += w + 5
 for x, y in ((706, 906), (770, 908)): keep(scribe_stall(R), x, y, 16)
 def podium():
-    s = Spr(92, 40)
-    for i in range(4): w = 92 - i * 18; y = 30 - i * 7; s.r(i * 9, y, w, 5, lit('#c8b498', .2 + i * .1)); s.r(i * 9, y, w, 1, '#fff0d8'); s.r(i * 9, y + 5, w, 5, dim('#a08a78', .15))
-    return s.outline('#3a2840')
-P.add(podium(), 292, 1000, solid=(0, -30, 92, 0)); 
+    s = Spr(96, 62)
+    for i in range(4): w, y, dd = 96 - i * 16, 34 - i * 7, 22 - i * 1; x = i * 8; s.r(x, y - 8 + i, w, dd, lit('#c8b498', .2 + i * .1)); s.r(x, y - 8 + i, w, 1, '#fff0d8'); s.r(x, y - 8 + i + dd, w, 6, dim('#a08a78', .12)); s.r(x, y - 8 + i + dd, w, 1, dim('#a08a78', .4)); s.r(x, y - 8 + i, 2, dd, '#f4e4c8')
+    s.r(24, 5, 48, 3, '#a8503c'); s.r(24, 8, 48, 14, '#b8603c'); s.r(28, 11, 40, 8, '#d08050'); return s.outline('#3a2840')
+P.add(podium(), 290, 1000, solid=(0, -52, 96, 0), mirror=0); G.poly([(300, 996), (386, 998), (404, 1005), (318, 1005)], '#7c5e58'); 
 for x, y, w in ((120, 1026, 88), (560, 1030, 72), (28, 1012, 78), (700, 1016, 92)): keep(notices(w, 38, R), x, y, 6)
-P.add(hangings(200, 16, R), 206, 950, lift=88, key=956, mirror=.6, tag='cl'); P.add(hangings(190, 14, R), 20, 946, lift=92, key=952, mirror=.6, tag='cl'); P.add(hangings(150, 12, R), 690, 952, lift=78, key=958, mirror=.6, tag='cl')
+P.add(hangings(200, 16, R), 206, 950, lift=88, key=956, mirror=0, tag='cl'); P.add(hangings(190, 14, R), 20, 946, lift=92, key=952, mirror=0, tag='cl'); P.add(hangings(150, 12, R), 690, 952, lift=78, key=958, mirror=0, tag='cl')
 for x, y in ((500, 1022), (820, 1026), (400, 930), (240, 1024)): lamp(x, y, k=.34)
 for x, y in ((662, 1028), (820, 924)): t = shrub(x, 32, 28, LEAF); keep(t, x, y)
 # ==== street 3: where it is kept ===================================================================================
 P.add(archive(R), 478, B3 + 58, roof=40, solid=(0, -62, 214, 2))
 for x, y in ((452, 616), (740, 716), (560, 716)): lamp(x, y, '#e8f0ff', .2)
 P.add(rope_post(), 776, 640, solid=(8, -5, 20, 1)); keep(crate(22, 13, 12, '#b0a08c', R), 752, 604)
+for x, w, h in ((16, 96, 84), (124, 82, 66), (222, 100, 92)): s = house(w, h, 40, R, c=mix('#dcdce0', R.choice(['#c8b8a8', '#c8d0dc']), .4), roof='#8a92a4', shop=None); P.add(s, x, B3 + 72, roof=40, solid=(0, -60, s.w, 2))
 t = seat(); keep(t, 640, 714); 
 for i, (x, y) in enumerate(((372, 590), (380, 724), (520, 722), (700, 722))): t = shrub(x, 34, 28, LEAF, '#f4f8fa'); keep(t, x, y)
 def pool(cx, cy, rx, ry): G.ell(cx, cy, rx + 5, ry + 4, '#7f88ac'); G.ell(cx, cy - 2, rx + 5, ry + 3, '#f0f2f6'); G.ell(cx, cy, rx, ry, '#2f86a0'); G.ell(cx, cy + 2, rx - 1, ry - 2, '#4cc0c8'); P.walk[(((X - cx) / (rx + 4)) ** 2 + ((Y - cy) / (ry + 3)) ** 2) < 1] = False
@@ -162,27 +191,30 @@ def seats(y0, y1, tgt, ox, oy):
             k = '#e6eaf0' if (hz[y - 1, x] == z and hz[y, x - 1] == z) else '#ffffff'
             if int(math.atan2(y - CY, x - CX) * 14) != int(math.atan2(y - CY, x - 1 - CX) * 14): k = '#b4bcd0'
             tgt.r(x - ox, y - z - oy, 1, 1, k); 
+            if hz[y - 1, x] < z and y > CY: tgt.r(x - ox, y - z - oy - 1, 1, 1, '#6f7aa4'); tgt.r(x - ox, y - z - oy, 1, 1, '#ffffff')
             if hz[y + 1, x] < z: q = z - int(hz[y + 1, x]); tgt.r(x - ox, y - z + 1 - oy, 1, q, '#9aa4c4'); tgt.r(x - ox, y - z + 1 - oy, 1, 1, '#7f88ac')
 seats(CY - 100, CY, G, 0, 0); s = Spr(160, 130); seats(CY, CY + 100, s, CX - 152, CY - 26); P.add(s, CX - 152, CY - 26 + 130, key=CY + 62, mirror=.01)
+for i, r_ in enumerate((94, 114, 135)):                                                 # every row ends in a cut block
+    for m in (-1, 1): z = (i + 1) * 7; q = Spr(18, z + 16); q.r(0, 0, 18, 13, '#f4f6fa'); q.r(0, 0, 18, 1, '#ffffff'); q.r(0, 13, 18, z + 3, '#a8b2cc'); q.r(0, 13, 4, z + 3, '#c4cad8'); q.r(0, 13, 18, 1, '#7f88ac'); P.add(q.outline('#6a7498'), CX + 1, int(CY + m * r_ * .66 + 7), solid=(0, -13, 18, 0), mirror=.4)
 for a in (26, 48): e = abs(np.hypot((X - CX) / 1.0, (Y - CY) / .66) - a) < 1.6; G.c[e & ter] = C('#a8b2cc')
 G.r(CX - 4, CY - 3, 9, 6, '#a8b2cc'); G.r(CX - 3, CY - 2, 7, 4, '#6fd0d4')
 P.add(arch(R=R), 650, TOP + 50, solid=(0, -12, 28, 0)); P.block(714, TOP + 38, 744, TOP + 50)
-for x, y in ((612, 236), (764, 236), (776, 420), (676, 424)): t = orb(); keep(t, x, y, 6); P.light(x + 15, y + 2, 34, 62, '#8ee8f0', .3)
+for x, y in ((612, 236), (768, 240), (776, 420), (676, 424)): t = orb(); keep(t, x, y, 6); P.light(x + 15, y + 2, 34, 62, '#8ee8f0', .3)
 for x, y, b in ((432, 222, 0), (492, 214, 1), (556, 212, 0), (352, 262, 1), (318, 372, 0)): t = pillar(74 if not b else 48, b); t.tint(t.a, '#dde2ea', .5); keep(t, x, y)
 pool(702, TOP + 62, 34, 13)
 G.r(780, 296, 0, 0, '#fff')
-for x0, y0, x1, y1 in ((734, TOP + 62, 800, TOP + 78),): G.r(x0, y0 - 2, x1 - x0, 13, '#f0f2f6'); G.r(x0, y0, x1 - x0, 9, '#4cc0c8'); G.r(x0, y0, x1 - x0, 1, '#2f7a98'); P.block(x0, y0, x1, y0 + 10)
-for i in range(4): G.r(748, TOP + 60, 26, 16, '#e6eaf0')
-G.r(748, TOP + 60, 26, 1, '#ffffff'); G.r(748, TOP + 75, 26, 2, '#8d96b8'); P.open(752, TOP + 50, 770, TOP + 84)
+G.r(730, TOP + 59, 72, 17, '#f0f2f6'); G.r(730, TOP + 74, 72, 3, '#8d96b8'); G.r(728, TOP + 62, 76, 11, '#4cc0c8'); G.r(728, TOP + 62, 76, 2, '#2f7a98'); [G.r(x, TOP + 66 + x % 4, 6, 1, '#c8f4f2') for x in range(734, 800, 13)]; P.block(720, TOP + 30, 806, TOP + 78)
 # the long fall, off the corner of the terrace and all the way down
 LX, LY = 802, TOP + 62
-for y in range(LY, 1500):
-    k = (y - LY) / (1500 - LY); w = 24 - int(k * 9)
+for y in range(LY, 1112):
+    k = (y - LY) / (1112 - LY); w = 24 - int(k * 7) - R.choice([0, 0, 1, 2])
     for i, c in ((0, '#5ab4c4'), (3, '#e8fcfb'), (7, '#8adcdc'), (12, '#f4fefe'), (16, '#a4e8e6'), (21, '#5ab4c4')):
-        a = max(0, 1 - k * 1.05); 
+        a = 1 - k * .42; 
         for j in range(4):
             xx = LX + 38 + int(min(1, (y - LY) / 70) ** .5 * 0) + i + j
             if xx < LX + 38 + w and y > LY + ((xx - EDGE[4]) / 62) ** 2 * 26 + 5: G.c[y, xx] = (G.c[y, xx] * (1 - a) + np.array(C(c)) * a).astype(np.uint8)
+for i, (rx, ry, c) in enumerate(((34, 13, '#5a7a94'), (30, 11, '#4a9ab0'), (24, 8, '#7ad0d4'), (15, 5, '#e8fafa'))): m = (((X - 853) / rx) ** 2 + ((Y - 1114) / ry) ** 2 < 1) & (X >= 846 - 8); G.c[m] = C(c)
+G.r(794, LY - 3, 12, 16, '#e6eaf0'); G.r(794, LY - 3, 12, 2, '#ffffff'); G.r(794, LY + 10, 12, 5, '#8d96b8'); G.r(794, LY, 12, 9, '#6fd4d6')
 for x in range(EDGE[4], LX + 38 + 24): y = LY + int(((x - EDGE[4]) / 62) ** 2 * 26); G.r(x, y, 1, 10, '#8adcdc'); G.r(x, y, 1, 2, '#f4fefe')
 # green round the top
 V = [greentree(500 + i, w, h) for i, (w, h) in enumerate([(66, 88), (78, 98), (92, 112), (104, 126), (58, 76), (84, 106)])]; spots = []
@@ -191,13 +223,13 @@ def grove(x0, x1, y0, y1, gap, tries):
         x, y = R.randrange(x0, x1), R.randrange(y0, y1)
         if P.walk[min(H - 1, y), max(0, min(W - 1, x))] or P.walk[min(H - 1, y), max(0, min(W - 1, x + 14))] or any((x - a) ** 2 + ((y - b) * 1.7) ** 2 < gap * gap for a, b in spots): continue
         spots.append((x, y)); t = R.choice(V); P.add(t, x - t.w // 2, y, solid=(t.w // 2 - 5, -5, t.w // 2 + 6, 1))
-grove(-10, 300, TOP + 30, T4 - 6, 42, 400); grove(300, 420, TOP + 22, TOP + 50, 46, 60); grove(-10, 345, B3 + 40, T3 - 6, 42, 300)
+[P.add((s := house(w, h, 44, R, c='#dcdee6', roof='#9aa4b8', shop=None)), x, y, roof=44, solid=(0, -60, s.w, 2)) for x, y, w, h in ((40, 316, 104, 62), (176, 290, 84, 54), (110, 408, 96, 58))]; spots += [(92, 300), (60, 312), (120, 312), (200, 286), (240, 288), (140, 402), (180, 404)]; grove(-10, 300, TOP + 30, T4 - 6, 50, 200); grove(300, 420, TOP + 22, TOP + 50, 46, 60); grove(-10, 345, B3 + 118, T3 - 6, 52, 90)
 for x, y in ((330, 416), (420, 424), (520, 426)): t = shrub(x, 36, 26, LEAF, '#f4f8fa'); keep(t, x, y)
 # ==== who's about (working labels) =================================================================================
 S = lambda r, x, y, d='front', **k: dict(r=r, x=x, y=y, d=d, **k)
-P.meta['folk'] = [S(0, 338, 997, dy=-23), S(1, 640, 1012), S(1, 470, 636, 'right'), S(2, 0, 0, path=[[660, 1000], [470, 1000]], sp=44, rest=1), S(2, 764, 632, 'right'), S(3, 566, 264, 'sit_front', dy=-14), S(8, 520, 398, 'sit_back' if 0 else 'back', dy=-14), S(4, 700, 330, 'left'), S(5, 502, 1318, 'back'), S(6, 520, 1318, 'back'), S(7, 238, 1300, 'right'), S(8, 380, 1292), S(9, 316, 1026, 'back'), S(9, 356, 1030, 'back'), S(10, 0, 0, path=[[60, 1322], [180, 1322]], sp=30, rest=2), S(6, 0, 0, path=[[80, 1480], [500, 1480]], sp=26, rest=2), S(5, 760, 1318, 'back'), S(7, 0, 0, path=[[728, 1440], [728, 1530]], sp=24, rest=3), S(8, 300, 1524, 'left'), S(0, 610, 1520), S(10, 200, 1010, 'back'), S(1, 0, 0, path=[[520, 660], [740, 660]], sp=16, rest=4), S(9, 640, 1530, 'left'), S(5, 220, 940, 'right'), S(8, 720, 2000, 'right'), S(2, 0, 0, path=[[848, 1330], [848, 1500]], sp=40, rest=2)]
-P.block(0, B1, 596, B1 + 62); P.block(0, B2, 400, B2 + 44); P.block(836, B1, 866, B1 + 50); P.meta.update(acts_from=[[622, 1474]], tag='Draft 0.1  ·  the Throat', mirror=0, name='throat', start=[742, 2016, 1], back='#7c6a78', lift=1.0, floor=.06, fall=FALL, long=[LX + 38, LY + 14, 24, 1240], edges=[[848, 1400, 0], [820, 962, 1], [788, 668, 2], [780, 330, 3]], lead=[[1900, 2100, .2], [560, 760, .12], [250, 432, .1]],
-    doors=[dict(x=589, y=LEDGE + 12, to='belly', at=[230, 372, 1], label='to go under the city', r=20), dict(x=KX + 56, y=1460, to='belly', at=[230, 176, 0], label='to go down', r=18), dict(x=596, y=B2 + 62, to='tavern', label='to go in', r=20)])
+P.meta['folk'] = [S(0, 338, 1001, dy=-46), S(1, 640, 1012), S(1, 470, 636, 'right'), S(2, 0, 0, path=[[660, 1000], [470, 1000]], sp=44, rest=1), S(2, 764, 632, 'right'), S(3, 566, 264, 'sit_front', dy=-14), S(8, 520, 398, 'sit_back' if 0 else 'back', dy=-14), S(4, 700, 330, 'left'), S(5, 502, 1318, 'back'), S(6, 520, 1318, 'back'), S(7, 238, 1300, 'right'), S(8, 380, 1292), S(9, 316, 1026, 'back'), S(9, 356, 1030, 'back'), S(10, 0, 0, path=[[60, 1322], [180, 1322]], sp=30, rest=2), S(6, 0, 0, path=[[80, 1480], [500, 1480]], sp=26, rest=2), S(5, 760, 1318, 'back'), S(7, 0, 0, path=[[728, 1440], [728, 1530]], sp=24, rest=3), S(8, 300, 1524, 'left'), S(0, 610, 1520), S(10, 200, 1010, 'back'), S(1, 0, 0, path=[[520, 660], [740, 660]], sp=16, rest=4), S(9, 640, 1530, 'left'), S(5, 220, 940, 'right'), S(8, 440, 2014, 'right'), S(2, 0, 0, path=[[848, 1330], [848, 1500]], sp=40, rest=2)]
+P.block(0, B1, 596, B1 + 62); P.block(0, B2, 400, B2 + 44); P.block(836, B1, 866, B1 + 50); P.meta.update(acts_from=[[622, 1474]], tag='Draft 0.1  ·  the Throat', mirror=0, name='throat', start=[742, 2016, 1], back='#7c6a78', lift=1.0, floor=.06, fall=FALL, long=[LX + 38, LY + 14, 20, 1112 - LY - 20], edges=[[848, 1400, 0], [820, 962, 1], [788, 668, 2], [780, 330, 3]], lead=[[1900, 2100, .2], [560, 760, .12], [250, 432, .1]],
+    doors=[dict(x=589, y=LEDGE + 12, to='belly', at=[230, 372, 1], label='to go under the city', r=20), dict(x=KX + 56, y=1460, to='belly', at=[230, 176, 0], label='to go down', r=24), dict(x=596, y=B2 + 62, to='tavern', label='to go in', r=20)])
 P.sunfall(); P.sun[(X > near + 4) & (Y > TOP)] = 1; t = np.clip((np.arange(H) - 380) / 760., 0, 1)[:, None]; P.tone = (np.array([.97, 1.0, 1.06]) * (1 - t) + np.array([1.03, .95, .82]) * t).astype(np.float32); P.bake(); m = (Y < TOP) & (P.gv[..., 0] >= 0); P.gv[m] = G.c[m] / 255.
 if __name__ == '__main__':
     P.write('out/throat'); im = P.picture(); im.save('/tmp/h/throat.png'); print(im.size, len(P.things), len(P.lights))
