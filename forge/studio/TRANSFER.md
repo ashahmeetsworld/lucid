@@ -193,4 +193,6 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Repose the approved character instead of redrawing it, and first prove the tool gives back the approved art pixel for pixel. Then any difference is the pose, never a drift in the design.
 - Judge attacks as black shapes with names hidden, by someone new each round. Ask who it is and what the move does. Naming the character was easy from round one; reading the move is where the faults were.
 - The recover frame fails most. If the weapon ends in front, it reads as a second attack. End it spent: weapon low, or behind, or resting.
+- Put every strike in the whole cast on one shuffled sheet and ask for look-alikes. Checking one fighter at a time missed two of them doing the same low kick.
+- Watch the state after the hit too. Our grab was drawn, but the hold that followed was still the idle stance.
 - Test new drawings by playing the same bot match with them on and off. If the two match tick for tick, the drawings can't have changed the fight.

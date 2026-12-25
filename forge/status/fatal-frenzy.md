@@ -551,3 +551,11 @@ For the A·M·W OS / Zeitgeist Hub:
 - Checked: reviewers named all eight from black shapes in every round. The fight itself is unchanged with them on or off.
 - DRAFT until he has seen them. Behind a switch, not on Catalyst. Handed to the build thread.
 - For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · attack poses v1.1, the rest of the Space string
+- Done: second and third Space hits drawn for all eight fighters, plus a fourth for Assassin and Hexer, and the Grappler now looks like he's holding someone while he holds them. games/fatal-frenzy/art/attack-poses-v1.1/. v1.0 is untouched. Before and after: before-after-v1.1.jpg there.
+- Checked: three reviews on black shapes, all eight named and passed, no two fighters' strikes clash. The fight is unchanged with them on or off.
+- DRAFT until he has seen them. Behind the same switch, not on Catalyst. Handed to the build thread.
+- For the A·M·W OS / Zeitgeist Hub: nothing.
