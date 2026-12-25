@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~04:40 AEDT · Toy 0.2.57 (Catalyst + toy link)
+- Assassin's move set: cuts leave wounds hanging, E opens them all (twice as hard up close), one clean hit on her closes them.
+
 ## 26 Dec 2026 ~04:20 AEDT · Toy 0.2.56 (Catalyst + toy link)
 - Grappler's move set: grabs take hold; Space headbutts charge you, E throws, Q magnet; break out with E on a headbutt; his back is open while he holds.
 
