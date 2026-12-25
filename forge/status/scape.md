@@ -740,3 +740,11 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Real keys through the ranch, Kindlewick, the port and the crossing, no script errors. Also fixed: the camera stuck at the wall the morning after the festival.
 - DRAFT for Ashah: how each of the 22 plays. Before and now: games/scape/build is the notes; story beats book v0.22 has the new pictures.
 - For the house: "stay in the game's own view" is in the studio playbook, for every Lucid game.
+
+## 25 Dec 2026, 11:24am AEDT · Scape · demo v0.90 LIVE (the violet light, and the day 2 chase)
+- Day 1: the violet light is lit as a still. Blue dusk, warm house, violet reaching across the grass, and the boy, the house and the light in one picture (coming home by the west gate he used to be out of frame). The dusk stays until bed. No new words.
+- Day 2: the light the dog runs after was three pixels and off the edge of the view. It is now last night's flame, always in sight, leaving sparks along the road. Shade and shafts of sun in the wood; at the circle the stone is the bright thing. It also survives a reload.
+- Reviewer on the violet light before its fixes: finish 7.5, potential 9. The fixes and the chase are not scored.
+- Real keys from New Game to the stones on this work joined to v0.88, no script errors. On v0.89 plus this work (what shipped): both scenes staged, all 65 jump starts load. The dam fight, the night after it and the carry home untouched.
+- Source: games/scape/demo/v0.83-src (ks1.js, ks2.js, weld.py).
+- DRAFT for Ashah: the light being visible on the chase, and how dark the day goes as you follow it.
