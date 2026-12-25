@@ -1,0 +1,43 @@
+# What makes a dungeon room clear, tense and the right length · v1.0 (25 Dec 2026, from Scape's mine)
+Read before building any dungeon. Proof: Ashah played the whole mine on 25 Dec: potential 9 to 10, execution 4 to 5. The mood was right; the rooms weren't.
+
+## The backbone (Ashah)
+"it doesnt feel like each room you expand on your learning and learn sometihng new ... you learn once quick and then the rest of the dungeon you pretty much get it"
+**Write a ladder first: one line per room, one new thing each, built on the last. Bosses test what the rooms taught.** A room with no new line gets cut.
+
+## Keep
+- A quiet, dark walk in where you don't know what's next, then a rush, with the basics learned in seconds.
+
+## Clear
+1. Within 10 seconds the screen alone says what to do. Test with someone who has never seen it, and once with the sound off.
+2. One target you can always see. The thing with the health bar is the thing you hit.
+3. Every hit answers: a flash and a visible piece off the bar. If something can't be hurt, it must say no and point to what can.
+4. Danger is a picture before it hurts. Never lose a heart to something unseen.
+5. Edges you can't cross are drawn where the light reaches.
+6. A companion's trick is taught by doing it, small and safe, before it matters.
+
+## Tense
+1. The dark is a moment, not the whole fight: about 10 seconds, then light again.
+2. Dodge, then strike. Danger with no opening is waiting; an opening with no danger is a chore.
+3. Give fear something to protect, and show it easing (a heartbeat slowing, a ring filling).
+4. Read danger as spirit and shadow, not teeth and flesh.
+
+## The right length
+1. Many short rooms: roughly 20 to 50 seconds of play. Put the length into bosses, as new phases, never as more health or more hunting.
+2. Every fight has a last enemy, and leftovers come to you.
+3. Progress never drains. Won ground stays won, and the room shows it (cleaner air, more light).
+4. A fall puts you back at the fight you'd reached.
+5. The way out opens at once and calls to you.
+6. A player who only mashes, or never stops moving, still gets through in a fair time.
+
+## Before and after (test player, real keys; not a person's verdict)
+| Room | Before | After |
+|---|---|---|
+| Frozen Ranger, protect him | 13 seconds to endless | about 21 seconds |
+| Frozen Ranger, the bridge, masher | 56 seconds to never | about 20 seconds |
+| Mine, first room | 50 seconds, nine enemies | 28 seconds, five |
+| Smell, first room | 102 to over 200 seconds with falls | 44 to 49 seconds |
+| The choir | 100 seconds, about two thirds in the dark | 80 seconds, about a fifth |
+
+## How our tests missed it
+The test player knew the rules, and the reviewers scored stills. Now each room is also played wrong on purpose, and fights are scored on what the player does each second.

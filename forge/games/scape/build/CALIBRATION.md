@@ -255,3 +255,9 @@ Reviewer questions learned (ask every time):
 - P2-R9 v0.88 · The incense keeper: his smoke is one long streaming fuse, fire runs home along it, and each blast lights the hall · finish 7.5, potential 9, scenic 8, blind against the old version (7, 8.5, 7.5); three fixes after, not re-scored. LESSON: Draw the mechanic itself first: when the fuse is the idea, the fuse has to be the biggest thing on screen
 
 - P2-R9 v0.88 · The walk behind the witch's barrier: the gas is a river from the choked vent that parts round her and runs home when she lights it · finish 7.5, potential 9.5, scenic 8, blind against the old version (6.5, 8, 6.5); gas thickened after, not re-scored. LESSON: Show what stands inside the danger (the pilgrims), and give the flow one source so the ending can reverse it. SHIP LOCK: the shared folder lets two lanes take it at once; wait 12 s, re-read it, re-read again right before ship.py
+
+- MISS 25 Dec, the frozen Ranger room · Ashah: potential 9, finish: no number given, not there yet (later: "the worst moment in the dungeon") · our reviewer: finish 6, potential 8.5. LESSON: a test player who knows the rules can't find confusion. See FEEL-LOG "MISS LOGGED".
+
+- MISS 25 Dec, the choir against the bell · Ashah: "the bell is the best fight, the choir the worst" · our blind reviewer: choir finish 8 / potential 9, bell 7.5 / 9, so we had them the wrong way round. WHY: the reviewer scored pictures; the choir's lit moments are the prettier stills, but about two thirds of the fight was a black screen and the big skull took no damage. LESSON: score a fight on what the player does each second (is there a target, does a hit answer, do I know why I was hurt), never on its best frame.
+
+- WHOLE MINE 25 Dec · Ashah: potential 9 to 10, execution 4 to 5. Keep: walking into the dark, the first echoes, learning fast, the atmosphere. Missing: each room teaching something new.
