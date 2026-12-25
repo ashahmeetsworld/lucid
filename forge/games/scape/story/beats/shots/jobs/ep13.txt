@@ -8,7 +8,7 @@ return errs;
 await S.jumpT('Ep 13 · The sealed mine'); await S.res('/tmp/beatshots/yard.json'); L(await st());
 L(await use('[DOOR40[0]-9,DOOR40[1]+22]','to pull')); await wait(3200); await shot('u0'); await wait(4300); L(await st()); 
 await press('Enter',1800); await shot('u1'); await drain(); await wait(300); for(let i=0;i<40&&await E('X39.busy||!!cut');i++) await wait(400); L(await st()); await shot('u2');
-for(let k=0;k<4;k++){ await press('Enter',1050); await shot('u'+(3+k)); await wait(900); }
+for(let k=0;k<14&&(await st()).q==='Together.';k++){ if((await st()).near==='to pull') await press('Enter',1050); else await wait(600); await shot('u'+(3+k)); await wait(900); }
 await wait(3400); await shot('u7'); await drain(); await wait(500); L(await st());
 await S.snap('/tmp/beatshots/open.json');
 return errs;

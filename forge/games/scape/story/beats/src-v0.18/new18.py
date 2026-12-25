@@ -31,7 +31,7 @@ trio18("Act 1 · dungeon 2, room by room", "THE MINE · THREE KEY ROOMS", [
     (stage18(["m_bell0", "m_choir0"], "f2", 2), "Two mini-bosses", "The great bell and the great choir. Both are great skull-flames: they light the room, and their light pulls you toward the shadows."),
     (pic18("ho_heard"), "The boss: the hanging one", "A great shadow where the light seam once glowed brightest. It swings from the roof, and then you're inside its mouth.")],
     "The final blow is the first swing they ever pass. Either one can finish it.",
-    ["Draft: the bell comes earlier, the choir deeper.", "How the choir fights. The bell is built, as a draft."])
+    ["Draft: the bell comes earlier, the choir deeper. Both are built, as drafts."])
 trio18("Act 1 · dungeon 2, what it means", "WHY IT HAS TO BE THE MINE", [
     (stage18(["m_ranger0"], "f2", 8), "It's his wound", "The war's grave, tied to his dad. The Ranger faces it here. The spill threatens his country, so he has no choice."),
     (pic18("d2_rock"), "People made this dark", "Kindlewick and the cliff folk took the light out of the mountain. Shadows moved in."),
@@ -47,27 +47,32 @@ family("Enemies · the skull-flames", "ENEMY FAMILY · THE MINE", "The skull-fla
        ["They light the scene, and draw you toward the shadows.", "They come after the first room. The two great ones are both mini-bosses.", "The lamp is different: it never lures and never lets you down."],
        [[("Flare-burst", ["m_flare0", "m_flare1"], "k"), ("Wisp", ["m_wisp0", "m_wisp1"], "k"), ("Lantern", ["m_lantern0", "m_lantern1"], "k"), ("Trio", ["m_trio0", "m_trio1"], "k")],
         [("Mini-boss: the great bell", ["m_bell0"], "k"), ("Mini-boss: the great choir", ["m_choir0"], "k")]], "f2",
-       ["Where they sit. Draft: the bell earlier, the choir deeper.", "How the choir attacks. The bell's attacks are built, as a draft."], px=3)
+       ["Where they sit. Draft: the bell earlier, the choir deeper.", "How the bell and the choir attack. Both are built, as drafts."], px=3)
 
 def bstep(imgs, w): return '<div class="bst">' + "".join(f'<div class="bs" style="width:{w}px">{pic}<b>{i}. {E(h)}</b><i class="{"lk1" if k else "dr1"}">{"LOCKED" if k else "DRAFT"}</i><span>{E(t)}</span></div>' for i, (pic, h, t, k) in enumerate(imgs, 1)) + '</div>'
 page(f'''<div class="fam18 bosp f2">{bstep([(pic18("ho_seam"), "It arrives", "A flare catches a split in the wall, and one eye. Then it's gone.", 1), (pic18("ho_hang"), "It hangs", "It swings from the roof. You follow it by sound.", 1), (pic18("ho_heard"), "It heard you", "It stops dead and opens its eyes. Move.", 0),
  (pic18("ho_bite"), "It bites", "It lands where the last sound was.", 0), (pic18("ho_in"), "Inside its mouth", "It lets go of the roof. Sound comes from everywhere.", 1), (pic18("ho_end"), "The eye opens", "The first swing they ever pass lands here.", 1)], 226)}</div><div class="ztxt"><div class="zk">BOSS · THE MINE</div><h2 class="zt zt18">The hanging one</h2>
 <p class="zl">The great shadow, head down from the roof, where the richest light was dug out.</p>{_beats(["You only ever get it in pieces, when a flare goes off.", "Inside its mouth it throws false sounds. The ones with no ripple are lies.", "The Ranger or the boy can land the last blow: play one, pass to the other.", "Then light shows at the tunnel's end, and fireflies come back."])}{_open(["Ashah hasn't judged the built fight yet. Next page.", "Steps 3 and 4 were added after Ashah said yes to the rest."])}</div>''', "Enemies · the hanging one", cls="z z18")
 
-trio18("Act 1 · the great bell, as built", "THE GREAT BELL · AS BUILT IN v0.44 · DRAFT", [
+trio18("Act 1 · the great bell, as built", "THE GREAT BELL · AS BUILT, v0.44 TO v0.88 · DRAFT", [
     (stage18(["m_bell0", "m_bell1"], "f2"), "It takes the bell's shape", "The hoist hall. The shift bell is gone from its yoke. Two tolls in the dark, then a flame lights where it hung."),
     (pic18("r9_bell"), "Toll, snuff, swing", "The dong comes first, and its ring hurts a beat later. Or its flame goes out, it taps three times, and drops on you. Hug it and the skull swings."),
     (pic18("r9_bellend"), "One breath of light", "The flame runs back into every empty socket. The skull drops down the shaft, and the lights go out one by one.")],
     "It sags after each attack. That's the best time to hit.", ["Ashah hasn't judged any of this yet. Only the drawing and its place as a mini-boss are locked."])
-trio18("Act 1 · the hanging one, as built", "THE HANGING ONE · AS BUILT IN v0.46 · DRAFT", [
-    (pic18("r9_heard"), "It hunts by ear", "Your fists go straight through it. Hit an ore cart and get away: it bites the iron, its teeth jam, and the Ranger shoots."),
+trio18("Act 1 · the great choir, as built", "THE GREAT CHOIR · AS BUILT, v0.62 TO v0.88 · DRAFT", [
+    (pic18("r9_choir"), "Seven voices", "Past the breach, stone grown like organ pipes. Seven small flames sing under it, each with its own note and its own line across the floor."),
+    (pic18("r9_voice"), "Find them by ear", "They go quiet and scatter. Each one you put out is a note gone from the chord, and a line of floor that's safe for good."),
+    (pic18("r9_choirend"), "The stone lights up", "The seven come home one note at a time, and the stone they sang under takes each one up.")],
+    "The mine's second mini-boss, deeper than the bell.", ["Ashah hasn't judged any of this yet. Only the drawing and its place as a mini-boss are locked."])
+trio18("Act 1 · the hanging one, as built", "THE HANGING ONE · AS BUILT, v0.46 TO v0.88 · DRAFT", [
+    (pic18("r9_heard"), "It hunts by ear", "Your fists go straight through it. Hit an ore cart and get away: the ring shows the whole hall, it bites the iron, and the Ranger shoots."),
     (pic18("r9_eye"), "Lost in its mouth", "Several knocks sound like the Ranger. Only the real one leaves a ripple. Find him three times, and the eye opens."),
     (pic18("r9_dawn"), "Daylight", "The first swing that ever lands is the last one. Fireflies come in, fill the empty sockets, and stay.")],
     "Its own bites and the Ranger's bolts wear it down.", ["Ashah hasn't judged how it plays yet. The order of the phases is locked."])
 
-trio18("Act 1 · the broken crossing, as built", "THE BROKEN CROSSING · AS BUILT IN v0.49 · DRAFT", [
+trio18("Act 1 · the broken crossing, as built", "THE BROKEN CROSSING · AS BUILT, v0.49 TO v0.88 · DRAFT", [
     (pic18("r9_heart"), "Stay by him", "The Ranger hears them, lifts his bow, and can't. His heartbeat rings out ragged and loud. Stand by him and fight, and it settles."),
-    (pic18("r9_hears"), "He hears it", "His wrapped eye, and the good one shut. A knock crosses his face, and the eye opens on it."),
+    (pic18("r9_hears"), "He hears it", "He shuts his good eye and turns his head. One knock, and its ring draws the whole hall for him."),
     (pic18("r9_him"), "Then you are him", "Stand still and he plants. A sound, a ring, a bolt. Planted, he can't look after himself, so the boy covers him.")],
     "You can't get past without it. It comes after the first room, before the bell.", ["Ashah hasn't judged how it plays yet. What he can do, and that the boy covers him, is locked."])
 
@@ -81,7 +86,7 @@ trio18("Act 1 · dungeon 3, two halves", "THE SHRINE · IT TURNS HALFWAY", [
     (pic18("d3_fumes"), "Then, follow the stench", "Now it's the map. Only she can cross it, so she leads toward the thing that disgusts her most."),
     (stage18(["m_king0"], "f3", 3), "The skeleton king", "An old master of her craft whose blue fire rotted green. He is the source of the stench.")],
     "Beat him and the air clears. His flame turns blue again as he fades.")
-trio18("Act 1 · meeting the witch, as built", "MEETING THE WITCH · AS BUILT IN v0.47 · DRAFT", [
+trio18("Act 1 · meeting the witch, as built", "MEETING THE WITCH · AS BUILT, v0.47 TO v0.88 · DRAFT", [
     (pic18("r9_wall"), "You meet her by what she does", "A spirit blocks her clean trail, and your fists do nothing. From behind her blue wall she knocks the stench off it."),
     (pic18("r9_burn"), "Letting you in costs her", "The stench follows you in. She shoves, you strike. Then she burns, and can't look after herself. Keep the small ones off her."),
     (pic18("r9_cross"), "Then you are her", "She crosses the thick pool alone inside her field. Every push thins it. She lights the old hearth, and the pool drains away.")],
@@ -94,18 +99,23 @@ family("Enemies · the shrine's spirits", "ENEMY FAMILY · THE SHRINE", "The mut
        [[("Grinner", ["m_grin0", "m_grin1"], "k"), ("Floating eye", ["m_eye0", "m_eye1"], "k"), ("Turning back", ["m_half0", "m_half1"], "k"), ("Bloom", ["m_bloom0", "m_bloom1"], "k")],
         [("Mourner", ["m_mourner0", "m_mourner1"], "k"), ("Pufflings", ["m_pufflings0", "m_pufflings1"], "k")],
         [("Trail", ["m_trail0", "m_trail1"], "k"), ("Reek", ["m_reek0", "m_reek1"], "k")]], "f3",
-       ["The second mini-boss isn't chosen. The first is the thunderhead, next page."], px=3)
+       ["The second mini-boss. The incense keeper is built, as a draft. The first is the thunderhead, next page."], px=3)
 page(f'''<div class="fam18 bosp f3">{bstep([(_spr("m_th_idle", 2), "It drifts", "A reek grown big, floating over you.", 1), (_spr("m_th_tell", 2), "It fills", "The floor lights up where it will rain. Step off the ring.", 0), (_spr("m_th_rain", 2), "It rains stench", "Wait it out.", 1),
  (_spr("m_th_empty", 2), "It's empty", "It hangs low. Hit it now.", 0), (_spr("m_th_clean", 2), "It heals", "Back to its clean blue self.", 1)], 226)}</div><div class="ztxt"><div class="zk">FIRST MINI-BOSS · THE SHRINE</div><h2 class="zt zt18">The thunderhead</h2>
-<p class="zl">The reek, grown into a storm.</p>{_beats(["Ashah's pick for now. It has to stay easy to swap.", "The other five are kept: the gulp, the ring, the keeper, the censer, the font.", "Like the others here, it can't be hurt inside the fumes until she shoves it clear."])}{_open(["Ashah hasn't judged how the fight runs. Next page.", "The second mini-boss."])}</div>''', "Enemies · the thunderhead", cls="z z18")
-trio18("Act 1 · the thunderhead, as built", "THE THUNDERHEAD · AS BUILT IN v0.45 · DRAFT", [
+<p class="zl">The reek, grown into a storm.</p>{_beats(["Ashah's pick for now. It has to stay easy to swap.", "The other five are kept: the gulp, the ring, the keeper, the censer, the font.", "Like the others here, it can't be hurt inside the fumes until she shoves it clear."])}{_open(["Ashah hasn't judged how the fight runs. Next page.", "The second mini-boss. The keeper is built for now."])}</div>''', "Enemies · the thunderhead", cls="z z18")
+trio18("Act 1 · the thunderhead, as built", "THE THUNDERHEAD · AS BUILT, v0.45 TO v0.88 · DRAFT", [
     (stage18(["m_th_idle"], "f3"), "It follows you", "Its shadow slides over the worn gold floor. It swells, a ring lights up, it rains, then hangs low and empty."),
     (pic18("r9_rain"), "You choose where it rains", "Rain over a blue flame burns. It's a big hit and a longer opening, and that flame is out for a while."),
     (pic18("r9_calm"), "It goes to sleep", "It turns back into a small cloud, rains the room clean, and lifts away.")],
     "The blue flames hint at the witch's fire before you meet her.", ["Ashah hasn't judged any of this yet."])
+trio18("Act 1 · the incense keeper, as built", "THE INCENSE KEEPER · AS BUILT, v0.65 TO v0.88 · DRAFT", [
+    (pic18("r9_keeper"), "The smoke is a fuse", "Somebody still walks this hall with a bowl of smoke. It lies where they've been, and near a blue flame it burns."),
+    (pic18("r9_flame"), "She has to be the flame", "Halfway through they breathe every flame out. She lights up instead, and can't look after herself while she does."),
+    (pic18("r9_keeperend"), "One more round", "The bowl burns clean. They walk the hall once more, the way they used to, and it lights behind them.")],
+    "The shrine's second mini-boss, for now. The other options are kept, and it's easy to swap.", ["Ashah hasn't picked this one or judged how it plays."])
 page(f'''<div class="fam18 f3 king">{_spr("m_king0", 4)}<div class="kar">▸</div>{_spr("m_king1", 4)}</div><div class="ztxt"><div class="zk">BOSS · THE SHRINE</div><h2 class="zt zt18">The skeleton king</h2>
 <p class="zl">What's left of an old fire master, still on his seat.</p>{_beats(["His green fire makes the stench. Everything in here breathes it.", "Once, his fire was the same pure blue as hers.", "What you win is his flame, blue again, as he goes."])}{_open(["Ashah hasn't judged how the fight runs. Next page."])}</div>''', "Enemies · the skeleton king", cls="z z18")
-trio18("Act 1 · the skeleton king, as built", "THE SKELETON KING · AS BUILT IN v0.48 · DRAFT", [
+trio18("Act 1 · the skeleton king, as built", "THE SKELETON KING · AS BUILT, v0.48 TO v0.88 · DRAFT", [
     (pic18("r9_seat"), "Walk her to him", "She holds a circle of clean air. Stay in it, and knock his green flames back at him. Off his seat he comes after the boy: lead him into her circle."),
     (pic18("r9_blaze"), "The last breath", "He drags all the stench back in. She has to burn, so keep everything off her until she lights the whole room."),
     (pic18("r9_blue"), "His flame turns blue", "He walks back to his seat and sits. His fire goes blue, then the four bowls. He holds the flame out, and she takes it.")],

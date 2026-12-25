@@ -748,3 +748,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Real keys from New Game to the stones on this work joined to v0.88, no script errors. On v0.89 plus this work (what shipped): both scenes staged, all 65 jump starts load. The dam fight, the night after it and the carry home untouched.
 - Source: games/scape/demo/v0.83-src (ks1.js, ks2.js, weld.py).
 - DRAFT for Ashah: the light being visible on the chase, and how dark the day goes as you follow it.
+
+## 25 Dec 2026, 11:26am AEDT · Scape · story beats book v0.23: caught up with the live game to v0.89
+- Ashah, 10:26am: "Make sure the story beats book stays updated too". Every episode page and both dungeons replayed; new pictures for eps 1 and 3 to 21, new as-built pages for the great choir and the incense keeper, one DRAFT "lifted since" line for each of eps 4 to 21. 129 pages.
+- One living file from now on (Ashah, 24 Dec): games/scape/story/beats/story-beats.pdf and .md, version printed inside. Old versions are in story/beats/archive/.
