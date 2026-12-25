@@ -522,6 +522,13 @@
           "size": 38909378,
           "sha256": "9650bf575c6caa751095e1c802e7842bccce9765fb589b4f5d83ee437027795f",
           "notes": "Act 1 demo v0.89"
+        },
+        {
+          "version": "0.90",
+          "path": "forge/platform/builds/scape/0.90/index.html",
+          "size": 38923554,
+          "sha256": "c1eec3abd94727ffcc2e2981192f44b2df858bbb6f581bd91712f2bbe181a6a1",
+          "notes": "Act 1 demo v0.90: the violet light at home, lit, with the boy, the house and the light in one picture, and dusk until bed; on day 2 you can now see the light the dog chases. Reviewer on the violet light before its fixes: finish 7.5, potential 9; the chase is not scored"
         }
       ],
       "release": "upcoming",
