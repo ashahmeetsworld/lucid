@@ -971,6 +971,13 @@
           "size": 1179792,
           "sha256": "3a2a0b68a8bffdc2ee94ca861f6cc9a62a458c01e9ea4493e340d85ea50688b1",
           "notes": "invert flash via blend modes (no canvas filter); feel test 0.2.18; studio lessons"
+        },
+        {
+          "version": "0.2.20",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.20/index.html",
+          "size": 1180449,
+          "sha256": "9ab76231f88b2788f598a02e746bce0495d61dbb6723edfadb077727fd73ac54",
+          "notes": "drafts as Settings switches: steer the abyss, abyss hunts the leader, broken pin"
         }
       ]
     }
