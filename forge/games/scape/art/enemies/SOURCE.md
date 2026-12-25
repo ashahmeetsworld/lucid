@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v2.5, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.6, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -95,3 +95,8 @@ Sheets: each creature appears once (frames + one in-game panel), no self-awarded
 - HEARING, pinned on the new row (listener, hush, wail): "nah thesedont work...i like the two styles we have...fire skull and shadow...i wanna see a whoel family of each". So: those three are OFF, and Hearing only ever uses its two styles.
 - DRAWN, NOT JUDGED (sheet-r1/new-monsters-v0.2.png, monster-sheet-3x3-v0.8.png; code families.py, folk.py, odd.py). Reviewer finish / potential, taken BEFORE the fixes and not rescored: runner 6/8, whisper 6/8, wings 7/9, ribbon 5/7, wheel 6/8, bearer 7/9; cupper 5/8, juggler 6/8, stack 7/9, echo 4/7, palm 7/8, doorway 7/9; doctor 8/9, diver 7/8, carrier 7/9; bath 6/8, hats 6/8, plinth 7/9, chair 6/8.
 - Still unjudged from v0.1: Smell's breath, Taste's moth, queue and brim.
+
+## 26 Dec 2026, 1:54 to 1:55am AEDT (Ashah, pins on new-monsters-v0.2, then "done")
+- Hearing's wheel: "cool" = KEEP. Hearing's juggler: "i like it" = KEEP. Smell's doctor: "dope af" = KEEP. Taste's diver: "keep it but needs work cool idea" = redrawn, sheet-r1/diver-v0.3.png, NOT JUDGED (reviewer 7/9 on the try before; the wave was redrawn after).
+- No comment = OFF the full sheet (drawings kept): runner, whisper, ribbon, wings, bearer, cupper, echo, stack, palm, doorway, bath, hats, carrier, chair, plinth, and from v0.1 breath, moth, queue, brim. Our reading of Ashah's 25 Dec rule; told to Ashah.
+- Full sheet = monster-sheet-3x3-v0.9.png. Our note, not Ashah's: both Hearing keeps are many faces acting as one.

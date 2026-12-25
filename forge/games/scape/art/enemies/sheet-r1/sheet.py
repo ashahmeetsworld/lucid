@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT, OD, VER = sys.argv[1:4]; EXTRA = (sys.argv + [''])[4]; H = os.path.dirname(os.path.abspath(__file__)); sys.argv = [sys.argv[0], ROOT]
 exec(open(H + '/../master/draw_master.py').read().split("c=section('D1")[0])
 FD = '/mnt/skills/examples/canvas-design/canvas-fonts/'; FN = lambda n, f='JetBrainsMono-Regular': ImageFont.truetype(FD + f + '.ttf', n)
-Z = 3; RW, RH = 3200, 1210; GAP = 24; BGC = (14, 12, 24, 255)
+Z = 3; RW, RH = 2200, 1210; GAP = 24; BGC = (14, 12, 24, 255)
 def mine(d, n, fr=('idle0', 'tell')): return [Image.open(f'{H}/{d}/{n}-{f}.png').convert('RGBA') for f in fr]
 def old(lst, n, ks=(0, 2)): f = {a: b for a, b, *_ in lst}[n]; return [f[k] for k in ks if k < len(f)]
 # each dungeon: number, name, ground colour, back row (bosses), front row (everyone else). (name, frames)
@@ -19,12 +19,10 @@ R = [('1', 'Sight', D1BG, [], [('pip', old(D1, 'pip')), ('moss', old(D1, 'moss')
  ('9', 'Awareness', (18, 18, 34, 255), None, None)]
 # extra rows under the first two: (label, items, height). 'new' = drawn from Ashah's pins, not judged yet
 P2 = ('rest', 'rise'); two = lambda d, *q: [(n, mine(d, f, P2)) for n, f in q]
-NEW = {'Hearing': [('new: more fire skulls', two('families', ('the runner', 'runner'), ('the whisper', 'whisper'), ('the ribbon', 'ribbon'), ('the wings', 'wings'), ('the wheel', 'wheel'), ('the bearer', 'bearer')), 550),
-  ('new: more shadows', two('families', ('the cupper', 'cupper'), ('the juggler', 'juggler'), ('the echo', 'echo'), ('the stack', 'stack'), ('the palm', 'palm'), ('the doorway', 'arch')), 550)],
- 'Smell': [('', two('spirits', ('the wick', 'wick'), ('the drape', 'drape')), 480), ('new', two('spirits', ('the breath', 'breath')) + two('folk', ('the doctor', 'doctor')) + two('odd', ('the bath', 'bath')), 620)],
- 'Taste': [('', two('taste-beasts', ('the wish', 'wish'), ('the kite', 'kite')), 650), ('new', two('spirits', ('the moth', 'moth'), ('the queue', 'queue'), ('the brim', 'brim')) + two('folk', ('the diver', 'diver')) + two('odd', ('the hats', 'hats')), 520)],
- 'Ego': [('new', two('odd', ('the plinth', 'plinth')), 700)], 'Memory': [('new', two('folk', ('the carrier', 'carrier')) + two('odd', ('the chair', 'chair')), 700)]}
-RHS = [RH + 1100, RH + 1170, RH + 700]      # how tall each line of the 3x3 is
+NEW = {'Hearing': [('', two('families', ('the wheel', 'wheel'), ('the juggler', 'juggler')), 620)],
+ 'Smell': [('', two('spirits', ('the wick', 'wick'), ('the drape', 'drape')) + two('folk', ('the doctor', 'doctor')), 620)],
+ 'Taste': [('', two('taste-beasts', ('the wish', 'wish'), ('the kite', 'kite')), 650), ('new: redrawn', two('folk', ('the diver', 'diver')), 560)]}
+RHS = [RH + 620, RH + 1210, RH]      # how tall each line of the 3x3 is
 def trim(i): return i.crop(i.getbbox())
 ZOOM = {'Sight': 14, 'Taste': 2}                             # Sight is small, so it's brought closer; Taste is big, so it's stood back
 def region(no, name, bg, back, front, TALL):
