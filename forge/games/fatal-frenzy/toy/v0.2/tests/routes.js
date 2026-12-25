@@ -35,7 +35,7 @@ const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+' 
    "FF.start({players:2,bots:0,seed:4,p1:'rush',p2:'ass'});FF.run(150);const S2=FF.state,b=S2.F[0];b.x=-200;S2.F[1].x=-130;const m2=[];for(let i=0;i<60;i++){FF.run(1,[i%3===0?B.LIGHT:0,0]);if(b.mv&&m2[m2.length-1]!==b.mv)m2.push(b.mv);}return{ass,rush:m2};");
  ok('spamming Space feels different per fighter (no shared moves)',r.ass.every(m=>!r.rush.includes(m))&&r.rush.length>0,r);
  r=await run("const RO=FF.roster();return{roster:RO.map(x=>x&&x.k),empty:RO.filter(x=>!x).length};");
- ok('select: only the two built fighters, seven empty slots',JSON.stringify(r.roster.filter(Boolean))==='["ass","rush"]'&&r.empty===7,r);
+ ok('select: all nine fighters, no empty slots',r.roster.filter(Boolean).length===9&&r.empty===0,r);
  r=await run("FF.start({players:1,bots:3,level:'hard',seed:21,p1:'ass'});FF.run(60*60);return Object.assign(FF.replayCheck(),{kinds:FF.state.F.map(f=>f.kind)});");
  ok('soak: Assassin vs 3 hard bots 60 s, replay identical',r.same,r);
  ok('no page errors',errs.length===0,errs.slice(0,3));

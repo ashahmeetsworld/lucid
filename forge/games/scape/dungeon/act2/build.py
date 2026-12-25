@@ -13,4 +13,5 @@ files = ['core', 'kits'] + [which]
 js = ''.join(parts[f] + '\n' for f in ['base', 'pre2', 'act2', 'crew', 'team', 'post2']) + 'const A2ART = ' + json.dumps(art) + ';\n' + ''.join(rd(f'{D}/src/{f}.js') + '\n' for f in files) + boot
 base = rd(S + '/base_assets.js') + '\nASSETS.ranger = "' + url(D + '/../keys/ranger.png') + '"; delete ASSETS.room2;\n'
 page = rd(S + '/page_smell.html').replace('Scape · Dungeon 3 · Smell · Room 1', f'Scape · Act 2 · {which} · draft'); assert '/*__GAME__*/' in page
-open(out, 'w', encoding='utf-8').write(page.replace('/*__GAME__*/', base + js)); print('ok', out, os.path.getsize(out) // 1024, 'KB')
+K3 = 'Digit3: 2}[e.code]'; js = base + js; assert js.count(K3) == 1, js.count(K3); js = js.replace(K3, 'Digit3: 2, Digit4: 3, Digit5: 4}[e.code]')  # five in the party
+open(out, 'w', encoding='utf-8').write(page.replace('/*__GAME__*/', js)); print('ok', out, os.path.getsize(out) // 1024, 'KB')
