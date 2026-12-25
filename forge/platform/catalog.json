@@ -1055,6 +1055,13 @@
           "size": 1185358,
           "sha256": "67b02c413369b40e9bff9f333a00b7ca553affd1d53a7ae6b71f77526ff6ac79",
           "notes": "Weight in the dust: landing dust per fighter, heavy footfalls. Look only."
+        },
+        {
+          "version": "0.2.27",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.27/index.html",
+          "size": 1185743,
+          "sha256": "e16be9663b5edc6723339d07decf2108cf304124406baba70a7c8c0da90b640b",
+          "notes": "DRAFT: frenzy fills 1.6x faster in a 1v1 (first frenzy 52 s to 35 s); 4-way untouched. Settings switch, on."
         }
       ]
     }
