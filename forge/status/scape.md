@@ -852,3 +852,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - LIVE v0.99.42: clean air has a clear edge in the first smell room, the witch pulls you back into her circle, a fall keeps what you won off the king. Second feel test passed from stills, sound off. NOT checked: by a person, or by ear.
 - In feel test, not live: mine choir and boss, clearer when you're lost.
 - New lesson in `studio/DUNGEON-ROOMS.md`: play every room as someone who hasn't understood it.
+
+## 25 Dec 2026, evening AEDT · Scape · mine choir and boss v0.99.47 live
+- Help once you're lost in both fights, and damage to the boss stays after a fall. Feel test cleared it on results (test player: choir 78 s, boss 140 s with 2 falls). Not judged: how the shove and the arrows feel, by a person.
+- Still open: the boss's last part is still inside the mouth Ashah called too nightmarish. The shadow boss replaces it after the notes and Saturday's review.
