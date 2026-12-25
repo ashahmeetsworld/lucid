@@ -4,6 +4,28 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:55 AEDT · toy 0.2.18 shipped (performance + Grappler)
+
+- Loads in under 0.1 s, 10 MB. Big screens render at most 1440p so hit flashes stay smooth. Grappler throws hit harder. Old Catalyst builds pruned to the last two (platform README rule).
+- Launcher and Catalyst code isn't in this repo (the worker app); from here: small builds, art already MP4 (SYNC v1.21), folder pruned.
+
+---
+
+## 25 Dec 2026, ~19:20 AEDT · toy 0.2.17 shipped (DRAFT: knocked-out players steer the abyss)
+
+- Out of lives, you slide a glow along the cracks and erupt the abyss under someone (every 5 s, can't KO alone). It hits the clear leader 1.6x harder (blue-shell draft). Both switch off in FF.rules. His call at the 2 am report.
+
+---
+
+## 25 Dec 2026, ~18:50 AEDT · toy 0.2.16 shipped (balance pass 3: the masher)
+
+- Fixed an endless-string bug: a 1-frame gap reset the combo count, so decay and the breakout never fired. Hits within 20 frames now count as one string.
+- Bots block properly (Shift alone), read nonstop swinging and switch to block-then-punish. Anchor's chain wraps round a guard. Grappler heavier.
+- Hard round robin 33-60%, triangle holds on all three edges. Masher v Hard about 65% (was about 78%): the broken-fighter lock is the knob, tied to the open zero-health call. Report item at 2 am.
+- Every change is a switch in FF.tune. Tests all pass.
+
+---
+
 ## 25 Dec 2026 ~17:20 AEDT · big build, toy 0.2.12 to 0.2.15 shipped (his 25 Dec GO)
 - 0.2.12 bugs and clarity; 0.2.13 his 18 Dec rules (only the abyss below kills, sides and top are walls, flat knockback, getting hit fills frenzy, 5:00 clock, four-way ~3 min); 0.2.14 the other seven get own kits (design/fighter-kits-v2.0.md), their tools drawn on screen; 0.2.15 balance pass (3 jumps for all, mantle at the lip, block recoil, Grappler armour bug).
 - Sources brought current (build/check_fresh.py PASS): deck v1.14 (artifact 1798177913-5b5b), project.json win rule + rounds, QA addendum v1.1 (six ideals, vision lens, 18 Dec rules), kits v2.0, sound/DIRECTION.md.
