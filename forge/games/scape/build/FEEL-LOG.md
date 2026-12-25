@@ -8,6 +8,7 @@ One line per finding, newest last. Push after every run.
 - 2:16pm: "so far the game doesn't do a great job at teaching shift". Shift = run (walk) and dodge (fight). Saturday: teach it in play, shown not told (a first moment that needs speed, the key drawn beside him like the v0.99 arrows), and the dodge before the first real fight. Design WITH him.
 - 2:17pm: "The sound effects are great"; "I love the way the grass rufffles and birds fly about those details really bring it to life". Keep and spread: reactive grass, birds lifting, sound. These are the cheap life that fixes boredom on the plains.
 - 2:19pm HIS CALL on Shift: agrees with the plan; "with the rooster it needs to actually teach it like a cutscene, and in the dungeon it prompts u with keycaps". So: the rooster chore = a short in-view cutscene that teaches running (Shift); the first dungeon = keycap prompts for the dodge (Shift). Build Saturday.
+- 2:22pm HIS CALL, SATURDAY ORDER: "focusing on building outlands first with curated references specifically for it". So after his notes: outlands (open plains, valley roads, angles, walls, paths) first, built from a curated outlands reference set, not general refs.
 
 Format: build | episode | profile | stage | marks (boredom/confusion/frustration/drift, wanted) | felt line | suggested fix
 
