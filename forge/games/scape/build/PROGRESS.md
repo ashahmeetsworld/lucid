@@ -102,3 +102,14 @@ Update after every shipped piece and every 20 minutes. A new run starts at "NEXT
 
 - SHIPPED: Kindlewick lift 7 = Catalyst v0.89 (eps 17, 18), LIVE 25 Dec 11:16am AEDT, on v0.88. One review of the v0.81 canal beside Ashah's scored pictures: finish 7 / potential 9, 'half a picture'; its main faults fixed after it and NOT re-scored. Real keys: ep 18 on the shipped file, ep 17 on the same module joined to v0.82; 65 story jumps. Lesson: calm the half of the frame that isn't the subject, and give plain props the job their place is named for.
 - BEATS BOOK v0.23 (25 Dec, 11:25am AEDT): every episode's pictures replaced (every episode) from v0.82 to v0.90, a 'lifted since' DRAFT line per episode, new as-built pages for the great choir and the incense keeper. Now one living file, story/beats/story-beats.pdf; old versions in archive/.
+
+## Kindlewick feel test, eps 14-19 (25 Dec 2026, about 11:55am to 12:26pm AEDT) · v0.94 and v0.97 shipped
+Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in ep 17 not replayed, only its way in and out). Feel reads below are signals, not felt; no 0-3 marks were given. The wander tests moved the boy next to each person, then pressed Enter.
+- Fixed: ep 18 canal answered nothing. Now you can float a candle (v0.94).
+- Fixed: ep 16 search had no direction (about 45 s even when walking straight there). Moths drift the way he went, always a little ahead, from any side lane (v0.97).
+- Fixed: townspeople with nothing to say ignored Enter. They now turn to you with a small bob (v0.97).
+- WORST LEFT, ep 17's start: with the words covered, nothing at the gate says "up the hill"; about 42 s walk to the square. Idea, not built: the same guide by day (pale butterflies) to the old man, the ivy wall, then the gap.
+- Slow but alive: ep 18, about 35 s from the gap to the first moment; no prompts beyond the canal on the way.
+- With words covered, eps 14, 18 and 19 read from light and people (judged from opening frames, with the text still on screen: my hide-text switch did not work; fix that first next time). Ep 15 not looked at this way.
+
+- Valley feel test (25 Dec, 12:26pm AEDT): v0.92 shipped (episode 6 goals say where). Parked on forge, not shipped: easier hill hold (tested), guide bird (unfinished). Worst spot left: with text hidden, nothing at the start of episode 6 says to go west. Details: as-built-valley-lift-v0.67.md.
