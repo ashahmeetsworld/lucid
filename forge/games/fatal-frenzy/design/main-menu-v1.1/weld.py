@@ -7,10 +7,11 @@ def sub(pat,rep,what):
     global s
     s,n=re.subn(pat,rep,s)
     if n!=1:sys.exit(f'STOP: {what} matched {n} times')
-if 'const FL=(()=>' in s:sys.exit('STOP: already welded')
+if '/*MENU>*/' in s:sys.exit('STOP: this toy already has the new menu')
 b=lambda f:"data:image/png;base64,"+base64.b64encode((D/f).read_bytes()).decode()
-mod=(D/'fault-line.js').read_text()+f"FL.city.src='{b('city.png')}';FL.logo.src='{b('logo.png')}';\n"
-fn="""/* Home: Fault line (his pick, 26 Dec). Same four targets, keys and actions as before */
+mod="/*MENU>*/\n"+(D/'fault-line.js').read_text()+f"FL.city.src='{b('city.png')}';FL.logo.src='{b('logo.png')}';\n"
+fn="""/*<MENU*/
+/* Home: Fault line (his pick, 26 Dec). Same four targets, keys and actions as before */
 function drawTitle(){const u=UIS(),g=gearRect();FL.draw(ctx,{cw,ch,dpr,i:menuI,calm:settings.flash===false||matchMedia('(prefers-reduced-motion: reduce)').matches,shake:!!settings.shake,gear:g}).forEach((p,i)=>hitPoly(p,()=>{menuI=i;},()=>titleAct(i)));
   screenXf();if(menuI!==3){const f=Math.min(12*u,cw/100);T('↑ ↓ or mouse · Space picks · → settings',g[0]-14*u,g[1]+g[3]*0.42,f,'#8f8a9c','right',false);T('L—002 · TOY v'+VERSION,g[0]-14*u,g[1]+g[3]*0.42+f*1.5,f,'#8f8a9c','right',false);}
 }
