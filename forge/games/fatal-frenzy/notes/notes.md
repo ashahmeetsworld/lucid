@@ -185,4 +185,6 @@ Status: `open` (not acted on yet) · `asked` (waiting on his answer) · `done` (
 
 ## 26 Dec overnight, for the 10:00 am report (ours, not his words)
 - Easy one-on-ones: a first-time player script went from about 30% wins to about 65% in the hall (42 of 64, from 0.2.70; builds 0.2.67 to 0.2.69 shipped it missing one piece and did not help; Settings row 7 turns it off). Breaks, sinks, splits: 19, 21 and 31 of 64.
-- Breaks and sinks kill newcomers when the main floor goes. Longer warnings did not help. It needs a rule. Two unbuilt ideas: the main floor waits while a person is on it, or the pit throws you back up once a life. The second one is the same question as "what does the pit do with the people who fall in?", so ask them together.
+- CORRECTED 6:20 am: the earlier arena numbers were wrong because the test players could not see floors. With seeing players (0.2.72, shipped defaults) a first-timer wins on Easy 24 of 32 in the hall, 23 in breaks, 25 in sinks, 27 in splits. The arenas are fine for newcomers. Normal: 5 to 11 of 32.
+- One spot left: in breaks, a fifth to a third of a first-timer's lost lives come with nobody hitting them, when the floor goes. Fold it into "what does the pit do with the people who fall in?".
+- Gentler Normal (0.2.71, off) matters less than it looked.
