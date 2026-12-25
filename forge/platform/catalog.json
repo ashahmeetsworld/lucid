@@ -803,6 +803,13 @@
           "size": 1138096,
           "sha256": "661e7bc5fbd76f1acc7b86da9edb5d672c035336bf8b5ec47a2957198526304e",
           "notes": "All nine fighters in (seven on basic kits)"
+        },
+        {
+          "version": "0.2.12",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.12/index.html",
+          "size": 1141495,
+          "sha256": "bac5b2956258eba387e0d59bc795f142f07ec1a04b68321d649145203e2d27bc",
+          "notes": "bugs 1-4 + clarity 5-8 (x-ray through Lights Out, no stacked numbers, tutorial fixed, you are your colour, opening spotlight, frenzy alight + button, Easy start, recover card)"
         }
       ]
     }
