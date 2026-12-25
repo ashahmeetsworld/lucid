@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 26 Dec 2026 | Why We Chose | `sound`, `hit` | Every fighter gets one material, and the same hit sounds different depending on who it lands on: it opens up when it's yours and sinks when it hits you. Warnings are the fighter's own sound played backwards. | sound/v4.0/ | new |
 | 25 Dec 2026 | It Broke | bot, quality check | We showed our own quality checker two builds without saying which was which. It kept choosing the one already rejected. So now the checker gets checked: it has to get old calls right, and spot the same build shown twice, before it gets a say. | qa/checker-backtest-v1.0/ | new |
 | 25 Dec 2026 | Why We Chose | fighters, `hit` | Every fighter has a gift, and too much of it is how they lose. You get good by learning the one thing they can't do. | design/move-sets-v1.0/ | new |
 | 25 Dec 2026 | Then vs Now | runes, x-ray, `hit` | Runes came off in December because they hid the skeleton. The way back: they sit behind the body, and always break right before the bones show. Three short films. | design/runes-v1.0/ | new |

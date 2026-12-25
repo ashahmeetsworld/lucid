@@ -388,3 +388,12 @@ For the A·M·W OS / Zeitgeist Hub:
 
 For the A·M·W OS / Zeitgeist Hub:
 - Fatal Frenzy has a date: 1 February 2027, feeling 8/10 (his words, 25 Dec 2026). Not a public release date.
+
+---
+
+## 26 Dec 2026 · sound round v4.0, a voice for every fighter
+- His ask: each fighter their own sound, arena audio that lives and changes, sound as a language (who, good or bad, what's coming).
+- Done: https://claude.ai/artifact/HRBUHvJYg6my2JzF3jv8wM. 21 fighter sets across eight fighters, three pit voices, three arenas with a crack slider, a demo fight and an ear test. His seven earlier picks are untouched at the top. Source: games/fatal-frenzy/sound/v4.0/.
+- DRAFT: the language and every set, until he picks by ear.
+- Nothing in the toy, nothing shipped. Ninth fighter, runes and music not started.
+- Studio Book: one line in TRANSFER.md on sound as a language.

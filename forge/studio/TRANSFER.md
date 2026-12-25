@@ -153,3 +153,9 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Put every enemy in the game on one sheet at one size beside the hero. Odd ones out show at once, and so does the thread that ties the good ones together (ours: a dark body with light inside it).
 - Test each enemy in its own room, not on a plain sheet. Our orange heat monsters looked great alone and vanished on orange sand.
 - When you brief a reviewer, mark which rules are the owner's and which are yours. Ours scored against a rule the maker had only guessed.
+
+## 26 Dec 2026 · Fatal Frenzy · Sound as a language (draft, not heard by the owner yet)
+- Give each character one material, not one set of effects. Then treat the same recording live for who it matters to: open when it helps the player, closing and sinking when it hurts. One set of files says two things, and the player learns one voice.
+- Make every warning the character's own sound played backwards, and tie its length to the size of the hit. Players can hear who and how big before it lands.
+- The difference has to be there in the first tenth of a second. Ours only separated in the tail at first, and fast hits cut the tail off.
+- Review pages: save only what was touched, merged into a fresh read. Saving the whole page wiped earlier picks when it loaded slowly or was open twice.
