@@ -3,6 +3,9 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-25 · Fatal Frenzy · PLAYLIST-STUDY.md v1.0 (new): 25 first principles and the game theory behind dull fights, from his two game design playlists. Covers Scape's scheduled study too. Linked from README and TRANSFER.
+- 2026-12-25 · Fatal Frenzy · TRANSFER.md: build a cast as a grid, then look for the empty square (draft method).
+- 2026-12-25 · Fatal Frenzy · COHESIVE-SET.md v1.0 (new): how Scape tied its dungeons, havens and party into one set, from the story bible, with a recipe and tests for the next cast. Linked from README.
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: compare every character's most-pressed button; a pull has to scale with distance.
 - 2026-12-25 · Fatal Frenzy · ESSENCE.md v1.0 (new): his essence definition and tests, how a line should read (from Scape's flags), and a draft method for dissecting a fighter. Linked from README.
 - 2026-12-25 · Fatal Frenzy · FEEL-TEST.md: the village child profile written out (v1.2 had only its name) and how to run it, after Fatal Frenzy's first run.

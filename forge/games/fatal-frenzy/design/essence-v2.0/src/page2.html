@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Frenzy: the nine v2.0</title>
+<meta name="claude:search" content="Fighter briefs for a noir pixel-art arena fighter: one hidden idea that ties nine fighters into a set, a brief for each with a moving demo, who beats whom, and questions. The reader scores potential and execution; answers save by themselves.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0910;--ink:#f2e9d8;--dim:#b0a7b6;--red:#ff2a4a;--card:#15121d;--line:#2d2838}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(34px,4.6vw,50px)}h3{font-size:32px}
+p{margin:0;max-width:66ch}.in{max-width:1240px;margin:auto;padding:0 20px}
+canvas{display:block;width:100%;image-rendering:pixelated;background:#0c0a1c;cursor:pointer}
+header{background:var(--red);color:#0b0910}header .in{padding-block:36px 30px;display:grid;gap:14px}header p{font-weight:500;font-size:19px}
+#hero{aspect-ratio:1240/300;cursor:default}
+nav{position:sticky;top:0;z-index:5;background:#0b0910f2;border-bottom:1px solid var(--line)}nav .in{display:flex;gap:4px 20px;align-items:center;min-height:52px;overflow-x:auto}
+nav a,#save{flex:none}nav a{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;padding:12px 0}nav a:hover{color:var(--red)}
+#save{margin-left:auto;white-space:nowrap;color:var(--dim);font-size:15px}#save.bad{color:#0b0910;background:#ffd23a;padding:4px 10px;font-weight:600}
+section{padding:60px 0}section.alt{background:#120e19}.head{display:grid;gap:12px;margin-bottom:28px}
+.quote{color:var(--c,var(--ink));font-size:20px;font-weight:500}
+.rule{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:26px 0}.rule div{background:var(--card);padding:18px}.rule b,.k b{font-family:"Barlow Condensed",sans-serif;font-weight:700}.rule b{font-size:26px;display:block;color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--card);display:flex;flex-direction:column}.card.on{outline:3px solid var(--c)}
+.cardb{padding:18px;display:flex;flex-direction:column;gap:14px;flex:1}.tag{color:var(--dim);font-weight:500}.title{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.title h3{color:var(--c)}
+.verb{font-weight:600}.ess{font-size:22px;line-height:1.25;font-weight:500}
+.k{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 12px;margin:0}.k dt b,kbd{display:inline-block;background:var(--ink);color:#0b0910;font:700 16px/1 "Barlow Condensed",sans-serif;padding:6px 8px;white-space:nowrap}.k dd{margin:0;font-size:16px;line-height:1.4}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:16px}.say span,.lab{display:block;color:var(--dim);font-size:14px}
+.combo{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;font-weight:600;font-size:16px}.small{font-size:16px}
+.score{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.sl{display:grid;grid-template-columns:84px minmax(0,1fr) 42px 58px;gap:10px;align-items:center;font-size:15px}.sl output{font:700 24px/1 "Barlow Condensed",sans-serif;text-align:right}.sl i{font-style:normal;color:var(--dim);font-size:14px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:#3a3446}input[type=range]::-moz-range-track{height:6px;background:#3a3446}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:-11px;background:var(--c)}input[type=range]::-moz-range-thumb{width:16px;height:28px;border:0;border-radius:0;background:var(--c)}
+.unset input::-webkit-slider-thumb{background:#6d6678}.unset input::-moz-range-thumb{background:#6d6678}
+textarea,.txt{width:100%;background:#0b0910;color:var(--ink);border:1px solid #4a4358;padding:10px;font:16px/1.4 Barlow,sans-serif;resize:vertical;min-height:46px}
+button{font:600 17px/1.2 Barlow,sans-serif;min-height:46px;padding:10px 14px;background:transparent;color:var(--ink);border:2px solid #5b5369;cursor:pointer;text-align:left}button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--c,var(--red));border-color:var(--c,var(--red));color:#0b0910}.pick{text-align:center;width:100%}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-bottom:28px}.btns div{background:var(--card);padding:16px;font-size:16px;line-height:1.45}.btns b{display:block;color:var(--c);font-size:18px}
+.none{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.q{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 32px;padding:22px 0;border-top:1px solid var(--line)}.q h3{font-size:27px}.q p{color:var(--dim);font-size:16px;margin-top:8px}.ch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.ch small{display:block;font-weight:500;font-size:14px;opacity:.8}
+footer{background:var(--red);color:#0b0910;padding:36px 0}
+@media(max-width:1000px){.opts{grid-template-columns:minmax(0,1fr)}.rule,.btns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.q,.none{grid-template-columns:minmax(0,1fr)}section{padding:44px 0}#hero{aspect-ratio:620/300}nav .in{padding-bottom:4px}#save{order:-1}}
+@media(max-width:420px){.sl{grid-template-columns:74px minmax(0,1fr) 34px;}.sl i{grid-column:2/4;margin-top:-10px}}
+
+.board{display:grid;gap:22px}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cols b{font:800 italic 26px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.board h3{font-size:22px;font-weight:700;font-style:normal;margin-bottom:8px;color:var(--ink)}
+.cell{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-bottom:4px solid var(--c)}.cell canvas{aspect-ratio:120/88;pointer-events:none}.cell div{padding:10px 12px 14px}.cell b{display:block;font:800 italic 26px/1 "Barlow Condensed",sans-serif;color:var(--c)}.cell:hover{background:#211b2c}
+.nine{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;background:#0b0910}.nine div{text-align:center;background:var(--card);padding-bottom:8px;font-size:14px;line-height:1.2;font-weight:600;color:var(--c)}.nine canvas{aspect-ratio:70/80;cursor:default}
+.frame{background:var(--card);margin-bottom:20px}.frame.on{outline:3px solid var(--red)}.fb{padding:20px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}.fb>div{display:grid;gap:12px;align-content:start}
+.knot{display:grid;gap:0}.knot div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:13px 0;border-top:1px solid var(--line)}.knot b{font-weight:600}
+.brief{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--card);margin-bottom:22px;scroll-margin-top:64px}.brief>div{padding:22px;display:grid;gap:14px;align-content:start}.brief>.l{padding:0;gap:0}.brief .l .cardb{padding:22px}
+.brief h3{color:var(--c);font-size:44px}.job{font-size:20px;line-height:1.3;font-weight:500}
+#ring{aspect-ratio:620/540;max-width:860px;margin:auto;cursor:default}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.three .cardb{padding:16px}.three h3{color:var(--c)}
+@media(max-width:900px){.fb,.brief,.three{grid-template-columns:minmax(0,1fr)}.brief>div:last-child{order:-1}}
+@media(max-width:600px){.cols{gap:6px}.cols b{font-size:18px}.cell b{font-size:20px}.cell div{padding:8px;font-size:15px;line-height:1.25}.nine{grid-template-columns:repeat(3,minmax(0,1fr))}.nine canvas{aspect-ratio:120/80}.knot div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style></head><body>
+<header><div class="in"><h1>Everyone up here is holding something down</h1><p>Your city was built on top of the abyss to hold it down. I think every fighter is doing the same with something of their own, and how they do it is who they are.</p></div></header>
+<nav><div class="in"><a href="#set">The set</a><a href="#game">In the game</a><a href="#frames">Three ideas</a><a href="#nine">The nine</a><a href="#vortex">Vortex or Echo?</a><a href="#loop">Who beats who</a><a href="#talk">Questions</a><span id="save" role="status">Loading your answers…</span></div></nav>
+<main>
+<section id="set"><div class="in"><div class="head"><h2>Nine ways to not deal with it</h2><p>Your three teams run down the side. Across the top are the three things people do with something they can’t face. Every team gets one of each, so no two fighters are the same person.</p><p>Before the Vortex, one square was empty: a Twister who can’t be reached. That’s why your vortex idea fits so well.</p></div><div class="board" id="board"></div></div></section>
+<section id="game" class="alt"><div class="in"><div class="head"><h2>Most of it is already in your game</h2><p>I didn’t need to add rules to make this work. The ones you’ve already chosen start to mean something.</p></div><div class="knot" id="knot"></div><p style="margin-top:22px">It works the way Scape’s sets do. Players never get told. They feel nine people who belong together, and the ones who look closer work out why.</p></div></section>
+<section id="frames"><div class="in"><div class="head"><h2>Three ideas that could tie them together</h2><p>The first is my pick. I tested it against two others, and you should too. Potential is how great it could get. Execution is how well I’ve written it so far.</p></div><div id="fr"></div></div></section>
+<section id="nine" class="alt"><div class="in"><div class="head"><h2>The nine, from the first idea</h2><p>Your looks and approved lines haven’t changed. Everything else is a draft of who they are, for you to push around. Nothing gets built from this until you’ve had your say.</p></div><div id="briefs"></div></div></section>
+<section id="vortex"><div class="in"><div class="head"><h2>Is the Vortex too close to Echo?</h2><p><b>No, as long as only the Vortex can teleport.</b> Echo bends when you get hit. The Vortex bends where from. Assassin was the closer clash, since she used to vanish too, so she now flies along a thread you can see.</p><p>I also took out the place swap I’d suggested for Echo’s Q.</p></div><div class="three" id="cmp"></div></div></section>
+<section id="loop" class="alt"><div class="in"><div class="head"><h2>Everyone has one nightmare</h2><p>Each fighter’s way of coping is exactly what one other fighter breaks. Follow the arrows and it makes a single loop through all nine, and it keeps the team order too: Holders stop Hunters, Hunters catch Twisters, Twisters undo Holders. It should be a lean in the match-up, never a guaranteed win.</p></div><canvas id="ring" role="img" aria-label="A loop of all nine fighters, each with an arrow to the one they struggle against"></canvas></div></section>
+<section id="talk"><div class="in"><div class="head"><h2>Five questions</h2></div><div id="qs"></div></div></section>
+</main>
+<footer><div class="in"><p style="font-weight:600;font-size:19px">Tell me in the thread when you’re done. I’ll read it all from here.</p></div></footer>
+<script>
+/*SPR*/
+/*ENGINE*/
+/*DEMOS*/
+/*DEMOS2*/
+/*DATA*/
+{
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a){if(n==='on')for(const v in a.on)e.addEventListener(v,a.on[v]);else if(n==='text')e.textContent=a.text;else if(a[n]!=null)e.setAttribute(n,a[n]);}for(const x of k)if(x)e.append(x);return e;};
+/* ---- saving: one document per thing scored. An edit made before the first read waits for it, then lands on top of what was stored. ---- */
+const local={},remote={},timers={},busy={},views={};let db=null,ready=false,failed=0;const saveEl=document.getElementById('save');
+const get=(p,f)=>(local[p]&&f in local[p])?local[p][f]:(remote[p]||{})[f];
+const status=(s,bad)=>{saveEl.textContent=s;saveEl.classList.toggle('bad',!!bad);};
+const total=()=>[...FRAMES,...F.map(f=>({id:'f-'+f.k}))].filter(i=>get('ratings/'+i.id,'potential')!=null).length+(get('picks/frame','pick')?1:0)+QS.filter(q=>get('answers/'+q[0],'choice')||get('answers/'+q[0],'note')).length;
+const ALL=FRAMES.length+F.length+1+QS.length,done=()=>status(total()+' of '+ALL+' answered · saved');
+function put(p,f,v){(local[p]=local[p]||{})[f]=v;(views[p]||[]).forEach(fn=>fn());status(ready?'Saving…':db===false?'Not saved: sign in to save':'Waiting to save…',db===false);clearTimeout(timers[p]);timers[p]=setTimeout(()=>flush(p),f==='note'?700:350);}
+async function flush(p){if(!ready||!local[p])return;if(busy[p]){busy[p]=2;return;}busy[p]=1;const sent={...local[p]},body={...(remote[p]||{}),...sent,at:new Date().toISOString()};
+  try{await db.doc(p).set(body);remote[p]=body;for(const f in sent)if(local[p][f]===sent[f])delete local[p][f];failed=0;const again=busy[p]===2;busy[p]=0;if(again||Object.keys(local[p]).length)flush(p);else if(!Object.values(local).some(o=>Object.keys(o).length))done();}
+  catch(e){busy[p]=0;status('Not saved yet, trying again…',true);if(failed++<8)setTimeout(()=>flush(p),3000+Math.random()*2000);else status('Couldn’t save. Reload and try again',true);}}
+function view(p,fn){(views[p]=views[p]||[]).push(fn);fn();}
+(async()=>{try{db=await claude.use('db');}catch(e){db=null;}if(!db){db=false;status('Not saving: open this signed in',true);return;}
+  const seen={};const slow=setTimeout(()=>{if(!ready)status('Can’t reach your saved answers yet',true);},10000);
+  for(const c of['ratings','picks','answers'])db.collection(c).onSnapshot(s=>{for(const d of s.docs){const p=c+'/'+d.id;if(!busy[p])remote[p]={...d.data()};(views[p]||[]).forEach(fn=>fn());}
+    if(!s.metadata.fromCache){seen[c]=1;if(!ready&&Object.keys(seen).length===3){ready=true;clearTimeout(slow);done();Object.keys(local).forEach(flush);}}},()=>{clearTimeout(slow);ready=false;status('Lost the connection. Reload to keep saving',true);});})();
+/* ---- pieces ---- */
+function note(p,ph){const t=el('textarea',{rows:1,placeholder:ph,'aria-label':ph,maxlength:4000,on:{input:()=>put(p,'note',t.value)}});view(p,()=>{const v=get(p,'note')||'';if(document.activeElement!==t&&t.value!==v)t.value=v;});return t;}
+function slider(p,f,name,who,mine){const o=el('output',{text:'–'}),i=el('input',{type:'range',min:1,max:10,step:.5,value:5.5,'aria-label':name+' for '+who}),row=el('label',{class:'sl unset'},el('span',{text:name}),i,o,el('i',{text:mine==null?'':'mine '+mine}));
+  const set=()=>put(p,f,+i.value);i.addEventListener('input',set);i.addEventListener('click',()=>{if(get(p,f)==null)set();});view(p,()=>{const v=get(p,f);row.classList.toggle('unset',v==null);o.textContent=v==null?'–':v;if(v!=null&&+i.value!==v)i.value=v;});return row;}
+const score=(id,name,me)=>{const p='ratings/'+id;return el('div',{class:'score'},slider(p,'potential','Potential',name,me&&me[0]),slider(p,'execution','Execution',name,me&&me[1]),note(p,'What’s right, what’s wrong'));};
+const stages=[];
+function stage(d,label){const c=el('canvas',{role:'img',tabindex:0,'aria-label':label+'. Press to pause or play.',style:'aspect-ratio:300/140'});const s={d:DEMO[d],s:new Stage(c),t:0,on:false,play:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+  if(!s.play)s.t=s.d.keys[0][0]+.12;const tog=()=>{s.play=!s.play;};c.addEventListener('click',tog);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});c._s=s;stages.push(s);io.observe(c);return c;}
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._s.on=e.isIntersecting;e.target._s.dirty=1;}),{threshold:.15});
+
+const lab=(l,t)=>el('p',{class:'small'},el('span',{class:'lab',text:l}),t);
+/* small standing portraits, all drawn from one clock */
+const port=[];function portrait(k,w,h,z){const c=el('canvas',{'aria-hidden':'true'});c.width=w*2;c.height=h*2;port.push({k:k==='spot'?'tear0':k,c,x:c.getContext('2d'),w,h,z,i:port.length});return c;}
+function drawPort(p,t){const x=p.x,S=SPR[p.k],col=COL[p.k==='tear0'?'spot':p.k],n=S.fr[((t*1.1+p.i*.31)%1)<.5?'idle0':'idle1'];x.setTransform(2,0,0,2,0,0);x.imageSmoothingEnabled=false;x.fillStyle='#100e20';x.fillRect(0,0,p.w,p.h);const g=x.createRadialGradient(p.w/2,p.h-8,4,p.w/2,p.h-14,p.w*.6);g.addColorStop(0,'#5a48d8aa');g.addColorStop(1,'#5a48d800');x.fillStyle=g;x.fillRect(0,0,p.w,p.h);x.fillStyle='#07060c';x.fillRect(0,p.h-8,p.w,8);x.fillStyle=col;x.fillRect(0,p.h-8,p.w,1);x.save();x.translate(p.w/2,p.h-8);x.scale(p.z,p.z);if(IMG[p.k])x.drawImage(IMG[p.k],n*S.fw,0,S.fw,S.fh,-S.ax,-(S.foot[n]??S.foot[0]),S.fw,S.fh);x.restore();}
+const B=document.getElementById('board');B.append(el('div',{class:'cols'},...['Can’t let go','Takes it out on you','Can’t be reached'].map(t=>el('b',{text:t}))));
+GRID.forEach(([r,ks])=>B.append(el('div',{},el('h3',{text:r}),el('div',{class:'cols'},...ks.map(k=>el('a',{class:'cell',href:'#b-'+k,style:'--c:'+COL[k]},portrait(k,120,88,1),el('div',{},el('b',{text:NM[k]}),HAB[k])))))));
+KNOT.forEach(k=>document.getElementById('knot').append(el('div',{},el('b',{text:k[0]}),el('span',{text:k[1]}))));
+FRAMES.forEach(x=>{const b=el('button',{class:'pick',on:{click:()=>put('picks/frame','pick',get('picks/frame','pick')===x.id?null:x.id)}}),a=el('article',{class:'frame',style:'--c:var(--red)'},el('div',{class:'nine'},...ORD.map(k=>el('div',{style:'--c:'+COL[k]},portrait(k,70,80,1),x.w[k]))),el('div',{class:'fb'},el('div',{},el('h3',{text:x.name}),x.best?el('p',{class:'tag',text:'My pick'}):null,el('p',{class:'ess',text:x.p}),lab('Why it could be great',x.why),lab('The catch',x.cost)),el('div',{},score(x.id,x.name,x.me),b)));
+  view('picks/frame',()=>{const on=get('picks/frame','pick')===x.id;b.setAttribute('aria-pressed',on);b.textContent=on?'Your pick':'Pick '+x.name;a.classList.toggle('on',on);});document.getElementById('fr').append(a);});
+document.getElementById('fr').append(el('div',{class:'none',style:'--c:var(--red)'},(()=>{const n=el('button',{text:'None of these',on:{click:()=>put('picks/frame','pick',get('picks/frame','pick')==='none'?null:'none')}});view('picks/frame',()=>n.setAttribute('aria-pressed',get('picks/frame','pick')==='none'));return n;})(),note('picks/frame','Mix them, or throw in your own')));
+F.forEach(f=>{const keys=el('dl',{class:'k'});for(const[k,v]of f.keys)keys.append(el('dt',{},el('b',{text:k})),el('dd',{text:v}));
+  document.getElementById('briefs').append(el('article',{class:'brief',id:'b-'+f.k,style:'--c:'+COL[f.k]},el('div',{class:'l'},stage(f.demo,NM[f.k]+': '+f.keys.map(k=>k.join(', ')).join(' ')),el('div',{class:'cardb'},keys,score('f-'+f.k,NM[f.k],f.me))),
+    el('div',{},el('div',{class:'title'},el('h3',{text:NM[f.k]}),el('span',{class:'verb',text:HAB[f.k]})),el('p',{class:'quote',text:f.line||f.cand}),el('p',{class:'job',text:f.job}),lab('Who they are',f.who),lab('What gives them away',f.tell),lab('What they do with it (players never see this)',f.under+'.'),lab('Their nightmare',f.nem+' '+f.nw))));});
+[['echo2','echo','Echo','One place, two moments. The shadow does it again, late.'],['ass','ass','Assassin','One fast line. You see where she went, just too late.'],['vort','spot','The Vortex','One moment, any place. You see the vortex open, then guess the side.']].forEach(([d,c,n,p])=>document.getElementById('cmp').append(el('article',{class:'card',style:'--c:'+COL[c]},stage(d,n),el('div',{class:'cardb'},el('h3',{text:n}),el('p',{text:p})))));
+QS.forEach(([id,q,ch,mine,why])=>{const p='answers/'+id,box=el('div',{class:'ch'});ch.forEach((o,i)=>{const b=el('button',{on:{click:()=>put(p,'choice',get(p,'choice')===o?null:o)}},o,i===mine?el('small',{text:'my pick'}):null);view(p,()=>b.setAttribute('aria-pressed',get(p,'choice')===o));box.append(b);});
+  document.getElementById('qs').append(el('div',{class:'q'},el('div',{},el('h3',{text:q}),el('p',{text:why})),el('div',{},box,note(p,'Your take'))));});
+/* ---- the loop ---- */
+const RC=document.getElementById('ring'),RX=RC.getContext('2d');RC.width=1240;RC.height=1080;
+function drawRing(t){const x=RX;x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.fillStyle='#120e19';x.fillRect(0,0,1240,1080);x.scale(2,2);const N=9,at=i=>{const a=-1.5708+i*6.2832/N;return[310+Math.cos(a)*232,262+Math.sin(a)*205];};
+  RING.forEach((k,i)=>{const a=at(i),b=at(i+1),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),u=[dx/l,dy/l],s=44+Math.abs(u[1])*9,x1=a[0]+u[0]*s,y1=a[1]+6+u[1]*s,x2=b[0]-u[0]*s,y2=b[1]+6-u[1]*s;x.strokeStyle=COL[k];x.lineWidth=3;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.fillStyle=COL[k];x.save();x.translate(x2,y2);x.rotate(Math.atan2(y2-y1,x2-x1));x.beginPath();x.moveTo(8,0);x.lineTo(-5,-7);x.lineTo(-5,7);x.fill();x.restore();});
+  x.textAlign='center';RING.forEach((k,i)=>{const a=at(i),s=k==='spot'?'tear0':k,S=SPR[s],n=S.fr[((t*1.1+i*.31)%1)<.5?'idle0':'idle1'];x.save();x.translate(Math.round(a[0]),Math.round(a[1]+26));if(IMG[s])x.drawImage(IMG[s],n*S.fw,0,S.fw,S.fh,-S.ax,-(S.foot[n]??S.foot[0]),S.fw,S.fh);x.font='italic 800 19px "Barlow Condensed",sans-serif';x.fillStyle=COL[k];x.fillText(NM[k],0,17);x.restore();});
+  x.fillStyle='#f2e9d8';x.font='600 17px Barlow,sans-serif';x.fillText('An arrow points at the one',310,258);x.fillText('they dread seeing next to them',310,280);}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,seenP=new Set(),po=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seenP.add(e.target):seenP.delete(e.target)));port.forEach(p=>po.observe(p.c));po.observe(RC);
+let last=0,frm=0;function render(s){s.s.begin(s.d.edge);s.d.draw(s.s,s.t);s.s.key(s.t,s.d.keys);}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;for(const s of stages)if(s.on&&(s.play||s.dirty)){if(s.play)s.t=(s.t+dt)%s.d.dur;s.dirty=0;render(s);}
+  if(frm++%8===0){const t=still?0:now/1000;for(const p of port)if(seenP.has(p.c))drawPort(p,t);if(seenP.has(RC))drawRing(t);}requestAnimationFrame(tick);}
+window.__demo={stages,render};makeBG();loadSprites().then(()=>{window.__ready=1;requestAnimationFrame(tick);});
+}
+</script></body></html>

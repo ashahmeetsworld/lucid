@@ -23,7 +23,7 @@ class Spr:
     def poly(s, pts, c, e=0):
         im = Image.new('1', (s.w, s.h)); from PIL import ImageDraw; ImageDraw.Draw(im).polygon([tuple(p) for p in pts], fill=1); m = np.array(im); s.c[m] = C(c); s.a |= m; s.e[m] = e; return m
     def ell(s, cx, cy, rx, ry, c, e=0):
-        Y, X = np.ogrid[:s.h, :s.w]; m = ((X - cx) / max(.5, rx)) ** 2 + ((Y - cy) / max(.5, ry)) ** 2 <= 1; s.c[m] = C(c); s.a |= m; s.e[m] = e; return m
+        Y, X = np.ogrid[:s.h, :s.w]; m = ((X - cx) / max(.5, rx)) ** 2 + ((Y - cy) / max(.5, ry)) ** 2 <= (1 if min(rx, ry) > 5 else 1.16); s.c[m] = C(c); s.a |= m; s.e[m] = e; return m
     def line(s, x0, y0, x1, y1, c, e=0, w=1):
         n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
         for i in range(n + 1): s.r(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), w, w, c, e)
