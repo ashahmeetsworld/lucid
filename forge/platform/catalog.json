@@ -1300,6 +1300,13 @@
           "size": 2505113,
           "sha256": "c0f33c6826b9d9a10bd97088f357fec66e78e75c3e082121216c98f2801b093a",
           "notes": "Painted arenas: skyscraper (breaks), hotel (sinks), night market (splits)"
+        },
+        {
+          "version": "0.2.50",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.50/index.html",
+          "size": 2506460,
+          "sha256": "1abd03dc6ef3cba631598997d959fe1cebb9f2eeb76fa9b1ff233eff963b42db",
+          "notes": "Readability in the new arenas: camera clear of the health cards, lighter air behind fighters"
         }
       ]
     }
