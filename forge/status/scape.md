@@ -793,3 +793,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - PARKED until lag is solved: glints all game + rooster and dodge lessons (`demo/v0.83-src/ks9.js`, tested on v0.99.7); ks5.js (day 1 supper).
 
 - For the A·M·W OS (Catalyst), 25 Dec 5:20pm AEDT: every new Scape build is a full 42 MB download, because the game is one file. If the chunk route doesn't already gzip its answers (not checked, it needs a sign-in), doing so would cut that to about 29 MB with no change to the game.
+
+## 25 Dec 2026, 5:26pm AEDT · v0.99.22 LIVE: every lag cause we could measure is fixed
+- v0.99.17 to v0.99.22 since the last entry: faster ground painting, F9 slow-moment list, first moments after loading, haven edges, rain pools, Kindlewick's first look, cliff mist strip, and the off-screen speech box that held Ashah at the goat climb.
+- Checked on v0.99.18, .19, .21 and .22: New Game, four older saves, 65 jump points, open and close inside a copy of Catalyst. Numbers: `games/scape/build/PERF-LOG.md`.
+- NOT known: how it runs on Ashah's own PC. The F9 list answers that.

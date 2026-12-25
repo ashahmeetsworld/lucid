@@ -45,6 +45,9 @@ Test Catalyst's own cost with lag-src/catalyst-copy (its real page code, a made-
 10. LAG FIX 8 (v0.99.21). post26Fix waited for the first sight of the open map, so a save that loads indoors or in a haven froze mid-walk (164 ms frame in the ep 4 square). Now 12 ticks after the load, in the dark. Same people moved to the same spots on a New Game.
 Launch: the title is up about 1.1 s after the file is there (this box). Catalyst keeps a build in the browser by version and Play always fetches the newest first. A NEW build is a full 42 MB download; gzip would make it 29 MB. That is Catalyst's side.
 
+11r. LAG FIX 9 (v0.99.22, ranch thread). Kindlewick's 69 house fronts, ep 16's old one (8 light steps) and the four banks are painted behind the title, 8 ms at a time; k38Init joins post26Fix right after an indoor load. Pictures, land and people identical.
+   After it, perf-look.js (first look at all 399 screens, no profiler) from three starts, frames over 50 ms: ep 4 one (51), ep 16 one (80), ep 20 two (75, 59). Both places are many small one-offs added up (3790,100 = Kindlewick's north-west corner; 490,2190 = the first haven's hill), and a jump there shows them all at once, which walking doesn't. Usual frame 2 to 10 ms. No graphics card here.
+
 ## Rules added by rounds 4 to 6
 - ctx.filter on the main picture is banned. Work the colour out instead, or bake the sprite.
 - In any test that runs per person or per object, put the cheap position check first and the story question last.
