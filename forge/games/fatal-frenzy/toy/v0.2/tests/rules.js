@@ -31,7 +31,7 @@ r=await easeRun(1,'normal');ok('a Normal bot a life up on you eases off (draft)'
 r=await easeRun(1,'hard');ok('a Hard bot never eases off',!r.eased,r);
 r=await easeRun(0,'normal');ok('ease off switched off: the bot keeps pressing',!r.eased,r);
 // 0.2.27 DRAFT: frenzy fills 1.6 times faster in a 1v1 (FF.rules.duel); a 4-way is untouched
-const duelRun=(D,bots)=>ev(([D,bots])=>{FF.rules.duel=D;FF.start({players:1,bots,level:'idle',p1:'grap',seed:3});const S=FF.state,a=S.F[0],t=S.F[1];FF.run(30);a.x=0;t.x=60;t.y=0;a.face=1;t.frenzy=0;FF.run(1,[FF.B.HEAVY]);FF.run(40);const r=t.frenzy;FF.rules.duel=1;return r;},[D,bots]);
+const duelRun=(D,bots)=>ev(([D,bots])=>{FF.rules.duel=D;FF.start({players:1,bots,level:'idle',p1:'grap',seed:3});const S=FF.state,a=S.F[0],t=S.F[1];FF.run(30);a.x=0;t.x=60;t.y=0;a.face=1;t.frenzy=0;FF.run(1,[FF.B.HEAVY]);FF.run(40);const r=t.frenzy;FF.rules.duel=0;return r;},[D,bots]);
 {const on=await duelRun(1,1),off=await duelRun(0,1),four=await duelRun(1,3),fourOff=await duelRun(0,3);
 ok('a 1v1 fills frenzy faster (draft)',on>off*1.4,{on,off});ok('a 4-way fills frenzy as before',Math.abs(four-fourOff)<0.01,{four,fourOff});}
 ok('no page errors',errs.length===0,errs);

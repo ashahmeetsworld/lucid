@@ -802,6 +802,20 @@
           "size": 42446233,
           "sha256": "647c677d30375f26fbf8b6b2fcc9d946840af8d2fc8d99fabc778a81bf88b225",
           "notes": "Act 1 demo v0.99.30"
+        },
+        {
+          "version": "0.99.31",
+          "path": "forge/platform/builds/scape/0.99.31/index.html",
+          "size": 42451201,
+          "sha256": "f95dddd53894c6ce88bbc77e7f4e509084e91da9fc948b01660a4773857ead82",
+          "notes": "Act 1 demo v0.99.31: a guide you can see at the start of episode 17"
+        },
+        {
+          "version": "0.99.32",
+          "path": "forge/platform/builds/scape/0.99.32/index.html",
+          "size": 42470464,
+          "sha256": "16d34b9389f20f8b668fb8c4ff9101184fc668e10dfb1f5a7e9f8c1ae2c468cb",
+          "notes": "Act 1 demo v0.99.32: Glints on what the story needs, all game; the rooster and first dungeon teach Shift; the first supper can be eaten"
         }
       ],
       "release": "upcoming",

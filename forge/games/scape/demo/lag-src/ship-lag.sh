@@ -7,7 +7,7 @@ git fetch -q origin forge; git merge -q --no-edit origin/forge; N=$(ls forge/pla
 I=forge/platform/builds/scape/$N/index.html; mkdir -p /tmp/p2/bld/$V; F=/tmp/p2/bld/$V/index.html; cp $I /tmp/p2/w0.html; for w in "$@"; do python3 $w /tmp/p2/w0.html /tmp/p2/w1.html $V; mv /tmp/p2/w1.html /tmp/p2/w0.html; done
 sed "s/${N//./\\.}/$V/" /tmp/p2/w0.html > $F; cmp -s $F $I && { echo SAME; exit 1; }
 export NODE_PATH=$(npm root -g); cd /tmp/p2; node play/jumps.js $F 0 1 > j.log 2>&1 & J=$!; (cd /tmp/p2/cat && timeout 90 node cq.js $F) > cq.log 2>&1 & C=$!
-cd /tmp/p2; node gl2.js $V || { echo SAVES FAILED; exit 1; }; wait $C; cat cq.log; wait $J; tail -1 j.log; grep -q "ok 65 errs 0" j.log || { echo JUMPS FAILED; exit 1; }
+cd /tmp/p2; node gl2.js $V || { echo SAVES FAILED; exit 1; }; wait $C; cat cq.log; wait $J; tail -1 j.log; grep -Eq "ok (6[5-9]|[7-9][0-9]) errs 0" j.log || { echo JUMPS FAILED; exit 1; }
 cd /home/user/lucid; git add forge/games/scape/demo; git commit -qm "Scape v$V sources
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
