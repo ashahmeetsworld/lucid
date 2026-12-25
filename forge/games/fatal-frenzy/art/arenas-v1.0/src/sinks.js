@@ -13,6 +13,7 @@
         META.sinks.lamps[n].forEach(([lx,ly],i)=>{const f=(n*7+i*3)%11===4?(Math.sin(tick*0.9)+Math.sin(tick*0.37)>0.9?0.15:1):1,cut=y-120>pit?0:1;lamp(-580+lx*PX,y-200+ly*PX,170,[255,150,90],0.24*f*cut);});}
       if(vis(-1384,400)){put('sinks_roof',-600,-1000-84*PX-12);glow('sinks_roof_g',-600,-1000-84*PX-12,0.75+0.12*Math.sin(tick*0.05)+(Math.sin(tick*0.31)>0.985?-0.5:0));}
       if(vis(-880,520)){put('sinks_blade',-712,-880);glow('sinks_blade_g',-712-48,-880-48,0.7+0.1*Math.sin(tick*0.043));}
+      if(fl)for(const f of live)if(vis(f.y-200,200))air(0,f.y,f.main?640:540,[92,104,205],0.42);
       // chandeliers lean further as the building goes
       const lean=clamp(sk/1300,0,1)*0.3;for(const[x,n,s]of[[-300,1,1],[270,1,0.8],[0,2,1.1],[-250,3,.8],[330,4,.8],[-30,4,1]]){const y=-n*200+68;if(fl&&!live.some(f=>Math.abs(f.y+n*200)<9))continue;if(!vis(y,160))continue;const i=im('sinks_chand');if(!ok(i))break;ctx.save();ctx.translate(x,y-4);ctx.rotate(lean+Math.sin(tick*0.021+x)*0.05);ctx.fillStyle='#6e4c2c';ctx.fillRect(-2,-22,4,30);ctx.drawImage(i,-20*PX*s*.42,0,40*PX*s*.42,40*PX*s*.42);ctx.restore();lamp(x-lean*70,y+30*s,110,[255,180,100],0.16);}
       // light from below on the rooms closest to it

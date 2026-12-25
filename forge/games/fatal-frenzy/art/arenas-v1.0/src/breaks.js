@@ -17,6 +17,7 @@
       if(gone||!fl)for(let k=1;k<=4;k++){const y=low+k*200;if(vis(y))put('breaks_storey3',-632,y-200);}
       else put('breaks_under',-840,150);
       for(let y=low;y>=top+1;y-=200){if(!vis(y))continue;const v=((y/200)%3+3)%3;put('breaks_storey'+v,-632,y-200);lamp(v===1?152:-160,y-200+46,170,[255,190,100],0.2+0.03*Math.sin(tick*0.07+y));}
+      if(fl)for(const f of fl)if(f.st!==2&&vis(f.y))air(0,f.y,f.main?820:560,[74,96,215],0.36);
       put('breaks_crown',-632,top-176);
       {const w=fl?fl.reduce((m,f)=>f.st===1?Math.max(m,1-f.t/300):m,0):0,hx=cam.x*.4-250+Math.sin(tick*0.012)*16,hy=cy-960+68*PX;this.w=(this.w||0)+(w-(this.w||0))*0.05;const y=Math.min(hy+60+this.w*90,top-250); // the next piece of floor hangs from the crane and comes down as one gives way
         ctx.fillStyle='#0d0a26';ctx.fillRect(snap(hx-4),hy,8,Math.max(0,y-hy+4));put('breaks_hook',hx-160,y);}
