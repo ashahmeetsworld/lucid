@@ -34,3 +34,4 @@ Format: build | episode | profile | stage | marks (boredom/confusion/frustration
 - v0.99.2 | ep03 | story follower | gate | the bot reached the gate before taking Grandma's lamp (same as the v0.85 run): the stop line works; doors out of house/yard each had a stuck moment | fine for a player; check door edges with the walker
 - v0.99.2 | ep05 / ep13 / ep18 | story follower | whole | done, no errors | fine
 - Shipped this afternoon on his notes: v0.99.3 words + Enter sign stay up while a talk waits; unstick on arrow (ranch). v0.99.4 lag: ground pre-painted while still (my lag-src). v0.99.5 night holds after the dam, lamp + hook clean (ranch).
+- FOR ASHAH ON SATURDAY (ranch thread's note, his call, don't raise mid-play): v0.99.5 lets him hang the lamp on the hook after the dam fight (Ashah 1:53pm said hanging it at bedtime is fine). That may soften the letting-go moment in dungeon 8 (hanging the lamp up to go into the dark). Ask him once, with that link.
