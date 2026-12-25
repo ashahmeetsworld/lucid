@@ -1405,6 +1405,13 @@
           "size": 2683634,
           "sha256": "de5b49d26179af84732db4ad32ed26026f0130af7cdd0d4ab1dc2ddef26a1069",
           "notes": "Anchor's whole set: chain pulls both ways, ride the chain in, hard to move when planted"
+        },
+        {
+          "version": "0.2.65",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.65/index.html",
+          "size": 2684216,
+          "sha256": "5a0c716e76db80e3432685f476334a28284c5f293aba6f42eadb3133d017b571",
+          "notes": "warm-start draft (off): frenzy fills faster until the first big moment; turning-point test at the full clock"
         }
       ]
     }
