@@ -8,7 +8,9 @@ Fighters in Fault Line, then the arena in Skyline, then the fight. His ask: the 
     python3 update_tests.py ../../toy/v0.2/tests
     KEEPALL_OK="selOpt,tw_" python3 forge/platform/ship.py ...
 
-Both scripts stop if a hook has moved, and can run twice. The fight and its hash don't change.
+**With the match intro:** weld this first, then `match-intro/add_intro.py` on the result.
+
+The scripts stop if a hook has moved, and can run twice. The fight and its hash don't change.
 
 - `setup.js` drawing, joins the menu block. `logic.js` choices. `places/` a picture of each real arena; `places.js` retakes them if the art changes.
 - `test.js <before> <after>` keys, mouse, controller, saved choices, start (41 checks). `shot.js` stills.

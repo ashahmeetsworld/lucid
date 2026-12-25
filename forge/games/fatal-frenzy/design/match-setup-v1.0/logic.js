@@ -21,7 +21,7 @@ function enterSelect(mode){sel.mode=mode||'brawl';sel.note=null;screen='select';
   sel.p2on=sel.mode!=='training'&&settings.players===2&&pads().length>0;if(!sel.p2on){settings.players=1;fixCounts();}sel.pick=[settings.p1,null];sel.cur[1]=idxOf(settings.p2);selSlot(0);sel.cfg=goIdx();sel.prev=[selBits(0),selBits(1)];}
 /* who the bots are tonight: your picks, and for each surprise someone not in the match yet */
 function drawBots(){const used=[sel.pick[0],sel.p2on?sel.pick[1]:null,...settings.botK.slice(0,settings.bots)];return settings.botK.slice(0,settings.bots).map(k=>{if(k)return k;const o=ROSTER.filter(r=>r&&!used.includes(r.k)).map(r=>r.k),c=o[Math.random()*o.length|0];used.push(c);return c;});}
-function goFight(){settings.players=sel.p2on?2:1;settings.p2=sel.pick[1]||settings.p2;fixCounts();save('ff.settings',settings);startMatch({botKinds:drawBots()});}
+function goFight(){settings.players=sel.p2on?2:1;settings.p2=sel.pick[1]||settings.p2;fixCounts();sel.bots=drawBots();save('ff.settings',settings);startMatch();}
 function tickSelect(){
   // a second player joins by pressing Start on a controller
   if(sel.mode!=='training')pads().forEach((P,i)=>{const st=pb(P,9);if(st&&!startPrev[i]&&!sel.p2on){p2Join(i);selFix();}startPrev[i]=st;});
