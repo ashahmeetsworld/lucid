@@ -1,18 +1,27 @@
-# weld the cliff mist fix (Ashah's video, 25 Dec 2026 4:58pm AEDT): python3 weldM.py <in.html> <out.html>
-# The banks had a dead-flat top and chequered ends, and slid out over the drop. Now: lumpy, tapered banks (still baked once, one draw each),
-# and none within reach of the drop's edge. Fewer draws than before, never more. Patches a built page, so it carries nothing else.
-import sys
-s = open(sys.argv[1], encoding='utf-8').read()
-assert 'MIST FIX M' not in s
-def cut(a, b, new):
-    global s
-    assert s.count(a) == 1, (s.count(a), a); i = s.index(a); j = s.index(b, i); s = s[:i] + new + s[j:]
-cut("const MIST_C = (() => {", "\nconst MISTT = {};", """// MIST FIX M: uneven banks that thin out to nothing at both ends; four flat tones, no chequer, no straight line
-const MIST_C = (() => { const L = [], R = (i, v, k) => Math.abs(Math.sin(i * 12.9898 + v * 78.233 + k * 37.719) * 43758.5453) % 1; for (let v = 0; v < 4; v++) { const w = 150, h = 30, c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'), id = q.createImageData(w, h), P = [];
-  for (let i = 0; i < 9; i++) { const u = (i + .5) / 9, m = Math.sin(u * Math.PI); P.push([14 + u * 122 + (R(i, v, 1) - .5) * 10, 19 - m * 3 + (R(i, v, 2) - .5) * 9, 11 + m * 12 + R(i, v, 3) * 8, 2.5 + m * 5 + R(i, v, 4) * 4]); }
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let d = 0; for (const [a, b, rx, ry] of P) { const e = 1 - Math.hypot((x - a) / rx, (y - b) / ry); if (e > 0) d += e * (1.1 - d * .5); } d += (Math.sin(x * .31 + v * 2 + y * .5) + Math.sin(x * .13 - y * .9 + v)) * .045; d *= Math.min(1, x / 34, (w - 1 - x) / 34, y / 5, (h - 1 - y) / 5); const o = (y * w + x) * 4, A = d > 1.02 ? 158 : d > .76 ? 118 : d > .46 ? 78 : d > .18 ? 40 : 0; if (A) { id.data[o] = id.data[o + 1] = id.data[o + 2] = 255; id.data[o + 3] = A; } } q.putImageData(id, 0, 0); L.push(c); } return L; })();
-const mistOff = (x, y) => y > 960 && y < 1580 ? Math.max(0, Math.min(1, (x - 84 - edgeC(Math.max(1011, Math.min(1515, y)))) / 50)) : 1;   // 0 over the drop and its edge""")
-a = "const am = al * Math.min(1, Math.max(0, (n - .2) * 2.2)); if (am > .03) items_.push({x, y: y + dy + 9, hw: 78"
-assert s.count(a) == 1
-s = s.replace(a, a.replace("(n - .2) * 2.2));", "(n - .2) * 2.2)) * mistOff(x, y + dy);"))
-open(sys.argv[2], 'w', encoding='utf-8').write(s)
+# LAG FIX M: python3 weldM.py <in.html> <out.html>   (whole game, or the mine's own page; needs LAG FIX J in it)
+# What was left of the mine's dark: one huge light (the choir's) works out an angle and a swirl for every dot, every frame. A light that stands still has
+# the same angles every frame, so those are kept; each row only visits the dots the light can reach; the step function is made once, not per dot.
+# Same sums, same picture, dot for dot (jcmpM.js).
+import sys, re, base64
+def fix(s):
+    def r(a, b):
+        nonlocal s
+        assert s.count(a) == 1, (s.count(a), a[:90]); s = s.replace(a, b)
+    assert 'LAG FIX J' in s and 'LAG FIX M' not in s
+    r("let NZ = null, NZT = null,", "const D2ST = q => q > 1 ? 255 : q > .84 ? 214 : q > .66 ? 148 : q > .44 ? 74 : 16;\nconst ANC = []; let ANF = 0; function d2Ang(lx, ly) { for (const c of ANC) if (c.x === lx && c.y === ly) { c.f = ANF; return ++c.n > 2 ? c : null; }   /* LAG FIX M */\n  let c = ANC.length < 3 ? null : ANC.reduce((p, q) => q.f < p.f ? q : p); if (c && c.f >= ANF - 1) return null; if (!c) ANC.push(c = {S: null, C: null}); c.x = lx; c.y = ly; c.n = 0; c.f = ANF; if (c.S) c.S.fill(-1); return null; }\nlet NZ = null, NZT = null,")
+    r("nzOn = 0; D2.L = L;", "nzOn = 0; ANF++; D2.L = L;")
+    r("const a5 = anim * .55;\n", "const a5 = anim * .55, AN = r > 60 ? d2Ang(lx, ly) : null; if (AN && !AN.S) { AN.S = new Float64Array(448000).fill(-1); AN.C = new Uint8Array(448000); } const RX = 1.2984 * r;\n")
+    r("R1 = (iy + 1 & 63) << 6; for (let i = x0; i < x1; i++) {", "R1 = (iy + 1 & 63) << 6, hx = RX * RX - dy * dy; if (hx < 0) continue; const HX = Math.sqrt(hx) + 1, i0 = Math.max(x0, Math.floor(lx - HX - cx)), i1 = Math.min(x1, Math.ceil(lx + HX - cx) + 1), AO = AN && wy >= 0 && wy < 560 ? wy * 800 + cx : -1; for (let i = i0; i < i1; i++) {")
+    r("const st = q => q > 1 ? 255 : q > .84 ? 214 : q > .66 ? 148 : q > .44 ? 74 : 16, kl =", "const kl =")
+    r("let al = st(kl - 1e-9);", "let al = D2ST(kl - 1e-9);")
+    r("if (al !== st(kl + .310000001)) al = st(q0 + (D2N(Math.atan2(dy, dx) * 3.6 + 20, a5 + ds * .035) * .5 + n2 - .36) * .62 + by);",
+      """if (al !== D2ST(kl + .310000001)) { let f2; if (AO >= 0 && wx >= 0 && wx < 800) { const e = AO + i; let s = AN.S[e]; if (s < 0) { const X = Math.atan2(dy, dx) * 3.6 + 20, ix = Math.floor(X), u = X - ix; AN.C[e] = ix & 63; AN.S[e] = s = u * u * (3 - 2 * u); }
+          const Y = a5 + ds * .035, jy = Math.floor(Y), v = Y - jy, t = v * v * (3 - 2 * v), r0 = (jy & 63) << 6, r1 = (jy + 1 & 63) << 6, c0 = AN.C[e], c1 = c0 + 1 & 63; f2 = (D2NA[r0 + c0] * (1 - s) + D2NA[r0 + c1] * s) * (1 - t) + (D2NA[r1 + c0] * (1 - s) + D2NA[r1 + c1] * s) * t; }
+        else f2 = D2N(Math.atan2(dy, dx) * 3.6 + 20, a5 + ds * .035); al = D2ST(q0 + (f2 * .5 + n2 - .36) * .62 + by); }""")
+    return s
+if __name__ == '__main__':
+    s = open(sys.argv[1], encoding='utf-8').read()
+    m = re.search(r'(<script type="text/plain" id="heaSrc">)([^<]*)(</script>)', s)
+    if m: s = s[:m.start(2)] + base64.b64encode(fix(base64.b64decode(m.group(2)).decode('utf-8')).encode('utf-8')).decode() + s[m.end(2):]
+    else: s = fix(s)
+    open(sys.argv[2], 'w', encoding='utf-8').write(s)

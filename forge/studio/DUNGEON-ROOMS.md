@@ -39,6 +39,14 @@ Read before building any dungeon. Proof: Ashah played the whole mine on 25 Dec: 
 6. Hearts and bars stay one size, however far the view pulls back.
 7. A test player that chases positions from the code gets stuck where a person wouldn't. Steer only by what's on screen.
 
+## The way in (Ashah's highest-scored dungeon entrance: potential 10, execution 8, 25 Dec 2026)
+"so peak ... hard to fautl entirely". Our reading of why:
+1. One big strange thing at the end of a quiet dark walk, seen from far off. Nothing competes with it.
+2. Take the maker's own picture literally. The odd part you're tempted to tidy away is usually the reason it works.
+3. The light comes from something in the place, and it leads you in.
+4. One action, understood without words.
+5. In a room split in two, aim, dashes and followers must all respect the split. Test each power across it.
+
 ## Before and after (test player, real keys; not a person's verdict)
 | Room | Before | After |
 |---|---|---|

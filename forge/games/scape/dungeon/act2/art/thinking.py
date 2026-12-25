@@ -10,7 +10,7 @@ def scrib(s, cx, cy, r, seed, turns, cols, q=.85, b=0):                  # one l
         if last: s.line(*last, *p, cols[(i // 9) % len(cols)])
         last = p
 def murmur(f):                                                           # one small thought: a scribble with two eyes, going round and round
-    s = S(24, 26); b = f == 'idle1'; t = f == 'tell'; y = 13 + b; s.ell(12, y, 7.5, 7, [hx('#2a2c48')], 0, False); s.outline(INK); scrib(s, 12, y, 9 + t * 1.5, 3, 2.2, [P1, P1, P2], .95, b)
+    s = S(24, 26); b = f == 'idle1'; t = f == 'tell'; y = 13 + b; s.ell(12, y, 9, 8.5, [hx('#0c0e1c')], 0, False); s.outline(INK); scrib(s, 12, y, 9 + t * 1.5, 3, 2.2, [P1, P1, P2], .95, b)
     s.rect(7, y - 4, 4, 4, INK); s.rect(13, y - 4, 4, 4, INK); s.rect(8, y - 3, 2, 2, P1); s.rect(14, y - 3, 2, 2, P1)
     if t: s.rect(8, y - 4, 2, 4, ACC); s.rect(14, y - 4, 2, 4, ACC)
     s.curve([(12, y - 8), (14, y - 11), (11, y - 12)], P2); return s
