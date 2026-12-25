@@ -876,3 +876,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - `studio/PLAYLIST-STUDY.md` v1.2: 92 of 94 videos had words; two have no captions, one is mostly missing.
 - FOUND in v0.99.51's code: the set-up, swap and finish system is live in the Arena but switched off in the mine's and shrine's ordinary rooms.
 - DRAFT for Ashah: teach party play room by room, fights that travel, dungeons in three stretches, mini-games that leave something behind. Nothing starts until Ashah says so.
+
+## 25 Dec 2026, 11:12pm AEDT · Scape · every settled fighting call checked against v0.99.51 (reading only, nothing built)
+- `games/scape/dungeon/FIGHTING-CALLS-CHECK.md` v1.0: each call with its date, where it lives (story, Arena, nowhere) and what it would add. Code read, not played.
+- FOUND: set-ups with swap and finish, most friends' moves, and guarding enemies are missing from the mine's and shrine's ordinary rooms. Nothing in a shop touches a fight. Outside, the witch is coded to fight like the Ranger, with arrows and no magic of her own.
+- FOUND: outside, E already passes a swing to the Ranger before the mine, which undercuts the "first swing ever" at the mine's boss.
+- The web of 15 to 20 rooms: rooms run in one fixed line; jumping to a room and remembering which room you reached exist; map, door memory and carried things don't.
