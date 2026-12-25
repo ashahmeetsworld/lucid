@@ -13,7 +13,9 @@ def v1():
     s,sk,h=base('tan',HB)
     bd(s,sk,CR,lambda x,j,q:TL[3 if x<1 else 2] if j==2 and abs(x)>4 else None,'short',7,0,'round',NV,0,RD)
     for x in range(C-2,C+2):s.p(x,CH+1,TL[2])
-    s.map(C-5,CH+5,['o44333322o','o43333222o','oo43oo32oo','.o43oo32o.','.o33o.oo..'],R(OR))
+    for y in(CH+6,CH+7):
+        for x in range(C-5,C+5):s.p(x,y,NV[0 if x in(C-5,C+4,C-1,C) and y>CH+6 or x in(C-5,C+4) else 3 if x<C else 2])
+    s.map(C-6,CH+4,['.o44333322o.','o4443333222o','oo443ooooooo','.o4oo3o.....','.o4o.oo.....','.oo.........'],R(OR))
     fin(s,sk,h,'windy',brow='up',mouth='tooth',x=('freck',));return s
 def v2():
     s,sk,h=base('tan',CH_)
@@ -26,10 +28,9 @@ def v2():
     fin(s,sk,h,'fluff',brow='flat',mouth='tooth',x=('freck',),look=1);return s
 def v3():
     s,sk,h=base('tan',DK);y=ramp('e6b450')
-    p={(0,3):4,(1,3):3,(2,3):3,(0,4):3,(1,4):3,(2,4):2}
+    p={(0,3):4,(1,3):3,(2,3):3,(0,4):3,(1,4):3,(2,4):2,(0,5):3,(1,5):2,(2,5):2}
     pat=lambda x,j,q:ramp('4f78b0')[p[x,j]] if (x,j) in p else None
     bd(s,sk,y,pat,'short',7,0,'round',ramp('3e5a58'),1,ramp('8a4a34'))
-    for x,j in((-1,3),(3,4)):s.p(C+x,CH+1+j,CR[3])
     fin(s,sk,h,'wmir',brow='up',mouth='tooth',x=('freck',));return s
 def v4():
     s,sk,h=base('olive',SD)
