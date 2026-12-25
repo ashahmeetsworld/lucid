@@ -753,6 +753,13 @@
           "size": 42191852,
           "sha256": "e49d8001587cfa6b87470d88f3480263786331712eecb2f3bde412a31ed9ec75",
           "notes": "Act 1 demo v0.99.23: Lighter fights in the mine: outdoor ground stops being prepared behind a dungeon"
+        },
+        {
+          "version": "0.99.24",
+          "path": "forge/platform/builds/scape/0.99.24/index.html",
+          "size": 42191852,
+          "sha256": "bbd3d349a1b4e4625f3ba9507d0f601bfa4bf3304d0138b2dce43f5adc174c4c",
+          "notes": "Act 1 demo v0.99.24: Lighter fights in the mine: outdoor ground stops being prepared behind a dungeon"
         }
       ],
       "release": "upcoming",
