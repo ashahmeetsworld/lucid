@@ -184,6 +184,7 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **When a layer is swung, everything sharing its tune must swing.** Ninety milliseconds apart reads as a mistake.
 
 ## 26 Dec 2026 · Fatal Frenzy · A hit has to sound as long as it looks (draft, not heard by the owner yet)
+- A short snap slowed down becomes a knock. For crunch, use one long real crunch near its own speed, and choose it by testing inside the full hit, not alone.
 - Sound on the right frame can still feel out of sync if its shape is wrong. Ours was one short knock over a flash, a freeze and a launch. Give each visible beat its own part: the break on the flash, a texture that lasts the whole freeze, a release on the launch.
 - Keep the wind-up quieter than you think and end it on the contact. A swing you hear first is taken for the hit.
 - Before blaming the mix, compare the page's file with the original and measure the player's delay, so you know which one to fix.
@@ -194,5 +195,6 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Judge attacks as black shapes with names hidden, by someone new each round. Ask who it is and what the move does. Naming the character was easy from round one; reading the move is where the faults were.
 - The recover frame fails most. If the weapon ends in front, it reads as a second attack. End it spent: weapon low, or behind, or resting.
 - Put every strike in the whole cast on one shuffled sheet and ask for look-alikes. Checking one fighter at a time missed two of them doing the same low kick.
+- List the moments that aren't moves (being thrown off balance, holding someone, hurting yourself). They have no attack to hang a drawing on, so they stay as the idle frame, and they are often the most personal thing a character does. Remember them from the fight's own events, for drawing only.
 - Watch the state after the hit too. Our grab was drawn, but the hold that followed was still the idle stance.
 - Test new drawings by playing the same bot match with them on and off. If the two match tick for tick, the drawings can't have changed the fight.

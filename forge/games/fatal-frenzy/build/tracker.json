@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 5:11 am Melbourne time",
+ "updated": "Sat 26 Dec, 5:31 am Melbourne time",
  "now": "All eight new move sets are live. New attack drawings are on the test link",
  "sections": [
   {
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.65",
+     "0.2.66",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -20,7 +20,7 @@
     ],
     [
      "wait",
-     "Listen: the crack, three hits and one fight",
+     "Listen: the crack, warm or crunchy?",
      "Headphones",
      "https://claude.ai/artifact/R2WomQgnsKvtSbECDWuNDE"
     ],
@@ -178,9 +178,9 @@
      "You"
     ],
     [
-     "doing",
+     "done",
      "Playtest every arena: 1 to 3 bots, all difficulties, every kind of player",
-     "You"
+     "144 matches"
     ],
     [
      "todo",
@@ -240,14 +240,14 @@
      "0.2.45"
     ],
     [
-     "todo",
-     "Hexer's new Q, our best guess",
-     "Essence 2"
+     "done",
+     "Hexer's new Q: a doll that shares the pain",
+     "0.2.66"
     ],
     [
-     "todo",
+     "done",
      "New keys as a second layout: Space, Q, W and E",
-     "Essence 3"
+     "0.2.66"
     ],
     [
      "doing",
