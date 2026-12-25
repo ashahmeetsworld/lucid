@@ -4,6 +4,20 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:45 AEDT · toy 0.2.36 on Catalyst: effects back as before, and locked
+
+- His call: the effects go back exactly as they were before today. Today's readability layers are off, big moments fire as often as 0.2.11, and a new test fails any build that falls below the 0.2.11 look. Catalyst moves from 0.2.28 (toned down) to 0.2.36.
+- Runes for one fighter per group: his idea to consider; goes to the fighter brief, not the toy.
+
+---
+
+## 25 Dec 2026, ~19:25 AEDT · runes v1.0, one fighter per team (DRAFT, a "consider")
+
+- He's considering bringing runes back for maybe one fighter in each team. Draft: Assassin, Warden and Hexer, with one rule: a rune is something that hasn't gone off yet, and E sets it off. It breaks before the x-ray shows.
+- Files: games/fatal-frenzy/design/runes-v1.0/ (three films and a review page that saves his marks). Not in the toy.
+
+---
+
 ## 25 Dec 2026, ~19:35 AEDT · toy 0.2.34 (toy link only): stay visible in danger, bots with a temper
 
 - Your fighter draws on top of the effects when broken or over the abyss. Easy and Normal bots are chasers, baiters or panickers, so a 1v1 has a shape.

@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.27';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.36';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -232,8 +232,9 @@ const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
-const TUNE={swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
-const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:1} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
+/* 25 Dec 19:15 his call: the effects stay exactly as 0.2.11. Layers that sat over or toned the effects are OFF (danger, pops, hold), and per-fighter weight can only add, never shrink. Locked by tests/look.js */
+const TUNE={mood:1,danger:0,pops:0,flub:1,arc:1,hold:0,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
+const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
@@ -248,7 +249,7 @@ const FT={
   echo:{n:'ECHO',b:'TWISTERS',col:'#ff3ad0',w:40,h:98,wt:1,walk:7.2,jumps:3,grav:1,sp:{n:'e_place',s:'e_swap',u:'e_jump',d:'e_recall'},end:'e_double',shake:'replay',fzn:'FEEDBACK',shn:'REPLAY'},
   rock:{n:'ROCKET RIDER',b:'TWISTERS',col:'#ff7a2a',w:72,h:72,wt:1.15,walk:7.6,jumps:2,grav:0.88,sp:{n:'k_rocket',s:'k_ride',u:'k_launch',d:'k_bomb'},end:'k_ram',shake:'raid',fzn:'AFTERBURNER',shn:'AIR RAID'}
 };
-const PLAY_SIM=['ass','rush','grap','anch','boun','ward','hex','echo','rock']; // 0.2.11 all nine in (his call 13 Dec 03:04); seven of them on basic kits // fighters that are built (sim side: bots pick from these)
+const PLAY_SIM=['ass','rush','grap','anch','boun','ward','hex','echo']; // 0.2.11 all nine in (his call 13 Dec 03:04); seven of them on basic kits // fighters that are built (sim side: bots pick from these)
 const NINE=['rush','grap','ass','anch','boun','ward','hex','echo','rock'];
 for(const k of NINE)DIM[k]={w:FT[k].w,h:FT[k].h};
 const ftOf=f=>FT[f.kind]||null;
@@ -258,8 +259,8 @@ function gravOf(S,f){const t=FT[f.kind];let g=t?t.grav:1;if(S.lowG>0)g*=0.45;if(
 const SPAWN=[-360,360,-130,130];
 const COLS=['#ff2a3d','#19d9ff','#ffd21a','#b066ff'];
 const RED='#e0162b', INK='#0a0a0b', CREAM='#f2e8d5';
-const EASED={easy:{react:30,block:0.04,aggr:0.22,dash:0.02,punish:0,escape:0},normal:{react:18,block:0.15,aggr:0.45,dash:0.05,punish:0.1,escape:0.12}};
-const BOT={easy:{react:20,block:0.1,aggr:0.45,dash:0.04,punish:0,escape:0},normal:{react:10,block:0.3,aggr:0.8,dash:0.1,punish:0.35,escape:0.25},hard:{react:3,block:0.7,aggr:1,dash:0.25,punish:0.85,escape:0.7}};
+const EASED={easy:{react:22,block:0.03,aggr:0.75,dash:0.1,punish:0,escape:0},normal:{react:18,block:0.15,aggr:0.45,dash:0.05,punish:0.1,escape:0.12}};
+const BOT={easy:{react:18,block:0.06,aggr:0.8,dash:0.1,punish:0.05,escape:0.05,cap:2},normal:{react:10,block:0.3,aggr:0.8,dash:0.1,punish:0.35,escape:0.25},hard:{react:3,block:0.7,aggr:1,dash:0.25,punish:0.85,escape:0.7}};
 
 /* ---------- seeded random (lives in state) ---------- */
 function rnd(S){let t=(S.rs=(S.rs+0x6D2B79F5)|0);t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;}
@@ -632,7 +633,7 @@ function hits(S){
       if(t===a||!hittable(t)||(a.hitIds&(1<<t.slot)))continue;
       if(ov(hb,body(t))){a.hitIds|=1<<t.slot;applyHit(S,a,t,mv,m.around?(Math.sign(t.x-a.x)||a.face):a.face,hb[0]+hb[2]/2);}}}
 }
-function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F.length===2)?1.6:1;
+function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F.length===2)?1.8:1; /* 0.2.30: hits taken only, so the comeback speeds up and mashing doesn't */
   const m=MOVES[mv];let dmg=m.dmg,kb=m.kb,kx=m.kx,ky=m.ky;
   if(m.pull)dir=proj?-dir:-dir; // the anchor, reel and hook drag you toward the thrower
   // Bouncer in frenzy: every block is a counter
@@ -687,7 +688,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   const hs=launch?8:m.hs;t.hs=hs;if(!proj)a.hs=Math.max(a.hs,hs); // impact stop on the two fighters only; everyone else keeps going
   t.lastHit=a.slot;t.lastHitF=S.tick;t.lastHitMv=mv;
   if(t.cmb>=(t.broken?TUNE.brokeOut:COMBO_BREAK)&&(!t.broken||TUNE.brokeOut)){ /* v0.2.16 broken fighters can break out of a long string too (brokeLock:1 = old 40-frame lock) */ t.stun=2;t.shield=Math.max(t.shield,18);t.vx=dir*Math.max(Math.abs(t.vx),9);t.vy=Math.min(t.vy,-5);t.cmb=0;t.cmbS=0;ev(S,'breakout',{s:t.slot,x:t.x,y:hy});}
-  if(a.fz===0&&a!==t)a.frenzy=Math.min(100,a.frenzy+(RULES.legacy?3:RULES.fzGive*g1));
+  if(a.fz===0&&a!==t)a.frenzy=Math.min(100,a.frenzy+(RULES.legacy?3:RULES.fzGive));
   t.hitBy=t.hitBy.filter(h=>S.tick-h.f<180&&h.s!==a.slot);t.hitBy.push({s:a.slot,f:S.tick});
   const n=t.hitBy.length,gm=n>=3?3:n===2?2:1;
   /* v0.2.27 DRAFT a 1v1 fills frenzy 1.6 times faster: no third fighter piles on, so the first frenzy came at about 52 s against 27 s in a 4-way. Switch: RULES.duel */
@@ -701,7 +702,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   if(mv==='a_blade')a.thread={x:t.x+dir*-10,y:t.y-62,d:dir,l:45};
   if(a.kind==='ass'&&mv==='dair'&&!proj){a.vy=-15;a.jumps=1;a.upUsed=false;a.sideUsed=false;a.adUsed=false;ev(S,'pogo',{s:a.slot,x:a.x,y:a.y});}
   a.hits++;a.dmg+=dmg;
-  ev(S,'hit',{s:a.slot,v:t.slot,m:m.cls,mv,x:hx,y:hy,d:dir,launch,broken:t.broken,fz:fr,dm:dmg,k:a.kind});
+  ev(S,'hit',{s:a.slot,v:t.slot,m:m.cls,mv,x:hx,y:hy,d:dir,launch,broken:t.broken,fz:fr,dm:dmg,k:a.kind,c:t.cmb|0});
 }
 function ko(S,f){
   if(f.out||f.respawn>0)return;
@@ -738,6 +739,8 @@ function botThink(S,f){
   /* v0.2.23 DRAFT the first fight is a lesson: on Easy and Normal a bot that is clearly beating a player eases off (slower, fewer swings, no punishes) until the player catches up. Hard never eases. Switch: RULES.ease */
   if(RULES.ease&&EASED[f.level]&&(S.tick&15)===0){f.eased=0;for(const h of S.F)if(!h.isBot&&!h.out&&(h.lives<f.lives||(h.lives===f.lives&&f.hp-h.hp>35)))f.eased=1;}
   if(RULES.ease&&f.eased&&EASED[f.level])P=EASED[f.level];
+  /* v0.2.30 Easy is a fighter with a weak guard, not a punching bag: it moves, swings and uses its specials from the start, and an Easy or Normal fight builds (the bot presses harder over the first 2.5 minutes). Ease-off now makes it sloppier, never passive. */
+  if(TUNE.arc&&f.level==='easy'){const k=0.8+0.4*Math.min(1,S.elapsed/(150*60));if(k!==1)P=Object.assign({},P,{aggr:Math.min(1,P.aggr*k)});}
   // v0.2.16 Hard bots see a swing coming: a rival starting an attack in reach interrupts whatever they were about to do (after their reaction time)
   if(b.t>0&&TUNE.see&&P.block>=0.5&&f.st==='idle'&&f.ground&&!(b.hold&B.BLOCK)){for(const t of S.F){if(t===f||t.out||t.respawn||t.st!=='atk'||t.mf!==P.react)continue;const m=MOVES[t.mv];if(!m||!m.reach||m.sp)continue;if(Math.abs(t.x-f.x)<reachOf(t.kind)+40&&Math.abs(t.y-f.y)<100&&rnd(S)<P.block){b.hold=blkTo(f,t.x-f.x);b.t=8;return b.hold;}}}
   if(TUNE.bufBot&&f.st==='stun'&&f.ground&&P.block>=0.5){let near=0;for(const t of S.F)if(t!==f&&!t.out&&!t.respawn&&Math.abs(t.x-f.x)<220&&Math.abs(t.y-f.y)<110&&f.face===Math.sign(t.x-f.x))near=1;if(near){if(b.t<=0){b.t=P.react;b.stunBlk=rnd(S)<P.block;}else b.t--;if(b.stunBlk){b.hold=B.BLOCK;return B.BLOCK;}}}
@@ -745,7 +748,11 @@ function botThink(S,f){
   b.t=P.react-1+((rnd(S)*3)|0);
   let hold=0,tap=0;
   const off=f.x<MAIN.x0+12||f.x>MAIN.x1-12;
+  if(f.ground)b.flub=null;
   if(!f.ground&&(off||f.y>0)&&f.st!=='stun'){
+    /* v0.2.32 an Easy bot sometimes botches its way home (4 in 10 falls), a Normal one now and then (1 in 8): knock-offs land, and a fight goes somewhere */
+    if(TUNE.flub&&b.flub==null)b.flub=rnd(S)<(f.level==='easy'?0.4:f.level==='normal'?0.12:0);
+    if(b.flub){const h=f.x<0?B.R:B.L;b.hold=h;b.t=Math.min(b.t,6);return (f.vy>2&&f.jumps<maxJ(f)&&f.y<-40)?h|B.JUMP:h;}
     // v0.2.14 every fighter recovers the same smart way: below the lip, drift out to the side first; use every jump, then the up special; fliers and gliders hold jump
     const under=f.y>-10&&Math.abs(f.x)<MAIN.x1+DIM[f.kind].w/2+6,mj=maxJ(f);
     hold=under?(f.x<0?B.L:B.R):(f.x<0?B.R:B.L);
@@ -760,11 +767,26 @@ function botThink(S,f){
   for(const t of S.F){if(t===f||t.out||t.respawn||t.hide>0)continue;
     const d=(Math.abs(t.x-f.x)+Math.abs(t.y-f.y)*0.7)*(t.isBot?1:0.85);if(d<best){best=d;tg=t;}}
   if(!tg){b.hold=0;return 0;}
+  if(TUNE.arc&&P.cap&&tg.st==='stun'&&(tg.cmb|0)>=P.cap&&tg.lastHit===f.slot){b.hold=0;b.t=Math.max(b.t,10);return 0;} /* Easy lets a string go after 2 hits: you see its swings and get to answer */
   if(f.frenzy>=100&&f.fz===0&&best<420){b.hold=0;return B.FRENZY;}
   let gx=tg.x,gy=tg.y;
   if(S.charge&&f.fz===0&&f.frenzy<100){const dc=Math.abs(S.charge.x-f.x)+Math.abs(S.charge.y-f.y);if(dc<best*0.9){gx=S.charge.x;gy=S.charge.y+20;}}
   const dx=gx-f.x,dy=gy-f.y,adx=Math.abs(dx),tdx=tg.x-f.x,tdy=tg.y-f.y;
   const toward=dx>0?B.R:B.L,faceT=tdx>0?B.R:B.L;
+  /* v0.2.34 an Easy or Normal bot has a temper, so a 1v1 has a shape: a CHASER presses and dashes in; a BAITER backs off a step, then dashes in hard; a PANICKER flails and runs when low on health (go and finish it). Hard stays pure. Switch TUNE.mood */
+  if(TUNE.mood&&(f.level==='easy'||f.level==='normal')&&f.ground&&f.st==='idle'){
+    if(b.mood==null)b.mood=['chase','bait','panic'][(rnd(S)*3)|0];
+    const away=tdx>0?B.L:B.R,room=Math.abs(f.x)<MAIN.x1-220;
+    if(b.mood==='chase')P=Object.assign({},P,{aggr:Math.min(1,P.aggr*1.15),dash:Math.min(1,P.dash*1.8)});
+    else if(b.mood==='bait'){
+      if(b.baitE&&S.tick<b.baitE&&room){b.hold=away;b.t=4;return away;}
+      if(b.baitE){b.baitE=0;b.baitCD=S.tick+240;b.hold=toward;b.t=6;return toward|B.DASH;}
+      if(S.tick>(b.baitCD|0)&&best>140&&best<330&&room&&rnd(S)<0.25)b.baitE=S.tick+20+((rnd(S)*20)|0);
+    }else if(b.mood==='panic'&&f.hp<35&&best<260&&rnd(S)<0.5){
+      if(best<90){b.hold=0;b.t=2;return B.LIGHT;}
+      if(room){b.hold=away;b.t=8;return rnd(S)<0.3?away|B.JUMP:away;}
+    }
+  }
   // combo: keep the string going, chase a launch
   if(f.st==='atk'&&MOVES[f.mv].cls==='light'&&b.combo>0){b.combo--;b.hold=0;b.t=3;return B.LIGHT;}
   if(f.st==='atk'&&MOVES[f.mv].jc&&f.hitIds&&rnd(S)<P.aggr){b.hold=0;b.t=2;return B.JUMP;}
@@ -848,9 +870,9 @@ const Q=new URLSearchParams(location.search);
 function load(k,d){try{const v=localStorage.getItem(k);return v?Object.assign({},d,JSON.parse(v)):d;}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 const DEF={players:1,p1:'ass',p2:'rush',bots:1,level:'easy'};
-const settings=load('ff.settings',DEF);
+const settings=load('ff.settings',DEF);if(settings.p1==='rock')settings.p1='echo';if(settings.p2==='rock')settings.p2='hex';
 /* v0.2.20 the undecided rules are DRAFTS he can switch in Settings (saved with the settings) */
-function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===false?0:1;}
+function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;}
 const stats=load('ff.stats',{matches:0,wins:0,kos:0,falls:0,finishers:0});
 if(Q.get('players'))settings.players=clamp(+Q.get('players'),1,2);
 if(Q.get('bots'))settings.bots=clamp(+Q.get('bots'),0,3);
@@ -904,7 +926,7 @@ let resT=0,screen='title',S=null,menuI=0,pauseI=0,lastOpts=null,savedThisMatch=f
 if(settings.shake===undefined)settings.shake=true;if(settings.rumble===undefined)settings.rumble=true;if(settings.fps===undefined)settings.fps=false;
 let showFps=Q.get('fps')==='1'||settings.fps;applyDrafts();
 /* fighter select (his flow, 12 Dec): title > Brawl > choose fighters, extras along the bottom > FIGHT when everyone is set */
-const ROSTER=[{k:'ass',name:'ASSASSIN',role:'HUNTER'},{k:'rush',name:'RUSHDOWN',role:'HUNTER'},{k:'grap',name:'GRAPPLER',role:'HUNTER'},{k:'anch',name:'ANCHOR',role:'HOLDER'},{k:'boun',name:'BOUNCER',role:'HOLDER'},{k:'ward',name:'WARDEN',role:'HOLDER'},{k:'hex',name:'HEXER',role:'TWISTER'},{k:'echo',name:'ECHO',role:'TWISTER'},{k:'rock',name:'ROCKET RIDER',role:'TWISTER'}];
+const ROSTER=[{k:'ass',name:'ASSASSIN',role:'HUNTER'},{k:'rush',name:'RUSHDOWN',role:'HUNTER'},{k:'grap',name:'GRAPPLER',role:'HUNTER'},{k:'anch',name:'ANCHOR',role:'HOLDER'},{k:'boun',name:'BOUNCER',role:'HOLDER'},{k:'ward',name:'WARDEN',role:'HOLDER'},{k:'hex',name:'HEXER',role:'TWISTER'},{k:'echo',name:'ECHO',role:'TWISTER'},null]; /* 0.2.31 rocket rider is out (his 25 Dec 18:37 call); the slot waits for the new Twister. Their code stays in the engine for now. */
 const PLAYABLE=PLAY_SIM; // one fighter at a time: the next joins after he has played this one
 const kName=k=>FT[k]?FT[k].n:k==='A'?'GREY A':'GREY B';
 const sel={cur:[0,1],pick:[null,null],p2on:false,row:0,cfg:0,prev:[0,0]};
@@ -1008,7 +1030,7 @@ function drawTut(){if(!tut)return;screenXf();const u=UIS(),w=Math.min(760*u,cw*0
 function simStep(ins){S.log.push(ins.slice());step(S,ins);if(S.opts.tutorial)tutEvents(S.events);fx.events(S.events);fx._hw=1;S.events.length=0;}
 /* v0.2.5 menu actions shared by keys and mouse */
 function titleAct(i){menuI=i;if(i===0)enterSelect();else if(i===1)toast={s:'CAMPAIGN COMES AFTER BRAWL IS PERFECT',t:120};else if(i===2)enterSelect('training');else{screen='settings';setI=0;}}
-function setAct(i,ok){setI=i;if(i===0)settings.shake=!settings.shake;else if(i===1)settings.rumble=!settings.rumble;else if(i===2){settings.fps=!settings.fps;showFps=settings.fps;}
+function setAct(i,ok){setI=i;if(i===0)settings.shake=settings.shake===true?'soft':settings.shake==='soft'?false:true; /* v0.2.35 WILD (default) / SOFT / OFF */else if(i===1)settings.rumble=!settings.rumble;else if(i===2){settings.fps=!settings.fps;showFps=settings.fps;}
   else if(i===3)settings.flash=settings.flash===false;else if(i===4)settings.dGhost=!RULES.ghosts;else if(i===5)settings.dBlue=!RULES.blue;else if(i===6)settings.dLock=((TUNE.brokeLock|0)+1)%3;else if(i===7)settings.dEase=!RULES.ease;else if(i===8)settings.dDuel=!RULES.duel;else if(i===9&&ok)screen='controls';else if(i===10&&ok)screen='title';applyDrafts();save('ff.settings',settings);}
 function pauseAct(i){pauseI=i;if(i===0)screen='play';else if(i===1)startMatch(Object.assign({},lastOpts,{seed:(lastOpts.seed+1)|0}));else screen='title';}
 function selOpt(cfg,ch_){if(cfg===0){if(sel.p2on)p2Leave();else{const P=pads();if(P.length)p2Join(P.length-1);else toast={s:'PLUG IN A CONTROLLER FOR PLAYER 2',t:120};}}
@@ -1085,25 +1107,28 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
   star(x,y,r,c,c2){this.stars.push({x,y,r:r*(0.7+0.45*this.heat),c,c2,l:14,m:14,rot:Math.random()*6.28,sp:9+((Math.random()*5)|0),seed:Math.random()*1e4});},
   burst(x,y,l,n){n*=this._hw||1;this.focus.push({x,y,l,m:l,n:Math.round(n*(0.6+0.6*this.heat)),seed:Math.random()*1e4});this.rush=Math.max(this.rush,l+6);},
   pop(s,v,x,y,dm,o){o=o||{};const now=this.rt||0;
-    const p=!o.fin&&this.pops.find(q=>q.s===s&&q.v===v&&!q.fin&&now-q.at<48&&q.l>10);
+    const p=!o.fin&&this.pops.find(q=>(q.s===s||TUNE.pops)&&q.v===v&&!q.fin&&now-q.at<48&&q.l>10);
     if(p){p.val+=dm;p.l=p.m;p.bump=7;p.at=now;p.x+=(x-p.x)*0.5;p.y=Math.min(p.y,y);p.big=p.big||o.big;return;}
     const near=this.pops.filter(q=>q.l>8&&Math.abs(q.x-x)<160&&Math.abs(q.y-y)<70).length;y-=near*46;
     this.pops.push({s,v,x,y,val:dm,l:56,m:56,bump:7,at:now,big:!!o.big,fin:!!o.fin,tilt:(Math.random()-0.5)*0.25});},
-  reset(){this.ready={};this.pops=[];this.stars=[];this.focus=[];this.ca=0;this.inv=0;this.impact=0;this.rush=0;this.jolt={};this.heat=0.1;this.chaos=0;this.cutin=null;this.edge=0;this.xray=0;this.xrs={};this.xrO={};this.xrCD={};this.xrB=0;this.xrBP=null;this.slowT=0;this.finV=-1;this.finP=null;this.finZ=false;this.parts=[];this.shake=0;this.shakeT=0;this.red=0;this.cream=0;this.flood=null;this.white={};cam.punch=0;cam.punchT=0;},
+  reset(){this.ready={};this.pops=[];this.stars=[];this.focus=[];this.ca=0;this.inv=0;this.impact=0;this.rush=0;this.jolt={};this.hold={};this.heat=0.1;this.chaos=0;this.cutin=null;this.edge=0;this.xray=0;this.xrs={};this.xrO={};this.xrCD={};this.xrB=0;this.xrBP=null;this.slowT=0;this.finV=-1;this.finP=null;this.finZ=false;this.parts=[];this.shake=0;this.shakeT=0;this.red=0;this.cream=0;this.flood=null;this.white={};cam.punch=0;cam.punchT=0;},
   H(){return 0.45+0.85*this.heat;},
-  kick(a,t){const hw=this._hw||1;a*=this.H()*hw*(settings.shake===false?0:1);t=Math.round(t*(hw>1?1+(hw-1)*0.6:hw));if(a>=this.shake||this.shakeT<=0){this.shake=a;this.shakeT=t;this.shakeMax=t;}},
+  holdA(k){return Math.min(1,(this.hold[k]||0)/6);},
+  kick(a,t){const hw=this._hw||1;a*=this.H()*(TUNE.boom?Math.max(1,hw):hw)*(settings.shake===false?0:settings.shake==='soft'?0.45:1);t=Math.round(t*(hw>1?1+(hw-1)*0.6:hw));if(a>=this.shake||this.shakeT<=0){this.shake=a;this.shakeT=t;this.shakeMax=t;}},
   zoom(p){p*=0.4+0.6*this.heat;cam.punch=Math.max(cam.punch*(cam.punchT/12),p);cam.punchT=12;},
   splat(x,y,n,d,col,spd){n=Math.max(3,Math.round(n*this.H()));for(let i=0;i<n;i++){const a=(Math.random()-0.5)*2.2+(d>0?0:Math.PI),v=(spd||7)*(0.4+Math.random());
     this.parts.push({k:i%3===0?'ink':'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:22+Math.random()*16,m:38,s:4+Math.random()*7,c:i%3===0?INK:(i%3===1?col:CREAM)});}},
   ring(x,y,col,r){this.parts.push({k:'ring',x,y,vx:0,vy:0,l:16,m:16,s:r||30,c:col});},
-  dust(x,y,n,w){w=w||1;const sp=Math.sqrt(w);for(let i=0;i<n;i++)this.parts.push({k:'dust',x:x+(Math.random()-0.5)*30*sp,y:y-4,vx:(Math.random()-0.5)*3*sp,vy:-Math.random()*1.5*sp,l:18,m:18,s:(6+Math.random()*6)*sp,c:'#8a8a90'});},
-  events(E){for(const e of E){this._hw=(TUNE.hitW&&e.t==='hit'&&e.m!=='light'&&!e.launch)?(HITW[e.k]||1):(TUNE.hitW&&e.t==='hit'&&e.m==='light')?Math.min(1,HITW[e.k]||1):1;const col=e.s!=null?COLS[e.s]:CREAM;
+  dust(x,y,n,w){w=Math.max(1,w||1);const sp=Math.sqrt(w);for(let i=0;i<n;i++)this.parts.push({k:'dust',x:x+(Math.random()-0.5)*30*sp,y:y-4,vx:(Math.random()-0.5)*3*sp,vy:-Math.random()*1.5*sp,l:18,m:18,s:(6+Math.random()*6)*sp,c:'#8a8a90'});},
+  events(E){for(const e of E){this._hw=(TUNE.hitW&&e.t==='hit'&&e.m!=='light'&&!e.launch)?Math.max(1,HITW[e.k]||1):1;const col=e.s!=null?COLS[e.s]:CREAM;
     switch(e.t){
-      case 'hit':{const big=e.launch;if(FT[e.k]){const nc=FT[e.k].col;this.ring(e.x,e.y,nc,big?70:34);if(S&&S.F[e.s]&&S.F[e.s].fz>0)this.split(4);}this.chaos+=big?6:e.m==='light'?1:2;
+      case 'hit':{/* v0.2.29 the explosiveness comes back: 0.2.13's rules made launches rare, so the big moments now also come from what the hit MEANS (a heavy or special on a broken fighter, in frenzy, or ending a 4-hit string). Switch TUNE.boom */
+        const big=e.launch||(TUNE.boom&&e.m!=='light'&&(e.broken||e.fz||(e.c|0)>=3||(S&&S.F[e.v]&&S.F[e.v].hp<55)));/* 0.2.36: a heavy on a hurt fighter is big too, where 0.2.11's damage-scaled knockback would have launched them */if(TUNE.hold&&(big||e.m!=='light')){const L=big?16:8;this.hold[e.s]=Math.max(this.hold[e.s]||0,L);this.hold[e.v]=Math.max(this.hold[e.v]||0,L);}if(FT[e.k]){const nc=FT[e.k].col;this.ring(e.x,e.y,nc,big?70:34);if(S&&S.F[e.s]&&S.F[e.s].fz>0)this.split(4);}this.chaos+=big?6:e.m==='light'?1:2;
         {const lv=0.55+0.45*this.heat,r=e.fz?0.94:1;if(big)SFX.play('launch',1,e.x,r);else if(e.m==='light'){SFX.rr=(SFX.rr+1)%4;SFX.play('light',0.7*lv,e.x,r*[1,1.05,0.96,1.09][SFX.rr]);}else if(e.m==='heavy')SFX.play('heavy',0.9*lv,e.x,r);else SFX.play('special',0.9*lv,e.x,r);}
-        this.pop(e.s,e.v,e.x,e.y-30,e.dm||0,{big});this.jolt[e.v]=big?16:8;
+        /* v0.2.33 the number rides above the victim's head, not across their body, and a pile-on grows ONE number per victim (any attacker) instead of stacking copies. Switch TUNE.pops */
+        {const V=TUNE.pops&&S&&S.F[e.v];this.pop(e.s,e.v,V?e.x*0.6+V.x*0.4:e.x,V?Math.min(e.y-30,V.y-DIM[V.kind].h-28):e.y-30,(e.dm||0)/(TUNE.boom&&!RULES.legacy&&RULES.dmg>0?RULES.dmg:1),{big});}this.jolt[e.v]=big?16:8;
         if(big){this.burst(e.x,e.y,16,34);this.split(11);this.flash(3,4);}
-        else if(e.m==='light'){if(this.heat>0.5)this.split(2);}
+        else if(e.m==='light'){if(this.heat>0.5)this.split(2);if(TUNE.boom&&(e.c|0)>=5)this.burst(e.x,e.y,8,16);}/* 0.2.36 a string's fifth light hit onward bursts too: today's bots land more lights and fewer heavies than 0.2.11's, so this keeps the bursts as frequent */
         else{this.burst(e.x,e.y,e.m==='heavy'?14:9,e.m==='heavy'?32:20);this.split(e.m==='heavy'?9:5);if(this.heat>0.7&&e.fz)this.flash(2,0);}
         {const V=S&&S.F[e.v],near=V&&(V.broken||V.hp<=35||e.broken);if(!big&&(e.fz||near)&&(e.m!=='light'||!(this.xrCD[e.v]>0))){if(e.m==='light')this.xrCD[e.v]=40;this.xrs[e.v]=Math.max(this.xrs[e.v]||0,e.m==='light'?12:22);this.xrHit(e.v,e.x,e.y,e.m==='light'?6:10);if(e.m!=='light')this.flash(2,0);}}
         if(big){this.kick(14,16);this.edge=10;this.xray=14;this.xrayV=e.v;this.xrs[e.v]=Math.max(this.xrs[e.v]||0,24);this.xrHit(e.v,e.x,e.y,12);this.zoom(0.10);this.splat(e.x,e.y,18,e.d,col,12);this.ring(e.x,e.y,CREAM,60);}
@@ -1126,7 +1151,7 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
       case 'ko':SFX.play('ko',0.85,e.x);this.kick(12,20);this.split(9);this.burst(e.x,e.y,12,26);for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,v=6+Math.random()*14;
         this.parts.push({k:i%2?'spark':'ink',x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:40,m:40,s:6+Math.random()*10,c:i%2?col:INK});}
         this.slash.push({x:e.x,y:e.y,c:col,l:30});if(S&&!S.F[e.s].isBot)rumble(e.s,350,1,0.6);break;
-      case 'land':{const K=S&&S.F[e.s]?S.F[e.s].kind:null,w=TUNE.motion?((MPROF[K]||{}).dust||1):1;this.dust(e.x,e.y,Math.round((e.v>12?8:4)*w),w);}break;
+      case 'land':{const K=S&&S.F[e.s]?S.F[e.s].kind:null,w=TUNE.motion?((MPROF[K]||{}).dust||1):1;this.dust(e.x,e.y,Math.round((e.v>12?8:4)*Math.max(1,w)),w);}break;
       case 'jump':this.dust(e.x,e.y,3);break;
       case 'jump2':this.ring(e.x,e.y,'#8a8a90',22);break;
       case 'dash':this.dust(e.x,e.y,4);break;
@@ -1152,10 +1177,10 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
     this.chaos*=0.994;
     if(S){let lost=0,fz=0;for(const f of S.F){lost+=LIVES-f.lives;if(f.fz>0)fz=1;}
       // starts light, builds naturally: time, lives lost, frenzy and recent chaos all feed it
-      const tgt=clamp(0.1+0.45*(S.elapsed/MATCH_F)+0.05*lost+0.1*fz+Math.min(0.18,this.chaos*0.005)+(S.sd?0.3:0),0,1);
+      const tgt=clamp(0.1+0.45*Math.min(1,S.elapsed/(TUNE.boom?180*60:MATCH_F))+0.05*lost+0.1*fz+(TUNE.boom?Math.min(0.3,this.chaos*0.012):Math.min(0.18,this.chaos*0.005))+(S.sd?0.3:0),0,1);
       this.heat+=(tgt-this.heat)*(tgt>this.heat?0.01:0.002);}
     if(this.flood&&--this.flood.t<=0)this.flood=null;if(cam.punchT>0)cam.punchT--;
-    for(const k in this.white)if(--this.white[k]<=0)delete this.white[k];
+    for(const k in this.white)if(--this.white[k]<=0)delete this.white[k];if(this.hold)for(const k in this.hold)if(--this.hold[k]<=0)delete this.hold[k];
     for(const p of this.parts){p.x+=p.vx;p.y+=p.vy;p.l--;if(p.k==='spark'||p.k==='ink'){p.vy+=0.35;p.vx*=0.96;}else if(p.k==='dust'){p.vx*=0.9;p.vy*=0.9;}}
     this.parts=this.parts.filter(p=>p.l>0);if(this.parts.length>500)this.parts.splice(0,this.parts.length-500);
     for(const s of this.slash)s.l--;this.slash=this.slash.filter(s=>s.l>0);
@@ -1597,7 +1622,7 @@ function drawSprite(f,sil,mode){
   if(act){const hv=m.cls==='heavy';sx*=hv?1.16:1.08;sy*=hv?0.9:0.96;}
   const wu=!sil&&!mode&&m&&m.cls==='heavy'&&f.mf<m.su?f.mf/m.su:0;if(wu>0.7)ctx.translate((Math.random()-0.5)*3,0);if(f.st==='jsq'){sy*=0.92;sx*=1.06;}
   if(TUNE.motion&&!sil&&!xr){const M=mode?MO[f.slot]:motionOf(f,wu);if(M){if(M.dx)ctx.translate(M.dx,0);ctx.rotate(M.rot);sx*=M.mx;sy*=M.my;}}
-  if(mode==='rim'&&!xrOn(f)){ctx.globalAlpha=0.95;sprBlit(sp,gl,i,f.face,sx,sy,1,0);sprBlit(sp,gl,i,f.face,sx,sy,0,-1);sprBlit(sp,gl,i,f.face,sx,sy,-1,0);sprBlit(sp,sp.img,i,f.face,sx,sy);ctx.restore();ctx.font='italic 900 20px '+FONT;ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(f.name,f.x,f.y-d.h-22-(labelUp[f.slot]||0));return;}
+  if((mode==='rim'||mode==='hold')&&!xrOn(f)){ctx.globalAlpha=mode==='hold'?Math.max(fx.holdA(f.slot),(fx.dg&&fx.dg[f.slot])||0):0.95;sprBlit(sp,gl,i,f.face,sx,sy,1,0);sprBlit(sp,gl,i,f.face,sx,sy,0,-1);sprBlit(sp,gl,i,f.face,sx,sy,-1,0);sprBlit(sp,gl,i,f.face,sx,sy,0,1);sprBlit(sp,wh?sp.white:sp.img,i,f.face,sx,sy);ctx.restore();if(mode==='hold')return;ctx.font='italic 900 20px '+FONT;ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(f.name,f.x,f.y-d.h-22-(labelUp[f.slot]||0));return;}
   // afterimages: dash, blink, and the Ghost frenzy
   if(!sil&&(f.st==='dash'||(m&&(m.blink||m.rush))||(f.fz>0&&Math.abs(f.vx)>2)||(TUNE.motion&&(MPROF[f.kind]||{}).trail&&Math.abs(f.vx)>6.5))){const dd=-(f.st==='dash'?f.dashDir:Math.sign(f.vx)||f.face);
     for(let k=1;k<=3;k++){ctx.globalAlpha=al*0.32/k;ctx.save();ctx.translate(dd*k*22,0);sprBlit(sp,gl,i,f.face,sx,sy);ctx.restore();}}
@@ -1872,6 +1897,9 @@ cv.addEventListener('pointermove',e=>{if(screen==='play')return;const h=hitAt(e)
 cv.addEventListener('pointerdown',e=>{if(screen==='play'||e.button>0)return;const h=hitAt(e);if(!h)return;if(h.hover)h.hover();if(h.click)h.click();});
 function botKinds(){const p1=sel.pick[0]||settings.p1;const a=[];for(let i=0;i<settings.bots;i++)a.push(botKindFor(p1,i));return a;}
 function drawToast(){if(!toast)return;screenXf();const u=UIS();ctx.globalAlpha=Math.min(1,toast.t/20);ctx.fillStyle=INK;const w=Math.min(640,cw*0.8);ctx.fillRect(cw/2-w/2,ch/2-28,w,46);ctx.strokeStyle=RED;ctx.lineWidth=3;ctx.strokeRect(cw/2-w/2,ch/2-28,w,46);T(toast.s,cw/2,ch/2+3,Math.min(18*u,cw/40),CREAM,'center');ctx.globalAlpha=1;}
+const OWNS={rush:['EVERY HIT OPENS','A DASH CANCEL'],grap:['GRABS BEAT BLOCK','HEAVIES TAKE A HIT'],ass:['HITS AND IS GONE','BREAKS IF CAUGHT'],
+  anch:['THE CHAIN DRAGS YOU IN','EVEN THROUGH A GUARD'],boun:['THE TIP OF THE REACH','HITS HARDEST'],ward:['WALLS AND CHILL','BLOCKS HOLD TWICE AS LONG'],
+  hex:['CURSES: LEFT IS RIGHT,','LIMBS GO HEAVY'],echo:['A SHADOW REPEATS','EVERY HIT'],rock:['HOLD JUMP TO FLY','ON SHORT FUEL']};
 function drawSelect(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);const u=UIS(),t=performance.now()/1000;
   ctx.fillStyle=RED;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(cw,0);ctx.lineTo(cw,ch*0.1);ctx.lineTo(0,ch*0.13);ctx.fill();
@@ -1890,8 +1918,8 @@ function drawSelect(){
       inkSplat(x+w*0.72+sk*0.6,top+hgt*0.2,Math.min(w,hgt)*0.13,i+3,INK);
       drawMini(r.k,i?COLS[1]:COLS[0],x+w*0.5+sk*0.2,top+hgt*0.84,hgt*0.62/100,false);
       ctx.fillStyle=INK;ctx.fillRect(x-2,bot-hgt*0.14,w+sk+4,hgt*0.14);
-      T(r.name,x+w*0.5,bot-hgt*0.055,Math.min(22*u,w/6),CREAM,'center');{const rs=Math.min(13*u,w/9);ctx.font='900 '+rs+'px '+FONT;const rw=ctx.measureText(r.role).width+rs*1.2,rx=x+sk*0.85+w*0.08;ctx.fillStyle=INK;ctx.fillRect(rx,top+hgt*0.05,rw,rs*1.7);T(r.role,rx+rs*0.6,top+hgt*0.05+rs*1.25,rs,CREAM,'left',false);}}
-    else{T('?',x+w*0.5+sk*0.5,top+hgt*0.58,Math.min(w*0.8,hgt*0.3),'#2a2a31','center');}
+      T(r.name,x+w*0.5,bot-hgt*0.055,Math.min(22*u,w/6,w*1.1/r.name.length),CREAM,'center');{const rs=Math.min(13*u,w/9);ctx.font='900 '+rs+'px '+FONT;const rw=ctx.measureText(r.role).width+rs*1.2,rx=x+sk*0.85+w*0.08;ctx.fillStyle=INK;ctx.fillRect(rx,top+hgt*0.05,rw,rs*1.7);T(r.role,rx+rs*0.6,top+hgt*0.05+rs*1.25,rs,CREAM,'left',false);}}
+    else{T('?',x+w*0.5+sk*0.5,top+hgt*0.5,Math.min(w*0.8,hgt*0.3),'#2a2a31','center');T('NEW TWISTER',x+w*0.5+sk*0.3,bot-hgt*0.12,Math.min(15*u,w*1.1/11),'#4a4a52','center');T('COMING',x+w*0.5+sk*0.25,bot-hgt*0.05,Math.min(13*u,w/7),'#3a3a42','center');}
     ctx.restore();
     let ring=null;for(const pq of [1,0]){if(pq===1&&!sel.p2on)continue;if(sel.cur[pq]===i&&!(pq===0&&sel.row===1))ring=pq;}
     poly();ctx.strokeStyle=ring!=null?COLS[ring]:INK;ctx.lineWidth=ring!=null?6:4;ctx.stroke();
@@ -1906,10 +1934,13 @@ function drawSelect(){
     T(sl.t,x+12,py+30,Math.min(20*u,pw/9),sl.c,'left');
     if(sl.k===undefined&&!sl.cpu){if(i===1){const fs=Math.min(15*u,pw/12),c=(t*2|0)%2?CREAM:'#777';T('CONTROLLER',x+pw/2,py+ph*0.5,fs,c,'center');T('PRESS START',x+pw/2,py+ph*0.5+fs*1.4,fs,c,'center');}return;}
     if(sl.k){drawMini(sl.k,sl.c,x+pw/2,py+ph*0.78,ph/170,false);T(kName(sl.k),x+pw/2,py+ph*0.93,Math.min(16*u,pw/11),CREAM,'center');}
-    else T('CHOOSING…',x+pw/2,py+ph*0.55,Math.min(16*u,pw/11),'#777','center');
+    else{const r=ROSTER[sel.cur[i]],fs=Math.min(14*u,pw/13);
+      /* v0.2.28 while you choose, your card says what the fighter under your cursor owns */
+      if(sel.row===0&&r&&OWNS[r.k]){T(r.name,x+pw/2,py+ph*0.36,Math.min(18*u,pw/9,pw*1.2/r.name.length),CREAM,'center');OWNS[r.k].forEach((l,j)=>T(l,x+pw/2,py+ph*0.55+j*fs*1.45,fs,'#9a9aa2','center',false));T('CHOOSING…',x+pw/2,py+ph*0.9,Math.min(12*u,pw/15),'#555','center');}
+      else T('CHOOSING…',x+pw/2,py+ph*0.55,Math.min(16*u,pw/11),'#777','center');}
     if(sl.cpu)T(settings.level.toUpperCase(),x+pw-12,py+30,Math.min(12*u,pw/14),'#888','right',false);});
   // extras along the bottom right
-  const cx=cw*0.68,cy=py,cwd=cw*0.29,items=[['P2',sel.p2on?'ON':'OFF'],['BOTS',String(settings.bots)],['BOT LEVEL',settings.level.toUpperCase()],['LIVES','3'],['TIME','3:00']],rh=Math.min(40*u,ph/5.4);
+  const cx=cw*0.68,cy=py,cwd=cw*0.29,items=[['P2',sel.p2on?'ON':'OFF'],['BOTS',String(settings.bots)],['BOT LEVEL',settings.level.toUpperCase()],['LIVES',String(LIVES)],['TIME',(MATCH_F/3600|0)+':'+String((MATCH_F/60|0)%60).padStart(2,'0')]],rh=Math.min(40*u,ph/5.4);
   ctx.fillStyle='#16161a';ctx.fillRect(cx,cy,cwd,ph);
   items.forEach(([l,v],i)=>{const y=cy+rh*(i+0.95),on=sel.row===1&&sel.cfg===i,lock=i>2;
     if(i<3)hitRect(cx,y-rh*0.7,cwd,rh*0.92,()=>{sel.row=1;sel.cfg=i;},()=>{sel.row=1;sel.cfg=i;selOpt(i,1);});
@@ -1924,7 +1955,7 @@ function drawSelect(){
 function drawSettings(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);ctx.fillStyle=RED;ctx.fillRect(0,0,cw,8);const u=UIS();
   T('SETTINGS',cw*0.06,ch*0.16,Math.min(80*u,cw/12),CREAM,'left');
-  const it=[['SCREEN SHAKE',settings.shake?'ON':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
+  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
   it.forEach(([l,v],i)=>{const y=ch*0.32+i*rh,on=i===setI;hitRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84,()=>{setI=i;},()=>setAct(i,true));if(on){ctx.fillStyle=RED;ctx.fillRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84);}
     T(l,cw*0.06,y,Math.min(30*u,rh*0.5),on?INK:CREAM,'left');if(v)T(v,cw*0.06+Math.min(860*u,cw*0.84),y,Math.min(22*u,rh*0.4),on?INK:'#aaa','right',false);});
   T('↑ ↓ or mouse choose · ← → Space or click change · Esc back',cw*0.06,ch-24,Math.min(13*u,cw/90),'#77777e','left',false);
@@ -1997,10 +2028,12 @@ function drawComic(imp){
     ctx.globalAlpha=1;}
   // damage percentages: cream with a red drop shadow and an ink outline; a combo keeps counting up
   const _pl=[];for(const p of fx.pops){if(fx.slowT>0&&!p.fin)continue;let[x,y]=w2s(p.x,p.y);const h=(p.fin?90:34)*u;for(let it=0;it<4;it++){let mv=false;for(const q of _pl){if(Math.abs(q[0]-x)<(q[2]+(p.fin?200:70)*u)*0.9&&Math.abs(q[1]-y)<(q[3]+h)*0.5){y=q[1]-(q[3]+h)*0.5;mv=true;}}if(!mv)break;}_pl.push([x,y,(p.fin?200:70)*u,h]);p._sx=x;p._sy=y;}
-  for(const p of fx.pops){if(fx.slowT>0&&!p.fin)continue;const x=p._sx,y=p._sy,k=p.l/p.m;
+  /* v0.2.33 one number owns the screen: when a big one is up, smaller ones step back (smaller, dimmer) instead of competing */
+  let _top=0;if(TUNE.pops)for(const p of fx.pops)if(p.l>8&&!(fx.slowT>0&&!p.fin))_top=Math.max(_top,p.fin?999:p.val);
+  for(const p of fx.pops){if(fx.slowT>0&&!p.fin)continue;const x=p._sx,y=p._sy,k=p.l/p.m,back=TUNE.pops&&!p.fin&&_top>=20&&p.val<_top*0.5;
     let fs=(p.fin?96:22+Math.min(58,p.val*1.5))*u*(0.8+0.35*fx.heat)*(p.big&&!p.fin?1.35:1);
-    fs*=1+p.bump*0.07;const j=p.bump>0?(Math.random()-0.5)*p.bump*1.6:0,txt=Math.round(p.val)+'%',hot=p.val>=40||p.fin;
-    ctx.save();ctx.translate(x+j,y+j*0.6);ctx.rotate(p.tilt);ctx.globalAlpha=k<0.25?k/0.25:1;
+    fs*=(1+p.bump*0.07)*(back?0.8:1);const j=p.bump>0?(Math.random()-0.5)*p.bump*1.6:0,txt=Math.round(p.val)+'%',hot=p.val>=40||p.fin;
+    ctx.save();ctx.translate(x+j,y+j*0.6);ctx.rotate(p.tilt);ctx.globalAlpha=(k<0.25?k/0.25:1)*(back?0.55:1);
     ctx.font='italic 900 '+fs+'px '+FONT;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
     const o=fs*0.07;ctx.fillStyle=hot?INK:RED;ctx.fillText(txt,o,o);
     ctx.lineWidth=fs*0.12;ctx.strokeStyle=INK;ctx.strokeText(txt,0,0);ctx.fillStyle=hot?RED:CREAM;ctx.fillText(txt,0,0);
@@ -2041,6 +2074,9 @@ function render(){HIT=[];if(screen==='play')cv.style.cursor='default';
       if(fx.edge>0){const g=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*0.35,cw/2,ch/2,Math.max(cw,ch)*0.75);g.addColorStop(0,'rgba(224,22,43,0)');g.addColorStop(1,'rgba(224,22,43,'+(0.5*fx.edge/14)+')');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);}
       if(fx.flood){ctx.fillStyle=fx.flood.c;ctx.globalAlpha=0.16*fx.H()*fx.flood.t/20;ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1;}
       for(const s of fx.slash){const[x,y]=w2s(s.x,s.y);ctx.strokeStyle=s.c;ctx.globalAlpha=s.l/30;ctx.lineWidth=18*s.l/30;ctx.beginPath();ctx.moveTo(x-200,y+120);ctx.lineTo(x+200,y-120);ctx.stroke();ctx.globalAlpha=1;}
+      /* v0.2.29 readability without cutting the spectacle: the two fighters in a heavy or big hit are redrawn on top of the burst for a beat, rimmed in their own glow, so the explosion frames them instead of hiding them */
+      /* v0.2.34 danger to a human player draws on top: broken, or off the stage over the abyss, their fighter is redrawn above the effects so they never lose themselves in the chaos. Switch TUNE.danger */
+      if(TUNE.hold&&!imp&&fx.hold){worldXf();const DG=fx.dg={};for(const f of S.F){DG[f.slot]=TUNE.danger&&!f.isBot&&(f.broken||(!f.ground&&(f.x<MAIN.x0||f.x>MAIN.x1||f.y>0)))?0.9:0;}for(const f of S.F)if((fx.hold[f.slot]>0||DG[f.slot])&&!f.out&&!f.respawn&&sprOk(f.kind)&&!(f.hide>0))drawSprite(f,false,'hold');screenXf();}
       postFx(imp,live);drawArrows();drawHUD();drawBanner();if(fx.cutin)drawCutin();
     }
     if(screen==='pause')drawPause();else if(screen==='results')drawResults();
@@ -2052,7 +2088,7 @@ function timeScale(){if(fx.slowT<=0)return 1;const k=fx.slowT/fx.slowM;return k>
 function frame(now){acc+=Math.min(250,now-last)*timeScale();if(fx.slowT>0)fx.slowT--;last=now;let n=0;while(acc>=DT&&n<8){tick();acc-=DT;n++;}if(n>=8)acc=0;render();requestAnimationFrame(frame);}
 
 /* ---------- test and network hooks ---------- */
-const FF=window.FF={version:VERSION,B,MOVES,w2s:(x,y)=>w2s(x,y),sprFrame:f=>sprFrame(f),roster:()=>ROSTER,hits:()=>HIT.map(h=>h.poly),menu:()=>({menuI,setI,pauseI,cur:sel.cur[0],pick:sel.pick[0],row:sel.row,cfg:sel.cfg}),fps:60,fx,sfx:SFX,
+const FF=window.FF={version:VERSION,B,MOVES,w2s:(x,y)=>w2s(x,y),dbg:{ctx,cv,drawSprite},sprFrame:f=>sprFrame(f),roster:()=>ROSTER,hits:()=>HIT.map(h=>h.poly),menu:()=>({menuI,setI,pauseI,cur:sel.cur[0],pick:sel.pick[0],row:sel.row,cfg:sel.cfg}),fps:60,fx,sfx:SFX,
   get rules(){return RULES;},get tune(){return TUNE;},get state(){return S;},get sel(){return sel;},get tut(){return tut;},tutSkip(i){if(tut){tut.i=i;tut.ok=0;const n=TUT[i];if(n&&n.enter)n.enter();}},get screen(){return screen;},get settings(){return settings;},
   start(o){return startMatch(o);},
   /* run n frames at full speed. ins = array of input bitmasks per human slot (held the whole time) */

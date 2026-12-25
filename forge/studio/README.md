@@ -5,6 +5,8 @@ How Lucid makes games, learned from the games themselves. Every Lucid game proje
 | File | What it holds |
 |---|---|
 | `TRANSFER.md` | Cross-game transfer of knowledge: principles, practices and pitfalls each game learned, with reasoning, plus per-game translation notes. One store; each game reads it through its readiness pack (its window). |
+| `WORLD-AND-CAST-FROM-THE-OS.md` | Lessons on building a world and a cast from the A·M·W OS (brand worlds, visual codes, references, light as the house theme), put in game terms. |
+| `MEME-COMMERCE.md` | What Ashah means by "meme commerce", in his words, with our reading and a game application kept apart. |
 | `new-game/READINESS-TEMPLATE.md` | The window every game builds on day one: its readiness pack, read first by every build run. |
 | `ESSENCE.md` | How to find the essence of a character, place or system: his definition and tests, how a line should read, and a draft method for dissecting a fighter. |
 | `COHESIVE-SET.md` | How to make a cast or a set of places feel like one set: what Scape did with its dungeons, havens and party, what he turned down, the recipe and the set tests. |
