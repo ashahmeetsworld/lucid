@@ -148,3 +148,8 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Give each character a gift that grows as you use it and leaves them more open as it grows. Mashing then plays the character, and the opponent, not a rule, is what punishes it.
 - Make the top-level skill the opposite of the gift: the one who never stops learns to stop. The player acts out the character's change with their hands, and nothing has to be written on screen.
 - Before drawing new moves, write each character's button rhythm as a strip of presses and waits. If two strips match, those two characters will feel the same whatever the animation does.
+
+## 25 Dec 2026 · Scape · Line the whole family up before judging one monster (draft, from one round)
+- Put every enemy in the game on one sheet at one size beside the hero. Odd ones out show at once, and so does the thread that ties the good ones together (ours: a dark body with light inside it).
+- Test each enemy in its own room, not on a plain sheet. Our orange heat monsters looked great alone and vanished on orange sand.
+- When you brief a reviewer, mark which rules are the owner's and which are yours. Ours scored against a rule the maker had only guessed.

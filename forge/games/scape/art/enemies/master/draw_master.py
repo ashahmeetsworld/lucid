@@ -2,7 +2,7 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 A='/mnt/project-files/scape/art/'; V=A+'enemies/d2-d3-v0.2/'; OUT=A+'enemies/master/'
-LUCID=sys.argv[1] if len(sys.argv)>1 else '/home/claude/lucid'
+LUCID=sys.argv[1] if len(sys.argv)>1 else '/home/claude/lucid'; E=LUCID+'/forge/games/scape/art/enemies/'; T2=LUCID+'/forge/games/scape/dungeon/act2/art/'; R1=E+'deities-r1/'
 S=4; BLACK=(5,5,9,255); EDGE=(27,25,48,255); EYE=(242,244,255,255)
 def L(p): return Image.open(p).convert('RGBA')
 def up(im,s=S): return im.resize((im.width*s,im.height*s),Image.NEAREST)
@@ -86,6 +86,17 @@ D3=[('grinning',[v2('d3-grinning',f) for f in ('idle0','idle1','tell')],'7.5+','
  ('mini-boss 2 B: the censer',r(B5,'censer','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 2 of 3',MAYBE),
  ('mini-boss 2 C: the font',r(B5,'font','idle0','tell','clean0'),'KEPT, MAY SWAP','round 5, idea 3 of 3',MAYBE),
  ('skeleton king (boss)',[v2('d3-skeleton-king',f) for f in ('idle0','idle1','tell','fade')],'7.5+','"pretty good"',KEEP)]
+# v0.9 (25 Dec): dungeons 4 to 8 join the sheet. 4 to 6 = the drafts already in the private Act 2 page; 7 and 8 = three new directions each, nothing approved
+def a2(d,n): return [L(T2+f'{d}/{n}-{f}.png') for f in ('idle0','idle1','tell')]
+def d1(k,n): return [L(R1+f'{k}/{n}-{f}.png') for f in ('idle0','idle1','tell')]
+D4BG=(44,31,70,255); D5BG=(50,49,64,255); D6BG=(29,32,50,255); D7BG=(34,28,58,255); D8BG=(62,28,52,255)
+LOVE='25 Dec: "i love the monster designs"'
+D4=[('lurk',a2('taste','lurk'),'YOU LOVED',LOVE,KEEP),('long lurk',a2('taste','longlurk'),'YOU LOVED',LOVE,KEEP),('flicker',a2('taste','flicker'),'YOU LOVED',LOVE,KEEP),('barker',a2('taste','barker'),'YOU LOVED',LOVE,KEEP),('barker, roller door',a2('taste','barkerdoor'),'OTHER OPTION','mouth or roller door: your call',MAYBE),('lantern',a2('taste','lantern'),'YOU LOVED',LOVE,KEEP),('the dealer (not an enemy)',a2('taste','dealer'),'YOU LOVED',LOVE,KEEP)]
+D5=[(n,a2('touch',f),'DRAFT','not judged by you yet',NEWC) for n,f in (('pall','pall'),('effigy','effigy'),('half, left','halfL'),('half, right','halfR'),('hand moth','handmoth'))]
+D6=[(n,a2('thinking',f),'DRAFT','not judged by you yet',NEWC) for n,f in (('murmur','murmur'),('tangle','tangle'))]
+def dd(k,rows): return [(f'{x[0].upper()}: {n}',d1(k,x),'NEW, NOT APPROVED',note,NEWC) for x,n,note in rows]
+D7=dd('ego',[('a-pair','the pair','drawn in stars'),('a-archer','the archer','drawn in stars'),('a-judge','the judge','drawn in stars'),('b-halfface','half a face','statues'),('b-champion','the champion','statues'),('b-judge','the judge','statues'),('c-handglass','the hand glass','mirrors'),('c-leaner','the leaner','mirrors'),('c-judge','the judge','mirrors')])
+D8=dd('memory',[('a-sunsit','the sitting sun','sleepers'),('a-stack','the jars','sleepers'),('a-dreamer','the dreamer','sleepers'),('b-moss','a small one','the heat'),('b-mourner','a mourner','the heat'),('b-column','all of them','the heat'),('c-step','the little door','doorways'),('c-washing','the washing line','doorways'),('c-wayhome','the way home','doorways')])
 REJECTED=[
  'skulker, lurker, swarm, brute, great shadow (v0.2): blob + dot eyes = "South Park" cardboard cut-outs. Need n20 gesture: ragged limbs, stretched pose.',
  'lure, pairs (v0.2 D2), helmeted, cup (v0.2 D3): not commented = below 7.5.',
@@ -109,6 +120,7 @@ def section(title,items,bg,W=2600):
 c=section('D1  SIGHT  spirit wood (already in the game)',D1,D1BG)
 a=section('D2  HEARING  shadows (truly black) + skull-flames',D2,D2BG)
 b=section('D3  SMELL  mutated spirits + skeleton king',D3,D3BG)
+act23=[section('D4  TASTE  the city\'s underside',D4,D4BG),section('D5  TOUCH  the crypt',D5,D5BG),section('D6  THINKING  simple first idea',D6,D6BG),section('D7  EGO  three directions, A B C',D7,D7BG),section('D8  MEMORY  three directions, A B C',D8,D8BG)]
 REJ=[(v2('d2-skulker','idle0'),'cut-out'),(v2('d2-lurker','idle0'),'cut-out'),(v2('d2-swarm','idle0'),'cut-out'),(v2('d2-brute','idle0'),'cut-out'),(v2('d2-great-shadow','idle0'),'cut-out'),
  (v2('d2-lure','idle0'),'<7.5'),(v2('d2-pairs','idle0'),'<7.5'),(v3:=v2('d3-helmeted','idle0'),'<7.5'),(v2('d3-cup','idle0'),'<7.5'),
  (L(A+'style-test-r1/skull-flame-idle0.png'),'worse'),(L(A+'style-test-r2/skull-flame-idle0.png'),'worse'),(L(A+'style-test-r2/shadow-idle0.png'),'not black'),(L(A+'style-test-r3/shadow-idle0.png'),'not black'),
@@ -125,11 +137,11 @@ for ri,r in enumerate(rows):
     for im,tg,x in r:
         rej.paste(im,(x,y0+rh-60-im.height),im); dr.line((x,y0,x+im.width,y0+rh-60),fill=(220,60,60),width=2); dr.text((x,y0+rh-50),tg,font=F(14),fill=(235,200,200))
 head=Image.new('RGBA',(a.width,96),(16,16,26,255)); d=ImageDraw.Draw(head)
-d.text((12,10),'SCAPE  MONSTER MASTER SHEET  v0.8   your picks, with the round 5 options kept',font=F(28),fill=(253,233,184))
+d.text((12,10),'SCAPE  MONSTER MASTER SHEET  v0.9   all three acts so far (dungeon 9 not drawn yet)',font=F(28),fill=(253,233,184))
 d.text((12,52),'All at 4x beside the boy + Ranger (full colour). Green = you commented 7.5+. Blue = your pick, corrected to your note. Yellow = needs work. Pink = unsure, not picked, or kept as an option. Orange = new, not approved by you yet. D1 = the real in-game sprites.',font=F2(16),fill=(200,200,215))
-out=Image.new('RGBA',(a.width,head.height+c.height+a.height+b.height+rej.height),(16,16,26,255)); y=0
-for part in (head,c,a,b,rej): out.paste(part,(0,y)); y+=part.height
-out.save(OUT+'monster-master-v0.8.png'); RANGER.save(OUT+'ranger-full-colour-native.png'); BOY.save(OUT+'boy-native.png')
+out=Image.new('RGBA',(a.width,head.height+c.height+a.height+b.height+sum(q.height for q in act23)+rej.height),(16,16,26,255)); y=0
+for part in (head,c,a,b,*act23,rej): out.paste(part,(0,y)); y+=part.height
+out.save(OUT+'monster-master-v0.9.png'); RANGER.save(OUT+'ranger-full-colour-native.png'); BOY.save(OUT+'boy-native.png')
 for n,fr in (('shadow-grunt',('idle0','idle1','tell')),): [r3(f).save(OUT+f'd2-{n}-{f}.png') for f in fr]
 for f in ('idle0','idle1','tell'): r1(f).save(OUT+f'd2-spindly-shadow-{f}.png')
 print(out.size, RANGER.size, BOY.size)

@@ -5,6 +5,12 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 25 Dec 2026, 11:30pm AEDT · Scape · Ego and Memory monster mock-ups, all three acts lined up (drawing only, nothing in the game changed)
+- Three directions each for dungeon 7 and dungeon 8, in the game's own view and pixel style, plus one line-up of the family. NOT APPROVED: Ashah hasn't picked.
+- Monster master sheet is now v0.9 and covers dungeons 1 to 8.
+- Ashah wants the smell set rethought; no redesign started.
+- Source: games/scape/art/enemies/deities-r1/ (decisions in ../SOURCE.md v1.4).
+
 ## 2026-12-06 15:45 AEDT · Scape · Lucid Studio Book v0.2 started
 
 Done:
