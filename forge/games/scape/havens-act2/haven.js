@@ -29,7 +29,7 @@ const lightAt = (x, y) => { const i = at(S.light, x / 8, y / 8); return i < 0 ? 
 // ---- people, lit by whatever they stand in
 const LIT = new Map();
 function cell(im, sx, sy, w, h, L, flip) {
-  const q = L.map(v => Math.round(clamp(v * (P.lift || 1.12) + (P.floor ?? .16), 0, 1.35) * 9)), key = im.src.length + ',' + sx + ',' + sy + ',' + q + (flip ? 'f' : ''); let c = LIT.get(key); if (c) return c;
+  const q = L.map(v => Math.round(clamp(v * (P.lift || 1.12) + (P.floor ?? .16), 0, 1.35) * 9)), key = im.src.length + ',' + sx + ',' + sy + ',' + h + ',' + q + (flip ? 'f' : ''); let c = LIT.get(key); if (c) return c;
   c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); if (flip) { x.translate(w, 0); x.scale(-1, 1); } x.drawImage(im, sx, sy, w, h, 0, 0, w, h); x.setTransform(1, 0, 0, 1, 0, 0);
   x.globalCompositeOperation = 'multiply'; x.fillStyle = `rgb(${q.map(v => Math.min(255, v / 9 * 255 | 0))})`; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-in'; if (flip) { x.translate(w, 0); x.scale(-1, 1); } x.drawImage(im, sx, sy, w, h, 0, 0, w, h);
   if (LIT.size > 900) LIT.clear(); LIT.set(key, c); return c; }
@@ -41,7 +41,7 @@ function folkDraw(f) { const im = IMG[S.id + '-folk']; if (!im) return; let c, f
   if (f.mv) { const s = Math.floor(f.t * 6) % 4, st = [1, 0, 2, 0][s]; d = f.h; c = d === 'back' ? ['back', 'back_a', 'back_b'][st] : d === 'front' ? ['front', 'front_step', 'front'][st] : ['side', 'side_a', 'side_b'][st]; }
   else c = {left: 'side', right: 'side', behind: 'front'}[d] || d;
   if (d === 'right') flip = true; const col = Math.max(0, COL.indexOf(c)), bob = !f.mv && Math.floor(f.t * .9 + f.i) % 3 === 0 && !/sit/.test(c) ? 0 : 0, y = f.y + (f.dy || 0);
-  if (!f.dy) shade(f.x, f.y); figure(cell(im, col * 24, f.r * 34, 24, 34, lightAt(f.x, f.y), flip), f.x, y + bob, flip ? 12 : 11, 33);
+  if (!f.dy) shade(f.x, f.y); figure(cell(im, col * 24, f.r * 34, 24, 34 - (f.cut || 0), lightAt(f.x, f.y), flip), f.x, y + bob, flip ? 12 : 11, 33);
   if (f.u) { const u = umb(f.u), ux = Math.round(f.x) - 15 + (d === 'left' ? -1 : d === 'right' ? 1 : 0), uy = Math.round(y) - 45 + (f.mv && Math.floor(f.t * 6) % 2 ? 1 : 0); g.fillStyle = '#2a2444'; if (d === 'back') { g.fillRect(ux + 15, uy + 12, 1, 12); } g.drawImage(cell(u, 0, 0, 32, 20, lightAt(f.x, f.y).map(v => v + .12)), ux, uy); } }
 const UMB = {}; function umb(c) { if (UMB[c]) return UMB[c]; const k = document.createElement('canvas'); k.width = 32; k.height = 20; const q = k.getContext('2d'); q.drawImage(IMG.umbrella, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = c; q.fillRect(0, 0, 32, 20); q.globalCompositeOperation = 'destination-in'; q.drawImage(IMG.umbrella, 0, 0); k.src = c; UMB[c] = k; return k; }
 
@@ -94,7 +94,7 @@ function bub(o, cx, cy) { const d = devicePixelRatio || 1; if (!o) { if (bubWas)
 let sayT = 0; function say(t, s = 3) { sayEl.textContent = t; sayEl.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => sayEl.classList.remove('on'), s * 1000); }
 const go = (id, a, then) => { if (!going) going = [id, a, then]; };
 const api = {g, hero, party, IMG, glow, say, go, rnd, clamp, free, shade, lightAt, figure, cell, get P() { return P; }, get S() { return S; }, get W() { return W; }, get H() { return H; }, get anim() { return anim; }, get mode() { return mode; }, get fade() { return fade; }, pan(from, to, d, e = 1, hold = 1) { look = {from, to, d, t: 0, e, hold}; }, wide(c, z, h, d) { z = Math.min(z, P.w * K / Math.ceil(innerWidth * (devicePixelRatio || 1)), P.h * K / Math.ceil(innerHeight * (devicePixelRatio || 1))); look = {wide: Math.max(1, z), c, h, d, t: 0, e: 1, hold: 1}; }, get look() { return look; }, home: () => { const l = look; look = null; const c = camT(); look = l; return c; }, sound: (...a) => window.HAVEN_SND?.(...a)};
-function press() { if (!near || going) return; if (near.act) return near.act(api); if (near.to === 'back') { const b = back; back = null; return go(b[0], b[1]); } back = [S.id, [hero.x, hero.y + 4, 0]]; go(near.to); }
+function press() { if (!near || going) return; if (near.act) return near.act(api); if (near.to === 'back') { const b = back; back = null; return go(b[0], b[1]); } if (near.at) return go(near.to, near.at); back = [S.id, [hero.x, hero.y + 4, 0]]; go(near.to); }
 function jump(n) { const id = {3: 'city', 4: 'heart', 5: 'throat'}[n]; if (id && D.places[id]) { back = null; look = null; go(id); } }
 addEventListener('keydown', e => { const m = MAP[e.code]; if (m) { keys[m] = true; if (look && look.wide) { if (look.t > .4 && look.t < look.h) { look.d = look.t + 1.6; look.h = look.t; } } else if (look && look.hold && look.t > .4) look.d = Math.min(look.d, look.t + .5); e.preventDefault(); } if (e.repeat) return; window.HAVEN_WAKE?.(); if (e.code === 'Enter' || e.code === 'KeyE' || e.code === 'Space') { press(); e.preventDefault(); } if (/^Digit[345]$/.test(e.code)) jump(+e.code[5]); if (e.code === 'Escape' && parent !== window) parent.postMessage('scape-haven-out', '*'); });
 addEventListener('keyup', e => { const m = MAP[e.code]; if (m) keys[m] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
