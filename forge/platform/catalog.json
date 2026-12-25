@@ -1272,6 +1272,13 @@
           "size": 1224916,
           "sha256": "dc1fdc4a2261675ebb1e393360c84d9aacd2e37199c97802b6fff34d67e7c473",
           "notes": "Drafts off by default: last-moment block steals frenzy; held breath on the big moments"
+        },
+        {
+          "version": "0.2.46",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.46/index.html",
+          "size": 1772056,
+          "sha256": "a8ab53b948072efc8947a21fe820a895dcd380c90acc3341ae673868e7353ca7",
+          "notes": "Fault Line is the main menu"
         }
       ]
     }
