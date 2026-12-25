@@ -2,6 +2,10 @@
 
 **LASTING TREASURES (Ashah, A·M·W OS, 25 Dec 2026, project-wide; full text in the shared store on forge, use beside the cult classic standard):** nothing that is only good enough; elegance and essence; nothing we do not need to be doing; nothing missed that we should be. Tonight: a change that does not earn its place does not ship.
 
+**THE VIEW DOWN FROM THE CLIFF, ep 9 (Ashah, playing it, 25 Dec 2026 4:58pm AEDT): potential 9 / finish 7. "that's dope it captures the height".** Reviewer's last score for ep 9 as a whole: 7.5 / 9 (v0.70, beside Ashah's pictures; this view was not scored on its own). So potential matched, finish was read half a point high.
+- What cost the finish (our read, not Ashah's words): Ashah's first message was "What's this thing happening on the left?" A flat, chequered mist bank slid across the drop (fixed in v0.99.19), so the first second read as a glitch, not a view.
+- What would lift it, after the lag is solved: cliff steps that step down in size and lose contrast with depth; the haze thickening smoothly towards the river; a cloud shadow or bird crossing below for scale. Keep the drop, cliffs and valley as they are.
+
 **SCENIC (Ashah, 25 Dec 10:33am): the whole point of the film references is ONE thing: key moments feel truly SCENIC, picturesque, a still worth framing, not just a good-looking map. Mood + ambience + picturesque quality. Check every key moment: "would this be a still you would frame?"**
 
 **CALIBRATION v4 (board 3, raw v0.70, Ashah 25 Dec 4:26-4:52am; notes in calibration/his-comments-v0.70-raw.txt):**

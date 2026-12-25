@@ -63,6 +63,22 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - "Removed" means searched for by what makes the thing appear, not by its name: the night enemies had two makers, and only reading the code that spawns them found both.
 - When testing a build on a fake clock, let the clock still move inside a frame. Work that is cut off after a few milliseconds never stops if time stands still, and every frame looks fifty times too slow.
 - Check a pixel font's digits side by side before a number carries meaning. In ours 2, 5 and 8 look alike, so the episode number is drawn by hand.
+- Test speed where the player really plays, not only the game file on its own (Scape, 25 Dec 2026). Our launcher's page kept its videos and banner running under the open game, and no test of the build could show it. Fatal Frenzy runs in the same launcher and has the same cost; Scape's build switches the page off itself (scape/demo/lag-src/catquiet.js).
+- A picture that always comes out the same should be stored in the build, not painted on first sight. Compare it with the painted one pixel for pixel, and keep the painter as the fallback.
+- Hunt freezes by the worst frame, never the average (Scape, 25 Dec 2026). Averages said 60 while a companion's path search froze the game for 0.4 s. Walk about from every save point, and have the profiler name the function behind each slow frame (scape/demo/lag-src/perf-spikes.js).
+- No canvas `filter` on the main picture, and never copy the main picture onto itself every frame. Each one costs a full-screen layer per draw. Work the colour out, or bake the sprite.
+- In any check that runs per person or object, test the position first and the story question last.
+- Before blaming the newest build for lag, time the same walk in old builds. One of Scape's worst was there 50 versions earlier.
+- Give the player's own PC a way to report slow moments. A test machine without a graphics card can't stand in for it (scape/demo/lag-src/lagrec.js: F9 shows and copies the list; nothing leaves the PC).
 
 ## Per-game translation notes
 - Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud). Window: games/fatal-frenzy/build/READINESS.md (24 Dec). Its reply on these notes: games/fatal-frenzy/build/TRANSFER-RESPONSE.md.
+
+## Performance lessons (Scape lag hunt, 25 Dec 2026), for every game
+- Never do big per-pixel work on the frame it's needed. Slice it into ~3 ms pieces (a generator copy of the same function keeps pixels identical) AND keep a deadline fallback that finishes one piece just before it's on screen; slicing alone only moved the spike.
+- Attribute each long frame, don't guess from totals: align the profiler to frame times with a named busy-loop at a known performance.now(). Tools: forge/games/scape/build/perf-tools/.
+- Check what wipes a cache before warming it (story-state changes wiped our pre-painted ground).
+- Canvas readbacks (getImageData, drawing the canvas onto itself) and canvas filters on the main picture stall the whole frame, worse on a real GPU.
+- Measure every scene type, day and night, from the way the player arrives; "no spikes in havens" was wrong because we only probed the outlands.
+- Shared log per game: thought vs real cause, before/after, next (Scape: games/scape/build/PERF-LOG.md).
+- A speech box placed beside its speaker goes off screen the moment the camera looks elsewhere, and the game then waits for a key nobody can see. Clamp every "waiting for the player" sign to the visible picture, and test each scene arriving from the far edge of its trigger, not its middle (Scape v0.99.20).

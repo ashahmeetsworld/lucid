@@ -29,23 +29,43 @@ Per round: what we thought, what it really was, before/after, what changes next 
 4. LAG FIX 4 (v0.99.9). Thought: the valley at night has too many lights. Real: ctx.filter on the main picture gives EVERY small rectangle its own full-screen layer, about 25 a frame in eps 5, 7 and 8. Ep 8 by the fire 28 -> 60 fps, ep 5 12 -> 33. The same walks in old builds show it was there in v0.49, long before anybody complained.
 5. LAG FIX K (v0.99.15). Thought: Kindlewick is slow because of its lamps. Real: the freezes were the companion looking for a way round. Each step asked all 186 people a story question ("are you here?") before looking at where they stood, tens of thousands of times in a frame: up to 0.4 s, 26 frames out of 420 in ep 16. Putting the position test first gives the same answer for almost nothing. The search is also spread over frames. Nine smaller ones went with it (see weldK.py).
 6. LAG FIX F (weldF.py). Thought: walking up to the haven was the ground slices. Real: seamFeatherBuild painted every piece round the window at once, 1 to 2.4 s. Its result never changes, so it is stored.
+9. FINAL WALK (perf-final-walk.js, on 0.99.15 + F + recorder). All 65 jumps through the real loop, one at a time, no errors. Three frames over 50 ms: ep 1 at dusk 150 ms once, ep 20 "A borrowed name" 67 ms twice. Both are the first frame after a load (init53, then join51's getImageData). Lowest averages here: Outlander Law 36 fps, ep 16 and ep 18 about 41. In Outlander Law and ep 16 the colour grade alone is 12 ms of the 24 to 32, because this box has no graphics card.
+10. LAG FIX G (weldG.py). A guess, not a measured freeze: some graphics drivers finish building a shader on its first real draw, so the dream look's shaders are now drawn once at the title. Same picture to the pixel. Judge it by the F9 list.
+11. LAG FIX H (weldH.py). Thought: the final walk was clean, so the freezes were gone. Real: its legs were one second long. The recorder caught two freezes six seconds into a walk in ep 16. New test, perf-sweep.js: puts the player on every screen of the whole map with the ground stubbed out, 46 story stages, some at night and some at midday. Found: ep 16's rain pools worked out dot by dot (177 ms -> 2.5), Kindlewick's stored ground unpacking on first sight (about 200 ms -> 3; now unpacked while loading). Both identical dot for dot.
+Left, each about 45 ms once on its own: Kindlewick's house sprites built several at a time (only when a whole screen appears at once), the great animal in the grass by the mine (ART43 paint). openMine40 is about 0.5 s but sits behind a black screen.
 Checked and fine: 11 dungeon rooms (60 fps on this box), outdoor fights (4 to 11 ms a frame), 25 minutes of play squeezed together (heap 26 -> 28 MB, no slower), saving, and the main loop, which does stop behind a dungeon.
+
+## Rounds by the ranch thread, 25 Dec afternoon (launch, loading, saving, Catalyst)
+7. CATALYST QUIET (v0.99.9, lag-src/catquiet.js). Thought: Catalyst only shows the game. Real: its library page kept running under it: videos looping, the banner swapping to a new video every 7 s, a redraw on every cloud save. About 6% more page work here; the cost on a graphics card is not measured. The page is now hidden while a game is open and comes back on close. This lives in Scape's build; Catalyst itself should do it for every game.
+8. LAG FIX 5 and 6 (v0.99.10, v0.99.15). Kindlewick's and the harbour's ground were painted pixel by pixel on first sight. Kindlewick's first freeze 5.4 -> 2 s (the rest was open ground, since sliced); harbour 1.4 s -> under 1 ms. Stored as lossless pictures, compared pixel for pixel. If the streets, walls or boats change, take them again with lag-src/kwground/grab.js or grab2.js.
+Checked and NOT causes: saving (0.1 ms), unpacking songs (2 to 7 ms), unpacking the dungeons (behind a black screen).
+Test Catalyst's own cost with lag-src/catalyst-copy (its real page code, a made-up account, nothing sent anywhere): testing the build file alone never shows it.
+
+9. LAG FIX 7 (v0.99.19). First moment after a load: iw31Fix runs behind the title (same land from all 65 starts; WL_CG hashed), init53's light copies are painted there a piece at a time (69 -> 5 ms). About 310 -> 60 ms on the first frame outdoors.
+10. LAG FIX 8 (v0.99.21). post26Fix waited for the first sight of the open map, so a save that loads indoors or in a haven froze mid-walk (164 ms frame in the ep 4 square). Now 12 ticks after the load, in the dark. Same people moved to the same spots on a New Game.
+Launch: the title is up about 1.1 s after the file is there (this box). Catalyst keeps a build in the browser by version and Play always fetches the newest first. A NEW build is a full 42 MB download; gzip would make it 29 MB. That is Catalyst's side.
 
 ## Rules added by rounds 4 to 6
 - ctx.filter on the main picture is banned. Work the colour out instead, or bake the sprite.
 - In any test that runs per person or per object, put the cheap position check first and the story question last.
 - Never loop over WL_OBJ (30,753 things) per frame. Use WL_BUCK, or a kept list.
 - "First time you see X" work is a freeze waiting to happen. If the answer never changes, store it; if it does, slice it.
+- Short walks hide freezes too. Sweep every screen of the map (perf-sweep.js) before calling a build clean.
 - Averages hide freezes. perf-spikes.js walks from each jump and names the function behind every slow frame. It found in 20 minutes what the averages had missed all day.
 - Time the same walk in old builds before blaming the newest one.
 
 ## Tools (demo/lag-src)
-perf-spikes.js (who froze), perf-census.js (cost per frame per jump), perf-same-picture.js + .py (did it change the look), lagrec.js (F9 list of slow moments on the real PC).
+perf-sweep.js (every screen of the map, who froze), perf-spikes.js (who froze), perf-census.js (cost per frame per jump), perf-same-picture.js + .py (did it change the look), lagrec.js (F9 list of slow moments on the real PC).
 
 ## Shared list of causes (owner)
 - [live v0.99.8] haven edge screen copies (root cause) · [live v0.99.9] filters on the main picture (root cause)
 - [live v0.99.11] ground painted in whole pieces (Act 1) · [live v0.99.12] characters lit every frame at night (valley) · Kindlewick ground (ranch)
 - [live v0.99.15] companion search, crowd checks, Kindlewick lists (root cause) · harbour ground (ranch)
-- [tested, to ship] window edges painted on first look (root cause)
-- [open] dream and bad-land colour grade copies the picture to a second graphics surface every frame (ScapeGrade.apply): heavy here without a graphics card, should be cheap with one. Ask the F9 list first.
-- [open] entering the cliffs clears every lit ground piece at once (step39, WL_CC.clear)
+- [live v0.99.16] window edges painted on first look (root cause)
+- [open, low] dream and bad-land colour grade (ScapeGrade.apply): 12 ms here without a graphics card, should be cheap with one. Ask the F9 list first. LAG FIX G to ship.
+- [closed] entering the cliffs clears the lit ground: happens on a story change, not on foot; measured, worst frame 9 ms against a usual 8.
+- [live v0.99.19, rest v0.99.21] first frame after loading a save: init53, iw31Fix, post26Fix (ranch). join51 checked: already in small slices, 12 ms at most.
+- [to ship, v0.99.18] F9 recorder, faster ground painting 2c (Act 1)
+4. v0.99.13 Continue hold (lag thread). Thought: prepare the save's ground on the title. Real: loading the save's story state (TURN38, C53, step39) wipes those pieces, so title prep was wasted in the valley. Fix: dark DOM hold up to 3 s after Continue while missing pieces paint at 45 ms/frame, then fade in. Worst 1717 -> 933 ms (rest = non-ground load work, hidden). Lesson: check what invalidates a cache before warming it.
+5. 2c palette (lag thread). v17Pal = 36% of painting: nine lookups + ~20 small arrays per pixel. Same maths, no throwaway arrays, single-biome fast path (9 equal ints / 9 is exact). Painting ~30% faster; pixel-identical vs old palette on 6 pieces.
+6. Haven edges (lag thread). The pass's single spikes (ep 1 haven 267-417, ep 4 383, ep 16 267 ms) were seamDraw: inside a haven the open map round its edge is drawn, and my pre-paint only ran when scene==='wild'. Fix: world pos = hero + SEAM[scene]. All three gone. Lesson: attribute each long frame (marker-calibrated profiler, /tmp/g/spikeprof.js idea: run a named busy-loop at a known performance.now() to align profile and frame clocks), don't guess from totals.

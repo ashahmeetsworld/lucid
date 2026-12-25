@@ -784,3 +784,12 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Checked: dam fight to taking the lamp in the morning, on the same module before two small save fixes; those fixes (reload mid-walk, reload after hanging, straight to the door) checked on their own; 65 jump starts; four saves. NOT checked: leaving by the north gate after taking the lamp, on this build.
 - OPEN for Ashah: 19 Dec lock had the lamp not hung once Grandma's gone, so D8 is the let-go moment; hanging it this night softens that.
 - STILL PARKED: ks5.js (day 1 supper).
+
+## 25 Dec 2026, 4:53pm AEDT · v0.99.16 LIVE: nine lag builds in an afternoon
+- Ashah: lag is "the biggest thing ruining the experience right now so I want you to be serious about eliminating it"; everything else waits until it's solved.
+- Live today, v0.99.8 to v0.99.16: lit streets by the first haven, the valley at night, Kindlewick's and the harbour's ground, open country, Continue, companions in eps 13, 15 and 16, walking up to the ranch and first haven. Causes, numbers and owners: `games/scape/build/PERF-LOG.md`.
+- Checked on each one this thread put live: New Game, four older saves, 65 jump points. v0.99.12 and v0.99.14 reached Catalyst before this check; the builds after them passed it.
+- For the A·M·W OS (Catalyst): its library page keeps running behind an open game (videos, a banner swap every 7 seconds, redraws on cloud saves). Scape's build now hides it while playing. The proper fix belongs in Catalyst, for every game.
+- PARKED until lag is solved: glints all game + rooster and dodge lessons (`demo/v0.83-src/ks9.js`, tested on v0.99.7); ks5.js (day 1 supper).
+
+- For the A·M·W OS (Catalyst), 25 Dec 5:20pm AEDT: every new Scape build is a full 42 MB download, because the game is one file. If the chunk route doesn't already gzip its answers (not checked, it needs a sign-in), doing so would cut that to about 29 MB with no change to the game.
