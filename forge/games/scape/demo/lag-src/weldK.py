@@ -60,15 +60,16 @@ function* join5() { const H_ = img.haven,""")
 rep("D = wlGrade(G_(H_.bg.day)[2], 'night', true).data; for (let y = 0; y < 600; y++) for (let x", "D = yield* grade5(G_(H_.bg.day)[2]); for (let y = 0; y < 600; y++, y % 6 || (yield)) for (let x")
 rep("D = wlGrade(G_(H_.atlas.day)[2], 'night', true).data, w = c.width; for (const [ax, ay, W_, H2, ox, oy] of HV.occl) for (let y = 0; y < H2; y++) for (let x", "D = yield* grade5(G_(H_.atlas.day)[2]), w = c.width; for (const [ax, ay, W_, H2, ox, oy] of HV.occl) for (let y = 0; y < H2; y++, y % 12 || (yield)) for (let x")
 
-# 9. A companion cut off from the boy looked back over all ninety of his footsteps at once, four times a second. Now ten a frame.
+# 9. A companion cut off from the boy looked back over all ninety of his footsteps at once, four times a second. Now a millisecond or two a frame.
 rep("""function fol28Via(o, tx, ty) {
   for (let i = trail14.length - 1; i >= 0; i--) {""", """function fol28Via(o, tx, ty) {   // LAG FIX K: undefined = still looking, carry on next frame
-  let n = 0; if (o.vi5 == null || o.vi5 >= trail14.length || o.vs5 !== scene) { o.vi5 = trail14.length - 1; o.vs5 = scene; }
-  for (let i = o.vi5; i >= 0; i--) { if (++n > 10) { o.vi5 = i; return undefined; }""")
+  const t5 = performance.now(); let n = 0; if (o.vi5 == null || o.vi5 >= trail14.length || o.vs5 !== scene) { o.vi5 = trail14.length - 1; o.vs5 = scene; }
+  for (let i = o.vi5; i >= 0; i--) { if (n++ && performance.now() - t5 > 1.5) { o.vi5 = i; return undefined; }""")
 rep("""    if (Math.hypot(x - o.x, y - o.y) > 5 && f14clear(o.x, o.y, x, y)) return [x, y, i]; }
   return null; }""", """    if (Math.hypot(x - o.x, y - o.y) > 5 && f14clear(o.x, o.y, x, y)) { o.vi5 = null; return [x, y, i]; } }
   o.vi5 = null; return null; }""")
-rep("m.via = leads || f14clear(o.x, o.y, tx, ty) ? null : fol28Via(o, tx, ty);", "const v5 = leads || f14clear(o.x, o.y, tx, ty) ? null : fol28Via(o, tx, ty); if (v5 === undefined) m.t = 0; else m.via = v5;")
+rep("if (m.t <= 0) { m.t = .25; m.via = leads || f14clear(o.x, o.y, tx, ty) ? null : fol28Via(o, tx, ty);",
+    "if (o.vi5 != null) { const v5 = fol28Via(o, tx, ty); if (v5 !== undefined) { m.via = v5; m.t = .25; } } else if (m.t <= 0) { m.t = .25; const v5 = leads || f14clear(o.x, o.y, tx, ty) ? null : fol28Via(o, tx, ty); if (v5 !== undefined) m.via = v5;")
 rep("""  for (let i = trail14.length - 1; i >= 0; i--) { const [cx, cy] = trail14[i]; if (Math.hypot(cx - o.x, cy - o.y) < 160 && f14clear(o.x, o.y, cx, cy)) {
     const ex""", """  if (o.cb5 && Math.abs(anim - o.cb5[2]) < .12 && o.cb5[3] === scene) { const ex = o.cb5[0] - o.x, ey = o.cb5[1] - o.y, e = Math.hypot(ex, ey); if (e > 3) return [ex / e, ey / e]; }   // the footstep he's already heading for
   for (let i = trail14.length - 1; i >= 0; i--) { const [cx, cy] = trail14[i]; if (Math.hypot(cx - o.x, cy - o.y) < 160 && f14clear(o.x, o.y, cx, cy)) { o.cb5 = [cx, cy, anim, scene];
