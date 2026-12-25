@@ -725,6 +725,13 @@
           "size": 42182497,
           "sha256": "a37aeef6206169fb1017cccd80d012caa76cda2462778907ef9ed9a48a3271b8",
           "notes": "Act 1 demo v0.99.19: Smoother first moments after loading and in the havens; cliff mist fixed"
+        },
+        {
+          "version": "0.99.20",
+          "path": "forge/platform/builds/scape/0.99.20/index.html",
+          "size": 42184063,
+          "sha256": "1367919b9cab1e96344ca536d44203de35eb254924373c213a25e5ee95140c96",
+          "notes": "Act 1 demo v0.99.20: speech boxes always stay on screen (goat climb), nothing holds the boy forever in eps 9-13"
         }
       ],
       "release": "upcoming",
