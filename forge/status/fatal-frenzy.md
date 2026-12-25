@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:35 AEDT · toy 0.2.34 (toy link only): stay visible in danger, bots with a temper
+
+- Your fighter draws on top of the effects when broken or over the abyss. Easy and Normal bots are chasers, baiters or panickers, so a 1v1 has a shape.
+
+---
+
 ## 25 Dec 2026, ~19:20 AEDT · toy 0.2.33 (toy link only): readable damage numbers
 
 - Numbers sit above heads, a pile-on grows one number, and the biggest owns the screen. Mashing v Hard unchanged (about 2 in 3). Smoothness fine: drawing, not code, is the cost.
