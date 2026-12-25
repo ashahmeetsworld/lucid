@@ -3,16 +3,20 @@ window.FEEL=(()=>{
  const B=FF.B,M=FF.MOVES,ATK=B.LIGHT|B.HEAVY|B.SPECIAL;
  const near=(S,me)=>{let o=null,b=1e9;for(const g of S.F){if(g===me||g.out||g.respawn)continue;const d=Math.abs(g.x-me.x)+Math.abs(g.y-me.y);if(d<b){b=d;o=g;}}return o;};
  // coming back to the stage. skill 0 = jumps once, sometimes forgets the up special; 1 = good; 2 = leaves it late on purpose
- function recover(me,t,skill){if(me.ground||!(me.x<-790||me.x>790||me.y>20))return -1;
-   let k=me.x<0?B.R:B.L;
+ function recover(me,t,skill){const SN=FF.sense;if(me.ground)return -1;
+   let k;if(SN){if(!SN.off(me))return -1;const h=SN.home(me);if(!h)return -1;k=h.x>me.x?B.R:B.L;} // v0.2.72 arena sense: back to the nearest ground a person can see (the stage, the far lip of the split, the floor above)
+   else{if(!(me.x<-790||me.x>790||me.y>20))return -1;k=me.x<0?B.R:B.L;}
    if(skill===2&&me.y<120&&me.vy<14&&me.jumps<2)return k;
    if(me.vy>-2&&me.jumps<2&&(t%(skill?9:22))<2)k|=B.JUMP;
    else if(skill&&me.vy>2&&!me.upUsed&&(t%12)<2)k|=B.JUMP|B.SPECIAL;return k;}
  const mk=seed=>({ph:seed%11,n:seed%4,blockT:0,blockCD:0,seqT:0,seq:[],seqI:0,seqW:0,dash:0,see:[],x:0});
- function policy(kind,S,me,mem){
+ function policy(kind,S,me,mem){let k=policy0(kind,S,me,mem);const SN=FF.sense; // v0.2.72 a person doesn't walk into a hole they can see: on the ground, a step toward open air stops at the edge
+   if(SN&&me.ground&&k&&me.st!=='atk'){const d=(k&B.R)?1:(k&B.L)?-1:0;if(d&&!(k&B.JUMP)&&!SN.floorAt(me.x+d*60,me.y))k&=~(B.L|B.R|B.DASH);}return k;}
+ function policy0(kind,S,me,mem){
    const t=S.tick,o0=near(S,me);if(!o0||me.respawn||me.out)return 0;
    let dx=o0.x-me.x,dy=o0.y-me.y,ad=Math.abs(dx),tw=dx>0?B.R:B.L,k=0;
    const r=recover(me,t,kind==='new'?0:kind==='edge'?2:1);if(r>=0)return r;
+   const SN=FF.sense;if(SN&&me.ground&&SN.warned(me)&&(t+mem.ph)%40<3)return B.JUMP|(me.x<0?B.R:B.L); // the floor under them is going: a person climbs
    // someone is on a platform right above or below: go to them (without this two scripts can swing at each other through a floor for minutes)
    if(ad<150&&me.ground&&me.plat>=0&&dy>80&&me.st==='idle')return (t%8)<2?B.DOWN:0;
    if(ad<150&&dy<-150&&me.st==='idle'&&o0.ground)return (t%16)<2?B.JUMP|tw:tw;

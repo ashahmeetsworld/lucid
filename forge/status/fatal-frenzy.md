@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~06:17 AEDT · Toy 0.2.72 (Catalyst + toy link)
+- Tests only, same fight as 0.2.71: the player scripts now see the arena the way a person does (floors, cracks, the split). Rerun on shipped defaults: on Easy a first-timer wins 23 to 27 of 32 in breaks, sinks and splits, the same as the hall (24). The three main arenas are not too hard for a newcomer; our old numbers were blind scripts. Breaks still takes some lives on its own when the floor goes. Report: qa/arena-sense-0.2.71/report.md.
+- 0.2.72 adds a read-only hook the tests use (FF.sense); the game never reads it.
+
 ## 26 Dec 2026 ~06:10 AEDT · Toy 0.2.71 (Catalyst + toy link)
 - The step from Easy to Normal, measured (qa/normal-0.2.70/report.md). In the hall it's only a cliff for a first-timer (wins 75% on Easy, 16% on Normal); a careful player still wins 30 of 32 on Normal. In the main arenas the scripts walk into gaps and off broken floors that a person would see, so those numbers say more about the scripts than the game.
 - Draft, off: a gentler Normal (Settings row 7 > ALL THREE ON). Normal bots see a bit slower, block and punish less, let a string go after 3 hits, and botch their way home a little more; the person gets Easy's "hit-stun lets go past the edge". A first-timer wins 41% (halfway between Normal and Easy), fights just as busy. Normal itself is unchanged.

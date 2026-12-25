@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.71';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.72';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -3116,6 +3116,11 @@ function frame(now){acc+=Math.min(250,now-last)*timeScale();if(fx.silT>0)fx.silT
 
 /* ---------- test and network hooks ---------- */
 const FF=window.FF={version:VERSION,B,MOVES,w2s:(x,y)=>w2s(x,y),dbg:{ctx,cv,drawSprite},sprFrame:f=>sprFrame(f),roster:()=>ROSTER,hits:()=>HIT.map(h=>h.poly),menu:()=>({menuI,setI,pauseI,cur:sel.cur[0],pick:sel.pick[0],row:sel.row,cfg:sel.cfg,slot:sel.slot,arena:settings.arena,botK:settings.botK}),fps:60,fx,sfx:SFX,
+  /* v0.2.72 test hooks: what a person can see of the arena (the scripted players use it; the game never does) */
+  sense:{off:f=>offMain(S,f),
+    home:f=>{if(floorGone(S)){const h=homePlat(S,f);return h?{x:clamp(f.x,h.x0+50,h.x1-50),y:h.y}:null;}if(S.gapR>0&&f.x>S.gapL-30&&f.x<S.gapR+30)return{x:f.x<0?S.gapL-70:S.gapR+70,y:0};return{x:clamp(f.x,MAIN.x0+70,MAIN.x1-70),y:0};},
+    floorAt:(x,y)=>(Math.abs(y)<4&&mainSpans(S).some(([a,b])=>x>a&&x<b))||PLATS.some(p=>platLive(S,p)&&Math.abs(p.y-y)<4&&x>p.x0&&x<p.x1),
+    warned:f=>{if(!S.tw||!f.ground)return false;const fl=twFloorOf(S,f);return !!(fl&&fl.st===1);}},
   get rules(){return RULES;},get tune(){return TUNE;},get state(){return S;},get sel(){return sel;},get tut(){return tut;},tutSkip(i){if(tut){tut.i=i;tut.ok=0;const n=TUT[i];if(n&&n.enter)n.enter();}},get screen(){return screen;},get settings(){return settings;},
   start(o){return startMatch(o);},
   /* run n frames at full speed. ins = array of input bitmasks per human slot (held the whole time) */
