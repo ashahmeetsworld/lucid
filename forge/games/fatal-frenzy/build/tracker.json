@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 2:14 am Melbourne time",
+ "updated": "Sat 26 Dec, 2:16 am Melbourne time",
  "now": "Fault Line menu going to Catalyst first, then the arenas",
  "sections": [
   {
@@ -9,6 +9,11 @@
     [
      "doing",
      "Main menu: Fault Line, live on Catalyst as soon as it passes",
+     "You"
+    ],
+    [
+     "todo",
+     "Skyline and an in-between menu, with a small button to switch all three",
      "You"
     ],
     [
