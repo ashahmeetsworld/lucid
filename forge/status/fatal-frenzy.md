@@ -4,6 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~17:45 AEDT · toy 0.2.19 shipped (invert without a canvas filter) + feel test on 0.2.18
+
+- Same invert look, done with blend modes (smoother on a real graphics card). Feel test re-run: every fighter now has 12 of 12 own moves; masher on Hard 8/24 (was 22/24). TRANSFER.md: seven lessons.
+- (Times on the 0.2.16-0.2.18 entries above were estimates and run late; this one is checked.)
+
+---
+
 ## 25 Dec 2026, ~19:55 AEDT · toy 0.2.18 shipped (performance + Grappler)
 
 - Loads in under 0.1 s, 10 MB. Big screens render at most 1440p so hit flashes stay smooth. Grappler throws hit harder. Old Catalyst builds pruned to the last two (platform README rule).
