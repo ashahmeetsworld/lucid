@@ -30,29 +30,33 @@ def belly():
     P.meta.update(name='belly', cast='throat', tag='Draft 0.1  ·  under the city', start=[cx, 372, 1], mirror=.14, floor=.12, drips=[[70, 210], [176, 290], [282, 256], [384, 300], [238, 330]], folk=[dict(r=7, x=0, y=0, d='left', path=[[170, 220], [170, 350]], sp=24, rest=2), dict(r=5, x=286, y=206, d='left'), dict(r=6, x=272, y=206, d='right'), dict(r=10, x=106, y=198, d='back'), dict(r=2, x=0, y=0, d='front', path=[[252, 350], [252, 190]], sp=46, rest=1)],
         doors=[dict(x=cx, y=170, to='throat', at=[622, 1474, 0], label='to go up', r=38), dict(x=cx, y=384, to='throat', at=[589, 1980, 0], label='to go back out', r=17)])
     P.bake(); P.write('out/belly'); return P
-def table(h):
-    """a long table: you see its top running away from you, and its near end square on"""
-    s = Spr(52, h + 32); s.r(2, 0, 48, h, '#a8683c'); [s.r(2 + i * 12, 0, 1, h, '#7a4630') for i in range(1, 4)]; s.r(2, 0, 48, 2, '#e0a870'); s.r(2, 0, 2, h, '#d09058'); s.r(14, 0, 24, h, '#e8d4b0'); s.r(14, 0, 1, h, '#fffaf0'); s.r(37, 0, 1, h, '#b89a78'); s.r(2, h, 48, 16, '#7a4630'); s.r(2, h, 48, 1, '#c88a58'); s.r(2, h + 15, 48, 1, '#4a2a2a'); s.r(14, h, 24, 15, '#c8b088'); s.r(14, h, 24, 1, '#fff4dc'); [s.poly([(14 + i * 6, h + 14), (20 + i * 6, h + 14), (17 + i * 6, h + 19)], '#c8b088') for i in range(4)]
-    for x in (4, 42): s.r(x, h + 16, 6, 15, '#5a3230'); s.r(x, h + 16, 2, 15, '#8a5638')
-    R = random.Random(h * 3); y = 13; side = 0
-    def plate(x, y): s.ell(x, y + 1, 5.6, 4, '#6a4438'); s.ell(x, y, 5.4, 3.7, '#d8dce4'); s.ell(x, y, 3.6, 2.4, '#b0b8c8'); k = R.randrange(4); [lambda: s.ell(x, y - 1, 3, 2, '#c8703c'), lambda: (s.ell(x - 1, y - 1, 2, 1.6, '#8aa050'), s.ell(x + 1.5, y, 1.6, 1.3, '#d85a40')), lambda: 0, lambda: (s.r(x - 3, y - 2, 6, 3, '#d8a850'), s.r(x - 3, y - 2, 6, 1, '#f4d890'))][k]()
-    def bird(y): s.ell(26, y + 2, 11, 5.6, '#7a4a38'); s.ell(26, y + 1, 10.5, 5, '#d8dce4'); s.ell(26, y - 2, 7, 5, '#b8683a'); s.ell(24, y - 4, 4, 2.4, '#e09a58'); s.r(33, y - 4, 4, 2, '#f4e8d0'); s.r(15, y - 1, 4, 2, '#f4e8d0')
-    def stew(y): s.ell(26, y + 1, 9, 6, '#3a3040'); s.ell(26, y - 1, 9, 5, '#6a6478'); s.ell(26, y - 1, 7, 3.6, '#c8783c'); s.ell(24, y - 2, 2, 1, '#f0b060'); s.r(31, y - 8, 1, 7, '#c8a878')
-    def loaf(y): s.r(18, y - 2, 17, 7, '#8a5a40'); s.ell(22, y - 1, 4.4, 3.4, '#d89a50'); s.ell(29, y - 1, 4.6, 3.6, '#c8843c'); s.r(20, y - 3, 3, 1, '#f4d090'); s.r(28, y - 3, 3, 1, '#f4d090')
-    def candle(y): [s.r(21 + i * 4, y - 6 + abs(i - 1) * 2, 2, 8 - abs(i - 1) * 2, '#f4e8d0') or s.r(21 + i * 4, y - 8 + abs(i - 1) * 2, 2, 2, '#ffd880', 250) for i in range(3)]; s.r(19, y + 2, 13, 2, '#8a7060')
-    def jug(y): s.r(23, y - 6, 7, 9, '#4a7a78'); s.r(23, y - 6, 2, 9, '#8ab8a8'); s.r(24, y - 9, 5, 3, '#4a7a78'); s.r(30, y - 4, 2, 5, '#3a5a5c')
-    L = [bird, candle, stew, loaf, jug, candle, bird, loaf]; R.shuffle(L)
-    for i, f in enumerate(L):
-        if y > h - 10: break
-        f(y); y += 21
-    for x, a in ((9, 8), (44, 17)):
-        y = a
-        while y < h - 7: R.random() < .82 and plate(x, y); R.random() < .5 and (s.r(x + (4 if x < 20 else -7), y - 7, 4, 5, '#c89058'), s.r(x + (4 if x < 20 else -7), y - 7, 4, 1, '#fff4dc')); y += R.randrange(17, 24)
+def table(w, seed=1):
+    """a long table seen the way everything here is seen: its top, then its front board, then its legs"""
+    s = Spr(w, 58); R = random.Random(seed); s.r(0, 14, w, 27, '#b0703f'); [s.r(0, y, w, 1, '#8a5232') for y in (21, 28, 35)]; [s.r(R.randrange(w - 20), 15 + i % 4 * 7, R.randrange(8, 20), 1, '#c8895a') for i in range(w // 9)]; s.r(0, 14, w, 1, '#eab27c'); s.r(0, 41, w, 9, '#7a4630'); s.r(0, 41, w, 1, '#d0935f'); s.r(0, 49, w, 1, '#4a2a2a'); [s.r(x, 42, 1, 7, '#5f3528') for x in range(37, w, 41)]
+    for x in (5, w // 2 - 4, w - 13): s.r(x, 50, 8, 8, '#5a3230'); s.r(x, 50, 2, 8, '#8a5638')
+    m = w // 2; s.r(m - 58, 14, 116, 27, '#ead8b4'); s.r(m - 58, 14, 116, 1, '#fffaf0'); s.r(m - 58, 41, 116, 7, '#cdb48c'); s.r(m - 58, 41, 116, 1, '#fff4dc'); [s.poly([(m - 58 + i * 8, 48), (m - 50 + i * 8, 48), (m - 54 + i * 8, 52)], '#cdb48c') for i in range(14)]; [s.r(m - 58, y, 116, 1, '#c85a48') for y in (17, 38)]
+    def plate(x, y): s.ell(x, y + 1, 6.4, 3.4, '#6a4438'); s.ell(x, y, 6.2, 3.1, '#e0e4ea'); s.ell(x, y, 4, 1.9, '#b8c0d0'); k = R.randrange(5); k == 0 and s.ell(x, y - 1, 3.4, 2, '#c8703c'); k == 1 and (s.ell(x - 1, y - 1, 2.4, 1.6, '#8aa050'), s.ell(x + 2, y - 1, 1.6, 1.4, '#d85a40')); k == 2 and (s.r(x - 3, y - 3, 7, 3, '#d8a850'), s.r(x - 3, y - 3, 7, 1, '#f4d890'))
+    def mug(x, y): s.r(x, y - 7, 6, 8, '#b87a48'); s.r(x, y - 7, 6, 2, '#fff4dc'); s.r(x + 6, y - 5, 2, 4, '#8a5638'); s.r(x, y - 5, 1, 6, '#e0a870')
+    def bird(x, y): s.ell(x, y + 2, 15, 5, '#6a4438'); s.ell(x, y + 1, 14.5, 4.6, '#e0e4ea'); s.ell(x, y - 3, 10, 6, '#b8683a'); s.ell(x - 3, y - 6, 6, 3, '#e8a468'); s.r(x + 9, y - 5, 5, 2, '#f4e8d0'); s.r(x - 14, y - 2, 5, 2, '#f4e8d0'); [s.ell(x - 9 + i * 6, y + 1, 2, 1.4, '#7a9a48') for i in range(4)]
+    def stew(x, y): s.ell(x, y + 1, 11, 6, '#3a3040'); s.r(x - 11, y - 7, 22, 8, '#4a4454'); s.r(x - 11, y - 7, 3, 8, '#7a748a'); s.ell(x, y - 7, 11, 4, '#7a748a'); s.ell(x, y - 7, 9, 2.8, '#d0803e'); s.ell(x - 3, y - 8, 2.4, 1, '#f8c070'); s.line(x + 5, y - 8, x + 11, y - 17, '#d8b088', w=2)
+    def loaf(x, y): s.r(x - 14, y - 1, 28, 5, '#8a5a40'); s.r(x - 14, y - 1, 28, 1, '#b8805a'); [(s.ell(x - 8 + i * 8, y - 4, 5, 4, c), s.r(x - 10 + i * 8, y - 7, 4, 1, '#f8dca0')) for i, c in enumerate(('#d89a50', '#c8843c', '#e0a85c'))]
+    def candle(x, y): s.r(x - 8, y + 1, 17, 3, '#8a7060'); [(s.r(x - 7 + i * 6, y - 8 + abs(i - 1) * 3, 3, 9 - abs(i - 1) * 3, '#f4e8d0'), s.r(x - 7 + i * 6, y - 11 + abs(i - 1) * 3, 3, 3, '#ffd880', 250)) for i in range(3)]
+    def jug(x, y): s.r(x - 4, y - 11, 9, 13, '#4a7a78'); s.r(x - 4, y - 11, 3, 13, '#8ab8a8'); s.r(x - 2, y - 14, 6, 4, '#4a7a78'); s.r(x + 5, y - 9, 3, 7, '#3a5a5c')
+    def fruit(x, y): s.ell(x, y, 10, 4, '#7a5a3c'); [s.ell(x - 6 + i * 4, y - 3 - (i % 2) * 2, 3, 3, c) for i, c in enumerate(('#d85a40', '#e8b048', '#8aa050', '#d87a48'))]
+    s.ell(4, 28, 1, 1, '#b0703f'); L = [stew, candle, bird, jug, loaf, candle, fruit, stew, bird]; R.shuffle(L); x = 20
+    for f in L:
+        if x > w - 18: break
+        f(x, 28); x += R.randrange(27, 37)
+    x = 12
+    while x < w - 12: R.random() < .85 and plate(x, 18); R.random() < .6 and mug(x + 9, 20); x += R.randrange(23, 31)
+    x = 16
+    while x < w - 14: R.random() < .85 and plate(x, 37); R.random() < .5 and mug(x - 14, 39); x += R.randrange(25, 34)
     return s.outline('#22121a')
+def benchw(w): s = Spr(w, 17); s.r(0, 0, w, 7, '#96603c'); s.r(0, 0, w, 1, '#d8a06c'); s.r(0, 7, w, 4, '#5f3830'); [s.r(x, 11, 5, 6, '#4a2a2a') for x in (6, w // 2, w - 12)]; return s.outline('#22121a')
 def bench(h): s = Spr(12, h + 7); s.r(0, 0, 12, h, '#8a5638'); s.r(0, 0, 12, 1, '#d09a68'); s.r(0, 0, 2, h, '#b07a50'); s.r(0, h, 12, 3, '#5a3230'); s.r(1, h + 3, 3, 3, '#4a2a2a'); s.r(8, h + 3, 3, 3, '#4a2a2a'); return s.outline('#22121a')
 def barrel(): s = Spr(20, 26); s.r(2, 4, 16, 20, '#9a6440'); s.r(2, 4, 4, 20, '#c8905c'); s.r(14, 4, 4, 20, '#6a4034'); s.r(1, 8, 18, 2, '#4a4450'); s.r(1, 18, 18, 2, '#4a4450'); s.ell(10, 4, 8, 3.4, '#b88058'); s.ell(10, 4, 5, 1.8, '#8a5a40'); return s.outline('#22121a')
 def tavern():
-    W, H = 460, 500; P = Place(W, H, (.70, .60, .58), 91); P.steps = 16; R = P.rng; G = P.g; x0, y0, x1, y1 = 30, 110, 430, 476; w = shell(P, x0, y0, x1, y1, 88, '#a8886c', '#7a5444', 'tile', 'board'); bx = x1 - x0; cx = 230
+    W, H = 460, 552; P = Place(W, H, (.70, .60, .58), 91); P.steps = 16; R = P.rng; G = P.g; x0, y0, x1, y1 = 30, 110, 430, 524; w = shell(P, x0, y0, x1, y1, 88, '#a8886c', '#7a5444', 'tile', 'board'); bx = x1 - x0; cx = 230
     plaster(w, R, 0, 8, bx, 80, '#b8987a'); [w.r(x, 0, 7, 88, '#6a3e30') or w.r(x, 0, 2, 88, '#a8704c') for x in range(0, bx, 79)]; w.r(0, 0, bx, 9, '#6a3e30'); w.r(0, 8, bx, 1, '#3a2028'); [daywin(w, x, 26, 24, 26, R, 1) for x in (28, 186, 344)]
     for x in (104, 264): w.r(x, 20, 34, 40, '#7a4632'); w.r(x + 2, 22, 30, 36, '#d8b888'); [w.r(x + 5, 27 + i * 5, 12 + (i * 7) % 13, 1, '#7a5a48') for i in range(6)]
     P.add(w, x0, y0, mirror=0); DY, FY = 176, 226                                                    # the balcony runs the width of the room; you look down on the tables from it
@@ -72,23 +76,37 @@ def tavern():
     for i in range(9): y = DY - 6 + i * 7; k = mix('#a8704c', '#7a4c38', i / 9); G.r(SX, y, 46, 7, k); G.r(SX, y, 46, 2, lit(k, .45)); G.r(SX, y + 6, 46, 1, '#3a2028')
     P.open(SX + 4, DY - 12, SX + 42, FY + 14)
     # the tables
-    for x, y, h in ((156, 448, 172), (290, 448, 172)):
-        G.r(x - 14, y - h + 6, 78, h - 2, '#5a3e40'); [P.add(bench(h - 52), a, y - 20, key=y - h, solid=(0, -(h - 52), 12, 0), mirror=.3) for a in (x - 13, x + 49)]; P.add(table(h - 40), x - 3, y + 4, key=y - 8, solid=(2, -(h - 6), 50, 0)); P.light(x + 23, y - 40, 30, 90, '#ffc070', .5); P.light(x + 23, y - 130, 30, 90, '#ffc070', .5)
-    for x, y in ((226, 300), (92, 290), (372, 330), (226, 420)):                                  # lamps on long chains
-        s = Spr(20, 70); s.r(9, 0, 1, 52, '#3a2428'); s.poly([(9, 50), (19, 60), (0, 60)], '#a8603c'); s.r(4, 60, 11, 4, '#ffd890', 250); P.add(s, x, y, lift=54, key=y + 60, mirror=0); P.light(x + 10, y, 56, 100, '#ffc070', .5)
-    for x in (118, 166):                                                                       # what's kept under the balcony: jars, plates, a rack of bottles
-        s = Spr(42, 44); s.r(0, 0, 42, 43, '#5a3632'); s.r(0, 0, 42, 2, '#b07a50'); [(s.r(2, 12 + j * 13, 38, 2, '#a8704c'), [s.r(4 + i * 6, 5 + j * 13 + (i + j) % 3, 4, 7 - (i + j) % 3, R.choice(['#5a8a80', '#c8703c', '#d8b070', '#a84c3c', '#e8dcc0'])) for i in range(6)]) for j in range(3)]; P.add(s.outline('#22121a'), x, FY + 1, solid=(0, -6, 42, 2))
-    # the counter down the left side
-    s = Spr(34, 150); s.r(0, 0, 34, 118, '#b0784c'); s.r(0, 0, 34, 2, '#f0c090'); s.r(0, 0, 2, 118, '#d8a070'); s.r(28, 0, 6, 118, '#8a5638'); s.r(0, 118, 34, 31, '#6a3e30'); s.r(0, 118, 34, 2, '#d09a68'); [s.r(x, 124, 13, 20, '#7a4a38') or s.r(x, 124, 13, 1, '#a8704c') for x in (3, 18)]
-    for i, y in enumerate(range(10, 112, 17)):
-        [lambda: (s.r(8, y - 6, 7, 9, '#c89058'), s.r(8, y - 6, 7, 2, '#fff4dc'), s.r(15, y - 4, 2, 5, '#c89058')), lambda: (s.r(12, y - 9, 5, 12, '#4a7a78'), s.r(13, y - 12, 3, 4, '#8ab8a8')), lambda: (s.ell(13, y, 7, 4, '#d8dce4'), s.ell(13, y - 1, 4, 2.4, '#d89a50'))][i % 3]()
-    P.add(s.outline('#22121a'), x0 + 32, 424, solid=(0, -150, 34, 0)); P.block(x0, 270, x0 + 36, 424)
-    for x, y in ((398, 256), (408, 274), (396, 290), (386, 468), (406, 462), (36, 452), (56, 460), (406, 130), (388, 128), (40, 128)): P.add(barrel(), x, y, solid=(1, -9, 19, 1))
-    for x, y in ((120, 236), (380, 238)): P.light(x, y, 40, 70, '#ffc070', .4)
+    TX, TW = 128, 232; ROWS = (356, 460)
+    for i, y in enumerate(ROWS):
+        G.r(TX - 14, y - 58, TW + 28, 84, '#5a3a40'); G.r(TX - 12, y - 56, TW + 24, 80, '#70424a'); G.r(TX - 8, y - 52, TW + 16, 72, '#64383f')
+        P.add(benchw(TW - 16), TX + 8, y - 34, key=y - 46, solid=(0, -14, TW - 16, 0), mirror=.3); P.add(table(TW, 5 + i * 6), TX, y, solid=(0, -44, TW, 0)); P.add(benchw(TW - 24), TX + 12, y + 20, key=y + 10, solid=(0, -16, TW - 24, -2), mirror=.3)
+        [P.light(TX + q, y - 16, 34, 92, '#ffc070', .55) for q in (50, 180)]
+    for x, y in ((166, 330), (300, 330), (232, 436), (80, 420)):                                    # lamps on long chains
+        s = Spr(20, 70); s.r(9, 0, 1, 52, '#3a2428'); s.poly([(9, 50), (19, 60), (0, 60)], '#a8603c'); s.r(4, 60, 11, 4, '#ffd890', 250); P.add(s, x, y, lift=66, key=y + 90, mirror=0); P.light(x + 10, y, 66, 104, '#ffc070', .42)
+    # the bar, tucked under the balcony: shelves, somebody behind, everything he pours from
+    for x in (116, 160, 204):
+        s = Spr(42, 46); s.r(0, 0, 42, 45, '#5a3632'); s.r(0, 0, 42, 2, '#b07a50'); [(s.r(2, 13 + j * 14, 38, 2, '#a8704c'), [s.r(4 + i * 6, 5 + j * 14 + (i + j) % 3, 4, 8 - (i + j) % 3, R.choice(['#5a8a80', '#c8703c', '#d8b070', '#a84c3c', '#e8dcc0'])) or s.r(4 + i * 6, 5 + j * 14 + (i + j) % 3, 1, 8 - (i + j) % 3, '#fff0d0') for i in range(6)]) for j in range(3)]; P.add(s.outline('#22121a'), x, FY + 1, solid=(0, -6, 42, 2))
+    s = Spr(142, 56); s.r(0, 22, 142, 12, '#b87a48'); s.r(0, 22, 142, 1, '#f4c08a'); s.r(0, 28, 142, 1, '#94603a'); s.r(0, 34, 142, 22, '#7a4a38'); s.r(0, 34, 142, 2, '#4a2a2a'); [s.r(x, 38, 24, 15, '#8a5640') or s.r(x, 38, 24, 1, '#b07a54') or s.r(x + 23, 38, 1, 15, '#5a3430') for x in range(5, 130, 27)]
+    s.ell(22, 13, 11, 10, '#9a6440'); s.ell(22, 13, 8, 7, '#c08a5a'); s.ell(22, 13, 11, 1, '#4a4450'); s.r(20, 16, 4, 6, '#d8b060'); s.r(14, 22, 17, 4, '#5a3230')
+    for x, c in ((42, 0), (54, 0), (62, 0), (92, 1), (118, 0)): s.r(x, 18, 7, 9, '#c89058'); s.r(x, 18, 7, 2, '#fff4dc'); s.r(x, 20, 2, 7, '#e8b880')
+    for x, c in ((78, '#4a7a78'), (84, '#a84c3c'), (106, '#5a7a48')): s.r(x, 11, 5, 15, c); s.r(x + 1, 7, 3, 5, lit(c, .3)); s.r(x, 11, 1, 15, lit(c, .5))
+    s.ell(132, 25, 7, 3, '#e0e4ea'); s.ell(132, 23, 4, 2.4, '#d89a50'); P.add(s.outline('#22121a'), 112, 276, solid=(0, -26, 142, 0)); P.block(112, FY, 254, 252); P.light(184, 262, 44, 110, '#ffc070', .5)
+    for x in (128, 172, 214): s = Spr(16, 20); s.ell(8, 4, 7, 3.4, '#a8603c'); s.ell(8, 3, 5, 2, '#d08a58'); s.r(3, 6, 2, 13, '#5a3230'); s.r(11, 6, 2, 13, '#5a3230'); s.r(4, 13, 8, 1, '#7a4a38'); P.add(s.outline('#22121a'), x, 290, solid=(2, -5, 14, 0))
+    def stack(s_=0):
+        """barrels lying on their sides, three on two"""
+        s = Spr(72, 46)
+        for x, y in ((12, 33), (36, 33), (60, 33), (24, 13), (48, 13)): s.ell(x, y, 12, 12, '#6a4034'); s.ell(x, y, 10.4, 10.4, '#a8704a'); [s.r(x + q, y - 9, 1, 18, '#84543a') for q in (-5, 0, 5)]; s.ell(x - 3, y - 4, 4, 3, '#c08a5c'); s.r(x - 1, y + 1, 3, 3, '#4a3030')
+        return s.outline('#22121a')
+    P.add(stack(), 354, 292, solid=(0, -16, 72, 1)); 
+    for x, y in ((396, 514), (408, 498), (36, 512), (54, 518), (38, 300), (406, 130), (388, 128), (40, 128)): P.add(barrel(), x, y, solid=(1, -9, 19, 1))
+    for x, y in ((104, 516), (330, 518)): P.add(crate(22, 12, 11, '#a87048', R), x, y, solid=(0, -9, 22, 1))
+    s = notices(58, 36, R); P.add(s, 34, FY + 60, solid=(0, -5, 62, 1)) if 0 else None
     for x in (120, 280): s = Spr(40, 26); s.r(0, 4, 40, 10, '#a8683c'); s.r(0, 4, 40, 1, '#e0a870'); s.r(3, 14, 4, 11, '#5a3230'); s.r(33, 14, 4, 11, '#5a3230'); s.ell(12, 7, 4, 2.4, '#d8dce4'); s.r(26, 1, 3, 7, '#5a7a78'); P.add(s.outline('#22121a'), x, 142, solid=(0, -26, 40, 0))
-    P.block(x0, y0, x1, y0 + 8); G.r(cx - 26, 462, 52, 14, '#a87a58'); G.r(cx - 26, 474, 52, 9, '#f0d0a0'); P.open(cx - 22, 456, cx + 22, 482); P.light(cx, 480, 20, 90, '#ffe0a8', .6)
-    LAP = ['#6a4a44', '#5a5a6a', '#7a5a3c', '#4a5a58']; seat_ = lambda r, x, y, d, i: dict(r=r, x=x, y=y, d=d, dy=3, cut=9, lap=LAP[i % 4])
-    f = [dict(r=8, x=48, y=350, d='right', dy=1), dict(r=2, x=108, y=330, d='left'), dict(r=4, x=108, y=392, d='left')] + [seat_(r, x, y, d, i) for i, (r, x, y, d) in enumerate(((5, 149, 306, 'right'), (2, 149, 342, 'right'), (9, 149, 372, 'right'), (3, 149, 402, 'right'), (10, 211, 320, 'left'), (7, 211, 360, 'left'), (0, 211, 396, 'left'), (0, 283, 312, 'right'), (4, 283, 356, 'right'), (1, 283, 398, 'right'), (6, 345, 306, 'left'), (9, 345, 338, 'left'), (8, 345, 376, 'left'), (5, 345, 404, 'left')))] + [dict(r=3, x=172, y=143, d='left'), dict(r=4, x=112, y=143, d='right'), dict(r=1, x=330, y=143, d='left'), dict(r=6, x=272, y=143, d='right'), dict(r=10, x=296, y=250, d='back'), dict(r=9, x=0, y=0, d='left', path=[[94, 254], [250, 254]], sp=30, rest=2)]
-    P.meta.update(name='tavern', cast='throat', tag='Draft 0.1  ·  the long tables', start=[cx, 470, 1], doors=[dict(x=cx, y=472, to='back', label='to go out', r=20)], folk=f, floor=.12, mirror=0, fires=[[FX, FY - 2]], hang=[[x + 10, y - 58] for x, y in ((226, 300), (92, 290), (372, 330), (226, 420))]); P.bake(); P.write('out/tavern'); return P
+    P.block(x0, y0, x1, y0 + 8); G.r(cx - 26, 510, 52, 14, '#a87a58'); G.r(cx - 26, 522, 52, 9, '#f0d0a0'); P.open(cx - 22, 504, cx + 22, 530); P.light(cx, 528, 20, 90, '#ffe0a8', .6)
+    f = [dict(r=8, x=176, y=250, d='front', look=0), dict(r=2, x=136, y=287, d='back', dy=-6, look=0), dict(r=10, x=222, y=287, d='back', dy=-6, look=0)]
+    for (i, y), back, front in zip(enumerate(ROWS), (((5, 22), (0, 58), (3, 96), (9, 132), (7, 176), (1, 210)), ((6, 28), (10, 66), (4, 120), (8, 156), (2, 204))), (((6, 40), (10, 116), (2, 152), (5, 196)), ((0, 34), (9, 84), (1, 104), (7, 178)))):
+        f += [dict(r=r_, x=TX + q, y=y - 45, d='front', dy=4, look=0) for r_, q in back] + [dict(r=r_, x=TX + q, y=y + 12, d='back', dy=-3, cut=7, look=0) for r_, q in front]
+    f += [dict(r=3, x=172, y=143, d='left'), dict(r=4, x=112, y=143, d='right'), dict(r=1, x=330, y=143, d='left'), dict(r=6, x=272, y=143, d='right'), dict(r=10, x=318, y=262, d='back'), dict(r=9, x=0, y=0, d='left', path=[[106, 400], [370, 400]], sp=30, rest=2)]
+    P.meta.update(name='tavern', cast='throat', tag='Draft 0.1  ·  the long tables', start=[cx, 516, 1], doors=[dict(x=cx, y=520, to='back', label='to go out', r=20)], folk=f, floor=.12, mirror=0, fires=[[FX, FY - 2]], hang=[[x + 10, y - 70] for x, y in ((166, 330), (300, 330), (232, 436), (80, 420))]); P.bake(); P.write('out/tavern'); return P
 if __name__ == '__main__':
     for n, f in (('belly', belly), ('tavern', tavern)): p = f().picture(); p.resize((p.width * 2, p.height * 2), 0).save(f'/tmp/h/{n}.png')

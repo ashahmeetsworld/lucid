@@ -907,6 +907,13 @@
           "size": 43744130,
           "sha256": "cb47ba1d7c82c6fc8b71fd450ba0084c5b408a3a255697adc7e17a3379f5e37c",
           "notes": "Eps 15 and 16 keep their goal outside Kindlewick's gate"
+        },
+        {
+          "version": "0.99.46",
+          "path": "forge/platform/builds/scape/0.99.46/index.html",
+          "size": 43748850,
+          "sha256": "2b7ae47ef7248691b53cfadd36eb8386c6602dc752c1c502c8f68538a214c648",
+          "notes": "Act 1 demo v0.99.46: ep 4: a thud and dust call you back to the crack, and show the house where it stops"
         }
       ],
       "release": "upcoming",
