@@ -501,6 +501,20 @@
           "size": 38887132,
           "sha256": "3194888c6b819ae5758caaa2b6d20be96e7373f73bdeb342ec64d62695861b24",
           "notes": "War road: a field of fireflies lifting off; the sealed mine in the last light (war road 8 / 9.5 before its fixes)"
+        },
+        {
+          "version": "0.87",
+          "path": "forge/platform/builds/scape/0.87/index.html",
+          "size": 38891070,
+          "sha256": "7a71baf1e6d1670ade9f6a5c13cf9c8c87245875d5ab27071a1ca40d65e1505e",
+          "notes": "Act 1 demo v0.87: the valley camp at night: town lanterns in the blossom behind the boards, long fire shadows and sparks (eps 5 and 8). Not scored by a reviewer"
+        },
+        {
+          "version": "0.88",
+          "path": "forge/platform/builds/scape/0.88/index.html",
+          "size": 38904406,
+          "sha256": "02399292572ad986bc8778503ed636b2f7acc307da255b65c93a835a6d7bd38b",
+          "notes": "Act 1 demo v0.88"
         }
       ],
       "release": "upcoming",
