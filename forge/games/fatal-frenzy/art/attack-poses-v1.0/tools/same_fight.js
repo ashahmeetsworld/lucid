@@ -1,0 +1,4 @@
+// node same_fight.js a.html b.html : the same bot match in both builds, compared tick for tick. Poses are drawing only, so nothing may differ.
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const o=await Promise.all(process.argv.slice(2,4).map(async f=>{const p=await b.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));await p.goto('file://'+require('path').resolve(f));await p.waitForTimeout(700);
+ const r=await p.evaluate(()=>{const out=[];for(const [p1,p2] of [['grap','ward'],['rush','ass'],['boun','anch'],['hex','echo']]){FF.start({players:1,bots:3,seed:9,p1,arena:'hall'});for(let i=0;i<40;i++){FF.run(60,[i%3===0?FF.B.LIGHT:FF.B.R,0]);out.push(FF.state.F.map(f=>[f.kind,f.x,f.y,f.hp,f.frenzy,f.mv,f.lives]));}}return JSON.stringify(out);});return [r,e];}));
+ console.log(o[0][0]===o[1][0]?'SAME FIGHT':'FIGHT DIFFERS',o[0][0].length,'errors',o.map(x=>x[1]));await b.close();})();

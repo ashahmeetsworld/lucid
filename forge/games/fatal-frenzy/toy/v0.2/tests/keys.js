@@ -120,8 +120,9 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  await frames(200);const rc=await ev(()=>FF.replayCheck());
  ok('replay from seed + input log gives the same state',rc.same,rc);
  // 22 fps with 4 fighters
- await setup({players:1,bots:3,level:'hard',seed:4},'');await p.waitForTimeout(2600);const fps=await ev(()=>FF.fps);
- ok('frame rate with 4 fighters (headless)',fps>=55,{fps});
+ // v0.2.64: three fights, not one. One seed's first 2.6 s measured what happened in it (a burst of big hits = invert copies) more than the cost of a frame; the bar stays 55
+ const fl=[];for(const sd of [4,5,6]){await setup({players:1,bots:3,level:'hard',seed:sd},'');await p.waitForTimeout(2600);fl.push(await ev(()=>FF.fps));}const fps=Math.round(fl.reduce((a,b)=>a+b,0)/fl.length);
+ ok('frame rate with 4 fighters (headless, mean of 3 fights)',fps>=55&&Math.min(...fl)>=40,{fps,each:fl});
  console.log('page errors',errs);
  console.log(results.filter(r=>r.pass).length+'/'+results.length+' passed');
  await b.close();

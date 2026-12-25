@@ -1,0 +1,220 @@
+[
+ {
+  "file": "c01",
+  "id": "echo",
+  "arena": "breaks",
+  "cast": [
+   "echo",
+   "grap"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 25.8,
+  "seed": 4,
+  "at": 10335,
+  "moves": [
+   "dair",
+   "e_cupn",
+   "fair",
+   "e_hthrust",
+   "e_c1",
+   "e_c2n",
+   "e_c3n"
+  ]
+ },
+ {
+  "file": "c02",
+  "id": "ass",
+  "arena": "sinks",
+  "cast": [
+   "ass",
+   "anch"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 33.6,
+  "seed": 3,
+  "at": 5626,
+  "moves": [
+   "a_c1n",
+   "a_c2",
+   "a_c3",
+   "grab",
+   "a_clunge",
+   "a_c4",
+   "a_open",
+   "a_ac1",
+   "a_ac2",
+   "a_ac3"
+  ]
+ },
+ {
+  "file": "c03",
+  "id": "rush",
+  "arena": "splits",
+  "cast": [
+   "rush",
+   "boun"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 31.4,
+  "seed": 6,
+  "at": 1840,
+  "moves": [
+   "r_rush",
+   "r_dash",
+   "r_c1n",
+   "r_jabs",
+   "r_hspin",
+   "r_tornado",
+   "!pop",
+   "r_rail"
+  ]
+ },
+ {
+  "file": "c04",
+  "id": "grap",
+  "arena": "breaks",
+  "cast": [
+   "grap",
+   "ward"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 28.1,
+  "seed": 6,
+  "at": 6783,
+  "moves": [
+   "dair",
+   "g_cupn",
+   "nair",
+   "g_cstepn",
+   "g_c2",
+   "g_butt",
+   "g_clutch",
+   "!pop"
+  ]
+ },
+ {
+  "file": "c05",
+  "id": "anch",
+  "arena": "sinks",
+  "cast": [
+   "anch",
+   "hex"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 33,
+  "seed": 1,
+  "at": 7011,
+  "moves": [
+   "n_hook",
+   "n_yank",
+   "n_drag",
+   "n_anchor",
+   "n_sweep",
+   "grab",
+   "n_cspear",
+   "n_c2",
+   "n_c3",
+   "n_hspear"
+  ]
+ },
+ {
+  "file": "c06",
+  "id": "boun",
+  "arena": "splits",
+  "cast": [
+   "boun",
+   "echo"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 20.7,
+  "seed": 6,
+  "at": 2773,
+  "moves": [
+   "b_c1",
+   "b_c2",
+   "b_c3",
+   "b_cstep",
+   "grab",
+   "b_out"
+  ]
+ },
+ {
+  "file": "c07",
+  "id": "ward",
+  "arena": "breaks",
+  "cast": [
+   "ward",
+   "ass"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 19.5,
+  "seed": 3,
+  "at": 612,
+  "moves": [
+   "w_cage",
+   "w_cshield",
+   "w_c2",
+   "w_c3",
+   "grab",
+   "w_bashE"
+  ]
+ },
+ {
+  "file": "c08",
+  "id": "hex",
+  "arena": "sinks",
+  "cast": [
+   "hex",
+   "rush"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 24.3,
+  "seed": 6,
+  "at": 2887,
+  "moves": [
+   "h_bolt",
+   "h_c1",
+   "h_c2",
+   "h_pop",
+   "h_det",
+   "h_cstaff",
+   "h_c3"
+  ]
+ },
+ {
+  "file": "c09",
+  "id": "easy",
+  "arena": "splits",
+  "cast": [
+   "rush",
+   "grap"
+  ],
+  "level": "easy",
+  "pick": "plain",
+  "seed": 17,
+  "at": 1200
+ },
+ {
+  "file": "c10",
+  "id": "four",
+  "arena": "breaks",
+  "cast": [
+   "ass",
+   "rush",
+   "grap",
+   "echo"
+  ],
+  "level": "normal",
+  "pick": "plain",
+  "seed": 17,
+  "at": 1200
+ }
+]

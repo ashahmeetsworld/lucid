@@ -4,11 +4,30 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
-## 26 Dec 2026 ~04:30 AEDT · Toy 0.2.62 (Catalyst + toy link)
+## 26 Dec 2026 ~05:21 AEDT · Toy 0.2.66 (Catalyst + toy link)
+- Wide playtest (144 matches, every arena, 1 to 3 bots, every level, four kinds of player) and an Easy one-on-one pass: report qa/wide-0.2.65/report.md. No crashes. Easy bots show their new moves, but a first-timer loses about 7 in 10 on Easy, mostly knocked off at full health and not getting back. Softer Easy hits didn't change that, so they're out; on Easy the Grappler now headbutts once and throws.
+- Fix: in Settings, up/down now reaches CONTROLS and BACK (the count was two rows short).
+- Draft, off: Hexer's new Q, "the doll" (Settings > MOVE SETS: NEW + DRAFT HEXER DOLL ON Q). Q drops a little doll of whoever she has cursed; anyone can hit it and the cursed one feels it wherever they are (60%); hit it yourself and it breaks. Three hits and it's gone, or 7 s.
+- Draft, off: second key layout, Space Q W E (Settings > CONTROLS, left or right): Space attack, W heavy, Q special, E block, Q and W together = frenzy; arrows move and jump. Shift still blocks.
+
+## 26 Dec 2026 ~05:00 AEDT · Toy 0.2.65 (Catalyst + toy link)
+- "Does the fight go anywhere?" rerun at the full 5:00 clock: the longest stretch with no frenzy, broken guard or lost life is 38 to 61 s (our line is 20 s, a guess). The first one comes at a median 42 to 52 s. New draft, off by default: frenzy fills 2.5 times faster until the fight's first big moment. Settings row 9 is now "FRENZY FILLS FASTER: OFF / IN A 1V1 / UNTIL THE FIRST BIG MOMENT / BOTH". Both together cut the stretches by about a third; nothing tried reaches 20 s. Report: qa/turns-0.2.65/report.md. How often a fight should turn is his call.
+- Toy link carries the new attack poses (switched on); Catalyst doesn't until he's seen them.
+
+## 26 Dec 2026 ~04:53 AEDT · Toy 0.2.64 (Catalyst + toy link)
+- Anchor's whole move set (from the move-set page: "Can't be moved / The leash ties both ends / rides the chain"). Planted on the ground he takes about a quarter less knockback. The chain is his too: dash away hard on a tight chain and he's pulled off his feet (the chain drops); drop off a ledge on it and he's dragged after you. E on a tight chain while you run = he rides it in, with your speed added to his, and hits on arrival (Space, wait for them to run, E). Otherwise E still swings as before.
+- Balance after: Anchor 38 of 70 (was 36), the rest within noise; 1 draw in 280.
+- The 4-player frame-rate test now averages three fights instead of one; one fight's opening seconds measured what happened in it more than the cost of a frame (0.2.63 and 0.2.64 both average 59 to 60 over 16 s in four fights). Bar unchanged at 55.
+
+## 26 Dec 2026 ~04:27 AEDT · Toy 0.2.63 (Catalyst + toy link)
+- Filmed every fighter's first Space with names hidden. The numbers differed after 0.2.61 and 0.2.62, but the pictures didn't: six of the eight sprite sheets have only one swing pose, so a shove, an overhead and a reach all drew the same arm. Each new move now draws its own shape from the shared effects library (added on top; nothing in the locked effects changed): Rushdown twin streaks, Assassin a trail behind her dash, Warden a falling bar, Grappler a drag line back to him, Hexer a pillar away from her and a creeping floor hex, Anchor a chain up, Echo's string and rises in her shadow colour, and so on.
+- Still to do for a fully readable first Space: own poses per fighter (sprite work, for the art thread).
+
+## 26 Dec 2026 ~04:12 AEDT · Toy 0.2.62 (Catalyst + toy link)
 - Whole move sheet measured with names hidden (10 inputs x 8 fighters: Space 1-2-3, E, down/forward/up Space, Q, forward E, down E). Up-Space was one template on six fighters and down-Space on five; Echo's second and third hit and her low heavy matched Assassin's. 14 new moves under the new sets, each in the fighter's own grain: Echo's rise floats you for her shadow, Warden lifts a tall shield wall, Hexer raises a curse pillar away from her, Anchor's rise drags you in on the chain, Grappler hugs and lifts, Hexer's low hex creeps along the floor, Assassin slides under, Echo's sweep pops you up, Echo's string steps back then rises, Echo's forward fades then flies, Grappler's forward is a slow body charge, Echo's low heavy bursts tall both ways, Hexer's sinking heavy lands far from her, Warden's first Space is now a tall overhead. No pair left closer than our near-twin line; closest first hits are Rushdown and Assassin (both step in; his tuning pair).
 - The effects-lock test held (1v1 flash 32.5 a minute, floor 24.3). Note: that count swings 22 to 37 from one move's push alone (4 fights, one matchup), so it is a noisy guard.
 
-## 26 Dec 2026 ~04:10 AEDT · Toy 0.2.61 (Catalyst + toy link)
+## 26 Dec 2026 ~04:05 AEDT · Toy 0.2.61 (Catalyst + toy link)
 - First-Space test with names hidden: Rushdown, Assassin, Warden, Echo and Grappler all opened with the same jab (same timing, same reach, no step). Four now open with their own shape: Rushdown a snap step-in (fastest in the game), Assassin a dash cut, Warden a slow shield shove that knocks you back, Grappler a long reach that drags you in. Echo keeps hers (the shadow doubles it), Anchor hooks, Hexer curses, Bouncer pokes from far. Old sets still in Settings.
 - Fix: a Space pressed during a hit's freeze is no longer lost (it ran out the 6-frame buffer before the freeze ended, so long strings sometimes stopped short).
 - Times on the last six entries corrected to when they really shipped (03:27 to 03:56).
@@ -529,6 +548,30 @@ For the A·M·W OS / Zeitgeist Hub:
 - Done: a light hit, a heavy hit, a finisher and the same ten second fight, each raw and with a soft glow. games/fatal-frenzy/sound/v6.0/ has the recipe, tools and sources. Every recording is CC0 with its page read, and v5.0's licence rechecks are finished too.
 - Waiting on his ear. Nothing in the toy, nothing shipped.
 - For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · attack poses v1.0, all eight fighters
+- His ask: each fighter "immediately recognisable" from the first Space; "no two attacks or combos should be teh same mor e or less".
+- Done: new wind-up, strike and recover drawings for each fighter's first Space and standing heavy, in games/fatal-frenzy/art/attack-poses-v1.0/. Same designs, colours and size. Before and after: before-after-v1.0.jpg there.
+- Checked: reviewers named all eight from black shapes in every round. The fight itself is unchanged with them on or off.
+- DRAFT until he has seen them. Behind a switch, not on Catalyst. Handed to the build thread.
+- For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · attack poses v1.1, the rest of the Space string
+- Done: second and third Space hits drawn for all eight fighters, plus a fourth for Assassin and Hexer, and the Grappler now looks like he's holding someone while he holds them. games/fatal-frenzy/art/attack-poses-v1.1/. v1.0 is untouched. Before and after: before-after-v1.1.jpg there.
+- Checked: three reviews on black shapes, all eight named and passed, no two fighters' strikes clash. The fight is unchanged with them on or off.
+- DRAFT until he has seen them. Behind the same switch, not on Catalyst. Handed to the build thread.
+- For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · attack poses v1.2, signatures, every direction and the air
+- Done: each fighter's signature moments, down, forward and up Space, and the air hits, for all eight. games/fatal-frenzy/art/attack-poses-v1.2/. v1.0 and v1.1 are untouched. Before and after: before-after-v1.2.jpg there. One short film per fighter, first Space string into the heavy.
+- Checked: three reviews on black shapes, all eight named each time. Six poses redrawn after the last review haven't been seen by a reviewer. The fight is unchanged with them on or off.
+- DRAFT until he has seen them. Behind the same switch, not on Catalyst. Handed to the build thread.
 
 ---
 

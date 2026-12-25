@@ -4,7 +4,7 @@ An alternative to v6.0, so Ashah can choose between two directions. v6.0 is unch
 Videos (project files): `fatal-frenzy/sound-v6.1/`, the heavy hit and the same ten second fight, both with glow.
 
 ## What changed
-v6.0 starts each hit with short single snaps, slowed down. Slowed snaps turn into knocks, which is where the thwack came from. v6.1 starts with one longer real crunch played closer to its own speed: a snapping stick, a dry bone-style break, crushed ice and frozen celery. The breath, glow and timing are the same; the fight's crackle sits 3 dB lower.
+v6.0 starts each hit with short single snaps, slowed down. Slowed snaps turn into knocks, which is where the thwack came from. v6.1 starts with one longer real crunch played closer to its own speed: a snapping stick, a dry bone-style break, crushed ice and frozen celery. The breath, glow and timing are the same; the crackle sits 3 dB lower.
 
 ## Measured, v6.0 to v6.1 (separate reviewer, final files)
 | | Fight | Heavy hit |

@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 4:06 am Melbourne time",
- "now": "New move sets, one fighter at a time, until 10 am",
+ "updated": "Sat 26 Dec, 5:23 am Melbourne time",
+ "now": "All eight new move sets are live. New attack drawings are on the test link",
  "sections": [
   {
    "title": "Play, watch and mark",
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.61",
+     "0.2.66",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -20,15 +20,21 @@
     ],
     [
      "wait",
-     "Listen: one real fight with realistic sound, 10 seconds",
+     "Listen: the crack, three hits and one fight",
      "Headphones",
-     "https://claude.ai/artifact/VLAZHAi5gwZr9dCVKkafDe"
+     "https://claude.ai/artifact/R2WomQgnsKvtSbECDWuNDE"
     ],
     [
      "wait",
-     "Watch the trailers, recut to the beat",
-     "v0.2",
+     "Watch the finished trailers, wide and phone",
+     "v0.5",
      "https://claude.ai/artifact/85e5cRC9q5hCcGwHCZgv48"
+    ],
+    [
+     "wait",
+     "Judge each fighter in a real fight, with the new moves and drawings",
+     "New",
+     "https://claude.ai/artifact/JpGQJdDb4TVGCUj3Xne4Yx"
     ],
     [
      "wait",
@@ -132,9 +138,9 @@
      "0.2.55"
     ],
     [
-     "todo",
+     "done",
      "Anchor: can't be moved",
-     "Move set"
+     "0.2.64"
     ],
     [
      "done",
@@ -162,14 +168,19 @@
      "0.2.60"
     ],
     [
-     "todo",
-     "Blind test: name every fighter from their first Space",
+     "done",
+     "Every fighter's first Space has its own shape",
      "You"
     ],
     [
      "doing",
-     "Playtest every arena: 1 to 3 bots, all difficulties, every kind of player",
+     "New attack drawings: try them on the test link, then say yes or no",
      "You"
+    ],
+    [
+     "done",
+     "Playtest every arena: 1 to 3 bots, all difficulties, every kind of player",
+     "144 matches"
     ],
     [
      "todo",
@@ -229,18 +240,18 @@
      "0.2.45"
     ],
     [
-     "todo",
-     "Hexer's new Q, our best guess",
-     "Essence 2"
+     "done",
+     "Hexer's new Q: a doll that shares the pain",
+     "0.2.66"
     ],
     [
-     "todo",
+     "done",
      "New keys as a second layout: Space, Q, W and E",
-     "Essence 3"
+     "0.2.66"
     ],
     [
      "doing",
-     "Sound, restarted: one real fight is ready, waiting on your ears",
+     "Hit sounds: the crack, second round ready for your ears",
      "You"
     ]
    ],

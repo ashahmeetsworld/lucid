@@ -189,3 +189,12 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Keep the wind-up quieter than you think and end it on the contact. A swing you hear first is taken for the hit.
 - Before blaming the mix, compare the page's file with the original and measure the player's delay, so you know which one to fix.
 - Keep any magical shimmer at least 8 dB under the break until the launch. Louder than that, it covered the crunch it was meant to dress up.
+
+## 26 Dec 2026 · Fatal Frenzy · New attack poses without new designs (draft, not seen by the owner yet)
+- Repose the approved character instead of redrawing it, and first prove the tool gives back the approved art pixel for pixel. Then any difference is the pose, never a drift in the design.
+- Judge attacks as black shapes with names hidden, by someone new each round. Ask who it is and what the move does. Naming the character was easy from round one; reading the move is where the faults were.
+- The recover frame fails most. If the weapon ends in front, it reads as a second attack. End it spent: weapon low, or behind, or resting.
+- Put every strike in the whole cast on one shuffled sheet and ask for look-alikes. Checking one fighter at a time missed two of them doing the same low kick.
+- List the moments that aren't moves (being thrown off balance, holding someone, hurting yourself). They have no attack to hang a drawing on, so they stay as the idle frame, and they are often the most personal thing a character does. Remember them from the fight's own events, for drawing only.
+- Watch the state after the hit too. Our grab was drawn, but the hold that followed was still the idle stance.
+- Test new drawings by playing the same bot match with them on and off. If the two match tick for tick, the drawings can't have changed the fight.
