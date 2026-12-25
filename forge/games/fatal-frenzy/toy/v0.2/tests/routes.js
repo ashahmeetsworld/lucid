@@ -11,7 +11,7 @@ const A1=process.env.OLDSETS?'a_c1':'a_c1n'; // v0.2.61 new sets open with her d
  let r=await run(setup('ass')+"for(let i=0;i<4;i++)T(B.LIGHT,9);W(30);return{mv,hp:t.hp};");
  ok('Assassin: Space x4 = four different hits (cut, backhand, whirl, rising needle)',JSON.stringify(r.mv)==='["'+A1+'","a_c2","a_c3","a_c4"]',r);
  r=await run(setup('ass')+"T(B.LIGHT,9);T(B.LIGHT|B.DOWN,9);T(B.LIGHT,9);W(30);return{mv};");
- ok('Assassin: Space, ↓Space, Space = cut, low sweep, whirl',JSON.stringify(r.mv)==='["'+A1+'","a_clow","a_c3"]',r);
+ ok('Assassin: Space, ↓Space, Space = cut, low sweep, whirl',JSON.stringify(r.mv)==='["'+A1+'","'+(process.env.OLDSETS?'a_clow':'a_clown')+'","a_c3"]',r);
  r=await run(setup('ass')+"T(B.LIGHT,9);T(B.LIGHT|B.R,9);T(B.LIGHT,9);W(30);return{mv};");
  ok('Assassin: Space, →Space, Space = cut, lunge, rising needle',JSON.stringify(r.mv)==='["'+A1+'","a_clunge","a_c4"]',r);
  r=await run(setup('ass')+"T(B.LIGHT,14);T(B.LIGHT,9);W(30);return{mv};");

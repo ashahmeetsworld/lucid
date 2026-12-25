@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~04:30 AEDT · Toy 0.2.62 (Catalyst + toy link)
+- Whole move sheet measured with names hidden (10 inputs x 8 fighters: Space 1-2-3, E, down/forward/up Space, Q, forward E, down E). Up-Space was one template on six fighters and down-Space on five; Echo's second and third hit and her low heavy matched Assassin's. 14 new moves under the new sets, each in the fighter's own grain: Echo's rise floats you for her shadow, Warden lifts a tall shield wall, Hexer raises a curse pillar away from her, Anchor's rise drags you in on the chain, Grappler hugs and lifts, Hexer's low hex creeps along the floor, Assassin slides under, Echo's sweep pops you up, Echo's string steps back then rises, Echo's forward fades then flies, Grappler's forward is a slow body charge, Echo's low heavy bursts tall both ways, Hexer's sinking heavy lands far from her, Warden's first Space is now a tall overhead. No pair left closer than our near-twin line; closest first hits are Rushdown and Assassin (both step in; his tuning pair).
+- The effects-lock test held (1v1 flash 32.5 a minute, floor 24.3). Note: that count swings 22 to 37 from one move's push alone (4 fights, one matchup), so it is a noisy guard.
+
 ## 26 Dec 2026 ~04:10 AEDT · Toy 0.2.61 (Catalyst + toy link)
 - First-Space test with names hidden: Rushdown, Assassin, Warden, Echo and Grappler all opened with the same jab (same timing, same reach, no step). Four now open with their own shape: Rushdown a snap step-in (fastest in the game), Assassin a dash cut, Warden a slow shield shove that knocks you back, Grappler a long reach that drags you in. Echo keeps hers (the shadow doubles it), Anchor hooks, Hexer curses, Bouncer pokes from far. Old sets still in Settings.
 - Fix: a Space pressed during a hit's freeze is no longer lost (it ran out the 6-frame buffer before the freeze ended, so long strings sometimes stopped short).
