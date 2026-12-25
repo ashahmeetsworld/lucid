@@ -36,3 +36,8 @@ The main arenas are far harder on a first-timer than the hall (fights last about
 
 ## Our call (for him to confirm)
 Shipped ON for Easy, with a Settings switch: row 7 now reads "BOTS EASE OFF WHEN WINNING · EASY LETS YOU HOME" and cycles BOTH ON / WAY HOME ONLY / EASE OFF ONLY / BOTH OFF. 1+2+8 alone already reaches the target on the hall; piece 4 is kept because it helps most in the main arenas.
+
+## Follow-up: more warning before a floor goes (tried, not shipped)
+Easy only, with a person playing: the cracked stage 1.6x longer in breaks, the abyss warning 1.8x earlier in sinks, and one 45-frame pause before the floor under a person goes. First-timer wins: breaks 17 -> 18 of 64, sinks 19 -> 15 (noise). A first-timer script that watches the floor (jumps up and in a third of a second after it starts to go): breaks 16 -> 11, sinks 12 -> 13. Timing alone doesn't help someone who doesn't know to climb.
+
+Where a first-timer's lives go (32 Easy fights each, way home on): breaks 42% as the main floor gives way, 46% knocked off an upper floor with nothing under it; sinks 54% as the main floor goes under, 28% off an upper floor. Ideas that need a rule change, for him: on Easy the main floor waits while a person is still on it; or the pit throws you back up once a life.
