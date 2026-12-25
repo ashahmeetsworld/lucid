@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:10 AEDT · toy 0.2.32 (toy link only): a fight vs Easy goes somewhere
+
+- Easy bots now sometimes botch the way home after a knock-off, so a newcomer's hits turn into lives taken (newcomer script wins 4 of 12 on Easy, was 1).
+
+---
+
 ## 25 Dec 2026, ~19:00 AEDT · toy 0.2.31 (toy link only): rocket rider out
 
 - Eight fighters in select; the ninth slot waits for the new Twister. His 18:55 call: all fighters go back to the briefing level (essence thread); the toy keeps to shared work until the brief lands.
