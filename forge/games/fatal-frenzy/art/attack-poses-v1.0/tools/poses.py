@@ -12,6 +12,7 @@ def shield(d, J, p):
 def sleeve(d, J, p):
     """Grappler: the torn sleeve follows the arm it hangs from"""
     if 'sl' in p: setpart(d, 'sleeveB', [rot(q, J['sh_b'], p['sl']) for q in d['P'][part(d, 'sleeveB')][2]])
+    if 'fist' in p: setpart(d, 'ffist', H.ell(J['wr_f'], 5.2 * p['fist'] * .9, 4.6 * p['fist'] * .9, 14))
     clip(d)
 
 GRAP = {   # takes hold: arms wide open like a hug, jaws shut, hauls you into his chest
@@ -89,6 +90,52 @@ ECHO = {   # a lazy high side kick; the shadow is always one beat behind
  's': dict(lean=-36, head=24, x=0, h=.98, fl=('fk', 24, 20, 74), bl=(-1, 0, 0), fa=(-140, -60), ba=(188, 160), sway=6),
  'r': dict(lean=10, head=2, x=0, h=1, fl=(11, 0, 0), bl=(-7, 0, 0), fa=(-36, 24), ba=(-150, -126)),
 }
-def shadow(n):
-    prev = {'w': None, 's': 'w', 'r': 's'}[n]; return (make('echo', ECHO[prev] if prev else None), -28, 0, '#ff3ad0')
-SET = dict(grap=(GRAP, sleeve), ward=(WARD, shield), rush=(RUSH, glow), ass=(ASS, None), boun=(BOUN, palm), anch=(ANCH, anchor), hex=(HEX, staff), echo=(ECHO, None, shadow))
+# ---- heavies (neutral E). ht = a second strike frame the toy swaps with hs while the move is live
+GRAP.update({   # one enormous haymaker, thrown from behind him, and it carries him round
+ 'hw': dict(lean=-22, head=14, x=-7, h=.82, fl=(20, 0, 0), bl=(-17, 0, 0), tw=-8, fa=(204, 168, 1.35), ba=(-4, -2, 1.15), sl=0),
+ 'hs': dict(lean=36, head=-26, x=12, h=.8, fl=(18, 0, 0), bl=(-26, 0, 0), tw=5, fa=(6, -4, 1.75), ba=(196, 172, 1.2), sl=44, fist=1.4),
+ 'hr': dict(lean=50, head=-10, x=8, h=.8, fl=(17, 0, 0), bl=(-19, 0, 0), tw=4, fa=(-52, -112, 1.1), ba=(176, 206, 1.1), sl=44),
+})
+WARD.update({   # tucks in behind the barrier, then the whole of him goes through you
+ 'hw': dict(lean=-22, head=26, x=-9, h=.74, fl=(16, 0, 0), bl=(-11, 0, 0), fa=(-70, 20, .9), ba=(-80, 0, .9), shield=(-14, -5, -4), sway=4),
+ 'hs': dict(lean=36, head=-22, x=13, h=.8, fl=(17, 0, 0), bl=(-26, 0, 0), fa=(2, 0, 1.35), ba=(-20, 8, 1.35), shield=(0, 0, 3), sway=-14),
+ 'hr': dict(lean=10, head=-8, x=6, h=.92, fl=(14, 0, 0), bl=(-15, 0, 0), fa=(46, 40, 1.2), ba=(-120, -60), shield=(-52, 0, 0), sway=5),
+})
+RUSH.update({   # a spinning top on one toe, both fists out, then dizzy
+ 'hw': dict(lean=6, head=4, x=-2, h=.72, tw=-5, fl=(10, 0, 0), bl=(-10, 0, 0), fa=(205, 190, 1.1), ba=(215, 180, 1.1)),
+ 'hs': dict(lean=-34, head=26, x=2, h=1.0, fl=(1, 3, -34), bl=('fk', 214, 236, 200), tw=2, fa=(6, 2, 1.3), ba=(174, 178, 1.3), fist=2.9, sway=-22),
+ 'ht': dict(lean=-22, head=16, x=2, h=1.0, fl=('fk', 2, -8, 30), bl=(0, 3, -34), tw=-3, fa=(168, 190, 1.2), ba=(28, 20, 1.3), sway=20),
+ 'hr': dict(lean=-44, head=20, x=-3, h=.95, fl=(13, 0, 16), bl=(-6, 0, 0), fa=(62, 100, 1.1), ba=(150, 205, 1.1), sway=-8),
+})
+ASS.update({   # blade straight up in both hands on one leg, then all the way down
+ 'hw': dict(lean=-44, head=36, x=0, h=1.0, fl=('fk', 24, -84, -10), bl=(1, 0, 0), fa=(-4, 22, 1.1), ba=(84, 78, 1.2), blade=(96, 1.8)),
+ 'hs': dict(lean=22, head=-14, x=10, h=.5, fl=(24, 0, 0), bl=(-26, 0, 0), tw=-5, fa=(-20, -26, 1.3), ba=(-8, -20, 1.45), blade=(-14, 1.9)),
+ 'hr': dict(lean=24, head=14, x=8, h=.62, fl=(17, 0, 0), bl=(-19, 0, 0), tw=-3, fa=(-60, -50), ba=(-46, -30, 1.1), blade=(-38, 1.2)),
+})
+BOUN.update({   # arm wound across himself, one big backhand: out. Then he fixes his cuff
+ 'hw': dict(lean=10, head=-4, x=-3, h=.93, fl=(9, 0, 0), bl=(-12, 0, 0), tw=-6, fa=(-164, 148, 1.2), ba=(-60, -10), sway=5),
+ 'hs': dict(lean=-8, head=2, x=7, h=.9, fl=(20, 0, 0), bl=(-18, 0, 0), tw=5, fa=(24, 16, 1.6), ba=(204, 212, 1.35), sway=-22, palm=1.35),
+ 'hr': dict(lean=-8, head=16, x=2, h=1, fl=(6, 0, 0), bl=(-6, 0, 0), fa=(-52, 24, 1.05), ba=(-52, 14, 1.2), sway=2),
+})
+ANCH.update({   # the anchor goes round him along the floor, in front, then behind, then he drags it home
+ 'hw': dict(lean=-8, head=8, x=-6, h=.76, fl=(17, 0, 0), bl=(-15, 0, 0), tw=-5, fa=(-150, 200), ba=(196, 206, 1.15), anc=('b', 206, 8, 1), sway=6),
+ 'hs': dict(lean=6, head=-4, x=0, h=.68, fl=(19, 0, 0), bl=(-19, 0, 0), tw=4, fa=(-16, -22, 1.2), ba=(176, 150), anc=('f', -14, 20, 1), up=1, sway=-14),
+ 'ht': dict(lean=-14, head=10, x=0, h=.72, fl=(18, 0, 0), bl=(-17, 0, 0), tw=-4, fa=(10, 40), ba=(204, 200, 1.2), anc=('b', 197, 18, 1), sway=14),
+ 'hr': dict(lean=-24, head=26, x=-10, h=.86, fl=(20, 0, 0), bl=(-8, 0, 0), fa=(-44, -20, 1.1), ba=(-58, -20, 1.2), anc=('f', -40, 12, 1), up=1, sway=4),
+})
+HEX.update({   # holds it all in, lets it all out, nothing left
+ 'hw': dict(lean=34, head=10, x=-2, h=.8, fl=(9, 0, 0), bl=(-9, 0, 0), fa=(-120, 20, .9), ba=(172, 150), staff=(-10, None), dim=1),
+ 'hs': dict(lean=-24, head=-10, x=2, h=1.0, fl=(13, 0, 0), bl=(-11, 0, 0), fa=(30, 42, 1.3), ba=(146, 128, 1.35), staff=(-38, -16), sway=-3),
+ 'hr': dict(lean=26, head=24, x=0, h=.86, fl=(8, 0, 0), bl=(-10, 0, 0), fa=(-86, -96), ba=(-64, -40, 1.2), staff=(112, -12), up=1, dim=1, sway=2),
+})
+ECHO.update({   # two of them at once: one goes high while the other goes low, then they swap
+ 'hw': dict(lean=22, head=-6, x=-3, h=.74, fl=(12, 0, 0), bl=(-13, 0, 0), fa=(212, 150), ba=(200, 170)),
+ 'hs': dict(lean=30, head=-10, x=8, h=.86, fl=(17, 0, 0), bl=(-17, 0, 0), tw=4, fa=(4, 2, 1.45), ba=(190, 176, 1.1), sway=-10, fist=2.8),
+ 'ht': dict(lean=-46, head=30, x=2, h=.96, fl=('fk', 48, 44, 110), bl=(-1, 0, 0), fa=(-150, -70), ba=(190, 160), sway=6),
+ 'hr': dict(lean=-6, head=-6, x=0, h=.98, fl=(9, 0, 0), bl=(-7, 0, 0), fa=(-64, -84), ba=(-150, -126)),
+})
+SH = {'w': (None, -28), 's': ('w', -28), 'r': ('s', -28), 'hw': ('hw', -26), 'hs': ('ht', -20), 'ht': ('hs', -20), 'hr': ('ht', -28)}   # what Echo's copy holds, and how far behind
+def shadow(n): q, dx = SH[n]; return (make('echo', ECHO[q] if q else None), dx, 0, '#ff3ad0')
+def fist(d, J, p):
+    if 'fist' in p: setpart(d, 'ffist', H.ell(J['wr_f'], p['fist'], p['fist'], 12))
+SET = dict(grap=(GRAP, sleeve), ward=(WARD, shield), rush=(RUSH, glow), ass=(ASS, None), boun=(BOUN, palm), anch=(ANCH, anchor), hex=(HEX, staff), echo=(ECHO, fist, shadow))

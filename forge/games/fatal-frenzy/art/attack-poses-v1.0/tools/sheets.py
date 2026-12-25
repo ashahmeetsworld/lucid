@@ -4,7 +4,7 @@ from PIL import ImageFont
 out = sys.argv[1]; pre = (sys.argv[2:] or [''])[0]; os.makedirs(out, exist_ok=True); CW, CH, Z = 150, 100, 3
 NAME = dict(grap='GRAPPLER', ward='WARDEN', rush='RUSHDOWN', ass='ASSASSIN', boun='BOUNCER', anch='ANCHOR', hex='HEXER', echo='ECHO')
 F = ImageFont.load_default(26)
-def ims(k): sp = SET[k]; return [paint(make(k, sp[0][pre + n], sp[1]), sp[2](pre + n) if len(sp) > 2 else None) for n in 'wsr']
+def ims(k): sp = SET[k]; return [paint(make(k, sp[0][pre + n], sp[1]), sp[2](pre + n) if len(sp) > 2 else None) for n in 'wstr' if pre + n in sp[0]]
 def cell(im, black, bg):
     foot = 0
     if black: a = im.split()[3].point(lambda v: 255 if v > 200 else 0); im = Image.new('RGBA', im.size, (8, 8, 10, 255)); im.putalpha(a)

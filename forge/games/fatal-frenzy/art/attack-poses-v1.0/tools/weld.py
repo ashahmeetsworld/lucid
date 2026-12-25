@@ -18,7 +18,7 @@ js = '''/*POSES>*/
    POSEMV: move -> [prefix, ticks the strike is held after the active frames]. TUNE.poses = 1 on, 0 the old frames. */
 const POSED=%s;
 const POSEMV=%s;
-function poseOf(k,mv,mf){const q=TUNE.poses&&POSEMV[mv];if(!q||!SPR[k]||SPR[k].fr[q[0]+'w']==null)return null;const m=MOVES[mv],a=m.su+m.ac+q[1];return mf<m.su?q[0]+'w':mf<a?q[0]+'s':mf<m.su+m.ac+(m.re||8)*0.85?q[0]+'r':'idle1';}
+function poseOf(k,mv,mf){const q=TUNE.poses&&POSEMV[mv];if(!q||!SPR[k]||SPR[k].fr[q[0]+'w']==null)return null;const m=MOVES[mv],a=m.su+m.ac+q[1];return mf<m.su?q[0]+'w':mf<a?q[0]+(SPR[k].fr[q[0]+'t']!=null&&mf>=m.su&&((mf-m.su)/3|0)%%2?'t':'s'):mf<m.su+m.ac+(m.re||8)*0.85?q[0]+'r':'idle1';}
 function poseJoin(k){const P=POSED[k],s=SPR[k];if(!P||!P.img||!s||!s.ok||s.posed)return;const N=s.foot.length,L=Math.max(s.ax,P.ax),U=Math.max(P.foot,...s.foot),R=Math.max(s.fw-s.ax,P.fw-P.ax),D=Math.max(P.fh-P.foot,...s.foot.map(v=>s.fh-v)),fw=L+R,fh=U+D,M=Object.keys(P.fr).length,c=document.createElement('canvas');c.width=fw*(N+M);c.height=fh;const x=c.getContext('2d');
   const base=Math.max(...s.foot);for(let i=0;i<N;i++)x.drawImage(s.img,i*s.fw,0,s.fw,s.fh,i*fw+L-s.ax,U-base,s.fw,s.fh);for(let i=0;i<M;i++)x.drawImage(P.img,i*P.fw,0,P.fw,P.fh,(N+i)*fw+L-P.ax,U-P.foot,P.fw,P.fh);
   const X=XB[k];if(X){const sh=(a,dx,dy)=>a.map((v,i)=>v+(i%%2?dy:dx));X.fr=X.fr.slice(0,N).map(a=>sh(a,L-s.ax,U-base));while(X.fr.length<N)X.fr.push(null);for(const a of P.xb)X.fr.push(sh(a,L-P.ax,U-P.foot));}
