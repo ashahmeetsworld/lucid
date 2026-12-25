@@ -1062,6 +1062,13 @@
           "size": 1185743,
           "sha256": "e16be9663b5edc6723339d07decf2108cf304124406baba70a7c8c0da90b640b",
           "notes": "DRAFT: frenzy fills 1.6x faster in a 1v1 (first frenzy 52 s to 35 s); 4-way untouched. Settings switch, on."
+        },
+        {
+          "version": "0.2.28",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.28/index.html",
+          "size": 1186699,
+          "sha256": "0c4926820d8f456e0de1d683de4d5ddfe974d748f65130bdec6783044e4a9928",
+          "notes": "Fighter select shows what the hovered fighter owns; TIME label fixed to 5:00; names fit."
         }
       ]
     }
