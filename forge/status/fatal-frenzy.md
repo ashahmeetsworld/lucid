@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026 ~21:55 AEDT · Toy build HELD (his call 21:50)
+- His words: "hold whatever you're currently doing with the Fatal Frnezyb uild so we can figure it out." The brief comes first, layer by layer.
+- Stopped at a clean point: toy link 0.2.40, Catalyst 0.2.36 (effects lock, guarded by tests/look.js). Nothing half built. Drafts shrink and lossRep stay OFF by default.
+- Loop check-in cancelled. Keys as built: games/fatal-frenzy/design/keys-in-toy-0.2.40.md.
+
 ## 25 Dec 2026, ~19:52 AEDT · toy 0.2.40 (toy link only): Normal holds its ground
 
 - Full feel test on 0.2.39: Normal bots botched too often, so an edge-guarder won 12 of 12. Now rarer. Flag for him: on Hard, mashing beats a timing player's script (7 of 12 v 0 of 12).
