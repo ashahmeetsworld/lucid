@@ -599,6 +599,13 @@
           "size": 38943844,
           "sha256": "b3bf32c5175f5306a400c81da5fb534510f0d31624a5688dc256e665f9e1f9ec",
           "notes": "Act 1 demo v0.99.1: no Press Enter screen any more (Ashah's ask); opens straight to the menu. Nothing else changed."
+        },
+        {
+          "version": "0.99.2",
+          "path": "forge/platform/builds/scape/0.99.2/index.html",
+          "size": 38944318,
+          "sha256": "925f575270d72b5fdd7e4af41bdde2079b2d3b245c8e3d4c4553c3f84c428b48",
+          "notes": "Act 1 demo v0.99.2: after PLAY the title appears with a clean, swift fade from black (Ashah's ask). Nothing else changed."
         }
       ],
       "release": "upcoming",
