@@ -13,7 +13,8 @@ Order: 1 the big picture · 2 the fight · 3 the nine · 4 the hands · 5 the wo
 ## Draft, waiting on him
 - One sentence: the closer you are to falling, the more dangerous you are.
 - The glow feeds you, distance starves you (hits near the glow fill frenzy faster; high up it leaks).
-- Repeating the same hit earns less frenzy, never less damage. Echo: the shadow's copy never counts as a repeat, only pressing the same hit again does (raised by the move sets thread; see design/move-sets-v1.0/).
+- Repeating the same combo, ending the same way twice running, earns less frenzy, never less damage. Presses inside one combo never count (protects Rushdown and the Vortex), nor does Echo's shadow. From the move sets thread, design/move-sets-v1.0/.
+- Watch in layer 2: Bouncer holds the edge, so check the high-up leak doesn't starve them of frenzy.
 - Improvising leads in a four-way, practice leads one-on-one.
 - Camera stays close and climbs with the glow, so fighters never shrink.
 
