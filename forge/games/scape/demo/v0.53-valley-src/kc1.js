@@ -388,3 +388,6 @@ function lantern53(x, y, i) { const s = Math.round(Math.sin(anim * .9 + i * 2) *
 
 // ---- PART J · which way: episode 6's three errands said "further along" and "her row" without saying where -----------------------------------------
 { const WAY53 = {"Somebody's sawing, further along the wall.": "Somebody's sawing, west along the wall.", "They've moved along the wall, to the old men's tree.": "They've moved on, west to the old men's tree.", 'Her row.': 'Her vegetable row, just below the camp.'}, q0 = questText; questText = function () { const r = q0(); return ep6On() && WAY53[r] || r; }; }
+
+// ---- PART K · holding the hill, for a slower pair of hands: each time the mud gets past him it comes on a little slower, down to just under half -------
+{ const h0 = hold38; hold38 = function (s, x, w, dt, rate, ...q) { return h0(s, x, w, dt, rate * Math.max(.45, 1 - .16 * (X8.bursts || 0)), ...q); }; }
