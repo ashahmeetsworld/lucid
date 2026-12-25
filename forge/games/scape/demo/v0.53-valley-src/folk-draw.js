@@ -1,6 +1,6 @@
 // folk-draw.js · draws one person from a people-kit sheet (cells 24x34, feet on the bottom row, side views face left), lit like every other
 // sprite at night. Paste after drawFolk's last wrapper. K = Image, col/row = cell, flip = true when he faces right.
-const FK_CV = document.createElement('canvas'), FK_G = FK_CV.getContext('2d'); FK_CV.width = 26; FK_CV.height = 36; FK_G.imageSmoothingEnabled = false;
+const FK_CV = document.createElement('canvas'), FK_G = FK_CV.getContext('2d', {willReadFrequently: true}); FK_CV.width = 26; FK_CV.height = 36; FK_G.imageSmoothingEnabled = false;
 const FK_LIT = new Map();
 function folkKit(K, col, row, f, a, b, t, flip) {
   const x = Math.round(f.x), y = Math.round(f.y) - (f.hop > 0 ? Math.round(Math.sin(f.hop / .2 * Math.PI) * 2) : 0), n = a === 'in' ? 0 : NIGHTNESS[a] * (1 - t) + NIGHTNESS[b] * t;
