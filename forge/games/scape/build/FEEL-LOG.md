@@ -13,3 +13,8 @@ Format: build | episode | profile | stage | marks (boredom/confusion/frustration
 - v0.98 | ep04 | story follower | vendor | one stuck moment at the vendor, recovered | crowding at the stall | widen the vendor's talk spot
 - v0.98 | ep09 | story follower | whole | clean, done at step 346 | pacing fine for a follower; wanderer has nothing west of the stair (cliffs lane) | one find west of the stair
 - v0.98 | ep14 | story follower | whole | clean, no errors | the scene stutters (see SPEED) and that is the main feel risk here | speed fix first
+## SPEED, corrected (v0.99.2, all 55 story jumps, settled, walking; headless software rendering, 4 cores, NO GPU)
+- My first numbers for "ep 12/14" were wrong: the jump ids didn't match episodes and a menu was open. Proper method: tmp perf3.js = S.jump per JUMP27 entry (as shots/pre.txt), 3 s rAF sample while walking.
+- 40 of 55 points hold 53-61 fps. Slow on this box: ep 2 spirit wood 14 fps (worst), ep 15 the wind 28, ep 14 the show 28, ep 8 hill slips 29, ep 16 the turn 31, ep 5 after dark 31, ep 1 dusk 36 / first haven 39, ep 7 cart 39, ep 18 no room 46.
+- Spirit wood profile: drawImage 53%, the per-frame colour grade upload (texImage2D) 10%, inPoly 5%. The game draws at 480x270 and scales up, so on a real graphics card these costs are small: the slow list above is a software-rendering ranking, not proof of slowness on his PC.
+- After reset, if he names slow spots: start with the spirit wood (count sprite draws per frame, cache the static layers into one canvas), then the night/wind scenes (bake fixed light overlays per scene), and check inPoly calls per frame.
