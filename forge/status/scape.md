@@ -811,3 +811,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Checked: every mine and smell room opened in the built game; won with real keys by a test player; a second feel test passed the mine from stills with the sound off. NOT checked: by ear, or by a person.
 - Shared lessons: `studio/DUNGEON-ROOMS.md`.
 - WAITING for Ashah's Act 1 notes and Saturday's review: new mine rooms, longer bosses, the shadow boss, the shared last blow.
+
+## 25 Dec 2026 · Scape's design lessons shared with Fatal Frenzy
+- Studio Book: new `forge/studio/SET-FROM-THE-CHAT.md` v1.0; `COHESIVE-SET.md` corrected to v1.1. Asked for by Fatal Frenzy, for its nine fighters.
+- Section 8 (what it means for the nine) is Claude's proposal. Ashah hasn't judged it.
+- No game files changed.
