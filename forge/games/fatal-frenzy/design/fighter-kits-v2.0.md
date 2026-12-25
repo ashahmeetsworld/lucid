@@ -40,3 +40,7 @@ Own animation frames for the seven (they share 10 frames each: idle, run, jump, 
 ## Added in 0.2.21 · motion profiles
 
 Draw-only weight and grace per fighter (MPROF in the toy): Holders heavy (small lean, slow settle, deep squash, camera jolt on big landings), Hunters swift (big lean, fast settle; Assassin trails at full speed), Hexer slow and deliberate, Echo and Bouncer light and quick, the rocket pitches with its flight. Switch: TUNE.motion.
+
+## Added in 0.2.22 · hit weight
+
+HITW per fighter scales screen shake (size and length) and burst on heavies and specials: Grappler 1.4 down to Assassin 0.8. Lights never shake more than before. Switch: TUNE.hitW.
