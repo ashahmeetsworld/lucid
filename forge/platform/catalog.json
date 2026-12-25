@@ -1461,6 +1461,13 @@
           "size": 2694427,
           "sha256": "9c42f52bb5ca9b1239ead562cdb098fa0553e3640f5ca6533c765bb7e4321635",
           "notes": "Test hook so the player scripts can see the arena (same fight as 0.2.71)"
+        },
+        {
+          "version": "0.2.73",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.73/index.html",
+          "size": 2699684,
+          "sha256": "889a6c9aee361988951986458696586aef57b53d8ee967c56cd28dc348efdf97",
+          "notes": "no two fighters share a move: own air moves for all eight, six own up E launchers, E moves reshaped"
         }
       ]
     }
