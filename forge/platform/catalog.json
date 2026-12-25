@@ -767,6 +767,13 @@
           "size": 42193980,
           "sha256": "a6241fc11cfe317af5f37ec56a889e8904511806e5c145735658821ab0a70ba6",
           "notes": "Act 1 demo v0.99.25: The mine's darkness is much lighter work, so busy fights stay smooth"
+        },
+        {
+          "version": "0.99.26",
+          "path": "forge/platform/builds/scape/0.99.26/index.html",
+          "size": 42198088,
+          "sha256": "4ed34093517d03758d747945f69c7a57e607225f4643bf31b64735e132c4d614",
+          "notes": "Act 1 demo v0.99.26"
         }
       ],
       "release": "upcoming",
