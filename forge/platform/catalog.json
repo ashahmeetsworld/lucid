@@ -1020,6 +1020,13 @@
           "size": 1184146,
           "sha256": "002f9ac68ce5ae233a14f0135408fc152fafd1f9ac478ae0c1b01277e9f8fbc7",
           "notes": "DRAFT: Easy and Normal bots ease off when clearly winning (Settings switch, on). Hard never eases."
+        },
+        {
+          "version": "0.2.24",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.24/index.html",
+          "size": 1184906,
+          "sha256": "385f184e863a51221c7f802e3d9514d7c3046a691c3408bbfaaa41e583166619",
+          "notes": "A body for every swing: wind-up lean, strike snap, follow-through settle, sized per fighter. Look only."
         }
       ]
     }
