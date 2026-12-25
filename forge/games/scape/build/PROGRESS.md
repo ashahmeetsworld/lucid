@@ -118,3 +118,4 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - WORST LEFT: ep 10 at night with text hidden: the arrows you must collect are nearly invisible in the dark. Give each a glint or a firefly.
 - Also: west of the ep 9 stair is empty; the start of the war road has one thing to do. Ep 13's mine opening not looked at with text hidden.
 - Lesson: a creature that goes the right way, waits and looks back is a goal marker nobody has to read.
+- Valley feel test (25 Dec, 12:26pm AEDT): v0.92 shipped (episode 6 goals say where). Parked on forge, not shipped: easier hill hold (tested), guide bird (unfinished). Worst spot left: with text hidden, nothing at the start of episode 6 says to go west. Details: as-built-valley-lift-v0.67.md.
