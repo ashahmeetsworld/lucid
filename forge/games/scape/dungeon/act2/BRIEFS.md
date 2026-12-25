@@ -1,4 +1,5 @@
-# Act 2 dungeons · first three rooms · briefs v0.1 (25 Dec 2026)
+# Act 2 dungeons · briefs v0.2 (25 Dec 2026)
+NOW (Ashah, 25 Dec 3:45pm AEDT: "just do the entrance first rook before anything else and then as much of the havens as u can do. Don't forget to use my references and relevant sources of truth"): build the ENTRANCE and ROOM 1 of each only. Taste, Touch, then Thinking. Rooms 2 and 3 below wait until Ashah has seen these.
 Ashah, 25 Dec: "try and do the first 3 rooms of all the dungeons ... just get the first draft down and then share the sprite sheet you have used for each (all one image)".
 Reached from Dungeon Mode only. Nothing here touches the Act 1 story. LOCKED = Ashah's call. DRAFT = filled in here, for Ashah to change. OPEN = not decided, left alone.
 Everything stays in the normal top-down view. Party sprites are the Act 1 looks: the aged Act 2 versions are locked as an idea and not drawn yet.
@@ -14,6 +15,7 @@ So each dungeon needs moves written first, straight from the kits Ashah settled:
 Rule: **the chance is now.** Wait to be sure and you lose it.
 LOCKED: hesitation costs you; all five ideas are in (windows that close, deals on the way, standing still hurts, streaks pay, cash out or push on); not about food; the hustler is built for it; the city's underside, the same streets upside down, dark neon; the hustler's shadow is never fought.
 Place, from the pictures read as one set: black streets drawn in lit lines, a night market round an open square, one shopfront that is a face with its mouth open and its tongue out as the mat. Purple night, pink and gold signs.
+- ENTRANCE, the dead street. LOCKED: the way in is the dead street, where the underside bleeds through; the scientists' lab watches it and can only go so deep; the opening is contained; light is what holds the dark back. DRAFT: the city's own look with its lights off (cracked wet road, overgrown cars, shut shops), a ring of the scientists' lamps round a break in the road. In the wet of it the same street hangs upside down with every sign lit. It opens and draws shut; you go in while it is open. So the rule is met before room 1. Same buildings here and in room 1, turned over: that is how you recognise it.
 - Room 1, the street that goes dark (boy, then the hustler). LOCKED idea: standing still hurts. DRAFT: a pink ring opens under anyone who lingers and something comes up through it. Keep moving and the rings open behind you. The shutters at the end only stay up while the street's signs are lit; every hit on a sign-beast lights one, every second of nothing puts one out.
 - Room 2, the gap (hustler). LOCKED: windows close, walking won't get you there, Rush chains enemy to enemy. DRAFT: the road is missing; hanging eyes drift over the drop; Rush from one to the next before the shutter drops. Miss and you are back on the near kerb, one heart down.
 - Room 3, the landing (all). LOCKED: a spirit offers a trade, bigger reward for a harder room; streaks pay; cash out or push on. DRAFT: the offer itself runs out while you think. A streak lights the signs round the square. Then two doors: keep what you've won, or put it on the line for one harder round.
@@ -23,6 +25,7 @@ Kept out: the boss, the shadow, how the boy gets in.
 ## 5 · TOUCH
 Rule: **you are never on the other side alone.** What you press here shows there.
 LOCKED: a crypt, two rulers buried apart with a wall between; the dungeon pulls the party apart; press a wall and a glowing handprint shows on the other side; knocks ripple through; some doors need both sides pressing the same spot at once; old worn handprints are the map, thickest where the wall is thinnest; untouched things go grey and cold and your touch leaves warmth; switching between everyone, never an obvious lock and key; one split runs a gauntlet while the Mender Bonds from the other side. The dungeon does the splitting, the player never parks anyone.
+- ENTRANCE, the crypt outside. LOCKED: in the outlands, far from the Heart; king and queen in one crypt with a wall between, each buried by their own house; the Heart's own stone and red trees (Ashah's Heart pictures) gone cold is the honest link. DRAFT: one low stone front with two doors, two different houses' stonework, a boundary wall running up the hill and straight through the middle. One worn hand hollow beside each door. Boy presses one, it warms; the Mender goes to the other; both doors open. OPEN: names, faces, anything about who did it.
 - Room 1, the wall (everyone in, then split). DRAFT: the floor's middle wall comes up between them. Boy and Mender on one side; Ranger, witch and hustler on the other. One print teaches it: press, switch, press the same spot, the wall opens a door.
 - Room 2, the worn hands. DRAFT: several places on the wall glow a little; follow the old prints to the thickest patch. Halved spirits stand on both sides, one body: strike one half and the other half is the one that opens.
 - Room 3, the long way round. LOCKED: the gauntlet and the Bond. DRAFT: the far group runs it, she holds them through the wall, then they press together at the end.
@@ -33,6 +36,7 @@ Kept out: the reunion, the lovers themselves, the finale wall.
 ## 6 · THINKING (a simple draft, last)
 LOCKED: the party goes in, only the boy goes on; the guide is intuition; Act 2 ends when he finishes it. OPEN: the place, the look, the monsters, everything else.
 Rule, DRAFT: **the quieter it gets, the more you can see.** Fighting and running stir it up; stillness clears it. It turns Taste's rule over on purpose.
+- ENTRANCE, DRAFT and plain on purpose: a chalk doorway standing in the dark. The party stops there and only the boy can cross (LOCKED). It is faint while anyone moves and clear once you stand still.
 - Room 1: a small light at the edge that is only there when nothing is moving. - Room 2: thoughts that split when struck and drift off when left alone. - Room 3: many doors, one hums when you are still.
 Monsters, DRAFT: murmur, tangle. No place story is invented: plain dark floor, chalk lines, marked as a draft on screen in the list.
 
