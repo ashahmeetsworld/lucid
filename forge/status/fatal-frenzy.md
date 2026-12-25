@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~05:53 AEDT · Toy 0.2.69 (Catalyst + toy link)
+- Bots show their signatures. Hexer's bot never cursed herself in a one-on-one (it waited for nobody to be near); now she does it when she has a moment, about once or twice a minute, and hands the curse on with E. Her win rate stayed within noise.
+- Anchor's ride now works the way it reads: when the person on his chain runs away from him, E rides the chain in. Before, only a dash counted, and a dash pulls him off his feet instead, so the ride almost never happened. Anchor bots now ride in on a person who runs.
+- Wide playtest re-run on 0.2.68 (qa/wide-0.2.68): 144 fights, no page errors, nothing new broken.
+
 ## 26 Dec 2026 ~05:42 AEDT · Toy 0.2.68 (Catalyst + toy link)
 - Up Space: Rushdown and the Assassin shared one rising hit. Now Rushdown's is a jumping knee that goes up with you, and the Assassin's rising needle is a thin, tall stab a step in front, quick out and slow back. The move-sheet check now finds no two up-Space moves alike.
 - Tried and left out: more warning before a floor goes on Easy (breaks and sinks). It made no difference: a first-timer loses the life whether the warning is long or short, because they don't know to climb. Notes for Ashah in qa/easy-home-0.2.67/report.md.

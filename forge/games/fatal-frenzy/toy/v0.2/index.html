@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.68';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.69';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -676,8 +676,10 @@ function holdStep(S){if(!RULES.sets)return;for(const a of S.F){if(a.hold==null)c
    Planted he takes less knockback. The chain is his too: run hard on it, or drop off a ledge on it, and he comes with you. E on a tight chain while they run away = he rides it in, with their speed added to his */
 const WARM_X=2.5;
 const ANCH_PLANT=0.72,ANCH_JERK=10.5,ANCH_RIDE=15;
+/* v0.2.69 running away on the chain counts when they hold away from him (the chain eats their speed, so the measured pull alone only showed a dash, which yanks him off his feet instead) */
+function runAway(f,t){return t.ground&&(t.st==='idle'||t.st==='dash')&&!!(t.inp&(t.x>f.x?B.R:B.L));}
 function anchTight(f,t){const d=Math.hypot(t.x-f.x,t.y-f.y);return d>f.leash.len-14;}
-function anchRide(S,f){const t=S.F[f.leash.t];if(!t||!anchTight(f,t))return false;const dx=t.x-f.x,dy=t.y-f.y,vr=(S.tick-(f.leash.vt|0)<=3)?(f.leash.vr||0):0;if(vr<2.5)return false;
+function anchRide(S,f){const t=S.F[f.leash.t];if(!t||!anchTight(f,t))return false;const dx=t.x-f.x,dy=t.y-f.y,vr=(S.tick-(f.leash.vt|0)<=3)?(f.leash.vr||0):0;if(vr<2.5&&!runAway(f,t))return false;
   startAtk(S,f,'n_ride');f.face=Math.sign(dx)||f.face;f.ride={t:t.slot,v:ANCH_RIDE+Math.min(14,vr),n:0};f.leash=null;ev(S,'ride',{s:f.slot,v:t.slot,x:f.x,y:f.y-60,sp:Math.round(f.ride.v)});return true;}
 function anchRideStep(S,f){const r=f.ride,t=S.F[r.t];if(!t||t.out||t.respawn||f.mv!=='n_ride'||f.st!=='atk'||f.conn||++r.n>26){f.ride=null;return;}
   const dx=t.x-f.x,dy=(t.y-30)-(f.y-30),d=Math.hypot(dx,dy)||1;f.face=Math.sign(dx)||f.face;f.vx=dx/d*r.v;f.vy=Math.min(f.vy,dy/d*r.v);if(d<70){f.vx*=0.4;}}
@@ -960,6 +962,7 @@ function blkTo(f,dx){const d=dx>0?1:-1;return f.face===d?B.BLOCK:(d>0?B.R:B.L);}
 function botThink(S,f){
   if(f.level==='idle'||f.respawn>0)return 0;
   if(f.hold!=null&&RULES.sets){const t=S.F[f.hold],r=rnd(S);f.bot.hold=0;f.bot.t=0;if(!t||!t.held)return 0;if(f.holdI<10)return 0;if(t.held.n<1)return B.LIGHT;if(f.level==='easy')return B.HEAVY; /* v0.2.66 Easy shows the hold (one headbutt, then the throw) instead of three */const crowd=S.F.some(o=>o!==f&&o!==t&&!o.out&&!o.respawn);return t.held.n<3&&r<0.45?B.LIGHT:(crowd&&r<0.7?B.SPECIAL:B.HEAVY);}
+  if(RULES.sets&&f.kind==='anch'&&f.leash&&f.st==='idle'){const t=S.F[f.leash.t];if(t&&anchTight(f,t)&&(runAway(f,t)||S.tick-(f.leash.vt|0)<=2&&(f.leash.vr||0)>=2.5)&&rnd(S)<(f.level==='easy'?0.15:0.4)){f.bot.hold=0;f.bot.t=4;return B.HEAVY;}} /* v0.2.69 they run on the chain: he rides it in (bots never did) */
   if(RULES.sets&&f.ground&&f.st==='idle'&&f.level!=='easy'){const an=S.F.find(a=>a.kind==='anch'&&a.leash&&a.leash.t===f.slot);if(an&&Math.hypot(f.x-an.x,f.y-an.y)>an.leash.len-20&&(S.tick&7)===0&&rnd(S)<(f.level==='hard'?0.35:0.15)){f.bot.hold=0;return (f.x>an.x?B.R:B.L)|B.DASH;}} /* v0.2.67 hooked bots try to run on the chain (it can pull Anchor off his feet) */
   if(f.held&&RULES.sets){const lv=S.opts.level,h=f.held;if(h.rl!==h.bT){h.rl=h.bT;h.go=rnd(S)<(lv==='hard'?0.18:lv==='normal'?0.08:0.02);}if(h.go&&S.tick-h.bT>=2&&S.tick-h.bT<=5)return B.HEAVY;return 0;}
   const b=f.bot;let P=BOT[f.level]||BOT.normal;
@@ -1016,7 +1019,7 @@ function botThink(S,f){
   if(f.kind==='anch'&&f.leash&&f.st==='idle'){const t=S.F[f.leash.t];if(t){const nearEdge=!floorGone(S)&&Math.abs(t.x)>MAIN.x1-260,crowd=S.F.some(o=>o!==f&&o!==t&&!o.out&&!o.respawn&&Math.hypot(o.x-f.x,o.y-f.y)<240),r=rnd(S);b.hold=0;b.t=Math.max(b.t,4);
     if(nearEdge&&r<0.7)return B.SPECIAL;if(crowd&&r<0.7)return B.HEAVY;return (r<0.55&&!f.leash.yk)?B.LIGHT:(r<0.75?B.SPECIAL:B.HEAVY);}}
   if(f.kind==='grap'&&f.st==='idle'&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)&&rnd(S)<0.35){b.hold=0;return B.SPECIAL;}
-  if(f.kind==='hex'&&RULES.sets&&f.st==='idle'){if(f.hexSelf>0&&S.F.some(t=>t!==f&&!t.out&&!t.respawn&&Math.hypot(t.x-f.x,t.y-f.y)<HEX_REACH*0.8)&&rnd(S)<0.25){b.hold=0;return B.HEAVY;}if(!f.hexSelf&&f.ground&&f.hp>35&&!S.F.some(t=>t!==f&&!t.out&&!t.respawn&&Math.hypot(t.x-f.x,t.y-f.y)<260)&&rnd(S)<0.012){b.hold=B.LIGHT;b.t=HEX_HOLD+4;return B.LIGHT;}}
+  if(f.kind==='hex'&&RULES.sets&&f.st==='idle'){if(f.hexSelf>0&&S.F.some(t=>t!==f&&!t.out&&!t.respawn&&Math.hypot(t.x-f.x,t.y-f.y)<HEX_REACH*0.8)&&rnd(S)<0.25){b.hold=0;return B.HEAVY;}if(!f.hexSelf&&f.ground&&f.hp>35&&S.tick>(b.hexCD|0)&&!S.F.some(t=>t!==f&&!t.out&&!t.respawn&&Math.hypot(t.x-f.x,t.y-f.y)<(t.st==='stun'?110:170))&&rnd(S)<(f.level==='easy'?0.1:0.2)){b.hexCD=S.tick+480;b.hold=B.LIGHT;b.t=HEX_HOLD+4;return B.LIGHT;}} /* v0.2.69 bots show her signature: she curses herself when she has a moment (was almost never in a 1v1), at most once every 8 s */
   if(f.kind==='ward'&&RULES.sets&&f.st==='idle'&&f.ground){const z=S.Z.find(z=>z.k==='wall'&&!z.cell&&z.o===f.slot&&z.life>0&&Math.abs(z.x-f.x)<140&&Math.abs(z.y-f.y)<60);if(z&&S.F.some(t=>t!==f&&!t.out&&!t.respawn&&Math.abs(t.x-z.x)<170&&Math.sign(t.x-f.x)===Math.sign(z.x-f.x))&&rnd(S)<0.3){b.hold=0;f.face=Math.sign(z.x-f.x)||f.face;return B.HEAVY;}}
   if(f.kind==='ass'&&RULES.sets&&f.st==='idle'){let w=0;for(const v of S.F)if(v.wound&&v.wound[f.slot])w+=v.wound[f.slot].d;if(w>=9&&rnd(S)<0.3){b.hold=0;return B.HEAVY;}}
   let gx=tg.x,gy=tg.y;
