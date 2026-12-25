@@ -21,3 +21,12 @@ function shaft6() { const w = 300, h = 300, c = document.createElement('canvas')
     if (!questEl.classList.contains('q23hide') || cut || convo || FIGHTSC.has(scene) || blackout > 0) { W.gone = 0; return; }
     if (W.told) return; W.gone += dt; // once each time he stops, so it never blinks at somebody enjoying the view
     if (W.gone > 40 || W.gone > 12 && W.still > 5) { W.told = W.still > 5 ? 1 : 0; Q23.shown = 0; questEl.classList.remove('q23hide'); } }; }
+
+// Ep 10 with the words hidden: the arrows were nearly lost in the dark. Each one still to be picked up has its own small light and a couple of
+// fireflies turning over it, the nearest one brightest, and a glint that runs up the shaft. Pull it out and its light goes with it.
+{ const l0 = lights39; lights39 = function (n) { l0(n); if (scene !== 'wild' || !ep10On() || PK22.cur || cut) return; const got = r4().got || {}; let best = -1, bd = 1e9;
+    SP39.forEach(([x, y], i) => { if (!got[i]) { const d = Math.hypot(hero.x - x, hero.y - y); if (d < bd) { bd = d; best = i; } } });
+    SP39.forEach(([x, y], i) => { if (got[i] || !near39(x, y, 60)) return; const p = i === best, b = .5 + .5 * Math.sin(anim * 1.9 + i * 1.7), k = .35 + .65 * Math.min(1, n);
+      LT39.push([x, y - 12, p ? 44 : 30, 0]); glow(x, y - 12, p ? 30 + b * 4 : 20, 'rgba(255,214,120,A)', (p ? .42 + b * .16 : .26) * k);
+      for (let f = 0; f < (p ? 4 : 2); f++) { const u = anim * (.8 + f * .17) + f * 2.1 + i, X = Math.round(x + Math.cos(u) * (9 + f * 3)), Y = Math.round(y - 20 + Math.sin(u * 1.6) * 8 - f * 2), a = .55 + .45 * Math.sin(anim * 3.1 + f * 1.9 + i); glow(X, Y, 7, 'rgba(214,240,120,A)', .5 * a * k); g.globalAlpha = Math.max(.25, a); g.fillStyle = '#f4ffb0'; g.fillRect(X, Y, 2, 2); g.globalAlpha = 1; }
+      const q = (anim * .55 + i * .31) % 1; if (q < .3) { const Y = Math.round(y - 4 - q / .3 * 22), e = Math.sin(q / .3 * 3.14); g.globalAlpha = e; g.fillStyle = '#fffbe0'; g.fillRect(x, Y - 2, 1, 5); g.fillRect(x - 2, Y, 5, 1); g.globalAlpha = 1; } }); }; }
