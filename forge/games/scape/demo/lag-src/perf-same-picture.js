@@ -1,0 +1,6 @@
+// same frozen frame in two builds, every jump point given: pictures must match. Also the full cost of a frame.
+const L=require('./lib.js'),fs=require('fs');(async()=>{const [,,f,tag,list,hrs]=process.argv;const {b,p,E,errs}=await L.open(f,{init:`{let s=7;Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647};window.__seed=v=>s=v}`});
+for(const i of list.split(','))for(const h of (hrs||'x').split(',')){await E(`__seed(7);localStorage.setItem(SAVE_KEY,JUMP27[${i}][2]);loadGame();slotClose();window.__sv=window.__sv||step;step=()=>{};0`);await p.waitForTimeout(500);
+const r=JSON.parse(await E(`(()=>{fade=0;${h==='x'?'':`hour=${h};`}anim=200;__seed(9);for(let k=0;k<30;k++){update(1/60);${h==='x'?'':`hour=${h};`}draw(lastDoor,lastNear)}fade=0;anim=300;__seed(5);draw(lastDoor,lastNear);const u=cv.toDataURL();const a=[];for(let k=0;k<20;k++){const t=performance.now();draw(lastDoor,lastNear);g.getImageData(0,0,1,1);a.push(performance.now()-t)}a.sort((x,y)=>x-y);return JSON.stringify([u,a[10]])})()`));
+fs.writeFileSync(`/tmp/w/p_${tag}_${i}_${h}.png`,Buffer.from(r[0].split(',')[1],'base64'));console.log(tag,i,h,r[1].toFixed(1)+'ms');await E('step=window.__sv;requestAnimationFrame(step);0');}
+console.log(tag,'errs',errs.slice(0,3));await b.close()})()
