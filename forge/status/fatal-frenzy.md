@@ -63,7 +63,7 @@ For the A·M·W OS / Zeitgeist Hub:
 
 ---
 
-## 25 Dec 2026 12:15 AEDT · feel test written for Fatal Frenzy (not run yet)
+## 25 Dec 2026 12:06 AEDT · feel test written for Fatal Frenzy (not run yet)
 - His ask: a feel test like Scape's, explained first, kept in the store so every window sees it. Scape's method was already in forge/studio/FEEL-TEST.md v1.1.
 - Added: games/fatal-frenzy/build/FEEL-TEST.md v1.0 (eight adrenaline feelings from his vision, seven players, eight stages, 18-match run). Linked from READINESS, the Studio Book README and the new-game template.
 - Waiting on his go to run it on toy 0.2.11 as the baseline.
