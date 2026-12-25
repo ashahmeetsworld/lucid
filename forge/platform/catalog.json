@@ -872,6 +872,13 @@
           "size": 43738952,
           "sha256": "43ad59447be53cb16e54d30b0bebee7fd9f6f8fc87678c3e6c80ae9319652dba",
           "notes": "Act 1 demo v0.99.40: the road to Kindlewick: old stone, wind in the grass, a home by the gate"
+        },
+        {
+          "version": "0.99.41",
+          "path": "forge/platform/builds/scape/0.99.41/index.html",
+          "size": 43741780,
+          "sha256": "e1068dc304f57c834c43402daf942c8e1a2af828602ab97eb2da37fcbf61e50c",
+          "notes": "Act 1 demo v0.99.41: morning sun on the port: lit house fronts, windows that catch it, chimney smoke"
         }
       ],
       "release": "upcoming",
