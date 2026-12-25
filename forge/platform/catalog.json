@@ -676,6 +676,13 @@
           "size": 42033031,
           "sha256": "8a6b4ecf55eb10b134ef3aa02d12783228f6bc9b45e2efebfff64b1e158c0639",
           "notes": "Act 1 demo v0.99.12: the letterboxes that came alive at night are gone; smoother nights and a smoother first haven"
+        },
+        {
+          "version": "0.99.13",
+          "path": "forge/platform/builds/scape/0.99.13/index.html",
+          "size": 42035210,
+          "sha256": "474b284590fbde79fceeaa506d4bc9538e344a759d43a9559e3dd3b9620508b3",
+          "notes": "Continue: dark hold while the save's ground paints (no visible freeze)"
         }
       ],
       "release": "upcoming",
