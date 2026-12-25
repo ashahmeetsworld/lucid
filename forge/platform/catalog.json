@@ -746,6 +746,13 @@
           "size": 42189912,
           "sha256": "7c079030fcb9437f2eee1c9879923a8fb2f2636bfb09763a13455ebb40c0166a",
           "notes": "Act 1 demo v0.99.22: No hitch on first sight of Kindlewick's houses, episode 16's old one, or the first steps after loading in the first haven"
+        },
+        {
+          "version": "0.99.23",
+          "path": "forge/platform/builds/scape/0.99.23/index.html",
+          "size": 42191726,
+          "sha256": "8f580a6537382a806638694ad783cb967c3657130792d73b2cb4e156fb20ae58",
+          "notes": "Ep 12 big stair: the Ranger shows the way on and leads you down"
         }
       ],
       "release": "upcoming",
