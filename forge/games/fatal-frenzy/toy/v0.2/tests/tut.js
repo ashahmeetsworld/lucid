@@ -31,5 +31,5 @@ let dbg=[];for(let i=0;i<3;i++){await tap('Space',30);dbg.push(await ev(()=>[FF.
 await ev(()=>{FF.tutSkip(13);});await frames(5);await tap('Tab');ok('last step FRENZY: Tab pops frenzy and the tutorial ends',await waitStep(14),{i:await step()});
 await p.waitForTimeout(300);await p.screenshot({path:'t-tut-done.png'});
 const lv=await ev(()=>FF.state.F.map(f=>f.lives));ok('nobody runs out of lives in practice',lv.every(l=>l===3),lv);
-ok('no page errors',errs.length===0,errs);{await ev(()=>{FF.start({players:1,bots:1,level:'idle',p1:'ass',tutorial:1,training:1});});const tr=await ev(()=>{const S=FF.state,f=S.F[0];FF.run(200);f.x=0;f.y=4000;FF.run(5);return{lives:f.lives,clock:S.clock,kind:f.kind};});ok('training: falling off costs no life, clock stays',tr.lives===3&&tr.clock===180*60,tr);}
+ok('no page errors',errs.length===0,errs);{await ev(()=>{FF.start({players:1,bots:1,level:'idle',p1:'ass',tutorial:1,training:1});});const tr=await ev(()=>{const S=FF.state,f=S.F[0];FF.run(200);f.x=0;f.y=4000;FF.run(5);return{lives:f.lives,clock:S.clock,kind:f.kind};});ok('training: falling off costs no life, clock stays',tr.lives===3&&tr.clock===300*60,tr);}
 console.log(results.filter(r=>r.pass).length+'/'+results.length+' passed');await b.close();})();

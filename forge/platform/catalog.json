@@ -810,6 +810,13 @@
           "size": 1141495,
           "sha256": "bac5b2956258eba387e0d59bc795f142f07ec1a04b68321d649145203e2d27bc",
           "notes": "bugs 1-4 + clarity 5-8 (x-ray through Lights Out, no stacked numbers, tutorial fixed, you are your colour, opening spotlight, frenzy alight + button, Easy start, recover card)"
+        },
+        {
+          "version": "0.2.13",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.13/index.html",
+          "size": 1142480,
+          "sha256": "2480929bb81c9ad9c121bf8fb1d4c834030fd2149b00d47a1b372b7949aa1caf",
+          "notes": "his 18 Dec rules: abyss-only deaths, flat knockback, frenzy from getting hit, longer rounds"
         }
       ]
     }
