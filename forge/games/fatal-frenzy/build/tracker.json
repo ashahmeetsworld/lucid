@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 2:10 am Melbourne time",
- "now": "Three main arenas, running until 10 am",
+ "updated": "Sat 26 Dec, 2:15 am Melbourne time",
+ "now": "Everything here by 10 am: arenas first",
  "sections": [
   {
    "title": "Settled",
@@ -96,12 +96,37 @@
      "todo",
      "Echo's new move set: everything happens twice",
      "Videos"
+    ],
+    [
+     "todo",
+     "New move sets for Assassin, Bouncer, Warden, Hexer, Anchor and Grappler",
+     "Essence 2"
+    ],
+    [
+     "todo",
+     "Hexer's new Q, our best guess",
+     "Essence 2"
+    ],
+    [
+     "todo",
+     "New keys as a second layout: Space, Q, W and E",
+     "Essence 3"
+    ],
+    [
+     "todo",
+     "Main menu in the Held Breath direction",
+     "Our pick"
+    ],
+    [
+     "todo",
+     "Sound as a language, on the sound page for your ears first",
+     "Essence 5"
     ]
    ]
   },
   {
    "title": "Waiting on you",
-   "note": "None of these stop the run. Each one unlocks the next piece.",
+   "note": "We're building our best guess at most of these. Your answer changes them.",
    "items": [
     [
      "wait",
@@ -120,27 +145,17 @@
     ],
     [
      "wait",
-     "Main menu: pick one of three directions",
-     "Menu"
-    ],
-    [
-     "wait",
-     "Why they fight, and the language of sound",
+     "Why they fight",
      "28 Dec"
     ],
     [
      "wait",
-     "The other fighters' move sets, Hexer's new Q and the ninth fighter",
+     "The ninth fighter: yours to choose, so not in this build",
      "30 Dec"
     ],
     [
      "wait",
-     "Keys: Space, Q, W and E under one hand",
-     "3 Jan"
-    ],
-    [
-     "wait",
-     "Runes: whether three fighters carry them",
+     "Runes: yours to choose, so not in this build",
      "30 Dec"
     ]
    ]
