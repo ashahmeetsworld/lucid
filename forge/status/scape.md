@@ -893,3 +893,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - FOUND: set-ups with swap and finish, most friends' moves, and guarding enemies are missing from the mine's and shrine's ordinary rooms. Nothing in a shop touches a fight. Outside, the witch is coded to fight like the Ranger, with arrows and no magic of her own.
 - FOUND: outside, E already passes a swing to the Ranger before the mine, which undercuts the "first swing ever" at the mine's boss.
 - The web of 15 to 20 rooms: rooms run in one fixed line; jumping to a room and remembering which room you reached exist; map, door memory and carried things don't.
+
+## 26 Dec 2026 · Scape · Taste monsters redrawn, Sight and Taste scaled up (drawing only, nothing in the game changed)
+- Ashah, 12:43am AEDT: Smell, Ego and Memory are the best so far, Hearing just after, Sight is as it should be, Taste needs to come up.
+- `games/scape/art/enemies/sheet-r1/`: monster-sheet-3x3-v0.4.png and taste-redrawn-v0.4.png. Scores and verdicts are in `art/enemies/SOURCE.md` v1.8. Ashah hasn't judged this round.

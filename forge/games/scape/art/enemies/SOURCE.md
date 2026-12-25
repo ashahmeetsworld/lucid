@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v1.7, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v1.8, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -25,6 +25,8 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Smell may be built first (his lean, 23 Dec: "its already a 9").
 
 ## His verdicts (newest first)
+- TASTE ROUND (26 Dec, sheet-r1 v0.4, drawing only, Ashah hasn't judged it): DRAFT rule "everything here offers you something; the light is the lure". Lurker = a sweet over a puddle that is a hand; cat = the neon was keeping the cat in; vending machine = the front is a door; dealer unchanged at rest, opens his coat (NOT an enemy). Reviewer finish / potential on v0.3, before one fix round, not scored again: lurker 7/9, cat 6.5/9, vending machine 7/9, dealer 6.5/8. The dealer's hat, black face and yellow eyes recall a known game character: flagged to Ashah, not changed. Sight and Taste are zoomed in on the 3x3 sheet, the boy with them.
+- 26 Dec 2026, 12:43am AEDT, the whole 3x3 sheet (Ashah): "so far smell, ego memory are the best...hearing shorltyy after that...sight is fine as is tits whati tsm enat to be...taste needs to be borught up". Sight and Taste to be scaled up so they can be read.
 - 26 Dec 2026, 12:41am AEDT, SMELL redrawn (sheet-r1 v0.2): Ashah typed one key to the left, "twa tiycw bUKWS ANWKK", read as "yes youve nailed smell". All five kept as drawn, including the ghost. Ashah confirmed it at 12:42am: "yeh thats it". Ego, Memory and Taste not judged yet.
 - SHEET ROUND 1 (25 Dec late, sheet-r1/, v0.2, drawing only, sent to Ashah 11:58pm): monster-sheet-3x3-v0.2.png = one landscape sheet, nine dungeons, only what was kept; Touch, Thinking and Awareness blank. smell-redrawn-v0.2.png = Smell before / resting / attacking / healed. New: all five Smell monsters, Ego judge / champion / mirror (+ leaner hands), Memory way home (a lit house as the bait) + four heat figures, Taste cat + vending machine (replaces the shopfront). Unchanged: archer, sitting sun, little door, dreamer, lurker, dealer, all of Sight and Hearing. Blind reviewer on v0.1, finish / potential, BEFORE one fix round (not scored again): grin 6/7.5, mourner 7.5/9, reek 5.5/7.5, acid rain 7/8.5, king 6.5/8.5, judge 7.5/9, champion 6/8, mirror 7.5/9, leaner 6.5/8.5, way home 7/9, heat 5.5/8, cat 7/8.5, vending machine 6.5/8. Run: smell.py, taste.py, act3.py, then sheet.py <lucid root> <out dir> <version>.
 - 25 Dec 2026, 11:39 to 11:45pm AEDT, Ashah's pinned comments on deities-r1 and the family line-up (their rule: no comment = comes off):
