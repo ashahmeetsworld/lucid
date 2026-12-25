@@ -188,3 +188,4 @@ Status: `open` (not acted on yet) · `asked` (waiting on his answer) · `done` (
 - CORRECTED 6:20 am: the earlier arena numbers were wrong because the test players could not see floors. With seeing players (0.2.72, shipped defaults) a first-timer wins on Easy 24 of 32 in the hall, 23 in breaks, 25 in sinks, 27 in splits. The arenas are fine for newcomers. Normal: 5 to 11 of 32.
 - One spot left: in breaks, a fifth to a third of a first-timer's lost lives come with nobody hitting them, when the floor goes. Fold it into "what does the pit do with the people who fall in?".
 - Gentler Normal (0.2.71, off) matters less than it looked.
+- 0.2.73 is the final overnight Catalyst build. Air attacks: 24 of 56 slots still shared (air up Space, air up E, air down E). Draft 0.2.74 takes that to 0 but reads 18 of 19 on the effects-lock check (heat 0.44 on four fixed fights, floor 0.45; 0.481 over 24 fights against 0.484 on 0.2.73). Held for Ashah's OK.
