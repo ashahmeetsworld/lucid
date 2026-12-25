@@ -186,6 +186,18 @@ P.add(rail(1500 - 1130, '#8a8cb4', 18, 16), 1130, 560, key=560, solid=(0, -3, 37
 for x in range(20, W, 64): P.light(x, 592, 4, 74, TEAL, .42)
 P.add(tree(R, 52, 74, '#4a8a62'), 1140, 560, solid=(20, -6, 34, 1)); P.add(tree(R, 48, 70, '#3f7f6a'), 940, 562, solid=(20, -6, 32, 1)); P.add(tree(R, 50, 70, '#4a8a62'), 1438, 722, solid=(20, -6, 32, 1)); P.add(planter(R, 46, '#7a7a9a'), 1432, 728, solid=(0, -8, 48, 1))
 
+# --- the east end: somewhere to eat, somewhere to wait
+def cart(w, c, rng):
+    s = Spr(w + 8, 72); [s.r(x, 20, 2, 44, '#8a5a48') for x in (6, w)]; s.r(8, 22, w - 8, 24, '#3a2440'); s.r(8, 22, w - 8, 8, '#ffcf88', 220); s.r(4, 44, w, 5, '#d8985a'); s.r(4, 44, w, 1, '#ffd8a0'); s.r(4, 49, w, 15, '#8a4a40'); [s.r(x, 49, 1, 15, '#6a3438') for x in range(12, w, 9)]
+    for i, x in enumerate(range(12, w - 10, 14)): s.ell(x + 4, 41, 5, 4, ['#5a6a80', '#c8d0d8', '#7a5a60'][i % 3]); s.r(x, 38, 9, 2, '#f8e8c8', 170)
+    for i in range(4, w - 4, 11): s.r(i + 1, 19, 9, 12, c); s.r(i + 1, 19, 9, 1, lit(c, .4)); s.r(i + 9, 20, 1, 11, dim(c, .3)); glyph(s, i + 3, 22, 5, '#fff0d8', rng, 60)
+    s.poly([(8, 2), (w - 2, 2), (w + 6, 19), (1, 19)], dim(c, .12)); s.r(8, 2, w - 9, 2, lit(c, .4)); [s.line(8 + i * (w - 10) / 7, 3, 1 + i * (w + 5) / 7, 19, dim(c, .35)) for i in range(1, 7)]
+    for x in (14, w - 10): s.ell(x, 64, 6, 6, '#2a2038'); s.ell(x, 64, 2, 2, '#c89868')
+    return s.outline()
+for x, w, c in ((1136, 72, '#c84a48'), (1326, 66, '#3a6a9a')): P.add(cart(w, c, R), x, 722, solid=(2, -12, w + 6, 1)); P.light(x + w / 2, 730, 26, 110, AMBER, 1.1); P.light(x + w / 2, 726, 40, 60, AMBER, .5)
+s = Spr(96, 62); s.r(1, 1, 94, 6, '#7a8ab8'); s.r(1, 1, 94, 1, '#c8d4f0'); s.r(3, 7, 90, 2, CREAM, 255); [s.r(x, 7, 3, 54, '#5a688c') for x in (3, 64, 90)]; s.r(6, 12, 58, 34, '#3a4a74'); [s.line(10 + i * 18, 40, 24 + i * 18, 16, '#5a6ea0') for i in range(3)]; s.r(6, 46, 58, 4, '#c8925c'); s.r(6, 46, 58, 1, '#f0c088'); s.r(10, 50, 2, 10, '#3a3858'); s.r(56, 50, 2, 10, '#3a3858'); s.r(67, 12, 23, 40, '#ffb0c8', 240); s.r(67, 12, 23, 2, '#ffffff', 255); icon(s, 72, 18, 'cup', '#c83a68', 250); [s.r(71, 32 + i * 5, 15, 2, '#c83a68', 245) for i in range(3)]
+P.add(s.outline(), 1010, 914, solid=(0, -8, 96, 1)); P.light(1088, 922, 28, 90, PINK, .7); P.light(1040, 922, 44, 96, CREAM, .8)
+
 # --- the dead street
 for x, w, h, k, c in [(900, 134, 128, 'brick', '#5a5058'), (1034, 130, 96, 'panel', '#4c5a62'), (1404, 100, 118, 'brick', '#5c4e54')]:
     b = B(w, h, 40, R, k, c, 0, ac=.1); f = h + 40; shutter(b, 12, f, 48, 36, '#5a6068'); door(b, w - 40, f, 20, 40, '#4a4a58'); 
@@ -200,12 +212,12 @@ b.line(40, 78, 62, 98, '#5a7088'); b.line(110, 96, 126, 76, '#5a7088'); b.r(0, 1
 for i in range(0, 90, 2): b.r(i, 46, 2, R.randrange(2, 14), R.choice(['#3a6a50', '#4a7a58']))
 place(b, 1166, 430, 46); sign(board(110, 20, '#8a4048', '#d8b8a0', R, 'cup', em=0), 1180, 430, 66, RED, 1, 0)
 sign(tube(30, 24, '#ffb060', R, 'cup', '#2a2440'), 1330, 430, 60, AMBER, 64, .5, 'f9')
-for x, y, c in ((946, 476, '#8a5a4a'), (1052, 520, '#a84448'), (1230, 482, '#5a7a88'), (1384, 526, '#8a8a68')): P.add(car(c, R), x, y, solid=(4, -14, 74, 1))
+for x, y, c in ((946, 476, '#8a5a4a'), (1052, 520, '#a84448'), (1196, 484, '#5a7a88'), (1384, 526, '#8a8a68')): P.add(car(c, R), x, y, solid=(4, -14, 74, 1))
 for _ in range(46): x, y = R.randrange(904, W - 24), R.choice([450, 452, 536, 540, 546, 470, 510]); P.add(weeds(R, R.randrange(12, 26), R.choice(['#4a8a58', '#5a9a5c', '#3a7a5a'])), x, y + R.randrange(4), mirror=0)
 for x in (1010, 1064):
     s = Spr(50, 30); s.r(6, 8, 4, 22, '#8a8a98'); s.r(40, 8, 4, 22, '#8a8a98'); [s.r(1 + i, 5, 1, 9, '#e8583e' if ((i + 3) // 8) % 2 else '#f0e4d8') for i in range(48)]; s.r(1, 5, 48, 1, '#fff4e8'); s.r(20, 0, 7, 5, '#e8a030', 200); P.add(s.outline(), x - 34 if x == 1010 else x + 26, 552, solid=(0, -4, 50, 1), tag='bl')
-s = Spr(56, 26); s.r(1, 10, 54, 15, '#3a4048'); s.r(3, 12, 50, 12, '#0c1420'); s.r(1, 10, 54, 2, '#9aa4a8'); [s.r(6, 14 + i * 3, 44, 1, mix('#4ad0a0', '#0c1420', .35 + i * .18), 200) for i in range(4)]; s.poly([(3, 9), (14, 1), (54, 1), (46, 9)], '#6a747a'); s.r(14, 1, 40, 1, '#a8b4b8'); P.add(s.outline(), 1296, 466, solid=(0, -14, 58, 1)); P.light(1324, 470, 2, 74, '#4af0b0', .75); P.meta['hatch'] = [1324, 474]
-P.sky[300:566, 960:] = .92
+s = Spr(56, 26); s.r(1, 10, 54, 15, '#3a4048'); s.r(3, 12, 50, 12, '#0c1420'); s.r(1, 10, 54, 2, '#9aa4a8'); [s.r(6, 14 + i * 3, 44, 1, mix('#4ad0a0', '#0c1420', .35 + i * .18), 200) for i in range(4)]; s.poly([(3, 9), (14, 1), (54, 1), (46, 9)], '#6a747a'); s.r(14, 1, 40, 1, '#a8b4b8'); P.add(s.outline(), 1296, 466, solid=(0, -14, 58, 1)); P.light(1324, 474, 2, 120, '#4af0b0', 1.15); P.meta['hatch'] = [1324, 474]
+P.sky[300:566, 960:] = 1.22
 
 # --- along the quay: what you see first from the water
 x = 0; Q = [(132, 158, 'brick', '#5c4260', .7, 'shop', '#6a3a58', '#ffd890', ('#c85a60', '#f0e0c8'), AMBER), (138, 204, 'panel', '#3a4270', .7, 'open', '#7a4038', '#ffc070', ('#e07a3a', '#f8e8c8'), AMBER), (124, 146, 'tile', '#3f5a74', .6, 'shop', '#2f5a78', '#c0f4f0', None, TEAL), (150, 212, 'panel', '#41396c', .75, 'open', '#5a3a78', '#ffc8dc', ('#8a5ac8', '#ffe0f0'), PINK), (150, 164, 'brick', '#64464e', .65, 'shop', '#7a4a38', '#ffd890', ('#4a8a78', '#f0e8c8'), AMBER)]
@@ -257,21 +269,21 @@ for x, y, c in ((410, 1370, '#4a7a90'), (980, 1420, '#a85a50'), (1210, 1350, '#5
 
 # --- avenue things
 for x in (446, 620, 830, 1120, 1300): P.add(lamp(64), x, 727, solid=(3, -4, 11, 1)); P.light(x + 14, 730, 54, 96, CREAM, .75); P.light(x + 14, 730 + 3, 9, 62, '#ffd9a0', .62)
-for x in (440, 560, 840, 960, 1180, 1330, 1470): P.add(lamp(64), x, 897, solid=(3, -4, 11, 1)); P.light(x + 14, 899, 54, 100, CREAM, .8); P.light(x + 14, 899 + 3, 9, 62, '#ffd9a0', .62)
+for x in (440, 560, 840, 972, 1180, 1330, 1470): P.add(lamp(64), x, 897, solid=(3, -4, 11, 1)); P.light(x + 14, 899, 54, 100, CREAM, .8); P.light(x + 14, 899 + 3, 9, 62, '#ffd9a0', .62)
 def cab(c, on):
     s = car(c, R, False); s.r(35, 0, 9, 4, on, 255); s.r(72, 20, 3, 4, '#ff5548', 255); s.r(2, 20, 3, 4, '#fff6d0', 255); return s
 P.add(cab('#e8b84a', '#fff2c0'), 560, 772, solid=(3, -15, 74, 1)); P.light(556, 772, 10, 60, '#fff2c0', .8); P.add(cab('#4a78b8', '#c8f4ff'), 1250, 868, solid=(3, -15, 74, 1)); P.light(1246, 868, 10, 60, '#fff2c0', .8)
 P.add(signal(2), 676, 727, solid=(2, -4, 10, 1)); P.add(signal(2), 818, 896, solid=(2, -4, 10, 1)); P.add(signal(0), 1006, 727, solid=(2, -4, 10, 1)); P.add(signal(0), 1108, 896, solid=(2, -4, 10, 1))
 P.light(680, 730, 44, 50, '#50e0a0', .6); P.light(824, 898, 44, 50, '#50e0a0', .6)
-for x in list(range(860, 1010, 48)) + list(range(1130, 1490, 48)) + list(range(436, 670, 48)): P.add(rail(46), x, 921, solid=(0, -3, 46, 2))
+for x in list(range(860, 960, 48)) + list(range(1130, 1490, 48)) + list(range(436, 670, 48)): P.add(rail(46), x, 921, solid=(0, -3, 46, 2))
 P.add(tree(R, 46, 66, '#3f8a68'), 500, 912, solid=(19, -6, 31, 1)); P.add(tree(R, 46, 66, '#4a8a60'), 900, 912, solid=(19, -6, 31, 1)); P.add(tree(R, 46, 66, '#3f8a68'), 1240, 912, solid=(19, -6, 31, 1))
-P.add(bike('#e85a6a', '#f0c040'), 1140, 912, solid=(2, -5, 36, 1)); P.add(bench(), 1390, 914, solid=(0, -6, 42, 1)); P.add(bin_(), 604, 914, solid=(0, -7, 16, 1)); P.add(vending('#8a5ac8'), 1210, 700, solid=(0, -8, 24, 3)); P.light(1222, 712, 22, 66, VIO, .5)
+P.add(bike('#e85a6a', '#f0c040'), 1150, 912, solid=(2, -5, 36, 1)); P.add(bench(), 1390, 914, solid=(0, -6, 42, 1)); P.add(bin_(), 604, 914, solid=(0, -7, 16, 1)); P.add(vending('#8a5ac8'), 1210, 700, solid=(0, -8, 24, 3)); P.light(1222, 712, 22, 66, VIO, .5)
 
 
 # ==== who's about (working labels) ================================================================================
 S = lambda r, x, y, d='front', **k: dict(r=r, x=x, y=y, d=d, **k)
-P.meta['folk'] = [S(4, 306, 360, 'behind', hide=1), S(6, 560, 1246, 'left'), S(9, 1354, 480, 'left'), S(8, 1160, 650, 'front'), S(2, 926, 716, 'front'), S(11, 1290, 654, 'sit_front', dy=-4),
-  S(0, 0, 0, path=[[470, 716], [900, 716]], u='#e8e0f0'), S(3, 0, 0, path=[[1330, 906], [830, 906]], u='#3a4a80'), S(1, 0, 0, path=[[1150, 906], [1440, 906]], sp=44), S(5, 0, 0, path=[[749, 700 + 12], [749, 1200]], u='#e85a90'), S(7, 0, 0, path=[[60, 772], [390, 772]]), S(3, 0, 0, path=[[1440, 716], [1130, 716]], u='#5a5a8a'),
+P.meta['folk'] = [S(4, 1172, 716, 'behind', hide=1), S(3, 1158, 738, 'back', u='#3a4a80'), S(7, 1190, 738, 'back'), S(8, 1360, 740, 'back'), S(0, 1032, 906, 'sit_front', dy=-3), S(5, 0, 0, path=[[1050, 900], [1050, 712]], u='#f0f0f4', rest=3), S(1, 0, 0, path=[[770, 1200], [770, 900]], rest=2), S(6, 0, 0, path=[[728, 1690 - 40], [728, 1240]], rest=5, u='#4a7a90'), S(4, 306, 360, 'behind', hide=1), S(6, 600, 1246, 'left'), S(9, 1354, 480, 'left'), S(8, 1160, 650, 'front'), S(2, 926, 716, 'front'), S(11, 1290, 654, 'sit_front', dy=-4),
+  S(0, 0, 0, path=[[470, 716], [834, 716]], u='#e8e0f0'), S(3, 0, 0, path=[[1330, 888], [830, 888]], u='#3a4a80'), S(1, 0, 0, path=[[1150, 888], [1440, 888]], sp=44), S(5, 0, 0, path=[[749, 700 + 12], [749, 1200]], u='#e85a90'), S(7, 0, 0, path=[[60, 772], [390, 772]]), S(3, 0, 0, path=[[1440, 742], [1130, 742]], u='#5a5a8a'),
   S(5, 0, 0, path=[[60, 396], [840, 396]], u='#48b8b0'), S(0, 130, 860, 'back'), S(11, 236, 862, 'back'), S(2, 352, 860, 'back'), S(4, 60, 728, 'back'), S(6, 200, 730, 'back', u='#d8584a'), S(7, 332, 398, 'back'), S(0, 352, 402, 'left', u='#f0c23c'), S(3, 545, 372, 'sit_front', dy=-4),
   S(5, 214, 1222, 'back', u='#8a5cff'), S(7, 440, 1220, 'front', u='#58c0e8'), S(1, 930, 1222, 'back'), S(0, 0, 0, path=[[60, 1230 - 16], [280, 1214]], u='#e8b432'), S(3, 0, 0, path=[[1240, 1214], [840, 1214]], u='#c84a58'), S(11, 1160, 1226, 'left'), S(2, 1330, 1218, 'back', u='#f4f4f0')]
 
@@ -299,7 +311,7 @@ for _ in range(900):
     x, y = R.randrange(W - 12), R.randrange(SEA + 6, H - 1)
     if not (PX0 - 12 < x < PX1 and y < PY1 + 26): q = P.gv[y, x:x + R.randrange(3, 10)]; q[:] = np.clip(q * 1.35 + .03, 0, 1)
 P.gv[SEA:SEA + 5] *= np.linspace(.35, .9, 5)[:, None, None]; P.gv[SEA:PY1 + 10, PX1:PX1 + 12] *= .55; P.gv[SEA:PY1, PX0 - 5:PX0] *= .6
-P.meta.update(tag='Draft 0.1  ·  the city', mirror=.16, sea=[SEA, H], pier=[PX0, PX1, PY1], rail=[592], start=[749, 1640], name='city')
+P.meta.update(tag='Draft 0.1  ·  the city', mirror=.16, sea=[SEA, H], pier=[PX0, PX1, PY1], rail=[592], lead=[[1270, 1800, .24], [780, 1000, .12]], start=[749, 1640], name='city')
 P.meta['doors'] = [dict(x=943, y=712, to='shop', label='to go in'), dict(x=1324, y=474, to='lab', label='to climb down')]
 if __name__ == '__main__':
     P.write('out/city'); im = P.picture(); im.save('/tmp/h/city.png'); print(im.size, len(P.things), len(P.lights))

@@ -27,3 +27,7 @@ X.over = (a, cx, cy) => { const g = a.g, t = a.anim; if (tr.t > 0 || tr.on) { co
   // steam off the food, a breath of it over each stall
   for (const [x, y] of [[308, 330], [52, 806], [150, 802], [250, 806], [360, 802], [336, 1210], [1012, 1212]]) { if (x < cx - 20 || x > cx + a.W + 20 || y < cy - 20 || y > cy + a.H + 40) continue; for (let i = 0; i < 4; i++) { const k = (t * .28 + i / 4 + x * .013) % 1; g.fillStyle = `rgba(226,220,240,${(.2 * (1 - k)).toFixed(2)})`; const r = 2 + k * 4 | 0; g.fillRect(Math.round(x + Math.sin(k * 5 + i) * 4) - r / 2 | 0, Math.round(y - k * 30), r, r); } } };
 X.screen = (a, W, H) => { const g = a.g; g.fillStyle = 'rgba(178,204,255,.30)'; for (const [x, y, s] of drops) { const px = x * W | 0, py = y * H | 0, l = s > 1 ? 9 : 6; g.fillRect(px, py, 1, l >> 1); g.fillRect(px - 1, py + (l >> 1), 1, l >> 1); } }; }
+
+HAVEN_FX.room = {};
+{ const X = HAVEN_FX.lab = {}; X.over = (a, cx, cy) => { const g = a.g, t = a.anim; for (const [x, y, k] of [[52, 132, 0], [96, 128, 1], [346, 128, 2], [392, 132, 3], [60, 236, 4], [386, 236, 5]]) { for (let i = 0; i < 5; i++) { const p = (t * .22 + i * .2 + k * .13) % 1; g.fillStyle = `rgba(220,255,244,${.75 * (1 - p)})`; g.fillRect(x + 8 + (i * 7 + k * 3) % 20, Math.round(y - 18 - p * 52), i % 3 ? 1 : 2, i % 3 ? 1 : 2); } a.glow(x + 18, y - 44, 40, '90,240,190', .16 + .08 * Math.sin(t * 1.1 + k)); }
+    a.glow(242, 72, 44 + 0, '150,255,220', .3 + .22 * Math.sin(t * .8) + .08 * Math.sin(t * 2.9)); }; }
