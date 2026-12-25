@@ -47,3 +47,4 @@ Newest on top. `date · project · version · what changed`
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: three lessons from his play notes (key spectacle to meaning and count it per minute; readability as a layer, not a cut; an easy opponent is weak, not idle).
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: drawing code must never write to the game state (a replay check catches it).
 - 2026-12-25 · Scape · SET-FROM-THE-CHAT.md v1.0 (new): how the dungeons, havens and party were built, what Ashah turned down, unwritten lessons. COHESIVE-SET.md v1.1: steps 3, 6, 7, the frame note and the limits corrected from the chat. README.md: one row.
+- 2026-12-25 · A·M·W OS · Added `WORLD-AND-CAST-FROM-THE-OS.md` and `MEME-COMMERCE.md`, asked for by Fatal Frenzy with his OK. His words are marked HIS and kept apart from our reading.
