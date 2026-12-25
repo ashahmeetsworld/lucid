@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.58';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.59';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -63,6 +63,8 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_slide:{cls:'special',sp:1,su:5,ac:14,re:14,dmg:7,kb:7,stun:18,hs:4,bx:null,reach:62,top:-30,h:30,kx:0.3,ky:1.05,slide:15},
   r_launch:{cls:'heavy',su:8,ac:4,re:16,dmg:9,kb:10,stun:28,hs:6,bx:-24,reach:96,top:-160,h:120,kx:0.2,ky:1.2,jc:1},
   /* v0.2.41 the magnet as one of Grappler's moves (his 25 Dec 18:55): anyone he has thrown stays charged for 2 s; his Q then flings them into the nearest rival, or calls them back to him in a 1v1 */
+  w_slam:{cls:'special',su:0,ac:0,re:0,dmg:6,kb:3,stun:34,hs:7,reach:0,top:0,h:0,kx:1,ky:0.3},
+  w_smash:{cls:'heavy',su:0,ac:0,re:0,dmg:15,kb:13,stun:30,hs:9,reach:0,top:0,h:0,kx:1,ky:0.5},
   a_open:{cls:'special',su:0,ac:0,re:0,dmg:0,kb:8,stun:24,hs:6,reach:0,top:0,h:0,kx:0.8,ky:0.6},
   g_butt:{cls:'heavy',su:0,ac:0,re:0,dmg:4,kb:0,stun:22,hs:5,reach:0,top:0,h:0,kx:0,ky:0},
   g_magnet:{cls:'special',su:6,ac:0,re:16,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,magnet:1},
@@ -443,7 +445,7 @@ function upd(S,f){
   physics(S,f,dir);
   if(f.broken&&!f.sdBroken&&f.st!=='stun'&&f.ground){if(++f.brokenT>=BROKEN_GRACE){f.broken=false;f.hp=BROKEN_BACK;ev(S,'recover',{s:f.slot,x:f.x,y:f.y});}}
 }
-function startAtk(S,f,n){const m=MOVES[n];if(RULES.sets&&f.kind==='ass'&&m.cls==='heavy')woundOpen(S,f);if(RULES.gears&&f.kind==='rush'){const gap=S.tick-(f.lastAtkE|0);f.dstop=(m.cls==='heavy'&&f.gear===3&&gap>=12&&gap<=45)?1:0;}f.st='atk';f.lastAtkF=S.tick;f.atkW=((f.atkW||0)*Math.pow(0.985,S.tick-(f.atkWF||S.tick)))+1;f.atkWF=S.tick;f.mv=n;f.mf=0;f.hitIds=0;f.chain=(m.cls==='light'&&(!m.air||m.ck))?1:0;
+function startAtk(S,f,n){const m=MOVES[n];if(RULES.sets&&f.kind==='ward'&&m.cls==='heavy'&&!m.sp)wallSmash(S,f);if(RULES.sets&&f.kind==='ass'&&m.cls==='heavy')woundOpen(S,f);if(RULES.gears&&f.kind==='rush'){const gap=S.tick-(f.lastAtkE|0);f.dstop=(m.cls==='heavy'&&f.gear===3&&gap>=12&&gap<=45)?1:0;}f.st='atk';f.lastAtkF=S.tick;f.atkW=((f.atkW||0)*Math.pow(0.985,S.tick-(f.atkWF||S.tick)))+1;f.atkWF=S.tick;f.mv=n;f.mf=0;f.hitIds=0;f.chain=(m.cls==='light'&&(!m.air||m.ck))?1:0;
   f.conn=0;if(m.rush&&!f.ground)f.sideUsed=true;ev(S,'swing',{s:f.slot,m:m.cls,mv:n});}
 /* v0.2.4 combo routes: what Space or E does next depends on the hit you are in, the direction you hold and your timing (a pause = late) */
 const ROUTES={
@@ -584,7 +586,7 @@ function spec9(S,f,m){
     f.x=clamp(f.x,-BLAST_X+80,BLAST_X-80);ev(S,'blink',{s:f.slot,x:ox,y:oy,x2:f.x,y2:f.y});}
   if(m.smoke){f.hide=m.smoke;ev(S,'smoke',{s:f.slot,x:f.x,y:f.y});}
   if(m.zone==='pull'){S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='pull'));S.Z.push({k:'pull',o:f.slot,x:f.x+f.face*70,y:f.y,r:170,life:300});ev(S,'zone',{s:f.slot,k:'pull',x:f.x+f.face*70,y:f.y});}
-  if(m.zone==='wall'){S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='wall'&&!z.cell));S.Z.push({k:'wall',o:f.slot,x:f.x+f.face*(DIM[f.kind].w/2+30),y:f.y,w:22,h:150,life:240,hm:0,cd:0});ev(S,'zone',{s:f.slot,k:'wall',x:f.x+f.face*60,y:f.y});}
+  if(m.zone==='wall'){if(RULES.sets){const mine=S.Z.filter(z=>z.o===f.slot&&z.k==='wall'&&!z.cell);if(mine.length>=WALL_MAX){const old=mine[0];S.Z=S.Z.filter(z=>z!==old);}}else S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='wall'&&!z.cell));S.Z.push({k:'wall',o:f.slot,x:f.x+f.face*(DIM[f.kind].w/2+30),y:f.y,w:22,h:150,life:RULES.sets?WALL_LIFE:240,hm:0,cd:0,hp:WALL_HP});ev(S,'zone',{s:f.slot,k:'wall',x:f.x+f.face*60,y:f.y});}
   if(m.zone==='curse'){S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='curse'));S.Z.push({k:'curse',o:f.slot,x:f.x,y:f.y,r:140,life:300});ev(S,'zone',{s:f.slot,k:'curse',x:f.x,y:f.y});}
   if(m.zone==='mine'){const mn=S.Z.filter(z=>z.o===f.slot&&z.k==='mine'&&z.life>0);if(mn.length>=2)mn[0].life=0;S.Z.push({k:'mine',o:f.slot,x:f.x+f.face*34,y:f.y,arm:30,life:600,hm:0});ev(S,'zone',{s:f.slot,k:'mine',x:f.x+f.face*34,y:f.y});}
   if(m.zone==='turret'){S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='turret'));S.Z.push({k:'turret',o:f.slot,x:f.x+f.face*44,y:f.y,face:f.face,cd:20,life:300,hm:0});ev(S,'zone',{s:f.slot,k:'turret',x:f.x+f.face*44,y:f.y});}
@@ -608,6 +610,15 @@ const TIP_MAX=3,TIP_KEEP=300,TIP_IN=0.25;
 function tipX(f,m){return (RULES.sets&&f.kind==='boun'&&!m.around&&f.tipN)?1+0.15*f.tipN:1;}
 const WOUND_KEEP=0.35,WOUND_CAP=24,WOUND_CARRY=4,WOUND_LIFE=480,WOUND_NEAR=130;
 function woundOpen(S,a){for(const t of S.F){const o=t.wound&&t.wound[a.slot];if(!o)continue;delete t.wound[a.slot];if(t.out||t.respawn)continue;const near=Math.abs(t.x-a.x)<WOUND_NEAR&&Math.abs(t.y-a.y)<90&&Math.sign(t.x-a.x)===a.face;MOVES.a_open.dmg=o.d*(near?2:1)/(RULES.legacy?1:RULES.dmg);MOVES.a_open.kb=near?11:7;ev(S,'woundopen',{s:a.slot,v:t.slot,x:t.x,y:t.y-60,n:o.n,near:near?1:0});const st=t.blocking;t.blocking=false;applyHit(S,a,t,'a_open',Math.sign(t.x-a.x)||a.face,t.x,true);t.blocking=st;}}
+/* v0.2.59 Warden's move set (design/move-sets-v1.0): walls anything off. Q raises a wall (up to three at once, 7 s each) and the walls are solid for everyone, him too. Knock someone into a wall and they slam: stunned, the wall cracks (three slams and it falls). E next to his own wall smashes it: his biggest hit, and it costs him his shelter. RULES.sets */
+const WALL_MAX=3,WALL_LIFE=420,WALL_HP=3,WALL_SLAM_V=5;
+function wallStep(S){if(!RULES.sets)return;const W=S.Z.filter(z=>z.k==='wall'&&!z.cell);if(!W.length)return;
+  for(const t of S.F){if(t.out||t.respawn)continue;const d=DIM[t.kind];for(const z of W){if(z.life<=0)continue;if(!(t.y>z.y-z.h&&t.y-d.h<z.y))continue;const gap=z.w/2+d.w/2,dx=t.x-z.x;if(Math.abs(dx)>=gap)continue;
+    const side=Math.sign(dx)||(t.vx>0?-1:1);t.x=z.x+side*gap;
+    if(t.st==='stun'&&Math.abs(t.vx)>WALL_SLAM_V&&Math.sign(t.vx)===-side&&t.slot!==z.o&&S.tick-(z.cd2|0)>20){z.cd2=S.tick;const o=S.F[z.o];t.vx=side*2;applyHit(S,o,t,'w_slam',side,z.x,true);z.hp--;ev(S,'wallslam',{s:z.o,v:t.slot,x:z.x,y:t.y-60,hp:z.hp});if(z.hp<=0){z.life=0;ev(S,'wallbreak',{s:z.o,x:z.x,y:z.y-70});}}
+    else if(Math.sign(t.vx)===-side)t.vx=0;}}}
+function wallSmash(S,f){const z=S.Z.find(z=>z.k==='wall'&&!z.cell&&z.o===f.slot&&z.life>0&&Math.abs(z.x-f.x)<140&&Math.abs(z.y-f.y)<60&&Math.sign(z.x-f.x)===f.face);if(!z)return;z.life=0;ev(S,'wallsmash',{s:f.slot,x:z.x,y:z.y-70});
+  for(const t of S.F){if(t===f||!hittable(t))continue;if(Math.abs(t.x-z.x)<170&&Math.abs(t.y-z.y)<120&&Math.sign(t.x-f.x)===f.face)applyHit(S,f,t,'w_smash',f.face,z.x,true);}}
 const HOLD_MAX=110,HOLD_IDLE=45,HOLD_BACK=1.5,HOLD_BREAK=8;
 function holdStart(S,a,t){a.hold=t.slot;a.holdT=0;a.holdI=0;a.st='idle';a.mv=null;a.vx=0;t.held={by:a.slot,n:0,bT:-99};t.st='stun';t.stun=999;t.mv=null;t.blocking=false;t.q=0;t.lastHit=a.slot;t.lastHitF=S.tick;ev(S,'hold',{s:a.slot,v:t.slot,x:t.x,y:t.y-60});}
 function holdEnd(S,a,how){const t=S.F[a.hold];a.hold=null;if(t&&t.held){const n=t.held.n;t.held=null;if(t.st==='stun')t.stun=Math.min(t.stun,how===2?2:18);if(how!==2&&n>0&&!((t.magCD|0)>S.tick))t.mag={by:a.slot,t:120+40*n};}}
@@ -638,7 +649,7 @@ function leashStep(S){
       if(d<60){if(v.magT.home){v.vx=0;v.vy=0;v.stun=30;v.magCD=S.tick+240;ev(S,'magnet',{s:v.magT.by,v:v.slot,x:v.x,y:v.y-60,home:2});}else{const dir=Math.sign(g.x-v.x)||1;applyHit(S,gr,g,'g_maghit',dir,g.x,true);applyHit(S,gr,v,'g_maghit',-dir,v.x,true);}v.magT=null;}}
   }
 }
-function world9(S){leashStep(S);holdStep(S);
+function world9(S){leashStep(S);holdStep(S);wallStep(S);
   if(S.lowG>0)S.lowG--;if(S.dark>0)S.dark--;
   if(S.opts.training)for(const f of S.F)if(!f.isBot&&f.fz===0&&f.frenzy<100)f.frenzy=Math.min(100,f.frenzy+0.5); // training: frenzy refills in ~3 s
   // history for the replay shake: one point every 10 frames, 12 kept
@@ -930,6 +941,7 @@ function botThink(S,f){
   if(f.kind==='anch'&&f.leash&&f.st==='idle'){const t=S.F[f.leash.t];if(t){const nearEdge=!floorGone(S)&&Math.abs(t.x)>MAIN.x1-260,crowd=S.F.some(o=>o!==f&&o!==t&&!o.out&&!o.respawn&&Math.hypot(o.x-f.x,o.y-f.y)<240),r=rnd(S);b.hold=0;b.t=Math.max(b.t,4);
     if(nearEdge&&r<0.7)return B.SPECIAL;if(crowd&&r<0.7)return B.HEAVY;return (r<0.55&&!f.leash.yk)?B.LIGHT:(r<0.75?B.SPECIAL:B.HEAVY);}}
   if(f.kind==='grap'&&f.st==='idle'&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)&&rnd(S)<0.35){b.hold=0;return B.SPECIAL;}
+  if(f.kind==='ward'&&RULES.sets&&f.st==='idle'&&f.ground){const z=S.Z.find(z=>z.k==='wall'&&!z.cell&&z.o===f.slot&&z.life>0&&Math.abs(z.x-f.x)<140&&Math.abs(z.y-f.y)<60);if(z&&S.F.some(t=>t!==f&&!t.out&&!t.respawn&&Math.abs(t.x-z.x)<170&&Math.sign(t.x-f.x)===Math.sign(z.x-f.x))&&rnd(S)<0.3){b.hold=0;f.face=Math.sign(z.x-f.x)||f.face;return B.HEAVY;}}
   if(f.kind==='ass'&&RULES.sets&&f.st==='idle'){let w=0;for(const v of S.F)if(v.wound&&v.wound[f.slot])w+=v.wound[f.slot].d;if(w>=9&&rnd(S)<0.3){b.hold=0;return B.HEAVY;}}
   let gx=tg.x,gy=tg.y;
   if(S.charge&&f.fz===0&&f.frenzy<100){const dc=Math.abs(S.charge.x-f.x)+Math.abs(S.charge.y-f.y);if(dc<best*0.9){gx=S.charge.x;gy=S.charge.y+20;}}
@@ -1471,6 +1483,8 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'drag':fx.beam(e.x,e.y,e.x+d*320,e.y+60,FT.anch.col,{w:14,ribbon:true,l:20});fx.kick(8,18);break;
     case 'magnet':fx.ring(e.x,e.y,FT.grap.col,e.home===2?36:60);if(e.home!==2)fx.prism(e.x,e.y,90,{n:10,l:18});fx.kick(5,12);break;
     case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
+    case 'wallslam':fx.flame(e.x,e.y,50,0,CREAM,FT.ward.col,{n:10});fx.kick(5,10);break;
+    case 'wallbreak':case 'wallsmash':for(let i=0;i<3;i++)fx.prism(e.x,e.y-40+i*40,70,{n:8,l:18});fx.kick(8,14);break;
     case 'inside':fx.ring(e.x,e.y,'#8a8a90',22);break;
     case 'woundopen':{fx.crescents(e.x,e.y,1,RED,Math.min(5,1+e.n),{r:50,l:14});fx.crescents(e.x,e.y,-1,CREAM,Math.min(5,1+e.n),{r:44,l:14});if(e.near)fx.flame(e.x,e.y,80,0,CREAM,RED,{n:14});break;}
     case 'woundclose':fx.ring(e.x,e.y,CREAM,30);break;
