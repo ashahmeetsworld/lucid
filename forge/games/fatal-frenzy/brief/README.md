@@ -18,6 +18,17 @@ One essence at a time, each with an end date (HIS: "lets do them one by one"; "k
 - HIS on sound: every character their own sound vibe; the arena's audio evolves with it; "the sound should have a language, so u know who it comes from, positive or negative, and u can anticipate stuff". Comes back with the soul. The v3.0 picks wait for that.
 - HIS on the campaign (parked until after 1 Feb): page there but locked; up to 4 players, "almost sdie scrolelr meets the arena toruanmetn mode".
 
+## His calls, 26 Dec 2026, 01:40 AEDT
+- "getting hit cracks you open" feels like "the lore and the law at once". Spend it or lose it, and a knockout raises the floor for everyone: "really good for gameplay", "the central idea behind the arena battle", "the core rule".
+- RED FLAG: the rising floor and tall arenas were NOT settled in design; "there needs tob e al ogic". Both held as drafts, off by default, until he agrees it. Draft logic (drawing arena-logic-v1.0): only three floors in play; the pit takes the lowest, the city builds one on top; the camera keeps its size. Low charges, high leaks.
+- Fighter essences include feelings, soul and personality; each one's sound language and effects language come from those.
+- Wants our own blue shell (first asked 18 Dec). Draft: the pit reaches for whoever holds the most, aimed by whoever is out or furthest behind; takes frenzy, always dodgeable.
+- The cult mix comes from HIS list of references (names in private memory), not the outside ten.
+
+## The arena, 26 Dec 2026, 01:50 AEDT
+- HIS: "the rising floor is a great idea", but "its psychic energy from the cracks...so this reads a little differently to how it was itennded".
+- DRAFT answer (replaces the rising glow and "low charges, high leaks"): the abyss stays far below and the cracks climb. People and floors crack the same way: cracked is powerful and close to breaking. A floor is whole, cracked, then open; big slams, falls and a slow creep crack it. A fall sends the held frenzy up the cracks. The city builds a floor on top. Drawing: design/arena-logic-v1.1/.
+
 ## Settled (his, 25 Dec 2026, 21:50 AEDT)
 - "A gift, and too much of it" for each fighter: he backs it.
 - The abyss rises, and arenas get taller: "A RISING FLOOR AND A TALL ARENA OF PLATFORMS!"

@@ -10,6 +10,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 - DRAFT, off: rising abyss and five-tier arena (Settings row 9). Being reworked to his lore: cracks climb, the light stays below.
 - Tests all pass; look.js 19/19. turns.js still fails (known, brief item).
 
+## 26 Dec 2026, ~01:45 AEDT · the build is running again
+- He lifted the hold: build what's already settled, and ship to Catalyst regularly (replaces "only monumental").
+- Tracker: https://claude.ai/artifact/HgsV22aRU4V1H3MsyDz7F4. Six settled pieces, six drafts behind off switches. Nothing shipped from this run yet.
+- He answers the five essences while it runs.
+
+---
+
 ## 26 Dec 2026, ~00:35 AEDT · essence 1, the law
 - He likes all five essences and wants them one at a time, on a clock. The law's sentence is nearly locked, with his caveat that the pit is both death and the energy source. He agrees 15 January is the check-in.
 - Sound moves up: he calls it half the experience. Campaign idea (up to four players, side-scrolling between arena fights) is parked until after 1 February; its menu page stays, locked.

@@ -63,6 +63,9 @@ Big builds run in their own threads with 12-minute timeboxed steps; this thread 
 4. Rocket rider's line in his words (the other eight are in project.json).
 Closed: the six ideals text is in forge/house/science/ (no need to paste).
 
+## 7b · This run (26 Dec 2026, 01:34 AEDT)
+HIS: build "whatever is already set to be built"; "make sure you ship regularly too to catralyst". This lifts the 25 Dec hold and replaces "only monumental". The order and state of every piece is build/tracker.json (page and how-to: TRACKER.md). It replaces section 3 for this run.
+
 ## 8 · Never break (locks a build must honour)
 - **Effects look locked to toy 0.2.11 (his call, 25 Dec 2026 19:15: "put it back how it was before. please keep it that way").** Size, colour, amount, flashes and how often the big ones fire. `toy/v0.2/tests/look.js` must pass on every build (no effect a minute below 90% of 0.2.11; no layer over or toning the effects). Readability or pacing ideas change it only after he sees them and agrees.
 X-ray + invert stay exactly as they are (his 18 Dec "definitely keep it"), shared layer, skeleton from each fighter's rig, no gore, no runes or sigils in the toy (25 Dec 19:15 he wants to CONSIDER runes again for one fighter per group: a fighter-brief question, not built until he decides). The fight never pauses; effects start light and build. Brightness order: dark arena < dark rim-lit fighters < VFX brightest. One keyboard = one player (arrows + Space/Shift/E/Ctrl/Q/Tab); extra local players on controllers. Names are his; working labels only. No reference names in game or brand text. Paint = psychic energy, never literal paint.
