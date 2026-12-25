@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.60';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.61';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -63,6 +63,11 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_slide:{cls:'special',sp:1,su:5,ac:14,re:14,dmg:7,kb:7,stun:18,hs:4,bx:null,reach:62,top:-30,h:30,kx:0.3,ky:1.05,slide:15},
   r_launch:{cls:'heavy',su:8,ac:4,re:16,dmg:9,kb:10,stun:28,hs:6,bx:-24,reach:96,top:-160,h:120,kx:0.2,ky:1.2,jc:1},
   /* v0.2.41 the magnet as one of Grappler's moves (his 25 Dec 18:55): anyone he has thrown stays charged for 2 s; his Q then flings them into the nearest rival, or calls them back to him in a 1v1 */
+  /* v0.2.61 first-Space signatures (his 03:21 bar: "immediately recognisable...from the first spac,e"). Measured: Rushdown, Assassin, Warden, Echo and Grappler all opened with the same jab (3 to 4 frames in, 3 out, 64 to 72 reach, no step). Now each first Space is its own shape; Echo keeps hers (the shadow doubles it), Anchor hooks, Hexer curses, Bouncer pokes from far. */
+  r_c1n:{cls:'light',su:2,ac:2,re:6,dmg:2.5,kb:2,stun:12,hs:2,bx:null,reach:60,top:-78,h:34,kx:1,ky:0.1,lunge:6,jab:1,ck:'c1',fr:'slash'},
+  a_c1n:{cls:'light',su:3,ac:3,re:9,dmg:3,kb:2,stun:14,hs:3,bx:null,reach:62,top:-86,h:40,kx:0.6,ky:0.2,lunge:7,jab:1,ck:'c1',fr:'slash'},
+  w_c1n:{cls:'light',su:7,ac:4,re:12,dmg:4.4,kb:7,stun:18,hs:5,bx:null,reach:58,top:-98,h:80,kx:1.4,ky:0.15,ck:'c1',fr:'blink'},
+  g_c1n:{cls:'light',su:6,ac:4,re:12,dmg:4.4,kb:3,stun:18,hs:4,bx:null,reach:86,top:-110,h:80,kx:0.8,ky:0.1,pull:1,ck:'c1',fr:'slash'},
   h_dump:{cls:'special',su:0,ac:0,re:0,dmg:5,kb:6,stun:20,hs:5,reach:0,top:0,h:0,kx:0.8,ky:0.5},
   w_slam:{cls:'special',su:0,ac:0,re:0,dmg:6,kb:3,stun:34,hs:7,reach:0,top:0,h:0,kx:1,ky:0.3},
   w_smash:{cls:'heavy',su:0,ac:0,re:0,dmg:15,kb:13,stun:30,hs:9,reach:0,top:0,h:0,kx:1,ky:0.5},
@@ -379,7 +384,7 @@ function step(S,ins){
     let inp=f.isBot?botThink(S,f):(ins[f.slot]|0);
     if((f.curse>0&&TUNE.flip&&(f.ground||TUNE.flipAir))||(f.flip>0&&RULES.sets))inp=(inp&~(B.L|B.R))|((inp&B.L)?B.R:0)|((inp&B.R)?B.L:0); // the Hexer's curse: left is right for a few seconds
     const pr=inp&~f.prev; f.prev=inp; f.inp=inp;
-    if(pr){f.q|=pr;f.qT=6;} else if(f.qT>0&&--f.qT===0) f.q=0;
+    if(pr){f.q|=pr;f.qT=6;} else if(f.qT>0&&!(f.hs>0&&RULES.sets)&&--f.qT===0) f.q=0; // v0.2.61 a press made during a hit's freeze waits it out (it was lost when the freeze outlasted the 6-frame buffer)
     if(pr&(B.L|B.R)){const d=(pr&B.L)?B.L:B.R;if(f.tapD===d&&S.tick-f.tapF<=14){f.q|=B.DASH;f.qT=6;f.tapD=0;}else{f.tapD=d;f.tapF=S.tick;}}
   }
   if(S.over) return;
@@ -466,6 +471,7 @@ for(const [k,p] of [['grap','g'],['boun','b'],['ward','w'],['anch','n'],['hex','
 ROUTES.anch.open.n='n_hook';
 /* v0.2.41 his 25 Dec 18:37 call: Hexer's Q becomes her Space. Her new Q isn't picked yet, so her old staff jab sits on Q meanwhile */
 ROUTES.hex.open.n='h_bolt';FT.hex.sp.n='h_c1';
+function setsRoutes(){const on=RULES.sets;ROUTES.rush.open.n=on?'r_c1n':'r_c1';ROUTES.ass.open.n=on?'a_c1n':'a_c1';ROUTES.ward.open.n=on?'w_c1n':'w_c1';ROUTES.grap.open.n=on?'g_c1n':'g_c1';}setsRoutes();
 /* which move a button makes: held direction picks it (up = jump key held, or pressed right before) */
 function pick(f,bt,dir,forceUp){
   const up=forceUp||(f.inp&B.JUMP),down=!up&&(f.inp&B.DOWN);
@@ -1056,7 +1062,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 const DEF={players:1,p1:'ass',p2:'rush',bots:1,level:'easy',arena:'hall',botK:[null,null,null]};
 const settings=load('ff.settings',DEF);if(settings.p1==='rock')settings.p1='echo';if(settings.p2==='rock')settings.p2='hex';
 /* v0.2.20 the undecided rules are DRAFTS he can switch in Settings (saved with the settings) */
-function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;RULES.shrink=0;RULES.steal=settings.dSteal===true?1:0;RULES.breath=settings.dBreath===true?1:0;/* v0.2.55 his go (26 Dec 03:21, "im happy with all the moves in here"): the 26 Dec move sets are ON; Settings row 11 brings back the old ones */RULES.sets=settings.dOldSets===true?0:1;RULES.gears=RULES.sets;RULES.echo2=RULES.sets;RULES.lossRep=settings.dLoss===true?1:0;}
+function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;RULES.shrink=0;RULES.steal=settings.dSteal===true?1:0;RULES.breath=settings.dBreath===true?1:0;/* v0.2.55 his go (26 Dec 03:21, "im happy with all the moves in here"): the 26 Dec move sets are ON; Settings row 11 brings back the old ones */RULES.sets=settings.dOldSets===true?0:1;RULES.gears=RULES.sets;RULES.echo2=RULES.sets;setsRoutes();RULES.lossRep=settings.dLoss===true?1:0;}
 const stats=load('ff.stats',{matches:0,wins:0,kos:0,falls:0,finishers:0});
 if(Q.get('players'))settings.players=clamp(+Q.get('players'),1,2);
 if(Q.get('bots'))settings.bots=clamp(+Q.get('bots'),0,3);
@@ -1526,7 +1532,7 @@ function assFx(E){for(const e of E){const f=S&&e.s!=null?S.F[e.s]:null;if(!f||f.
   else if(e.t==='pogo'){fx.flame(e.x,e.y+6,44,0,CREAM,c,{n:10,l:12});fx.crescents(e.x-40,e.y+10,1,c,2,{r:22,l:10});}
   else if(e.t==='shot'&&e.mv==='a_blade'){fx.flame(e.x,e.y,26,e.d,CREAM,c,{n:6,l:8});}
   else if(e.t==='swing'){const d=f.face,x=f.x,y=f.y;
-    if(e.mv==='a_c1'||e.mv==='a_ac1')fx.crescents(x+d*44,y-62,d,c,1,{r:26,l:9});
+    if(e.mv==='a_c1'||e.mv==='a_c1n'||e.mv==='a_ac1')fx.crescents(x+d*44,y-62,d,c,1,{r:26,l:9});
     else if(e.mv==='a_c2'||e.mv==='a_ac2')fx.crescents(x+d*30,y-56,-d,c,1,{r:28,l:9});
     else if(e.mv==='a_c3'||e.mv==='a_ac3'){fx.crescents(x+d*40,y-58,d,c,2,{r:30,l:12});fx.crescents(x-d*40,y-58,-d,c,1,{r:26,l:12});}
     else if(e.mv==='a_c4')fx.beam(x+d*16,y-30,x+d*30,y-210,c,{w:6,tip:true,l:12});

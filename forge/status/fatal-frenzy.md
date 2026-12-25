@@ -4,22 +4,27 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
-## 26 Dec 2026 ~05:30 AEDT · Toy 0.2.60 (Catalyst + toy link)
+## 26 Dec 2026 ~04:10 AEDT · Toy 0.2.61 (Catalyst + toy link)
+- First-Space test with names hidden: Rushdown, Assassin, Warden, Echo and Grappler all opened with the same jab (same timing, same reach, no step). Four now open with their own shape: Rushdown a snap step-in (fastest in the game), Assassin a dash cut, Warden a slow shield shove that knocks you back, Grappler a long reach that drags you in. Echo keeps hers (the shadow doubles it), Anchor hooks, Hexer curses, Bouncer pokes from far. Old sets still in Settings.
+- Fix: a Space pressed during a hit's freeze is no longer lost (it ran out the 6-frame buffer before the freeze ended, so long strings sometimes stopped short).
+- Times on the last six entries corrected to when they really shipped (03:27 to 03:56).
+
+## 26 Dec 2026 ~03:56 AEDT · Toy 0.2.60 (Catalyst + toy link)
 - Hexer's move set: hurt, her curse flips your controls; hold Space to curse herself, then E hands it to everyone. All eight fighters now have their new sets on.
 
-## 26 Dec 2026 ~05:15 AEDT · Toy 0.2.59 (Catalyst + toy link)
+## 26 Dec 2026 ~03:52 AEDT · Toy 0.2.59 (Catalyst + toy link)
 - Warden's move set: up to three solid walls (they box him in too), slams crack them, E smashes his own wall for his biggest hit.
 
-## 26 Dec 2026 ~04:55 AEDT · Toy 0.2.58 (Catalyst + toy link)
+## 26 Dec 2026 ~03:47 AEDT · Toy 0.2.58 (Catalyst + toy link)
 - Bouncer's move set: each clean tip makes his reach grow; get deep inside it and his hits go soft.
 
-## 26 Dec 2026 ~04:40 AEDT · Toy 0.2.57 (Catalyst + toy link)
+## 26 Dec 2026 ~03:42 AEDT · Toy 0.2.57 (Catalyst + toy link)
 - Assassin's move set: cuts leave wounds hanging, E opens them all (twice as hard up close), one clean hit on her closes them.
 
-## 26 Dec 2026 ~04:20 AEDT · Toy 0.2.56 (Catalyst + toy link)
+## 26 Dec 2026 ~03:35 AEDT · Toy 0.2.56 (Catalyst + toy link)
 - Grappler's move set: grabs take hold; Space headbutts charge you, E throws, Q magnet; break out with E on a headbutt; his back is open while he holds.
 
-## 26 Dec 2026 ~04:00 AEDT · Toy 0.2.55 (Catalyst + toy link)
+## 26 Dec 2026 ~03:27 AEDT · Toy 0.2.55 (Catalyst + toy link)
 - His go: the new move sets are ON (Settings row 11 brings back the old). Rushdown's gears and Echo's following shadow (high and low at once). Faster arena art.
 
 ## 26 Dec 2026 ~03:50 AEDT · Toy 0.2.54 (Catalyst + toy link)
