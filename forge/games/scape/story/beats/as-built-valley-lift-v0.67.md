@@ -37,3 +37,7 @@ Every nearby prompt at seven story points answers, and pick-ups give something.
 - Part L, guide bird: now keeps to walkable paths. Followed with real keys on a build welded on v0.98 parts, by a test player that only walks towards the bird: episode 6 start to the sawing 11 s; on to the old men's tree 8 s; back to the camp root it arrives, but the root still needs its own prompt pressed; episode 8 morning it got to (1056, 2922), about 70 px short of the note, after 70 s, so something slows him near the neighbours at x 1106 to 1150: move that path lower first.
 - NOT yet tested: the bird on the newest live build, all 64 jumps, continuing an existing save, full runs of episodes 6 and 8 with the bird in, how the chirp sounds, frame rate.
 - Test tools now in demo/v0.53-valley-src: bird2.js (follow the bird; paths to the build are written inside), wander.js (touch every prompt).
+
+## v0.99.36 (25 Dec 2026, evening): bird and rooms, DRAFT
+- A small bird lands just ahead and waits in ep 6 (to the sawing, the old men's tree, back to camp) and on ep 8's morning (to the note by the gate).
+- The first haven's hall, store, inn, library and cafe are repainted for day, dusk and night. No new words.
