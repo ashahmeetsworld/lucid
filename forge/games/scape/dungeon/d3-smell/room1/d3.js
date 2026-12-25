@@ -697,7 +697,7 @@ function d3Fumes() {
     const v = fumeLerp(x, y) * sf; if (v < .1) continue;
     const k = clamp((v - .1) / .5, 0, 1), kk = k * k * (3 - 2 * k);
     const n1 = nz(x / 30 + t * .2, y / 20 - t * .11), n2 = nz(x / 12 - t * .46, y / 9 + t * .24);
-    const aA = kk * (.3 + .7 * n1) * .15, aB = kk * Math.max(0, n2 - .45) * 1.8 * .2, a = aA + aB * (1 - aA);
+    const aA = kk * (.3 + .7 * n1) * .22, aB = kk * Math.max(0, n2 - .45) * 1.8 * .2, a = aA + aB * (1 - aA);
     if (a < .01) continue; const q = (j * lw + i) * 4, wb = aB / a;
     d[q] = 104 + (206 - 104) * wb; d[q + 1] = 176 + (248 - 176) * wb; d[q + 2] = 128 + (140 - 128) * wb; d[q + 3] = Math.min(255, a * 255); }
   FLX.putImageData(FLD, 0, 0);
@@ -706,8 +706,9 @@ function d3Fumes() {
   const br = .5 + .5 * Math.sin(t * 1.7), x0 = cx & ~1, y0 = cy & ~1, gw2 = (w >> 1) + 2, gh2 = (h >> 1) + 2, on = new Uint8Array(gw2 * gh2);
   for (let j = 0; j < gh2; j++) for (let i = 0; i < gw2; i++) { const x = x0 + i * 2, y = y0 + j * 2; on[j * gw2 + i] = caveAt(CAVE.mask, x, y) && fumeLerp(x, y) >= FUME_T ? 1 : 0; }
   for (let j = 0; j < gh2 - 1; j++) for (let i = 0; i < gw2 - 1; i++) { const a = on[j * gw2 + i]; if (a === on[j * gw2 + i + 1] && a === on[(j + 1) * gw2 + i]) continue;
-    const x = x0 + i * 2 + 1, y = y0 + j * 2 + 1, lit = (x + y + Math.floor(t * 8) * 2) % 8 < 5;
-    g.fillStyle = lit ? `rgba(214,255,150,${(.55 + .4 * br).toFixed(2)})` : 'rgba(170,236,120,.28)'; g.fillRect(x, y, 1, 1); }
+    const x = x0 + i * 2, y = y0 + j * 2, r = on[j * gw2 + i + 1], b = on[(j + 1) * gw2 + i];                                    // clean air has a hard rim: pale and solid on its own side, sour and moving on the other
+    const px = (X, Y, gas) => { g.fillStyle = gas ? ((X + Y + Math.floor(t * 8) * 2) % 8 < 5 ? `rgba(190,226,120,${(.4 + .35 * br).toFixed(2)})` : 'rgba(120,180,90,.25)') : 'rgba(176,220,246,.62)'; g.fillRect(X, Y, 1, 1); };
+    if (a !== r) for (const q of [0, 1]) { px(x + 1, y + q, a); px(x + 2, y + q, r); } if (a !== b) for (const q of [0, 1]) { px(x + q, y + 1, a); px(x + q, y + 2, b); } }
   for (const m of D3.motes) { const q = m.t / m.max, al = Math.min(1, q * 4) * (1 - q) * .8;                                  // wisps curling up off the thick
     if (m.up) { g.fillStyle = `rgba(200,230,255,${al.toFixed(2)})`; g.fillRect(Math.round(m.x + Math.sin(m.ph + m.t * 4)), Math.round(m.y), 1, 1); continue; }
     for (let k = 0; k < (m.L || 1); k++) { g.fillStyle = `rgba(${k ? '150,226,100' : '200,255,150'},${(al * (k ? .4 : .7)).toFixed(2)})`; g.fillRect(Math.round(m.x + Math.sin(m.ph + m.t * 4 + k * .7) * 1.5), Math.round(m.y) + k, 1, 1); } }
