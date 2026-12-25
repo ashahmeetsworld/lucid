@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 2:56 am Melbourne time",
+ "updated": "Sat 26 Dec, 3:02 am Melbourne time",
  "now": "Painted arenas are live. Match setup and intro next",
  "sections": [
   {
@@ -11,6 +11,12 @@
      "Play the newest build",
      "0.2.49",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
+    ],
+    [
+     "wait",
+     "Watch the trailers: two 30 second drafts",
+     "Drafts",
+     "https://claude.ai/artifact/KeGRqMdiBzbnwVwJ5XM93K"
     ],
     [
      "wait",
