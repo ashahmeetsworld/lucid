@@ -79,6 +79,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 | 2026-12-25 | Why We Chose | controls | Why the fighters felt alike: the button you press most did the same thing for six of them | design/essence-v1.0/README.md | new |
 | 2026-12-26 | First Look | arenas, world | Three places, three ways to lose the floor: a skyscraper that breaks, a hotel that sinks, a market street that splits | art/arenas-v1.0/proof/ | new |
 | 2026-12-26 | First Look | music, arenas | One tune, three places: struck on steel beams, played by a lounge band that slides down with its hotel, thrown from ear to ear across a splitting street | sound/music-v1.0/README.md | new |
+| 2026-12-26 | Then vs Now | art, `hit` | Eight fighters whose first hit used to be the same lean now say who they are in solid black: a hug that shuts, a shield brought down like a slab, a staff thrown level. Fighter names are working names, so blank them for a post. | art/attack-poses-v1.0/before-after-v1.0.jpg | new |
 | 2026-12-26 | It Broke | arena, readability | A pretty bridge in the background sat right at floor height behind the gap, so it looked like somewhere to land; it moved down and went dark | art/arenas-v1.0/README.md | new |
 
 ## Saved references (inspiration, not our moments)
