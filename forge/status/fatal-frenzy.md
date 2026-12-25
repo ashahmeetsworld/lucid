@@ -216,3 +216,16 @@ For the A·M·W OS / Zeitgeist Hub:
 - Result: games/fatal-frenzy/qa/feel-test-0.2.11/village-child-v1.0.md. The hits read with no words. Who you are, frenzy being ready and the way into a fight all need reading.
 - DRAFT for him: bar and glow always match; full frenzy sets the fighter alight; the first fight is the lesson.
 - No game code changed, nothing shipped. Studio Book: the profile and how to run it are written into FEEL-TEST.md.
+
+---
+
+## 25 Dec 2026 · learning from Scape, the OS and the playlists
+- His ask: learn everything from Scape, the A·M·W OS and the two game design playlists, keep it in the store, and give him the report in full.
+- Done: studio/COHESIVE-SET.md, studio/PLAYLIST-STUDY.md, and the report for him: https://claude.ai/artifact/CLP4eKcv7bNKviC97jztcd
+- Not read: the Scape and A·M·W OS chats themselves (they can't be opened from this project; their written records were read instead) and 3 of 94 videos.
+- No game code changed, nothing shipped. The discussion points wait on him.
+- Studio Book: COHESIVE-SET.md v1.0, PLAYLIST-STUDY.md v1.0, pointer in TRANSFER.md.
+
+For the A·M·W OS / Zeitgeist Hub:
+- The playlist study is done for every Lucid game, so Scape's scheduled one doesn't need to run again. Source: forge/studio/PLAYLIST-STUDY.md.
+- Open: nothing about meme commerce is written in forge. If it was worked out in the OS chat, that chat should write the lesson into forge/studio.

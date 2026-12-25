@@ -12,6 +12,8 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Windows: each game reads the store through its own readiness pack (forge/games/<game>/build/READINESS.md), built from new-game/READINESS-TEMPLATE.md. A new game gets its window on day one (new-game/START-HERE.md step 0).
 - A game adds a lesson here when it would change how ANOTHER game is built. Game facts stay in the game's folder.
 
+- Before fixing something that "isn't working" (a dull fight, a flat first minute, samey characters), check `PLAYLIST-STUDY.md` for the principle, and `COHESIVE-SET.md` before designing any cast or set of places (25 Dec 2026).
+
 ## Core principles (Scape, 3-24 Dec 2026; reasoning in the Claude Doc)
 1. Decide quality BEFORE building: locks, his reference pictures, and how each moment plays IN the game's own view, all in the brief. Why: almost every costly miss in Scape came from building before these were settled.
 2. Essence first: one line per character, place and system. Every later choice is tested against it. Why: a feature list can't test anything; an essence can.
