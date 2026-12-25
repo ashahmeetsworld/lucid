@@ -176,3 +176,19 @@ HEX.update({
  'vs': dict(lean=22, head=8, x=0, h=.72, fl=(12, 0, 0), bl=(-11, 0, 0), fa=(200, 170, 1.15), ba=(-20, -30, 1.4), staff=(150, -14), up=1, dim=1, sway=4),
 })
 V.SH.update({'mw': ('w', -28), 'ms': ('mw', -40), 'nw': ('w', -28), 'ns': ('nw', -34), 'ow': ('w', -28), 'os': ('ow', -34), 'Aw': ('aw', -26), 'As': ('Aw', -30), 'Au': ('Aw', -30), 'Ad': ('Aw', -28), 'D0': ('fw', -36), 'iw': ('w', -28), 'is': ('iw', -34), 'kw': ('xs', -30), 'ks': ('kw', -24), 'qw': ('w', -24), 'qs': ('qw', -30)})
+# toy 0.2.73 gave every fighter their own air attacks and up E, so some moves needed a new drawing.
+# Rushdown: N1/N2 the drum roll, K1 the flying knee, T1/T2 the stamps, H1/H2 the spinning heel. Grappler: G1 the air slam. Warden: ot, the shield tips them over behind him.
+# Echo hits twice: Echo's own body lands the first, the copy lands the second (t1 plain, t2 forward, t3 down, t4 E in the air, t5 E forward, t6 E up).
+RUSH.update({
+ 'N1': dict(lean=30, head=-18, x=4, h=.92, tw=4, fl=('fk', 10, -110, -50), bl=('fk', -30, -140, -80), fa=(6, 10, 1.65), ba=(200, 60, 1), fist=3.2, sway=-16),
+ 'N2': dict(lean=30, head=-18, x=4, h=.92, tw=-4, fl=('fk', -30, -140, -80), bl=('fk', 10, -110, -50), fa=(190, 60, 1), ba=(-18, -14, 1.75), fist=3.2, sway=-10),
+ 'K1': dict(lean=-36, head=28, x=6, h=1.0, fl=('fk', 30, -134, -80), bl=('fk', 236, 226, 220), fa=(226, 200, 1.1), ba=(196, 170, 1.2), sway=-6),
+ 'T1': dict(lean=-6, head=-14, x=0, h=1.1, fl=('fk', -84, -86, 0), bl=('fk', 24, -100, -30), fa=(60, 110, 1.1), ba=(150, 100, 1.1), sway=8),
+ 'T2': dict(lean=8, head=-14, x=0, h=1.1, fl=('fk', 30, -100, -30), bl=('fk', -92, -90, 0), fa=(30, 90, 1.1), ba=(130, 80, 1.1), sway=-8),
+ 'H1': dict(lean=-52, head=36, x=0, h=.95, fl=('fk', 14, 12, 84), bl=('fk', -60, -150, -90), fa=(150, 140, 1.1), ba=(200, 210, 1.2), sway=10),
+ 'H2': dict(lean=48, head=-20, x=0, h=.95, fl=('fk', -110, -40, 10), bl=('fk', 164, 170, 110), fa=(-40, -10, 1.1), ba=(20, 40, 1.1), sway=-12),
+})
+GRAP.update({'G1': dict(lean=62, head=-14, x=4, h=.95, fl=('fk', 236, 176, 170), bl=('fk', 210, 150, 284), fa=(-18, -44, 1.5), ba=(-8, -40, 1.6), sl=-20, fist=1.35)})
+WARD.update({'ot': dict(lean=-52, head=20, x=-2, h=.9, fl=(16, 0, 0), bl=(-8, 0, 0), fa=(110, 136, 1.4), ba=(150, 160, 1.2), shield=(-104, -3, -2), sway=8)})
+ECHO.update({'t1': dict(ECHO['aw']), 't2': dict(ECHO['aw'], lean=-6, x=-4), 't3': dict(ECHO['aw'], h=1.04), 't4': dict(ECHO['Aw']), 't5': dict(ECHO['nw'], x=-8), 't6': dict(ECHO['ow'])})
+V.SH.update({'t1': ('as', 22), 't2': ('af', 26), 't3': ('ad', 16), 't4': ('As', 24), 't5': ('ns', 26), 't6': ('os', 22)})

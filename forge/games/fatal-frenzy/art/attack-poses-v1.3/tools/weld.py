@@ -13,6 +13,7 @@ else:
     rep('const TUNE={', 'const TUNE={poses:0,')
 if 'const h=holdPose(f)' not in t:   # also reaches builds that already have v1.0
     rep("if(f.st==='dash'||f.st==='roll'||f.st==='adodge')return'blink';", "if(f.st==='dash'||f.st==='roll'||f.st==='adodge')return'blink';{const h=holdPose(f);if(h)return h;}")
+if 'posePlay(f)' not in t: rep('{const p=poseOf(f.kind,f.mv,f.mf);if(p)return p;}', '{const p=posePlay(f);if(p)return p;}')
 if 'const d=dashPose(f)' not in t:   # v1.3: also reaches builds that already have v1.0 to v1.2
     rep("if(f.st==='dash'||f.st==='roll'||f.st==='adodge')return'blink';", "{const d=dashPose(f);if(d)return d;}if(f.st==='dash'||f.st==='roll'||f.st==='adodge')return'blink';")
 if 'const h=hurtPose(f)' not in t: rep("if(f.st==='stun'||f.st==='crack')return'hurt';", "{const h=hurtPose(f);if(h)return h;}if(f.st==='stun'||f.st==='crack')return'hurt';")
@@ -24,7 +25,10 @@ js = '''/*POSES>*/
 const POSED=%s;
 const POSEMV=%s;
 function poseOf(k,mv,mf){const q=TUNE.poses&&POSEMV[mv],fr=q&&SPR[k]&&SPR[k].fr;if(!fr)return null;const p=q[0],w=typeof p!=='string',F=w?p:[p+'w',p+'s',p+'r',p+'t'];if(fr[F[0]]==null||fr[F[1]]==null)return null;const m=MOVES[mv];return posePick(fr,F,F[3],m,mf,q[1],q[2]);}
-function posePick(fr,F,T,m,mf,hold,gap){const e=m.su+m.ac;return mf<m.su?F[0]:mf<e+hold?(T&&fr[T]!=null&&((mf-m.su)/(gap||3)|0)%%2?T:F[1]):mf<e+(m.re||8)*0.85?F[2]:'idle1';}
+function posePick(fr,F,T,m,mf,hold,gap){const e=m.su+m.ac;return mf<m.su?F[0]:mf<e+hold?(T&&fr[T]!=null&&Math.min((mf-m.su)/(gap||3)|0,Math.max(1,((m.ac+hold)/(gap||3)|0)-1))%%2?T:F[1]):mf<e+(m.re||8)*0.85?F[2]:'idle1';}
+/* in the air a finished move falls into the jump drawing, never into standing; AIRHIT remembers it so the landing gets its own drawing too */
+const AIRHIT={};function posePlay(f){const p=poseOf(f.kind,f.mv,f.mf);if(!p||f.ground)return p;AIRHIT[f.slot]={S,t:S?S.tick:0};return p==='idle1'?'jump':p;}
+function landPose(f){const a=AIRHIT[f.slot];return a&&a.S===S&&f.ground&&Math.abs(f.vx)<2&&S.tick-a.t>=0&&S.tick-a.t<7&&SPR[f.kind].fr.ar!=null?'ar':null;}
 /* moments that aren't a move of their own: remembered from the fight's events, for drawing only. PEV: slot -> what happened, and when */
 const PEV={};function poseEv(E){for(const e of E){const n=e.t==='wallsmash'||e.t==='hexself'||(e.t==='jerk'&&!e.off)?e.t:e.t==='hit'&&e.mv==='g_clutch'?'throw':null;if(e.t==='hit'&&e.v!=null)delete PEV[e.v];if(n)PEV[e.s]={n,S,t:S.tick,mv:S.F[e.s].st==='atk'?S.F[e.s].mv:null};}}
 setTimeout(()=>{const ev0=fx.events.bind(fx);fx.events=function(E){ev0(E);if(TUNE.poses)poseEv(E);};},0);
@@ -36,7 +40,7 @@ function holdPose(f){if(!TUNE.poses||!S||!SPR[f.kind])return null;const fr=SPR[f
   if(f.hold!=null&&fr.ck!=null){const t=S.F[f.hold];return t&&t.held&&S.tick-t.held.bT<9?'bs':'ck';}
   if(f.kind==='grap'&&fr.xs!=null){const a=poseAge(f,'throw');if(a<11)return'xs';if(a<20&&Math.abs(f.vx)<1)return'xr';}
   if(f.kind==='hex'&&fr.xk!=null&&f.ground){if(poseAge(f,'hexself')<18)return'xs';if((f.spH|0)>8)return'xw';if(f.hexSelf>0&&Math.abs(f.vx)<1)return'xk';}
-  return null;}
+  return landPose(f);}
 /* each fighter's own dash. Rolls and air dodges keep the old frame */
 function dashPose(f){return TUNE.poses&&f.st==='dash'&&SPR[f.kind]&&SPR[f.kind].fr&&SPR[f.kind].fr.D0!=null?'D0':null;}
 /* you ran, and the Anchor came with you, on the end of his own chain */
