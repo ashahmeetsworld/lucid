@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~20:00 AEDT · toy 0.2.37 (toy link only): draft, the ground breaks away
+
+- New draft switch, off by default: at 2, 3 and 4 minutes the floor's edges crack (shown 5 s first) and fall away, down to one island. In bot 1v1s, matches reaching the clock drop from 6 in 10 to 2. Waits on his call.
+
+---
+
 ## 25 Dec 2026, ~19:45 AEDT · toy 0.2.36 on Catalyst: effects back as before, and locked
 
 - His call: the effects go back exactly as they were before today. Today's readability layers are off, big moments fire as often as 0.2.11, and a new test fails any build that falls below the 0.2.11 look. Catalyst moves from 0.2.28 (toned down) to 0.2.36.
