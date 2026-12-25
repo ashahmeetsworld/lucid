@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fatal Frenzy main menu v1.0</title>
+<meta name="claude:search" content="Three moving, playable mock-ups of the Fatal Frenzy main menu, with Brawl, Campaign and Tutorial. Steer with the arrow keys or mouse, compare each with the current menu, score them and pick one. Black, red and cream with bright psychic colour and pixel fighters.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07060c;--ink:#f2e8d5;--dim:#aba3b3;--red:#e0162b;--line:#2c2838;--c:#e0162b}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:16px}
+h1{font-size:clamp(24px,3.2vw,34px);font-weight:900;font-stretch:115%;line-height:1.05;margin:0}h2{font-size:clamp(28px,4vw,46px);font-weight:900;font-stretch:115%;line-height:1.05;margin:0 0 10px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:12px}#save{color:var(--dim);font-size:15px}#save.bad{color:#ff9a86}
+button{font:inherit;font-weight:700;color:var(--ink);background:#15121e;border:0;min-height:46px;padding:8px 18px;cursor:pointer}button:hover{background:#241f33}button:focus-visible,canvas:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #7cf7ff;outline-offset:2px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}#tabs button[aria-pressed=true]{background:var(--ink);color:#07060c}
+#stage{position:relative;width:min(100%,calc((100vh - 190px)*16/9));min-width:min(100%,560px);margin:auto;aspect-ratio:16/9;background:#000}
+#stage canvas,#stage img{position:absolute;inset:0;width:100%;height:100%;display:block}#cv{image-rendering:pixelated;touch-action:manipulation}
+#hint{color:var(--dim);font-size:15px;margin:10px 0 0;text-align:center}
+#info{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;margin:34px 0}#info p{margin:0 0 12px;max-width:62ch}#info b{font-weight:800}
+.sl{display:grid;grid-template-columns:96px minmax(0,1fr) 38px;gap:12px;align-items:center;min-height:46px}.sl output{font-weight:900;font-size:21px;text-align:right}.sl small{grid-column:2/4;color:var(--dim);font-size:14px;margin-top:-10px}
+input[type=range]{width:100%;height:32px;accent-color:var(--red)}.unset input{opacity:.55}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#13111b;border:0;padding:12px;min-height:84px;resize:vertical;margin:10px 0}
+#pick[aria-pressed=true]{background:var(--red);color:#fff}
+#same{background:var(--red);color:#fff;margin:0 calc(50% - 50vw);padding:34px max(16px,calc(50vw - 604px))}#same ul{columns:2 320px;gap:48px;margin:0;padding:0;list-style:none}#same li{margin:0 0 12px;break-inside:avoid}#same h2{font-size:clamp(24px,3vw,34px)}
+[hidden]{display:none!important}@media(max-width:760px){#info{grid-template-columns:minmax(0,1fr)}#tabs button{flex:1 1 40%}}
+</style></head><body><main>
+<header><h1>Fatal Frenzy main menu, v1.0 mock-ups</h1><span id="save" role="status">Loading your scores…</span></header>
+<div id="tabs"></div>
+<div id="stage"><canvas id="cv" width="800" height="450" tabindex="0" role="img" aria-label="Playable main menu mock-up. Up and down arrows choose, Space picks."></canvas><img id="now" src="@@NOW@@" alt="The current main menu: three flat slanted bands in red, cream and black" hidden></div>
+<p id="hint">↑ ↓ or mouse to choose. Space or click to slam it. Nothing opens yet, this is only the look.</p>
+<section id="info"><div id="txt"></div><div id="score"></div></section>
+<section id="same"><h2>What all three share</h2><ul>
+<li><b>Kept:</b> big slanted words, three choices, the chosen one swells while the others fall dark, red for Brawl.</li>
+<li><b>Gone:</b> flat red and cream bands, dots and grids, the splat, the block city, the grey box fighters.</li>
+<li><b>Our own lettering (draft).</b> Every letter was cut for this. Each word has a fault through it, and light comes out of the split when you choose it.</li>
+<li><b>Our world in it.</b> The approved fighters, the city and the colour of the abyss do the work that borrowed graphics did before.</li></ul></section>
+</main>
+<script>var SPR=@@SPR@@;var CITY="@@CITY@@";</script>
+<script>@@MENU@@</script>
+<script>{
+const T={a:{n:'Fault line',m:[8,7.5],p:['Your three bands, but they’re the street now, and the street is splitting. The abyss burns through every gap. Choose one and it tears open to show what’s inside: a fight, the city, a move being learned.','<b>Why it could be great:</b> it’s the menu you already like, with our reason for the slant.','<b>The catch:</b> it’s the closest to what we have, so it surprises the least.']},
+b:{n:'Skyline',m:[9,7],p:['The words are the city. Each letter is a tower with its lights on, and the fighters are scrapping on the roofs. Choose a street and it rises, lights up, and the abyss climbs around it.','<b>Why it could be great:</b> you’d know the game from one frame with the name covered.','<b>The catch:</b> it’s calmer than the other two, and the longer words take a beat more to read.']},
+c:{n:'Held breath',m:[9.5,7.5],p:['One fighter at the centre of the break, and three shards of black glass pointing at them. Everything draws in, goes nearly still, then erupts. Each breath brings the next fighter, in their own colour.','<b>Why it could be great:</b> it’s the quiet before the loud thing, on the very first screen, and it puts the cast up front. This is my pick.','<b>The catch:</b> the big fighters need larger drawings made for this size. These are the small approved ones, enlarged.']},
+now:{n:'The menu now',p:['The current menu, here to compare against. The flat bands, dot patterns and splat are the parts that read as someone else’s.']}};
+const $=i=>document.getElementById(i),cv=$('cv'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;let cur='c',vis=true,last=0,auto=0;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;M.still=calm;
+/* saving: one document per direction, plus one for the pick */
+const rem={},loc={},tm={},busy={};let db=null,ok=false;const say=(s,b)=>{$('save').textContent=s;$('save').classList.toggle('bad',!!b);};const get=(p,f)=>loc[p]&&f in loc[p]?loc[p][f]:(rem[p]||{})[f];
+function put(p,f,v){(loc[p]=loc[p]||{})[f]=v;say(db===false?'Not saving: open this signed in':'Saving…',db===false);clearTimeout(tm[p]);tm[p]=setTimeout(()=>flush(p),500);show();}
+async function flush(p){if(!ok||!loc[p])return;if(busy[p]){tm[p]=setTimeout(()=>flush(p),500);return;}busy[p]=1;const s={...loc[p]},body={...(rem[p]||{}),...s,at:new Date().toISOString()};try{await db.doc(p).set(body);rem[p]=body;for(const f in s)if(loc[p][f]===s[f])delete loc[p][f];busy[p]=0;say('Saved');}catch(e){busy[p]=0;say('Not saved yet, trying again…',true);tm[p]=setTimeout(()=>flush(p),4000);}}
+(async()=>{try{db=window.claude&&await claude.use('db');}catch(e){db=null;}if(!db){db=false;say('Not saving: open this signed in',true);return;}const seen={};for(const c of['ratings','picks'])db.collection(c).onSnapshot(s=>{for(const d of s.docs)if(!busy[c+'/'+d.id])rem[c+'/'+d.id]={...d.data()};if(!s.metadata.fromCache){seen[c]=1;if(!ok&&seen.ratings&&seen.picks){ok=true;say('Your scores save here');Object.keys(loc).forEach(flush);}}show();},()=>{ok=false;say('Lost the connection. Reload to keep saving',true);});})();
+const box=$('score');box.innerHTML='<label class="sl"><span>Potential</span><input id="pot" type="range" min="1" max="10" step=".5" value="5.5"><output></output><small></small></label><label class="sl"><span>Execution</span><input id="exe" type="range" min="1" max="10" step=".5" value="5.5"><output></output><small></small></label><textarea id="note" aria-label="What’s right, what’s wrong" placeholder="What’s right, what’s wrong, what to steal from the others" maxlength="4000"></textarea><button id="pick"></button>';
+const sl=[['pot','potential'],['exe','execution']];
+sl.forEach(([i,f])=>{const s=()=>put('ratings/'+cur,f,+$(i).value);$(i).addEventListener('input',s);$(i).addEventListener('click',()=>{if(get('ratings/'+cur,f)==null)s();});});$('note').addEventListener('input',()=>put('ratings/'+cur,'note',$('note').value));$('pick').addEventListener('click',()=>put('picks/menu','pick',get('picks/menu','pick')===cur?null:cur));
+function show(){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));box.hidden=cur==='now';if(cur==='now')return;sl.forEach(([i,f],n)=>{const v=get('ratings/'+cur,f),r=$(i).parentNode;r.classList.toggle('unset',v==null);r.querySelector('output').textContent=v==null?'–':v;r.querySelector('small').textContent='I’d give it '+T[cur].m[n];const w=v==null?5.5:v;if(+$(i).value!==w)$(i).value=w;});const q=get('ratings/'+cur,'note')||'';if($('note').value!==q)$('note').value=q;const on=get('picks/menu','pick')===cur;$('pick').setAttribute('aria-pressed',on);$('pick').textContent=on?'Your pick':'Pick '+T[cur].n;}
+function open(k){cur=k;$('now').hidden=k!=='now';$('hint').hidden=k==='now';$('txt').innerHTML='<h2>'+T[k].n+'</h2>'+T[k].p.map(p=>'<p>'+p+'</p>').join('');M.pulse=.6;show();if(calm)still();}
+for(const k of['a','b','c','now']){const b=document.createElement('button');b.dataset.k=k;b.textContent=T[k].n;b.onclick=()=>{open(k);if(k!=='now')cv.focus({preventScroll:true});};$('tabs').append(b);}
+const still=()=>{M.h=[0,0,0];M.h[M.i]=1;M.pulse=0;M.shake=0;M.hit=0;if(cur!=='now'&&S.ass)render(x,cur);};
+cv.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();go((M.i+(k==='ArrowDown'?1:2))%3);}else if(k===' '||k==='Enter'){e.preventDefault();pick();}if(calm)still();});
+const inP=(a,b,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[p,q]=P[i],[r,s]=P[j];if((q>b)!==(s>b)&&a<(r-p)*(b-q)/(s-q)+p)c=!c;}return c;};
+const at=e=>{const r=cv.getBoundingClientRect(),a=(e.clientX-r.left)*W/r.width,b=(e.clientY-r.top)*H/r.height;for(let i=HIT.length-1;i>=0;i--)if(inP(a,b,HIT[i][1]))return HIT[i][0];return -1;};
+cv.addEventListener('pointermove',e=>{const i=at(e);cv.style.cursor=i<0?'default':'pointer';if(i>=0&&e.pointerType==='mouse'){M.touched=1;go(i);if(calm)still();}});cv.addEventListener('click',e=>{const i=at(e);if(i<0)return;if(i===M.i)pick();else go(i);if(calm)still();});
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(cv);
+function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000||0);last=n;if(!vis||cur==='now')return;step(dt);if(!M.touched){auto+=dt;if(auto>5){auto=0;go((M.i+1)%3,1);}}render(x,cur);}
+open('c');ready.then(()=>{if(calm){M.t=2;still();}else requestAnimationFrame(loop);});
+}</script></body></html>

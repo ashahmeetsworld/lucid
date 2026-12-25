@@ -288,3 +288,12 @@ For the A·M·W OS / Zeitgeist Hub:
 - DRAFT for him: one line per fighter, a gift and too much of it; a rising abyss; moves in layers and a replay of the loss; one fighter all the way, then equal rounds for the rest.
 - No game code changed, nothing shipped. Waiting on his reactions.
 - Studio Book: PLAYLIST-STUDY.md v1.1.
+
+---
+
+## 25 Dec 2026 · main menu mock-ups v1.0
+- His ask: keep the menu's vibe, but it copies its references more than it steals from them; reskin it in the style the game has now.
+- Done: three playable directions (Fault line, Skyline, Held breath) at https://claude.ai/artifact/4DwLyKDxMh9L6GGGkHQFBV. Source: games/fatal-frenzy/design/main-menu-v1.0/.
+- DRAFT: our own lettering, cut for this, with a fault through each word.
+- Nothing put in the toy, nothing shipped. Waiting on his scores and pick.
+- Studio Book: one line in TRANSFER.md on borrowed looks.
