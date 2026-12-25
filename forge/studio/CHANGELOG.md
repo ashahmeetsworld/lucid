@@ -4,6 +4,7 @@
 Newest on top. `date · project · version · what changed`
 
 - 2026-12-25 · Fatal Frenzy · TEAM.md v1.0 + team/BRIEFS.md (new): the agent crew every game can use, and testing the checkers on his past calls. FEEL-TEST.md v1.5: "flat stretch" sign under BOREDOM. Linked from README, START-HERE and READINESS-TEMPLATE.
+- 2026-12-25 · Fatal Frenzy · TRANSFER.md: when a screen reads as copied, keep its behaviour and swap its materials (draft method).
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: mastery is learning what the character can't do; compare button rhythms before moves (draft method).
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: measure what your maths pays for, then read it as a sentence.
 - 2026-12-25 · Fatal Frenzy · PLAYLIST-STUDY.md v1.1: the examples behind the principles, careful imbalance, and a correction (never lay clarity over effects somebody already loves).

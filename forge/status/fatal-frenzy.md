@@ -316,6 +316,15 @@ For the A·M·W OS / Zeitgeist Hub:
 
 ---
 
+## 25 Dec 2026 · main menu mock-ups v1.0
+- His ask: keep the menu's vibe, but it copies its references more than it steals from them; reskin it in the style the game has now.
+- Done: three playable directions (Fault line, Skyline, Held breath) at https://claude.ai/artifact/4DwLyKDxMh9L6GGGkHQFBV. Source: games/fatal-frenzy/design/main-menu-v1.0/.
+- DRAFT: our own lettering, cut for this, with a fault through each word.
+- Nothing put in the toy, nothing shipped. Waiting on his scores and pick.
+- Studio Book: one line in TRANSFER.md on borrowed looks.
+
+---
+
 ## 25 Dec 2026 · the game brief started, layer 1
 - His ask: hold the build and work out the brief as a discussion, big picture first, then layer by layer. Deadline 1 Feb 2027: "Fatal Frenzy needs to be feeling 8/10".
 - Done: layer 1, the big picture, v0.1: https://claude.ai/artifact/RkHQsVcLAzejwPSqBnLshx. What is settled and what is draft: games/fatal-frenzy/brief/README.md.
