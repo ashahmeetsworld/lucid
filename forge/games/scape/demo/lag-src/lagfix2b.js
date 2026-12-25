@@ -43,9 +43,11 @@
   let SV = null, svT = 0; const saved = () => { const t = performance.now(); if (t - svT > 2000) { svT = t; SV = null;
       try { if (typeof TITLE !== 'undefined' && TITLE) { const o = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (o && o.scene === 'wild' && isFinite(o.x)) { let q = ['day', 'day', 0]; try { q = mixAt(+o.hour || 12); } catch (e) { }
             SV = {x: o.x, y: o.y, m: q[2] > 0 && q[1] !== q[0] ? [q[0], q[1]] : [q[0], null]}; } } } catch (e) { SV = null; } } return SV; };
-  const pick = () => { const S_ = WL.CH, NI = Math.ceil(WL.w / S_), NJ = Math.ceil(WL.h / S_), sv = scene !== 'wild' ? saved() : null, wild = (scene === 'wild' && typeof hero !== 'undefined') || !!sv;
+  const wpos = () => { if (typeof hero === 'undefined') return null; if (scene === 'wild') return [hero.x, hero.y];
+    try { const H_ = typeof SEAM !== 'undefined' && SEAM[scene]; if (H_) return [hero.x + H_.x, hero.y + H_.y]; } catch (e) { } return null; };
+  const pick = () => { const S_ = WL.CH, NI = Math.ceil(WL.w / S_), NJ = Math.ceil(WL.h / S_), wp = wpos(), sv = !wp ? saved() : null, wild = !!wp || !!sv;
     if (sv) { vx = vy = 0; }
-    const HX = sv ? sv.x : wild ? hero.x : 0, HY = sv ? sv.y : wild ? hero.y : 0, MS = sv ? sv.m : LM;
+    const HX = sv ? sv.x : wp ? wp[0] : 0, HY = sv ? sv.y : wp ? wp[1] : 0, MS = sv ? sv.m : LM;
     if (wild) { const px = HX + vx * .9, py = HY + vy * .9;
       const x0 = Math.floor((Math.min(HX, px) - 300) / S_), x1 = Math.floor((Math.max(HX, px) + 300) / S_), y0 = Math.floor((Math.min(HY, py) - 210) / S_), y1 = Math.floor((Math.max(HY, py) + 210) / S_);
       let best = null, bd = 1e9;
@@ -57,11 +59,11 @@
     return best; };
   const tick = now => { requestAnimationFrame(tick); const dt = lastT ? Math.min(.1, (now - lastT) / 1000) : 0; lastT = now;
     try { if (typeof WL === 'undefined' || !WL.w || typeof scene === 'undefined' || !window.__scape || !__scape.wlReady) return;
-      if (scene === 'wild' && typeof hero !== 'undefined') { if (lx !== null && dt > 0) { vx = vx * .8 + .2 * (hero.x - lx) / dt; vy = vy * .8 + .2 * (hero.y - ly) / dt; } lx = hero.x; ly = hero.y; } else lx = null;
+      const P0 = wpos(); if (P0) { if (lx !== null && dt > 0) { vx = vx * .8 + .2 * (P0[0] - lx) / dt; vy = vy * .8 + .2 * (P0[1] - ly) / dt; } lx = P0[0]; ly = P0[1]; } else lx = null;
       const tl = typeof TITLE !== 'undefined' && !!TITLE; if (wasT && !tl && scene === 'wild') { HOLD = 1; holdT = now; blanks = 1; cover(true); } wasT = tl;
       if (HOLD) { if ((blanks === 0 && now - holdT > 120) || now - holdT > 3000) { HOLD = 0; cover(false); } blanks = 0; }
       const b = pick(); if (b && b[2] && !job) { job = make(b[0], b[1], b[2]); jb = b; } else if (b && !b[2] && !job && !bg) bg = make(b[0], b[1], null);
-      const urgent = !HOLD && job && jb && scene === 'wild' && Math.abs((jb[0] + .5) * WL.CH - hero.x) < 128 + 240 + 40 && Math.abs((jb[1] + .5) * WL.CH - hero.y) < 128 + 135 + 40;
+      const urgent = !HOLD && job && jb && P0 && Math.abs((jb[0] + .5) * WL.CH - P0[0]) < 128 + 240 + 40 && Math.abs((jb[1] + .5) * WL.CH - P0[1]) < 128 + 135 + 40;
       if (urgent) { while (!job.next().done); job = null; jb = null; return; }
       WL_DL = performance.now() + (HOLD ? 45 : job && need < 420 ? 8 : BUD);
       while (performance.now() < WL_DL) { const J = job || bg; if (!J) break; if (J.next().done) { if (J === job) job = null; else bg = null; const n = pick(); if (n && n[2]) { job = make(n[0], n[1], n[2]); jb = n; } else if (n && !bg && !job) bg = make(n[0], n[1], null); } }
