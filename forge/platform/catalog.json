@@ -620,6 +620,13 @@
           "size": 38947521,
           "sha256": "cd44d52b1b16c0ff8dac999ce62dd6edb813c73f1018573b9e3a8dc1e9732b9f",
           "notes": "Act 1 demo v0.99.4: fewer lag spikes in the open country (ground round the boy is painted ahead while he stands, talks or watches a scene; bigger ground cache). On top of v0.99.3."
+        },
+        {
+          "version": "0.99.5",
+          "path": "forge/platform/builds/scape/0.99.5/index.html",
+          "size": 38949840,
+          "sha256": "f17a9f30a78ca30b5ffe4a3672cb2cb4cf09acb0af92defd1be1462d0090bcb2",
+          "notes": "Act 1 demo v0.99.5: it stays night after the dam fight, and the lamp comes home with him and hangs up with one Enter"
         }
       ],
       "release": "upcoming",
