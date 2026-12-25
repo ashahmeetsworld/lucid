@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 2:00 am Melbourne time",
- "now": "The arena draft: cracks climb, the city builds",
+ "updated": "Sat 26 Dec, 2:04 am Melbourne time",
+ "now": "Hexer's bolt spam, then the block that steals frenzy",
  "sections": [
   {
    "title": "Settled and built",
@@ -38,9 +38,9 @@
      "Videos"
     ],
     [
-     "doing",
+     "done",
      "The arena: cracks climb and the city builds new floors",
-     "Essence 1"
+     "0.2.42"
     ],
     [
      "done",
@@ -48,9 +48,9 @@
      "0.2.17"
     ],
     [
-     "todo",
-     "The law: charge low, leak high, spend it or lose it",
-     "Essence 1"
+     "done",
+     "The law: cracked floors feed you, and a fall costs you your frenzy",
+     "0.2.42"
     ],
     [
      "todo",
@@ -78,6 +78,11 @@
    "title": "Waiting on you",
    "note": "None of these stop the run. Each one unlocks the next piece.",
    "items": [
+    [
+     "wait",
+     "Play the cracking tower on the test link",
+     "0.2.42"
+    ],
     [
      "wait",
      "What the pit does with people who fall in",
