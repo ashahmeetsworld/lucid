@@ -147,5 +147,6 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - weldV: ep 15's first goal names where to go. weldW: the two parked pieces (ep 9 goat leads up the great stair, ep 10 arrows carry a small light). weldX: the dark flat ground patch at the foot of ep 9's stair, and the straight cut edge on the lookout's cloud.
 - Dark patch cause: after a load, lagfix2b's HOLD hands out a shared blank picture for ground not painted yet; the cliffs' ground pieces (K39.cv) were built on that blank and kept. A piece built on a blank is no longer kept (`BLANK.blank`).
 - Cloud cause: the sheet's first cloud runs off the sheet's left side. It is rounded once into its own copy (FS8.cl).
-- Checked: 66 jumps, objects 0/0, old save, goat walk, arrows; frame times same as before (ep 9 about 2 ms of work, ep 10 about 3.8, frames 16.7). Not run: one unbroken key run of eps 9-10.
+- Checked: 66 jumps, objects 0/0, old save, goat walk, arrows; frame times same as before (ep 9 about 2 ms of work, ep 10 about 3.8, frames 16.7). Eps 9-10 played with real keys on the live build in two overlapping stretches (start to the fourth stair, then the ledge fire to the end of ep 10), no errors.
+- Logged, not built: ep 9's two empty seats by the third fire can be walked past without sitting. Ep 10 then doesn't start, the clearing past the fourth stair is empty and the goal line gives no hint to go back (S3).
 - Logged, not built: the lit moving edge on the black at the top of ep 12's big stair.
