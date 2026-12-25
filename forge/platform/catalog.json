@@ -928,6 +928,13 @@
           "size": 46128948,
           "sha256": "3f8fe6b0591c97e16169d81e3d5d5602e4bc27691dbfedfcc1890c7b7d815200",
           "notes": "Act 1 demo v0.99.48: the end of Act 1 carries straight on to Act 2's city pier (first draft), with a way back, a new jump start, and the jump menu's headings straightened"
+        },
+        {
+          "version": "0.99.49",
+          "path": "forge/platform/builds/scape/0.99.49/index.html",
+          "size": 46130784,
+          "sha256": "8816d5ef02c3dc7074ef104c4604439407e9721915123a7ed8e4d2be87ecbd26",
+          "notes": "Act 1 demo v0.99.49: quail, rabbits and butterflies get up past the first haven too; the green strip on the empty beach is gone"
         }
       ],
       "release": "upcoming",
