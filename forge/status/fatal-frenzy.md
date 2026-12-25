@@ -293,3 +293,14 @@ For the A·M·W OS / Zeitgeist Hub:
 - DRAFT for him: one line per fighter, a gift and too much of it; a rising abyss; moves in layers and a replay of the loss; one fighter all the way, then equal rounds for the rest.
 - No game code changed, nothing shipped. Waiting on his reactions.
 - Studio Book: PLAYLIST-STUDY.md v1.1.
+
+---
+
+## 25 Dec 2026 · the game brief started, layer 1
+- His ask: hold the build and work out the brief as a discussion, big picture first, then layer by layer. Deadline 1 Feb 2027: "Fatal Frenzy needs to be feeling 8/10".
+- Done: layer 1, the big picture, v0.1: https://claude.ai/artifact/RkHQsVcLAzejwPSqBnLshx. What is settled and what is draft: games/fatal-frenzy/brief/README.md.
+- No game code changed, nothing shipped. Layer 2 waits on his three calls in the brief.
+- Studio Book: one lesson in TRANSFER.md (measure what your maths pays for).
+
+For the A·M·W OS / Zeitgeist Hub:
+- Fatal Frenzy has a date: 1 February 2027, feeling 8/10 (his words, 25 Dec 2026). Not a public release date.
