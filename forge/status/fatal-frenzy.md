@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:20 AEDT · toy 0.2.33 (toy link only): readable damage numbers
+
+- Numbers sit above heads, a pile-on grows one number, and the biggest owns the screen. Mashing v Hard unchanged (about 2 in 3). Smoothness fine: drawing, not code, is the cost.
+
+---
+
 ## 25 Dec 2026, ~19:10 AEDT · toy 0.2.32 (toy link only): a fight vs Easy goes somewhere
 
 - Easy bots now sometimes botch the way home after a knock-off, so a newcomer's hits turn into lives taken (newcomer script wins 4 of 12 on Easy, was 1).
