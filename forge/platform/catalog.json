@@ -837,6 +837,13 @@
           "size": 42493699,
           "sha256": "1d944398143666cc4995cf114f96e1892f71ddef59eb52f9b985034dee5feb33",
           "notes": "Act 1 demo v0.99.35"
+        },
+        {
+          "version": "0.99.36",
+          "path": "forge/platform/builds/scape/0.99.36/index.html",
+          "size": 43635590,
+          "sha256": "7aeb68d873152f7aa783b2ee3a8596ddf3916c5ef89b397bef9e9bbec025436a",
+          "notes": "Act 1 demo v0.99.36: a small bird leads the way in episodes 6 and 8; the hall, store, inn, library and cafe repainted inside"
         }
       ],
       "release": "upcoming",
