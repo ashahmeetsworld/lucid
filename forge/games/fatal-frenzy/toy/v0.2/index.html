@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.25';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.26';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -1095,7 +1095,7 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
   splat(x,y,n,d,col,spd){n=Math.max(3,Math.round(n*this.H()));for(let i=0;i<n;i++){const a=(Math.random()-0.5)*2.2+(d>0?0:Math.PI),v=(spd||7)*(0.4+Math.random());
     this.parts.push({k:i%3===0?'ink':'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:22+Math.random()*16,m:38,s:4+Math.random()*7,c:i%3===0?INK:(i%3===1?col:CREAM)});}},
   ring(x,y,col,r){this.parts.push({k:'ring',x,y,vx:0,vy:0,l:16,m:16,s:r||30,c:col});},
-  dust(x,y,n){for(let i=0;i<n;i++)this.parts.push({k:'dust',x:x+(Math.random()-0.5)*30,y:y-4,vx:(Math.random()-0.5)*3,vy:-Math.random()*1.5,l:18,m:18,s:6+Math.random()*6,c:'#8a8a90'});},
+  dust(x,y,n,w){w=w||1;const sp=Math.sqrt(w);for(let i=0;i<n;i++)this.parts.push({k:'dust',x:x+(Math.random()-0.5)*30*sp,y:y-4,vx:(Math.random()-0.5)*3*sp,vy:-Math.random()*1.5*sp,l:18,m:18,s:(6+Math.random()*6)*sp,c:'#8a8a90'});},
   events(E){for(const e of E){this._hw=(TUNE.hitW&&e.t==='hit'&&e.m!=='light'&&!e.launch)?(HITW[e.k]||1):(TUNE.hitW&&e.t==='hit'&&e.m==='light')?Math.min(1,HITW[e.k]||1):1;const col=e.s!=null?COLS[e.s]:CREAM;
     switch(e.t){
       case 'hit':{const big=e.launch;if(FT[e.k]){const nc=FT[e.k].col;this.ring(e.x,e.y,nc,big?70:34);if(S&&S.F[e.s]&&S.F[e.s].fz>0)this.split(4);}this.chaos+=big?6:e.m==='light'?1:2;
@@ -1125,7 +1125,7 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
       case 'ko':SFX.play('ko',0.85,e.x);this.kick(12,20);this.split(9);this.burst(e.x,e.y,12,26);for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,v=6+Math.random()*14;
         this.parts.push({k:i%2?'spark':'ink',x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:40,m:40,s:6+Math.random()*10,c:i%2?col:INK});}
         this.slash.push({x:e.x,y:e.y,c:col,l:30});if(S&&!S.F[e.s].isBot)rumble(e.s,350,1,0.6);break;
-      case 'land':this.dust(e.x,e.y,e.v>12?8:4);break;
+      case 'land':{const K=S&&S.F[e.s]?S.F[e.s].kind:null,w=TUNE.motion?((MPROF[K]||{}).dust||1):1;this.dust(e.x,e.y,Math.round((e.v>12?8:4)*w),w);}break;
       case 'jump':this.dust(e.x,e.y,3);break;
       case 'jump2':this.ring(e.x,e.y,'#8a8a90',22);break;
       case 'dash':this.dust(e.x,e.y,4);break;
@@ -1556,15 +1556,15 @@ function tagOk(f,d){if(fx.slowT>0)return false;const ty=f.y-d.h-22;for(const p o
    lean = how far they tip into their run (radians) · ease = how fast they settle · squash/rec = landing give and recovery · stretch = take-off · breath = rest tempo
    kick = heavy landings jolt the camera · trail = afterimages at speed · pitch = the rocket tips nose up and down */
 const MPROF={_:{swing:0.1,lean:0.12,ease:0.18,squash:0.16,rec:0.08,stretch:0.06,breath:0.08},
-  grap:{swing:0.16,lean:0.06,ease:0.09,squash:0.26,rec:0.045,stretch:0.03,breath:0.05,kick:1},
-  anch:{swing:0.13,lean:0.07,ease:0.11,squash:0.22,rec:0.055,stretch:0.04,breath:0.055,kick:1},
-  ward:{swing:0.1,lean:0.05,ease:0.12,squash:0.2,rec:0.06,stretch:0.03,breath:0.06,kick:1},
-  boun:{swing:0.12,lean:0.08,ease:0.2,squash:0.12,rec:0.1,stretch:0.05,breath:0.07},
-  ass:{swing:0.08,lean:0.2,ease:0.3,squash:0.1,rec:0.16,stretch:0.1,breath:0.11,trail:1},
-  rush:{swing:0.09,lean:0.17,ease:0.26,squash:0.14,rec:0.12,stretch:0.09,breath:0.12},
-  hex:{swing:0.07,lean:0.1,ease:0.1,squash:0.12,rec:0.045,stretch:0.05,breath:0.045},
-  echo:{swing:0.09,lean:0.14,ease:0.22,squash:0.12,rec:0.1,stretch:0.08,breath:0.09},
-  rock:{swing:0.06,lean:0.1,ease:0.2,squash:0.14,rec:0.1,stretch:0.04,breath:0.08,pitch:1}};
+  grap:{dust:1.8,swing:0.16,lean:0.06,ease:0.09,squash:0.26,rec:0.045,stretch:0.03,breath:0.05,kick:1},
+  anch:{dust:1.5,swing:0.13,lean:0.07,ease:0.11,squash:0.22,rec:0.055,stretch:0.04,breath:0.055,kick:1},
+  ward:{dust:1.4,swing:0.1,lean:0.05,ease:0.12,squash:0.2,rec:0.06,stretch:0.03,breath:0.06,kick:1},
+  boun:{dust:1.1,swing:0.12,lean:0.08,ease:0.2,squash:0.12,rec:0.1,stretch:0.05,breath:0.07},
+  ass:{dust:0.35,swing:0.08,lean:0.2,ease:0.3,squash:0.1,rec:0.16,stretch:0.1,breath:0.11,trail:1},
+  rush:{dust:0.7,swing:0.09,lean:0.17,ease:0.26,squash:0.14,rec:0.12,stretch:0.09,breath:0.12},
+  hex:{dust:0.8,swing:0.07,lean:0.1,ease:0.1,squash:0.12,rec:0.045,stretch:0.05,breath:0.045},
+  echo:{dust:0.6,swing:0.09,lean:0.14,ease:0.22,squash:0.12,rec:0.1,stretch:0.08,breath:0.09},
+  rock:{dust:1,swing:0.06,lean:0.1,ease:0.2,squash:0.14,rec:0.1,stretch:0.04,breath:0.08,pitch:1}};
 const MO={};
 /* v0.2.21b hit weight: a heavy fighter's heavies shake the room harder and longer; a swift fighter's hits are crisp and short. Look only. Switch TUNE.hitW. */
 const HITW={grap:1.4,anch:1.25,ward:1.2,boun:1.1,rock:1.05,hex:1,echo:0.92,rush:0.85,ass:0.8};
@@ -1572,6 +1572,7 @@ function motionOf(f,wu){const P=MPROF[f.kind]||MPROF._;let M=MO[f.slot];if(!M||M
   if(f.ground&&!M.g&&M.vy>4){M.land=Math.min(1,M.vy/16);if(P.kick&&M.vy>11&&fx.kick)fx.kick(2,5);}M.g=f.ground;M.vy=f.vy;
   let tl=(f.st==='stun'||f.st==='crack')?0:clamp(f.vx*P.lean/9,-P.lean,P.lean)*(f.ground?1:0.6);
   if(wu>0)tl=-f.face*P.lean*0.9*wu;
+  if((P.dust||1)>=1.4&&f.ground&&Math.abs(f.vx)>3&&f.st!=='stun'&&M.ft!==S.tick&&S.tick%14===0){M.ft=S.tick;fx.dust(f.x-f.face*10,f.y,2,P.dust*0.55);} /* heavy footfalls */
   M.lean+=(tl-M.lean)*P.ease;let rot=M.lean,mx=1,my=1;
   if(M.land>0){my*=1-P.squash*M.land;mx*=1+P.squash*0.8*M.land;M.land=Math.max(0,M.land-P.rec);}
   if(!f.ground&&f.vy<-5&&f.st!=='stun'){my*=1+P.stretch;mx*=1-P.stretch*0.7;}

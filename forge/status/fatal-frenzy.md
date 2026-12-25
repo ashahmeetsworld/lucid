@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~18:33 AEDT · toy 0.2.26 shipped (weight in the dust)
+
+- Landing dust sized to each fighter; the heaviest three puff dust as they run, Assassin lands near silent. Look only.
+
+---
+
 ## 25 Dec 2026, ~18:24 AEDT · toy 0.2.25 shipped (Normal balance)
 
 - Grappler and Warden hit 10% harder; on Normal every fighter now wins 36-60% of bot matches (Grappler was 32). Hard stays 38-57.
