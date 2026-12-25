@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.61';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.62';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -65,9 +65,24 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   /* v0.2.41 the magnet as one of Grappler's moves (his 25 Dec 18:55): anyone he has thrown stays charged for 2 s; his Q then flings them into the nearest rival, or calls them back to him in a 1v1 */
   /* v0.2.61 first-Space signatures (his 03:21 bar: "immediately recognisable...from the first spac,e"). Measured: Rushdown, Assassin, Warden, Echo and Grappler all opened with the same jab (3 to 4 frames in, 3 out, 64 to 72 reach, no step). Now each first Space is its own shape; Echo keeps hers (the shadow doubles it), Anchor hooks, Hexer curses, Bouncer pokes from far. */
   r_c1n:{cls:'light',su:2,ac:2,re:6,dmg:2.5,kb:2,stun:12,hs:2,bx:null,reach:60,top:-78,h:34,kx:1,ky:0.1,lunge:6,jab:1,ck:'c1',fr:'slash'},
-  a_c1n:{cls:'light',su:3,ac:3,re:9,dmg:3,kb:2,stun:14,hs:3,bx:null,reach:62,top:-86,h:40,kx:0.6,ky:0.2,lunge:7,jab:1,ck:'c1',fr:'slash'},
-  w_c1n:{cls:'light',su:7,ac:4,re:12,dmg:4.4,kb:7,stun:18,hs:5,bx:null,reach:58,top:-98,h:80,kx:1.4,ky:0.15,ck:'c1',fr:'blink'},
+  a_c1n:{cls:'light',su:3,ac:3,re:9,dmg:3,kb:3,stun:14,hs:3,bx:null,reach:62,top:-86,h:40,kx:1,ky:0.2,lunge:7,jab:1,ck:'c1',fr:'slash'},
+  w_c1n:{cls:'light',su:6,ac:3,re:12,dmg:4.4,kb:5,stun:18,hs:5,bx:null,reach:74,top:-130,h:130,kx:0.8,ky:-0.2,ck:'c1',fr:'slash'},
   g_c1n:{cls:'light',su:6,ac:4,re:12,dmg:4.4,kb:3,stun:18,hs:4,bx:null,reach:86,top:-110,h:80,kx:0.8,ky:0.1,pull:1,ck:'c1',fr:'slash'},
+  /* v0.2.61b the rest of the sheet: up-Space, down-Space, Echo's string and her low heavy were the same template on four to six fighters */
+  e_cupn:{cls:'light',su:7,ac:3,re:10,dmg:4,kb:5,stun:32,hs:4,bx:-20,reach:80,top:-160,h:110,kx:0.1,ky:0.85,jc:1,ck:'rise',fr:'rise'},
+  w_cupn:{cls:'light',su:7,ac:6,re:14,dmg:5.5,kb:9,stun:22,hs:5,bx:-10,reach:70,top:-150,h:150,kx:0.7,ky:0.75,jc:1,ck:'rise',fr:'slash'},
+  h_cupn:{cls:'light',su:9,ac:3,re:12,dmg:4,kb:7,stun:22,hs:4,bx:70,reach:90,top:-210,h:210,kx:0,ky:1.3,curse:40,jc:1,ck:'rise',fr:'slash'},
+  n_cupn:{cls:'light',su:8,ac:4,re:12,dmg:5,kb:7,stun:22,hs:4,bx:-10,reach:126,top:-160,h:100,kx:0.1,ky:1.05,pull:1,jc:1,ck:'rise',fr:'slash'},
+  e_clown:{cls:'light',su:3,ac:2,re:8,dmg:3.5,kb:5,stun:22,hs:3,bx:null,reach:76,top:-26,h:26,kx:0.1,ky:1.0,ck:'low',fr:'low'},
+  h_clown:{cls:'light',su:8,ac:8,re:10,dmg:3.5,kb:2,stun:20,hs:3,bx:40,reach:110,top:-20,h:20,kx:0.2,ky:0.3,curse:60,ck:'low',fr:'slash'},
+  a_clown:{cls:'light',su:4,ac:6,re:11,dmg:4,kb:4,stun:17,hs:3,bx:null,reach:70,top:-24,h:24,kx:0.3,ky:0.9,lunge:9,ck:'low',fr:'low'},
+  e_c2n:{cls:'light',su:6,ac:2,re:8,dmg:3,kb:3,stun:18,hs:3,bx:null,reach:84,top:-88,h:40,kx:1,ky:0.2,lunge:-4,jab:1,ck:'c2',fr:'blink'},
+  e_c3n:{cls:'light',su:7,ac:4,re:12,dmg:4,kb:5,stun:24,hs:4,bx:null,reach:78,top:-100,h:64,kx:0.3,ky:0.9,ck:'end',fr:'rise'},
+  e_cdashn:{cls:'light',su:8,ac:3,re:12,dmg:4,kb:5,stun:18,hs:3,bx:null,reach:56,top:-88,h:56,kx:0.6,ky:0.5,rush:20,ck:'lunge',fr:'blink'},
+  g_cstepn:{cls:'light',su:9,ac:4,re:16,dmg:7.5,kb:8,stun:20,hs:5,bx:null,reach:76,top:-110,h:90,kx:1,ky:0.3,lunge:14,ck:'lunge',fr:'blink'},
+  g_cupn:{cls:'light',su:8,ac:3,re:14,dmg:8,kb:7,stun:22,hs:5,bx:-20,reach:60,top:-150,h:120,kx:-0.2,ky:1.25,jc:1,ck:'rise',fr:'slash'},
+  h_hsinkn:{cls:'heavy',su:16,ac:10,re:20,dmg:9,kb:4,stun:30,hs:6,bx:80,reach:140,top:-24,h:24,kx:0.1,ky:0.5,curse:90,fr:'slash',wf:'wind'},
+  e_hsplitn:{cls:'heavy',su:9,ac:3,re:18,dmg:10,kb:7,stun:24,hs:7,around:1,reach:96,top:-130,h:130,kx:0.4,ky:1.0,fr:'slash',wf:'wind'},
   h_dump:{cls:'special',su:0,ac:0,re:0,dmg:5,kb:6,stun:20,hs:5,reach:0,top:0,h:0,kx:0.8,ky:0.5},
   w_slam:{cls:'special',su:0,ac:0,re:0,dmg:6,kb:3,stun:34,hs:7,reach:0,top:0,h:0,kx:1,ky:0.3},
   w_smash:{cls:'heavy',su:0,ac:0,re:0,dmg:15,kb:13,stun:30,hs:9,reach:0,top:0,h:0,kx:1,ky:0.5},
@@ -471,7 +486,15 @@ for(const [k,p] of [['grap','g'],['boun','b'],['ward','w'],['anch','n'],['hex','
 ROUTES.anch.open.n='n_hook';
 /* v0.2.41 his 25 Dec 18:37 call: Hexer's Q becomes her Space. Her new Q isn't picked yet, so her old staff jab sits on Q meanwhile */
 ROUTES.hex.open.n='h_bolt';FT.hex.sp.n='h_c1';
-function setsRoutes(){const on=RULES.sets;ROUTES.rush.open.n=on?'r_c1n':'r_c1';ROUTES.ass.open.n=on?'a_c1n':'a_c1';ROUTES.ward.open.n=on?'w_c1n':'w_c1';ROUTES.grap.open.n=on?'g_c1n':'g_c1';}setsRoutes();
+function setsRoutes(){const on=RULES.sets,sw=(o,k,a,b)=>{o[k]=on?b:a;};
+  sw(ROUTES.echo,'up','e_cup','e_cupn');sw(ROUTES.echo.open,'u','e_cup','e_cupn');sw(ROUTES.ward,'up','w_cup','w_cupn');sw(ROUTES.ward.open,'u','w_cup','w_cupn');
+  sw(ROUTES.hex,'up','h_cup','h_cupn');sw(ROUTES.hex.open,'u','h_cup','h_cupn');sw(ROUTES.anch,'up','n_cup','n_cupn');sw(ROUTES.anch.open,'u','n_cup','n_cupn');
+  sw(ROUTES.echo,'down','e_clow','e_clown');sw(ROUTES.echo.open,'d','e_clow','e_clown');sw(ROUTES.hex,'down','h_clow','h_clown');sw(ROUTES.hex.open,'d','h_clow','h_clown');
+  sw(ROUTES.ass,'down','a_clow','a_clown');sw(ROUTES.ass.open,'d','a_clow','a_clown');
+  for(const c of ['c1','lunge','low'])sw(ROUTES.echo.L,c,'e_c2','e_c2n');for(const c of ['c2','pierce'])sw(ROUTES.echo.L,c,'e_c3','e_c3n');
+  sw(ROUTES.echo.H,'low','e_hsplit','e_hsplitn');sw(ROUTES.echo.hopen,'d','e_hsplit','e_hsplitn');
+  sw(ROUTES.echo,'fwd','e_cdash','e_cdashn');sw(ROUTES.echo.open,'f','e_cdash','e_cdashn');sw(ROUTES.grap,'fwd','g_cstep','g_cstepn');sw(ROUTES.grap.open,'f','g_cstep','g_cstepn');
+  sw(ROUTES.grap,'up','g_cup','g_cupn');sw(ROUTES.grap.open,'u','g_cup','g_cupn');sw(ROUTES.hex.H,'low','h_hsink','h_hsinkn');sw(ROUTES.hex.hopen,'d','h_hsink','h_hsinkn');ROUTES.rush.open.n=on?'r_c1n':'r_c1';ROUTES.ass.open.n=on?'a_c1n':'a_c1';ROUTES.ward.open.n=on?'w_c1n':'w_c1';ROUTES.grap.open.n=on?'g_c1n':'g_c1';}setsRoutes();
 /* which move a button makes: held direction picks it (up = jump key held, or pressed right before) */
 function pick(f,bt,dir,forceUp){
   const up=forceUp||(f.inp&B.JUMP),down=!up&&(f.inp&B.DOWN);
