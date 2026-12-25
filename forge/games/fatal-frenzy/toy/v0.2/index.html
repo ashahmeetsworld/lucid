@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.17';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.19';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -62,8 +62,8 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_knee:{cls:'special',sp:1,su:4,ac:12,re:10,dmg:8,kb:8,stun:20,hs:5,bx:-30,reach:70,top:-130,h:110,kx:0.2,ky:1.1,rise:22,loop:1},
   r_slide:{cls:'special',sp:1,su:5,ac:14,re:14,dmg:7,kb:7,stun:18,hs:4,bx:null,reach:62,top:-30,h:30,kx:0.3,ky:1.05,slide:15},
   r_launch:{cls:'heavy',su:8,ac:4,re:16,dmg:9,kb:10,stun:28,hs:6,bx:-24,reach:96,top:-160,h:120,kx:0.2,ky:1.2,jc:1},
-  g_cgrab:{cls:'grab',sp:1,su:8,ac:4,re:26,dmg:12,kb:10,stun:24,hs:8,bx:null,reach:74,top:-92,h:70,kx:0.9,ky:0.6},
-  g_rgrab:{cls:'grab',sp:1,su:6,ac:12,re:22,dmg:10,kb:10,stun:22,hs:7,bx:null,reach:52,top:-92,h:70,kx:0.9,ky:0.6,rush:12},
+  g_cgrab:{cls:'grab',sp:1,su:8,ac:4,re:26,dmg:15,kb:10,stun:24,hs:8,bx:null,reach:74,top:-92,h:70,kx:0.9,ky:0.6},
+  g_rgrab:{cls:'grab',sp:1,su:6,ac:12,re:22,dmg:12,kb:10,stun:22,hs:7,bx:null,reach:52,top:-92,h:70,kx:0.9,ky:0.6,rush:12},
   g_leap:{cls:'special',sp:1,su:6,ac:10,re:16,dmg:10,kb:9,stun:22,hs:6,around:1,reach:70,top:-120,h:120,kx:0.5,ky:1,rise:23},
   g_slam:{cls:'special',sp:1,su:14,ac:4,re:22,dmg:9,kb:9,stun:22,hs:7,around:1,reach:120,top:-44,h:46,kx:0.3,ky:1.1,wave2:1},
   g_pile:{cls:'heavy',su:12,ac:4,re:20,dmg:14,kb:12,stun:26,hs:8,bx:null,reach:80,top:-96,h:70,kx:0.3,ky:1.3},
@@ -139,9 +139,9 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_rail:{cls:'special',dmg:6,kb:6,stun:30,hs:4,reach:0,top:0,h:0,kx:0.2,ky:1},
   // ---- v0.2.14 the seven get their own strings and heavies (forge design/fighter-kits-v2.0.md). Same grammar as all nine: Space x3 string (direction changes it), Space Space E = own ender, E + direction = 4 heavies
   // Grappler: slow heavy hands; the string ends by grabbing you (beats block); armoured heavies; down E quakes the floor
-  g_c1:{cls:'light',su:4,ac:3,re:11,dmg:5,kb:4,stun:16,hs:4,bx:null,reach:72,top:-92,h:46,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
+  g_c1:{cls:'light',su:3,ac:3,re:11,dmg:5,kb:4,stun:16,hs:4,bx:null,reach:72,top:-92,h:46,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
   g_c2:{cls:'light',su:6,ac:3,re:12,dmg:7,kb:4,stun:17,hs:5,bx:null,reach:76,top:-98,h:52,kx:1,ky:0.2,jab:1,ck:'c2',fr:'blink'},
-  g_clutch:{cls:'grab',su:4,ac:5,re:20,dmg:11,kb:10,stun:22,hs:7,bx:null,reach:66,top:-94,h:72,kx:0.9,ky:0.6,ck:'end',fr:'slash'},
+  g_clutch:{cls:'grab',su:4,ac:5,re:20,dmg:13,kb:10,stun:22,hs:7,bx:null,reach:66,top:-94,h:72,kx:0.9,ky:0.6,ck:'end',fr:'slash'},
   g_cstep:{cls:'light',su:6,ac:5,re:14,dmg:6,kb:7,stun:18,hs:5,bx:null,reach:72,top:-96,h:70,kx:1,ky:0.35,lunge:10,ck:'lunge',fr:'blink'},
   g_cstomp:{cls:'light',su:6,ac:4,re:12,dmg:5,kb:6,stun:20,hs:4,around:1,reach:84,top:-26,h:26,kx:0.2,ky:1,ck:'low',fr:'slash'},
   g_cup:{cls:'light',su:6,ac:4,re:14,dmg:6,kb:7,stun:22,hs:5,bx:-20,reach:84,top:-165,h:115,kx:0.15,ky:1.15,jc:1,ck:'rise',fr:'slash'},
@@ -232,7 +232,7 @@ const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
-const TUNE={pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
+const TUNE={invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
 const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
@@ -835,7 +835,8 @@ function replay(opts,log){const R=newMatch(opts);for(const ins of log){step(R,in
    ===================================================================== */
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let cw=0,ch=0,dpr=1;
-function resize(){dpr=Math.min(2,window.devicePixelRatio||1);cw=innerWidth;ch=innerHeight;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);}
+const MAXPIX=2560*1440; /* v0.2.18 pixel budget: on big or high-density screens the canvas renders at most 1440p and the browser scales it up (pixel art, so it holds; the hit flashes copy the whole canvas, so this keeps them smooth) */
+function resize(){cw=innerWidth;ch=innerHeight;dpr=Math.max(0.5,Math.min(2,window.devicePixelRatio||1,Math.sqrt(MAXPIX/Math.max(1,cw*ch))));cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);}
 addEventListener('resize',resize);resize();
 
 const Q=new URLSearchParams(location.search);
@@ -1980,7 +1981,9 @@ function postFx(imp,live){
   // brightness invert that keeps the hue (his note: blue stays blue, never flips to orange)
   if(live&&(fx.inv>0||(imp&&(fx.impact&1)))){const W=cv.width,H=cv.height;if(!caA)caA=document.createElement('canvas');if(caA.width!==W||caA.height!==H){caA.width=W;caA.height=H;}
     const a=caA.getContext('2d');a.globalCompositeOperation='copy';a.drawImage(cv,0,0);
-    ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='copy';ctx.filter='invert(1) hue-rotate(180deg)';ctx.drawImage(caA,0,0);ctx.filter='none';ctx.globalCompositeOperation='source-over';}
+    ctx.setTransform(1,0,0,1,0,0);
+    if(TUNE.invBlend){ctx.globalCompositeOperation='difference';ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='color';ctx.drawImage(caA,0,0);ctx.globalCompositeOperation='source-over';} /* v0.2.19 same brightness invert that keeps the hue, done with blend modes: a canvas filter on the whole picture stalls the frame on a real graphics card (store lesson) */
+    else{ctx.globalCompositeOperation='copy';ctx.filter='invert(1) hue-rotate(180deg)';ctx.drawImage(caA,0,0);ctx.filter='none';ctx.globalCompositeOperation='source-over';}}
   screenXf();
 }
 
