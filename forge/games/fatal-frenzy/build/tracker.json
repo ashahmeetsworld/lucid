@@ -1,7 +1,37 @@
 {
- "updated": "Sat 26 Dec, 2:28 am Melbourne time",
+ "updated": "Sat 26 Dec, 2:30 am Melbourne time",
  "now": "Fault Line menu going to Catalyst first, then the arenas",
  "sections": [
+  {
+   "title": "Play, watch and mark",
+   "note": "Your marks save on each page. Nothing to copy or send.",
+   "items": [
+    [
+     "wait",
+     "Play the newest build",
+     "0.2.44",
+     "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
+    ],
+    [
+     "wait",
+     "Judge each fighter: films of all nine move sets",
+     "Marks save",
+     "https://claude.ai/artifact/Uhfnb23fx3H8VR6Cxoe8vi"
+    ],
+    [
+     "wait",
+     "Judge ten clips of real fights",
+     "Marks save",
+     "https://claude.ai/artifact/AYJx7idU7ZBjsjvTHcaN4o"
+    ],
+    [
+     "wait",
+     "The three menu directions",
+     "Marks save",
+     "https://claude.ai/artifact/4DwLyKDxMh9L6GGGkHQFBV"
+    ]
+   ]
+  },
   {
    "title": "Settled",
    "note": "You've already called these. They go live as they pass.",
@@ -71,7 +101,8 @@
      "Two teaser trailers from the best playtest moments: Fault Line and Skyline",
      "About 8 am"
     ]
-   ]
+   ],
+   "run": true
   },
   {
    "title": "Drafts, built with an off switch",
@@ -137,7 +168,8 @@
      "Sound as a language, on the sound page for your ears first",
      "Essence 5"
     ]
-   ]
+   ],
+   "run": true
   },
   {
    "title": "Waiting on you",
