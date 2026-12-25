@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~18:50 AEDT · toy 0.2.28 shipped (fighter select says what each fighter owns)
+
+- Your card shows the hovered fighter's owned rule in two lines. Fixed TIME 3:00 (the clock is 5:00) and clipped names.
+
+---
+
 ## 25 Dec 2026, ~18:42 AEDT · toy 0.2.27 shipped (DRAFT: faster frenzy in a 1v1)
 
 - In a 1v1 the first frenzy now comes at about 35 s (was 52); a 4-way stays about 27 s. A Settings switch, on; his call (discussion point 5).
