@@ -711,6 +711,13 @@
           "size": 42174593,
           "sha256": "d72356ef86d2514744ae237c96169a451dd7de13db1226babe1473dd39668922",
           "notes": "Act 1 demo v0.99.17: stuck-save repair tidied; nothing else visible changes"
+        },
+        {
+          "version": "0.99.18",
+          "path": "forge/platform/builds/scape/0.99.18/index.html",
+          "size": 42180518,
+          "sha256": "f08699fcfaa604fd9a7f92d13fbbd28049357312a403af4ee718149ab8396669",
+          "notes": "Act 1 demo v0.99.18: Faster ground painting; press F9 to list any slow moments on your PC"
         }
       ],
       "release": "upcoming",
