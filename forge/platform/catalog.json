@@ -704,6 +704,13 @@
           "size": 42174494,
           "sha256": "5806dc8a9f3b6eeed9f2650b2318102c0d937bf9204f80dc16efb88d1ede215b",
           "notes": "Act 1 demo v0.99.16: No more freeze when you walk up to the ranch or the first haven"
+        },
+        {
+          "version": "0.99.17",
+          "path": "forge/platform/builds/scape/0.99.17/index.html",
+          "size": 42174593,
+          "sha256": "d72356ef86d2514744ae237c96169a451dd7de13db1226babe1473dd39668922",
+          "notes": "Act 1 demo v0.99.17: stuck-save repair tidied; nothing else visible changes"
         }
       ],
       "release": "upcoming",
