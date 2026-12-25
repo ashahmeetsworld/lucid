@@ -1258,6 +1258,13 @@
           "size": 1216784,
           "sha256": "dd9ff76ffbf8a38b97a4d4425b10ff2e0d6b44a49a3edffb74d2829d16ee68d9",
           "notes": "Hexer one bolt at a time; tower draft tuned for 1v1 (off)"
+        },
+        {
+          "version": "0.2.44",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.44/index.html",
+          "size": 1223421,
+          "sha256": "9f86113950e3405c70be03ae87bc660c8b82373c0343162d6a54cb194aef9c80",
+          "notes": "Arena select: the hall + drafts it breaks, it sinks, it splits"
         }
       ]
     }
