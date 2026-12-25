@@ -58,5 +58,11 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Silence during builds; replying to every message of a burst; times not in his zone; referring to things without attaching them.
 - Standalone .md files for things he should read (he never reads them).
 
+- When a story is rebuilt, the old one's *actions* must go, not only its scenes (Scape, 25 Dec 2026). A shopkeeper still offered a job from the old story; finishing it set one old flag, and that flag switched off three new episodes. The player thought a refresh had done it. Rule: after a rebuild, at every stage of the story use every single thing the player could use there, from the same save, and list what each one changes in the story. Anything that moves an old flag is a bug. Tool: `games/scape/demo/v0.53-valley-src/qa/fuzz.js`.
+- A fix for a stuck player has to mend the save they already have, not only stop it happening to the next one. Test it on saves built to match theirs, from inside the wrong place.
+- "Removed" means searched for by what makes the thing appear, not by its name: the night enemies had two makers, and only reading the code that spawns them found both.
+- When testing a build on a fake clock, let the clock still move inside a frame. Work that is cut off after a few milliseconds never stops if time stands still, and every frame looks fifty times too slow.
+- Check a pixel font's digits side by side before a number carries meaning. In ours 2, 5 and 8 look alike, so the episode number is drawn by hand.
+
 ## Per-game translation notes
 - Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud). Window: games/fatal-frenzy/build/READINESS.md (24 Dec). Its reply on these notes: games/fatal-frenzy/build/TRANSFER-RESPONSE.md.
