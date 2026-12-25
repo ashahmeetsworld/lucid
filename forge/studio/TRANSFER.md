@@ -32,7 +32,7 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Scenic test: key moments must be a still you'd frame (one light with a reason, dark shapes at the edges, space round the small figure), not just a good-looking map.
 - A place is known by what people use it for. Calm the half of the frame that isn't the subject.
 - Two lanes shipping at once overwrote a feature: fetch and re-read the newest version in the same command that ships, while holding the ship lock.
-- Feel-test fixes that worked first: give every poke an answer (goats, candles, wildlife on an empty walk), and make every goal line say a direction.
+- Feel-test fixes that worked first: give every poke an answer (goats, candles); fill a long empty walk with small life (wildlife, cloud shadow); every goal line says a direction; a faded goal hint returns when the player stops or wanders.
 
 ## Proven practices
 - A readiness pack read first by every run; a calibration log that changes the next brief DURING the run; a resume record.
