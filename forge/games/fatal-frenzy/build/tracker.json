@@ -1,18 +1,18 @@
 {
- "updated": "Sat 26 Dec, 1:55 am Melbourne time",
- "now": "Catching Catalyst up, then Anchor's leash",
+ "updated": "Sat 26 Dec, 1:46 am Melbourne time",
+ "now": "Anchor's leash, then Grappler's magnet and Hexer's Space",
  "sections": [
   {
    "title": "Settled, being built",
    "note": "You've already called these. They go live as they pass.",
    "items": [
     [
-     "doing",
+     "done",
      "Catch Catalyst up: smoother on fast screens, tougher Normal bots",
      "0.2.40"
     ],
     [
-     "todo",
+     "doing",
      "Anchor's leash: hook, yank, swing them into others, drag them off",
      "You"
     ],
@@ -39,7 +39,7 @@
     ],
     [
      "todo",
-     "Rising abyss and tall arena: held until you've agreed the logic",
+     "Rising abyss and tall arena: rough version built, off until you agree the logic",
      "Essence 1"
     ],
     [
