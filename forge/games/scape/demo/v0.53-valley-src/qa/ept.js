@@ -1,0 +1,6 @@
+// every jump: does the label's number match the jump's own? node ept.js build part parts
+const {chromium}=require('playwright');(async()=>{const [,,F,k,n]=process.argv;const b=await chromium.launch(),p=await b.newPage({viewport:{width:1920,height:1080}});const er=[];p.on('pageerror',e=>er.push(e.message.slice(0,150)));
+const ready=()=>p.waitForFunction('window.__scape&&window.__scape.wlReady&&window.__slot',{timeout:60000});const E=s=>p.evaluate(s=>window.__slot.ev(s),s);await p.goto('file://'+F);await ready();
+const T=JSON.parse(await E('JSON.stringify(JUMP27.map(j=>j[1]))'));let bad=0,c=0;for(let i=+k;i<T.length;i+=+n){await E(`localStorage.setItem(SAVE_KEY,JUMP27[${i}][2]);loadGame();try{slotClose()}catch(e){};0`);await p.waitForTimeout(350);const t=await p.evaluate(()=>{const c=document.getElementById('clock');return c.textContent.trim()+' '+c.dataset.n});const m=/^Ep (\d+)/.exec(T[i]);c++;if(!m||t!=='Act 1 · Episode '+m[1]){if(m)bad++;console.log(T[i],'=>',t)}
+if([0,4,6,11,28].includes(i)){await p.waitForTimeout(900);await p.evaluate(()=>{document.body.classList.remove('titling','carding')});await p.screenshot({path:'/tmp/w/ep'+i+'.png'})}}
+console.log('checked',c,'wrong',bad,'errors',er.length,er[0]||'');await b.close()})()
