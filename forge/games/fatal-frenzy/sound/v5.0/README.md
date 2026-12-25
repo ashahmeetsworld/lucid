@@ -1,5 +1,5 @@
 # Sound v5.0 · one real fight, ten seconds (26 Dec 2026)
-A restart after v4.0 was turned down as unrealistic, out of sync and abrasive. Order from here: movement map, real recordings, lock to the frame, comfortable mix, and only then fighter identity. **Waiting on Ashah's ear. Nothing in the game or on Catalyst.**
+A restart after v4.0 was turned down as unrealistic, out of sync and abrasive. Order from here: movement map, real recordings, lock to the frame, comfortable mix, and only then fighter identity. **Heard 26 Dec: "an improvement", but "the sounds dont sync too great" and too much thwack. Kept exactly as heard; v6.0 follows. Nothing in the game or on Catalyst.**
 
 Videos (project files): `fatal-frenzy/sound-v5.0/`, one with sound, one silent.
 
@@ -23,7 +23,7 @@ Grappler (heavy) v Bouncer, real play from toy 0.2.49, bots, seed 4, start tick 
 - Place the attack of the recording on the frame, not the start of the file.
 - Order of loudness: light, landing or solid, heavy.
 - One hall for everything. Movement ducks under hits.
-- Every sound is a CC0 recording (`sources.csv`); no tones from code. Clip pages marked for a recheck must be read again before release.
+- Every sound is a CC0 recording (`sources.csv`); no tones from code. All 29 clip pages have been read and say CC0 (26 Dec).
 
 ## Rebuild
 `tools/film.js` films and logs, `fetch.py` and `rate.py` gather and measure recordings, `score.py` is the map, `build.py` mixes, `check.py` measures sync in the finished video, `ear.py` and `solo.py` ask a sound classifier what each hit resembles. Paths in the scripts point at the working machine (`/tmp/v5`, `~/v5`).

@@ -525,3 +525,11 @@ For the A·M·W OS / Zeitgeist Hub:
 - Overnight: phone sizes checked, a game-ready set at 11.3 MB (was 24), and levels for playing under the hits. All in the README there.
 - DRAFT: all of it, until he has heard it. Not in the toy, nothing shipped.
 - For the A·M·W OS / Zeitgeist Hub: nothing yet.
+
+---
+
+## 26 Dec 2026 · sound v6.0, THE CRACK
+- His notes on v5.0: "an improvement", "dont sync too great", "less of a thwakc and more crunchy, warm crackles". On the new direction: "that sounds great".
+- Done: a light hit, a heavy hit, a finisher and the same ten second fight, each raw and with a soft glow. games/fatal-frenzy/sound/v6.0/ has the recipe, tools and sources. Every recording is CC0 with its page read, and v5.0's licence rechecks are finished too.
+- Waiting on his ear. Nothing in the toy, nothing shipped.
+- For the A·M·W OS / Zeitgeist Hub: nothing.

@@ -182,3 +182,9 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **Swap beats exactly on the bar line; fade long notes across it.** Keep the pump going when beats drop out, so holes sound meant.
 - **Test the player by changing your mind.** Many changes inside one bar must end in the same sound as one clean change. Also stop it while something is queued.
 - **When a layer is swung, everything sharing its tune must swing.** Ninety milliseconds apart reads as a mistake.
+
+## 26 Dec 2026 · Fatal Frenzy · A hit has to sound as long as it looks (draft, not heard by the owner yet)
+- Sound on the right frame can still feel out of sync if its shape is wrong. Ours was one short knock over a flash, a freeze and a launch. Give each visible beat its own part: the break on the flash, a texture that lasts the whole freeze, a release on the launch.
+- Keep the wind-up quieter than you think and end it on the contact. A swing you hear first is taken for the hit.
+- Before blaming the mix, compare the page's file with the original and measure the player's delay, so you know which one to fix.
+- Keep any magical shimmer at least 8 dB under the break until the launch. Louder than that, it covered the crunch it was meant to dress up.
