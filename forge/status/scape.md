@@ -803,4 +803,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Ashah: "I think the glints on things u needed to interact with like at the start should go all game so u just know when to go up to something for the plot"; "with the rooster it needs to actually teach it like a cutscene, and in the dungeon it prompts u with keycaps".
 - `demo/v0.83-src/ks9.js` + `ks5.js`, welded by `weld9.py`. Glints follow the story's own Enter spots, plus a list of people and places (`at88`). New story spots need their label in `PLOT88`, or a line in `at88`.
 - Checked: New Game to the end of the first dungeon with real keys; the dam fight to taking the lamp in the morning; supper to day 2; every jump point's glints in eps 14 to 21; 66 jump starts; four saves; frame times with and without in five places, no difference.
-- NOT checked: eps 6 to 13 glints by eye on this build (the spots were listed, not looked at).
+- Eps 4 to 13 then looked at on v0.99.34: glints show where they should. Eps 1 to 3 seen in the play-through only.
