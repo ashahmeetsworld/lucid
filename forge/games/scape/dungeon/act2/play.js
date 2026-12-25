@@ -1,0 +1,5 @@
+// real keys against a built page: node play.js page.html out-prefix "wait 500; down ArrowRight; wait 800; up ArrowRight; tap Space; shot a; eval ..."
+const {chromium} = require('playwright'); (async () => { const [F, O, S] = process.argv.slice(2), b = await chromium.launch(), p = await b.newPage({viewport: {width: 1280, height: 760}}); const er = []; p.on('pageerror', e => er.push(e.message.slice(0, 200)));
+  await p.route(/fonts\./, r => r.abort()); await p.goto('file://' + F); await p.waitForFunction(() => typeof kStart === 'function' && !!D3.room, null, {timeout: 9000});
+  for (const c of S.split(';').map(q => q.trim()).filter(Boolean)) { const [k, ...r] = c.split(' '), a = r.join(' '); if (k === 'wait') await p.waitForTimeout(+a); else if (k === 'down') await p.keyboard.down(a); else if (k === 'up') await p.keyboard.up(a); else if (k === 'tap') await p.keyboard.press(a, {delay: 40}); else if (k === 'shot') await p.screenshot({path: O + a + '.png'}); else if (k === 'eval') console.log(JSON.stringify(await p.evaluate(a))); }
+  console.log('errors', er.length, er.slice(0, 5)); await b.close(); })();

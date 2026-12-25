@@ -1,0 +1,5 @@
+// A plain yard to try the crew's moves in. Not a room, not in the game: python3 build.py yard
+EK.dummy = {name: 'Post', r: 8, hp: 9, mid: 12, top: 30, open: () => true, hit(s) { if (s.steps < 2) s.steps = 9; }, step(s, dt) { if (s.st_ > 2.6) { set(s, 'x'); eBite(s.x, s.y, 26); ring(s.x, s.y - 4, 26, '255,120,120', 1); } if (hyp(s.x - s.hx, s.y - s.hy) > 2) goTo(s, s.hx, s.hy, 30, dt); }, draw(s) { pixDisc(s.x, s.y, 8, 3, 'rgba(0,0,0,.4)'); g.fillStyle = s.flash > 0 ? '#fff' : '#a86a4a'; g.fillRect(Math.round(s.x) - 4, Math.round(s.y) - 24, 8, 24); }};
+AROOMS.yard = {view: 190, box: [200, 120, 600, 440], party: [['hustler', 380, 330], ['boy', 400, 340], ['mender', 420, 330], ['witch', 440, 340], ['ranger', 360, 340]], walk: (x, y) => x > 220 && x < 580 && y > 170 && y < 420,
+  paint(x) { const P = pen(x); P('#241f33', 0, 0, W, H); for (let j = 0; j < H; j += 16) for (let i = 0; i < W; i += 16) P((i + j) / 16 % 2 ? '#2f2943' : '#352e4b', i, j, 15, 15); }, enter() { for (const [x, y] of [[320, 240], [400, 220], [480, 250], [540, 330], [270, 330]]) eMake('dummy', x, y); }, step() {}};
+AORDER.push('yard');
