@@ -1,19 +1,37 @@
-# Fatal Frenzy live tracker (from Scape). tracker.json -> this script -> /home/claude/fftracker/index.html -> one artifact, republished each round.
-import json,html
-d=json.load(open('/home/claude/lucid/forge/games/fatal-frenzy/build/tracker.json'))
-e=html.escape
-ic={'done':'✓','doing':'●','todo':'○'}
-steps=''.join(f'<li class="{s}"><span>{ic[s]}</span>{e(t)}</li>' for s,t in d['now_steps'])
-done=''.join(f'<li><span>✓</span>{e(a)}<em>{e(v)}{(" · "+e(s)) if s else ""}</em></li>' for a,v,s in d['done'])
-also=''.join(f'<li class="{s}"><span>{ic[s]}</span>{e(t)}</li>' for s,t in d.get('also_now',[]))
-nxt=''.join(f'<li><span>○</span>{e(x)}</li>' for x in d['next'])
-page=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fatal Frenzy · build tracker</title>
-<style>body{{margin:0;background:#0e0d16;color:#ece6ff;font:16px/1.5 system-ui,sans-serif}}main{{max-width:760px;margin:0 auto;padding:28px 20px}}
-h1{{font-size:22px;margin:0 0 4px}}.u{{color:#9a93b8;font-size:13px;margin-bottom:24px}}h2{{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#f2d27a;margin:26px 0 10px}}
-.now{{background:#1b1830;border:1px solid #3a3360;border-radius:12px;padding:16px 18px}}.now b{{font-size:18px}}ul{{list-style:none;margin:0;padding:0}}li{{padding:7px 0;border-bottom:1px solid #221f36;display:flex;gap:10px;align-items:baseline}}
-li span{{width:18px;flex:none;text-align:center}}li em{{margin-left:auto;color:#9a93b8;font-style:normal;font-size:13px;white-space:nowrap}}
-.done span,.d span{{color:#7be0a0}}.doing{{color:#fff;font-weight:600}}.doing span{{color:#f2d27a}}.todo{{color:#9a93b8}}.n li{{color:#b9b2d6}}</style></head>
-<body><main><h1>Fatal Frenzy · build</h1><div class="u">Updated {e(d['updated'])} · shipped to Catalyst after every round</div>
-<h2>Working on now</h2><div class="now"><b>{e(d['now'])}</b><ul>{steps}</ul></div>{('<div class="now" style="margin-top:10px"><b>Alongside</b><ul>'+also+'</ul></div>') if also else ''}
-<h2>Finished</h2><ul class="d">{done}</ul><h2>Still to come</h2><ul class="n">{nxt}</ul></main></body></html>'''
-open('/home/claude/fftracker/index.html','w').write(page)
+# Fatal Frenzy live tracker (from Scape's). tracker.json -> this script -> <out>/index.html -> one artifact, republished at every ship.
+# Usage: python3 tracker.py [out folder]. The central thread owns it; how to update: TRACKER.md.
+import html, json, os, sys
+
+here = os.path.dirname(os.path.abspath(__file__))
+out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/fftracker'
+d = json.load(open(os.path.join(here, 'tracker.json')))
+e = html.escape
+icon = {'done': '✓', 'doing': '●', 'todo': '○', 'wait': '?'}
+word = {'done': 'Done', 'doing': 'Building now', 'todo': 'To do', 'wait': 'Waiting on you'}
+
+def section(s):
+    rows = ''.join(
+        f'<li class="{st}"><span role="img" aria-label="{word[st]}">{icon[st]}</span><p>{e(text)}</p><em>{e(tag)}</em></li>'
+        for st, text, tag in s['items'])
+    note = f'<p class="note">{e(s["note"])}</p>' if s['note'] else ''
+    return f'<section><h2>{e(s["title"])}</h2>{note}<ul>{rows}</ul></section>'
+
+run = [i for s in d['sections'][:2] for i in s['items']]
+bar = ''.join(f'<i class="{i[0]}"></i>' for i in run)
+count = sum(i[0] == 'done' for i in run)
+page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Frenzy build tracker</title>
+<meta name="claude:search" content="Status tracker for the Fatal Frenzy game build: what is being built now, what is settled, which drafts sit behind an off switch, what is waiting on a decision, and what is finished.">
+<style>:root{{color-scheme:dark}}*{{box-sizing:border-box}}body{{margin:0;background:#0b0f22;color:#eef2ff;font:16px/1.5 system-ui,sans-serif}}
+main{{max-width:760px;margin:0 auto;padding:32px 20px 60px}}h1{{font-size:32px;line-height:1.1;margin:0}}.u,.note{{color:#a9b4d6;font-size:14px;margin:6px 0 0}}
+.now{{background:#1433a8;border-radius:12px;padding:20px;margin:24px 0 8px}}.now b{{display:block;font-size:20px;line-height:1.3}}.bar{{display:flex;gap:4px;margin:16px 0 8px}}
+.bar i{{flex:1;height:10px;border-radius:3px;background:#0b1c66}}.bar .done{{background:#57e6ff}}.bar .doing{{background:#ff6fb5}}.now small{{font-size:14px;color:#dbe4ff}}
+h2{{font-size:20px;margin:34px 0 0}}ul{{list-style:none;margin:10px 0 0;padding:0}}li{{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #222b52;align-items:baseline}}
+li p{{margin:0;flex:1;min-width:0}}li span{{width:16px;flex:none;text-align:center;font-weight:700;color:#a9b4d6}}li em{{font-style:normal;font-size:13px;color:#a9b4d6;flex:none}}
+li.done span{{color:#57e6ff}}li.doing span,li.wait span{{color:#ff6fb5}}li.doing p{{font-weight:650}}</style></head>
+<body><main><h1>Fatal Frenzy build tracker</h1><p class="u">Updated {e(d['updated'])}</p>
+<div class="now"><b>{e(d['now'])}</b><div class="bar" aria-hidden="true">{bar}</div><small>{count} of {len(run)} pieces in this run built</small></div>
+{''.join(section(s) for s in d['sections'])}</main></body></html>'''
+os.makedirs(out, exist_ok=True)
+open(os.path.join(out, 'index.html'), 'w').write(page)
+print(os.path.join(out, 'index.html'))

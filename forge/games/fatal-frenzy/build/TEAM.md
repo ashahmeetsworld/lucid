@@ -1,6 +1,6 @@
 # Fatal Frenzy · our crew · v1.0 (25 Dec 2026)
 The shared method is forge/studio/TEAM.md, the briefs are forge/studio/team/BRIEFS.md. This file is only what is ours. Goal: his play mark at 8/10 by 1 Feb 2027 (his deadline).
-Status: set up, no build round run with it yet. The game build is on hold at his request (25 Dec).
+Status: set up, no build round run with it yet. The build is running again since 26 Dec, 01:34 AEDT (his call).
 
 | Role | Uses here |
 |---|---|

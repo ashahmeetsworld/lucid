@@ -1,19 +1,42 @@
 {
- "updated": "24 Dec 11:45pm Melbourne time",
- "now": "Readiness pack written · waiting on his calls before the big build",
- "now_steps": [],
- "done": [
-  ["Toy: Assassin + Rushdown tuned, x-ray from each rig, FINISHED text", "0.2.9", ""],
-  ["Combo decay, breakout, smarter bots", "0.2.10", "QA 3.4/5"],
-  ["All nine fighters in (seven on basic kits)", "0.2.11", "QA 3.0/5"],
-  ["Readiness pack (the game's window)", "", ""]
- ],
- "next": [
-  "R0 · Housekeeping: stale sources current, masher / spacer / edge bots",
-  "R1 · Core rules: abyss-only deaths, health drain, frenzy from getting hit, 3-5 min rounds, readability",
-  "R2 · The seven from their guides, fluid animation (rocket rider last, a flight test)",
-  "R3 · Depth: timing over mashing, block and punish, bot brains, edge-guarding",
-  "R4 · Balance + full QA",
-  "Later · 6-12 arenas that are the world, then the campaign"
+ "updated": "Sat 26 Dec, 1:45 am Melbourne time",
+ "now": "New build run: rising abyss, tall arena, Anchor's leash",
+ "sections": [
+  {"title": "Settled, being built", "note": "You've already called these. They go live as they pass.", "items": [
+   ["doing", "Rising abyss: the glow climbs through the match", "Videos"],
+   ["todo", "Catch Catalyst up: smoother on fast screens, tougher Normal bots", "0.2.40"],
+   ["todo", "Tall arena of platforms, with the camera climbing close", "You"],
+   ["todo", "Anchor's leash: hook, yank, swing them into others, drag them off", "You"],
+   ["todo", "The magnet, as one of Grappler's moves", "You"],
+   ["todo", "Hexer's old Q moves to her Space", "You"]
+  ]},
+  {"title": "Drafts, built with an off switch", "note": "Off until you've tried them in Settings and said yes.", "items": [
+   ["done", "Loss replay: your last chance to get home, and one tip", "Videos"],
+   ["todo", "The law: charge low, leak high, spend it or lose it", "Essence 1"],
+   ["todo", "A last-moment block steals some of their frenzy", "Essence 3"],
+   ["todo", "A held breath before the big ones, silence after the last hit", "Videos"],
+   ["todo", "Rushdown's new move set: never stops, can't stop", "Videos"],
+   ["todo", "Echo's new move set: everything happens twice", "Videos"]
+  ]},
+  {"title": "Waiting on you", "note": "None of these stop the run. Each one unlocks the next piece.", "items": [
+   ["wait", "What the pit does with people who fall in", "Next"],
+   ["wait", "Main menu: pick one of three directions", "Menu"],
+   ["wait", "Why they fight, and the language of sound", "28 Dec"],
+   ["wait", "The other fighters' move sets, Hexer's new Q and the ninth fighter", "30 Dec"],
+   ["wait", "Keys: Space, Q, W and E under one hand", "3 Jan"],
+   ["wait", "Runes: whether three fighters carry them", "30 Dec"]
+  ]},
+  {"title": "Later", "note": "", "items": [
+   ["todo", "Check-in: are the first three fighters an 8?", "15 Jan"],
+   ["todo", "Fatal Frenzy feels like an 8", "1 Feb"],
+   ["todo", "Campaign, online and more arenas", "After 1 Feb"]
+  ]},
+  {"title": "Finished before this run", "note": "", "items": [
+   ["done", "Effects back to how you had them, and locked", "0.2.36"],
+   ["done", "Rocket rider out, slot held for the ninth fighter", "0.2.31"],
+   ["done", "Easy bots fight back", "0.2.30"],
+   ["done", "You only die by falling, and getting hit fills frenzy", "0.2.13"],
+   ["done", "All nine fighters in", "0.2.11"]
+  ]}
  ]
 }
