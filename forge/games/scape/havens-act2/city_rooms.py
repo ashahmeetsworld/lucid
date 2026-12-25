@@ -32,7 +32,7 @@ def bcrate(c, R, k=0):
     """a plastic crate: what's in it stands up out of the top"""
     s = Spr(32, 32); s.r(1, 11, 30, 6, dim(c, .55))
     if k == 0: bottles(s, 3, 17, 5, R, h=13)
-    elif k == 1: [s.ell(6 + i % 5 * 5, 13 - i // 5 * 4, 3.2, 3, q) or s.p(5 + i % 5 * 5, 12 - i // 5 * 4, lit(q, .7)) for i, q in enumerate([R.choice(['#e8a040', '#e0583c', '#f0b848']) for _ in range(9)])]
+    elif k == 1: [(s.ell(6 + i % 5 * 5, 13 - i // 5 * 4, 3.2, 3, q), s.p(5 + i % 5 * 5, 12 - i // 5 * 4, lit(q, .7))) for i, q in enumerate([R.choice(['#e8a040', '#e0583c', '#f0b848']) for _ in range(9)])]
     elif k == 2: [s.r(3 + i * 7, 6 + i % 2, 6, 11, q) or s.r(3 + i * 7, 6 + i % 2, 6, 2, '#ffffff') or s.r(4 + i * 7, 10, 4, 3, '#f6efdd') for i, q in enumerate(('#e87a88', '#7ac0d8', '#f0c050', '#8ac070'))]
     s.r(1, 16, 30, 15, c); s.r(1, 16, 30, 2, lit(c, .45)); s.r(1, 16, 2, 15, lit(c, .25)); [s.r(x, 20, 5, 3, dim(c, .55)) for x in (4, 11, 18, 25)]; s.r(9, 25, 14, 4, '#f6efdd'); s.r(11, 26, 9, 1, dim(c, .2)); return s.outline()
 def carton(w, h, d, R, mark='#c84a48', c='#c89864'):
@@ -49,7 +49,7 @@ def shop():
     w.r(208, 36, 19, 18, '#f6efdd'); w.r(208, 36, 19, 5, '#c84a48'); [w.r(210 + i % 5 * 3, 43 + i // 5 * 3, 2, 2, '#8a8090') for i in range(15)]; P.add(w, x0, y0, mirror=0)
     # the raised step in front of the back rooms
     G.r(136, y0, 104, 26, '#c08a58'); [G.r(136, y0 + j, 104, 1, '#98683f') for j in (8, 17)]; G.r(136, y0, 104, 1, '#8a5a3c'); G.r(136, y0 + 25, 104, 2, '#f0c890'); G.r(136, y0 + 27, 104, 9, '#8a5a40'); [G.r(x, y0 + 27, 1, 9, '#6a4234') for x in range(150, 240, 17)]; G.r(136, y0 + 36, 104, 4, '#5e525e'); P.block(136, y0, 240, y0 + 36); P.light(182, y0 + 14, 34, 150, '#ffc878', .75)
-    [G.ell(x, y0 + 45, 3, 4, '#5a6a8a') or G.ell(x, y0 + 44, 2, 2, '#8a9aba') for x in (160, 168)]
+    [(G.ell(x, y0 + 45, 3, 4, '#5a6a8a'), G.ell(x, y0 + 44, 2, 2, '#8a9aba')) for x in (160, 168)]
     s = Spr(24, 46); s.ell(12, 11, 10, 10, '#e8f0f4'); m = s.ell(12, 11, 8.6, 8.6, '#8ab0c4'); [s.line(12, 11, 12 + math.cos(a_) * 8, 11 + math.sin(a_) * 8, '#c8e0ec', w=2) for a_ in (0, 1.57, 3.14, 4.71)]; s.r(11, 10, 3, 3, '#e85a6a'); s.r(11, 21, 3, 18, '#d8e2e8'); s.ell(12, 41, 8, 3, '#9aaabc'); P.add(s.outline(), 212, 128, tag='fan')
     s = Spr(36, 34); s.r(1, 14, 34, 5, '#a8744c'); s.r(1, 14, 34, 1, '#e0b080'); s.r(1, 19, 34, 14, '#7a5040'); s.r(4, 22, 13, 9, '#5a3a34'); s.r(19, 22, 13, 9, '#5a3a34'); s.r(5, 0, 26, 15, '#5a5a68'); s.r(5, 0, 26, 2, '#9a9aaa'); s.r(7, 3, 17, 10, '#7ac8e0', 225); [s.r(7 + i * 3, 3, 3, 10, c, 225) for i, c in enumerate(('#f0e090', '#7ad8c0', '#8ad070', '#e87ab0', '#e86a58'))]; s.r(26, 4, 3, 2, '#c8c8d4'); s.r(26, 8, 3, 2, '#c8c8d4'); P.add(s.outline(), 96, 120, solid=(0, -10, 36, 1)); P.light(110, 126, 24, 50, '#a8d8e8', .4)
     P.add(fridge(50, 72, '#d8564e', R), 40, 118, solid=(0, -14, 52, 2)); P.light(66, 126, 24, 80, '#c8f0ff', .6)
@@ -74,7 +74,7 @@ def shop():
     # the island: the good stuff
     s = Spr(110, 62); s.r(1, 20, 108, 14, '#7a5444'); s.r(1, 34, 108, 26, '#5a4454'); s.r(1, 34, 108, 2, '#c08a5c'); s.r(5, 39, 100, 12, '#3a2c40'); s.r(1, 51, 108, 2, '#a8744c'); s.r(3, 53, 4, 8, '#3a2c40'); s.r(103, 53, 4, 8, '#3a2c40')
     [s.r(8 + i * 16, 42 - i % 2, 13, 9 + i % 2, q) or s.r(8 + i * 16, 42 - i % 2, 13, 2, lit(q, .5)) or s.r(11 + i * 16, 45, 7, 3, '#f6efdd') for i, q in enumerate(('#c89864', '#5a9ab0', '#c89864', '#e8a848', '#8a6ab0', '#c89864'))]
-    [s.ell(8 + i % 4 * 6, 28 - i // 4 * 5, 3.4, 3.2, '#e8584e') or s.p(7 + i % 4 * 6, 27 - i // 4 * 5, '#ffc0a8') for i in range(10)]; s.r(3, 31, 26, 4, '#c08a58')
+    [(s.ell(8 + i % 4 * 6, 28 - i // 4 * 5, 3.4, 3.2, '#e8584e'), s.p(7 + i % 4 * 6, 27 - i // 4 * 5, '#ffc0a8')) for i in range(10)]; s.r(3, 31, 26, 4, '#c08a58')
     bottles(s, 33, 33, 5, R, h=16, step=6); s.r(31, 31, 31, 4, '#4a8a70')
     [s.ell(68 + i % 3 * 7, 29 - i // 3 * 5, 4, 3.4, q) for i, q in enumerate(('#f0c878', '#e8b060', '#f0c878', '#f4d898', '#e8b060', '#f0c878'))]; s.r(63, 31, 23, 4, '#c08a58')
     [s.r(88, 30 - i * 5, 19, 4, q) or s.r(88, 30 - i * 5, 19, 1, lit(q, .6)) or s.r(94, 30 - i * 5, 7, 4, '#fff6e0') for i, q in enumerate(('#e88ab0', '#7ac0d8', '#f0c050', '#8ac070'))]; s.r(86, 34, 23, 1, '#f6efdd'); [s.r(x, 34, 13, 7, '#f6efdd') or s.r(x + 3, 37, 7, 1, '#c84a48') for x in (10, 42, 70)]; P.add(s.outline(), 132, 238, solid=(0, -36, 110, 1))
@@ -92,7 +92,7 @@ def shop():
     [(G.poly(p, c_), [G.r(p[0][0] + 5, p[0][1] + 5 + i * 3, 11, 1, '#b8ac98') for i in range(3)]) for p, c_ in ((((114, 196), (138, 192), (142, 208), (118, 212)), '#e4dac4'), (((122, 206), (146, 204), (148, 219), (125, 221)), '#f0e8d4'))]
     G.r(176, 282, 48, 18, '#a84c4c'); G.r(179, 285, 42, 12, '#cc6c60'); [G.r(183 + i * 9, 289, 5, 4, '#f0c890') for i in range(4)]; G.r(176, 300, 48, 9, '#6a5a60'); P.block(120, 298, 174, 320); P.block(226, 298, 280, 320); P.open(180, 282, 220, 308); P.light(200, 306, 20, 60, '#a8b8f0', .5)
     for x, y in ((94, 200), (187, 192), (300, 188)): P.light(x, y, 62, 120, '#ffc878', .5); s = Spr(22, 74); s.r(10, 0, 1, 60, '#2a2438'); s.poly([(6, 58), (16, 58), (21, 67), (1, 67)], '#4a7a70'); s.r(6, 58, 10, 1, '#90c0b0'); s.r(5, 67, 13, 3, '#fff0b8', 255); P.add(s, x - 11, y, lift=66, key=y + 100, mirror=0)
-    P.meta.update(name='shop', cast='city', tag='Draft 0.1  ·  the corner shop', start=[200, 286, 1], doors=[dict(x=200, y=298, to='back', label='to go out', r=17)], folk=[dict(r=2, x=312, y=196, d='front'), dict(r=11, x=112, y=236, d='left'), dict(r=6, x=258, y=250, d='left')], floor=.12, fx='room', mirror=0)
+    P.meta.update(name='shop', cast='city', tag='Draft 0.1  ·  the corner shop', start=[200, 286, 1], doors=[dict(x=200, y=298, to='back', label='to go out', r=17)], folk=[dict(r=2, x=318, y=184, d='front'), dict(r=11, x=112, y=236, d='left'), dict(r=6, x=258, y=250, d='left')], floor=.12, fx='room', mirror=0)
     P.bake(); P.write('out/shop'); return P
 GLOW = '#58f0b0'
 def tube_tank(h=88, w=30, c=GLOW, fish='jelly', R=random.Random(5)):

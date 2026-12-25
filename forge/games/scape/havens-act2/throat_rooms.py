@@ -64,7 +64,7 @@ def tavern():
     G.r(0, y0, x0, 80, '#15101a'); G.r(x1, y0, 60, 80, '#15101a'); G.r(x0 - 9, y0, 9, 72, '#6a4a44'); G.r(x1, y0, 9, 72, '#6a4a44')
     G.r(x0, y0, bx, 9, '#4a2c30')
     for y in range(DY, y1, 9): [G.r(x, y, 39, 8, mix('#7a5a50', R.choice(['#94705c', '#604850']), .4)) or G.r(x, y, 39, 1, '#98786a') for x in range(x0 + (y // 9 % 2) * 20 - 20, x1, 40)]; G.r(x0, y + 8, bx, 1, '#4a3440')
-    G.r(0, DY, x0, H, '#15101a'); G.r(x1, DY, 60, H, '#15101a'); SX = 62
+    G.r(0, DY, x0, H, '#15101a'); G.r(x1, DY, 60, H, '#15101a'); [G.r(x, DY, 9, y1 - DY + 9, '#6a4a44') for x in (x0 - 9, x1)]; G.r(x0, y1, cx - 26 - x0, 9, '#6a4a44'); G.r(cx + 26, y1, x1 - cx - 26, 9, '#6a4a44'); SX = 62
     def under(a, b):
         s = Spr(b - a, FY - DY + 16); s.r(0, 16, b - a, FY - DY, '#4a2c30'); [s.r(x, 22, 60, FY - DY - 6, '#6a4a44') for x in range(6, b - a, 74)]; s.r(0, 13, b - a, 8, '#8a5638'); s.r(0, 13, b - a, 1, '#e0a870'); s.r(0, 21, b - a, 2, '#3a2028'); s.r(0, 0, b - a, 3, '#b07a50'); s.r(0, 0, b - a, 1, '#f0c090'); [s.r(x, 3, 3, 11, '#8a5638') or s.r(x, 3, 1, 11, '#c89060') for x in range(2, b - a, 9)]
         for x in range(0, b - a, 74): s.r(x, 21, 6, FY - DY - 5, '#7a4c38'); s.r(x, 21, 2, FY - DY - 5, '#b88058')
