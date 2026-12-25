@@ -52,3 +52,7 @@ EASED bot profiles for Easy and Normal, used while a bot is a life up or 35 heal
 ## Added in 0.2.24 · swing body
 
 MPROF.swing per fighter: wind-up lean back, strike snap, follow-through settle (heavies 1.7x, specials 1.3x). Switch: TUNE.swing.
+
+## Changed in 0.2.25 · Normal balance
+
+Grappler (g_) and Warden (w_) move damage x1.1. Normal round robin now 36-60% for all nine.

@@ -1,7 +1,7 @@
 // Fatal Frenzy balance: bot v bot round robin, all nine, 1v1 (hard by default), both sides, N seeds. Prints wins per fighter, per bucket, and how lives were lost.
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(400);
+await p.goto(process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html'));await p.waitForTimeout(400);
 const level=process.argv[2]||'hard',N=+(process.argv[3]||2);
 const TU=JSON.parse(process.env.TUNE||'{}');const r=await p.evaluate(([level,N,TU])=>{Object.assign(FF.tune,TU);const K=['rush','grap','ass','anch','boun','ward','hex','echo','rock'];const W={},P={};const t0=performance.now();let secs=[];
  for(const k of K)W[k]={w:0,l:0,d:0};
