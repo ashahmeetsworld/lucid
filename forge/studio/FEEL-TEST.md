@@ -1,4 +1,4 @@
-# Lucid Studio Book · the feel test · v1.3 (25 Dec 2026, from Scape; for EVERY game)
+# Lucid Studio Book · the feel test · v1.4 (25 Dec 2026, from Scape; for EVERY game)
 Every play test of every game runs this as well as pass/fail. Each game's window (forge/games/<game>/build/READINESS.md) points here.
 
 ## His words (Ashah, 25 Dec 2026 11:54am AEDT)
@@ -46,6 +46,11 @@ Play each episode or mode as each profile, with real keys, from the way a player
 ## Lessons from the runs
 - (Fatal Frenzy, 25 Dec 2026) Repeat each scripted match on about 12 seeds: single runs swing too much to mark. Have a separate reviewer recompute the numbers; it changed 8 marks. Before calling something a game problem, ask whether the script caused it (two scripts swung at each other through a floor for two minutes), and rerun without the suspect player. Film stills with every frame drawn, or the camera lags and the picture lies.
 - (Fatal Frenzy, 25 Dec 2026) The village child, two halves: (1) film each screen with its words off beside the normal one; (2) let a poking player loose from the title and log what it learns. To hide words in a canvas game, replace fillText and strokeText with empty functions BEFORE the page loads (Playwright addInitScript). Then ask of every blank screen: who am I, what can I do, what just happened? If only a label answered, move the answer onto the character.
+
+## Calibrating the testers on his notes (Ashah, 25 Dec 2026 1:27pm: "we can learn through my notes to make the testers better and better and more insightful and calibrate the standards and expectations")
+- Every play note he gives is checked against the test logs: did a tester catch it? If not, say why (e.g. the test player followed a computed path and slid round walls) and add a detector or a profile behaviour that would have caught it, then re-run it to prove it does.
+- Keep a hit rate: his notes caught by the testers before he found them / all his notes. The goal is that the testers find what he would, before he plays.
+- First case (25 Dec, Scape): he hit lag spikes, hard walls and paths that suddenly change direction; the path-following bot missed all three. Added: a human-style walker that holds directions on the roads and logs walls (pressing, not moving), snaps (moving against the key held) and frames over 60 ms.
 
 ## What it gets us
 Finds where the game loses people, the biggest real-world failure. Turns feel into numbers tracked round to round. Aims fixes at pace and clarity before pixels. Makes the undercurrent (wonder for Scape, adrenaline for Fatal Frenzy) something measured, not hoped for.
