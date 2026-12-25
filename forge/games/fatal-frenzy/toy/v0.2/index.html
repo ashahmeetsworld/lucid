@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.62';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.63';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -64,10 +64,10 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_launch:{cls:'heavy',su:8,ac:4,re:16,dmg:9,kb:10,stun:28,hs:6,bx:-24,reach:96,top:-160,h:120,kx:0.2,ky:1.2,jc:1},
   /* v0.2.41 the magnet as one of Grappler's moves (his 25 Dec 18:55): anyone he has thrown stays charged for 2 s; his Q then flings them into the nearest rival, or calls them back to him in a 1v1 */
   /* v0.2.61 first-Space signatures (his 03:21 bar: "immediately recognisable...from the first spac,e"). Measured: Rushdown, Assassin, Warden, Echo and Grappler all opened with the same jab (3 to 4 frames in, 3 out, 64 to 72 reach, no step). Now each first Space is its own shape; Echo keeps hers (the shadow doubles it), Anchor hooks, Hexer curses, Bouncer pokes from far. */
-  r_c1n:{cls:'light',su:2,ac:2,re:6,dmg:2.5,kb:2,stun:12,hs:2,bx:null,reach:60,top:-78,h:34,kx:1,ky:0.1,lunge:6,jab:1,ck:'c1',fr:'slash'},
+  r_c1n:{cls:'light',su:2,ac:2,re:6,dmg:2.5,kb:2,stun:12,hs:2,bx:null,reach:60,top:-78,h:34,kx:1,ky:0.1,lunge:6,jab:1,ck:'c1',fr:'blink'},
   a_c1n:{cls:'light',su:3,ac:3,re:9,dmg:3,kb:3,stun:14,hs:3,bx:null,reach:62,top:-86,h:40,kx:1,ky:0.2,lunge:7,jab:1,ck:'c1',fr:'slash'},
   w_c1n:{cls:'light',su:6,ac:3,re:12,dmg:4.4,kb:5,stun:18,hs:5,bx:null,reach:74,top:-130,h:130,kx:0.8,ky:-0.2,ck:'c1',fr:'slash'},
-  g_c1n:{cls:'light',su:6,ac:4,re:12,dmg:4.4,kb:3,stun:18,hs:4,bx:null,reach:86,top:-110,h:80,kx:0.8,ky:0.1,pull:1,ck:'c1',fr:'slash'},
+  g_c1n:{cls:'light',su:6,ac:4,re:12,dmg:4.4,kb:3,stun:18,hs:4,bx:null,reach:86,top:-110,h:80,kx:0.8,ky:0.1,pull:1,ck:'c1',fr:'blink'},
   /* v0.2.61b the rest of the sheet: up-Space, down-Space, Echo's string and her low heavy were the same template on four to six fighters */
   e_cupn:{cls:'light',su:7,ac:3,re:10,dmg:4,kb:5,stun:32,hs:4,bx:-20,reach:80,top:-160,h:110,kx:0.1,ky:0.85,jc:1,ck:'rise',fr:'rise'},
   w_cupn:{cls:'light',su:7,ac:6,re:14,dmg:5.5,kb:9,stun:22,hs:5,bx:-10,reach:70,top:-150,h:150,kx:0.7,ky:0.75,jc:1,ck:'rise',fr:'slash'},
@@ -1581,6 +1581,31 @@ function rushFx(E){for(const e of E){const f=S&&e.s!=null?S.F[e.s]:null;if(!f||f
   else if(e.t==='swing'&&e.mv==='r_jabend'){fx.crescents(f.x+f.face*50,f.y-60,f.face,c,3,{r:34,l:11});}
   else if(e.t==='hit'&&e.m==='light'){const n=4;for(let i=0;i<n;i++){const a=(i/n)*6.28+Math.random();fx.beam(e.x,e.y,e.x+Math.cos(a)*40,e.y+Math.sin(a)*40,c,{w:4,tip:false,l:7});}}}}
 {const ev3=fx.events.bind(fx);fx.events=function(E){ev3(E);rushFx(E);};}
+/* v0.2.63 signature VFX for the new-set moves (fighter-owned, shared library only; adds to the effects, never dims them). Measured hitboxes differed but the sprites share wind/slash/blink, so each new move draws its own shape */
+const SIGMV=new Set(['r_c1n','a_c1n','w_c1n','g_c1n','e_cupn','w_cupn','h_cupn','n_cupn','g_cupn','e_clown','h_clown','a_clown','e_c2n','e_c3n','e_cdashn','g_cstepn','e_hsplitn','h_hsinkn']);
+function sigFx(E){for(const e of E){if((e.t!=='swing'&&e.t!=='hit')||!SIGMV.has(e.mv))continue;const f=S&&e.s!=null?S.F[e.s]:null;if(!f||!FT[f.kind])continue;const c=rimOf(f),d=f.face,x=f.x,y=f.y,m=e.mv;
+  if(e.t==='swing'){
+    if(m==='r_c1n'){fx.beam(x+d*10,y-70,x+d*90,y-74,c,{w:6,tip:true,l:8});fx.beam(x+d*10,y-56,x+d*80,y-54,CREAM,{w:4,tip:true,l:8});fx.dust(x-d*10,y,3,1.5);}
+    else if(m==='a_c1n')fx.beam(x-d*90,y-62,x+d*20,y-62,CREAM,{w:4,tip:false,l:10});
+    else if(m==='w_c1n'){fx.beam(x+d*30,y-160,x+d*60,y-10,c,{w:14,ribbon:true,l:14});}
+    else if(m==='g_c1n'){fx.beam(x+d*100,y-80,x+d*10,y-70,c,{w:11,ribbon:true,l:14});fx.ring(x+d*100,y-80,c,26);}
+    else if(m==='e_cupn')fx.crescents(x+d*30,y-120,d,pcol(f),2,{r:30,l:12});
+    else if(m==='w_cupn')fx.prism(x+d*40,y-80,130,{n:8,l:16});
+    else if(m==='h_cupn'){fx.ring(x+d*115,y-4,c,30);fx.beam(x+d*115,y,x+d*115,y-200,c,{w:7,tip:true,l:14});}
+    else if(m==='n_cupn')fx.beam(x+d*126,y-30,x+d*20,y-150,c,{w:5,ribbon:true,l:12});
+    else if(m==='g_cupn')fx.flame(x+d*30,y-40,60,0,CREAM,c,{n:9,l:12});
+    else if(m==='e_clown')fx.crescents(x+d*40,y-20,d,pcol(f),2,{r:22,l:9});
+    else if(m==='h_clown'){for(let i=0;i<4;i++)fx.ring(x+d*(50+i*30),y-2,c,10+i*3);}
+    else if(m==='a_clown')fx.beam(x-d*20,y-10,x+d*110,y-10,c,{w:4,tip:true,l:9});
+    else if(m==='e_c2n')fx.crescents(x-d*10,y-60,-d,pcol(f),1,{r:26,l:9});
+    else if(m==='e_c3n')fx.crescents(x+d*40,y-100,d,CREAM,2,{r:32,l:11});
+    else if(m==='e_cdashn')fx.beam(x-d*40,y-56,x+d*200,y-56,pcol(f),{w:6,ribbon:true,l:12});
+    else if(m==='g_cstepn'){fx.dust(x,y,8,2);fx.flame(x+d*30,y-60,40,d,CREAM,c,{n:7,l:10});}}
+  else{
+    if(m==='e_hsplitn'){fx.crescents(e.x+60,e.y-60,1,pcol(f),2,{r:40,l:12});fx.crescents(e.x-60,e.y-60,-1,pcol(f),2,{r:40,l:12});}
+    else if(m==='h_hsinkn'){fx.ring(e.x,e.y,c,60);fx.prism(e.x,e.y,90,{n:10,l:18});}
+    else if(m==='w_c1n')fx.dust(e.x,f.y,6,2);}}}
+{const ev4=fx.events.bind(fx);fx.events=function(E){ev4(E);sigFx(E);};}
 {const up1=fx.update.bind(fx);fx.update=function(){up1();v2update();};}
 
 /* ---------- camera ---------- */
