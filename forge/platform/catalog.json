@@ -781,6 +781,13 @@
           "size": 42198233,
           "sha256": "84f1ab414bf82a77874d0c14db4749c9526058d080f374db7fb49cb2ec30c712",
           "notes": "Ep 15 noticeboard: the Enter sign stays when you step away"
+        },
+        {
+          "version": "0.99.28",
+          "path": "forge/platform/builds/scape/0.99.28/index.html",
+          "size": 42445055,
+          "sha256": "fbdd4f7dbba1ecbbbb8752e6fcc0282e068216676982f991a8f2c73ed609078d",
+          "notes": "Act 1 demo v0.99.28: a real way out of the mine to Kindlewick"
         }
       ],
       "release": "upcoming",
