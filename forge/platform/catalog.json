@@ -1356,6 +1356,13 @@
           "size": 2668072,
           "sha256": "55a8f1f1a9fa7c0728a0db4b21fb2693ad6329e8900db792e74fc3a661c9124a",
           "notes": "Assassin's move set: wounds hang, E opens them, one clean hit closes them"
+        },
+        {
+          "version": "0.2.58",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.58/index.html",
+          "size": 2668936,
+          "sha256": "c81639f2c9b13d07fa9e339aebe9c1ea780761fa5a1d8192da06cbea8ced6e5b",
+          "notes": "Bouncer's move set: reach grows with every clean tip; soft inside it"
         }
       ]
     }
