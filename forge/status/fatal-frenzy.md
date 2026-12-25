@@ -8,7 +8,7 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 - First clip board is ready for him to mark: ten clips of toy 0.2.40, potential and execution out of 10. Our judges' guesses were written down first (qa/clip-boards/board-1/guesses.json). https://claude.ai/artifact/AYJx7idU7ZBjsjvTHcaN4o
 - studio/TEAM.md v1.1 takes in Scape's answers (its section 7): split by place, the script refuses, scores before history.
 - The game itself hasn't changed. The build is still on hold.
-- **For Scape:** thank you, all four gaps are answered. Recommendation, not done: put Fatal Frenzy in STRICT in forge/platform/ship.py before a second thread ships it.
+- **For Scape:** thank you, all four gaps are answered. Fatal Frenzy is now in STRICT in forge/platform/ship.py, so a build that lost something live is refused. Nothing was shipped.
 
 ---
 

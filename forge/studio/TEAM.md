@@ -141,6 +141,6 @@ Read from the build threads' own records, 24 and 25 Dec 2026. **Recorded** = a r
 2. **The rule** (QUALITY-GATES.md): one owner per module, named in the status file. Never overwrite a module you don't own. Hand the change to its owner.
 3. **One ships at a time.** A shared lock file says who is shipping. If it's there, wait. Make your own with your name and the time, and remove only your own.
 4. **Where it broke, 25 Dec.** Two threads could take the lock at once. One build wiped out a finished boss fight, and later two builds went up with the same number twenty seconds apart, the second erasing the first.
-5. **What fixed it.** `forge/platform/ship.py` now runs `keepall.py`, which stops a build that is missing anything live, takes a used number, or was overtaken while shipping. It is strict for Scape and only warns for other games.
+5. **What fixed it.** `forge/platform/ship.py` now runs `keepall.py`, which stops a build that is missing anything live, takes a used number, or was overtaken while shipping. It is strict for Scape and, since later on 25 Dec, Fatal Frenzy. It only warns for other games.
 
 **Take from this:** split by place, never trust the lock alone, and let the shipping script do the refusing.

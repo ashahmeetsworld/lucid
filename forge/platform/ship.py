@@ -19,7 +19,7 @@ import keepall
 
 PLATFORM = os.environ.get('LUCID_PLATFORM', 'https://lucid-platform.ashahpeters.workers.dev')
 CAT = 'forge/platform/catalog.json'
-STRICT = {'scape'}                                           # games with several lanes shipping: the checks stop the build. For the others they only warn
+STRICT = {'scape', 'fatal-frenzy'}                                           # games with several lanes shipping: the checks stop the build. For the others they only warn
 
 
 def die(msg):
