@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 2:16 am Melbourne time",
+ "updated": "Sat 26 Dec, 2:20 am Melbourne time",
  "now": "Fault Line menu going to Catalyst first, then the arenas",
  "sections": [
   {
@@ -38,18 +38,18 @@
     ],
     [
      "doing",
-     "Arena 1, it breaks: a skyscraper still being built",
-     "You"
+     "Arena 1, it breaks: a skyscraper still being built (playable, art being painted)",
+     "0.2.44"
     ],
     [
-     "todo",
-     "Arena 2, it sinks: a grand old hotel sliding into the pit",
-     "You"
+     "doing",
+     "Arena 2, it sinks: a grand old hotel sliding into the pit (playable, art being painted)",
+     "0.2.44"
     ],
     [
-     "todo",
-     "Arena 3, it splits: a night market on a bridge street",
-     "You"
+     "doing",
+     "Arena 3, it splits: a night market on a bridge street (playable, art being painted)",
+     "0.2.44"
     ],
     [
      "todo",
@@ -60,6 +60,11 @@
      "todo",
      "Your fighter comments",
      "You"
+    ],
+    [
+     "todo",
+     "Skyline and Fault Line as a style kit for posts, clips and the deck",
+     "After 10 am"
     ]
    ]
   },
