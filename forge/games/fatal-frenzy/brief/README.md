@@ -2,7 +2,7 @@
 
 The brief he reads and marks up: https://claude.ai/artifact/RkHQsVcLAzejwPSqBnLshx (v0.1, 25 Dec 2026). That page is the source. This file only points to it and lists what is settled.
 
-Order: 1 the big picture · 2 the fight · 3 the nine · 4 the hands · 5 the world · 6 the build. One layer at a time, he reacts to each. Deadline: 1 Feb 2027, feeling 8/10 by his mark. The build is on hold while the brief is worked out.
+Order: 1 the big picture · 2 the fight · 3 the nine · 4 the hands · 5 the world · 6 the build. One layer at a time, he reacts to each. Deadline: 1 Feb 2027, feeling 8/10 by his mark. The build has been running again since 26 Dec 01:34 (his call); see build/tracker.json for what is live.
 
 ## The page now has three tabs (25 Dec 2026, ~23:35 AEDT)
 Catch-up (where everything stands, the road, what waits on him) · The five essences · Layer 1, the big picture. New layers go in as tabs.
@@ -54,3 +54,8 @@ Share of frenzy earned from being hit: 56% one-on-one, 76% four-way. From landin
 - Turning points: scripted fights go 30 to 73 s in the first 90 without one (a frenzy, a guard broken, a finisher, a life lost) on every full feel test from 0.2.18 on; it was 10 to 17 s on 0.2.11 (23 for the experimenter). Partly the longer rounds since 18 Dec. Ask him: how often should a fight turn? (20 s is only a guess.) Check: toy/v0.2/tests/turns.js; detail: build/TEAM.md, "Open right now". From the build and quality team thread.
 - Our own finding: on Hard, mashing beats timing (7 of 12 v 0 of 12).
 - Still open from before: zero health, being knocked out, the blue shell.
+
+## The build after the overnight run (26 Dec 2026, ~06:55 AEDT)
+- HIS: breaks, sinks and splits are the three main arenas; every match starts with the fault-line intro; the trailer beat "is the kind of music hte game needs to have"; happy with all eight new move sets; "no two attacks or combos should be teh same".
+- LIVE: 0.2.73, all of the above except music. Drafts and what waits on him: the tracker.
+- STILL OPEN for the law: what the pit does with the people who fall in.

@@ -631,3 +631,11 @@ For the A·M·W OS / Zeitgeist Hub:
 - DRAFT until he has seen them. Behind the same switch, not on Catalyst. For the toy link only.
 - His review page covers v1.0 to v1.3: film first, stills folded by button, yes, close or no for each fighter. Private and ready.
 - For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · overnight run, central summary
+- Catalyst went from 0.2.45 to 0.2.73: three switchable menus, new match setup, match intro, three painted main arenas, eight new move sets, fairer Easy, own ground moves for every fighter.
+- Waiting on him, not live: attack drawings v1.0 to v1.3, sound v6.0 or v6.1, soundtrack v1.0, trailers v0.6, three remade air slots (draft 0.2.74, one short on the effects-lock check).
+- Numbers and limits: games/fatal-frenzy/qa/overnight-26dec/report.md. Nobody has listened to any of the audio by ear yet.
+- For the A·M·W OS: Fatal Frenzy is on track for 1 Feb at 8/10 by his mark; check-in 15 Jan.
