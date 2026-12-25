@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 2:40 am Melbourne time",
+ "updated": "Sat 26 Dec, 2:42 am Melbourne time",
  "now": "New menus are live on Catalyst. Painted arenas next",
  "sections": [
   {
@@ -35,6 +35,12 @@
      "The style kit: make a post, story or loop",
      "New",
      "https://claude.ai/artifact/R4Gc2srmnQ5HjwDP2aGMGa"
+    ],
+    [
+     "wait",
+     "Project deck in the new look",
+     "v2.4",
+     "https://claude.ai/artifact/5qCcVizn6U6GrBKK9RKQXH"
     ]
    ]
   },
@@ -84,17 +90,17 @@
     ],
     [
      "doing",
-     "Arena 1, it breaks: a skyscraper still being built (playable, art being painted)",
+     "Arena 1, it breaks: a skyscraper still being built (painted, going into the game)",
      "0.2.44"
     ],
     [
      "doing",
-     "Arena 2, it sinks: a grand old hotel sliding into the pit (playable, art being painted)",
+     "Arena 2, it sinks: a grand old hotel sliding into the pit (painted, going into the game)",
      "0.2.44"
     ],
     [
      "doing",
-     "Arena 3, it splits: a night market on a bridge street (playable, art being painted)",
+     "Arena 3, it splits: a night market on a bridge street (painted, going into the game)",
      "0.2.44"
     ],
     [
@@ -113,8 +119,8 @@
      "Style kit"
     ],
     [
-     "todo",
-     "Two teaser trailers from the best playtest moments: Fault Line and Skyline",
+     "doing",
+     "Two teaser trailers: rough Skyline cut is in the chat, full pair next",
      "About 8 am"
     ]
    ],
