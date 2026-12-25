@@ -65,7 +65,11 @@ perf-sweep.js (every screen of the map, who froze), perf-spikes.js (who froze), 
 - [open, low] dream and bad-land colour grade (ScapeGrade.apply): 12 ms here without a graphics card, should be cheap with one. Ask the F9 list first. LAG FIX G to ship.
 - [closed] entering the cliffs clears the lit ground: happens on a story change, not on foot; measured, worst frame 9 ms against a usual 8.
 - [live v0.99.19, rest v0.99.21] first frame after loading a save: init53, iw31Fix, post26Fix (ranch). join51 checked: already in small slices, 12 ms at most.
-- [to ship, v0.99.18] F9 recorder, faster ground painting 2c (Act 1)
+- [live v0.99.18] F9 recorder, faster ground painting 2c (Act 1) · [live v0.99.19] LAG FIX G
+- [live v0.99.21] LAG FIX H: rain pools, big ground pictures unpacked while loading (root cause)
 4. v0.99.13 Continue hold (lag thread). Thought: prepare the save's ground on the title. Real: loading the save's story state (TURN38, C53, step39) wipes those pieces, so title prep was wasted in the valley. Fix: dark DOM hold up to 3 s after Continue while missing pieces paint at 45 ms/frame, then fade in. Worst 1717 -> 933 ms (rest = non-ground load work, hidden). Lesson: check what invalidates a cache before warming it.
 5. 2c palette (lag thread). v17Pal = 36% of painting: nine lookups + ~20 small arrays per pixel. Same maths, no throwaway arrays, single-biome fast path (9 equal ints / 9 is exact). Painting ~30% faster; pixel-identical vs old palette on 6 pieces.
 6. Haven edges (lag thread). The pass's single spikes (ep 1 haven 267-417, ep 4 383, ep 16 267 ms) were seamDraw: inside a haven the open map round its edge is drawn, and my pre-paint only ran when scene==='wild'. Fix: world pos = hero + SEAM[scene]. All three gone. Lesson: attribute each long frame (marker-calibrated profiler, /tmp/g/spikeprof.js idea: run a named busy-loop at a known performance.now() to align profile and frame clocks), don't guess from totals.
+
+## Valley thread, 22 readings on v0.99.17 (25 Dec, one at a time)
+Script time per frame, middle value: ranch 5 ms, valley 7.6 to 10.1, camp at night 8.7 to 10.1, first haven 6.9 to 7.2, haven rooms 4.6 to 5, barn 6.1. Spirit wood 24.6 (colour pass, no graphics card here). Hitches traced with qa/hitch.js on v0.99.18: ep 4 square 200 ms (ground seen from inside the haven, SEAM fix waiting to ship) and 164 ms (post26Fix on the first outdoor draw, mid-walk after a save made inside a haven).

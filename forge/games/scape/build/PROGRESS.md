@@ -127,3 +127,11 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - TESTED together welded on v0.98: 65 jumps open, no objects lost, a v0.98 save continues with its arrows, full real-key run of eps 9-13 with no errors, arrows looked at with text hidden.
 - NOT TESTED: welded on v0.99 or later. Re-weld on the newest build, repeat the jumps, object and save checks, then ship. No outside review.
 - STILL OPEN: ep 13 mine opening with text hidden; nothing west of the ep 9 stair; war road start is thin.
+
+## Valley thread, 25 Dec 2026 afternoon (mailbox, cart, episode number, sweep, lag)
+- v0.99.12 mailbox enemies gone. v0.99.14 the grocer's job from before the rebuild no longer shows in ep 7 (finishing it switched eps 6 to 8 off), stuck saves repair themselves on load, act and episode number instead of the clock. v0.99.17 tidier repair.
+- SWEEP of leftovers (on v0.99.17 and v0.99.18): every usable thing outdoors, in the first haven, and in the Kindlewick, shrine, tunnel, port and ranch rooms, from ep 1 to 21. No other old job changes the story. Walking to the mine, shrine or port early changes nothing either. The dungeon rooms were NOT played: only their hand-back code was read (a checkpoint and a "finished" flag; if the page can't open, the story goes on).
+- HARMLESS, for later: three "visiting hour" townsfolk (first haven, noon to 1pm); beds and the tree of notes at the two old farmers' place; the old mall can be walked into and still trades; old shed under the first haven open from ep 6; the whole map is open from day 1, so Kindlewick, the shrine gap and the port can be seen early. Old hall, office, underground and lighthouse have no open door.
+- LAG: 22 readings on v0.99.17, one at a time: about 60 fps here except the spirit wood (colour pass, needs a real graphics card to judge). Ep 4 square: two freezes, 200 and 164 ms, handed to the lag thread (haven edge ground) and the ranch thread (post26Fix).
+- TOOLS in demo/v0.53-valley-src/qa: fuzz.js, fuzz-rooms.js, doors-list.js, reach.js, walkto.js, hitch.js.
+- HALL ROOM lift: done and tested, NOT shipped (weld with ROOMS=1, re-test), waits until lag is solved.

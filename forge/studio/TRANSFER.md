@@ -82,3 +82,4 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Measure every scene type, day and night, from the way the player arrives; "no spikes in havens" was wrong because we only probed the outlands.
 - Shared log per game: thought vs real cause, before/after, next (Scape: games/scape/build/PERF-LOG.md).
 - A speech box placed beside its speaker goes off screen the moment the camera looks elsewhere, and the game then waits for a key nobody can see. Clamp every "waiting for the player" sign to the visible picture, and test each scene arriving from the far edge of its trigger, not its middle (Scape v0.99.20).
+- After a rebuild, an old job can still be offered and quietly switch the new story off (Scape's grocer, v0.99.14). Sweep for it with a script: from saves all through the game, use every usable thing, and list what each changes in the story. Then walk to later places early and check nothing moves on.
