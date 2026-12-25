@@ -1293,6 +1293,13 @@
           "size": 1788010,
           "sha256": "fadc505223595dbb3ee7ddf066c941f034e9bdf1b944849ec737a9a48afe0309",
           "notes": "Third menu look; the button cycles all three (Fault Line default)"
+        },
+        {
+          "version": "0.2.49",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.49/index.html",
+          "size": 2505113,
+          "sha256": "c0f33c6826b9d9a10bd97088f357fec66e78e75c3e082121216c98f2801b093a",
+          "notes": "Painted arenas: skyscraper (breaks), hotel (sinks), night market (splits)"
         }
       ]
     }

@@ -163,3 +163,9 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Art that looks fine behind a whole floor can turn into a false landing spot once a hole opens. Take a frame of every broken state and ask what in the gap looks solid. Keep background ledges off the floor line, and dimmer than anything you can stand on.
 - Give falling pieces less light than standing ones, so nobody tries to land on them.
 - Keep glow on the material that glows. Clip it to the broken edge; a glow that spills into open air shows its box.
+
+## 26 Dec 2026 · Fatal Frenzy · Sound as a language (draft, not heard by the owner yet)
+- Give each character one material, not one set of effects. Then treat the same recording live for who it matters to: open when it helps the player, closing and sinking when it hurts. One set of files says two things, and the player learns one voice.
+- Make every warning the character's own sound played backwards, and tie its length to the size of the hit. Players can hear who and how big before it lands.
+- The difference has to be there in the first tenth of a second. Ours only separated in the tail at first, and fast hits cut the tail off.
+- Review pages: save only what was touched, merged into a fresh read. Saving the whole page wiped earlier picks when it loaded slowly or was open twice.

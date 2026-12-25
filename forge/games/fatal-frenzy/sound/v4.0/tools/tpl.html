@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Frenzy sound test v4.0</title>
+<meta name="claude:search" content="A sound test board for a pixel art platform fighting game. A living arena stage with a crack slider plays a short demo fight between two fighters. Below it, eight fighters each have sound sets to play, compare and pick, heard as landing a hit or taking one, plus voices for the pit, three arenas and an ear test. Picks save by themselves. Dark blue and violet night look with cyan and red.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a1c;--p:#16143a;--ink:#efe8d8;--dim:#b3b0d2;--cy:#3ef0ff;--red:#ff2d4b;--vi:#7b5cff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:190px}
+.w{max-width:1240px;margin:0 auto}
+header,.band{padding:36px 16px}
+header{background:#1a1150;padding-bottom:26px}
+.band.alt{background:#110f2b}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.3px}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+p{margin:8px 0 0;max-width:68ch}.dim{color:var(--dim)}
+button,select{font:700 15px Archivo,sans-serif;border-radius:9px;border:1px solid #ffffff38;background:#ffffff14;color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer}
+select{background:#231f55;font-size:16px}
+button:hover{background:#ffffff26}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button.pl{background:#c8102e;border-color:#c8102e;color:#fff}button.pl:hover{background:#e01b3b}
+button.on{box-shadow:0 0 0 2px var(--red)}
+button[aria-pressed=true]{background:var(--cy);color:#07071a;border-color:var(--cy)}
+input[type=range]{accent-color:var(--cy);height:44px;width:100%;margin:0}
+textarea{width:100%;min-height:48px;font:16px/1.4 Archivo,sans-serif;background:#0b0a1c;color:var(--ink);border:1px solid #ffffff38;border-radius:9px;padding:11px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.anc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
+.anc button{min-height:58px;line-height:1.2;padding:6px}.anc span{display:block;font-weight:400;font-size:13px;color:var(--dim)}
+.lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}
+.lang .row{margin-top:12px}
+.stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+canvas{width:100%;display:block;image-rendering:pixelated;background:#0b0a1c;border-radius:10px}
+#cap{min-height:3em;font-size:18px;font-weight:600;margin-top:10px}
+.ctl{display:grid;gap:14px}.ctl label,.lab{font-size:14px;color:var(--dim);display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two select{width:100%}
+.f{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;padding:28px 0;border-top:1px solid #ffffff22}
+.f:first-of-type{border-top:0}
+.f canvas{background:radial-gradient(circle at 50% 55%,#4a34c0 0,#2a1a78 45%,#1a1150 100%);width:180px;height:180px}
+.gift{color:var(--c);font-weight:600}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px}
+.c{background:#1d1a4a;border:2px solid transparent;border-radius:12px;padding:14px;display:grid;gap:10px;align-content:start}
+.c.pk{border-color:var(--cy)}
+.c small{font-size:13px;color:var(--dim);font-family:Archivo;font-weight:400;letter-spacing:0;display:block;margin-top:4px;line-height:1.35;min-height:1.35em}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.chips button{padding:0 4px;font-size:14px;font-weight:600}
+.lv{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--dim)}
+.f textarea{margin-top:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b0a1cf5;border-top:2px solid var(--red);padding:8px 16px;z-index:5}
+.bar .w{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.seg{display:flex}.seg button{border-radius:0;font-size:14px;padding:0 12px}.seg button:first-child{border-radius:9px 0 0 9px}.seg button:last-child{border-radius:0 9px 9px 0}
+.mst{display:flex;gap:8px;align-items:center;flex:0 1 200px;font-size:14px;color:var(--dim)}
+#sv{font-size:14px;color:var(--dim);flex:1 1 220px}#sv.ok{color:var(--cy)}
+.who{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}.who button{padding:0 4px;font-size:14px}
+#eq{font-size:20px;font-weight:600;min-height:2.6em}
+details{border-top:1px solid #ffffff22;padding-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px}
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 18px}
+.og div{background:#1d1a4a;border-radius:9px;padding:8px;display:grid;gap:6px;font-size:14px}
+a{color:var(--cy)}
+@media(max-width:900px){.stage,.lang{grid-template-columns:minmax(0,1fr)}.anc,.who{grid-template-columns:repeat(4,minmax(0,1fr))}.f{grid-template-columns:minmax(0,1fr);gap:4px}.f canvas{width:120px;height:120px}}
+@media(max-width:480px){.seg{width:100%}.seg button{flex:1;padding:0 2px;font-size:13px}.anc{grid-template-columns:repeat(3,minmax(0,1fr))}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.mst{flex:1 1 40%}#sv{flex:1 1 45%;font-size:13px}}
+</style></head><body>
+<header><div class="w"><h1>Fatal Frenzy sound test v4.0</h1>
+<p>Every fighter now has their own voice, and the arena changes as it cracks. Press <b>Play the fight</b>, then go fighter by fighter and pick what feels right. Headphones on. None of this is in the game yet.</p>
+<h3 style="margin-top:24px">Your seven earlier picks</h3><p class="dim" style="margin-top:2px">Untouched. Tap to compare against anything below.</p><div class="anc" id="anc"></div></div></header>
+
+<section class="band"><div class="w"><h2>Hear it as a fight</h2>
+<div class="stage"><div><canvas id="stg" width="380" height="214" role="img" aria-label="Two fighters on an arena floor over the glowing pit. Cracks climb as the slider rises."></canvas><p id="cap" aria-live="polite">Play the fight to hear two fighters talk over a breaking arena.</p></div>
+<div class="ctl">
+<div class="two"><label>You<select id="you"></select></label><label>Rival<select id="riv"></select></label></div>
+<div class="row"><button class="pl" id="fight" style="flex:1">Play the fight</button></div>
+<div><span class="lab">Arena</span><div class="row" id="arT"></div></div>
+<label>How cracked the arena is: <b id="crv">0%</b><input id="cr" type="range" min="0" max="100" value="0"></label>
+<div class="row"><button id="amb">Start the arena</button><button id="go">Let the floor go</button></div>
+<p class="dim" style="font-size:14px;margin:0">Start the arena, then drag the slider slowly. The place starts to complain, then the pit comes through.</p>
+</div></div></div></section>
+
+<section class="band alt"><div class="w"><h2>The language, in three rules</h2><div class="lang">
+<div><h3>The material tells you who</h3><p class="dim">Each fighter is made of one thing. You learn them like voices in the dark.</p><div class="row"><button data-d="rush">Rushdown</button><button data-d="anch">Anchor</button><button data-d="ward">Warden</button></div></div>
+<div><h3>A breath in means it's coming</h3><p class="dim">Every warning is that fighter's own sound played backwards. The longer the breath, the bigger the hit. The arena does it too.</p><div class="row"><button data-d="t1">A quick one</button><button data-d="t2">A big one</button><button data-d="t3">The floor</button></div></div>
+<div><h3>Open is good, sinking is bad</h3><p class="dim">The same hit rings out bright when it's yours. When it lands on you, it sinks and closes like your ears went under.</p><div class="row"><button data-d="good">You land it</button><button data-d="bad">It lands on you</button><button data-d="far">Not about you</button></div></div>
+</div></div></section>
+
+<section class="band"><div class="w"><h2>Pick a voice for each fighter</h2>
+<p class="dim">Play the line runs a Space string, the warning, the heavy and the signature. The switch at the bottom changes who's getting hit. Eight fighters for now: the ninth waits until you've chosen them.</p>
+<div id="fs"></div></div></section>
+
+<section class="band alt"><div class="w"><h2>Pick a voice for the pit</h2><p class="dim">The pit is the tenth voice. It sits under every arena and gets louder as the cracks climb.</p><div class="sets" id="pits"></div></div></section>
+
+<section class="band"><div class="w"><h2>Do the three arenas sound like places?</h2><p class="dim">They're heard with your pit voice. Listen quiet, listen cracked, then let the floor go. The places are still our draft.</p><div class="sets" id="ars"></div></div></section>
+
+<section class="band alt"><div class="w"><h2>Who hit you?</h2><p class="dim">The real test of a language. Eight hits, eyes off the names. It uses your picks, or our pick where you haven't chosen.</p>
+<p id="eq">Ready when you are.</p><div class="row"><button class="pl" id="est">Start the test</button><button id="erp" hidden>Hear it again</button></div><div class="who" id="ew" hidden></div><div class="row" id="eg" hidden style="margin-top:14px"><button data-g="good">I landed it</button><button data-g="bad">It hit me</button></div></div></section>
+
+<section class="band"><div class="w"><details><summary>Last round (v3.0), still here to play and pick</summary><div id="old"></div></details>
+<p class="dim" style="font-size:14px;margin-top:20px">Every sound is built from real recordings that are free to use (CC0, from <a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a>). No synthesised tones.</p></div></section>
+
+<div class="bar"><div class="w"><div class="seg" role="group" aria-label="Hear hits as"><button data-m="good" aria-pressed="true">You land it</button><button data-m="bad" aria-pressed="false">It lands on you</button><button data-m="far" aria-pressed="false">Not about you</button></div>
+<label class="mst">Volume<input id="mst" type="range" min="0" max="100" value="80"></label><button id="stop">Stop</button><div id="sv" role="status">Picks save by themselves.</div></div></div>
+<script>
+{
+const OLD=/*OLD*/;
+const SPR=/*SPR*/;
+const F=[
+{k:'rush',n:'Rushdown',c:'#b6ff3a',g:'Never stops. Can’t stop.',s:'Quick and papery. The faster they go the less room each hit has, until the roll runs away with them.',o:{A:['Paper wings','Pages and feathers, right by your ear.'],B:['Thumb piano sprint','Tiny soft notes tripping over each other.'],C:['Breath and string','Short breaths over a plucked string.']}},
+{k:'grap',n:'Grappler',c:'#ff2a4a',g:'Never lets go. Can’t let go.',s:'Rope, weight and a slow hum that tightens. His sounds hold on too long, on purpose.',o:{A:['Rope and body','Rope creak, soft thump, low hum.'],B:['Soft gong','A big gong heard through a wall.'],C:['Magnet heart','A deep pull that hums before it closes.']}},
+{k:'ass',n:'Assassin',c:'#3af0ff',g:'Never seen. Nothing underneath.',s:'You hear the air first. The shine arrives after she’s already gone.',o:{A:['Glass thread','A thin glass shimmer after a soft pass.'],B:['Silk and bow','Fabric, then a bowed string.'],C:['Breath in the dark','A breath behind you, then a glow.']}},
+{k:'anch',n:'Anchor',c:'#2affc0',g:'Can’t be moved. The leash ties both ends.',s:'Everything bends downward. The chain drags the note with it.',o:{A:['Deep water','Heavy water moving far below.'],B:['Drowned chain','Chain under water, felt more than heard.']}},
+{k:'boun',n:'Bouncer',c:'#ffd23a',g:'Nobody gets in. Only guards the door.',s:'One sound at a time, never rushed. Then the door shuts.',o:{A:['Double bass at the door','One plucked bass note, close and warm.'],B:['Velvet and piano','A felt piano in the next room.']}},
+{k:'ward',n:'Warden',c:'#6f9dff',g:'Walls anything off. Walls himself in.',s:'His notes never bend. They stack up like blocks, then bounce closer until he’s boxed in.',o:{A:['Frozen lake','Ice pinging across a lake at night.'],B:['Stone and bottle','Stone set down, glass humming.']}},
+{k:'hex',n:'Hexer',c:'#9a6aff',g:'Passes the pain on. Has to be carrying some first.',s:'Sweet first, then it sours. The note sinks as the pain changes hands.',o:{A:['Broken music box','A small tune that goes wrong.'],B:['Choir that sours','Soft voices sliding out of tune.'],C:['Water glass','A wet glass rim, bending.']}},
+{k:'echo',n:'Echo',c:'#ff3ad0',g:'Everything happens twice. Always half a second behind.',s:'Every hit comes back darker and late, like a memory of it.',o:{A:['Electric piano on tape','A warm key, then its worn copy.'],B:['Humming to itself','A hum that answers itself.'],C:['Harp in a tape loop','A harp note caught in a loop.']}}];
+const PT=[['s1','Hit 1'],['s2','Hit 2'],['s3','Hit 3'],['tell','Warning'],['heavy','Heavy'],['q','Signature']];
+const PITS={A:['Glass under the street','Bright glass humming under the road.'],B:['Something breathing down there','Slow, warm and alive.'],C:['The wires are singing','Long cables in the wind.']};
+const PE=[['full','Lit up'],['crack','A crack'],['going','Floor going'],['open','It opens'],['fall','Falls in'],['cracked','Cracked open']];
+const AR=[{k:'tower',n:'Unfinished skyscraper',v:'It breaks',d:'Wind through steel, then girders that groan.'},{k:'hotel',n:'Grand old hotel',v:'It sinks',d:'An empty ballroom, then pipes and water.'},{k:'market',n:'Night market on a bridge street',v:'It splits',d:'Rain and far-off people, then cables pulling.'}];
+const $=i=>document.getElementById(i),by=Object.fromEntries(F.map(f=>[f.k,f])),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* saved state */
+const KEY='ff.soundtest.v4',K3='ff.soundtest.v3';let st={},s3={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}try{s3=JSON.parse(localStorage.getItem(K3)||'{}')}catch(e){}
+for(const k of['pick','lv','ar','note'])st[k]=st[k]||{};s3.pick=s3.pick||{};s3.lv=s3.lv||{};
+let db=null,tm,busy=false,again=false,tries=0;const say=(t,ok)=>{$('sv').textContent=t;$('sv').className=ok?'ok':''};
+/* st.dirty lists what was changed here since the last save ("4.pick.rush"); everything else always comes from the saved copy, so two tabs or a slow load can't wipe a pick */
+st.dirty=st.dirty||{};const clean=o=>{const c=JSON.parse(JSON.stringify(o));delete c.dirty;return c};
+function merge(local,stored,tag,dirty){const o=clean(stored||{});for(const k of['pick','lv','ar','note'])o[k]=o[k]||{};for(const p in dirty){const[t,a,b]=p.split('.');if(t!==tag)continue;if(b===undefined){o[a]=local[a];continue}if(local[a]&&local[a][b]!==undefined)o[a][b]=local[a][b];else delete o[a][b]}return o}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem(K3,JSON.stringify(s3))}catch(e){}};
+async function sync(){if(!db)return;if(busy){again=true;return}busy=true;const mine={...st.dirty};let ok=false;try{for(const[tag,doc]of[['4','picks/v4'],['3','picks/v3']]){const ref=db.doc(doc),s=await ref.get();if(!s.exists&&s.metadata&&s.metadata.fromCache)throw Error('offline');const d=s.exists?s.data():{},touched=Object.keys(mine).some(p=>p[0]===tag);if(touched){const o=merge(tag==='4'?st:s3,d,tag,mine);o.at=new Date().toISOString();await ref.set(o)}
+  const now=merge(tag==='4'?st:s3,d,tag,{...mine,...st.dirty});if(tag==='4'){now.dirty=st.dirty;st=now}else s3=now}
+ for(const p in mine)if(st.dirty[p]===mine[p])delete st.dirty[p];keep();fill();ok=true;tries=0;say(Object.keys(st.pick).length?'Saved. Claude can read it.':'Picks save by themselves. Claude can read them.',1)}catch(e){say('Kept on this device. Trying to save again…')}
+ busy=false;if(again){again=false;sync()}else if(!ok&&tries<8)setTimeout(sync,Math.min(30000,2000*2**tries++))}
+const save=(...paths)=>{for(const p of paths)st.dirty[p]=Date.now()+Math.random();keep();tries=0;clearTimeout(tm);tm=setTimeout(sync,700)};
+/* sound */
+let ctx,mst,fx,bed,mode='good';const bufs={},cur={},live=new Set();
+function ac(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();const lim=ctx.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=8;lim.attack.value=.004;lim.release.value=.2;mst=ctx.createGain();mst.gain.value=(+$('mst').value/80)**2;fx=ctx.createGain();bed=ctx.createGain();fx.connect(mst);bed.connect(mst);mst.connect(lim).connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx}
+/* sounds sit joined in a few files (one per set); PK says where each one starts */
+const PK=/*PK*/,packs={},pack=p=>packs[p]=packs[p]||fetch('p/'+p+'.mp3').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).catch(e=>{delete packs[p];throw e});
+function buf(f){return bufs[f]=bufs[f]||(async()=>{const[p,o,n]=PK[f],a=(await pack(p)).slice(o,o+n);return new Promise((ok,no)=>ac().decodeAudioData(a,ok,no))})().catch(e=>{delete bufs[f];say('A sound didn’t load. Check the connection and try again.');throw e})}
+const set=k=>st.pick[k]||'A',lvl=id=>Math.pow((st.lv[id]??80)/80,1.5);
+async function hit(f,{at=0,m='good',gain=1,voice=null,pan=0,raw=false}={}){const c=ac(),id=run,b=await buf(f);if(id!==run)return 0;const t=Math.max(c.currentTime+.005,at||0),s=c.createBufferSource(),g=c.createGain(),lp=c.createBiquadFilter(),p=c.createStereoPanner?c.createStereoPanner():c.createGain();s.buffer=b;lp.type='lowpass';lp.frequency.value=20000;lp.Q.value=.4;
+ if(!raw&&m==='good'){s.playbackRate.setValueAtTime(1,t);s.playbackRate.setValueAtTime(1,t+.12);s.playbackRate.linearRampToValueAtTime(1.06,t+.6)}
+ if(!raw&&m==='bad'){s.playbackRate.setValueAtTime(1,t);s.playbackRate.linearRampToValueAtTime(.86,t+.14);s.playbackRate.linearRampToValueAtTime(.76,t+.5);lp.frequency.setValueAtTime(2000,t);lp.frequency.exponentialRampToValueAtTime(600,t+.25);bed.gain.cancelScheduledValues(t);bed.gain.setTargetAtTime(.45,t,.03);bed.gain.setTargetAtTime(1,t+.45,.3)}
+ if(!raw&&m==='far'){lp.frequency.value=2200;gain*=.4;pan=pan||.6}
+ if(p.pan)p.pan.value=pan;g.gain.setValueAtTime(gain,t);s.connect(lp).connect(g).connect(p).connect(fx);
+ if(voice){const o=cur[voice];if(o&&o.t<t){o.g.gain.setValueAtTime(o.v,t);o.g.gain.linearRampToValueAtTime(0,t+.12);try{o.s.stop(t+.14)}catch(e){}}cur[voice]={s,g,t,v:gain}}
+ s.start(t);live.add(s);s.onended=()=>live.delete(s);return b.duration}
+let run=0,dropping=false;const hush=()=>{run++;if(dropping){dropping=held=false;dropT=0;cr=.12;setCr(.12);mix();cap('Stopped.')}if(E)endTest();for(const s of live)try{s.stop()}catch(e){}live.clear();document.querySelectorAll('button.on').forEach(b=>b.classList.remove('on'));if(fighting)endFight()};
+const url=(k,o,p)=>`s/${k}${o}_${p}.mp3`,part=(k,o,p,x={})=>hit(url(k,o,p),{m:mode,voice:k,gain:lvl(k+o),...x}),load=a=>Promise.all(a.map(buf));
+async function line(k,o,btn){hush();const id=run,m=mode;ac();btn&&btn.classList.add('on');try{await load(PT.map(p=>url(k,o,p[0])))}catch(e){btn&&btn.classList.remove('on');return}if(id!==run)return;const t=ctx.currentTime+.05,T=(await buf(url(k,o,'tell'))).duration;let x=t;const q=(p,d)=>{part(k,o,p,{at:x,m:p==='tell'&&m==='good'?'good':m,raw:p==='tell'});x+=d};q('s1',.36);q('s2',.36);q('s3',1.5);q('tell',T);q('heavy',2);q('q',2);setTimeout(()=>btn&&btn.classList.remove('on'),(x-t)*1000)}
+/* the living arena */
+let ar=st.last&&AR.some(a=>a.k===st.last)?st.last:'tower',cr=0,crT=0,on=false,nodes=null,nextC=0,held=false;const pit=()=>st.pick.pit||'A';
+const loops=()=>[`s/${ar}_whole.mp3`,`s/${ar}_strain.mp3`,`s/pit${pit()}_low.mp3`,`s/pit${pit()}_high.mp3`];
+async function startBed(){const c=ac(),me=ar+pit();on=true;$('amb').textContent='Stop the arena';let b;try{b=await load(loops())}catch(e){on=false;$('amb').textContent='Start the arena';return}if(!on||me!==ar+pit())return;dropBed(1.2);const t=c.currentTime;nodes=b.map(x=>{const s=c.createBufferSource(),g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=16000;s.buffer=x;s.loop=true;s.loopStart=.25;s.loopEnd=Math.min(16.25,x.duration);g.gain.value=0;s.connect(lp).connect(g).connect(bed);s.start(t,.25+Math.random()*8);return{s,g,lp}});mix(.8)}
+function dropBed(f=.6){if(!nodes)return;const t=ctx.currentTime;for(const n of nodes){n.g.gain.cancelScheduledValues(t);n.g.gain.setTargetAtTime(0,t,f/4);n.s.stop(t+f*1.5)}nodes=null}
+function stopBed(){on=false;dropBed();$('amb').textContent='Start the arena'}
+function mix(tc=.25){if(!nodes)return;const t=ctx.currentTime,x=cr,k=held?.06:1,v=[1-.75*sm(.2,.75,x),1.25*sm(.12,.5,x)*(1-.25*sm(.8,1,x)),1.2*sm(.25,.65,x)*(1-.4*sm(.75,1,x)),1.35*sm(.6,1,x)];nodes.forEach((n,i)=>n.g.gain.setTargetAtTime(v[i]*k*(1.7-.85*x),t,held?.05:tc));nodes[0].lp.frequency.setTargetAtTime(14000-12500*sm(.3,1,x),t,tc);for(const i of[2,3])nodes[i].lp.frequency.setTargetAtTime(900+15000*sm(.35,.95,x),t,tc)}
+const setCr=v=>{crT=Math.max(0,Math.min(1,v))};
+const pe=(n,x={})=>hit(`s/pit${pit()}_${n}.mp3`,{raw:true,gain:lvl('pit'+pit()),...x});
+let dropT=0;async function floorGo(){if(dropping)return;dropping=true;const id=run,a=ar;await load([`s/pit${pit()}_going.mp3`,`s/${a}_break.mp3`,`s/pit${pit()}_open.mp3`,`s/${a}_build.mp3`]);if(id!==run)return;const t=ctx.currentTime+.05;setCr(1);cap('The arena breathes in. The floor is about to go.');held=true;mix();pe('going',{at:t});hit(`s/${a}_break.mp3`,{at:t+1.3,raw:true});pe('open',{at:t+1.3,gain:.7});await wait(1350);if(id!==run)return;dropT=performance.now();cap({tower:'It breaks.',hotel:'It sinks.',market:'It splits.'}[a]);await wait(1900);if(id!==run)return;held=dropping=false;hit(`s/${a}_build.mp3`,{raw:true,gain:.8});cr=.12;setCr(.12);cap('A new floor. Quiet again.');mix(.8)}
+/* stage */
+const cv=$('stg'),X=cv.getContext('2d'),W=380,H=214,FL=150,still=matchMedia('(prefers-reduced-motion:reduce)').matches;X.imageSmoothingEnabled=false;
+const img={};for(const k in SPR){img[k]=new Image();img[k].src=SPR[k].src}
+const act={you:{f:'idle0',t:0,dx:0},riv:{f:'idle0',t:0,dx:0}};let glow=[];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,CR=[];for(let i=0;i<9;i++){let x=14+i*43+rnd()*20,y=H;const p=[[x,y]];while(y>-10){x+=(rnd()-.5)*(rnd()<.3?26:8);y-=4+rnd()*11;p.push([x,y]);if(rnd()<.16)CR.push([[x,y],[x+(rnd()-.5)*36,y-9],[x+(rnd()-.5)*50,y-13]])}CR.push(p)}
+const R=(c,x,y,w,h)=>{X.fillStyle=c;X.fillRect(x|0,y|0,w|0,h|0)};
+function sprite(k,f,x,y,flip){const s=SPR[k],i=s.fr[f]??0,ft=s.foot[i]??s.foot[0];X.save();X.translate(x|0,y|0);if(flip)X.scale(-1,1);X.drawImage(img[k],i*s.fw,0,s.fw,s.fh,-s.ax,-ft,s.fw,s.fh);X.restore()}
+function back(){const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'#120e33');g.addColorStop(.7,'#2a1a78');g.addColorStop(1,'#3a1d8a');X.fillStyle=g;X.fillRect(0,0,W,H);
+ if(ar==='tower'){for(let i=0;i<9;i++)R('#1b1450',i*46-8,30+(i*37)%50,30,H);for(let x=20;x<W;x+=68)R('#0f0b2c',x,0,5,FL);for(let y=22;y<FL;y+=44)R('#0f0b2c',0,y,W,4);X.strokeStyle='#0f0b2c';X.lineWidth=2;X.beginPath();for(let x=20;x<W;x+=136){X.moveTo(x,26);X.lineTo(x+68,66);X.moveTo(x+68,70);X.lineTo(x,110)}X.stroke();R('#ff2d4b',292,14,2,2)}
+ if(ar==='hotel'){R('#17113f',0,0,W,FL);for(let x=16;x<W;x+=62){X.fillStyle='#3c2aa0';X.beginPath();X.arc(x+18,58,18,Math.PI,0);X.fill();R('#3c2aa0',x,58,36,60);R('#17113f',x+17,40,2,78);R('#17113f',x,84,36,2)}R('#0d0928',0,122,W,3);X.strokeStyle='#ffcf7a';X.beginPath();X.moveTo(190,0);X.lineTo(190,14);X.stroke();for(let i=-3;i<4;i++)R('#ffcf7a',189+i*8,18+Math.abs(i)*-1,3,3)}
+ if(ar==='market'){for(let i=0;i<11;i++)R('#1b1450',i*36,50+(i*53)%40,26,H);X.strokeStyle='#0f0b2c';X.lineWidth=2;X.beginPath();for(const x of[-40,190,420]){for(let j=1;j<6;j++){X.moveTo(x,-10);X.lineTo(x+j*38,FL);X.moveTo(x,-10);X.lineTo(x-j*38,FL)}}X.stroke();for(let x=6;x<W;x+=74){R('#0f0b2c',x,116,52,34);for(let j=0;j<6;j++)R(j%2?'#7b2b6b':'#3c2aa0',x-3+j*10,108,10,9);R('#ffcf7a',x+23,122,6,7)}}}
+function draw(now){const x=cr,b=still?1:.75+.25*Math.sin(now/(420-300*x)),dr=Math.min(1,(now-dropT)/900),fall=dropT&&dr<1?dr*dr*120:0,sink=ar==='hotel'?x*6:0,sh=!still&&x>.7?((now/60|0)%2)*(x>.92?1:0):0;
+ X.setTransform(1,0,0,1,0,0);back();X.globalAlpha=.25+.6*x*b;const pg=X.createLinearGradient(0,H,0,H-60-120*x);pg.addColorStop(0,'#3ef0ff');pg.addColorStop(1,'#3ef0ff00');X.fillStyle=pg;X.fillRect(0,0,W,H);X.globalAlpha=1;
+ const fy=FL+sink+sh;const slab=(sx,sw,dy)=>{R('#0c0926',sx,fy+dy,sw,40);R('#5a48c8',sx,fy+dy,sw,2);R('#1c1550',sx,fy+dy+2,sw,6);for(let i=0;i<sw;i+=24)R('#150f3d',sx+i,fy+dy+12,1,28)};
+ if(fall&&ar==='tower')for(let i=0;i<8;i++)slab(i*48,44,fall*(1+((i*5)%4)*.4));else if(fall&&ar==='market'){slab(-fall*.7,W/2,fall*.3);slab(W/2+fall*.7,W/2,fall*.3)}else slab(0,W,fall*.6);
+ const top=H-(H+6)*Math.pow(x,1.05);X.lineJoin='round';for(const[w,c,a]of[[5,'#7b5cff',.3],[1.5,'#3ef0ff',.75]]){X.globalAlpha=a*(.45+.55*x)*b;X.strokeStyle=c;X.lineWidth=w;X.beginPath();for(const p of CR){p.forEach(([a,q],i)=>{if(p[0][1]<top)return;if(!i)X.moveTo(a,q);else if(p[i-1][1]>top)X.lineTo(a,Math.max(q,top))})}X.stroke()}X.globalAlpha=1;
+ for(const w of['you','riv']){const a=act[w],k=$(w).value;if(!SPR[k]||!img[k].complete)continue;let f=a.f;if(now>a.t){f=still?'idle0':(now/520|0)%2?'idle0':'idle1';a.dx*=.8}const px=(w==='you'?140:240)+a.dx+(f==='slash'?(w==='you'?26:-26):0);if(a.gone&&now<a.gone+2600){const d=(now-a.gone)/1000;sprite(k,'hurt',px,fy+d*d*160-30*d,w==='riv');continue}if(f==='wind'){X.globalAlpha=.5;R(by[k].c,px-22+rnd()*44,fy-10-rnd()*50,2,2);X.globalAlpha=1}sprite(k,f,px,fy+fall*.5,w==='riv')}
+ glow=glow.filter(g=>now-g.t<260);for(const g of glow){const p=(now-g.t)/260;X.globalAlpha=1-p;X.strokeStyle=g.c;X.lineWidth=3-2*p;X.beginPath();X.ellipse(g.x,fy-32,8+34*p,(8+34*p)*.8,0,0,7);X.stroke();R('#fff',g.x-3,fy-35,6,6)}X.globalAlpha=1}
+let lastF=0,shown=0;function tick(now){if(now-lastF>33&&!document.hidden){const r=cv.getBoundingClientRect();const p=cr;cr+=(crT-cr)*.12;if(Math.abs(crT-cr)<.002)cr=crT;if(p!==cr||shown!==cr){shown=cr;mix(.15);if(!fighting&&document.activeElement===$('cr')){}else $('cr').value=Math.round(cr*100);$('crv').textContent=Math.round(cr*100)+'%'}
+ if(on&&nodes&&!held&&cr>.25&&now>nextC){if(nextC){const s=ctx.createBufferSource?1:0;s&&pe('crack',{gain:.12+.3*cr,pan:Math.random()*1.6-.8})}nextC=now+(7500-5000*cr)*(.6+Math.random()*.8)}
+ if(r.bottom>0&&r.top<innerHeight)draw(now);lastF=now}requestAnimationFrame(tick)}
+const cap=t=>{$('cap').textContent=t};
+/* the fight */
+let fighting=false,wasOn=false;function endFight(){fighting=false;held=false;$('fight').textContent='Play the fight';if(!wasOn)stopBed();mix()}
+async function fight(){if(fighting){hush();cap('Stopped.');return}hush();const id=run,y=$('you').value,r=$('riv').value,Y=set(y),Z=set(r);ac();cap('Loading the sounds…');wasOn=on;
+ try{await load([...PT.map(p=>url(y,Y,p[0])),...PT.map(p=>url(r,Z,p[0])),...loops(),...['going','open','crack','full','fall'].map(p=>`s/pit${pit()}_${p}.mp3`),`s/${ar}_break.mp3`,`s/${ar}_build.mp3`])}catch(e){return}if(id!==run)return;fighting=true;$('fight').textContent='Stop the fight';cr=0;setCr(0);if(!on)await startBed();if(id!==run)return;
+ const t0=ctx.currentTime+.9,n=k=>by[k].n,go=async(t,fn)=>{const d=(t0+t-ctx.currentTime)*1000;if(d>0)await wait(d);if(id===run)fn()},L=async(k,o)=>(await buf(url(k,o,'tell'))).duration,ty=await L(y,Y),tr=await L(r,Z);
+ const H1=(t,w,p,c)=>{const me=w==='you',k=me?y:r,o=me?Y:Z;part(k,o,p,{at:t0+t,m:me?'good':'bad',pan:me?-.15:.15});go(t,()=>{if(p==='heavy'&&me){const q=ctx.currentTime;bed.gain.setTargetAtTime(.5,q,.03);bed.gain.setTargetAtTime(1,q+.5,.3)}const a=act[w],b=act[me?'riv':'you'],z=performance.now();a.f='slash';a.t=z+190;b.f='hurt';b.t=z+260;b.dx=(me?1:-1)*(p==='heavy'?16:6);glow.push({t:z,x:me?232:148,c:by[k].c});if(c)cap(c)})},T=(end,w,d,c)=>{const me=w==='you',k=me?y:r;part(k,me?Y:Z,'tell',{at:t0+end-d,raw:true,pan:me?-.15:.15});go(end-d,()=>{act[w].f='wind';act[w].t=performance.now()+d*1000;cap(c)})},C=(t,v,c)=>{pe('crack',{at:t0+t,gain:.7});go(t,()=>{setCr(v);if(c)cap(c)})};
+ H1(0,'you','s1',`${n(y)}. Yours, so it rings out.`);H1(.36,'you','s2');H1(.74,'you','s3');
+ H1(2.2,'riv','s1',`${n(r)}. It landed on you, so it sinks.`);H1(2.56,'riv','s2');C(3.5,.35,'The floor cracks. The building starts to complain.');
+ T(5.3,'riv',tr,`${n(r)} breathes in. Something big is coming.`);H1(5.3,'riv','heavy','There it is.');
+ H1(7.4,'you','q',`${n(y)}’s signature.`);C(9.2,.62,'More cracks. The pit is coming through.');
+ T(10.9,'you',ty,'Your breath in.');H1(10.9,'you','heavy','Your heavy.');H1(12.8,'riv','q',`${n(r)}’s signature, on you.`);C(14.4,.92,'Nearly gone. The pit takes over.');
+ go(15.8,floorGo);H1(20.6,'you','s1',' ');H1(20.95,'you','s2');H1(21.3,'you','s3');T(22.9,'you',ty,'One more breath in.');H1(22.9,'you','heavy',' ');pe('fall',{at:t0+23.3});go(23.3,()=>{act.riv.gone=performance.now();cap('They fall. The pit takes them, then gives them back.')});go(27,()=>{cap('That’s the language. Swap the fighters and hear it again.');endFight()})}
+/* build the page */
+const chip=(k,o,p,l)=>`<button data-p="${k}|${o}|${p}">${l}</button>`,card=(id,k,o,t,d,big,chips,best)=>`<div class="c" id="c-${id}"><h3>${esc(t)}<small>${esc(d)}${best?' Our pick.':''}</small></h3>${big}<div class="chips">${chips}</div><label class="lv">Level<input type="range" min="0" max="120" value="${st.lv[id]??80}" data-l="${id}" id="l-${id}"></label><button data-k="${k}|${o}" aria-pressed="false">Pick</button></div>`;
+const area=(id,t)=>`<textarea id="n-${id}" data-n="${id}" aria-label="${esc(t)}" placeholder="${esc(t)}">${esc(st.note[id]||'')}</textarea>`;
+$('fs').innerHTML=F.map(f=>`<div class="f" id="${f.k}" style="--c:${f.c}"><div><canvas width="90" height="90" data-s="${f.k}" aria-hidden="true"></canvas></div><div><h2>${f.n}</h2><p class="gift">${f.g}</p><p>${f.s}</p><div class="sets">${Object.entries(f.o).map(([o,[t,d]],i)=>card(f.k+o,f.k,o,t,d,`<button class="pl" data-line="${f.k}|${o}">Play the line</button>`,PT.map(p=>chip(f.k,o,...p)).join('')+`<button style="grid-column:1/-1" data-p="${f.k}|${o}|much">Too much of it</button>`,!i)).join('')}</div>${area(f.k,'Anything off about '+f.n+'? (optional)')}</div></div>`).join('');
+$('pits').innerHTML=Object.entries(PITS).map(([o,[t,d]],i)=>card('pit'+o,'pit',o,t,d,`<button class="pl" data-pit="${o}">Hear it wake up</button>`,PE.map(([p,l])=>`<button data-e="${o}|${p}">${l}</button>`).join(''),!i)).join('');
+$('ars').innerHTML=AR.map(a=>`<div class="c" id="a-${a.k}"><h3>${a.n}<small>${a.v}. ${a.d}</small></h3><button class="pl" data-a="${a.k}|walk">Hear it crack and go</button><div class="chips"><button data-a="${a.k}|0">Quiet</button><button data-a="${a.k}|.5">Cracked</button><button data-a="${a.k}|.95">Nearly gone</button></div><div class="two"><button data-v="${a.k}|yes" aria-pressed="false">It’s a place</button><button data-v="${a.k}|no" aria-pressed="false">Not yet</button></div>${area(a.k,'What’s missing? (optional)')}</div>`).join('');
+$('arT').innerHTML=AR.map(a=>`<button data-t="${a.k}" aria-pressed="false">${{tower:'Skyscraper',hotel:'Hotel',market:'Market'}[a.k]}</button>`).join('');
+for(const[i,d]of[['you','rush'],['riv','anch']])$(i).innerHTML=F.map(f=>`<option value="${f.k}"${f.k===d?' selected':''}>${f.n}</option>`).join('');
+$('ew').innerHTML=F.map(f=>`<button data-w="${f.k}">${f.n}</button>`).join('');
+const MO={swing:'Swing',light:'Light hit',heavy:'Heavy hit',special:'Special',launch:'Launch',charge:'Charge-up',invert:'Invert beat',finisher:'Finisher'};
+$('anc').innerHTML=Object.entries(OLD).flatMap(([m,v])=>v.filter(x=>x.anchor).map(x=>`<button data-o="${x.f}" data-oid="${esc(x.id)}">${MO[m]}<span>${esc(x.id)}</span></button>`)).join('');
+$('old').innerHTML=Object.entries(OLD).map(([m,v])=>`<h3>${MO[m]}</h3><div class="og">${v.filter(x=>!x.anchor).map(x=>`<div>${esc(x.id)}<button data-o="${x.f}" data-oid="${esc(x.id)}">Play</button><button data-k3="${m}|${esc(x.id)}" aria-pressed="false">Pick</button></div>`).join('')}</div>`).join('');
+function fill(){document.querySelectorAll('[data-l]').forEach(r=>{if(document.activeElement!==r)r.value=st.lv[r.dataset.l]??80});document.querySelectorAll('[data-n]').forEach(r=>{if(document.activeElement!==r)r.value=st.note[r.dataset.n]||''});show()}
+function show(){document.querySelectorAll('[data-k]').forEach(b=>{const[k,o]=b.dataset.k.split('|'),y=st.pick[k]===o;b.setAttribute('aria-pressed',y);b.textContent=y?'Picked':'Pick';$('c-'+k+o).classList.toggle('pk',y)});document.querySelectorAll('[data-v]').forEach(b=>{const[k,v]=b.dataset.v.split('|');b.setAttribute('aria-pressed',st.ar[k]===v)});document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ar));document.querySelectorAll('[data-k3]').forEach(b=>{const[m,i]=b.dataset.k3.split('|'),y=s3.pick[m]===i;b.setAttribute('aria-pressed',y);b.textContent=y?'Picked':'Pick'})}
+show();
+document.querySelectorAll('[data-s]').forEach(c=>{const k=c.dataset.s,s=SPR[k],g=c.getContext('2d'),d=()=>{g.imageSmoothingEnabled=false;g.drawImage(img[k],0,0,s.fw,s.fh,45-s.ax,86-s.foot[0],s.fw,s.fh)};img[k].complete?d():img[k].addEventListener('load',d)});
+const flash=(b,s)=>{b.classList.add('on');setTimeout(()=>b.classList.remove('on'),s*1000)};
+async function arena(k){if(ar!==k){ar=k;st.last=k;save('4.last');show()}if(!on||!nodes||nodes.k!==ar+pit()){await startBed();if(nodes)nodes.k=ar+pit()}}
+/* ear test */
+let E=null;function endTest(){E=null;$('ew').hidden=$('eg').hidden=$('erp').hidden=true;$('est').hidden=false;$('eq').textContent='Ready when you are.'}async function ask(){const e=E,f=F[Math.random()*F.length|0].k,p=['s1','s2','heavy','q'][Math.random()*4|0];e.f=f;e.m=Math.random()<.5?'good':'bad';e.u=url(f,set(f),p);$('eq').textContent=`Hit ${e.i+1} of 8. Who was it?`;$('ew').hidden=false;$('eg').hidden=true;$('erp').hidden=false;hit(e.u,{m:e.m})}
+const ans={who(k){const e=E;e.w=k;$('ew').hidden=true;$('eg').hidden=false;$('eq').textContent='And was it good or bad for you?'},async gb(v){const e=E,a=e.w===e.f,b=v===e.m;e.a+=a;e.b+=b;if(!a)e.x.push(e.f+' heard as '+e.w);$('eg').hidden=true;$('eq').textContent=`${a?'Yes, ':'It was '}${by[e.f].n}${a?'':', not '+by[e.w].n}. ${b?'Good or bad: right.':'Good or bad: missed.'}`;e.i++;await wait(1700);if(E!==e)return;if(e.i<8)return ask();$('eq').textContent=`You knew who ${e.a} times out of 8, and good or bad ${e.b} times out of 8.`;$('est').hidden=false;$('est').textContent='Go again';$('erp').hidden=true;st.test=[...(st.test||[]).slice(-9),{who:e.a,good:e.b,of:8,mixed:e.x,at:new Date().toISOString()}];E=null;save('4.test')}};
+/* taps */
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;ac();const d=b.dataset;try{
+ if(d.m){mode=d.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(d.p){const[k,o,p]=d.p.split('|');if(fighting)hush();flash(b,await part(k,o,p,{raw:p==='tell'}));return}
+ if(d.line){const[k,o]=d.line.split('|');line(k,o,b);return}
+ if(d.k){const[k,o]=d.k.split('|');if(st.pick[k]===o)delete st.pick[k];else st.pick[k]=o;save('4.pick.'+k);show();if(k==='pit'&&on)startBed();return}
+ if(d.k3){const[m,i]=d.k3.split('|');if(s3.pick[m]===i)delete s3.pick[m];else s3.pick[m]=i;save('3.pick.'+m);show();return}
+ if(d.o){flash(b,await hit(d.o,{raw:true,gain:(s3.lv[d.oid]??80)/80}));return}
+ if(d.e){const[o,p]=d.e.split('|');flash(b,await hit(`s/pit${o}_${p}.mp3`,{raw:true,voice:'pit',gain:lvl('pit'+o)}));return}
+ if(d.pit){hush();const id=run,o=d.pit;b.classList.add('on');stopBed();const[x,y]=await load([`s/pit${o}_low.mp3`,`s/pit${o}_high.mp3`]);if(id!==run)return;const t=ctx.currentTime+.05;for(const[z,v]of[[x,[0,1,.3,0]],[y,[0,0,1,0]]]){const s=ctx.createBufferSource(),g=ctx.createGain(),q=2*lvl('pit'+o);s.buffer=z;g.gain.setValueAtTime(v[0]*q,t);v.slice(1).forEach((a,i)=>g.gain.linearRampToValueAtTime(a*q,t+[2.5,7,10][i]));s.connect(g).connect(fx);s.start(t,.25);s.stop(t+10.2);live.add(s);s.onended=()=>live.delete(s)}setTimeout(()=>b.classList.remove('on'),10000);return}
+ if(d.t){if(fighting)hush();if(on)await arena(d.t);else{ar=d.t;st.last=ar;save('4.last');show()}return}
+ if(d.a){hush();const id=run,[k,v]=d.a.split('|');flash(b,v==='walk'?15:1.5);await arena(k);if(id!==run)return;if(v!=='walk'){setCr(+v);return}cr=0;for(let i=0;i<=20;i++){setCr(i/20*.95);await wait(480);if(id!==run)return}floorGo();return}
+ if(d.v){const[k,v]=d.v.split('|');if(st.ar[k]===v)delete st.ar[k];else st.ar[k]=v;save('4.ar.'+k);show();return}
+ if(d.w&&E){ans.who(d.w);return}if(d.g&&E){ans.gb(d.g);return}
+ if(d.d){hush();const q=d.d;let L;if(by[q])L=part(q,set(q),'s1',{m:'good'});else if(q==='t1')L=part('ass',set('ass'),'tell',{raw:true});else if(q==='t2')L=part('grap',set('grap'),'tell',{raw:true});else if(q==='t3')L=pe('going');else L=hit(url('echo',set('echo'),'heavy'),{m:q,voice:'echo'});const T=await L;flash(b,T);if(q==='t1')part('ass',set('ass'),'s1',{m:'good',at:ctx.currentTime+T});if(q==='t2')part('grap',set('grap'),'heavy',{m:'good',at:ctx.currentTime+T});if(q==='t3')hit(`s/${ar}_break.mp3`,{raw:true,at:ctx.currentTime+T+.1});return}
+ if(b.id==='fight')fight();if(b.id==='amb'){if(on){hush();stopBed()}else{await startBed();if(nodes)nodes.k=ar+pit()}}if(b.id==='go'){if(fighting)return;floorGo()}if(b.id==='stop'){hush();stopBed()}
+ if(b.id==='est'){hush();stopBed();b.hidden=true;E={i:0,a:0,b:0,x:[]};ask()}if(b.id==='erp'&&E)hit(E.u,{m:E.m})}catch(e){b.classList.remove('on')}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.l){st.lv[t.dataset.l]=+t.value;save('4.lv.'+t.dataset.l)}if(t.dataset.n){st.note[t.dataset.n]=t.value;save('4.note.'+t.dataset.n)}if(t.id==='mst'&&mst)mst.gain.value=(t.value/80)**2;if(t.id==='cr'){if(fighting)hush();cr=crT=t.value/100;$('crv').textContent=t.value+'%';mix(.15)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on){hush();stopBed()}});
+requestAnimationFrame(tick);
+/* saving */
+(async()=>{for(let i=0;i<50&&!window.claude;i++)await wait(100);try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}if(!db){say('Picks save on this device.');return}
+ sync()})();
+}
+</script></body></html>
