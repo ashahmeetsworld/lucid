@@ -3,6 +3,7 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-25 · Scape · PLAYLIST-STUDY.md v1.2: both playlists read again for party fights and dungeons (92 of 94 have words). New section, all draft. Its old line telling Scape not to run the study again is gone.
 - 2026-12-25 · Fatal Frenzy · forge/platform/ship.py: Fatal Frenzy added to STRICT, so a build that lost something live, reuses a number or is older than the newest is refused, as for Scape. Nothing shipped.
 - 2026-12-25 · Fatal Frenzy · TEAM.md v1.1: brought in line with Scape's section 7 (split by place, the script refuses, cost of a round, scores before history) and sealed guesses before he marks. New tool: toy/v0.2/tests/board.js, ten clips for him to mark.
 - 2026-12-25 · Scape · TEAM.md section 7 filled in: agents and models per round, two real reviewer briefs, time and usage, and who owns a file.

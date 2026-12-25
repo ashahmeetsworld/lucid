@@ -1,8 +1,7 @@
-# What two game design playlists teach us · v1.1 (25 Dec 2026)
+# What two game design playlists teach us · v1.2 (25 Dec 2026)
 Read when a fight, room, character or first five minutes isn't working and you want the principle behind the fix.
-Studied from transcripts: 91 of 94 videos (84 on game design, 10 true stories of what games did for people). Ideas are in our own words. DRAFT marks a proposal nobody has approved.
-Not read: "The Real Core Loop", "Escort Missions" and "Breaking the Remake" gave no usable words. "Designing Games for Observers" came through with gaps.
-Scape's scheduled study of these playlists is covered by this page. No need to run it again.
+Studied from transcripts: v1.0 read 91 of 94 videos. Scape then read both playlists again for v1.2 with one question: what would make party fights and dungeons better? Words came through for 92 of 94. Ideas are in our own words. DRAFT marks a proposal nobody has approved.
+Couldn't be read: "The Real Core Loop" and "Escort Missions" have no captions at all. "Designing Games for Observers" is mostly missing. "Breaking the Remake" now works; it's about remakes and has nothing for fights.
 
 ## First principles
 1. **One experience, one sentence.** Every part serves it or goes. Add a borrowed system only when it strengthens the reason people play.
@@ -82,3 +81,37 @@ Our advice to "rank, don't cut" was built into the Fatal Frenzy toy as fighters 
 
 ## Hide what it means, never what it does
 The teaching videos want nothing hidden that a player needs. Scape and the A·M·W OS want players to find the meaning themselves. Both hold if the function is always clear and only the meaning is left to find.
+
+## Added in v1.2: party fights and dungeons (Scape)
+Everything here is DRAFT for Ashah. The videos say little about parties you swap between, so "ours" marks where we joined the dots. Room rules stay in `DUNGEON-ROOMS.md`.
+
+### What Scape has today (read from the code of v0.99.51, not played)
+- **Arena:** the full party system. One person's move leaves an enemy open, off balance or pinned; a friend's face appears; Tab swaps to them and they finish it, once per friend in a chain.
+- **Mine and shrine:** the same code is there but switched off. No marks, and Tab does nothing in ordinary rooms. You hold the Ranger at the bridge room and in the boss's last phase, and the witch for one walk.
+- So the story's dungeons never teach the thing the game is built on.
+
+### Party
+1. **Teach teamwork on purpose.** Games assume it and rarely teach it. One friend, one move, in a safe room; use it at once; then need it under pressure.
+2. **How you win with someone is who they are.** Winning as them should feel like behaving as them. If two friends win the same way, one isn't finished.
+3. **The weakness makes the friendship.** The Ranger is exposed while planted, so you cover them. A strength you admire; a gap you step into.
+4. **Let powers feed each other.** Three kinds of bond: two that set each other up, one that works best alone, and one so wild it can spoil your set-up. A crew where everyone helps everyone has no character.
+5. **A mark should look like its answer.** Pinned looks held, off balance looks tipping, open looks bare. If the shape needs a legend, change the shape.
+6. **Ask, don't tell.** Show the friend's face when a set-up goes unused, then stop showing it. The best prompt is reading a friend: a stance, a breath, a call. That's a test of attention, not reflex. (Ours)
+7. **A friend is never why you lose.** Being let down feels unfair even when it was your own mistake. Followers may miss a chance; they mustn't cost a heart.
+8. **Pay for the stylish way.** If mashing with one person is quickest, that's what people do. The set-up and swap should also be the fastest clear.
+9. **Four friends on simple buttons is already deep.** Depth comes from pairs, not from more moves each.
+
+### Dungeons as one sequence
+1. **A fight that travels.** Same enemies, new ground: each stop changes cover, sight and who has the edge. Early ground favours you, the last favours them. This is how a fight gets longer without getting repetitive.
+2. **Length is earned by new questions.** A longer dungeon with the same number of ideas is a slower one. Count ideas first, minutes second.
+3. **Chapters inside the dungeon.** Short rooms in three stretches (ours): learn the rule, bend the rule, the rule turns on you. Each ends on a turn in the story, so you always know where you are.
+4. **A threat with a direction.** Say what you want, show what's coming, take away room. Each win raises the price. A breath, then one notch higher.
+5. **Mix the three pleasures.** One room to practise, one that goes wrong and has to be improvised, one you can see from above and plan.
+6. **Mini-games belong when they carry.** One in the middle of a dungeon should use the same hands, and leave something behind: the rock you pushed is the cover in the next fight.
+7. **Break the rule once, then let them work it out.** Surprise, then room to understand it.
+8. **The boss is the exam.** Everything learned, one friend at a time and then together. Nothing brand new at the end, except seeing an old power from a new side.
+9. **Falling costs seconds.** The harder the room, the less it takes back.
+10. **Quiet is part of it.** One empty room where nothing happens makes the next one land.
+
+### Try it on paper first
+For each room write four things: the new idea, which friend it's about, what changes halfway, what it leaves for later. Two rooms with the same line means one goes.

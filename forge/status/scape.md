@@ -871,3 +871,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - TESTED with real keys: ep 20 supper to the pier (v0.99.45 base), look back to pier, reload, back to the boat, ashore again, shop in and out; all 67 jumps open. NOT checked: by ear, or by a person.
 - DRAFT for Ashah: the goal line after the end; the older boy isn't drawn.
 - Source: games/scape/demo/act2-join/ (weld.py joins a build, update.py refreshes one that's already joined).
+
+## 25 Dec 2026, 10:40pm AEDT · Scape · playlists read for party fights and dungeons (reading only, nothing built)
+- `studio/PLAYLIST-STUDY.md` v1.2: 92 of 94 videos had words; two have no captions, one is mostly missing.
+- FOUND in v0.99.51's code: the set-up, swap and finish system is live in the Arena but switched off in the mine's and shrine's ordinary rooms.
+- DRAFT for Ashah: teach party play room by room, fights that travel, dungeons in three stretches, mini-games that leave something behind. Nothing starts until Ashah says so.
