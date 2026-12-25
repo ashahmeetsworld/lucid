@@ -15,7 +15,7 @@ const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+' 
  H=await hits();c=mid(H[1]);await p.mouse.move(c[0],c[1]);await W();m=await M();ok('settings: hover moves the highlight',m.setI===1,m);
  const before=await p.evaluate(()=>FF.settings.rumble);await p.mouse.click(c[0],c[1]);await W();const after=await p.evaluate(()=>FF.settings.rumble);
  ok('settings: click flips the setting',before!==after,{before,after});
- H=await hits();c=mid(H[5]);await p.mouse.click(c[0],c[1]);await W();ok('settings: click BACK returns to title',await scr()==='title',{});
+ H=await hits();c=mid(H[H.length-1]);await p.mouse.click(c[0],c[1]);await W();ok('settings: click BACK returns to title',await scr()==='title',{});
  await W(300);H=await hits();c=mid(H[0]);await p.mouse.click(c[0],c[1]);await W(300);ok('click BRAWL opens fighter select',await scr()==='select',{});
  H=await hits();c=mid(H[1]);await p.mouse.move(c[0],c[1]);await W(400);m=await M();ok('select: hover a fighter moves the cursor',m.cur===1&&m.row===0,m);
  H=await hits();c=mid(H[1]);await p.mouse.click(c[0],c[1]);await W(300);m=await M();ok('select: click picks that fighter',m.pick==='rush',m);
