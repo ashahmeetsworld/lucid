@@ -31,3 +31,6 @@ Format: build | episode | profile | stage | marks (boredom/confusion/frustration
 - v0.99.2 | ep12 | story follower | war road | done, 54 fps | fine | none
 - v0.99.2 | ep21 | story follower | the crossing | done, no errors | fine | none
 - ROOT CAUSE found by the ranch thread (1:41pm): speech box hides when the boy is >46 px from the speaker but the talk keeps running = frozen with nothing on screen (Ashah's 1:33 and 1:39 notes). Fix in v0.99.3. Bot runs missed it because drain() presses Enter blindly through every convo: add a check that a convo is never running with no visible box.
+- v0.99.2 | ep03 | story follower | gate | the bot reached the gate before taking Grandma's lamp (same as the v0.85 run): the stop line works; doors out of house/yard each had a stuck moment | fine for a player; check door edges with the walker
+- v0.99.2 | ep05 / ep13 / ep18 | story follower | whole | done, no errors | fine
+- Shipped this afternoon on his notes: v0.99.3 words + Enter sign stay up while a talk waits; unstick on arrow (ranch). v0.99.4 lag: ground pre-painted while still (my lag-src). v0.99.5 night holds after the dam, lamp + hook clean (ranch).
