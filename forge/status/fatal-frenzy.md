@@ -412,3 +412,12 @@ For the A·M·W OS / Zeitgeist Hub:
 
 For the A·M·W OS / Zeitgeist Hub:
 - Fatal Frenzy content now has a look, his call 26 Dec 2026: "i think the Skyline menu would look great as the visual style for Fatal Frenzy content...both fo thes ehonestly". The content side can make covers and titles with the kit.
+
+---
+
+## 26 Dec 2026 · art for the three main arenas, v1.0
+- His ask: the three ways of giving way (it breaks, it sinks, it splits) "in unqiue places within the setting that each shwocase the world and city at alrge".
+- Done: painted backdrops and floors for all three in games/fatal-frenzy/art/arenas-v1.0/ (frames in proof/). Each was judged by a separate reviewer in the real match view with four fighters: breaks 9 potential, 8.5 execution; sinks 9 and 8; splits 9 and 7.5, its last flagged bug fixed after that score and checked by the maker only. Drawing cost is within about 1 ms of the old arena.
+- DRAFT: the places (unfinished skyscraper, grand old hotel, night market on a bridge street) are ours. He hasn't picked them.
+- Nothing shipped from here; the build thread puts them in the toy.
+- Studio Book: one lesson in TRANSFER.md on backgrounds and gaps.

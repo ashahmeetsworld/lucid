@@ -158,3 +158,8 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - When a screen in the game gets loved, turn its drawing code into a tool that takes a title and a size. Posts, covers and deck pages then match the game by construction, and nobody redraws the look by eye. Ours: games/fatal-frenzy/design/content-kit/.
 - To close a loop exactly, make every moving part a function of how far through the loop you are, never of the clock. For flowing noise, make the noise itself repeat along the flow and travel a whole number of repeats. Crossfading the ends always shows.
 - Ask a reviewer about feet and hands at every size. Poses that read in one shape lose a leg behind the title in another.
+
+## 26 Dec 2026 · Fatal Frenzy · Judge a background with the floor gone
+- Art that looks fine behind a whole floor can turn into a false landing spot once a hole opens. Take a frame of every broken state and ask what in the gap looks solid. Keep background ledges off the floor line, and dimmer than anything you can stand on.
+- Give falling pieces less light than standing ones, so nobody tries to land on them.
+- Keep glow on the material that glows. Clip it to the broken edge; a glow that spills into open air shows its box.

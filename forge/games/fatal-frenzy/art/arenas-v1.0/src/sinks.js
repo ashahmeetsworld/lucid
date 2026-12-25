@@ -14,13 +14,13 @@
       if(vis(-1384,400)){put('sinks_roof',-600,-1000-84*PX-12);glow('sinks_roof_g',-600,-1000-84*PX-12,0.75+0.12*Math.sin(tick*0.05)+(Math.sin(tick*0.31)>0.985?-0.5:0));}
       if(vis(-880,520)){put('sinks_blade',-712,-880);glow('sinks_blade_g',-712-48,-880-48,0.7+0.1*Math.sin(tick*0.043));}
       // chandeliers lean further as the building goes
-      const lean=clamp(sk/1300,0,1)*0.3;for(const[x,n,s]of[[-300,1,1],[270,1,0.8],[0,2,1.1],[-250,3,.8],[330,4,.8],[-120,4,1]]){const y=-n*200+68;if(fl&&!live.some(f=>Math.abs(f.y+n*200)<9))continue;if(!vis(y,160))continue;const i=im('sinks_chand');if(!ok(i))break;ctx.save();ctx.translate(x,y-4);ctx.rotate(lean+Math.sin(tick*0.021+x)*0.05);ctx.drawImage(i,-20*PX*s*.42,0,40*PX*s*.42,40*PX*s*.42);ctx.restore();lamp(x-lean*70,y+30*s,110,[255,180,100],0.16);}
+      const lean=clamp(sk/1300,0,1)*0.3;for(const[x,n,s]of[[-300,1,1],[270,1,0.8],[0,2,1.1],[-250,3,.8],[330,4,.8],[-30,4,1]]){const y=-n*200+68;if(fl&&!live.some(f=>Math.abs(f.y+n*200)<9))continue;if(!vis(y,160))continue;const i=im('sinks_chand');if(!ok(i))break;ctx.save();ctx.translate(x,y-4);ctx.rotate(lean+Math.sin(tick*0.021+x)*0.05);ctx.fillStyle='#6e4c2c';ctx.fillRect(-2,-22,4,30);ctx.drawImage(i,-20*PX*s*.42,0,40*PX*s*.42,40*PX*s*.42);ctx.restore();lamp(x-lean*70,y+30*s,110,[255,180,100],0.16);}
       // light from below on the rooms closest to it
-      {ctx.save();ctx.globalCompositeOperation='lighter';const t=pit-460,g=ctx.createLinearGradient(0,t,0,pit+200);g.addColorStop(0,'rgba(60,70,255,0)');g.addColorStop(0.7,'rgba('+c+',0.26)');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;const t0=Math.max(t,-1000);if(pit+200>t0)ctx.fillRect(-580,t0,1160,pit+200-t0);ctx.restore();}},
+      {ctx.save();ctx.globalCompositeOperation='lighter';const t=pit-460,g=ctx.createLinearGradient(0,t,0,pit+200);g.addColorStop(0,'rgba(60,70,255,0)');g.addColorStop(0.7,'rgba('+c+',0.13)');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;const t0=Math.max(t,-1000);if(pit+200>t0)ctx.fillRect(-580,t0,1160,pit+200-t0);ctx.restore();}},
     rainBack(){},rainFront(){this.fog();edges();},
     floor(){const f=S&&S.tw?S.tw.fl.find(q=>q.main):null;if(f&&f.st===2)return;slab('sinks','main',-800,0,f?f.c:0,f?f.st:0,f?f.t:0,S?S.tick:0);},
     plats(){PLATS.forEach(p=>{const f=p.fid!=null&&S.tw&&S.tw.fl.find(q=>q.id===p.fid);if(f&&f.st!==2)slab('sinks',fv(f.id),-520,f.y,f.c,f.st,f.t,S.tick,f.id%2);});},
-    tower(S){const t=S.tick,T=S.tw,pit=700-(S.sink||0);const L=T?T.fl.filter(f=>f.st!==2):[];if(L.length){const lo=L.reduce((a,b)=>a.y>b.y?a:b),low=lo.y;climb('sinks',low,Math.max(low+260,pit+60),clamp(Math.max(lo.c/100,1-(pit-low)/500),0,1),t,[-540,-250,260,520]);dust(T,t);}
+    tower(S){const t=S.tick,T=S.tw,pit=700-(S.sink||0);const L=T?T.fl.filter(f=>f.st!==2):[];if(L.length){const lo=L.reduce((a,b)=>a.y>b.y?a:b),low=lo.y;climb('sinks',low+(lo.main?130:60),Math.max(low+260,pit+60),clamp(Math.max(lo.c/100,1-(pit-low)/500),0,1),t,[-540,-250,260,520]);dust(T,t);}
       this.light(pit,t);fall(t);},
     pit(){},
     /* the light swallows the building: a soft bank of glow, never a waterline */

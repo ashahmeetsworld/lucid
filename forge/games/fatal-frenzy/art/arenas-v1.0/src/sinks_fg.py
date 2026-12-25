@@ -157,7 +157,7 @@ def roof(w=300,h=96):
     for i,c in enumerate('HOTEL'):
         mm=letter(l,c,cx-90+i*38,8,6,'#ff5a6a' if c!='T' else '#3a1c34','#ffd0c8' if c!='T' else '#4a2440')
         if c!='T':m|=mm
-    l.rect(8,h-12,w-16,12,'#120c2a');l.rect(6,h-13,w-12,2,'#4a3a86')
+    l.rect(8,h-12,w-16,12,'#0f0a22');l.rect(6,h-13,w-12,2,'#241a4a')
     for x in range(10,w-10,9):l.rect(x,h-9,5,6,'#1c1440')
     return l,m
 if __name__=='__main__':
