@@ -17,6 +17,9 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 7. One living source he actually reads, kept current, checked by script. No version copies; git keeps history.
 8. Honest scores: finish and potential separately, never raised to ship. He picks on potential and resonance.
 
+## The feel test (every game, Ashah 25 Dec 2026)
+- Every play test also runs forge/studio/FEEL-TEST.md: pacing by play style, unwanted feelings (boredom, confusion, frustration, drift) marked 0-3 and fixed first, each game's own wanted feelings (Scape wonder, Fatal Frenzy adrenaline), played honestly as each player profile. Fatal Frenzy: run the same test and write your wanted list in your window.
+
 ## Proven practices
 - A readiness pack read first by every run; a calibration log that changes the next brief DURING the run; a resume record.
 - Small rounds, each shipped to Catalyst (forge/platform/ship.py) with its honest score and one short report: version, score, lesson, the thing attached.
