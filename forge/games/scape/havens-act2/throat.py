@@ -73,7 +73,7 @@ m = box(0, EDGE[4], TOP, T4); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6
 ter = box(300, EDGE[4], TOP + 20, T4) & (((X - 560) / 262.) ** 2 + ((Y - 330) / 128.) ** 2 < 1 + (n1 - .5) * .12) | box(560, EDGE[4], TOP + 34, T4) | box(300, 800, T4 - 44, T4); flags(G, R, 280, TOP, EDGE[4], T4, '#dde2ea', ter, 15, .05); free |= ter & box(312, EDGE[4] - 6, TOP + 40, T4 - 6)
 e = ter & ~np.roll(ter, 2, 0); G.c[e] = C('#ffffff'); e = ter & ~np.roll(ter, 2, 1); G.c[e] = C('#f4f6fa')
 m = box(0, 400, B3, T3); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6cab60'); G.c[m & (n1 < .4)] = C('#4a864f')
-street(352, EDGE[3], B3, T3, '#ccccd0', 15, .1); m = box(340, 440, B3, T3) & (X < 356 + 70 * noise(H, W, 22, 77, 2)); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6cab60'); e = m & ~np.roll(m, -2, 1); G.c[e] = C('#3f7a4c'); street(0, EDGE[2], B2, T2, '#c4ac8a', 13, .06); street(0, EDGE[1], B1, T1, '#c89868', 12, .04)
+street(352, EDGE[3], B3, T3, '#ccccd0', 15, .1); m = box(340, 440, B3, T3) & (X < 356 + 70 * noise(H, W, 22, 77, 2)) & ~box(362, 470, B3, B3 + 56); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6cab60'); e = m & ~np.roll(m, -2, 1); G.c[e] = C('#3f7a4c'); street(0, EDGE[2], B2, T2, '#c4ac8a', 13, .06); street(0, EDGE[1], B1, T1, '#c89868', 12, .04)
 street(0, EDGE[0], LEDGE, LOW, '#a8927c', 14, .12)
 free |= box(360, EDGE[3] - 6, B3 + 6, T3 - 6) | box(0, EDGE[2] - 6, B2 + 4, T2 - 6) | box(6, EDGE[1] - 6, B1 + 4, T1 - 6) | box(330, EDGE[0] - 6, LEDGE + 4, LOW - 8)
 G.c[box(0, EDGE[1], B1, T1) & (n1 > .6) & (n3 > .3)] = (G.c[box(0, EDGE[1], B1, T1) & (n1 > .6) & (n3 > .3)] * np.array([.93, .88, .86])).astype(np.uint8)
@@ -112,6 +112,9 @@ wall(T1, LEDGE, ((0, EDGE[1]),), lambda w, h: crag(w, h, R, '#987260', foot=.55,
 wall(LOW, H, ((0, EDGE[0]),), lambda w, h: crag(w, h, R, '#6a5460', foot=.9, cap='#b89878'))
 P.walk = free.copy()
 def keep(s, x, y, d=8, **k): return P.add(s, x, y, solid=(2, -d, s.w - 2, 1), **k)
+def rest(s, x, y, **k):
+    """loose stone: every block has its own shade right under it, not one long shadow for the heap"""
+    a = np.roll(np.roll(s.a, 3, 0), 5, 1); a[:3] = False; a[:, :5] = False; yy, xx = np.nonzero(a & ~s.a); yy, xx = yy + int(y) - s.h + 1, xx + int(x); ok = (yy >= 0) & (yy < H) & (xx >= 0) & (xx < W); m = np.zeros((H, W), bool); m[yy[ok], xx[ok]] = True; G.tint(m, '#3a2c5c', .38); return keep(s, x, y, mirror=.001, **k)
 def lamp(x, y, c='#ffc878', k=.3, r=46): t = lantern(); keep(t, x - t.w // 2, y, 5); P.light(x, y + 2, 38, r, c, k)
 # ==== the far cliff: sheer, and the whole height of the place ======================================================
 y, i = 330, 0
@@ -153,7 +156,7 @@ daywin(s, 42, 30, 20, 15, R, True); daywin(s, 76, 30, 20, 15, R, True); awning(s
 P.add(washing(R, 60), 640, LEDGE - 2, lift=34, key=LEDGE - 1.6, mirror=.01, tag='cl'); keep(tent(58, '#5a7a78', R, h=52), 744, LEDGE + 52)
 DRY = ['#3a3038', '#54503c', '#74683e', '#98884c', '#c0ac60']                              # thorn that has the end of the ledge to itself: thick at the wall, thinning out to nothing
 for i, (x, y, w, h) in enumerate(((-8, 1972, 92, 52), (70, 1966, 70, 40), (134, 1962, 58, 32), (186, 1960, 40, 24), (4, 2004, 74, 44), (74, 1998, 52, 30), (232, 1964, 30, 18), (22, 2036, 60, 34), (122, 2010, 34, 20), (96, 2042, 30, 18), (196, 2004, 24, 14), (270, 1962, 22, 13))): P.add(shrub(300 + i * 7, w, h, DRY), x, y)
-for i, (x, y, w, h) in enumerate(((222, 1996, 70, 36), (160, 2040, 52, 26), (286, 2030, 40, 24))): P.add(rubble(700 + i, w, h, '#a88c78'), x, y)                       # rock off the wall
+for i, (x, y, w, h) in enumerate(((222, 1996, 70, 36), (160, 2040, 52, 26), (286, 2030, 40, 24))): rest(rubble(700 + i, w, h, '#a88c78'), x, y)                       # rock off the wall
 # ==== street 1: loud ===============================================================================================
 x = -8
 for w, h in ((96, 128), (78, 98), (112, 150), (70, 104), (98, 134), (86, 112)): s = house(w, h, 32, R, c=mix(BONE, R.choice(['#d89a58', '#c87a50', '#e0b878', '#a88a78']), .4), shop=R.choice(CLOTH)); P.add(s, x, B1 + 62 + (x % 3) * 3, roof=32, solid=(0, -70, s.w, 2)); x += w + (0 if w != 70 else 22)
@@ -196,9 +199,9 @@ P.add(rope_post(), 776, 640, solid=(8, -5, 20, 1)); keep(crate(22, 13, 12, '#b0a
 for x, w, h in ((16, 96, 84), (124, 82, 66), (222, 100, 92)): s = house(w, h, 40, R, c=mix('#dcdce0', R.choice(['#c8b8a8', '#c8d0dc']), .4), roof='#8a92a4', shop=None); P.add(s, x, B3 + 72, roof=40, solid=(0, -60, s.w, 2))
 t = seat(); keep(t, 640, 714)
 s = Spr(48, 38); s.r(3, 14, 42, 4, '#a8744c'); s.r(3, 14, 42, 1, '#e0b080'); s.r(3, 26, 42, 4, '#8a5a40'); [s.r(x, 4, 3, 28, '#6a4434') for x in (2, 43)]; [s.r(6 + i * 4, y - 8 - i % 3, 3, 8 + i % 3, R.choice(['#c8a878', '#a86a4a', '#e0cc9c', '#5a7a80', '#8a4a40'])) for i in range(9) for y in (14, 26)]; s.ell(9, 34, 3.5, 3.5, '#4a3a40'); s.ell(38, 34, 3.5, 3.5, '#4a3a40'); keep(s.outline('#2c1a28'), 508, 642)      # books on their way back in
-for x, y, n in ((538, 654, 5), (650, 636, 4)): s = Spr(16, n * 4 + 3); [s.r(1 + i % 2, 1 + i * 4, 13, 4, q) or s.r(1 + i % 2, 1 + i * 4, 13, 1, lit(q, .4)) for i, q in enumerate(R.sample(['#c8a878', '#a86a4a', '#e0cc9c', '#5a7a80', '#8a4a40'], n))]; keep(s.outline('#2c1a28'), x, y)
+for x, y, n in ((566, 652, 5), (650, 636, 4)): s = Spr(16, n * 4 + 3); [s.r(1 + i % 2, 1 + i * 4, 13, 4, q) or s.r(1 + i % 2, 1 + i * 4, 13, 1, lit(q, .4)) for i, q in enumerate(R.sample(['#c8a878', '#a86a4a', '#e0cc9c', '#5a7a80', '#8a4a40'], n))]; keep(s.outline('#2c1a28'), x, y)
 
-for i, (x, y) in enumerate(((372, 590), (380, 724), (412, 727), (700, 722))): t = shrub(x, 34, 28, LEAF, '#f4f8fa'); keep(t, x, y)
+for i, (x, y) in enumerate(((338, 604), (380, 724), (412, 727), (700, 722))): t = shrub(x, 34, 28, LEAF, '#f4f8fa'); keep(t, x, y)
 def pool(cx, cy, rx, ry): G.ell(cx, cy, rx + 5, ry + 4, '#7f88ac'); G.ell(cx, cy - 2, rx + 5, ry + 3, '#f0f2f6'); G.ell(cx, cy, rx, ry, '#2f86a0'); G.ell(cx, cy + 2, rx - 1, ry - 2, '#4cc0c8'); P.walk[(((X - cx) / (rx + 4)) ** 2 + ((Y - cy) / (ry + 3)) ** 2) < 1] = False
 FALL = []
 def fall(x, y, h, w):
@@ -260,7 +263,7 @@ for i, x in enumerate(range(404, 640, 25)):
 m = ter & (n1 > .62) & (n3 > .45); G.tint(m, '#b8b4c4', .3); m = ter & (n1 < .34) & (n3 > .5); G.tint(m, '#a8b88c', .34)                            # moss where nobody walks, wear where they do
 for cx_, cy_, a_, b_ in ((740, 372, 60, 40), (330, 330, 40, 60), (690, 262, 50, 26), (560, 400, 90, 18)):
     for _ in range(26): x, y = int(R.gauss(cx_, a_ / 2)), int(R.gauss(cy_, b_ / 2)); 280 < x < 790 and TOP + 30 < y < T4 - 4 and ter[y, x] and G.r(x, y, 2, 1, R.choice(['#6aa860', '#8cc070', '#f4f0d8', '#548c58']))
-for x, y, w, h in ((752, 304, 40, 28), (350, 300, 50, 32), (736, 414, 34, 26)): keep(rubble(820 + x, w, h, '#ccd2de'), x, y)
+for x, y, w, h in ((752, 304, 40, 28), (350, 300, 50, 32), (736, 414, 34, 26)): rest(rubble(820 + x, w, h, '#ccd2de'), x, y)
 # ==== who's about (working labels) =================================================================================
 S = lambda r, x, y, d='front', **k: dict(r=r, x=x, y=y, d=d, **k)
 P.meta['folk'] = [S(9, 773, LEDGE + 72, 'back'), S(5, 300, LEDGE + 24), S(6, 316, LEDGE + 26, 'left'), S(8, 684, LEDGE + 36, 'right'), S(0, 338, 1001, dy=-46), S(1, 640, 1012), S(1, 470, 636, 'right'), S(2, 0, 0, path=[[660, 1000], [470, 1000]], sp=44, rest=1), S(2, 764, 632, 'right'), S(3, 566, 264, 'sit_front', dy=-14), S(8, 548, 388, 'back'), S(6, 486, 304, 'sit_front', dy=-14), S(4, 700, 330, 'left'), S(5, 502, 1318, 'back'), S(6, 520, 1318, 'back'), S(7, 238, 1300, 'right'), S(8, 380, 1292), S(9, 316, 1026, 'back'), S(9, 356, 1030, 'back'), S(10, 0, 0, path=[[60, 1322], [180, 1322]], sp=30, rest=2), S(6, 0, 0, path=[[80, 1480], [500, 1480]], sp=26, rest=2), S(5, 760, 1318, 'back'), S(7, 0, 0, path=[[728, 1440], [728, 1530]], sp=24, rest=3), S(8, 300, 1524, 'left'), S(0, 610, 1520), S(10, 200, 1010, 'back'), S(1, 0, 0, path=[[520, 660], [740, 660]], sp=16, rest=4), S(9, 640, 1530, 'left'), S(5, 220, 940, 'right'), S(8, 440, 2014, 'right'), S(2, 0, 0, path=[[848, 1330], [848, 1500]], sp=40, rest=2)]
