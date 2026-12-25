@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 4:29 am Melbourne time",
+ "updated": "Sat 26 Dec, 4:57 am Melbourne time",
  "now": "All eight new move sets are live. Making them unmistakable next",
  "sections": [
   {
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.63",
+     "0.2.64",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -132,9 +132,9 @@
      "0.2.55"
     ],
     [
-     "todo",
+     "done",
      "Anchor: can't be moved",
-     "Move set"
+     "0.2.64"
     ],
     [
      "done",
