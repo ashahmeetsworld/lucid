@@ -26,11 +26,18 @@ The last old frames: E on every direction (so also E after a low Space), E in th
 | Bouncer | straight kick, hands behind his back | hails a cab | one polished shoe, down | shoulder barge | leaves on the rope | hand up: wait |
 | Hexer | hooks forward | crook up | crook down | hooks you by the neck | floats, arms open | touches the floor |
 
+## Update for toy 0.2.73 (26 Dec, morning)
+0.2.73 gave every fighter their own air attacks (`r_an`, `g_af` and so on) and Warden his own up E (`w_hup`). `moves.json` covers every new name, plus the held ones (`*_au`, `*_ahu`, `*_ahd`).
+- **New drawings where a move changed shape:** Rushdown's drum roll (`N1`/`N2`), flying knee (`K1`), stamps (`T1`/`T2`), spinning heel (`H1`/`H2`); Grappler's air slam (`G1`); Warden tips the barrier back over his head (`ot`); Echo is thrown back while the copy lands the second hit (`t1` to `t6`).
+- **Rolls (`R0`) and air dodges (`V0`) for all eight:** Echo ducks under and leaves the copy standing; Rushdown cartwheels, then tucks; Assassin slides, then flies flat; Grappler ducks behind his guard, then leans away; Warden goes under or behind the barrier; Anchor is dragged by his own anchor, then hangs from it; Bouncer leans back, hands behind him; Hexer glides low, then drifts back round the staff.
+- **Pops fixed in `weld.py`:** no standing drawing in the air (`posePlay`), a landing drawing after an air attack (`landPose`), no 1 to 2 tick stubs between strike frames.
+- `clips_moves.js` films every direction (full speed, then half speed); its `log` mode lists how long each drawing holds, to find pops.
+
 Also: Assassin's E after a low Space (a_stake), E after a lunge (a_pass), Space out of a dash (a_dashx) and plain Q (a_blink); Warden's Q (w_wall) and Anchor's Q (n_anchor). Grappler's plain Q uses v1.1's hold. `a_cdel`, `b_cdel`, `n_c2` and `n_c3` are pointed at drawings that already existed.
 
 ## Put it in a build
 `python3 tools/weld.py in.html out.html [on|off]`, behind `TUNE.poses` (0 old frames, 1 new). It takes a clean toy or one with v1.0, v1.1 or v1.2 in it, and gives the same file each time.
-- New in the weld: `dashPose` (each fighter's own dash; rolls and air dodges keep the old frame), and a fourth frame name in `moves.json` for a second strike frame.
+- New in the weld: `dashPose` (each fighter's own dash, roll and air dodge), and a fourth frame name in `moves.json` for a second strike frame.
 - Two v1.2 lines change: Echo's Q forward and Q down now have their own drawings. Echo's air down Space is redrawn here.
 - Wind-ups and strikes are new; recoveries reuse v1.2's low, forward, up and air ones.
 
@@ -47,8 +54,13 @@ A new separate reviewer each time: black shapes, names hidden, shuffled, whole c
 - The same bot fight on and off matches tick for tick.
 - Every attack a direction key can give now has its own drawing for every fighter (each one pressed in the game and listed).
 
+- Update for 0.2.73: three more blind checks and one small one that wasn't fully blind, a new reviewer each time. All eight named every time. About 30 fixes. **Four drawings changed after the last check, so no reviewer has seen them in final form:** Rushdown's two stamps, Grappler's roll and air dodge. Bouncer's air E + down has now been checked: 5 to 6 out of 10, reads as a kick, a casual one.
+- On 0.2.73 with everything on: same fight tick for tick, rules 17/17, look 19/19.
+
 ## Known
+- Lowest scores left: Rushdown's flying knee (5) and second punch (6), Bouncer's two dodges look alike, Echo's thrown-back drawings look alike.
 - Closest pairs left (7 out of 10 alike): Hexer's and Anchor's hooks straight down in the air; Grappler's and Bouncer's rising air punches; Echo's and Bouncer's level air kicks; Echo's and Rushdown's Q up. Heads, coats and weapons separate them.
 - Each fighter's three air E strikes share one wind-up.
-- Rolls and air dodges are still the old frame.
+- The spot dodge (block and down) still uses an old frame.
+- Air up Space, air up E and air down E still share one move across the cast in 0.2.73. The drawings differ.
 - The swing crescents are left alone. That choice is Ashah's.

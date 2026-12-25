@@ -4,6 +4,16 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 · Attack drawings: every direction in motion, rolls and air dodges, matched to toy 0.2.73
+- Second film per fighter on the review page (E and Q on every direction, air attacks, dash, roll, air dodge; full speed, then half speed): https://claude.ai/artifact/FELecnKBTW1kLDBvr8BNRg. Films also in the shared folder, attack-poses-v1.3/films/.
+- 0.2.73's new air attacks and up E all have a drawing; 15 new ones where a move changed shape. Rolls and air dodges drawn for all eight.
+- Three kinds of pop between poses fixed. Drawing only: the same bot fight matches tick for tick with drawings on and off.
+- Blind checks: all eight fighters named every time. Four drawings changed after the last check (Rushdown's stamps, Grappler's two dodges).
+- Still a draft behind TUNE.poses, not on Catalyst until he has seen it.
+- For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
 ## 26 Dec 2026 ~07:05 AEDT · Toy link: 0.2.73 with the updated attack drawings
 - The toy link now has 0.2.73 with the attack drawings updated for it (attack-poses v1.3, forge 84fed24): every new air move and Warden's up E has its drawing. Catalyst stays clean (no drawings).
 - Checks on the toy link build: rules 17, look 19/19, defaults 24 (toy link), routes 16, same fight tick for tick as the clean build. Keys 27/28: four-fighter frame rate 47 here, and the clean build read 46 in the same minute, so that's this machine.

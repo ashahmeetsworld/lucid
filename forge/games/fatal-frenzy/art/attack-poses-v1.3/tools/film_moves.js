@@ -16,7 +16,7 @@ const {chromium}=require('playwright');const [file,out,want,js]=process.argv.sli
    if(k==='ass')for(const [d,btn] of [['low Space, E',B.DOWN],['fwd Space, E',B.R]]){start(-85);let e=0;FF.run(1,[btn,0]);go(d,60,i=>i<2?B.LIGHT|btn:f.mv==='a_stake'||f.mv==='a_pass'?0:i%4===0?B.HEAVY:0);}}
   if(W.includes('q13'))for(const [d,btn] of [['Q',0],['Q down',B.DOWN],['Q fwd',B.R],['Q up',B.JUMP]]){start(700);if(btn&&btn!==B.JUMP)FF.run(1,[btn,0]);go(d,50,press(B.SPECIAL|btn));}
   if(W.includes('a13'))for(const [d,btn] of [['air E',0],['air E up',B.JUMP],['air E down',B.DOWN]]){start(700,1);if(btn&&btn!==B.JUMP)FF.run(1,[btn,0]);go(d,40,press(B.HEAVY|btn));}
-  if(W.includes('d13')){start(700);go('dash',14,i=>i<2?B.DASH|B.R:B.R);if(k==='ass'){start(700);go('dash, Space',30,i=>i<2?B.DASH|B.R:i%3===0&&f.mv!=='a_dashx'?B.LIGHT:0);}}
+  if(W.includes('d13')){start(700);go('dash',14,i=>i<2?B.DASH|B.R:B.R);start(700);FF.run(6,[B.BLOCK,0]);go('roll',16,i=>i<3?B.BLOCK|B.R:0);start(700,1);go('air dodge',14,i=>i<3?B.BLOCK|B.R:0);if(k==='ass'){start(700);go('dash, Space',30,i=>i<2?B.DASH|B.R:i%3===0&&f.mv!=='a_dashx'?B.LIGHT:0);}}
   if(W.includes('air')){for(const [d,btn] of [['air',0],['air fwd',B.R],['air up',B.JUMP],['air down',B.DOWN]]){start(700,1);if(btn&&btn!==B.JUMP)FF.run(1,[btn,0]);go(d,38,k==='ass'&&d==='air'?i=>i%4===0?B.LIGHT:0:press(B.LIGHT|btn));}}
   if(W.includes('sig')){
    if(k==='echo'){start(700);go('Q',30,press(B.SPECIAL));}

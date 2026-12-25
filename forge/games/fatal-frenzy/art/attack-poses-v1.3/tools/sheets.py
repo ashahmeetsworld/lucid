@@ -10,7 +10,7 @@ def cell(im, black, bg):
     foot = 0
     if black: a = im.split()[3].point(lambda v: 255 if v > 200 else 0); im = Image.new('RGBA', im.size, (8, 8, 10, 255)); im.putalpha(a)
     b = im.getbbox(); c = Image.new('RGBA', (CW, CH), bg); c.alpha_composite(im.crop(b), ((CW - b[2] + b[0]) // 2, CH - 6 - (b[3] - b[1]))); return c.resize((CW * Z, CH * Z), 0)
-ks = [k for k in SET if any(q + 'w' in SET[k][0] or q + 's' in SET[k][0] for q in pre)]; order = ks[:]; random.Random(sys.argv[3] if len(sys.argv) > 3 else 11).shuffle(order); LB, LC = (236, 232, 222, 255), (44, 52, 104, 255)
+ks = [k for k in SET if any(q + n in SET[k][0] for q in pre for n in 'ws0')]; order = ks[:]; random.Random(sys.argv[3] if len(sys.argv) > 3 else 11).shuffle(order); LB, LC = (236, 232, 222, 255), (44, 52, 104, 255)
 A = {k: ims(k) for k in ks}; B = {k: paint(make(k, None)) for k in ks}
 def sheet(rows, fn, head=None):
     W = max(len(r[1]) for r in rows) * CW * Z + 170; o = Image.new('RGB', (W, len(rows) * CH * Z), (12, 11, 18)); d = ImageDraw.Draw(o)

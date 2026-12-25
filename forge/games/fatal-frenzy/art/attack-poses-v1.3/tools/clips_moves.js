@@ -1,4 +1,4 @@
-// node clips_moves.js build.html outdir [fighter,fighter] [log|stills] : one film per fighter of every direction in motion, from the real game, camera and effects included: E, the air, the dash, then Q. First at full speed into a rival, then again at half speed with the rival out of the way, so the sparks don't cover the drawing.
+// node clips_moves.js build.html outdir [fighter,fighter] [log|stills] : one film per fighter of every direction in motion, from the real game, camera and effects included: E, the air, the dash, the roll and air dodge, then Q. First at full speed into a rival, then again at half speed with the rival out of the way, so the sparks don't cover the drawing.
 // "log" films nothing: it prints how many ticks each drawing is held in each move, to find pops. "stills" saves a contact sheet. The rival doesn't fight back.
 const {chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs');const [file,dir,only,mode]=process.argv.slice(2);const K=(only||'echo,rush,ass,grap,ward,anch,boun,hex').split(',');fs.mkdirSync(dir,{recursive:true});
 const NAME={echo:'ECHO',rush:'RUSHDOWN',ass:'ASSASSIN',grap:'GRAPPLER',ward:'WARDEN',anch:'ANCHOR',boun:'BOUNCER',hex:'HEXER'};
@@ -8,7 +8,7 @@ const NAME={echo:'ECHO',rush:'RUSHDOWN',ass:'ASSASSIN',grap:'GRAPPLER',ward:'WAR
   const L=[['Down and E',B.HEAVY,B.DOWN,0,72,0],['Forward and E',B.HEAVY,B.R,0,k==='anch'||k==='hex'?120:92,0],['Up and E',B.HEAVY,B.JUMP,0,46,-30],
    ['Air: E',B.HEAVY,0,1,68,0],['Air: up and E',B.HEAVY,B.JUMP,1,30,-70],['Air: down and E',B.HEAVY,B.DOWN,1,16,70],
    ['Air: Space',B.LIGHT,0,1,62,0],['Air: forward and Space',B.LIGHT,B.R,1,68,0],['Air: up and Space',B.LIGHT,B.JUMP,1,28,-70],['Air: down and Space',B.LIGHT,B.DOWN,1,16,70],
-   ['Dash',B.DASH,B.R,0,420,0],['Q',B.SPECIAL,0,0,k==='anch'||k==='boun'?110:60,0],['Forward and Q',B.SPECIAL,B.R,0,k==='anch'||k==='hex'?130:96,0],['Up and Q',B.SPECIAL,B.JUMP,0,40,-20],['Down and Q',B.SPECIAL,B.DOWN,0,64,0]];
+   ['Dash',B.DASH,B.R,0,420,0],['Roll',B.BLOCK,B.R,0,80,0],['Air dodge',B.BLOCK,B.R,1,60,0],['Q',B.SPECIAL,0,0,k==='anch'||k==='boun'?110:60,0],['Forward and Q',B.SPECIAL,B.R,0,k==='anch'||k==='hex'?130:96,0],['Up and Q',B.SPECIAL,B.JUMP,0,40,-20],['Down and Q',B.SPECIAL,B.DOWN,0,64,0]];
   if(k==='ass')L.splice(11,0,['Dash, then Space',B.DASH,B.R,0,170,0],['Down and Space, then E',B.LIGHT,B.DOWN,0,58,0],['Forward and Space, then E',B.LIGHT,B.R,0,72,0]);
   let now=performance.now()+1e5,cx=null,cy=0;__raf(now);
   const out=document.createElement('canvas');out.width=1280;out.height=720;const o=out.getContext('2d');
@@ -18,7 +18,7 @@ const NAME={echo:'ECHO',rush:'RUSHDOWN',ass:'ASSASSIN',grap:'GRAPPLER',ward:'WAR
     const put=()=>{f.hp=t.hp=100;f.x=solo?-130:-120;f.vx=t.vx=0;f.vy=t.vy=0;t.x=solo?f.x-330:f.x+dx;f.face=1;t.face=-1;f.st='idle';t.st='idle';t.stun=0;if(air){f.y=-150;f.ground=false;f.vy=-4;t.y=solo?0:Math.min(0,f.y+dy);t.ground=t.y===0;t.vy=air&&!t.ground?-4:0;}};
     put();if(!air)for(let i=0;i<16;i++){put();FF.run(1,[0,0]);now+=.01;__raf(now);}else{now+=.01;__raf(now);}
     if(d===B.JUMP&&!air&&!solo){t.y=dy;t.ground=false;t.vy=-6;}cx=null;this.i=0;this.end=0;this.tag=tag;this.b=btn;this.d=d;this.air=air;this.seen=0;},
-   step(film){const i=this.i++,chain=/then/.test(this.tag),lead=this.air?1:6;let q=0;const j=i-lead;if(j===-1&&this.d&&this.d!==B.JUMP)q=this.d;else if(j>=0&&j<3)q=this.b|this.d;else if(this.tag==='Dash'&&j<16&&j>=0)q=B.R;else if(chain&&j>4&&j<40&&j%4===0&&f.mv!=='a_dashx'&&f.mv!=='a_stake'&&f.mv!=='a_pass')q=/Dash/.test(this.tag)?B.LIGHT:B.HEAVY;
+   step(film){const i=this.i++,chain=/then/.test(this.tag),lead=this.air?1:6;let q=0;const j=i-lead;if(this.tag==='Roll')q=j<0?B.BLOCK:j<3?B.BLOCK|B.R:0;else if(j===-1&&this.d&&this.d!==B.JUMP)q=this.d;else if(j>=0&&j<3)q=this.b|this.d;else if(this.tag==='Dash'&&j<16&&j>=0)q=B.R;else if(chain&&j>4&&j<40&&j%4===0&&f.mv!=='a_dashx'&&f.mv!=='a_stake'&&f.mv!=='a_pass')q=/Dash/.test(this.tag)?B.LIGHT:B.HEAVY;
     S.charge=null;FF.run(1,[q,0]);now+=.01;__raf(now);const busy=f.st!=='idle'&&f.st!=='run';if(busy)this.seen=1;if(this.seen&&!busy&&f.ground&&j>8&&!this.end)this.end=i+9;this.fall=this.seen&&!busy&&!f.ground?(this.fall||0)+1:0;if(i>100||this.fall>30)this.end=this.end||i;
     return [film?grab(this.tag):'',!!this.end&&i>=this.end,FF.sprFrame(f)+(f.ground?'':'^'),f.st==='atk'?f.mv:f.st];}};
   return L.map(x=>x[0]);},[k,NAME[k]]);

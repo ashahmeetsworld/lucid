@@ -192,3 +192,80 @@ GRAP.update({'G1': dict(lean=62, head=-14, x=4, h=.95, fl=('fk', 236, 176, 170),
 WARD.update({'ot': dict(lean=-52, head=20, x=-2, h=.9, fl=(16, 0, 0), bl=(-8, 0, 0), fa=(110, 136, 1.4), ba=(150, 160, 1.2), shield=(-104, -3, -2), sway=8)})
 ECHO.update({'t1': dict(ECHO['aw']), 't2': dict(ECHO['aw'], lean=-6, x=-4), 't3': dict(ECHO['aw'], h=1.04), 't4': dict(ECHO['Aw']), 't5': dict(ECHO['nw'], x=-8), 't6': dict(ECHO['ow'])})
 V.SH.update({'t1': ('as', 22), 't2': ('af', 26), 't3': ('ad', 16), 't4': ('As', 24), 't5': ('ns', 26), 't6': ('os', 22)})
+# rolls and air dodges: R0 the roll, V0 the air dodge, each fighter's own way of not being there
+ECHO.update({'R0': dict(lean=62, head=-20, x=0, h=.6, fl=('fk', -4, -96, -20), bl=('fk', 210, 200, 190), fa=(-60, -100, 1), ba=(206, 190, 1.2), sway=-18),
+ 'V0': dict(lean=-44, head=26, x=-2, h=.98, fl=('fk', 0, -60, 0), bl=('fk', -40, -120, -60), fa=(120, 160, 1.1), ba=(160, 200, 1.2), sway=16)})
+V.SH.update({'R0': ('w', -34), 'V0': ('D0', 22)})
+RUSH.update({'R0': dict(lean=118, head=-10, x=-8, h=.92, fl=('fk', 46, 30, 90), bl=('fk', 150, 170, 200), fa=(-60, -84, 1.1), ba=(-110, -88, 1.1)),
+ 'V0': dict(lean=-70, head=60, x=0, h=.95, fl=('fk', 70, -60, -10), bl=('fk', 30, -100, -50), fa=(60, 120, 1), ba=(100, 140, 1))})
+ASS.update({'R0': dict(lean=-64, head=44, x=0, h=.34, fl=('fk', 4, 2, 60), bl=('fk', 60, -60, 0), fa=(200, 190, 1), ba=(170, 178, 1.2), blade=(182, 1.7)),
+ 'V0': dict(lean=30, head=30, x=0, h=.95, tw=-6, fl=('fk', 20, -140, -90), bl=('fk', -20, -160, -110), fa=(-30, 120, 1), ba=(-50, 90, 1.1), blade=(100, 1.6))})
+GRAP.update({'R0': dict(lean=48, head=-10, x=0, h=.58, fl=(20, 0, 0), bl=(-20, 0, 0), fa=(-30, 80, 1.05), ba=(-50, 70, 1.05), sl=20),
+ 'V0': dict(lean=-26, head=30, x=0, h=.95, fl=('fk', 30, -90, -40), bl=('fk', -10, -110, 284), fa=(20, 110, 1.05), ba=(40, 100, 1.05), sl=50)})
+WARD.update({'R0': dict(lean=30, head=10, x=0, h=.58, fl=(12, 0, 0), bl=(-12, 0, 0), fa=(20, 60, 1.1), ba=(60, 80, 1.1), shield=(-50, -8, -12)),
+ 'V0': dict(lean=20, head=20, x=0, h=.9, fl=('fk', 40, -110, -50), bl=('fk', 20, -130, -70), fa=(-20, 20, 1), ba=(-30, 30, 1.1), shield=(20, -5, 6))})
+ANCH.update({'R0': dict(lean=-34, head=24, x=-2, h=.56, fl=('fk', 6, -10, 40), bl=(-6, 0, 0), fa=(-10, 10, 1.2), ba=(0, 14, 1.2), anc=('f', -14, 18, 1), up=1),
+ 'V0': dict(lean=-30, head=10, x=0, h=1.0, fl=('fk', 0, -50, -10), bl=('fk', -30, -90, -40), fa=(100, 104, 1.3), ba=(112, 104, 1.3), anc=('f', 100, 20, 1), up=1)})
+BOUN.update({'R0': dict(lean=-24, head=20, x=0, h=.84, tw=6, fl=(14, 0, 0), bl=(-4, 0, 0), fa=(-120, -160), ba=(-140, -60), sway=10),
+ 'V0': dict(lean=-48, head=40, x=0, h=.98, fl=('fk', -20, -40, 20), bl=('fk', -50, -70, -10), fa=(-120, -160), ba=(-140, -60), sway=16)})
+HEX.update({'R0': dict(lean=58, head=-24, x=0, h=.66, fl=(6, 0, 0), bl=(-14, 0, 0), fa=(-80, -40, 1.1), ba=(196, 206, 1.2), staff=(-80, -6), dim=1, sway=-16),
+ 'V0': dict(lean=-20, head=30, x=0, h=.96, fl=('fk', -20, -130, -80), bl=('fk', -50, -150, -100), fa=(40, 110, 1.1), ba=(20, 90, 1.1), staff=(4, -6), up=1, dim=1, sway=8)})
+# after the blind check: Echo's body is thrown back while the copy lands the second hit, the stamps really stamp, and the dodges that stood about now dodge
+ECHO.update({
+ 't1': dict(lean=-40, head=24, x=-8, h=.95, fl=('fk', 6, -40, 30), bl=('fk', -50, -110, -50), fa=(40, 30, 1.0), ba=(196, 214, 1.1), sway=12),
+ 't2': dict(lean=-66, head=44, x=-8, h=.95, fl=('fk', 34, 10, 80), bl=('fk', -20, -60, 0), fa=(60, 50, 1.0), ba=(214, 230, 1.1), sway=14),
+ 't3': dict(lean=-24, head=24, x=-8, h=.95, fl=('fk', 40, -110, -50), bl=('fk', 10, -130, -70), fa=(120, 150, 1.1), ba=(170, 200, 1.1), sway=10),
+ 't4': dict(ECHO['Aw'], x=-8),
+ 't5': dict(lean=-30, head=22, x=-10, h=.8, fl=('fk', -36, -50, 20), bl=(-10, 0, 0), fa=(30, 20, 1.0), ba=(196, 214, 1.1), sway=14),
+ 't6': dict(lean=-46, head=34, x=-10, h=.6, fl=('fk', -4, -50, 20), bl=(-8, 0, 0), fa=(50, 40, 1.0), ba=(214, 236, 1.2), sway=12)})
+V.SH.update({'t1': ('as', 30), 't2': ('af', 34), 't3': ('Ad', 26), 't4': ('As', 32), 't5': ('ns', 32), 't6': ('os', 32)})
+RUSH.update({
+ 'T1': dict(lean=26, head=-24, x=0, h=1.12, fl=('fk', 16, -96, -10), bl=('fk', -90, -92, 0), fa=(160, 100, 1.1), ba=(200, 150, 1.2), sway=-8),
+ 'T2': dict(lean=26, head=-24, x=0, h=1.12, fl=('fk', -84, -88, 0), bl=('fk', 196, 100, 170), fa=(20, 70, 1.2), ba=(190, 210, 1.2), sway=8),
+ 'H2': dict(lean=30, head=-6, x=4, h=.98, fl=('fk', -100, -84, 0), bl=('fk', 172, 176, 100), fa=(-30, 10, 1.1), ba=(20, 50, 1.1), sway=-12),
+ 'K1': dict(RUSH['K1'], fl=('fk', 44, -124, -70)),
+ 'V0': dict(lean=-62, head=50, x=0, h=.95, fl=('fk', 40, 20, 90), bl=('fk', 10, -70, -10), fa=(130, 160, 1.1), ba=(190, 210, 1.1))})
+ASS.update({'V0': dict(lean=48, head=0, x=0, h=.95, tw=-6, fl=('fk', 10, -130, -80), bl=('fk', 206, 160, 150), fa=(-50, 60, 1), ba=(196, 190, 1.2), blade=(196, 1.6))})
+BOUN.update({'R0': dict(lean=-36, head=34, x=-2, h=.8, fl=('fk', -22, -26, 40), bl=(-4, 0, 0), fa=(-120, -160), ba=(-140, -60), sway=16),
+ 'Ad': dict(BOUN['Ad'], bl=('fk', -70, -140, -90), sway=10)})
+GRAP.update({'R0': dict(lean=64, head=-20, x=0, h=.6, fl=(18, 0, 0), bl=(-24, 0, 0), fa=(-40, 20, 1.2), ba=(-120, -60, 1.1), sl=0),
+ 'V0': dict(lean=-34, head=34, x=0, h=.95, fl=('fk', 20, -50, 0), bl=('fk', -36, -96, 284), fa=(20, 110, 1.05), ba=(40, 100, 1.05), sl=50)})
+WARD.update({'R0': dict(lean=36, head=-6, x=0, h=.58, fl=(14, 0, 0), bl=(-14, 0, 0), fa=(50, 80, 1.3), ba=(70, 90, 1.3), shield=(-50, -4, -14)),
+ 'V0': dict(lean=26, head=6, x=0, h=.95, fl=('fk', 30, -110, -50), bl=('fk', 220, 196, 186), fa=(-10, 20, 1.1), ba=(-20, 30, 1.2), shield=(14, 0, 2))})
+ANCH.update({'R0': dict(lean=-34, head=24, x=-2, h=.6, fl=('fk', 30, -76, 0), bl=(-8, 0, 0), fa=(14, 24, 1.2), ba=(24, 24, 1.2), anc=('f', 24, 18, 1), up=1)})
+HEX.update({'V0': dict(lean=-44, head=40, x=0, h=.96, fl=('fk', 0, -70, -10), bl=('fk', -36, -110, -50), fa=(30, 90, 1.1), ba=(10, 70, 1.1), staff=(-24, -6), up=1, dim=1, sway=20)})
+RUSH.update({'T2': dict(lean=38, head=-34, x=0, h=1.14, tw=5, fl=('fk', -86, -88, 0), bl=('fk', 44, -112, -20), fa=(200, 150, 1.1), ba=(30, 80, 1.2), sway=8)})
+BOUN.update({'R0': dict(lean=-50, head=46, x=-2, h=.7, fl=(22, 0, 0), bl=(-2, 0, 0), fa=(-120, -160), ba=(-140, -60), sway=18)})
+ASS.update({'V0': dict(ASS['V0'], blade=(150, 1.6))})
+# after the second blind check
+RUSH.update({
+ 'K1': dict(lean=6, head=0, x=6, h=1.0, fl=('fk', 14, -112, -70), bl=('fk', 214, 200, 196), fa=(200, 130, 1.1), ba=(176, 100, 1.1), sway=-12),
+ 'T1': dict(lean=4, head=-26, x=0, h=1.14, fl=('fk', -88, -90, 0), bl=('fk', 24, -78, 0), fa=(4, 30, 1.2), ba=(176, 150, 1.2), sway=8),
+ 'T2': dict(lean=-8, head=-20, x=0, h=1.14, fl=('fk', 34, -70, 10), bl=('fk', -92, -90, 0), fa=(40, 70, 1.2), ba=(140, 110, 1.2), sway=-8),
+ 'V0': dict(lean=-104, head=50, x=0, h=.95, fl=('fk', 84, -30, 30), bl=('fk', 60, -50, 10), fa=(20, 80, 1), ba=(40, 100, 1))})
+GRAP.update({'R0': dict(lean=88, head=-40, x=0, h=.62, fl=('fk', -30, -120, -30), bl=('fk', 190, 120, 284), fa=(-60, -20, 1.1), ba=(-90, -30, 1.1), sl=0),
+ 'V0': dict(lean=40, head=-10, x=0, h=.95, fl=('fk', 26, -130, -70), bl=('fk', -4, -150, 284), fa=(-20, 100, 1.05), ba=(-40, 90, 1.05), sl=30)})
+WARD.update({'R0': dict(lean=44, head=-10, x=0, h=.56, fl=(20, 0, 0), bl=(-22, 0, 0), fa=(40, 70, 1.3), ba=(60, 90, 1.3), shield=(-62, -2, 0)),
+ 'ot': dict(lean=-60, head=20, x=-2, h=.9, fl=(16, 0, 0), bl=(-8, 0, 0), fa=(120, 160, 1.5), ba=(140, 176, 1.4), shield=(-136, 0, 2), sway=8)})
+ANCH.update({'R0': dict(lean=60, head=-34, x=4, h=.6, fl=(16, 0, 0), bl=('fk', 200, 190, 184), fa=(10, 6, 1.3), ba=(6, 8, 1.35), anc=('f', -8, 18, 1), up=1, sway=-20)})
+BOUN.update({'R0': dict(BOUN['R0'], fl=(28, 0, 14), sway=22)})
+ECHO.update({'V0': dict(lean=-20, head=20, x=-2, h=.98, tw=6, fl=('fk', -50, -140, -90), bl=('fk', 232, 170, 160), fa=(20, 60, 1.2), ba=(160, 120, 1.2), sway=16),
+ 't3': dict(lean=-24, head=24, x=-8, h=.95, fl=('fk', 10, 4, 80), bl=('fk', -60, -120, -60), fa=(120, 150, 1.1), ba=(170, 200, 1.1), sway=10),
+ 't5': dict(ECHO['t5'], fl=('fk', -24, -26, 40)), 't6': dict(ECHO['t6'], h=.78, fl=('fk', 20, -20, 50))})
+V.SH.update({'t3': ('ls', 28)})
+RUSH.update({'K1': dict(lean=-22, head=14, x=6, h=1.0, fl=('fk', 22, -84, -40), bl=('fk', 226, 214, 208), fa=(60, 100, 1.1), ba=(200, 170, 1.1), sway=-6)})
+# after the third blind check: the stamps are now both boots driven down, then both knees back up
+RUSH.update({
+ 'T1': dict(lean=-26, head=-4, x=0, h=1.1, fl=('fk', -58, -60, 30), bl=('fk', -72, -74, 16), fa=(120, 100, 1.1), ba=(170, 140, 1.2), sway=10),
+ 'T2': dict(lean=24, head=-24, x=0, h=1.1, fl=('fk', 40, -112, -60), bl=('fk', 18, -124, -70), fa=(150, 120, 1.1), ba=(196, 170, 1.2), sway=-8),
+ 'K1': dict(lean=14, head=-8, x=8, h=1.0, fl=('fk', 24, -146, -100), bl=('fk', 222, 172, 160), fa=(206, 150, 1.1), ba=(186, 120, 1.1), sway=-12)})
+GRAP.update({'V0': dict(lean=22, head=-10, x=0, h=.95, fl=('fk', 24, -110, -50), bl=('fk', 208, 160, 284), fa=(10, 70, 1.15), ba=(176, 150, 1.25), sl=20),
+ 'R0': dict(lean=112, head=-54, x=0, h=.82, fl=('fk', -40, -110, -20), bl=('fk', 214, 226, 284), fa=(-30, -6, 1.3), ba=(-60, -20, 1.2), sl=0)})
+ECHO.update({'t3': dict(lean=-52, head=36, x=-8, h=.95, fl=('fk', 10, -84, -20), bl=('fk', -30, -120, -60), fa=(50, 30, 1.1), ba=(20, 10, 1.1), sway=14)})
+RUSH.update({'K1': dict(lean=-34, head=20, x=8, h=1.0, fl=('fk', 6, -122, -70), bl=('fk', 216, 178, 170), fa=(214, 160, 1.1), ba=(196, 130, 1.1), sway=-8)})
+# after the small last check
+RUSH.update({
+ 'T1': dict(lean=-8, head=-14, x=0, h=1.1, fl=('fk', -54, -84, 0), bl=('fk', -108, -92, 0), fa=(54, 80, 1.2), ba=(130, 100, 1.2), sway=10),
+ 'T2': dict(lean=-14, head=0, x=0, h=1.1, fl=('fk', 40, -64, 0), bl=('fk', 4, -96, -10), fa=(20, 60, 1.2), ba=(160, 120, 1.2), sway=-8)})
+GRAP.update({'R0': dict(lean=44, head=-4, x=0, h=.56, fl=(20, 0, 0), bl=(-20, 0, 0), fa=(-10, 70, 1.15), ba=(200, 130, 1.1), sl=20),
+ 'V0': dict(lean=-58, head=48, x=0, h=.95, fl=('fk', 34, -30, 30), bl=('fk', 6, -50, 284), fa=(40, 110, 1.05), ba=(60, 120, 1.05), sl=50)})

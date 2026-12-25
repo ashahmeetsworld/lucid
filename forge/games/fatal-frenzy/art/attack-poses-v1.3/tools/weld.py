@@ -41,8 +41,8 @@ function holdPose(f){if(!TUNE.poses||!S||!SPR[f.kind])return null;const fr=SPR[f
   if(f.kind==='grap'&&fr.xs!=null){const a=poseAge(f,'throw');if(a<11)return'xs';if(a<20&&Math.abs(f.vx)<1)return'xr';}
   if(f.kind==='hex'&&fr.xk!=null&&f.ground){if(poseAge(f,'hexself')<18)return'xs';if((f.spH|0)>8)return'xw';if(f.hexSelf>0&&Math.abs(f.vx)<1)return'xk';}
   return landPose(f);}
-/* each fighter's own dash. Rolls and air dodges keep the old frame */
-function dashPose(f){return TUNE.poses&&f.st==='dash'&&SPR[f.kind]&&SPR[f.kind].fr&&SPR[f.kind].fr.D0!=null?'D0':null;}
+/* each fighter's own dash, roll (R0) and air dodge (V0) */
+function dashPose(f){const n={dash:'D0',roll:'R0',adodge:'V0'}[f.st];return TUNE.poses&&n&&SPR[f.kind]&&SPR[f.kind].fr&&SPR[f.kind].fr[n]!=null?n:null;}
 /* you ran, and the Anchor came with you, on the end of his own chain */
 function hurtPose(f){return TUNE.poses&&S&&f.kind==='anch'&&f.st==='stun'&&SPR.anch.fr.xs!=null&&poseAge(f,'jerk')<26?'xs':null;}
 function poseJoin(k){const P=POSED[k],s=SPR[k];if(!P||!P.img||!s||!s.ok||s.posed)return;const N=s.foot.length,L=Math.max(s.ax,P.ax),U=Math.max(P.foot,...s.foot),R=Math.max(s.fw-s.ax,P.fw-P.ax),D=Math.max(P.fh-P.foot,...s.foot.map(v=>s.fh-v)),fw=L+R,fh=U+D,M=Object.keys(P.fr).length,c=document.createElement('canvas');c.width=fw*(N+M);c.height=fh;const x=c.getContext('2d');
