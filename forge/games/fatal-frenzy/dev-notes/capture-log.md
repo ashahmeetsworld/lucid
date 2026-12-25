@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 25 Dec 2026 | Then vs Now | runes, x-ray, `hit` | Runes came off in December because they hid the skeleton. The way back: they sit behind the body, and always break right before the bones show. Three short films. | design/runes-v1.0/ | new |
 | 25 Dec 2026 | First Look | knocked-out, abyss, comeback | Knocked out of a 4-way, you don't just watch: you steer the psychic abyss under the stage and erupt it under whoever's winning. Screenshot shows the warning column. | toy 0.2.17 (draft) | new |
 | 25 Dec 2026 | It Broke | balance, combos, bots | A 1-frame gap between hits reset the combo counter, so one fighter's mash ran to 84 hits and never broke out. Also: the bots had been rolling every time they tried to block (Shift plus a direction is a roll). | toy/v0.2 0.2.16, BUILD-LOG | new |
 | 2026-12-25 | It Broke | balance, bots | The Hexer won 97% of bot matches: her curse flips left and right, and the bots kept walking themselves into the abyss. Fix: reversed controls only on the ground, shorter, with a breather after | toy 0.2.15, build/BUILD-LOG.md | new |

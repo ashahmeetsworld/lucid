@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """weld.py <live build> <out.html> <version>: pass 2, the end of the valley, on top of any build from v0.52 on."""
 import sys, os, pathlib, re, json, base64
-ROOMS = os.environ.get('ROOMS') == '1'   # the new indoor rooms (rooms53.js) wait until the lag work is done: weld with ROOMS=1 to include them
+ROOMS = os.environ.get('ROOMS') != '0'   # the new indoor rooms (rooms53.js); ROOMS=0 leaves them out
 src, out, ver = sys.argv[1:4]; D = pathlib.Path(__file__).parent; h = pathlib.Path(src).read_text(encoding='utf-8')
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'
 FX = """    saw53(t) { for (let i = 0; i < 11; i++) noiseHit(t + i * .024, 'bandpass', 1500 + i * 60, 2.2, .05 + .035 * Math.sin(i / 10 * 3.14), .03, 'sfx', .12); noiseHit(t, 'bandpass', 620, .9, .05, .28, 'sfx', .15); },
@@ -14,7 +14,7 @@ FX = """    saw53(t) { for (let i = 0; i < 11; i++) noiseHit(t + i * .024, 'band
     slip53(t) { noiseHit(t, 'lowpass', 150, .8, .3, 3.2, 'sfx', .3, .5); noiseHit(t + .1, 'lowpass', 480, .5, .12, 2.4, 'sfx', .25, .6); tone(t + .5, 62, 34, 'sine', .32, .9); for (let i = 0; i < 16; i++) noiseHit(t + .3 + i * rnd(.08, .16), 'bandpass', rnd(260, 900), 1.1, rnd(.05, .13), rnd(.05, .12), 'sfx', .25); },
 """   # sound effects go in the sound block (strip.py knows to take them out again)
 A = {'wall53': 'wall53', 'wall53_glow': 'wall53-glow', 'slip53': 'slip53', 'slip53_glow': 'slip53-glow', 'cart53': 'cart53', 'cart53_glow': 'cart53-glow', 'guards': 'guards', 'valley': 'valley', 'valley2': 'valley2', 'haven53': 'haven53'}
-if ROOMS: A.update({'%s_%s' % (r, h): '%s-%s' % (r, h) for r in ('hall53',) for h in ('day', 'dusk', 'night')})   # the indoor rooms
+if ROOMS: A.update({'%s_%s' % (r, h): '%s-%s' % (r, h) for r in ('hall53', 'store53', 'inn53', 'library53', 'cafe53') for h in ('day', 'dusk', 'night')})   # the indoor rooms
 art = ','.join('%s:"%s"' % (k, base64.b64encode((D / 'art' / (f + '.png')).read_bytes()).decode()) for k, f in A.items())
 m = (D / 'kc1.js').read_text(encoding='utf-8') + ('\n' + (D / 'rooms53.js').read_text(encoding='utf-8') if ROOMS else ''); kit = '' if 'function folkKit(' in h else (D / 'folk-draw.js').read_text(encoding='utf-8')
 m = m.replace('/*ART53*/{}', '{' + art + '}').replace('/*MAP53*/{}', json.dumps({k: json.load(open(D / 'art' / (k + '.json'))) for k in ('wall53', 'slip53', 'cart53')})).replace('/*FOLKKIT*/', kit)

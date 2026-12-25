@@ -4,6 +4,52 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~20:00 AEDT · toy 0.2.37 (toy link only): draft, the ground breaks away
+
+- New draft switch, off by default: at 2, 3 and 4 minutes the floor's edges crack (shown 5 s first) and fall away, down to one island. In bot 1v1s, matches reaching the clock drop from 6 in 10 to 2. Waits on his call.
+
+---
+
+## 25 Dec 2026, ~19:45 AEDT · toy 0.2.36 on Catalyst: effects back as before, and locked
+
+- His call: the effects go back exactly as they were before today. Today's readability layers are off, big moments fire as often as 0.2.11, and a new test fails any build that falls below the 0.2.11 look. Catalyst moves from 0.2.28 (toned down) to 0.2.36.
+- Runes for one fighter per group: his idea to consider; goes to the fighter brief, not the toy.
+
+---
+
+## 25 Dec 2026, ~19:25 AEDT · runes v1.0, one fighter per team (DRAFT, a "consider")
+
+- He's considering bringing runes back for maybe one fighter in each team. Draft: Assassin, Warden and Hexer, with one rule: a rune is something that hasn't gone off yet, and E sets it off. It breaks before the x-ray shows.
+- Files: games/fatal-frenzy/design/runes-v1.0/ (three films and a review page that saves his marks). Not in the toy.
+
+---
+
+## 25 Dec 2026, ~19:35 AEDT · toy 0.2.34 (toy link only): stay visible in danger, bots with a temper
+
+- Your fighter draws on top of the effects when broken or over the abyss. Easy and Normal bots are chasers, baiters or panickers, so a 1v1 has a shape.
+
+---
+
+## 25 Dec 2026, ~19:20 AEDT · toy 0.2.33 (toy link only): readable damage numbers
+
+- Numbers sit above heads, a pile-on grows one number, and the biggest owns the screen. Mashing v Hard unchanged (about 2 in 3). Smoothness fine: drawing, not code, is the cost.
+
+---
+
+## 25 Dec 2026, ~19:05 AEDT · the nine v2.0, one idea for the whole set (DRAFT brief)
+
+- He asked to go back to the briefing level and tie the fighters together the way Scape's sets are. Draft idea: the city holds the abyss down, and each fighter has one way of holding their own thing down. Three teams by three ways makes nine with no doubles.
+- His calls: Anchor gets the leash. The magnet goes to Grappler. The Tear becomes a vortex fighter (draft).
+- Files: games/fatal-frenzy/design/essence-v2.0/. Not in the toy.
+
+---
+
+## 25 Dec 2026, ~19:10 AEDT · toy 0.2.32 (toy link only): a fight vs Easy goes somewhere
+
+- Easy bots now sometimes botch the way home after a knock-off, so a newcomer's hits turn into lives taken (newcomer script wins 4 of 12 on Easy, was 1).
+
+---
+
 ## 25 Dec 2026, ~19:00 AEDT · toy 0.2.31 (toy link only): rocket rider out
 
 - Eight fighters in select; the ninth slot waits for the new Twister. His 18:55 call: all fighters go back to the briefing level (essence thread); the toy keeps to shared work until the brief lands.
@@ -202,3 +248,25 @@ For the A·M·W OS / Zeitgeist Hub:
 - Result: games/fatal-frenzy/qa/feel-test-0.2.11/village-child-v1.0.md. The hits read with no words. Who you are, frenzy being ready and the way into a fight all need reading.
 - DRAFT for him: bar and glow always match; full frenzy sets the fighter alight; the first fight is the lesson.
 - No game code changed, nothing shipped. Studio Book: the profile and how to run it are written into FEEL-TEST.md.
+
+---
+
+## 25 Dec 2026 · learning from Scape, the OS and the playlists
+- His ask: learn everything from Scape, the A·M·W OS and the two game design playlists, keep it in the store, and give him the report in full.
+- Done: studio/COHESIVE-SET.md, studio/PLAYLIST-STUDY.md, and the report for him: https://claude.ai/artifact/CLP4eKcv7bNKviC97jztcd
+- Not read: the Scape and A·M·W OS chats themselves (they can't be opened from this project; their written records were read instead) and 3 of 94 videos.
+- No game code changed, nothing shipped. The discussion points wait on him.
+- Studio Book: COHESIVE-SET.md v1.0, PLAYLIST-STUDY.md v1.0, pointer in TRANSFER.md.
+
+For the A·M·W OS / Zeitgeist Hub:
+- The playlist study is done for every Lucid game, so Scape's scheduled one doesn't need to run again. Source: forge/studio/PLAYLIST-STUDY.md.
+- Open: nothing about meme commerce is written in forge. If it was worked out in the OS chat, that chat should write the lesson into forge/studio.
+
+---
+
+## 25 Dec 2026 · learning report done again in full (v2.0)
+- His ask: the lessons from the videos, the A·M·W OS and Scape, all at once and with the detail, to read and then discuss.
+- Done: https://claude.ai/artifact/6PMnRJYJSNLaMMGpPHJxuJ (replaces v1.0). It uses SET-FROM-THE-CHAT.md, WORLD-AND-CAST-FROM-THE-OS.md and MEME-COMMERCE.md, which those projects wrote from their own chats.
+- DRAFT for him: one line per fighter, a gift and too much of it; a rising abyss; moves in layers and a replay of the loss; one fighter all the way, then equal rounds for the rest.
+- No game code changed, nothing shipped. Waiting on his reactions.
+- Studio Book: PLAYLIST-STUDY.md v1.1.

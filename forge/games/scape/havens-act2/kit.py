@@ -23,7 +23,7 @@ class Spr:
     def poly(s, pts, c, e=0):
         im = Image.new('1', (s.w, s.h)); from PIL import ImageDraw; ImageDraw.Draw(im).polygon([tuple(p) for p in pts], fill=1); m = np.array(im); s.c[m] = C(c); s.a |= m; s.e[m] = e; return m
     def ell(s, cx, cy, rx, ry, c, e=0):
-        Y, X = np.ogrid[:s.h, :s.w]; m = ((X - cx) / max(.5, rx)) ** 2 + ((Y - cy) / max(.5, ry)) ** 2 <= 1; s.c[m] = C(c); s.a |= m; s.e[m] = e; return m
+        Y, X = np.ogrid[:s.h, :s.w]; m = ((X - cx) / max(.5, rx)) ** 2 + ((Y - cy) / max(.5, ry)) ** 2 <= (1 if min(rx, ry) > 5 else 1.16); s.c[m] = C(c); s.a |= m; s.e[m] = e; return m
     def line(s, x0, y0, x1, y1, c, e=0, w=1):
         n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
         for i in range(n + 1): s.r(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), w, w, c, e)
@@ -60,7 +60,7 @@ class Thing:
     def __init__(s, spr, x, y, roof=0, lift=0, solid=None, name='', key=None, mirror=1.0, tag=None, shadow=0): s.spr, s.x, s.y, s.roof, s.lift, s.solid, s.name, s.key, s.mirror, s.tag, s.shadow = spr, int(x), int(y), roof, lift, solid, name, key if key is not None else y, mirror, tag, shadow
 
 class Place:
-    def __init__(s, w, h, ambient, seed=1): s.w, s.h = w, h; s.g = Spr(w, h); s.things = []; s.lights = []; s.amb = np.array(ambient, np.float32); s.wet = np.zeros((h, w), np.float32); s.walk = np.zeros((h, w), bool); s.rng = random.Random(seed); s.meta = {}; s.sky = np.ones((h, w), np.float32)
+    def __init__(s, w, h, ambient, seed=1): s.w, s.h = w, h; s.g = Spr(w, h); s.things = []; s.lights = []; s.amb = np.array(ambient, np.float32); s.wet = np.zeros((h, w), np.float32); s.walk = np.zeros((h, w), bool); s.rng = random.Random(seed); s.meta = {}; s.sky = np.ones((h, w), np.float32); s.steps = 14; s.sun = np.float32(1)
     def add(s, spr, x, y, **k):
         t = Thing(spr, x, y, **k); s.things.append(t)
         if t.solid: a, b, c, d = t.solid; s.block(t.x + a, t.y + b, t.x + c, t.y + d)
@@ -68,6 +68,18 @@ class Place:
     def block(s, x0, y0, x1, y1): s.walk[max(0, int(y0)):max(0, int(y1)), max(0, int(x0)):max(0, int(x1))] = False
     def open(s, x0, y0, x1, y1): s.walk[max(0, int(y0)):max(0, int(y1)), max(0, int(x0)):max(0, int(x1))] = True
     def light(s, x, y, z, r, c, k=1.0, ground=1.0): s.lights.append((x, y, z, r, np.array(C(c), np.float32) / 255 * k, ground))
+    # ---- the sun
+    def sunfall(s, dx=.5, dy=.2, c=(.60, .58, .80)):
+        """by day everything that stands throws one shadow, all the same way: down and to the right"""
+        m = np.zeros((s.h, s.w), bool)
+        for t in s.things:
+            if not t.mirror: continue
+            sp = t.spr; h, w = sp.h, sp.w
+            for j in range(h):
+                z, y = (h - t.roof + t.lift, t.y - t.roof + j) if j < t.roof else (h - 1 - j + t.lift, t.y)
+                yy = int(y + z * dy); xx = int(t.x + z * dx); a, b = max(0, xx), min(s.w, xx + w)
+                if 0 <= yy < s.h and b > a: m[yy, a:b] |= sp.a[j, a - xx:b - xx]
+        m[1:] |= m[:-1]; s.shadow = m; s.sun = np.where(m[..., None], np.array(c, np.float32), 1.)
     # ---- light
     def _lamps(s, X, Y, Z, box, up):
         """X Y Z = where every pixel really is. up = 1 for flat ground and roofs"""
@@ -84,8 +96,10 @@ class Place:
         for t in s.things:
             if t.spr.w > 60 and t.mirror and t.y < H: n = min(H, t.y + 260) - max(0, t.y); a, b = max(0, t.x), min(W, t.x + t.spr.w); y0 = max(0, t.y); f[y0:y0 + n, a:b] = np.minimum(f[y0:y0 + n, a:b], np.arange(n)[:, None])
         return f
-    def shade(s, rgb, em, L, amb):
-        a = rgb.astype(np.float32) / 255; L = np.floor(L * 14 + .5) / 14                       # stepped light: it falls in bands, like the rest of the game
+    def shade(s, rgb, em, L, amb, dither=False):
+        a = rgb.astype(np.float32) / 255; q = .5
+        if dither: B = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + .03; h, w = L.shape[:2]; q = np.tile(np.repeat(np.repeat(B, 1, 0), 2, 1), (h // 4 + 1, w // 8 + 1))[:h, :w, None]          # on the ground the bands break into pixels
+        L = np.floor(L * s.steps + q) / s.steps                       # stepped light: it falls in bands, like the rest of the game
         v = a * (amb + L) + L * .035; e = (em.astype(np.float32) / 255)[..., None]; v = v * (1 - e) + a * e
         over = np.clip(v - 1, 0, 1); v = v + over.sum(-1, keepdims=True) * .18; return np.clip(v, 0, 1)
     def bake(s, amb_ground=None, haze=None):
@@ -110,14 +124,14 @@ class Place:
                     if xb <= xa: break
                     m = sp.a[j, xa - t.x:xb - t.x]; row = v[j, xa - t.x:xb - t.x]; k = (1 - .55 * z / max(60, fh)) * t.mirror; refl[yy, xa:xb][m] = row[m] * k; has[yy, xa:xb][m] = 1
         L = s._lamps(np.broadcast_to(xs, (H, W)), np.broadcast_to(ys, (H, W)), np.zeros((H, W), np.float32), (0, 0, W, H), True); s.L = L
-        g = s.shade(s.g.c, s.g.e, L, s.amb[None, None, :] * s.sky[..., None])
+        g = s.shade(s.g.c, s.g.e, L, s.amb[None, None, :] * s.sky[..., None] * s.sun, s.steps < 20)
         if s.wet.any():
             r = np.random.RandomState(5); jit = np.round((noise(H, W, 7, 9) - .5) * 5).astype(int); X = np.clip(np.arange(W)[None, :] + jit, 0, W - 1); R = refl[np.arange(H)[:, None], X]
             R = (R + np.roll(R, 1, 0) + np.roll(R, 2, 0) + np.roll(R, 3, 0)) / 4                 # smeared downwards, as wet stone does
             soft = R                                                                            # the further down the street, the less of a mirror: lights only, no lettering
             for sh in (4, 9): soft = (np.roll(soft, sh, 1) + np.roll(soft, -sh, 1) + soft) / 3; soft = (np.roll(soft, sh // 2, 0) + np.roll(soft, -(sh // 2), 0) + soft) / 3
             far = np.clip((s.far(H, W) - 26) / 30, 0, 1)[..., None]; R = R * (1 - far) + soft * far * 1.1; q = np.random.RandomState(4); cl = q.rand(H // 2 + 1, W // 5 + 9); yy = np.arange(H) // 2; off = q.randint(0, 5, H // 2 + 1)[yy]; cx = (np.arange(W)[None, :] + off[:, None]) // 5      # broken into short flat strokes, never a soft smear
-            br = cl[yy[:, None], cx]; st = R[(yy * 2)[:, None], np.clip(cx * 5 - off[:, None] + 2, 0, W - 1)]; st = np.round(st * 12) / 12 * np.where(br > .72, 1.25, np.where(br > .34, .85, .5))[..., None]; R = R * (1 - far) + st * far
+            br = cl[yy[:, None], cx]; st = R[(yy * 2)[:, None], np.clip(cx * 5 - off[:, None] + 2, 0, W - 1)]; st = np.clip(st - .13, 0, 1) * 1.05; st = np.round(st * 12) / 12 * np.where(br > .72, 1.3, np.where(br > .4, .75, .18))[..., None]; R = np.round(R * 11) / 11 * np.where(cl[yy[:, None], cx] > .3, .86, .42)[..., None] * (1 - far) + st * far
             w = s.wet[..., None]; s.refl = R; g = np.clip(g * (1 - .3 * w) + R * w, 0, 1)
         s.gv = g; return s
     # ---- out
@@ -133,7 +147,7 @@ class Place:
         A = np.zeros((y + rh + 1, AW, 4), np.uint8)
         for t in rows: x, y = t.at; A[y:y + t.spr.h, x:x + t.spr.w, :3] = im8(t.v); A[y:y + t.spr.h, x:x + t.spr.w, 3] = t.spr.a * 255
         Image.fromarray(A, 'RGBA').save(path + '-things.png')
-        lm = np.clip((s.amb[None, None, :] * s.sky[..., None] + s.L), 0, 2) / 2; lm = lm[4::8, 4::8]; Image.fromarray(im8(lm)).save(path + '-light.png')
+        lm = np.clip((s.amb[None, None, :] * s.sky[..., None] * s.sun + s.L), 0, 2) / 2; lm = lm[4::8, 4::8]; Image.fromarray(im8(lm)).save(path + '-light.png')
         W4, H4 = s.w // 4, s.h // 4; wk = s.walk[:H4 * 4, :W4 * 4].reshape(H4, 4, W4, 4).min((1, 3)); Image.fromarray((wk * 255).astype(np.uint8)).convert('1').save(path + '-walk.png')
         meta = dict(w=s.w, h=s.h, things=[[t.at[0], t.at[1], t.spr.w, t.spr.h, t.x, t.y - t.spr.h + 0 - t.lift, t.key] + ([t.tag] if t.tag else []) for t in sorted(s.things, key=lambda t: (t.key, t.y))], **s.meta); json.dump(meta, open(path + '.json', 'w'), separators=(',', ':')); return meta
     def picture(s, box=None):

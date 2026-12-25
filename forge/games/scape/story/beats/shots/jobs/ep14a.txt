@@ -1,0 +1,7 @@
+#### w
+await S.jumpT('Ep 14 · Out of the mine'); await wait(2500); L(await st()); await shot('shelf');
+const go=async(x,y,o={})=>L(x,y,await walk(3072+x,1536+y,Object.assign({r:8,max:20000},o)),await st());
+await go(338,250); await go(500,280,{until:'!!cut',onConvo:'stop'}); await go(660,265,{until:'!!cut',onConvo:'stop'}); for(let i=0;i<40&&await E('!!cut||X39.busy');i++){ await wait(500); } L(await st()); await shot('seen');
+for(const [x,y] of [[600,290],[600,460],[700,460],[800,424],[880,400],[960,380],[1040,352],[1110,366],[1180,404],[1290,404],[1356,356],[1376,280],[1396,200]]) await go(x,y);
+await shot('gate'); S.err();
+await p.evaluate(() => { for (const s of document.querySelectorAll('style')) if (s.textContent.includes('opacity:0!important')) s.disabled = true; for (const e of document.querySelectorAll('body>*')) if (/Pick a slot|New game/.test(e.textContent) && e.tagName !== 'SCRIPT' && !e.querySelector('#clockbox')) e.style.display = 'none'; }); await wait(1200); await shot('hud'); return errs;
