@@ -34,6 +34,8 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Two lanes shipping at once overwrote a feature: fetch and re-read the newest version in the same command that ships, while holding the ship lock.
 - Feel-test fixes that worked first: give every poke an answer (goats, candles); fill a long empty walk with small life (wildlife, cloud shadow); every goal line says a direction; a faded goal hint returns when the player stops or wanders.
 
+- Testers learn from his notes: each note he finds that our tests missed gets the missing check added (FEEL-TEST.md, calibration). Two misses on 25 Dec: a path-following bot slides round walls (add a human-style walker), and jump starts skip the walk between beats (play each hand-over from the beat before, every key).
+
 ## Proven practices
 - A readiness pack read first by every run; a calibration log that changes the next brief DURING the run; a resume record.
 - Small rounds, each shipped to Catalyst (forge/platform/ship.py) with its honest score and one short report: version, score, lesson, the thing attached.
@@ -45,6 +47,7 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Real sound by ear (real recordings + the ear harness), never code-made.
 - Measure the vision's feelings with numbers in a cheap run (Fatal Frenzy, 13 Dec). For a social game: third-party interrupts, lead changes, last-second saves per match. Why: they showed the party chaos already worked, which a plain win/loss matrix hides.
 - Hide every word and play the first minute before testing anything else (Scape, 25 Dec). Why: Scape's opening room looked finished, but without its text nothing showed how to move or where the way out was; after 20-odd rounds only this test caught it.
+- Whenever the game is waiting for a key, test that something on screen says so (Scape, 25 Dec). Why: speech boxes closed when the player stood too far from the speaker, but the talk kept running, so he looked frozen. Check it as one rule in every scene (waiting = words + key sign visible), arriving on foot the way a player does.
 
 ## Pitfalls
 - Never ration a signature he loves on counts alone (Fatal Frenzy, 24 Dec). Self-play showed the x-ray on 40-70% of hits; the proposal to make it rarer was rejected: "i honestly love the xray as it is ... i dont think its that intrusive" (18 Dec). Why: frequency numbers can't measure the feel he's after; signatures he has praised are locks, and readability work targets the clutter around them (stacked numbers, overlapping banners), not their rate.
