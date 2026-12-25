@@ -935,6 +935,13 @@
           "size": 46130784,
           "sha256": "8816d5ef02c3dc7074ef104c4604439407e9721915123a7ed8e4d2be87ecbd26",
           "notes": "Act 1 demo v0.99.49: quail, rabbits and butterflies get up past the first haven too; the green strip on the empty beach is gone"
+        },
+        {
+          "version": "0.99.50",
+          "path": "forge/platform/builds/scape/0.99.50/index.html",
+          "size": 46159733,
+          "sha256": "36f72b3e7e690115b0ac3277bac767b60e71eb39653c69ee44571aa27f443d8c",
+          "notes": "Act 1 demo v0.99.50: the crossing's own ship waits at the city pier with everyone beside it, the corner shop rebuilt, Continue lights up for a save in any slot"
         }
       ],
       "release": "upcoming",
