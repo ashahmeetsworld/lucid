@@ -4,12 +4,12 @@
 
 // ---- 1. the glint. Whatever the plot is waiting on catches the light (star85, from ks6). Two sources: the things he can press Enter on that only exist for the story
 // (their own "when" says so, so a moved spot is followed by itself), and the people and places in at88(). Never drawn while his own Enter sign is up, in a scene or a fight.
-const PLOT88 = new Set(['to give the jam', 'to pick up the feed', 'to take one thing', 'to look in the shed', 'to go to him', 'to grab the dog', 'to scoop it up', 'to let it go', 'to sit till dark', 'to take it', 'to lift it', 'to grab her', 'to stand on it', 'to call it', 'to push', 'to turn it round',
+const PLOT88 = new Set(['to eat', 'to give the jam', 'to pick up the feed', 'to take one thing', 'to look in the shed', 'to go to him', 'to grab the dog', 'to scoop it up', 'to let it go', 'to sit till dark', 'to take it', 'to lift it', 'to grab her', 'to stand on it', 'to call it', 'to push', 'to turn it round',
   'to take a door', 'to jam it in', 'to read it', 'to light it', 'to pull it out', 'to fetch her', 'to go down', 'to wait with him', 'to take his sleeve', 'to pull', 'to look at the nails', 'to empty it', 'to sit with him', "to see what he's looking at", 'to have a go', 'to go over', 'to turn your lamp down',
   'to pull the ivy off', 'to buy three buns', 'to give her yours', 'to try it', 'to go through', 'to stand in the gap', 'to pass it on', 'to hold the paper out', 'to sit with them', 'to go aboard', 'to hold the lamp out', 'to pick it up', 'to stand with her', 'to look back']);
 const v88 = q => typeof q === 'function' ? q() : q;
 // labels the story shares with things that are only there to look at: these need a second yes
-const SURE88 = {'to read it': q => q.x === NOTE38[0] && s8() === 3, 'to go down': () => scene !== 'wild' || s13() >= 2 && !r5().done13 || has7() && s19_() === 2, 'to sit with him': () => scene === 'cottage', 'to call it': () => ep7s() === 1, 'to try it': () => scene !== 'cellar7' || s19_() === 3, 'to look back': () => !rr8().done21};
+const SURE88 = {'to eat': () => scene === 'house', 'to read it': q => q.x === NOTE38[0] && s8() === 3, 'to go down': () => scene !== 'wild' || s13() >= 2 && !r5().done13 || has7() && s19_() === 2, 'to sit with him': () => scene === 'cottage', 'to call it': () => ep7s() === 1, 'to try it': () => scene !== 'cellar7' || s19_() === 3, 'to look back': () => !rr8().done21};
 const ALSO88 = {'to rest': () => scene === 'house' && !!story.sawEmpty && !story.called, 'to lie down': () => scene === 'cottage' && ep14On(), 'to knock': q => ep6On() && X38.ph === 'B' || q.pri39 && s12() === 1, 'to go in': q => q.x === 1074, 'to go': () => ep17On() && s17_() === 3, 'to look out': q => q.pri39 && ep17On() && n17() >= 3 && s17_() < 3,
   'to sleep': q => q.pri39 && ep11On(), 'to sit': q => q.x === 706, 'to sit a while': () => act38() && (ep7On() && ep7s() === 4 || ep6On() && !!r3().shoot),
   'to look': q => q.x === LOAF37[0] && q.y === LOAF37[1] + 4 && !e37().done5 || q.x === BED38[0] && ep6On() || q.x === DOOR18[0] && ep18On() && s18_() === 3 || ep16On() && s16() === 2 && scene === 'wild' && q.x > 3900 && q.x < 4450 && q.y > 1300 && q.y < 1600 || q.pri39 && ep17On() && scene === 'wild' && !(rr7().p17 || {})[PAN17.findIndex(p => p[0] === q.x)] && PAN17.some(p => p[0] === q.x)};
@@ -44,6 +44,7 @@ function at88() { const S = story, s = S.s17 ? S17() : null, P = []; if (!s) ret
   if (scene === 'wild' && ep12On() && !at40() && (s12() === 0 || s12() === 1 && X40.tail.length)) return [[770, 276]];
   if (scene === 'wild' && has7() && ep18On()) return s18_() < 1 ? [[4410, 664]] : s18_() === 4 ? [[3999, 1076]] : P;
   if (scene === 'wild' && has7() && !!rr7().done18 && !rr7().done19 && s19_() === 0 && Xt7.pin.witch) return [over88(Xt7.pin.witch)];
+  if (scene === 'hollow7' && has7() && rr7().done19 && !has8()) return [[738, 184]];   // the road on to the sea
   if (scene === 'hollow7' && s19_() >= 7 && !rr7().done19) return rr7().sat19 ? [[700, 168]] : P;
   if (scene === 'road7') return NICH7.filter((q, i) => i > 0 && !(rr7().nl || {})[i]).map(([x, y]) => [x, y - 6]);
   if (scene === 'hollow7' && s19_() < 7 && F6.maker7.x > 0) return [over88(F6.maker7)];
@@ -54,10 +55,13 @@ function find88() { const P = []; for (const q of INTERACT[scene] || []) { if (q
   try { P.push(...at88()); } catch (e) { if (!GL88.warned) { GL88.warned = 1; console.warn('glint', e.message); } } return P; }
 const busy88 = () => TITLE || cut || convo || talk.on || pending || CARRY.on || X39.busy || cardDim > .01 || blackout > .01 || FIGHTSC.has(scene) || !!PK22.cur || CHASE88.on;
 // by day the ranch glint gets lost on bright grass, so out here it stays lit longer and carries a thin dark edge
-function star88(x, y, ph) { const u = ((anim + ph) % 2.1) / 1.5; if (u > 1) return; const s = Math.sin(u * Math.PI), r = Math.round(1 + s * 5), day = hour > 6 && hour < 18.5; x = Math.round(x); y = Math.round(y); glow(x, y, 14, 'rgba(255,232,160,A)', .5 * s);
+const GLOW88 = (() => { const c = document.createElement('canvas'); c.width = c.height = 28; const q = c.getContext('2d'), r = q.createRadialGradient(14, 14, 0, 14, 14, 14); r.addColorStop(0, 'rgba(255,232,160,1)'); r.addColorStop(1, 'rgba(255,232,160,0)'); q.fillStyle = r; q.fillRect(0, 0, 28, 28); return c; })();   // painted once: a gradient per glint per frame cost time at the camp
+function star88(x, y, ph) { const u = ((anim + ph) % 2.1) / 1.5; if (u > 1) return; const s = Math.sin(u * Math.PI), r = Math.round(1 + s * 5), day = hour > 6 && hour < 18.5; x = Math.round(x); y = Math.round(y); if (GLOW88) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = .5 * s; g.drawImage(GLOW88, x - 14, y - 14); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
   if (day) { g.globalAlpha = .42 * s; g.fillStyle = '#3a2a14'; g.fillRect(x - r - 1, y - 1, r * 2 + 3, 3); g.fillRect(x - 1, y - r - 1, 3, r * 2 + 3); g.fillRect(x - 2, y - 2, 5, 5); } g.globalAlpha = Math.min(1, s * 1.6); g.fillStyle = '#fff0b8'; g.fillRect(x - r, y, r * 2 + 1, 1); g.fillRect(x, y - r, 1, r * 2 + 1); g.fillStyle = '#ffffff'; g.fillRect(x - 1, y - 1, 3, 3); g.globalAlpha = 1; }
-{ const b0 = bubble; bubble = function (d, cx, cy) { b0(CHASE88.on ? null : d, cx, cy); if (busy88()) return; if (anim < GL88.t - 1 || anim > GL88.t) { GL88.P = find88(); GL88.t = anim + .25; } if (d && d.label) return;
-    g.setTransform(1, 0, 0, 1, -cx, -cy); GL88.P.forEach(([x, y], i) => { if (x > cx - 8 && x < cx + W + 8 && y > cy - 8 && y < cy + H + 8) star88(x, y, i * .75); }); g.setTransform(1, 0, 0, 1, 0, 0); }; }
+// his Enter sign only quiets the glint it stands on: with friends about there is nearly always somebody to talk to
+function stars88() { const [cx, cy] = GL88.cam, n = GL88.near; g.setTransform(1, 0, 0, 1, -cx, -cy); GL88.P.forEach(([x, y], i) => { if (x > cx - 8 && x < cx + W + 8 && y > cy - 8 && y < cy + H + 8 && !(n && Math.abs(x - n[0]) < 34 && y < n[1] + 20 && y > n[1] - 80)) star88(x, y, i * .75); }); g.setTransform(1, 0, 0, 1, 0, 0); }
+{ const d0 = draw; draw = function (...a) { GL88.late = false; const r = d0(...a); if (GL88.late) stars88(); return r; }; }   // the lamp-lighting nights put their dark on last, so there the glint goes over it
+{ const b0 = bubble; bubble = function (d, cx, cy) { b0(CHASE88.on ? null : d, cx, cy); if (busy88()) return; if (anim < GL88.t - 1 || anim > GL88.t) { GL88.P = find88(); GL88.t = anim + .25; } const n = d && d.label ? [v88(d.x), v88(d.y)] : null; GL88.near = n; GL88.cam = [cx, cy]; GL88.late = scene === 'wild' && has6() && (ep14On() || ep15On()); if (!GL88.late) stars88(); }; }
 
 // ---- 2a. the rooster: he goes for the boy, the boy runs, and the keycap shows what running is. Then the keys are the player's.
 const CHASE88 = {on: false, st: '', ran: 0, pk: 0, cool: 0, back: 0, tag: ''};

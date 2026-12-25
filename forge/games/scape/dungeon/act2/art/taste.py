@@ -50,7 +50,7 @@ def flicker(f):                                                         # a stra
     for x, k in ((10, 0), (15, 1), (24, 0), (29, 1)): s.rect(x + (2 if t and x > 20 else 0), 21, 3, 9 + (k == 0), IN2 if k else INK)
     s.curve([(28, 9 + d), (27, 3 + d), (31, 7 + d)], IN2, 2); s.curve([(36, 8 + d), (39, 2 + d), (40, 9 + d)], IN2, 2)
     s.curve([(9, 17), (4, 13), (3, 6), (6, 3 - t)], IN2, 2); s.outline(INK)
-    A, AD = (PK, '#6a2348'); C, CD = (CY, '#24485e'); o = on
+    A, AD = (PK, '#8a3464'); C, CD = (CY, '#2f6a84'); o = on
     tube(s, [(9, 16), (15, 12 + t), (25, 12 + t * 2), (28, 15)], o, A, AD); tube(s, [(9, 16), (4, 12), (4, 6), (7, 3)], o, A, AD); tube(s, [(11, 22), (11, 30)], o, A, AD); tube(s, [(25 + 2 * t, 22), (25 + 2 * t, 30)], o, A, AD); tube(s, [(12, 23), (20, 24), (26, 22)], o, A, AD)
     tube(s, [(27, 10 + d), (28, 4 + d), (31, 8 + d), (36, 8 + d), (39, 3 + d), (40, 10 + d), (39, 17 + d), (33, 19 + d), (28, 17 + d), (27, 10 + d)], o, C, CD)
     s.rect(31, 11 + d, 3, 2, GO if o else GOD); s.rect(36, 11 + d, 3, 2, GO if o else GOD)
