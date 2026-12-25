@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.40';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.41';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -62,6 +62,9 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_knee:{cls:'special',sp:1,su:4,ac:12,re:10,dmg:8,kb:8,stun:20,hs:5,bx:-30,reach:70,top:-130,h:110,kx:0.2,ky:1.1,rise:22,loop:1},
   r_slide:{cls:'special',sp:1,su:5,ac:14,re:14,dmg:7,kb:7,stun:18,hs:4,bx:null,reach:62,top:-30,h:30,kx:0.3,ky:1.05,slide:15},
   r_launch:{cls:'heavy',su:8,ac:4,re:16,dmg:9,kb:10,stun:28,hs:6,bx:-24,reach:96,top:-160,h:120,kx:0.2,ky:1.2,jc:1},
+  /* v0.2.41 the magnet as one of Grappler's moves (his 25 Dec 18:55): anyone he has thrown stays charged for 2 s; his Q then flings them into the nearest rival, or calls them back to him in a 1v1 */
+  g_magnet:{cls:'special',su:6,ac:0,re:16,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,magnet:1},
+  g_maghit:{cls:'special',su:0,ac:0,re:0,dmg:9,kb:10,stun:26,hs:7,reach:0,top:0,h:0,kx:0.9,ky:0.55},
   g_cgrab:{cls:'grab',sp:1,su:8,ac:4,re:26,dmg:16.5,kb:10,stun:24,hs:8,bx:null,reach:74,top:-92,h:70,kx:0.9,ky:0.6},
   g_rgrab:{cls:'grab',sp:1,su:6,ac:12,re:22,dmg:13.2,kb:10,stun:22,hs:7,bx:null,reach:52,top:-92,h:70,kx:0.9,ky:0.6,rush:12},
   g_leap:{cls:'special',sp:1,su:6,ac:10,re:16,dmg:11,kb:9,stun:22,hs:6,around:1,reach:70,top:-120,h:120,kx:0.5,ky:1,rise:23},
@@ -104,6 +107,13 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_hsplit:{cls:'heavy',su:7,ac:8,re:16,dmg:4,kb:8,stun:16,hs:3,around:1,reach:90,top:-32,h:32,kx:0.8,ky:0.6,multi:4,mlast:1,fr:'blink',wf:'wind'},
   r_c4:{cls:'light',su:4,ac:5,re:14,dmg:5,kb:7,stun:22,hs:4,bx:-20,reach:76,top:-170,h:110,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'jump'},
   n_anchor:{cls:'special',sp:1,su:12,ac:0,re:20,dmg:9,kb:7,stun:22,hs:6,reach:0,top:0,h:0,kx:0.8,ky:0.4,pull:1,shot:{vx:11,w:40,h:30,life:62,y:-50}},
+  /* v0.2.41 Anchor's leash (his pick, 25 Dec 18:56): Space hooks you and the chain stays on; Space again yanks you in, E swings you into the others, Q drags you over the edge */
+  n_hook:{cls:'light',su:7,ac:0,re:14,dmg:3,kb:0,stun:24,hs:4,reach:0,top:0,h:0,kx:0,ky:0,hook:1,shot:{vx:15,w:36,h:28,life:24,y:-60}},
+  n_yank:{cls:'light',su:4,ac:0,re:12,dmg:4,kb:0,stun:28,hs:5,reach:0,top:0,h:0,kx:0,ky:0,yank:1},
+  n_whirl:{cls:'heavy',su:6,ac:28,re:16,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,whirl:28},
+  n_whirlhit:{cls:'heavy',su:0,ac:0,re:0,dmg:9,kb:9,stun:24,hs:6,reach:0,top:0,h:0,kx:0.9,ky:0.6},
+  n_whirlend:{cls:'heavy',su:0,ac:0,re:0,dmg:8,kb:11,stun:26,hs:7,reach:0,top:0,h:0,kx:1,ky:0.5},
+  n_drag:{cls:'special',su:8,ac:0,re:18,dmg:6,kb:14,stun:34,hs:7,reach:0,top:0,h:0,kx:1.35,ky:0.12,drag:1},
   n_reel:{cls:'special',sp:1,su:10,ac:5,re:20,dmg:6,kb:9,stun:22,hs:5,bx:null,reach:210,top:-80,h:40,kx:0.8,ky:0.35,pull:1},
   n_swing:{cls:'special',sp:1,su:5,ac:10,re:16,dmg:7,kb:7,stun:18,hs:5,around:1,reach:90,top:-130,h:120,kx:0.5,ky:1,rise:23},
   n_plant:{cls:'special',sp:1,su:10,ac:0,re:14,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,zone:'pull'},
@@ -228,17 +238,30 @@ const COMBO_BREAK=16;
 const LIVES=3, BROKEN_GRACE=90, MATCH_F=300*60, RESPAWN_F=120, SHIELD_F=90, BROKEN_BACK=45;
 const CHARGE_FIRST=30*60, CHARGE_EVERY=40*60, CHARGE_GAIN=35;
 const MAIN={x0:-800,x1:800,depth:160};
-const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-360}];
+const PLATS_BASE=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-360,t:1}];
+/* v0.2.41 his 25 Dec 21:50 call: "A RISING FLOOR AND A TALL ARENA OF PLATFORMS!" The arena climbs to five tiers, and the abyss rises in three stages. Each stage glows 5 s ahead with a banner; the ground goes first, then the low platforms, so a long fight climbs and comes to a head. RULES.rise, a DRAFT, off until he agrees the arena logic (his 26 Dec 01:40: not discussed yet). It replaces the 0.2.37 draft where the ground broke away from the sides. */
+const PLATS_TALL=PLATS_BASE.concat([{x0:-560,x1:-300,y:-540},{x0:300,x1:560,y:-540},{x0:-130,x1:130,y:-720,t:1},{x0:-460,x1:-200,y:-900},{x0:200,x1:460,y:-900}]);
+const PLATS=PLATS_BASE.slice();
+const RISE=[{at:75*60,y:300},{at:140*60,y:-250},{at:200*60,y:-430}],RISE_WARN=300,RISE_V=1.2;
+function riseOn(S){return !!(RULES.rise&&S&&S.opts&&!S.opts.tutorial&&!S.opts.training);}
+function riseTo(S){let y=BLAST_DOWN;if(riseOn(S))for(const z of RISE)if(S.elapsed>=z.at)y=z.y;return y;}
+function riseNext(S){if(!riseOn(S))return null;for(const z of RISE)if(S.elapsed<z.at)return S.elapsed>=z.at-RISE_WARN?z:null;return null;}
+const abOf=S=>(S&&S.ab!=null)?S.ab:BLAST_DOWN;
+function floorGone(S){return abOf(S)<20;}
+function platLive(S,p){return p.y<abOf(S)-12;}
+function platBelow(S,x,y){return PLATS.some(p=>platLive(S,p)&&p.y>=y-2&&x>p.x0-6&&x<p.x1+6);}
+function homePlat(S,f){let h=null,bs=1e9;for(const p of PLATS){if(!platLive(S,p))continue;const sc=Math.abs((p.x0+p.x1)/2-f.x)+Math.abs(p.y-f.y)*0.8+(p.y<f.y-300?400:0);if(sc<bs){bs=sc;h=p;}}return h;}
+function setPlats(S){const k=riseOn(S)?1:0;if(PLATS._k===k)return;PLATS.length=0;for(const p of(k?PLATS_TALL:PLATS_BASE))PLATS.push(p);PLATS._k=k;}
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* DRAFT v0.2.37 the ground breaks away in three stages (RULES.shrink, off until he agrees): so a long fight has to come to a head. Each stage is shown first: the cracks over the doomed edge glow for 5 seconds, then it falls into the abyss. Platforms stay. Half-widths: 800 > 560 > 360 > one 200 island. */
 const SHRINK=[{at:120*60,w:560},{at:180*60,w:360},{at:240*60,w:200}],SHRINK_WARN=300;
-function mainW(S){let w=800;if(RULES.shrink&&!S.opts.tutorial&&!S.opts.training)for(const z of SHRINK)if(S.elapsed>=z.at)w=z.w;return w;}
-function shrinkNext(S){if(!RULES.shrink||S.opts.tutorial||S.opts.training)return null;for(const z of SHRINK)if(S.elapsed<z.at)return S.elapsed>=z.at-SHRINK_WARN?z:null;return null;}
+function mainW(S){let w=800;if(RULES.shrink&&!RULES.rise&&!S.opts.tutorial&&!S.opts.training)for(const z of SHRINK)if(S.elapsed>=z.at)w=z.w;return w;}
+function shrinkNext(S){if(!RULES.shrink||RULES.rise||S.opts.tutorial||S.opts.training)return null;for(const z of SHRINK)if(S.elapsed<z.at)return S.elapsed>=z.at-SHRINK_WARN?z:null;return null;}
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
 /* 25 Dec 19:15 his call: the effects stay exactly as 0.2.11. Layers that sat over or toned the effects are OFF (danger, pops, hold), and per-fighter weight can only add, never shrink. Locked by tests/look.js */
 const TUNE={lerp:1,mood:1,danger:0,pops:0,flub:1,arc:1,hold:0,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
-const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0,shrink:0,lossRep:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
+const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0,shrink:0,lossRep:0,rise:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
@@ -284,7 +307,7 @@ function mkF(slot,kind,isBot,level,name){
 function botKindFor(p1,i){if(FT[p1]){const o=PLAY_SIM.filter(k=>k!==p1);return o.length?o[i%o.length]:p1;}return (i%2===0?(p1==='A'?'B':'A'):p1);}
 function newMatch(o){
   const S={v:VERSION,tick:0,elapsed:0,clock:MATCH_F,rs:(o.seed>>>0)||1,freeze:0,poster:null,ending:0,over:false,winner:-1,sd:false,
-    nextCharge:CHARGE_FIRST,charge:null,P:[],F:[],Z:[],G:[],H:[],lowG:0,dark:0,tide:null,close:null,raid:null,events:[],log:[],opts:JSON.parse(JSON.stringify(o)),mw:800};MAIN.x0=-800;MAIN.x1=800;
+    nextCharge:CHARGE_FIRST,charge:null,P:[],F:[],Z:[],G:[],H:[],lowG:0,dark:0,tide:null,close:null,raid:null,events:[],log:[],opts:JSON.parse(JSON.stringify(o)),mw:800,ab:BLAST_DOWN};MAIN.x0=-800;MAIN.x1=800;setPlats(S);
   let slot=0;
   for(let i=0;i<o.players;i++){const f=mkF(slot,i===0?o.p1:o.p2,false,null,(o.names&&o.names[i])||('P'+(i+1)));f.prev=(o.prev0&&o.prev0[i])|0;S.F.push(f);slot++;}
   for(let i=0;i<o.bots;i++){const k=(o.botKinds&&o.botKinds[i])||botKindFor(o.p1,i);S.F.push(mkF(slot,k,true,o.level,'BOT '+(i+1)));slot++;}
@@ -303,16 +326,16 @@ function ghostStep(S,f,inp){
   const d=((inp&B.R)?1:0)-((inp&B.L)?1:0);f.gx=clamp(f.gx+d*9,MAIN.x0+30,MAIN.x1-30);
   if(f.gcd>0)f.gcd--;
   const pr=inp&~f.gprev;f.gprev=inp;
-  if(f.gcd===0&&(pr&(B.LIGHT|B.HEAVY|B.SPECIAL|B.FRENZY))){f.gcd=GHOST_CD;S.Z.push({k:'erupt',o:f.slot,x:f.gx,y:0,arm:ERUPT_WARN,life:ERUPT_WARN+ERUPT_LIVE,hm:0});ev(S,'erupt',{s:f.slot,x:f.gx});}
+  if(f.gcd===0&&(pr&(B.LIGHT|B.HEAVY|B.SPECIAL|B.FRENZY))){f.gcd=GHOST_CD;S.Z.push({k:'erupt',o:f.slot,x:f.gx,y:floorGone(S)?Math.round(abOf(S)):0,arm:ERUPT_WARN,life:ERUPT_WARN+ERUPT_LIVE,hm:0});ev(S,'erupt',{s:f.slot,x:f.gx});}
 }
 function ghostBot(S,f){ /* a knocked-out bot: drift under the leader (or the nearest living fighter to the middle), lead the target a little, crack it open */
-  const al=S.F.filter(g=>!g.out&&!g.respawn&&g.ground);if(!al.length||f.gx==null)return f.gx==null?B.LIGHT:0;
+  const al=S.F.filter(g=>!g.out&&!g.respawn&&g.ground&&(!floorGone(S)||g.y>abOf(S)-460));if(!al.length||f.gx==null)return f.gx==null?B.LIGHT:0;
   let t=(RULES.blue&&leaderOf(S))||al.reduce((a,b)=>Math.abs(a.x)<Math.abs(b.x)?a:b);if(t.out||t.respawn||!t.ground)t=al[0];
   const tx=t.x+t.vx*ERUPT_WARN*0.5,dx=tx-f.gx;let k=Math.abs(dx)>10?(dx>0?B.R:B.L):0;
   if(f.gcd===0&&Math.abs(dx)<40&&(S.tick+f.slot*7)%4===0)k|=B.LIGHT;return k;}
 /* ---------- the step ---------- */
 function step(S,ins){
-  S.tick++;MAIN.x0=-(S.mw||800);MAIN.x1=S.mw||800;
+  S.tick++;MAIN.x0=-(S.mw||800);MAIN.x1=S.mw||800;setPlats(S);
   for(const f of S.F){
     if(f.st==='atk')f.lastAtkE=S.tick;
     if(f.out){if(RULES.ghosts&&!S.ending&&!S.over)ghostStep(S,f,f.isBot?ghostBot(S,f):(ins[f.slot]|0));f.inp=0;f.prev=0;continue;}
@@ -326,8 +349,9 @@ function step(S,ins){
   if(S.ending>0){if(--S.ending===0) S.over=true; return;}
   S.elapsed++;
   {const nz=shrinkNext(S);if(nz&&S.elapsed===nz.at-SHRINK_WARN)ev(S,'crackwarn',{w:nz.w});const w=mainW(S);if(w!==(S.mw||800)){ev(S,'breakaway',{from:S.mw||800,w});S.mw=w;MAIN.x0=-w;MAIN.x1=w;}}
+  if(riseOn(S)){const nz=riseNext(S);if(nz&&S.elapsed===nz.at-RISE_WARN)ev(S,'risewarn',{y:nz.y,last:nz===RISE[RISE.length-1]?1:0});const to=riseTo(S);if(S.ab>to){if(!S.rising){S.rising=1;ev(S,'rise',{y:to});}S.ab=Math.max(to,S.ab-RISE_V);if(S.ab===to){S.rising=0;ev(S,'risen',{y:to});}}}
   if(!S.sd&&!S.opts.training&&--S.clock<=0){S.clock=0;bell(S);if(S.ending)return;}
-  if(S.elapsed>=S.nextCharge){S.nextCharge+=CHARGE_EVERY;if(!S.charge){S.charge={x:0,y:-70};ev(S,'cspawn',{x:0,y:-70});}}
+  if(S.elapsed>=S.nextCharge){S.nextCharge+=CHARGE_EVERY;if(!S.charge){let cy=-70;if(floorGone(S)){const lp=PLATS.filter(p=>p.t&&platLive(S,p));cy=lp.length?lp[0].y-70:-70;}S.charge={x:0,y:cy};ev(S,'cspawn',{x:0,y:cy});}}
   for(const f of S.F) upd(S,f);
   world9(S);
   hits(S);
@@ -336,12 +360,12 @@ function step(S,ins){
       if(f.fz>0) f.fz=Math.min(FZ_LEN,f.fz+Math.round(FZ_LEN*CHARGE_GAIN/100)); else f.frenzy=Math.min(100,f.frenzy+CHARGE_GAIN);
       ev(S,'cpick',{s:f.slot,x:S.charge.x,y:S.charge.y});S.charge=null;break;}}}
   for(const f of S.F){if(f.fz>0&&!f.out&&!f.respawn)for(const t of S.F){
-    if(t!==f&&!t.out&&!t.respawn&&t.ground&&t.plat===-1&&!t.shield&&!t.broken) t.hp=Math.max(1,t.hp-FZ_BURN);}}
+    if(t!==f&&!t.out&&!t.respawn&&t.ground&&(t.plat===-1||floorGone(S))&&!t.shield&&!t.broken) t.hp=Math.max(1,t.hp-FZ_BURN);}}
   for(const f of S.F){if(f.out||f.respawn)continue;
     if(!RULES.walls&&(f.x<-BLAST_X||f.x>BLAST_X||f.y<BLAST_UP)){ko(S,f);continue;}
     if(f.x<-BLAST_X){f.x=-BLAST_X;if(f.vx<0)f.vx=-f.vx*0.25;}else if(f.x>BLAST_X){f.x=BLAST_X;if(f.vx>0)f.vx=-f.vx*0.25;}
     if(f.y<BLAST_UP){f.y=BLAST_UP;if(f.vy<0)f.vy=0;}
-    if(f.y>BLAST_DOWN) ko(S,f);}
+    if(f.y>BLAST_DOWN||f.y>abOf(S)+6) ko(S,f);}
   checkEnd(S); // after all KOs this frame, so a double KO is a draw, not slot order
 }
 
@@ -399,6 +423,9 @@ for(const [k,p] of [['grap','g'],['boun','b'],['ward','w'],['anch','n'],['hex','
     H:{c1:end,c2:end,lunge:end,pierce:end,low:p==='g'?'g_hquake':p==='w'?'w_hfrost':p==='n'?'n_hdrop':p==='h'?'h_hsink':p==='b'?'b_hsweep':p==='e'?'e_hsplit':'k_hspin'},
     open:{n:p+'_c1',f,u:p+'_cup',d:lo},
     hopen:{n:end,f:{g:'g_hcharge',b:'b_hthrust',w:'w_hram',n:'n_hspear',h:'h_hstaff',e:'e_hthrust',k:'k_hblast'}[p],u:p+'_hup',d:{g:'g_hquake',b:'b_hsweep',w:'w_hfrost',n:'n_hdrop',h:'h_hsink',e:'e_hsplit',k:'k_hspin'}[p]}};}
+ROUTES.anch.open.n='n_hook';
+/* v0.2.41 his 25 Dec 18:37 call: Hexer's Q becomes her Space. Her new Q isn't picked yet, so her old staff jab sits on Q meanwhile */
+ROUTES.hex.open.n='h_bolt';FT.hex.sp.n='h_c1';
 /* which move a button makes: held direction picks it (up = jump key held, or pressed right before) */
 function pick(f,bt,dir,forceUp){
   const up=forceUp||(f.inp&B.JUMP),down=!up&&(f.inp&B.DOWN);
@@ -432,6 +459,8 @@ function idle(S,f,dir){
   else if(q&B.JUMP){f.q&=~B.JUMP;
     if(f.ground){f.st='jsq';f.js=3;return;}
     if(f.jumps<maxJ(f)){f.jumps=Math.max(2,f.jumps+1);f.vy=-JUMP2V;ev(S,'jump2',{s:f.slot,x:f.x,y:f.y});}}
+  if(f.kind==='anch'&&f.leash){if(q&B.LIGHT){f.q&=~B.LIGHT;startAtk(S,f,'n_yank');return;}if(q&B.HEAVY){f.q&=~B.HEAVY;startAtk(S,f,'n_whirl');return;}if(q&B.SPECIAL){f.q&=~B.SPECIAL;startAtk(S,f,'n_drag');return;}}
+  if(f.kind==='grap'&&(q&B.SPECIAL)&&!(f.inp&(B.JUMP|B.DOWN))&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)){f.q&=~B.SPECIAL;startAtk(S,f,'g_magnet');return;}
   if(q&B.LIGHT){f.q&=~B.LIGHT;startAtk(S,f,pick(f,'L',dir));return;}
   if(q&B.HEAVY){f.q&=~B.HEAVY;startAtk(S,f,pick(f,'H',dir));return;}
   if((q&B.SPECIAL)&&f.kind==='ass'&&zipTo(S,f))return;
@@ -442,6 +471,7 @@ function atk(S,f){
   if(f.curse>0&&TUNE.heavyLimb&&S.tick%3===0)return; // heavy limbs: a cursed fighter's moves run slower
   const m=MOVES[f.mv]; f.mf++;
   const dir=((f.inp&B.R)?1:0)-((f.inp&B.L)?1:0),done=f.mf>=m.su+m.ac;
+  if(f.kind==='grap'&&m.cls==='grab'&&f.conn&&done&&(f.q&B.SPECIAL)&&!(f.inp&(B.JUMP|B.DOWN))&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)){f.q&=~B.SPECIAL;startAtk(S,f,'g_magnet');return;} // the magnet cancels the throw's recovery
   if(m.lunge&&f.mf===m.su&&f.ground)f.vx=f.face*m.lunge;
   if(m.rush&&f.mf>=m.su&&f.mf<m.su+m.ac){f.vx=f.face*m.rush;f.vy=-GRAV;}
   if(m.rise&&f.mf===m.su){f.vy=-m.rise*(f.broken&&!f.ground&&!RULES.legacy?RULES.brokenUp:1);f.ground=false;f.upUsed=true;if(m.float)f.float=m.float;}
@@ -502,6 +532,12 @@ function foeNear(S,f,r){let tg=null,b=r;for(const t of S.F){if(t===f||t.out||t.r
 function spec9(S,f,m){
   if(m.shot){const sh=m.shot;S.P.push({o:f.slot,x:f.x+f.face*(DIM[f.kind].w/2+sh.w/2),y:f.y+sh.y,vx:f.face*sh.vx,vy:sh.vy||0,life:sh.life,w:sh.w,h:sh.h,mv:f.mv});
     ev(S,'shot',{s:f.slot,x:f.x+f.face*30,y:f.y+sh.y,d:f.face,mv:f.mv});}
+  if(m.yank||m.drag){const t=f.leash&&S.F[f.leash.t];if(t&&!t.out&&!t.respawn){
+      if(m.yank){applyHit(S,f,t,'n_yank',Math.sign(f.x-t.x)||f.face,t.x,true);if(!(t.lastHit===f.slot&&t.lastHitF===S.tick)){f.leash=null;return;}t.yank={o:f.slot,t:12};f.leash.len=90;f.leash.l=Math.max(f.leash.l,90);ev(S,'yank',{s:f.slot,v:t.slot,x:t.x,y:t.y-60});}
+      else{const ed=floorGone(S)?(Math.sign(t.x)||f.face):(Math.abs(MAIN.x1-t.x)<Math.abs(t.x-MAIN.x0)?1:-1);applyHit(S,f,t,'n_drag',ed,t.x,true);f.leash=null;ev(S,'drag',{s:f.slot,v:t.slot,x:t.x,y:t.y-60,d:ed});}}}
+  if(m.whirl){const t=f.leash&&S.F[f.leash.t];if(t&&!t.out&&!t.respawn){f.whirl={t:t.slot,f:0,a0:Math.atan2(-(t.y-40-f.y),t.x-f.x),hm:0};t.st='stun';t.stun=m.whirl+6;t.mv=null;ev(S,'whirl',{s:f.slot,v:t.slot,x:f.x,y:f.y-60});}}
+  if(m.magnet){for(const v of S.F){if(!v.mag||v.mag.by!==f.slot||v.out||v.respawn)continue;let to=null,bd=900;for(const r of S.F){if(r===f||r===v||r.out||r.respawn)continue;const d=Math.hypot(r.x-v.x,r.y-v.y);if(d<bd){bd=d;to=r;}}
+      v.magT={to:to?to.slot:f.slot,home:to?0:1,t:to?50:36,by:f.slot};v.mag=null;v.st='stun';v.stun=Math.max(v.stun|0,40);v.mv=null;ev(S,'magnet',{s:f.slot,v:v.slot,x:v.x,y:v.y-60,home:to?0:1});}}
   if(m.wave2){for(const d of[-1,1])S.P.push({o:f.slot,x:f.x+d*60,y:f.y-14,vx:d*10,vy:0,life:45,w:50,h:26,mv:'wave'});ev(S,'slam',{s:f.slot,x:f.x,y:f.y});}
   if(m.blink){const t=foeNear(S,f,m.blink);const ox=f.x,oy=f.y;
     if(t){f.x=t.x-t.face*(DIM[t.kind].w/2+26);f.y=t.y;f.face=t.face;}else f.x+=f.face*150;
@@ -524,7 +560,24 @@ function spec9(S,f,m){
 function ghostBox(g){const m=MOVES[g.mv];if(g.mf<m.su||g.mf>=m.su+m.ac)return null;const d=DIM.echo;
   if(m.around)return[g.x-d.w/2-m.reach*0.5,g.y+m.top,d.w+m.reach,m.h];const bx=m.bx==null?d.w/2-8:m.bx;return[g.face>0?g.x+bx:g.x-bx-m.reach,g.y+m.top,m.reach,m.h];}
 function zoneHit(S,z,t,mv,dir){if(z.hm&(1<<t.slot))return;z.hm|=1<<t.slot;applyHit(S,S.F[z.o],t,mv,dir,t.x,true);}
-function world9(S){
+function leashStep(S){
+  for(const f of S.F){
+    if(f.leash){const t=S.F[f.leash.t];if(!t||t.out||t.respawn||f.out||f.respawn||f.st==='stun'||--f.leash.l<=0){f.leash=null;ev(S,'unleash',{s:f.slot});}
+      else if(!t.yank&&!(f.whirl)){const dx=t.x-f.x,dy=(t.y-40)-(f.y-40),d=Math.hypot(dx,dy)||1;if(d>f.leash.len){const k=(d-f.leash.len)/d;t.x-=dx*k*0.6;t.y-=dy*k*0.6;const vr=(t.vx*dx+t.vy*dy)/d;if(vr>0){t.vx-=vr*dx/d;t.vy-=vr*dy/d;}}}}
+    if(f.whirl){const w=f.whirl,t=S.F[w.t];w.f++;if(!t||t.out||t.respawn||f.st!=='atk'||f.mv!=='n_whirl'){f.whirl=null;continue;}
+      const a=w.a0+f.face*(w.f/28)*Math.PI*1.5,px=f.x+Math.cos(a)*140,py=f.y-40-Math.sin(a)*110+40;t.x=px;t.y=Math.min(py,f.y);t.vx=0;t.vy=0;t.st='stun';t.stun=Math.max(t.stun,4);
+      for(const o of S.F){if(o===f||o===t||!hittable(o)||(w.hm&(1<<o.slot)))continue;if(ov(body(o),body(t))){w.hm|=1<<o.slot;applyHit(S,f,o,'n_whirlhit',Math.sign(o.x-f.x)||f.face,o.x,true);}}
+      if(w.f>=28){applyHit(S,f,t,'n_whirlend',f.face,t.x,true);f.whirl=null;f.leash=null;}}
+  }
+  for(const v of S.F){
+    if(v.mag&&--v.mag.t<=0)v.mag=null;
+    if(v.yank){const o=S.F[v.yank.o];if(!o||o.out){v.yank=null;}else{const gx=o.x+o.face*70,gy=o.y;v.x+=(gx-v.x)*0.3;v.y+=(gy-v.y)*0.3;v.vx=0;v.vy=0;if(--v.yank.t<=0)v.yank=null;}}
+    if(v.magT){const g=S.F[v.magT.to],gr=S.F[v.magT.by];if(!g||g.out||g.respawn||v.out||v.respawn||--v.magT.t<=0){v.magT=null;continue;}
+      const tx=v.magT.home?g.x+g.face*70:g.x,ty=g.y-30,dx=tx-v.x,dy=ty-(v.y-30),d=Math.hypot(dx,dy)||1;v.vx=dx/d*20;v.vy=dy/d*20;v.st='stun';v.stun=Math.max(v.stun,6);
+      if(d<60){if(v.magT.home){v.vx=0;v.vy=0;v.stun=30;ev(S,'magnet',{s:v.magT.by,v:v.slot,x:v.x,y:v.y-60,home:2});}else{const dir=Math.sign(g.x-v.x)||1;applyHit(S,gr,g,'g_maghit',dir,g.x,true);applyHit(S,gr,v,'g_maghit',-dir,v.x,true);}v.magT=null;}}
+  }
+}
+function world9(S){leashStep(S);
   if(S.lowG>0)S.lowG--;if(S.dark>0)S.dark--;
   if(S.opts.training)for(const f of S.F)if(!f.isBot&&f.fz===0&&f.frenzy<100)f.frenzy=Math.min(100,f.frenzy+0.5); // training: frenzy refills in ~3 s
   // history for the replay shake: one point every 10 frames, 12 kept
@@ -536,7 +589,7 @@ function world9(S){
       else if(z.k==='flame'){if(Math.abs(dx)<z.r&&Math.abs(dy)<60)zoneHit(S,z,t,'k_flame',Math.sign(dx)||1);}
       else if(z.k==='wall'&&o.fz>0){if(z.cd>0)continue;const d=DIM[t.kind];if(Math.abs(dx)<z.w/2+d.w/2+4&&t.y>z.y-z.h&&t.y-d.h<z.y){applyHit(S,o,t,'w_touch',Math.sign(dx)||1,z.x,true);z.cd=30;}}
       else if(z.k==='mine'){if(z.arm>0||z.life<=0)continue;if(Math.abs(t.x-z.x)<44&&t.y>z.y-100&&t.y-DIM[t.kind].h<z.y+10){applyHit(S,o,t,'h_det',Math.sign(t.x-z.x)||1,z.x,true);z.life=0;ev(S,'boom',{s:z.o,x:z.x,y:z.y,k:'hex'});}}
-      else if(z.k==='erupt'){if(z.arm>0||(z.hm&(1<<t.slot)))continue;if(Math.abs(t.x-z.x)<58&&t.y>-460&&t.y-DIM[t.kind].h<10){z.hm|=1<<t.slot;const L=RULES.blue&&leaderOf(S)===t;S._lead=L;applyHit(S,o,t,'erupt',Math.sign(t.x-z.x)||1,z.x,true);S._lead=false;ev(S,'boom',{s:z.o,x:t.x,y:t.y-40,k:'erupt'});}}
+      else if(z.k==='erupt'){if(z.arm>0||(z.hm&(1<<t.slot)))continue;if(Math.abs(t.x-z.x)<58&&t.y>z.y-460&&t.y-DIM[t.kind].h<z.y+10){z.hm|=1<<t.slot;const L=RULES.blue&&leaderOf(S)===t;S._lead=L;applyHit(S,o,t,'erupt',Math.sign(t.x-z.x)||1,z.x,true);S._lead=false;ev(S,'boom',{s:z.o,x:t.x,y:t.y-40,k:'erupt'});}}
       else if(z.k==='bolt'){if(z.d>0)continue;if(t.ground&&Math.abs(t.x-z.x)<60)zoneHit(S,z,t,'r_rail',Math.sign(dx)||1);}}
     if(z.arm>0)z.arm--;
     if(z.k==='turret'&&--z.cd<=0&&o&&!o.out){z.cd=40;S.P.push({o:z.o,x:z.x+z.face*30,y:z.y-38,vx:z.face*12,vy:0,life:60,w:22,h:12,mv:'k_tshot'});ev(S,'shot',{s:z.o,x:z.x,y:z.y-38,d:z.face,mv:'k_tshot'});}
@@ -596,18 +649,18 @@ function physics(S,f,dir){
     if(f.x+hw>zx0&&f.x-hw<zx1&&f.y>z.y-z.h&&f.y-d.h<z.y){if(ox<=z.x){f.x=zx0-hw;if(f.vx>0)f.vx=0;}else{f.x=zx1+hw;if(f.vx<0)f.vx=0;}}}
   f.ground=false;
   if(f.vy>=0){
-    if(oy<=0&&f.y>=0&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1){f.y=0;f.vy=0;f.ground=true;f.plat=-1;}
-    else if(f.dropT===0){for(let i=0;i<PLATS.length;i++){const p=PLATS[i];
+    if(oy<=0&&f.y>=0&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1&&!floorGone(S)){f.y=0;f.vy=0;f.ground=true;f.plat=-1;}
+    else if(f.dropT===0){for(let i=0;i<PLATS.length;i++){const p=PLATS[i];if(!platLive(S,p))continue;
       if(oy<=p.y&&f.y>=p.y&&f.x>p.x0-hw*0.6&&f.x<p.x1+hw*0.6){f.y=p.y;f.vy=0;f.ground=true;f.plat=i;break;}}
       if(!f.ground)for(const z of S.Z){if(z.k!=='ledge'||z.life<=0)continue;if(oy<=z.y&&f.y>=z.y&&Math.abs(f.x-z.x)<z.w/2+hw*0.5){f.y=z.y;f.vy=0;f.ground=true;f.plat=-2;break;}}}
   }
-  if(!f.ground&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1&&f.y>0&&f.y-d.h<MAIN.depth){
+  if(!f.ground&&!floorGone(S)&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1&&f.y>0&&f.y-d.h<MAIN.depth){
     if(oy-d.h>=MAIN.depth-0.01){f.y=MAIN.depth+d.h;if(f.vy<0)f.vy=0;}
     else if(f.y<(f.kind==='grap'?110:40)&&f.st!=='stun'&&(f.inp&(ox<0?B.R:B.L))){ /* the Grappler's metal arm reaches the lip from much further down */f.y=0;f.vy=0;f.x=ox<0?MAIN.x0+hw*0.6:MAIN.x1-hw*0.6;f.ground=true;f.plat=-1;ev(S,'mantle',{s:f.slot,x:f.x,y:0});} // v0.2.14 mantle: hold toward the stage at its lip and you climb up (no hanging)
     else if(f.x<0){f.x=MAIN.x0-hw;if(f.vx>0)f.vx=0;}else{f.x=MAIN.x1+hw;if(f.vx<0)f.vx=0;}
   }
   // v0.2.15 mantle: beside the stage at its lip, holding toward it, you climb up (no hanging). The Grappler's metal arm reaches from further down
-  if(!f.ground&&f.st!=='stun'&&!f.broken&&f.y>-12&&f.y<(f.kind==='grap'?110:56)&&Math.abs(f.x)>MAIN.x1-10&&Math.abs(f.x)<MAIN.x1+hw+30&&(f.inp&(f.x<0?B.R:B.L))){f.y=0;f.vy=0;f.x=f.x<0?MAIN.x0+hw*0.6:MAIN.x1-hw*0.6;f.ground=true;f.plat=-1;if(f.st==='atk'){f.st='idle';f.mv=null;f.chain=0;}ev(S,'mantle',{s:f.slot,x:f.x,y:0});}
+  if(!f.ground&&!floorGone(S)&&f.st!=='stun'&&!f.broken&&f.y>-12&&f.y<(f.kind==='grap'?110:56)&&Math.abs(f.x)>MAIN.x1-10&&Math.abs(f.x)<MAIN.x1+hw+30&&(f.inp&(f.x<0?B.R:B.L))){f.y=0;f.vy=0;f.x=f.x<0?MAIN.x0+hw*0.6:MAIN.x1-hw*0.6;f.ground=true;f.plat=-1;if(f.st==='atk'){f.st='idle';f.mv=null;f.chain=0;}ev(S,'mantle',{s:f.slot,x:f.x,y:0});}
   if(f.ground){if(!wasG){if(vy0>3)ev(S,'land',{s:f.slot,x:f.x,y:f.y,v:vy0});
       if(f.st==='adodge'||(f.st==='atk'&&(MOVES[f.mv].air||MOVES[f.mv].rise||MOVES[f.mv].rush))){f.st='idle';f.mv=null;f.chain=0;}}
     f.jumps=0;f.upUsed=false;f.sideUsed=false;f.adUsed=false;f.glide=0;f.gliding=0;}
@@ -625,11 +678,11 @@ function activeBox(a){
   return[a.face>0?a.x+bx:a.x-bx-rc,a.y+m.top,rc,m.h];
 }
 function hits(S){
-  for(const p of S.P){p.x+=p.vx;p.y+=p.vy||0;p.life--;if(p.vy&&p.y>=0&&Math.abs(p.x)<MAIN.x1+20){p.life=0;ev(S,'boom',{s:p.o,x:p.x,y:0});}
+  for(const p of S.P){p.x+=p.vx;p.y+=p.vy||0;p.life--;if(p.vy&&p.y>=0&&Math.abs(p.x)<MAIN.x1+20&&!floorGone(S)){p.life=0;ev(S,'boom',{s:p.o,x:p.x,y:0});}
     for(const z of S.Z)if(z.k==='wall'&&z.o!==p.o&&Math.abs(p.x-z.x)<z.w/2+p.w/2&&p.y>z.y-z.h&&p.y<z.y){p.life=0;ev(S,'clash',{x:p.x,y:p.y});}}
   for(let i=0;i<S.P.length;i++)for(let j=i+1;j<S.P.length;j++){const a=S.P[i],b=S.P[j];
     if(a.o!==b.o&&a.life>0&&b.life>0&&ov([a.x-a.w/2,a.y-a.h/2,a.w,a.h],[b.x-b.w/2,b.y-b.h/2,b.w,b.h])){a.life=0;b.life=0;ev(S,'clash',{x:(a.x+b.x)/2,y:a.y});}}
-  for(const p of S.P){if(p.life<=0||Math.abs(p.x)>1300||p.y>BLAST_DOWN){p.life=0;continue;}
+  for(const p of S.P){if(p.life<=0||Math.abs(p.x)>1300||p.y>BLAST_DOWN||p.y>abOf(S)){p.life=0;continue;}
     for(const t of S.F){if(t.slot===p.o||!hittable(t))continue;
       if(ov([p.x-p.w/2,p.y-p.h/2,p.w,p.h],body(t))){applyHit(S,S.F[p.o],t,p.mv||'special',Math.sign(p.vx)||(t.x<p.x?-1:1),p.x,true);p.life=0;break;}}}
   S.P=S.P.filter(p=>p.life>0);
@@ -704,6 +757,8 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   if(t.kind==='echo'&&t.echo&&t.echo.follow&&!t.broken){ev(S,'shatter',{s:t.slot,x:t.echo.x,y:t.echo.y});t.echo=null;t.echoCD=90;} // hit Echo and the copy breaks for a moment
   if(m.cage){t.cage=m.stun;t.vx=0;t.vy=Math.min(t.vy,0)*0.2;}
   if(a.kind==='rush'&&!proj)a.dcw=24;
+  if(m.hook&&a.kind==='anch'){a.leash={t:t.slot,l:180,len:Math.max(130,Math.min(320,Math.hypot(t.x-a.x,t.y-a.y)))};ev(S,'leash',{s:a.slot,v:t.slot,x:t.x,y:t.y-60});}
+  if(m.cls==='grab'&&a.kind==='grap')t.mag={by:a.slot,t:120};
   if(mv==='a_blade')a.thread={x:t.x+dir*-10,y:t.y-62,d:dir,l:45};
   if(a.kind==='ass'&&mv==='dair'&&!proj){a.vy=-15;a.jumps=1;a.upUsed=false;a.sideUsed=false;a.adUsed=false;ev(S,'pogo',{s:a.slot,x:a.x,y:a.y});}
   a.hits++;a.dmg+=dmg;
@@ -720,7 +775,8 @@ function ko(S,f){
   if(f.lives<=0){f.lives=0;f.out=true;}else f.respawn=RESPAWN_F;
 }
 function respawnAt(S,f){
-  Object.assign(f,{x:SPAWN[f.slot],y:-520,vx:0,vy:0,ground:false,jumps:1,hp:100,broken:false,shield:SHIELD_F,st:'idle',upUsed:false,sideUsed:false,adUsed:false,dF:0,dodgeCD:0,conn:0,face:SPAWN[f.slot]<0?1:-1,q:0});
+  let rx=SPAWN[f.slot],ry=-520;if(floorGone(S)){const lp=PLATS.filter(p=>platLive(S,p));if(lp.length){const lo=Math.max(...lp.map(p=>p.y)),tier=lp.filter(p=>p.y<=lo+1&&p.y>=lo-190);const p=tier[f.slot%tier.length]||lp[0];rx=(p.x0+p.x1)/2;ry=p.y-220;}}
+  Object.assign(f,{x:rx,y:ry,vx:0,vy:0,ground:false,jumps:1,hp:100,broken:false,shield:SHIELD_F,st:'idle',upUsed:false,sideUsed:false,adUsed:false,dF:0,dodgeCD:0,conn:0,face:rx<0?1:-1,q:0});
   if(S.sd){f.hp=0;f.broken=true;f.sdBroken=true;}
   ev(S,'respawn',{s:f.slot,x:f.x,y:f.y});
 }
@@ -754,7 +810,18 @@ function botThink(S,f){
   let hold=0,tap=0;
   const off=f.x<MAIN.x0+12||f.x>MAIN.x1-12;
   if(f.ground)b.flub=null;
-  if(!f.ground&&(off||f.y>0)&&f.st!=='stun'){
+  /* v0.2.41 once the abyss has the ground, home is the nearest platform still above it: drift to it, use every jump from below, then the up special */
+  if(floorGone(S)&&!f.ground&&f.st!=='stun'){const h=homePlat(S,f);if(h&&(f.y>h.y-24||!platBelow(S,f.x,f.y))){
+    const cx=(h.x0+h.x1)/2,dxh=cx-f.x,mj=maxJ(f),below=f.y>h.y-30;let hd=Math.abs(dxh)>24?(dxh>0?B.R:B.L):0,tp=0;
+    if(TUNE.flub&&b.flub==null)b.flub=rnd(S)<(f.level==='easy'?0.4:f.level==='normal'?0.04:0);
+    if(b.flub){b.hold=hd;b.t=Math.min(b.t,6);return (f.vy>2&&f.jumps<mj&&f.y<h.y-40)?hd|B.JUMP:hd;}
+    if(below&&f.vy>-1&&f.jumps<mj)tp=B.JUMP;
+    else if(below&&f.vy>0&&!f.upUsed&&f.jumps>=mj){b.hold=hd;b.t=Math.min(b.t,4);return hd|B.JUMP|B.SPECIAL;}
+    else if(f.dashCD===0&&f.jumps>=mj&&Math.abs(dxh)>220)tp=B.DASH;
+    if(f.jumps>=mj&&(f.kind==='rock'||f.kind==='rush'))hd|=B.JUMP;
+    if(f.kind==='echo'&&f.echo&&f.echo.y<f.y-50&&f.jumps>=mj&&f.vy>0){b.t=Math.min(b.t,4);return B.DOWN|B.SPECIAL;}
+    b.hold=hd;b.tap=0;b.t=Math.min(b.t,4);return hd|tp;}}
+  if(!floorGone(S)&&!f.ground&&(off||f.y>0)&&f.st!=='stun'){
     /* v0.2.32 an Easy bot sometimes botches its way home (4 in 10 falls), a Normal one rarely (1 in 25, was 1 in 8 until 0.2.40: an edge-guarding player beat Normal 12 of 12): knock-offs land, and a fight goes somewhere */
     if(TUNE.flub&&b.flub==null)b.flub=rnd(S)<(f.level==='easy'?0.4:f.level==='normal'?0.04:0);
     if(b.flub){const h=f.x<0?B.R:B.L;b.hold=h;b.t=Math.min(b.t,6);return (f.vy>2&&f.jumps<maxJ(f)&&f.y<-40)?h|B.JUMP:h;}
@@ -774,6 +841,9 @@ function botThink(S,f){
   if(!tg){b.hold=0;return 0;}
   if(TUNE.arc&&P.cap&&tg.st==='stun'&&(tg.cmb|0)>=P.cap&&tg.lastHit===f.slot){b.hold=0;b.t=Math.max(b.t,10);return 0;} /* Easy lets a string go after 2 hits: you see its swings and get to answer */
   if(f.frenzy>=100&&f.fz===0&&best<420){b.hold=0;return B.FRENZY;}
+  if(f.kind==='anch'&&f.leash&&f.st==='idle'){const t=S.F[f.leash.t];if(t){const nearEdge=!floorGone(S)&&Math.abs(t.x)>MAIN.x1-260,crowd=S.F.some(o=>o!==f&&o!==t&&!o.out&&!o.respawn&&Math.hypot(o.x-f.x,o.y-f.y)<240),r=rnd(S);b.hold=0;b.t=Math.max(b.t,4);
+    if(nearEdge&&r<0.7)return B.SPECIAL;if(crowd&&r<0.7)return B.HEAVY;return r<0.55?B.LIGHT:B.HEAVY;}}
+  if(f.kind==='grap'&&f.st==='idle'&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)&&rnd(S)<0.35){b.hold=0;return B.SPECIAL;}
   let gx=tg.x,gy=tg.y;
   if(S.charge&&f.fz===0&&f.frenzy<100){const dc=Math.abs(S.charge.x-f.x)+Math.abs(S.charge.y-f.y);if(dc<best*0.9){gx=S.charge.x;gy=S.charge.y+20;}}
   const dx=gx-f.x,dy=gy-f.y,adx=Math.abs(dx),tdx=tg.x-f.x,tdy=tg.y-f.y;
@@ -849,10 +919,12 @@ function botThink(S,f){
   hold=toward;
   if(FT[f.kind]&&FT[f.kind].b==='HOLDERS'&&f.ground&&gx===tg.x&&adx<RR*0.92&&Math.abs(tdy)<70)hold=0;
   const edge=MAIN.x1-70;
+  if(floorGone(S)&&f.ground&&f.plat>=0&&(hold&(B.L|B.R))){const p=PLATS[f.plat],dir=(hold&B.R)?1:-1;if(p&&(dir>0?f.x>p.x1-34:f.x<p.x0+34)){ // no ground under the platforms now: jump the gap to the next one, or stay put
+    const nx=PLATS.some(q=>q!==p&&platLive(S,q)&&(dir>0?(q.x0>p.x1-40&&q.x0-p.x1<300):(q.x1<p.x0+40&&p.x0-q.x1<300))&&q.y>p.y-200&&q.y<p.y+400);if(nx)tap|=B.JUMP;else hold&=~(B.L|B.R);}}
   if(f.ground&&f.plat===-1&&Math.abs(f.x)>edge&&Math.sign(dx)===Math.sign(f.x)&&Math.abs(gx)>MAIN.x1)hold=0;
   if(dy<-110&&f.ground&&rnd(S)<0.6)tap|=B.JUMP;
   else if(dy<-110&&!f.ground&&f.vy>0&&f.jumps<2)tap|=B.JUMP;
-  else if(dy>90&&f.ground&&f.plat>=0&&rnd(S)<0.7)tap|=B.DOWN;
+  else if(dy>90&&f.ground&&f.plat>=0&&(!floorGone(S)||platBelow(S,f.x,f.y+20))&&rnd(S)<0.7)tap|=B.DOWN;
   if(adx>320&&f.dashCD===0&&rnd(S)<P.dash&&hold)tap|=B.DASH;
   b.hold=hold;return hold|tap;
 }
@@ -877,7 +949,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 const DEF={players:1,p1:'ass',p2:'rush',bots:1,level:'easy'};
 const settings=load('ff.settings',DEF);if(settings.p1==='rock')settings.p1='echo';if(settings.p2==='rock')settings.p2='hex';
 /* v0.2.20 the undecided rules are DRAFTS he can switch in Settings (saved with the settings) */
-function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;RULES.shrink=settings.dShrink===true?1:0;RULES.lossRep=settings.dLoss===true?1:0;}
+function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;RULES.shrink=0;RULES.rise=settings.dRise===true?1:0;RULES.lossRep=settings.dLoss===true?1:0;}
 const stats=load('ff.stats',{matches:0,wins:0,kos:0,falls:0,finishers:0});
 if(Q.get('players'))settings.players=clamp(+Q.get('players'),1,2);
 if(Q.get('bots'))settings.bots=clamp(+Q.get('bots'),0,3);
@@ -1036,7 +1108,7 @@ function simStep(ins){S.log.push(ins.slice());step(S,ins);if(S.opts.tutorial)tut
 /* v0.2.5 menu actions shared by keys and mouse */
 function titleAct(i){menuI=i;if(i===0)enterSelect();else if(i===1)toast={s:'CAMPAIGN COMES AFTER BRAWL IS PERFECT',t:120};else if(i===2)enterSelect('training');else{screen='settings';setI=0;}}
 function setAct(i,ok){setI=i;if(i===0)settings.shake=settings.shake===true?'soft':settings.shake==='soft'?false:true; /* v0.2.35 WILD (default) / SOFT / OFF */else if(i===1)settings.rumble=!settings.rumble;else if(i===2){settings.fps=!settings.fps;showFps=settings.fps;}
-  else if(i===3)settings.flash=settings.flash===false;else if(i===4)settings.dGhost=!RULES.ghosts;else if(i===5)settings.dBlue=!RULES.blue;else if(i===6)settings.dLock=((TUNE.brokeLock|0)+1)%3;else if(i===7)settings.dEase=!RULES.ease;else if(i===8)settings.dDuel=!RULES.duel;else if(i===9)settings.dShrink=!RULES.shrink;else if(i===10)settings.dLoss=!RULES.lossRep;else if(i===11&&ok)screen='controls';else if(i===12&&ok)screen='title';applyDrafts();save('ff.settings',settings);}
+  else if(i===3)settings.flash=settings.flash===false;else if(i===4)settings.dGhost=!RULES.ghosts;else if(i===5)settings.dBlue=!RULES.blue;else if(i===6)settings.dLock=((TUNE.brokeLock|0)+1)%3;else if(i===7)settings.dEase=!RULES.ease;else if(i===8)settings.dDuel=!RULES.duel;else if(i===9)settings.dRise=!RULES.rise;else if(i===10)settings.dLoss=!RULES.lossRep;else if(i===11&&ok)screen='controls';else if(i===12&&ok)screen='title';applyDrafts();save('ff.settings',settings);}
 function pauseAct(i){pauseI=i;if(i===0)screen='play';else if(i===1)startMatch(Object.assign({},lastOpts,{seed:(lastOpts.seed+1)|0}));else screen='title';}
 function selOpt(cfg,ch_){if(cfg===0){if(sel.p2on)p2Leave();else{const P=pads();if(P.length)p2Join(P.length-1);else toast={s:'PLUG IN A CONTROLLER FOR PLAYER 2',t:120};}}
   else if(cfg===1){settings.bots+=ch_;fixCounts();}
@@ -1272,7 +1344,15 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'edge':fx.beam(e.x,e.y-120,e.x+d*40,e.y+260,nc,{w:12,ribbon:true,l:18});fx.crescents(e.x,e.y,d,CREAM,2,{r:40});break;
     case 'stuff':fx.crescents(e.x,e.y,-d,CREAM,2,{r:38,l:12});fx.flame(e.x,e.y,50,-d,CREAM,nc,{n:8,l:10});break;
     case 'tether':fx.beam(e.x,e.y,e.x2,e.y2,nc,{w:6,ribbon:true,l:16});break;
+    case 'leash':fx.ring(e.x,e.y,FT.anch.col,44);fx.kick(3,8);break;
+    case 'yank':{const o=S&&S.F[e.s];if(o)fx.beam(e.x,e.y,o.x,o.y-60,FT.anch.col,{w:10,ribbon:true,l:14});fx.kick(5,12);break;}
+    case 'whirl':fx.crescents(e.x,e.y,1,FT.anch.col,3,{r:120,l:18});fx.crescents(e.x,e.y,-1,CREAM,2,{r:100,l:18});break;
+    case 'drag':fx.beam(e.x,e.y,e.x+d*320,e.y+60,FT.anch.col,{w:14,ribbon:true,l:20});fx.kick(8,18);break;
+    case 'magnet':fx.ring(e.x,e.y,FT.grap.col,e.home===2?36:60);if(e.home!==2)fx.prism(e.x,e.y,90,{n:10,l:18});fx.kick(5,12);break;
     case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
+    case 'risewarn':fx.kick(4,12);fx.banner={s:e.last?'THE ABYSS RISES · LAST TIME':'THE ABYSS RISES',c:'#9be8ff',t:110,m:110};break;
+    case 'rise':fx.kick(8,40);fx.flash(1,0);break;
+    case 'risen':for(let i=0;i<7;i++){const x=-900+i*300;fx.prism(x,e.y-10,60,{n:8,l:16});fx.ring(x,e.y-6,'#9be8ff',40);}fx.kick(6,16);break;
     case 'crackwarn':fx.kick(4,12);fx.banner={s:e.w<=200?'THE LAST EDGES CRACK':'THE EDGES ARE CRACKING',c:'#9be8ff',t:110,m:110};break;
     case 'breakaway':for(const sd of[-1,1]){const x=sd*(e.w+e.from)/2;fx.prism(x,-20,120,{n:14,l:22});for(let i=0;i<6;i++)fx.dust(sd*(e.w+(e.from-e.w)*i/5),0,3,2);fx.ring(sd*e.w,-6,'#9be8ff',60);}fx.kick(10,22);fx.flash(2,0);fx.banner={s:e.w<=200?'ONE ISLAND LEFT':'THE GROUND GIVES WAY',c:'#9be8ff',t:110,m:110};break;
     case 'boom':fx.flame(e.x,e.y,70,0,CREAM,nc,{n:14,l:16});fx.prism(e.x,e.y-20,80,{n:10,l:16});break;
@@ -1319,7 +1399,7 @@ function camUpdate(){
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,n=0;
   for(const f of S.F){if(f.out||f.respawn)continue;n++;x0=Math.min(x0,f.x);x1=Math.max(x1,f.x);y0=Math.min(y0,f.y-100);y1=Math.max(y1,f.y);}
   let tx=0,ty=-150,tw=2000;
-  if(n){tx=clamp((x0+x1)/2,-700,700);ty=clamp((y0+y1)/2,-450,60);
+  if(n){tx=clamp((x0+x1)/2,-700,700);ty=clamp((y0+y1)/2,PLATS.length>3?-820:-450,Math.min(60,abOf(S)-200));
     const asp=ch/cw;tw=clamp(Math.max(x1-x0+700,(y1-y0+520)/asp),1100,2000);}
   let lr=0.1;if(fx.slowT>0&&fx.finZ&&fx.finP){tx=fx.finP[0];ty=fx.finP[1]-40;tw=680;lr=0.2;}
   cam.x+=(tx-cam.x)*lr;cam.y+=(ty-cam.y)*lr;cam.w+=(tw-cam.w)*(lr*0.8);
@@ -1447,8 +1527,18 @@ const AR=(()=>{
       {const gl=ctx.createRadialGradient(0,0,20,0,0,760);gl.addColorStop(0,'rgba('+gc+',0.5)');gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(-800,-2,1600,10);
        const g2=ctx.createRadialGradient(0,8,10,0,8,520);g2.addColorStop(0,'rgba('+gc+',0.14)');g2.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g2;ctx.fillRect(-800,8,1600,60);}
       ctx.globalCompositeOperation='source-over';},
-    plats(){const gc=A.gcNow||[110,190,255];PLATS.forEach((p,i)=>{const P=i===2?A.platT:A.plat;ctx.drawImage(P.c,p.x0,p.y-P.top*PX,P.c.width*PX,P.c.height*PX);
-      ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+gc+',0.18)';ctx.fillRect(p.x0+12,p.y+28,p.x1-p.x0-24,3);ctx.globalCompositeOperation='source-over';});}
+    plats(){const gc=A.gcNow||[110,190,255];PLATS.forEach((p,i)=>{const P=p.t?A.platT:A.plat;ctx.drawImage(P.c,p.x0,p.y-P.top*PX,P.c.width*PX,P.c.height*PX);
+      ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+gc+',0.18)';ctx.fillRect(p.x0+12,p.y+28,p.x1-p.x0-24,3);ctx.globalCompositeOperation='source-over';});},
+    /* v0.2.41 the rising abyss: the psychic glow itself, a wavering bright surface over deep violet; the band it will take next glows 5 s ahead */
+    pit(ay,tick,wy,k){const gc=A.gcNow||[110,190,255],X0=-BLAST_X-500,X1=BLAST_X+500;
+      if(wy!=null){const bl=(tick>>(k>0.7?1:2))&1?1:0.6,bot=Math.min(ay,BLAST_DOWN);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(0.1+0.25*k)*bl;ctx.fillStyle='#6a3cff';ctx.fillRect(X0,wy,X1-X0,Math.max(0,bot-wy));
+        ctx.globalAlpha=(0.5+0.5*k)*bl;ctx.strokeStyle='#9be8ff';ctx.lineWidth=3+k*4;ctx.setLineDash([18,12]);ctx.lineDashOffset=-tick*2;ctx.beginPath();ctx.moveTo(X0,wy);ctx.lineTo(X1,wy);ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+      if(ay>=BLAST_DOWN-1)return;
+      const g=ctx.createLinearGradient(0,ay-140,0,ay+520);g.addColorStop(0,'rgba('+gc+',0)');g.addColorStop(0.2,'rgba('+gc+',0.4)');g.addColorStop(0.32,'rgba(58,22,140,0.88)');g.addColorStop(1,'rgba(4,3,12,0.97)');
+      ctx.fillStyle=g;ctx.fillRect(X0,ay-140,X1-X0,1600);
+      ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba('+gc+',0.9)';ctx.lineWidth=4;ctx.beginPath();
+      for(let x=X0;x<=X1;x+=40){const y=ay+Math.sin(x*0.013+tick*0.06)*6+Math.sin(x*0.031-tick*0.04)*3;if(x===X0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+      ctx.stroke();ctx.globalAlpha=0.45;ctx.lineWidth=14;ctx.stroke();ctx.restore();}
   };
 })();
 
@@ -1476,6 +1566,7 @@ function drawWorld(sil){
         ctx.lineWidth=2;ctx.globalAlpha=(0.25+0.45*k)*bl;ctx.beginPath();for(let i=0;i<5;i++){const x=a+(b-a)*(i+0.5)/5;ctx.moveTo(x,-2);ctx.lineTo(x+((i%2)?14:-14),MAIN.depth*0.35);}ctx.stroke();}
       ctx.restore();}}
     AR.plats();
+    if(S&&riseOn(S)){const z=riseNext(S);AR.pit(abOf(S),S.tick,z?z.y:null,z?1-(z.at-S.elapsed)/RISE_WARN:0);}
     ctx.strokeStyle='rgba(160,210,255,0.06)';ctx.lineWidth=2;ctx.setLineDash([12,14]);
     ctx.beginPath();ctx.moveTo(-BLAST_X,-900);ctx.lineTo(-BLAST_X,BLAST_DOWN);ctx.moveTo(BLAST_X,-900);ctx.lineTo(BLAST_X,BLAST_DOWN);ctx.stroke();ctx.setLineDash([]);
   }
@@ -1553,6 +1644,12 @@ function drawWorld(sil){
   if(!sil)for(const f of S.F){if(f.kind!=='ass'||f.out||f.respawn)continue;let tx=null,ty=null;const p=S.P.find(q=>q.o===f.slot&&q.mv==='a_blade');
     if(p){tx=p.x;ty=p.y;}else if(f.thread){tx=f.thread.x;ty=f.thread.y;}
     if(tx!=null){ctx.save();ctx.strokeStyle=CREAM;ctx.globalAlpha=f.thread&&!p?0.35+0.3*(f.thread.l/45):0.75;ctx.lineWidth=2;ctx.setLineDash([10,6]);ctx.beginPath();ctx.moveTo(f.x+f.face*14,f.y-60);ctx.lineTo(tx,ty);ctx.stroke();ctx.restore();}}
+  if(!sil)for(const f of S.F){ // v0.2.41 the leash and the magnet
+    if(f.leash&&!f.out&&!f.respawn){const t=S.F[f.leash.t];if(t){const hx=f.x+f.face*16,hy=f.y-62,tx=t.x,ty=t.y-DIM[t.kind].h*0.55,d=Math.hypot(tx-hx,ty-hy),taut=d>f.leash.len*0.92;ctx.save();ctx.strokeStyle=FT.anch.col;ctx.lineWidth=taut?5:3;ctx.globalAlpha=0.9;ctx.setLineDash([7,5]);ctx.beginPath();ctx.moveTo(hx,hy);
+      if(taut)ctx.lineTo(tx,ty);else ctx.quadraticCurveTo((hx+tx)/2,Math.max(hy,ty)+Math.min(90,(f.leash.len-d)*0.5),tx,ty);ctx.stroke();ctx.setLineDash([]);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=0.35;ctx.lineWidth=10;ctx.stroke();ctx.restore();}}
+    if((f.mag||f.magT)&&!f.out&&!f.respawn){const k=f.magT?1:0.5+0.5*Math.sin(S.tick*0.4);ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=FT.grap.col;ctx.globalAlpha=0.35+0.4*k;ctx.lineWidth=3;const cy=f.y-DIM[f.kind].h*0.55;
+      for(let i=0;i<2;i++){ctx.beginPath();ctx.arc(f.x,cy,40+i*14+(S.tick%10)*0.8,0,Math.PI*2);ctx.stroke();}
+      if(f.magT){const g=S.F[f.magT.to];if(g){ctx.lineWidth=6;ctx.globalAlpha=0.5;ctx.beginPath();ctx.moveTo(f.x,cy);ctx.lineTo(f.x-f.vx*6,cy-f.vy*6);ctx.stroke();}}ctx.restore();}}
   if(!sil&&S.dark>0){const a=Math.min(1,S.dark/18,(240-S.dark)/10)*0.9;ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='rgba(2,3,8,'+a+')';ctx.fillRect(0,0,cw,ch);ctx.restore();
     for(const f of S.F)if(!f.out&&!f.respawn&&sprOk(f.kind)&&!(f.hide>0&&f.isBot))drawSprite(f,false,'rim');}
   if(!sil){AR.rainFront(fx.rt||0);worldXf();}
@@ -1967,7 +2064,7 @@ function drawSelect(){
 function drawSettings(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);ctx.fillStyle=RED;ctx.fillRect(0,0,cw,8);const u=UIS();
   T('SETTINGS',cw*0.06,ch*0.16,Math.min(80*u,cw/12),CREAM,'left');
-  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['DRAFT · THE GROUND BREAKS AWAY IN 3 STAGES',RULES.shrink?'ON':'OFF'],['DRAFT · RESULTS SHOW HOW YOU LOST',RULES.lossRep?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
+  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['DRAFT · THE ABYSS RISES · TALL ARENA',RULES.rise?'ON':'OFF'],['DRAFT · RESULTS SHOW HOW YOU LOST',RULES.lossRep?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
   it.forEach(([l,v],i)=>{const y=ch*0.32+i*rh,on=i===setI;hitRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84,()=>{setI=i;},()=>setAct(i,true));if(on){ctx.fillStyle=RED;ctx.fillRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84);}
     T(l,cw*0.06,y,Math.min(30*u,rh*0.5),on?INK:CREAM,'left');if(v)T(v,cw*0.06+Math.min(860*u,cw*0.84),y,Math.min(22*u,rh*0.4),on?INK:'#aaa','right',false);});
   T('↑ ↓ or mouse choose · ← → Space or click change · Esc back',cw*0.06,ch-24,Math.min(13*u,cw/90),'#77777e','left',false);
