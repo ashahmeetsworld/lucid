@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~06:38 AEDT · Toy 0.2.73: no two fighters share a move
+- Audit of every string for all eight fighters (rhythm, reach, where the rival goes, how it ends, who moves first): seven of eight shared one set of air attacks, and six shared one up E launcher. Now each has their own, from their hands in the approved move sets. 77 shared slots to 0; closest pair 0.05 to 1.27. No new effects.
+- Balance (560 Hard fights): every fighter within 7 points. A first try lifted Warden 19 points, so his E and forward E went back.
+- All tests pass, look 19/19. Report: games/fatal-frenzy/qa/strings-audit-0.2.73/report.md.
+
 ## 26 Dec 2026 ~06:23 AEDT · Overnight run wrap-up (no new build)
 - Smoothness pass on a four-fighter fight in every arena: the game costs about 2 ms a frame. Frames with the colour split cost about 14 ms more, all in full-screen colour passes that this machine (no graphics card) draws in software. The only cheaper ways change the picture, so nothing changed. Worth a look on his PC with the FPS COUNTER on.
 - Overnight report for Ashah: qa/overnight-26dec/report.md (versions 0.2.61 to 0.2.72, test table, findings, what to play first, what waits on him).

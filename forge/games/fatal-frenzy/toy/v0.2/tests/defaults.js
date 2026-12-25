@@ -13,6 +13,7 @@ const EXPECT={
     doll:0,    // DRAFT Hexer's doll on Q: OFF
     steal:0,breath:0,lossRep:0,shrink:0,rise:0,legacy:0, // other drafts: OFF
     mid:[0,undefined], // DRAFT gentler Normal: OFF (absent before 0.2.71)
+    ownAir:1, // every fighter's own air moves: ON since 0.2.73 (the combo audit; absent before)
   },
   tune:{hold:0,pops:0,danger:0, // effects lock: no readability layer over the effects
     poses:process.env.TOYLINK?[1]:[0,undefined], // attack drawings: never on Catalyst until he has seen them (TOYLINK=1 for the toy link, where they're on)

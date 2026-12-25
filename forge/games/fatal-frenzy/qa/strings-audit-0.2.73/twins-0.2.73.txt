@@ -1,0 +1,55 @@
+SAME MOVE NAME on two fighters: 0
+
+CLOSEST, same input, two fighters
+   1.27 Space E              anch:n_hook  ~  hex:h_bolt
+   1.27 down E               boun:b_hsweep  ~  echo:e_hsplitn
+   1.54 up Space x6          anch:n_cupn>n_hook  ~  hex:h_cupn>h_bolt
+   1.55 E                    ass:a_hcleave  ~  ward:w_bashE
+   1.58 down E               ass:a_hsplit  ~  ward:w_hfrost
+   1.62 up Q                 grap:g_leap  ~  anch:n_swing
+   1.64 fwd Space x6         boun:b_cstep>b_c2>b_cstep>b_c2  ~  ward:w_cshield>w_c2>w_cshield>w_c2
+   1.71 down E               boun:b_hsweep  ~  ward:w_hfrost
+   1.90 fwd Q                anch:n_reel  ~  hex:h_hook
+   2.07 Space Q              hex:h_bolt  ~  echo:e_c1>e_place
+   2.14 down Space E         grap:g_cstomp>g_c2  ~  boun:b_clow>b_c2
+   2.20 E                    grap:g_hhay  ~  ass:a_hcleave
+   2.29 down E               ass:a_hsplit  ~  boun:b_hsweep
+   2.47 up E                 grap:g_hup  ~  ward:w_hup
+   2.48 fwd E                boun:b_hthrust  ~  hex:h_hstaff
+   2.49 Space x6             boun:b_c1>b_c2>b_c3  ~  ward:w_c1n>w_c2>w_c3
+   2.49 Space Space Space E  boun:b_c1>b_c2>b_c3  ~  ward:w_c1n>w_c2>w_c3
+   2.53 fwd E                boun:b_hthrust  ~  ward:w_hram
+   2.59 down E               grap:g_hquake  ~  ward:w_hfrost
+   2.59 down E               ward:w_hfrost  ~  echo:e_hsplitn
+   2.61 fwd Space x6         ward:w_cshield>w_c2>w_cshield>w_c2  ~  hex:h_cstaff>h_c2>h_cstaff>h_c2
+   2.65 E                    grap:g_hhay  ~  ward:w_bashE
+   2.83 Space Q              ward:w_c1n>w_wall  ~  echo:e_c1>e_place
+   2.85 fwd Space x6         boun:b_cstep>b_c2>b_cstep>b_c2  ~  hex:h_cstaff>h_c2>h_cstaff>h_c2
+   2.92 E                    ward:w_bashE  ~  hex:h_pop
+   3.02 down E               ass:a_hsplit  ~  echo:e_hsplitn
+   3.03 down E               grap:g_hquake  ~  boun:b_hsweep
+   3.04 E                    anch:n_sweep  ~  hex:h_pop
+   3.04 down E               ward:w_hfrost  ~  hex:h_hsinkn
+   3.18 Space x6             ward:w_c1n>w_c2>w_c3  ~  echo:e_c1>e_c2n>e_c3n
+
+CLOSEST inside one fighter (different end move)
+   1.28 anch  down Space E (n_clow>n_c2)  ~  Space Q (n_hook>n_anchor)
+   1.82 hex   Space E (h_bolt)  ~  Q (h_c1)
+   1.82 hex   Space Space E (h_bolt)  ~  Q (h_c1)
+   1.82 hex   Space Q (h_bolt)  ~  Q (h_c1)
+   2.04 grap  down E (g_hquake)  ~  down Q (g_slam)
+   2.15 anch  E (n_sweep)  ~  fwd Q (n_reel)
+   2.16 anch  Q (n_anchor)  ~  fwd Q (n_reel)
+   2.31 anch  E (n_sweep)  ~  Q (n_anchor)
+   2.32 ward  up Space x6 (w_cupn>w_c1n)  ~  E (w_bashE)
+   2.33 ass   E (a_hcleave)  ~  down E (a_hsplit)
+   2.37 hex   down E (h_hsinkn)  ~  fwd Q (h_hook)
+   2.62 anch  Space E (n_hook)  ~  E (n_sweep)
+   2.63 anch  fwd E (n_hspear)  ~  fwd Q (n_reel)
+   2.65 rush  fwd Q (r_rush)  ~  down Q (r_slide)
+   2.66 anch  Space E (n_hook)  ~  Q (n_anchor)
+   2.66 boun  fwd E (b_hthrust)  ~  Q (b_whip)
+   2.68 ward  up Space x6 (w_cupn>w_c1n)  ~  fwd Q (w_bash)
+   2.83 anch  up E (n_hup)  ~  down E (n_hdrop)
+   2.88 boun  E (b_out)  ~  fwd E (b_hthrust)
+   2.89 hex   Space E (h_bolt)  ~  E (h_pop)
