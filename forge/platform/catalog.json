@@ -1342,6 +1342,13 @@
           "size": 2661979,
           "sha256": "2bf066c97e95613f7cc73b36bd86a0ccff27c22bca0f862b8ffbebc8b8440ad2",
           "notes": "Move sets ON (his go): Rushdown's gears, Echo's following shadow; old sets in Settings"
+        },
+        {
+          "version": "0.2.56",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.56/index.html",
+          "size": 2665593,
+          "sha256": "c11a3c4ff2050a270be77986df71b09d2872e61bb45ee1c16f67ed04893ecac9",
+          "notes": "Grappler's move set: hold, headbutts charge, E throw, Q magnet, break out on the headbutt"
         }
       ]
     }
