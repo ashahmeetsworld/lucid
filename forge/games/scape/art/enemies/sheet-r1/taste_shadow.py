@@ -97,17 +97,29 @@ def machine(rise, b=0):
     eclipse(s, cx+1, 66, 8, 1.)
     s.add(v, ox, oy); return s
 # ---------------------------------------------------------------- 4. the dealer, not an enemy
+def moon(s, x, y, age, r=7):                                # 0 new crescent .. 4 full
+    g = L(s.w, s.h); g.ell(x, y, r, r, CR); g.ell(x+2, y+2, 1, 1, '#e2cfae'); g.px(x-2, y+3, '#e2cfae'); q = L(s.w, s.h); q.ell(x, y, r, r, K)
+    if age != 4: g.ell(x + (4, 7, -7, -4)[age], y - 1, r, r, '#2a2040')
+    g.clip(q); g.outline(K); s.add(g); glow(s, x, y, 15, GOD, .75)
 def dealer(rise, b=0):
-    d_ = T.dealer('idle1' if b else 'idle0').im; W, H = 250, 200; s = L(W, H); cx = 125; gy = 188; pool(s, cx, gy-2, 74 if rise else 30, 9 if rise else 6, VIO, N3, b)
-    if rise:
-        lu = (cx, gy-44); cs = ('#3a1840', PKD, '#ff8a3a'); m = L(W, H)            # his shadow keeps his hat, and holds out his four hands
-        m.poly(curve([(cx-62, gy), (cx-54, 146), (cx-46, 104), (cx-43, 80), (cx-26, 67), (cx, 56), (cx+26, 67), (cx+43, 80), (cx+46, 104), (cx+54, 146), (cx+62, gy)], 10), K); [m.poly([(cx+q-7, gy-4), (cx+q+7, gy-4), (cx+q, gy+(6 if q % 3 else 2))], K) for q in range(-55, 60, 11)]; m.ell(cx, 52, 21, 18, K);
-        for i, (P, k) in enumerate(((([(20, 84), (60, 50), (86, 60), (100, 34)]), 0), (([(24, 104), (66, 98), (90, 122), (108, 100)]), 1))):
-            for e in (-1, 1):
-                Q = [(cx+e*x, y) for x, y in P]; x, y = Q[-1]; f = L(W, H); f.limb(curve(Q), 7, 2.4, K); [f.limb(curve([(x+q*.6, y), (x+q*1.3, y-7), (x+q, y-13)], 5), 1.5, .6, K) for q in (-6, -2, 2, 6)]; s.add(deep(f, (x, y-10), (N3, GOD, GO), 30, .015, 5))
-                p = (0, 2)[k] if e < 0 else (5, 1)[k]; g = L(W, H); g.ell(x, y-14, 6, 6, CR); g.ell(x + (-7, -4, 0, 0, 4, 7)[p], y-14, 6 if p not in (2, 3) else 0, 6 if p not in (2, 3) else 0, '#3a2a52'); q = L(W, H); q.ell(x, y-14, 6, 6, K); g.clip(q); s.add(g); glow(s, x, y-14, 12, GOD, .7)       # a moon in every hand, each at a different age
-        s.add(deep(m, None, stars=.022, gap=9).fade(gy-20, gy+8)); [s.add(deep(q, lu, ('#3a1840', PKD, '#ff8a3a'), 120, .01, 40).outline(N0)) for e in (-1, 1) for q in [L(W, H)] if q.poly([(cx+e*3, 104), (cx+e*7, 66), (cx+e*22, 70), (cx+e*31, 88), (cx+e*22, 92), (cx+e*26, 99)], K) is None]; [s.px(cx, y, GOD) or s.px(cx+1, y, GO) for y in (112, 122, 132)]
-        h = L(W, H); h.poly([(cx-22, 42), (cx-18, 14), (cx-6, 18), (cx+8, 12), (cx+19, 15), (cx+22, 42)], K); h.rect(cx-22, 30, 45, 1, K); h.ell(cx, 42, 46, 7, K); s.add(deep(h, None, stars=.02, gap=6)); s.rect(cx-20, 35, 41, 2, PKD); s.ring(cx, 42, 46, 7, GOD, 5, 175); eclipse(s, cx-8, 57, 4, .9); eclipse(s, cx+8, 57, 4, .9)
+    d_ = T.dealer('idle1' if b else 'idle0').im
+    if not rise: s = L(120, 90); pool(s, 60, 80, 30, 6, VIO, N3, b); s.add(d_, 27, 82 - d_.height); return s
+    W, H = 256, 262; s = L(W, H); gy = 244; cx = 74; lu = (cx, gy-46); cs = ('#3a1840', PKD, '#ff8a3a'); pool(s, 116, gy-1, 92, 11, VIO, N3)
+    def part(P, r0, r1, joints=(), l=lu, reach=130, st=.012, o=True): f = L(W, H); f.limb(curve(P), r0, r1, K); [f.ell(*p, q, q+.8, K) for p, q in joints]; g = deep(f, l, cs, reach, st, 6); s.add(g.outline(N0) if o else g)
+    def hold(P, age, up=False):                              # a long arm with a moon at the end of it
+        x, y = P[-1]; d = -1 if up else 1; part(P, 6, 2, [(P[1], 4.4), (P[2], 3.6)]); moon(s, x, y+d*11, age)
+        for q in (-1, 1): f = L(W, H); f.limb(curve([(x+q*1.5, y), (x+q*8, y+d*5), (x+q*8.5, y+d*12), (x+q*5, y+d*17)], 6), 1.7, .6, K); s.add(deep(f, (x, y+d*10), (N3, GOD, GO), 26, 0, 9).outline(N0))
+    hold([(150, 78), (196, 46), (226, 84), (220, 138)], 1); hold([(142, 70), (160, 34), (138, 18), (112, 32)], 4, False)
+    part([(176, 128), (202, 150), (206, 180), (196, 204)], 11, .8, st=.02); part([(170, 128), (190, 156), (188, 194), (178, 222)], 12, .8, st=.02)      # coat tails
+    for P in ([(166, 128), (184, 166), (166, 206), (178, gy-2)], [(154, 130), (164, 170), (146, 208), (156, gy+3)]): part(P, 10, 2.2, [(P[2], 3.4)]); s.add(deep((lambda f: (f.ell(P[-1][0]-4, P[-1][1], 7, 2.4, K), f)[1])(L(W, H)), lu, cs, 130).outline(N0))
+    hold([(122, 74), (70, 36), (24, 66), (20, 130)], 2); hold([(130, 72), (128, 126), (140, 160), (126, 196)], 0)
+    m = L(W, H); m.limb(curve([(168, 140), (170, 106), (156, 78), (130, 66), (104, 72), (88, 92)]), 18, 7, K); m.poly([(151, 112), (187, 112), (193, 152), (182, 144), (175, 158), (166, 147), (155, 160), (150, 146), (143, 152)], K); s.add(deep(m, lu, cs, 150, .016, 8).outline(N0))
+    [eclipse(s, x, y, r, .32, PKL, PKD) for x, y, r in ((168, 112, 6), (152, 88, 6), (131, 76, 5))]             # the buttons are asleep
+    h = L(W, H); h.poly([(66, 96), (98, 92), (100, 106), (94, 118), (85, 130), (81, 130), (71, 121), (66, 108)], K); s.add(deep(h, lu, cs, 110, .014).outline(N0))
+    a = math.radians(-9); R = lambda u, v: (84 + u * math.cos(a) - v * math.sin(a), 97 + u * math.sin(a) + v * math.cos(a))
+    c = L(W, H); c.poly([R(*p) for p in ((-20, 0), (-18, -18), (-19, -30), (-9, -26), (2, -31), (13, -29), (18, -20), (21, 0))], K); s.add(deep(c, None, stars=.02, gap=7).outline(N0)); s.line([R(-19, -7), R(20, -7)], PKD, 2)
+    c = L(W, H); c.poly([R(46 * math.cos(t), 7.5 * math.sin(t)) for t in [k * math.tau / 48 for k in range(48)]], K); s.add(deep(c, None, stars=.012, gap=7).outline(N0)); s.line([R(44 * math.cos(t), 7 * math.sin(t)) for t in [k * math.pi / 20 for k in range(1, 20)]], GOD)
+    eclipse(s, 76, 111, 5, .9); eclipse(s, 91, 109, 5, .9)
     s.add(d_, cx - 33, gy - d_.height); return s
 if __name__ == '__main__':
     for n, fn in (('sweet', sweet), ('cat', cat), ('machine', machine), ('dealer', dealer)): fn(False).im.save(f'{OUT}{n}-rest.png'); fn(True).im.save(f'{OUT}{n}-rise.png')

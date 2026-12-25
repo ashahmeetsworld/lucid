@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v2.0, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.1, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -25,6 +25,7 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Smell may be built first (his lean, 23 Dec: "its already a 9").
 
 ## His verdicts (newest first)
+- 26 Dec 2026, 1:04am AEDT, pins on taste-shadow-v0.2 (Ashah): shadow cat "YES THIS" (KEEP, it sets the look for Taste); the sweet's long arm and hand "this is pretty dope" (KEEP); dealer's shadow "THIS IS CLOSE BUT MAKE IT MROE LIKE THE CAT" (redrawn in v0.3: long, thin, stooped, legs like stilts, three sleeping buttons; not judged yet, not reviewed yet). Machine: no comment yet.
 - TASTE LOOK TEST (26 Dec, sheet-r1/taste-shadow-v0.2.png, drawing only, Ashah hasn't judged it). DRAFT idea: the lit thing is a harmless lure, its far-too-big shadow is the monster. One material for all four: black water with ripples, slow lights far down, a ring of light round nothing for an eye. OPEN (Ashah's): whether the four shadows are one thing. Reviewer finish / potential on v0.1, before one fix round, not scored again: sweet 6.5/9, cat 5.5/8.5, machine 7/8.5, dealer 7/8.5; reads as one family, finish not yet at the Smell/Ego bar.
 - 26 Dec 2026, 12:57am AEDT, all of Taste (Ashah): "all of the taste is cool but needs work.....i really dont know where these need to go to feel more cohesive...thats where it falls flat...i think stlyistically the deisgn qality is much lower thant he others....theres some decent dieas but i feel like the setting is a little mroe where the comsic horror vbes come in while act 1 is where it leans mostly spriits." Then: "its gotta feel jungian a ltitle bit, maybe slightly lovecrafitan, but with that surreal, dreamy, spirt vibes with it too."
 - 26 Dec 2026, 12:55am AEDT, pins on taste-redrawn-v0.4: cat "these ar ecool just need work"; lurker "cool i like it needs work tho"; dealer's open coat "cool needs work".
