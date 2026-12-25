@@ -42,5 +42,8 @@ Each feeling gets 0 to 3 at every stage (0 = absent, 3 = strong). Unwanted feeli
 ## How a run works
 Play each episode or mode as each profile, with real keys, from the way a player really arrives. Per stage log: time to read the goal, dead time, payoffs per poke, fails, the 0-3 marks, then one honest line on what it felt like. Then one line for the whole: the arc of feeling across it. Log the felt read beside the pass/fail.
 
+## Lessons from the runs
+- (Fatal Frenzy, 25 Dec 2026) Repeat each scripted match on about 12 seeds: single runs swing too much to mark. Have a separate reviewer recompute the numbers; it changed 8 marks. Before calling something a game problem, ask whether the script caused it (two scripts swung at each other through a floor for two minutes), and rerun without the suspect player. Film stills with every frame drawn, or the camera lags and the picture lies.
+
 ## What it gets us
 Finds where the game loses people, the biggest real-world failure. Turns feel into numbers tracked round to round. Aims fixes at pace and clarity before pixels. Makes the undercurrent (wonder for Scape, adrenaline for Fatal Frenzy) something measured, not hoped for.
