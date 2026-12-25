@@ -33,3 +33,8 @@ Left: the path below the gate at dusk still has stepped edges (wild ground); the
 - **The canal.** A stone footbridge with four lamps (4372,126) and the chandlers' boat tied up by a small landing, from ep 17 on. In ep 18 until they reach the lane: five townspeople at the water with their backs to us, who look round if you come close, and small candles in cups floating down from under the wall. No new lines or story steps.
 - Coming back through the gap, the view leans a little toward the water. The dark band across the top of the gap is gone. Each candle has a faint streak of light under it; the rest of the water is plain.
 - The bridge and boat don't block anything: the canal can still be waded, as before.
+
+## v0.89, 25 Dec. All DRAFT for Ashah to judge
+- **The canal holds.** You cross by the footbridge; the water blocks from either bank. Anyone already standing in it (an old save) can walk out.
+- **The Hanging Field** (from ep 17 on): lines between the crooks with coloured candles drying on them, and mist lying in it from about 5 to 10:30 in the morning.
+- Three trees added (4606,196), (4648,222), (4322,226), solid at the trunk. The wall's evening shadow fades out softly, the arches are bigger, the candles leave short broken streaks in the water.
