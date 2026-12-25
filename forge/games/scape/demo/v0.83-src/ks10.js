@@ -4,9 +4,10 @@
 // If the boy strays off the way he just walks with him again, no barking. The dam scene and the night after it are untouched: this ends on the bank.
 const RT92 = {stall: polyOf([[318, 588], [330, 408], [402, 366], [492, 360]]), town: polyOf([[492, 360], [402, 366], [330, 408], [320, 586]]), loaf: polyOf([[912, 2864], [1016, 3024]]),
   south: polyOf([[912, 2864], [930, 2935], [1032, 3040], [1064, 3064], [1064, 3120], [1088, 3160], [1288, 3352], [1344, 3424]]), stones: polyOf([[2664, 2696], [2368, 2864], [2110, 2932], [1950, 2992], [1328, 3112], [1320, 3176], [1344, 3424]]),
-  shed: polyOf([[352, 3640], [784, 3712], [880, 3712], [906, 3728]]), yard: polyOf([[258, 198], [294, 174], [348, 156], [354, 150], [366, 120], [366, 108], [390, 84], [420, 66], [426, 60], [438, 42], [446, 26]]), dam: polyOf([[1360, 3432], [1400, 3440], [1560, 3424], [1664, 3410]])};
+  shed: polyOf([[352, 3640], [610, 3680], [650, 3686], [720, 3716], [784, 3726], [880, 3722], [906, 3728]]), yard: polyOf([[258, 198], [294, 174], [348, 156], [354, 150], [366, 120], [366, 108], [390, 84], [420, 66], [426, 60], [438, 42], [446, 26]]), dusk: polyOf([[262, 3978], [300, 3975], [330, 3962], [380, 3950], [500, 3906], [612, 3868], [660, 3850], [780, 3780], [880, 3726], [906, 3728]]), dam: polyOf([[1360, 3432], [1400, 3440], [1560, 3424], [1664, 3410]])};
 const LD92 = {tag: '', wait: false, bk: 0};
 function way92() { const S = story; if (!dogC.on || dogC.dead || S.dogGone || cut || convo || pending || chase.on || S.chasing || stick.on || dam.swim || TITLE) return '';
+  if (S.day === 1 && S.jamDone && !S.glimmer) return scene === 'wild' ? 'dusk' : '';   // the end of day 1: the same way home, before dark
   if (S.day === 2 && S.eggs) { if (scene === 'haven') return S.haven1 ? S.dungeon1Done ? '' : 'town' : 'stall';
     if (scene === 'wild' && S.haven1) return S.dungeon1Done ? S.home2 ? '' : 'stones' : S.chased ? '' : items.has('loaf01') ? 'loaf' : 'south'; return ''; }
   if (S.day === 3 && scene === 'wild' && d3s31() === 2) return D3C.rollT >= 0 || D3C.joke > 0 ? '' : 'shed';

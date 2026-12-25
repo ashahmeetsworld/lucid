@@ -830,3 +830,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 25 Dec 2026, evening AEDT · Scape · Act 2 story talk: starting page v0.1
 - A private Claude Doc holds what Ashah has settled for Act 2 (with dates) and what is still open, one question per gap. Nothing new was decided.
 - Next: the act mission, with Ashah, then zones, arcs and episodes. The Act 2 full build waits on this.
+
+## 25 Dec 2026, 7:45pm AEDT · Scape · ranch and valley: walks that need no words, paths, unseen walls
+- v0.99.38 LIVE: the dog leads four walks on days 2 and 3 where nothing showed the way; three load stutters gone.
+- v0.99.41 (going up): Grandma's paths join the roads smoothly, the yard's unseen edge has a fence and trees, the dog leads home on day 1.
+- Outlands reference sheet v1.0 ready for Ashah to pick from (project files, private). The bigger outlands look waits for those picks.
