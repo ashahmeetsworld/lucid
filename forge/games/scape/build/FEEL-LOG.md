@@ -1,6 +1,9 @@
 # Scape · feel log (living file, started 25 Dec 2026 12:36pm AEDT)
 Feel test v1.2 (forge/studio/FEEL-TEST.md). No ships from these runs (Ashah 12:35pm): findings only, used after the Sat 2am reset (updates scheduled 2:30am, his play notes first).
 One line per finding, newest last. Push after every run.
+## ASHAH'S PLAY NOTES, 25 Dec 2026 (v0.99.2), do ALL of these first on Saturday, before the bot findings
+- 1:25pm (day 2, first dungeon done, heading home): "moments of lag"; "still hard walls"; "the pathways and stuff everywhere are a little buggy and broken. Like the up and right path at grandmas house and then it just suddenly moves in another direction." "I reckon the valley needs almost a complete rebuild getting the angles and stuff like that." "the scenery and atmosphere is honestly so good first 2 days." "It's just the outlands and the open plains that need that fixing up so it's all smooth and seamless and logical and engaging." Feel tests should hunt exactly this: path direction snaps, invisible/hard walls, lag spikes, angles on the plains.
+
 Format: build | episode | profile | stage | marks (boredom/confusion/frustration/drift, wanted) | felt line | suggested fix
 
 ## SPEED (Ashah 25 Dec 12:52pm: "everything optimised... nothing slogs"), measured on v0.99.2, headless, 4 CPU cores, no GPU
