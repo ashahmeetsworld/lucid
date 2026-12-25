@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:00 AEDT · toy 0.2.31 (toy link only): rocket rider out
+
+- Eight fighters in select; the ninth slot waits for the new Twister. His 18:55 call: all fighters go back to the briefing level (essence thread); the toy keeps to shared work until the brief lands.
+
+---
+
 ## 25 Dec 2026, ~19:00 AEDT · toy 0.2.30 (toy link only): the Easy bot fights
 
 - Easy now moves and swings from the start and builds over the match, but lets strings go after two hits. The faster 1v1 frenzy draft starts off: it let mashers beat Hard.
