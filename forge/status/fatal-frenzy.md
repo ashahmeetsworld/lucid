@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~03:10 AEDT · Toy 0.2.49 (Catalyst + toy link)
+- The three main arenas are painted: a skyscraper being built (breaks), a grand old hotel (sinks), a night market on a bridge street (splits). Places are drafts.
+
 ## 26 Dec 2026 ~03:00 AEDT · Toy 0.2.48 (Catalyst + toy link)
 - The third menu look is in; the button by the gear cycles all three. Fault Line stays the default.
 
@@ -412,3 +415,26 @@ For the A·M·W OS / Zeitgeist Hub:
 
 For the A·M·W OS / Zeitgeist Hub:
 - Fatal Frenzy content now has a look, his call 26 Dec 2026: "i think the Skyline menu would look great as the visual style for Fatal Frenzy content...both fo thes ehonestly". The content side can make covers and titles with the kit.
+
+---
+
+## 26 Dec 2026 · art for the three main arenas, v1.0
+- His ask: the three ways of giving way (it breaks, it sinks, it splits) "in unqiue places within the setting that each shwocase the world and city at alrge".
+- Done: painted backdrops and floors for all three in games/fatal-frenzy/art/arenas-v1.0/ (frames in proof/). Each was judged by a separate reviewer in the real match view with four fighters: breaks 9 potential, 8.5 execution; sinks 9 and 8; splits 9 and 7.5, its last flagged bug fixed after that score and checked by the maker only. Drawing cost is within about 1 ms of the old arena.
+- DRAFT: the places (unfinished skyscraper, grand old hotel, night market on a bridge street) are ours. He hasn't picked them.
+- Nothing shipped from here; the build thread puts them in the toy.
+- Studio Book: one lesson in TRANSFER.md on backgrounds and gaps.
+
+---
+
+## 26 Dec 2026 · project deck v2.4, the Fault Line and Skyline look
+- His ask: "please capture some of this stylisation in the new fatal frenzy project deck bc both fo these vibes are it". Fault Line is his pick.
+- Done: live deck https://claude.ai/artifact/5qCcVizn6U6GrBKK9RKQXH (version 1798213229-42be). Plan: decks/fatal-frenzy/style-plan-v1.0.md.
+  - Fault Line: Value, Product and Strategy dividers (kit chapter words over a real 0.2.11 capture, split by the kit crack), plus Every match is an event, The match and Three lines.
+  - Skyline: cover, World divider, Bigger than the match and the end page.
+  - A quiet kit crack under short headlines on every other page.
+- Words, his logo and the page order unchanged. All pieces from the content style kit v1.0 (games/fatal-frenzy/design/content-kit/deck/), no lettering of our own. All 52 pages render-checked.
+- Menu design files read only, untouched.
+
+For the A·M·W OS / Zeitgeist Hub:
+- The Value and Strategy dividers (your chapters) now carry the kit's crack and chapter words. The words on them are unchanged.

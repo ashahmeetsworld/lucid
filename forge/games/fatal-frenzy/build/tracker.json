@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 2:40 am Melbourne time",
- "now": "New menus are live on Catalyst. Painted arenas next",
+ "updated": "Sat 26 Dec, 2:48 am Melbourne time",
+ "now": "Painted arenas are live. Match setup and intro next",
  "sections": [
   {
    "title": "Play, watch and mark",
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.47",
+     "0.2.49",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -35,6 +35,12 @@
      "The style kit: make a post, story or loop",
      "New",
      "https://claude.ai/artifact/R4Gc2srmnQ5HjwDP2aGMGa"
+    ],
+    [
+     "wait",
+     "Project deck in the new look",
+     "v2.4",
+     "https://claude.ai/artifact/5qCcVizn6U6GrBKK9RKQXH"
     ]
    ]
   },
@@ -48,13 +54,18 @@
      "0.2.47"
     ],
     [
-     "doing",
-     "Menu switch button: Skyline is in, the in-between look is next",
-     "0.2.47"
+     "done",
+     "Small button to switch between the three menu looks",
+     "0.2.48"
     ],
     [
      "doing",
      "Match setup: fighters in Fault Line, then arena in Skyline, pick the bots too",
+     "You"
+    ],
+    [
+     "doing",
+     "Match intro: all 2, 3 or 4 fighters crack in before the fight, skippable",
      "You"
     ],
     [
@@ -78,22 +89,22 @@
      "0.2.43"
     ],
     [
-     "doing",
-     "Arena 1, it breaks: a skyscraper still being built (playable, art being painted)",
-     "0.2.44"
+     "done",
+     "Arena 1, it breaks: a skyscraper still being built",
+     "0.2.49"
+    ],
+    [
+     "done",
+     "Arena 2, it sinks: a grand old hotel sliding into the pit",
+     "0.2.49"
+    ],
+    [
+     "done",
+     "Arena 3, it splits: a night market on a bridge street",
+     "0.2.49"
     ],
     [
      "doing",
-     "Arena 2, it sinks: a grand old hotel sliding into the pit (playable, art being painted)",
-     "0.2.44"
-    ],
-    [
-     "doing",
-     "Arena 3, it splits: a night market on a bridge street (playable, art being painted)",
-     "0.2.44"
-    ],
-    [
-     "todo",
      "Playtest every arena: 1 to 3 bots, all difficulties, every kind of player",
      "You"
     ],
@@ -108,8 +119,8 @@
      "Style kit"
     ],
     [
-     "todo",
-     "Two teaser trailers from the best playtest moments: Fault Line and Skyline",
+     "doing",
+     "Two teaser trailers: rough Skyline cut is in the chat, full pair next",
      "About 8 am"
     ]
    ],

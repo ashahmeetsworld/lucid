@@ -1,0 +1,3 @@
+C(){ echo "S.F.forEach((f,i)=>{if(!f.out&&!f.respawn){f.y=Math.min(f.y,0);f.x=[$1][i];f.vx*=.2}});cam.x=0;cam.y=$2;cam.w=$3"; }
+G(){ echo "S.gapR=$1;S.gapL=-$1;S.sp.c=$2;S.sp.st=$3;S.sp.t=150"; }
+node shoot.js splits ${O:-/tmp/s} "p1::420::::$(C -620,-210,250,560 -190 2000)" "p2::420::$(G 80 70 0)::$(C -620,-240,250,560 -190 1900);S.gapR=80;S.gapL=-80;S.sp.c=70" "p3::420::$(G 240 100 0)::$(C -620,-390,400,600 -170 2000);S.gapR=240;S.gapL=-240;S.sp.c=100;S.sp.st=1;S.sp.t=90" "p4::700" "p5::420::$(G 160 0 0)::$(C -620,-440,450,600 -150 2000);if(S.tick>=398){S.gapR=240;S.gapL=-240}" "p6::420::$(G 480 60 0)::S.F.forEach((f,i)=>{f.x=[-640,-545,560,680][i];f.y=Math.min(f.y,0);f.vx*=.2});cam.x=0;cam.y=-190;cam.w=2000;S.gapR=480;S.gapL=-480;S.sp.c=60" "$@"

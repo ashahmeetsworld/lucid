@@ -13,7 +13,7 @@ for d in ['shared']+ids:
     if d!='shared':
         meta[d]=json.load(open(O+d+'/meta.json'))
         for k,m in meta[d].items():
-            if os.path.exists(f'{O}{d}/{k}_whole.png'):m['w']=Image.open(f'{O}{d}/{k}_whole.png').width
+            if isinstance(m,dict) and os.path.exists(f'{O}{d}/{k}_whole.png'):m['w']=Image.open(f'{O}{d}/{k}_whole.png').width
 r=lambda f:open(f'{D}/{f}.js').read()
 core=r('core').replace("const PX=4,IM={};","const PX=4,IM={};\n  const META="+json.dumps(meta,separators=(',',':'))+";\n  const ART="+json.dumps(art,separators=(',',':'))+";")
 js=core+r('shared')+''.join(r(a) for a in ids)+'  return{'+','.join(ids)+',preload(){for(const k in ART)im(k);}};\n})();\n'
