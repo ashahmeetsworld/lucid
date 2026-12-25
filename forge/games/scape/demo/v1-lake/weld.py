@@ -5,7 +5,7 @@ src, out, ver = sys.argv[1:4]; D = pathlib.Path(__file__).parent; h = pathlib.Pa
 MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'; assert h.count(MARK) == 1
 A, Z = '\n/*KL1*/\n', '\n/*KL1 END*/\n'
 if A in h: h = h[:h.index(A)] + h[h.index(Z) + len(Z):]
-J = json.load(open(D / 'lake.json')); js = (D / 'kl1.js').read_text(encoding='utf-8')
+J = json.load(open(D / 'lake.json')); js = (D / 'kl1.js').read_text(encoding='utf-8') + (D / 'fly17.js').read_text(encoding='utf-8')
 for k, v in {'__MOUTH__': json.dumps(J['mouth']), '__GW__': str(J['gw']), '__GH__': str(J['gh']), '__GRID__': J['grid'], '__DECO__': (D / 'deco.json').read_text(), '__PNG__': base64.b64encode((D / 'lake.png').read_bytes()).decode()}.items(): js = js.replace(k, v)
 h = h.replace(MARK, A + js + Z + MARK)
 for a, b in [("hero.x > 3700 && hero.x < 5420 && hero.y > -60 && hero.y < 1800;", "(hero.x > 3700 && hero.x < 5420 && hero.y > -60 && hero.y < 1800 || typeof lkSee === 'function' && lkSee());"),

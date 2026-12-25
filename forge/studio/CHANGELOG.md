@@ -3,6 +3,7 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-25 · Fatal Frenzy · TRANSFER.md: compare every character's most-pressed button; a pull has to scale with distance.
 - 2026-12-25 · Fatal Frenzy · ESSENCE.md v1.0 (new): his essence definition and tests, how a line should read (from Scape's flags), and a draft method for dissecting a fighter. Linked from README.
 - 2026-12-25 · Fatal Frenzy · FEEL-TEST.md: the village child profile written out (v1.2 had only its name) and how to run it, after Fatal Frenzy's first run.
 - 2026-12-25 · Fatal Frenzy · FEEL-TEST.md: "Lessons from the runs" added after its first run (repeat seeds, separate reviewer, script or game?).
