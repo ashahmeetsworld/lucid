@@ -6,6 +6,7 @@ How Lucid makes games, learned from the games themselves. Every Lucid game proje
 |---|---|
 | `TRANSFER.md` | Cross-game transfer of knowledge: principles, practices and pitfalls each game learned, with reasoning, plus per-game translation notes. One store; each game reads it through its readiness pack (its window). |
 | `new-game/READINESS-TEMPLATE.md` | The window every game builds on day one: its readiness pack, read first by every build run. |
+| `ESSENCE.md` | How to find the essence of a character, place or system: his definition and tests, how a line should read, and a draft method for dissecting a fighter. |
 | `FEEL-TEST.md` | The feel test every game runs with its play tests: unwanted feelings, wanted feelings, player profiles, marks 0 to 3. Each game keeps its own wanted list and players in its window. |
 | `QUALITY-GATES.md` | Start, middle and end gates for every job: the job card, checks while building, the honest end score, usage rules. |
 | `PLAYBOOK.md` | Part 1: how Ashah works. Part 2: how we build. Each entry is a recipe any project can copy. |
