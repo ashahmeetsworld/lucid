@@ -838,6 +838,13 @@
           "size": 1142480,
           "sha256": "2480929bb81c9ad9c121bf8fb1d4c834030fd2149b00d47a1b372b7949aa1caf",
           "notes": "his 18 Dec rules: abyss-only deaths, flat knockback, frenzy from getting hit, longer rounds"
+        },
+        {
+          "version": "0.2.14",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.14/index.html",
+          "size": 1166866,
+          "sha256": "ebb7f1fcc40da671d84dd870a035d6dc77da9c671552a05bc0d17efced1e4dd4",
+          "notes": "the other seven get their own kits; tools drawn on screen; smarter bot recovery"
         }
       ]
     }
