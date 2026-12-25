@@ -48,7 +48,7 @@ def shop():
     for x, y, c, i in ((82, 10, '#f6efdd', 'cat'), (208, 12, '#b8d8e8', 'moon'), (86, 34, '#f0d890', 'bun')): w.r(x, y, 19, 20, c); w.r(x, y, 19, 1, '#ffffff'); w.r(x, y + 19, 19, 1, dim(c, .3)); icon(w, x + 5, y + 5, i, '#a84a50', 0)
     w.r(208, 36, 19, 18, '#f6efdd'); w.r(208, 36, 19, 5, '#c84a48'); [w.r(210 + i % 5 * 3, 43 + i // 5 * 3, 2, 2, '#8a8090') for i in range(15)]; P.add(w, x0, y0, mirror=0)
     for yy in range(y0, y1, 12):                                                                                                      # worn lino, two warm colours, a clean path from the door
-        for xx in range(x0, x1, 12): q = '#b89a88' if (xx - x0 + yy - y0) // 12 % 2 else '#8c6e74'; q = mix(q, '#a08480', R.random() * .35 + (.35 if abs(xx - 194) < 26 and yy > 210 else 0)); ww, hh = min(12, x1 - xx), min(12, y1 - yy); G.r(xx, yy, ww, hh, q); G.r(xx, yy, ww, 1, lit(q, .14)); R.random() < .06 and G.r(xx + 3, yy + 5, 6, 2, dim(q, .3))
+        for xx in range(x0, x1, 12): q = '#a88a80' if (xx - x0 + yy - y0) // 12 % 2 else '#937477'; q = mix(q, '#a08480', R.random() * .35 + (.35 if abs(xx - 194) < 26 and yy > 210 else 0)); ww, hh = min(12, x1 - xx), min(12, y1 - yy); G.r(xx, yy, ww, hh, q); G.r(xx, yy, ww, 1, lit(q, .14)); R.random() < .06 and G.r(xx + 3, yy + 5, 6, 2, dim(q, .3))
     # the raised step in front of the back rooms
     G.r(136, y0, 104, 26, '#c08a58'); [G.r(136, y0 + j, 104, 1, '#98683f') for j in (8, 17)]; G.r(136, y0, 104, 1, '#8a5a3c'); G.r(136, y0 + 25, 104, 2, '#f0c890'); G.r(136, y0 + 27, 104, 9, '#8a5a40'); [G.r(x, y0 + 27, 1, 9, '#6a4234') for x in range(150, 240, 17)]; G.r(136, y0 + 36, 104, 4, '#5e525e'); P.block(136, y0, 240, y0 + 36); P.light(182, y0 + 14, 34, 150, '#ffc878', .75)
     [(G.ell(x, y0 + 45, 3, 4, '#5a6a8a'), G.ell(x, y0 + 44, 2, 2, '#8a9aba')) for x in (160, 168)]
@@ -97,6 +97,9 @@ def shop():
     G.r(176, 282, 48, 18, '#a84c4c'); G.r(179, 285, 42, 12, '#cc6c60'); [G.r(183 + i * 9, 289, 5, 4, '#f0c890') for i in range(4)]; G.r(176, 300, 48, 9, '#6a5a60'); P.block(120, 298, 174, 320); P.block(226, 298, 280, 320); P.open(180, 282, 220, 308); P.light(200, 306, 20, 60, '#a8b8f0', .5)
     for x, y in ((94, 200), (187, 192), (300, 188)): P.light(x, y, 62, 120, '#ffc878', .5); s = Spr(22, 74); s.r(10, 0, 1, 60, '#2a2438'); s.poly([(6, 58), (16, 58), (21, 67), (1, 67)], '#4a7a70'); s.r(6, 58, 10, 1, '#90c0b0'); s.r(5, 67, 13, 3, '#fff0b8', 255); P.add(s, x - 11, y, lift=66, key=y + 100, mirror=0)
     P.meta.update(name='shop', cast='city', tag='Draft 0.1  ·  the corner shop', start=[200, 286, 1], doors=[dict(x=200, y=298, to='back', label='to go out', r=17)], folk=[dict(r=2, x=318, y=184, d='front'), dict(r=11, x=112, y=236, d='left'), dict(r=6, x=258, y=250, d='left')], floor=.12, fx='room', mirror=0)
+    yy, xx = np.mgrid[:H, :W]                                                                                                       # everything that stands on the floor holds it down
+    for t in P.things:
+        if t.solid and t.lift == 0 and t.y > y0 + 12: a, _, c, _ = t.solid; [G.tint((xx >= t.x + a - q) & (xx < t.x + c + q + 2) & (yy >= t.y - 10) & (yy < t.y + 1 + q), '#1c1230', .2) for q in (1, 4)]
     P.bake(); P.write('out/shop'); return P
 GLOW = '#58f0b0'
 def tube_tank(h=88, w=30, c=GLOW, fish='jelly', R=random.Random(5)):
