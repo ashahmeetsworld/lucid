@@ -6,6 +6,7 @@ One line per finding, newest last. Push after every run.
 - 2:07pm (up to the roots breaking through the wall, ep 4): "insanely mindblowing"; "well paced engaging"; "it's becoming its own game w the cutscene moments and storytelling beats and things guide u around and I love the camera movements". Calibration: what works = cutscene moments, story beats, guidance that leads you, camera moves. Keep these; don't trade them away in the plains rebuild.
 - 2:16pm: "the most like atmospheric scene visual feeling is when u get to the runes for the first time it's pure magic"; "the build up to the runes too it was dope af". AMBIENCE ANCHOR #2 (ep 2 arrival at the runes + the build-up), beside ep 14's night street. Note: the spirit wood is also the slowest scene on a no-GPU box: speed it up WITHOUT touching its look.
 - 2:16pm: "so far the game doesn't do a great job at teaching shift". Shift = run (walk) and dodge (fight). Saturday: teach it in play, shown not told (a first moment that needs speed, the key drawn beside him like the v0.99 arrows), and the dodge before the first real fight. Design WITH him.
+- 2:17pm: "The sound effects are great"; "I love the way the grass rufffles and birds fly about those details really bring it to life". Keep and spread: reactive grass, birds lifting, sound. These are the cheap life that fixes boredom on the plains.
 
 Format: build | episode | profile | stage | marks (boredom/confusion/frustration/drift, wanted) | felt line | suggested fix
 
