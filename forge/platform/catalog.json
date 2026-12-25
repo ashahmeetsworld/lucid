@@ -1454,6 +1454,13 @@
           "size": 2693807,
           "sha256": "5e57115065fc3312d3a87c85a4167f1326bf336bccf3e9db79f8b014efa5f072",
           "notes": "The step from Easy to Normal measured; gentler Normal as a draft (off)"
+        },
+        {
+          "version": "0.2.72",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.72/index.html",
+          "size": 2694427,
+          "sha256": "9c42f52bb5ca9b1239ead562cdb098fa0553e3640f5ca6533c765bb7e4321635",
+          "notes": "Test hook so the player scripts can see the arena (same fight as 0.2.71)"
         }
       ]
     }
