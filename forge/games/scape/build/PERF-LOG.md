@@ -33,6 +33,7 @@ Per round: what we thought, what it really was, before/after, what changes next 
 10. LAG FIX G (weldG.py). A guess, not a measured freeze: some graphics drivers finish building a shader on its first real draw, so the dream look's shaders are now drawn once at the title. Same picture to the pixel. Judge it by the F9 list.
 11. LAG FIX H (weldH.py). Thought: the final walk was clean, so the freezes were gone. Real: its legs were one second long. The recorder caught two freezes six seconds into a walk in ep 16. New test, perf-sweep.js: puts the player on every screen of the whole map with the ground stubbed out, 46 story stages, some at night and some at midday. Found: ep 16's rain pools worked out dot by dot (177 ms -> 2.5), Kindlewick's stored ground unpacking on first sight (about 200 ms -> 3; now unpacked while loading). Both identical dot for dot.
 Left, each about 45 ms once on its own: Kindlewick's house sprites built several at a time (only when a whole screen appears at once), the great animal in the grass by the mine (ART43 paint). openMine40 is about 0.5 s but sits behind a black screen.
+12. LAG FIX I + J (weldI.py, weldJ.py), from Ashah's own words: the mine "starts getting slow as you fight enemies". Thought: dungeons are fine, six seconds a room said so. Real, from a bot that stays and fights (perf-dungeon-fight.js, 60 to 90 s a room): the first room does hold 60 here and nothing piles up, but (I) the outdoor ground painter kept working behind the dungeon, 3.5 ms a frame -> 0.2; and (J) the mine's dark was worked out again for every dot under every light, and beaten enemies, arrows and hearts are lights too. Up to 27 lights: 14 to 16 ms of dark -> 8 to 10. Same dark to the dot on 2,350 frames. The bell: 436 frames over 14 ms -> 207, worst 75 -> 35 (not counting the first frame). Still heavy: the choir's biggest light, about 10 ms here for the dark alone.
 Checked and fine: 11 dungeon rooms (60 fps on this box), outdoor fights (4 to 11 ms a frame), 25 minutes of play squeezed together (heap 26 -> 28 MB, no slower), saving, and the main loop, which does stop behind a dungeon.
 
 ## Rounds by the ranch thread, 25 Dec afternoon (launch, loading, saving, Catalyst)
@@ -53,6 +54,7 @@ Launch: the title is up about 1.1 s after the file is there (this box). Catalyst
 - In any test that runs per person or per object, put the cheap position check first and the story question last.
 - Never loop over WL_OBJ (30,753 things) per frame. Use WL_BUCK, or a kept list.
 - "First time you see X" work is a freeze waiting to happen. If the answer never changes, store it; if it does, slice it.
+- Time a fight for as long as a player fights, and until the end of the room. Six seconds proves nothing.
 - Short walks hide freezes too. Sweep every screen of the map (perf-sweep.js) before calling a build clean.
 - Averages hide freezes. perf-spikes.js walks from each jump and names the function behind every slow frame. It found in 20 minutes what the averages had missed all day.
 - Time the same walk in old builds before blaming the newest one.
