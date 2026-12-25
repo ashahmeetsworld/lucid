@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.67';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.68';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -109,7 +109,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   a_c1:{cls:'light',su:3,ac:3,re:9,dmg:3,kb:3,stun:13,hs:3,bx:null,reach:66,top:-86,h:36,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
   a_c2:{cls:'light',su:3,ac:3,re:10,dmg:3,kb:3,stun:13,hs:3,bx:null,reach:64,top:-82,h:40,kx:1,ky:0.2,jab:1,ck:'c2',fr:'back'},
   a_c3:{cls:'light',su:4,ac:8,re:12,dmg:2,kb:4,stun:14,hs:2,around:1,reach:72,top:-92,h:72,kx:0.6,ky:0.3,multi:4,jab:1,ck:'c3',fr:'spin'},
-  a_c4:{cls:'light',su:4,ac:5,re:16,dmg:5,kb:7,stun:22,hs:4,bx:-20,reach:72,top:-170,h:110,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'rise'},
+  a_c4:{cls:'light',su:3,ac:3,re:18,dmg:5,kb:7,stun:22,hs:5,bx:24,reach:40,top:-220,h:190,kx:-0.15,ky:1.25,jc:1,ck:'rise',fr:'rise'} /* v0.2.68 the rising needle is a needle: a thin, tall column a step in front, quick out, slow back */,
   a_cdel:{cls:'light',su:6,ac:3,re:14,dmg:7,kb:8,stun:20,hs:6,bx:null,reach:104,top:-78,h:28,kx:1,ky:0.3,lunge:7,ck:'pierce',fr:'blink'},
   a_clow:{cls:'light',su:4,ac:4,re:11,dmg:4,kb:4,stun:17,hs:3,bx:null,reach:86,top:-28,h:28,kx:0.3,ky:0.9,ck:'low',fr:'low'},
   a_clunge:{cls:'light',su:4,ac:5,re:18,dmg:4,kb:4,stun:16,hs:3,bx:null,reach:94,top:-80,h:30,kx:1,ky:0.25,lunge:10,ck:'lunge',fr:'blink'},
@@ -132,7 +132,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_hthrust:{cls:'heavy',su:6,ac:10,re:16,dmg:3,kb:9,stun:14,hs:3,bx:null,reach:98,top:-82,h:34,kx:1,ky:0.35,multi:3,mlast:1,lunge:9,fr:'blink',wf:'wind'},
   r_hup:{cls:'heavy',su:6,ac:10,re:14,dmg:3,kb:10,stun:20,hs:3,bx:-30,reach:96,top:-180,h:120,kx:0.1,ky:1.2,multi:3,mlast:1,jc:1,fr:'jump',wf:'wind'},
   r_hsplit:{cls:'heavy',su:7,ac:8,re:16,dmg:4,kb:8,stun:16,hs:3,around:1,reach:90,top:-32,h:32,kx:0.8,ky:0.6,multi:4,mlast:1,fr:'blink',wf:'wind'},
-  r_c4:{cls:'light',su:4,ac:5,re:14,dmg:5,kb:7,stun:22,hs:4,bx:-20,reach:76,top:-170,h:110,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'jump'},
+  r_c4:{cls:'light',su:3,ac:6,re:14,dmg:5,kb:7,stun:22,hs:5,bx:-10,reach:74,top:-150,h:110,kx:0.25,ky:1.15,jc:1,ck:'rise',fr:'jump',rise:11} /* v0.2.68 his up Space is a jumping knee: he goes up with you (it was the same rising hit as the Assassin's) */,
   n_anchor:{cls:'special',sp:1,su:12,ac:0,re:20,dmg:9,kb:7,stun:22,hs:6,reach:0,top:0,h:0,kx:0.8,ky:0.4,pull:1,shot:{vx:11,w:40,h:30,life:62,y:-50}},
   /* v0.2.41 Anchor's leash (his pick, 25 Dec 18:56): Space hooks you and the chain stays on; Space again yanks you in, E swings you into the others, Q drags you over the edge */
   n_hook:{cls:'light',su:7,ac:0,re:14,dmg:3,kb:0,stun:24,hs:4,reach:0,top:0,h:0,kx:0,ky:0,hook:1,shot:{vx:15,w:36,h:28,life:24,y:-60}},
