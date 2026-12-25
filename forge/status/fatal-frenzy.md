@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~03:00 AEDT · Toy 0.2.50 (Catalyst + toy link)
+- Readability in the new arenas: the camera keeps players clear of the health cards; lighter air behind fighters in the skyscraper and the hotel.
+
 ## 26 Dec 2026 ~03:10 AEDT · Toy 0.2.49 (Catalyst + toy link)
 - The three main arenas are painted: a skyscraper being built (breaks), a grand old hotel (sinks), a night market on a bridge street (splits). Places are drafts.
 
