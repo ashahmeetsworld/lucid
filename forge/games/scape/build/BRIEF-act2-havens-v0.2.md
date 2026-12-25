@@ -1,4 +1,4 @@
-# Act 2 havens · build brief v0.1 (25 Dec 2026)
+# Act 2 havens · build brief v0.2 (25 Dec 2026)
 Walkable first drafts, one at a time: 3 the city, 4 the Heart, 5 the Throat. LOCKED = Ashah's own call. DRAFT = my fill-in, his to change. OPEN = not decided, left out of the build.
 Refs (other artists' work: this folder only, never the repo; drawn from, never cut, tiled or traced): refs/haven3-city-refs.jpg, haven4-heart-refs.jpg, haven5-throat-refs.jpg.
 
@@ -7,9 +7,20 @@ Refs (other artists' work: this folder only, never the repo; drawn from, never c
 - No rot inside (LOCKED: outlands only). No story scenes, no written talk. People stand, work and walk; signs carry shapes, not jokes or names.
 - Get in: number keys 3, 4, 5 in story mode (LOCKED 19 Dec: keys jump to havens as built). Same key or Esc goes back to the exact spot. Nothing is saved while inside; the Act 1 save is untouched.
 - Current boy and party sprites stand in until the older Act 2 ones exist (DRAFT).
-- Bar: Kindlewick night street for light and air, Kindlewick square for finish. Reviewer scores against the refs and those two; honest score on the ship note.
+- Bar: Kindlewick night street for light and air, Kindlewick square for finish, the ranch for proportion, cliff country for height (Ashah, 25 Dec: potential 10, finish 8 to 9). Reviewer scores against the refs and those two; honest score on the ship note.
 - Fail list from his notes: small walls, giant doors, mixed angles, shadows in different directions, flat floors, busy middles, a thing you can't name at a glance.
 - Measures: person 30 px. Door 40. Storey 48 to 56. Street wall 3+ storeys. Light upper left.
+
+## Lessons from Ashah playing Act 1 (added 25 Dec)
+- **A way in, and a first view.** The mine opened right onto Kindlewick and read as the town's front door. So no haven starts at its middle: each has a sensible approach, a spot where you see the whole place from a distance, then a clear threshold. Nothing else opens onto that threshold.
+  - City: a long pier. The glow and the sign wall show over black water before the quay does. The dead street and its hatch sit far from the port, past a barrier, never beside the main way in.
+  - Heart: the station lane at the foot of the hill. The stair, red trees and the fountain at the top line up straight ahead, then the gatehouse.
+  - Throat: a ledge on the gorge just before the underpass. You see the tiers stacked up and the white terrace on top, lose them in the dark, then come out in the belly.
+- **Height you can feel** (the view down in ep 9: potential 9, finish 7). Steps get smaller and paler with depth, haze thickens smoothly, one small thing moves far below for scale. No flat chequered mist. The Throat's gorge and the Heart's summit both use this.
+- **Let the moment change the whole place's light** (the sign wall browning out as the train passes; cloud shadow on the Heart's lawn; haze clearing as you climb the Throat).
+- Pick the scenic spot from the real map, then drift the camera to it. No special platforms.
+- Walk every main road with real keys: no hard walls, no sudden turns, no lag. Speed is checked before any prettying.
+- One framed-still test per haven: would you hang it on a wall?
 
 ## 3 · The city (night, wet)
 Essence: a place that never turns the lights off, because of what's outside when they do.
