@@ -1034,6 +1034,13 @@
           "size": 1184906,
           "sha256": "385f184e863a51221c7f802e3d9514d7c3046a691c3408bbfaaa41e583166619",
           "notes": "A body for every swing: wind-up lean, strike snap, follow-through settle, sized per fighter. Look only."
+        },
+        {
+          "version": "0.2.25",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.25/index.html",
+          "size": 1184960,
+          "sha256": "01a7f22f6b050df3b38fcea41287fb1f9ba3e2aeeb527c5c13c84679f2675ae6",
+          "notes": "Normal balance: Grappler and Warden hit 10% harder (Normal 36-60% for all nine; Hard 38-57%)."
         }
       ]
     }
