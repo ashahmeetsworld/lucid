@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 5:33 am Melbourne time",
+ "updated": "Sat 26 Dec, 5:34 am Melbourne time",
  "now": "All eight new move sets are live. New attack drawings are on the test link",
  "sections": [
   {
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.66",
+     "0.2.67",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -259,6 +259,11 @@
      "doing",
      "Hit sounds: the crack, second round ready for your ears",
      "You"
+    ],
+    [
+     "done",
+     "Easy gives newcomers a way home (on; Settings row 7 turns it off)",
+     "0.2.67"
     ]
    ],
    "run": true
