@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 4:57 am Melbourne time",
- "now": "All eight new move sets are live. Making them unmistakable next",
+ "updated": "Sat 26 Dec, 5:11 am Melbourne time",
+ "now": "All eight new move sets are live. New attack drawings are on the test link",
  "sections": [
   {
    "title": "Play, watch and mark",
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.64",
+     "0.2.65",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -29,6 +29,12 @@
      "Watch the finished trailers, wide and phone",
      "v0.5",
      "https://claude.ai/artifact/85e5cRC9q5hCcGwHCZgv48"
+    ],
+    [
+     "wait",
+     "Judge each fighter in a real fight, with the new moves and drawings",
+     "New",
+     "https://claude.ai/artifact/JpGQJdDb4TVGCUj3Xne4Yx"
     ],
     [
      "wait",
@@ -168,7 +174,7 @@
     ],
     [
      "doing",
-     "New attack poses drawn for each fighter, to show you first",
+     "New attack drawings: try them on the test link, then say yes or no",
      "You"
     ],
     [
