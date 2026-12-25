@@ -886,6 +886,13 @@
           "size": 43746461,
           "sha256": "36b51750ce843281bf082e270d2c75fec94f0b9fb9f9ce3e46db37d4336b7f97",
           "notes": "Act 1 demo v0.99.42"
+        },
+        {
+          "version": "0.99.43",
+          "path": "forge/platform/builds/scape/0.99.43/index.html",
+          "size": 43749289,
+          "sha256": "59174a16b7d95fbb6c879d1594e865623a3d50f256c47ebf1d556a54a8640832",
+          "notes": "Act 1 demo v0.99.43: morning sun on the port (put back on top of v0.99.42)"
         }
       ],
       "release": "upcoming",
