@@ -1328,6 +1328,13 @@
           "size": 2657850,
           "sha256": "f61d4a637c54f17d556c18f7a3528c2a27a1e913003974afff32d374ffa70059",
           "notes": "Fix two loops: one yank per hook; no re-magnet for 4 s"
+        },
+        {
+          "version": "0.2.54",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.54/index.html",
+          "size": 2659655,
+          "sha256": "c487005b625b38461753bf875a09197b42524ad0130f75a2a7a16e70abf50946",
+          "notes": "Draft (off): Rushdown's three gears, can't brake, the dead stop"
         }
       ]
     }

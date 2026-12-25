@@ -21,10 +21,15 @@ const ARENA_ART=(()=>{
       tg.globalCompositeOperation='source-in';tg.fillStyle='rgb('+mix(c,HOT[i%3],hb*0.75)+')';tg.fillRect(0,0,GW,GH);gg.globalAlpha=(c[3]||1)*br;gg.drawImage(tc,0,0);});
     gg.globalAlpha=1;gg.globalCompositeOperation='destination-in';const m=gg.createLinearGradient(0,0,0,GH);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(0.45,'rgba(0,0,0,0.42)');m.addColorStop(1,'rgba(0,0,0,1)');gg.fillStyle=m;gg.fillRect(0,0,GW,GH);
     gg.globalCompositeOperation='source-over';return gc;}
-  function pool(c,x,y,w,h,a){ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.globalAlpha=a;ctx.drawImage(c,x,y,w,h);ctx.restore();}
+  /* light is soft, so it's gathered on a small canvas and laid over the picture in one go (b = the only part of the world it touches). Anything drawn inside light() with T lands there */
+  let T=ctx,LC=null,LX=null;
+  function light(f,b){const W=320,H=208;if(!LC){LC=document.createElement('canvas');LC.width=W;LC.height=H;LX=LC.getContext('2d');}
+    const w=cam.w*1.14,h=w*H/W,x=cam.x-w/2,y=cam.y-h/2,k=W/w;LX.setTransform(1,0,0,1,0,0);LX.globalCompositeOperation='source-over';LX.globalAlpha=1;LX.clearRect(0,0,W,H);LX.setTransform(k,0,0,k,-x*k,-y*k);
+    T=LX;try{f();}finally{T=ctx;}ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;if(b){const x0=Math.max(x,b[0]),y0=Math.max(y,b[1]),x1=Math.min(x+w,b[2]),y1=Math.min(y+h,b[3]);if(x1>x0&&y1>y0)ctx.drawImage(LC,(x0-x)*k,(y0-y)*k,(x1-x0)*k,(y1-y0)*k,x0,y0,x1-x0,y1-y0);}else ctx.drawImage(LC,x,y,w,h);ctx.restore();}
+  function pool(c,x,y,w,h,a){T.save();T.globalCompositeOperation='lighter';T.imageSmoothingEnabled=true;T.globalAlpha=a;T.drawImage(c,x,y,w,h);T.restore();}
   function shaft(x,y,ang,len,w0,w1,rgb,a){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(0,0,0,-len);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(0.55,'rgba('+rgb+','+a*0.35+')');g.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=g;
     for(const k of[1,0.86,0.72,0.58,0.44,0.3,0.16]){ctx.globalAlpha=0.2;ctx.beginPath();ctx.moveTo(-w0*k,0);ctx.lineTo(w0*k,0);ctx.lineTo(w1*k,-len);ctx.lineTo(-w1*k,-len);ctx.closePath();ctx.fill();}ctx.restore();}
-  function lamp(x,y,r,rgb,a){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(0.4,'rgba('+rgb+','+a*0.3+')');g.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore();}
+  function lamp(x,y,r,rgb,a){T.save();T.globalCompositeOperation='lighter';const g=T.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(0.4,'rgba('+rgb+','+a*0.3+')');g.addColorStop(1,'rgba('+rgb+',0)');T.fillStyle=g;T.fillRect(x-r,y-r,2*r,2*r);T.restore();}
   /* one floor in its three states. st: 0 whole / cracked from 50, 1 giving way */
   function slab(id,nm,x,y,c,st,t,tick,flip){if(flip){ctx.save();ctx.translate(2*x+META[id][nm].w*PX,0);ctx.scale(-1,1);slab(id,nm,x,y,c,st,t,tick);ctx.restore();return;}const M=META[id][nm],brk=st===1,crk=brk||c>=50,k=clamp(c/100,0,1);
     put(id+'_'+nm+(brk?'_broken':crk?'_cracked':'_whole'),x,y-M.top*PX);

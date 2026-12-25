@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~03:50 AEDT · Toy 0.2.54 (Catalyst + toy link)
+- Draft, off in Settings: Rushdown's move set (three gears, can't brake in top gear, the dead stop into E).
+
 ## 26 Dec 2026 ~03:35 AEDT · Toy 0.2.53 (Catalyst + toy link)
 - Fixes from wide bot tests: Anchor's yank and Grappler's magnet could each lock someone in a loop. Now one yank per hook, and no re-magnet for 4 s.
 

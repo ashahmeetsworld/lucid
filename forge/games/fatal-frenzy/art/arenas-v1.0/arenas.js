@@ -23,10 +23,15 @@ const ARENA_ART=(()=>{
       tg.globalCompositeOperation='source-in';tg.fillStyle='rgb('+mix(c,HOT[i%3],hb*0.75)+')';tg.fillRect(0,0,GW,GH);gg.globalAlpha=(c[3]||1)*br;gg.drawImage(tc,0,0);});
     gg.globalAlpha=1;gg.globalCompositeOperation='destination-in';const m=gg.createLinearGradient(0,0,0,GH);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(0.45,'rgba(0,0,0,0.42)');m.addColorStop(1,'rgba(0,0,0,1)');gg.fillStyle=m;gg.fillRect(0,0,GW,GH);
     gg.globalCompositeOperation='source-over';return gc;}
-  function pool(c,x,y,w,h,a){ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.globalAlpha=a;ctx.drawImage(c,x,y,w,h);ctx.restore();}
+  /* light is soft, so it's gathered on a small canvas and laid over the picture in one go (b = the only part of the world it touches). Anything drawn inside light() with T lands there */
+  let T=ctx,LC=null,LX=null;
+  function light(f,b){const W=320,H=208;if(!LC){LC=document.createElement('canvas');LC.width=W;LC.height=H;LX=LC.getContext('2d');}
+    const w=cam.w*1.14,h=w*H/W,x=cam.x-w/2,y=cam.y-h/2,k=W/w;LX.setTransform(1,0,0,1,0,0);LX.globalCompositeOperation='source-over';LX.globalAlpha=1;LX.clearRect(0,0,W,H);LX.setTransform(k,0,0,k,-x*k,-y*k);
+    T=LX;try{f();}finally{T=ctx;}ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;if(b){const x0=Math.max(x,b[0]),y0=Math.max(y,b[1]),x1=Math.min(x+w,b[2]),y1=Math.min(y+h,b[3]);if(x1>x0&&y1>y0)ctx.drawImage(LC,(x0-x)*k,(y0-y)*k,(x1-x0)*k,(y1-y0)*k,x0,y0,x1-x0,y1-y0);}else ctx.drawImage(LC,x,y,w,h);ctx.restore();}
+  function pool(c,x,y,w,h,a){T.save();T.globalCompositeOperation='lighter';T.imageSmoothingEnabled=true;T.globalAlpha=a;T.drawImage(c,x,y,w,h);T.restore();}
   function shaft(x,y,ang,len,w0,w1,rgb,a){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(0,0,0,-len);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(0.55,'rgba('+rgb+','+a*0.35+')');g.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=g;
     for(const k of[1,0.86,0.72,0.58,0.44,0.3,0.16]){ctx.globalAlpha=0.2;ctx.beginPath();ctx.moveTo(-w0*k,0);ctx.lineTo(w0*k,0);ctx.lineTo(w1*k,-len);ctx.lineTo(-w1*k,-len);ctx.closePath();ctx.fill();}ctx.restore();}
-  function lamp(x,y,r,rgb,a){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(0.4,'rgba('+rgb+','+a*0.3+')');g.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore();}
+  function lamp(x,y,r,rgb,a){T.save();T.globalCompositeOperation='lighter';const g=T.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(0.4,'rgba('+rgb+','+a*0.3+')');g.addColorStop(1,'rgba('+rgb+',0)');T.fillStyle=g;T.fillRect(x-r,y-r,2*r,2*r);T.restore();}
   /* one floor in its three states. st: 0 whole / cracked from 50, 1 giving way */
   function slab(id,nm,x,y,c,st,t,tick,flip){if(flip){ctx.save();ctx.translate(2*x+META[id][nm].w*PX,0);ctx.scale(-1,1);slab(id,nm,x,y,c,st,t,tick);ctx.restore();return;}const M=META[id][nm],brk=st===1,crk=brk||c>=50,k=clamp(c/100,0,1);
     put(id+'_'+nm+(brk?'_broken':crk?'_cracked':'_whole'),x,y-M.top*PX);
@@ -50,9 +55,7 @@ const ARENA_ART=(()=>{
   const pf=(k,ox,oy,px,py,dx,dy)=>put(k,cam.x*px-ox*PX+(dx||0),(cam.y+150)*py-oy*PX+(dy||0)); // slow layer: ox,oy = the art pixel that sits at world 0,0 when a match starts
   const AR_GC=c=>{if(typeof AR!=='undefined'&&AR.setGc)AR.setGc(c);};
   /* light hanging in the air just above a floor, so dark fighters always stand against something a step lighter. Behind them, never over them */
-  const AIR={};
-  function air(x,y,hw,rgb,a){let c=AIR[rgb];if(!c){c=AIR[rgb]=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba('+rgb+',1)');g.addColorStop(0.55,'rgba('+rgb+',0.72)');g.addColorStop(1,'rgba('+rgb+',0)');q.fillStyle=g;q.fillRect(0,0,64,64);}
-    ctx.save();ctx.globalCompositeOperation='lighter';ctx.imageSmoothingEnabled=true;ctx.globalAlpha=a;ctx.drawImage(c,0,3,64,45,x-hw*1.15,y-190,hw*2.3,190);ctx.restore();}
+  function air(x,y,hw,rgb,a){T.save();T.globalCompositeOperation='lighter';T.translate(x,y-62);T.scale(hw*1.15/140,1);const g=T.createRadialGradient(0,0,0,0,0,140);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(0.55,'rgba('+rgb+','+a*0.72+')');g.addColorStop(1,'rgba('+rgb+',0)');T.fillStyle=g;T.fillRect(-140,-128,280,190);T.restore();}
   /* cracks climbing from the deep up to the floor that goes next */
   function climb(id,yTop,yBot,k,t,xs){if(k<=0.02)return;const h=(yBot-yTop)*Math.min(1,0.25+k),i=im('vein'),g=im('vein_g');if(!ok(i)||!ok(g))return;
     xs.forEach((x,n)=>{ctx.save();ctx.beginPath();ctx.rect(x-90,Math.max(yTop,yBot-h*(1-0.12*(n%3))),180,h+40);ctx.clip();for(let y=yBot-200,j=n;y>yTop-200;y-=200,j++){const sx=(j%3)*24;
@@ -60,7 +63,7 @@ const ARENA_ART=(()=>{
   /* the light itself, far below: soft pools of colour getting brighter with depth */
   function deep(A,y,t,a){const P=pools(t,0,A.C,'d'),c=A.gcNow||[110,205,255];pool(P,-2600,y-330,5200,900,a);ctx.save();ctx.globalAlpha=a;ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(0,y-160,0,y+520);g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(0.45,'rgba('+c+',0.3)');g.addColorStop(1,'rgba(190,240,255,0.6)');ctx.fillStyle=g;ctx.fillRect(-2600,y-160,5200,1300);ctx.restore();}
   /* the heart of the light: hot in the middle, low down, fading as it climbs */
-  function core(x,y,r,c,a){ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(225,250,255,'+0.85*a+')');g.addColorStop(0.14,'rgba('+c+','+0.62*a+')');g.addColorStop(0.42,'rgba('+mix(c,[80,70,255],0.6)+','+0.24*a+')');g.addColorStop(1,'rgba(60,40,200,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore();}
+  function core(x,y,r,c,a){T.save();T.globalCompositeOperation='lighter';const g=T.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(225,250,255,'+0.85*a+')');g.addColorStop(0.14,'rgba('+c+','+0.62*a+')');g.addColorStop(0.42,'rgba('+mix(c,[80,70,255],0.6)+','+0.24*a+')');g.addColorStop(1,'rgba(60,40,200,0)');T.fillStyle=g;T.fillRect(x-r,y-r,2*r,2*r);T.restore();}
   /* grit shaking loose from a floor that's giving way */
   function dust(T,t){for(const f of T.fl){if(f.st!==1)continue;const w=f.main?780:500,d=f.main?170:80;for(let i=0;i<34;i++){const u=((t*(1.6+(i%5)*0.35)+i*47)%130)/130,x=-w+((i*397+f.id*131)%1000)/1000*2*w,s=i%4?PX:PX*2;ctx.globalAlpha=1-u;ctx.fillStyle=i%3?'#6a74d8':'#eaffff';ctx.fillRect(snap(x),snap(f.y+d*0.5+u*u*330),s,s);}}ctx.globalAlpha=1;}
   /* BREAKS · a skyscraper still being built, near the top of the city */
@@ -72,22 +75,23 @@ const ARENA_ART=(()=>{
       pf('breaks_far',318,214,.85,.82);
       pool(P,cam.x*.8-1500,(cam.y+150)*.8-230,3000,820,0.5);
       pf('breaks_mid',360,280,.62,.62);
-      pool(P,cam.x*.6-1700,(cam.y+150)*.62-90,3400,760,0.8);
-      core(0+cam.x*.55,Math.max(low+420,520),1500,this.gcNow||[110,205,255],1);
       const cy=(cam.y+150)*.3+(top+400)*.7;                      // the cranes climb with the building
       put('breaks_crane',cam.x*.4-1240,cy-960);{const i=im('breaks_crane');if(ok(i)){ctx.save();ctx.translate(snap(cam.x*.4+1290),0);ctx.scale(-1,1);ctx.drawImage(i,0,snap(cy-820),i.naturalWidth*PX,i.naturalHeight*PX);ctx.restore();}}
-      lamp(cam.x*.4-1240+90*PX,cy-960+72*PX,150,[255,180,80],0.3);
-      // the tower: a storey of steel behind every floor, columns waiting on top, two wrecked storeys hanging below
       const vis=y=>y-250<cam.y+cam.w*.4&&y>cam.y-cam.w*.4;
+      light(()=>{pool(P,cam.x*.6-1700,(cam.y+150)*.62-90,3400,760,0.8);
+      core(0+cam.x*.55,Math.max(low+420,520),1500,this.gcNow||[110,205,255],1);
+        lamp(cam.x*.4-1240+90*PX,cy-960+72*PX,150,[255,180,80],0.3);
+        for(let y=low;y>=top+1;y-=200)if(vis(y))lamp(((y/200)%3+3)%3===1?152:-160,y-200+46,170,[255,190,100],0.2+0.03*Math.sin(tick*0.07+y));
+        if(fl)for(const f of fl)if(f.st!==2&&vis(f.y))air(0,f.y,f.main?820:560,[74,96,215],0.36);
+        pool(P,-2000+cam.x*.2,Math.max(low+200,330),4000,520,0.8);});
+      // the tower: a storey of steel behind every floor, columns waiting on top, two wrecked storeys hanging below
       if(gone||!fl)for(let k=1;k<=4;k++){const y=low+k*200;if(vis(y))put('breaks_storey3',-632,y-200);}
       else put('breaks_under',-840,150);
-      for(let y=low;y>=top+1;y-=200){if(!vis(y))continue;const v=((y/200)%3+3)%3;put('breaks_storey'+v,-632,y-200);lamp(v===1?152:-160,y-200+46,170,[255,190,100],0.2+0.03*Math.sin(tick*0.07+y));}
-      if(fl)for(const f of fl)if(f.st!==2&&vis(f.y))air(0,f.y,f.main?820:560,[74,96,215],0.36);
+      for(let y=low;y>=top+1;y-=200){if(!vis(y))continue;const v=((y/200)%3+3)%3;put('breaks_storey'+v,-632,y-200);}
       put('breaks_crown',-632,top-176);
       {const w=fl?fl.reduce((m,f)=>f.st===1?Math.max(m,1-f.t/300):m,0):0,hx=cam.x*.4-250+Math.sin(tick*0.012)*16,hy=cy-960+68*PX;this.w=(this.w||0)+(w-(this.w||0))*0.05;const y=Math.min(hy+60+this.w*90,top-250); // the next piece of floor hangs from the crane and comes down as one gives way
         ctx.fillStyle='#0d0a26';ctx.fillRect(snap(hx-4),hy,8,Math.max(0,y-hy+4));put('breaks_hook',hx-160,y);}
-      this.gcNow=mix([110,205,255],[255,90,90],hb);AR_GC(this.gcNow);
-      pool(P,-2000+cam.x*.2,Math.max(low+200,330),4000,520,1);},
+      this.gcNow=mix([110,205,255],[255,90,90],hb);AR_GC(this.gcNow);},
     rainBack(){},rainFront(){edges();},
     floor(){const f=S&&S.tw?S.tw.fl.find(q=>q.main):null;slab('breaks','main',-800,0,f?f.c:0,f?f.st:0,f?f.t:0,S?S.tick:0);},
     plats(){PLATS.forEach(p=>{if(p.fid!=null){const f=S.tw&&S.tw.fl.find(q=>q.id===p.fid);if(f){const s=seen&&seen.get(f.id),k=s?clamp((S.tick-s.b)/18,0,1):1;slab('breaks',fv(f.id),-520,f.y-(1-k)*(1-k)*160,f.c,f.st,f.t,S.tick,f.id%2);}}else put('breaks_beam',p.x0,p.y-8*PX);});},
@@ -101,20 +105,23 @@ const ARENA_ART=(()=>{
       if(S&&S.tw)watch('sinks');
       // slow layer that also slides up as the building goes down
       const Y=p=>(cam.y+150+sk)*p-sk,vis=(y,h)=>y+h>cam.y-cam.w*.4&&y<cam.y+cam.w*.4;
-      put('sinks_far',cam.x*.86-1280,Y(.86)-1560);put('sinks_mid',cam.x*.68-1120,Y(.68)-1240);core(cam.x*.8,Y(.84)+800,1300,c,0.95);
+      put('sinks_far',cam.x*.86-1280,Y(.86)-1560);put('sinks_mid',cam.x*.68-1120,Y(.68)-1240);
       {const y0=Y(.45),h=150*PX;for(let k=Math.floor((cam.y-cam.w*.4-y0)/h);k<=Math.ceil((cam.y+cam.w*.4-y0)/h);k++){put('sinks_wallL',cam.x*.45-900-1080,y0+k*h);put('sinks_wallR',cam.x*.45+920,y0+k*h+88);}}
-      {ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(0,pit-900,0,pit);g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(1,'rgba('+c+',0.4)');ctx.fillStyle=g;ctx.fillRect(-2600,pit-900,5200,1500);ctx.restore();}
+      light(()=>{core(cam.x*.8,Y(.84)+800,1300,c,0.95);T.save();T.globalCompositeOperation='lighter';const g=T.createLinearGradient(0,pit-900,0,pit);g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(1,'rgba('+c+',0.4)');T.fillStyle=g;T.fillRect(-2600,pit-900,5200,1500);T.restore();});
       // the building: rooms behind every floor, the letters on the roof, the front of the lower storeys still on
       if(vis(150,600))put('sinks_facade',-660,152);
       for(let n=0;n<5;n++){const y=-n*200;if(!vis(y-200,200)||y-200>pit+200)continue;put('sinks_room'+n,-580,y-200);
-        META.sinks.lamps[n].forEach(([lx,ly],i)=>{const f=(n*7+i*3)%11===4?(Math.sin(tick*0.9)+Math.sin(tick*0.37)>0.9?0.15:1):1,cut=y-120>pit?0:1;lamp(-580+lx*PX,y-200+ly*PX,170,[255,150,90],0.24*f*cut);});}
+}
       if(vis(-1384,400)){put('sinks_roof',-600,-1000-84*PX-12);glow('sinks_roof_g',-600,-1000-84*PX-12,0.75+0.12*Math.sin(tick*0.05)+(Math.sin(tick*0.31)>0.985?-0.5:0));}
       if(vis(-880,520)){put('sinks_blade',-712,-880);glow('sinks_blade_g',-712-48,-880-48,0.7+0.1*Math.sin(tick*0.043));}
-      if(fl)for(const f of live)if(vis(f.y-200,200))air(0,f.y,f.main?640:540,[92,104,205],0.42);
       // chandeliers lean further as the building goes
-      const lean=clamp(sk/1300,0,1)*0.3;for(const[x,n,s]of[[-300,1,1],[270,1,0.8],[0,2,1.1],[-250,3,.8],[330,4,.8],[-30,4,1]]){const y=-n*200+68;if(fl&&!live.some(f=>Math.abs(f.y+n*200)<9))continue;if(!vis(y,160))continue;const i=im('sinks_chand');if(!ok(i))break;ctx.save();ctx.translate(x,y-4);ctx.rotate(lean+Math.sin(tick*0.021+x)*0.05);ctx.fillStyle='#6e4c2c';ctx.fillRect(-2,-22,4,30);ctx.drawImage(i,-20*PX*s*.42,0,40*PX*s*.42,40*PX*s*.42);ctx.restore();lamp(x-lean*70,y+30*s,110,[255,180,100],0.16);}
+      const lean=clamp(sk/1300,0,1)*0.3;const Q=[];for(const[x,n,s]of[[-300,1,1],[270,1,0.8],[0,2,1.1],[-250,3,.8],[330,4,.8],[-30,4,1]]){const y=-n*200+68;if(fl&&!live.some(f=>Math.abs(f.y+n*200)<9))continue;if(!vis(y,160))continue;const i=im('sinks_chand');if(!ok(i))break;ctx.save();ctx.translate(x,y-4);ctx.rotate(lean+Math.sin(tick*0.021+x)*0.05);ctx.fillStyle='#6e4c2c';ctx.fillRect(-2,-22,4,30);ctx.drawImage(i,-20*PX*s*.42,0,40*PX*s*.42,40*PX*s*.42);ctx.restore();Q.push([x-lean*70,y+30*s]);}
       // light from below on the rooms closest to it
-      {ctx.save();ctx.globalCompositeOperation='lighter';const t=pit-460,g=ctx.createLinearGradient(0,t,0,pit+200);g.addColorStop(0,'rgba(60,70,255,0)');g.addColorStop(0.7,'rgba('+c+',0.13)');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;const t0=Math.max(t,-1000);if(pit+200>t0)ctx.fillRect(-580,t0,1160,pit+200-t0);ctx.restore();}},
+      light(()=>{for(let n=0;n<5;n++){const y=-n*200;if(!vis(y-200,200)||y-200>pit+200)continue;
+        META.sinks.lamps[n].forEach(([lx,ly],i)=>{const f=(n*7+i*3)%11===4?(Math.sin(tick*0.9)+Math.sin(tick*0.37)>0.9?0.15:1):1,cut=y-120>pit?0:1;lamp(-580+lx*PX,y-200+ly*PX,170,[255,150,90],0.24*f*cut);});}
+        for(const[x,y]of Q)lamp(x,y,110,[255,180,100],0.16);
+        if(fl)for(const f of live)if(vis(f.y-200,200))air(0,f.y,f.main?640:540,[92,104,205],0.42);
+        T.save();T.globalCompositeOperation='lighter';const t=pit-460,g=T.createLinearGradient(0,t,0,pit+200);g.addColorStop(0,'rgba(60,70,255,0)');g.addColorStop(0.7,'rgba('+c+',0.13)');g.addColorStop(1,'rgba('+c+',0)');T.fillStyle=g;const t0=Math.max(t,-1000);if(pit+200>t0)T.fillRect(-580,t0,1160,pit+200-t0);T.restore();},[-740,-1100,740,3000]);},
     rainBack(){},rainFront(){this.fog();edges();},
     floor(){const f=S&&S.tw?S.tw.fl.find(q=>q.main):null;if(f&&f.st===2)return;slab('sinks','main',-800,0,f?f.c:0,f?f.st:0,f?f.t:0,S?S.tick:0);},
     plats(){PLATS.forEach(p=>{const f=p.fid!=null&&S.tw&&S.tw.fl.find(q=>q.id===p.fid);if(f&&f.st!==2)slab('sinks',fv(f.id),-520,f.y,f.c,f.st,f.t,S.tick,f.id%2);});},
@@ -123,22 +130,22 @@ const ARENA_ART=(()=>{
     pit(){},
     /* the light swallows the building: a soft bank of glow, never a waterline */
     light(y,t){const c=this.gcNow||[110,205,255],P=pools(t,0,this.C,'s');if(y>cam.y+cam.w*.45)return;ctx.save();const b=ctx.createLinearGradient(0,y-110,0,y+520);b.addColorStop(0,'rgba(30,60,190,0)');b.addColorStop(0.3,'rgba(40,96,225,0.55)');b.addColorStop(0.7,'rgba(70,170,250,0.92)');b.addColorStop(1,'rgba(150,232,255,1)');ctx.fillStyle=b;ctx.fillRect(-2600,y-110,5200,2300);ctx.restore();
-      pool(P,-2600,y-330,5200,800,0.55);pool(P,-3400+((t*0.6)%800),y-190,5200,520,0.55);},
+      light(()=>{pool(P,-2600,y-330,5200,800,0.55);pool(P,-3400+((t*0.6)%800),y-190,5200,520,0.55);},[-9999,y-330,9999,9999]);},
     fog(){}};
   /* SPLITS · a night market on a street strung between two towers. The street crumbles from the middle in steps of 80; stalls go with it, awnings and sign hang from the towers and stay */
   const splits={name:()=>'Night market',C:[[90,120,255],[190,80,255],[90,220,255],[255,90,190,0.65],[255,190,110,0.35]],
     ST:[[-690,3],[-505,1],[-318,0],[-118,2],[118,4],[312,3],[498,0],[688,1]],
     back(heat,tick){const hb=heatOf(heat),c=this.gcNow=mix([130,170,255],[255,90,90],hb),P=pools(tick,hb,this.C,'m');AR_GC(c);
       pf('splits_far',320,236,.86,.86);
-      pool(P,cam.x*.8-1500,(cam.y+150)*.8+150,3000,640,0.5);core(cam.x*.8,(cam.y+150)*.8+760,1250,c,0.9);
+      light(()=>{pool(P,cam.x*.8-1500,(cam.y+150)*.8+150,3000,640,0.5);core(cam.x*.8,(cam.y+150)*.8+760,1250,c,0.9);this.strings(tick,true);});
       {const h=1200,y0=(cam.y+150)*.12-600;for(const k of[-1,0,1]){const y=y0+k*h;put('splits_sideL',-790-1200,y);put('splits_sideR',790,y);const f=0.55+0.08*Math.sin(tick*0.04);glow('splits_sideL_g',-790-1200,y,f);glow('splits_sideR_g',790,y,f*0.95);}}
       this.strings(tick);},
     /* bulbs on wires between the towers, swaying; and the cables that carry the awnings and the sign */
-    strings(t){const g=S&&S.gapR||0,L=[[-800,-330,800,-300,150,[255,190,110],26],[-800,-560,800,-600,190,[255,110,180],30],[-800,-820,800,-760,170,[90,225,215],30]];
-      ctx.fillStyle='#46389a';for(const[x,y]of[[-512,-190],[-268,-190],[268,-190],[512,-190],[-116,-360],[116,-360]])ctx.fillRect(snap(x-2),y-1400,4,1396);
-      for(const[x0,y0,x1,y1,sag,c,n]of L){const w=Math.sin(t*0.013+y0)*10;for(let i=0;i<=n*4;i++){const u=i/(n*4),x=x0+(x1-x0)*u,y=y0+(y1-y0)*u+4*sag*u*(1-u)+w*u*(1-u)*2;ctx.fillStyle='#120a26';ctx.fillRect(snap(x),snap(y),15,PX);
+    strings(t,soft){const g=S&&S.gapR||0,L=[[-800,-330,800,-300,150,[255,190,110],26],[-800,-560,800,-600,190,[255,110,180],30],[-800,-820,800,-760,170,[90,225,215],30]];
+      if(!soft)ctx.fillStyle='#46389a';if(!soft)for(const[x,y]of[[-512,-190],[-268,-190],[268,-190],[512,-190],[-116,-360],[116,-360]])ctx.fillRect(snap(x-2),y-1400,4,1396);
+      for(const[x0,y0,x1,y1,sag,c,n]of L){const w=Math.sin(t*0.013+y0)*10;if(!soft)for(let i=0;i<=n*4;i++){const u=i/(n*4),x=x0+(x1-x0)*u,y=y0+(y1-y0)*u+4*sag*u*(1-u)+w*u*(1-u)*2;ctx.fillStyle='#120a26';ctx.fillRect(snap(x),snap(y),15,PX);
           if(i%4===2){const b=0.75+0.25*Math.sin(t*0.05+i*1.7);ctx.fillStyle='rgb('+mix([30,16,40],c,0.75*b)+')';ctx.fillRect(snap(x),snap(y+4),8,8);}}
-        ctx.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const u=(i+0.5)/5,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u+4*sag*u*(1-u);const gr=ctx.createRadialGradient(x,y,0,x,y,190);gr.addColorStop(0,'rgba('+c+',0.1)');gr.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=gr;ctx.fillRect(x-190,y-190,380,380);}ctx.globalCompositeOperation='source-over';}},
+        if(soft){T.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const u=(i+0.5)/5,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u+4*sag*u*(1-u);const gr=T.createRadialGradient(x,y,0,x,y,190);gr.addColorStop(0,'rgba('+c+',0.1)');gr.addColorStop(1,'rgba('+c+',0)');T.fillStyle=gr;T.fillRect(x-190,y-190,380,380);}}}},
     rainBack(){},rainFront(){edges();},floor(){},tower(){},pit(){},
     /* clip to one side of a torn edge. sd -1 = the street left of x, 1 = right of x */
     side(x,sd,far){const J=META.splits.jag,y0=-32;ctx.beginPath();ctx.moveTo(far,y0);ctx.lineTo(x,y0);let y=0;ctx.lineTo(x,0);for(let j=0;j<J.length;j++){const q=x-sd*J[(sd>0?j:(j*7+3)%J.length)]*PX*(j<2?0:1);ctx.lineTo(q,y);y+=PX;ctx.lineTo(q,y);}ctx.lineTo(far,y);ctx.closePath();},
