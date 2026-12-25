@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 3:12 am Melbourne time",
+ "updated": "Sat 26 Dec, 3:22 am Melbourne time",
  "now": "New match setup and intro are live. Soundtrack and trailers next",
  "sections": [
   {
@@ -11,6 +11,12 @@
      "Play the newest build",
      "0.2.52",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
+    ],
+    [
+     "wait",
+     "Listen: one real fight with realistic sound, 10 seconds",
+     "Headphones",
+     "https://claude.ai/artifact/VLAZHAi5gwZr9dCVKkafDe"
     ],
     [
      "wait",
@@ -198,7 +204,7 @@
     ],
     [
      "doing",
-     "Sound, restarted: one real fight, realistic and in sync, for your ears",
+     "Sound, restarted: one real fight is ready, waiting on your ears",
      "You"
     ]
    ],
