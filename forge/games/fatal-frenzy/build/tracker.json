@@ -1,9 +1,9 @@
 {
- "updated": "Sat 26 Dec, 1:46 am Melbourne time",
- "now": "Anchor's leash, then Grappler's magnet and Hexer's Space",
+ "updated": "Sat 26 Dec, 1:53 am Melbourne time",
+ "now": "The arena draft: cracks climb, the city builds",
  "sections": [
   {
-   "title": "Settled, being built",
+   "title": "Settled and built",
    "note": "You've already called these. They go live as they pass.",
    "items": [
     [
@@ -12,19 +12,19 @@
      "0.2.40"
     ],
     [
-     "doing",
+     "done",
      "Anchor's leash: hook, yank, swing them into others, drag them off",
-     "You"
+     "0.2.41"
     ],
     [
-     "todo",
+     "done",
      "The magnet, as one of Grappler's moves",
-     "You"
+     "0.2.41"
     ],
     [
-     "todo",
+     "done",
      "Hexer's old Q moves to her Space",
-     "You"
+     "0.2.41"
     ]
    ]
   },
@@ -38,8 +38,8 @@
      "Videos"
     ],
     [
-     "todo",
-     "Rising abyss and tall arena: rough version built, off until you agree the logic",
+     "doing",
+     "The arena: cracks climb and the city builds new floors",
      "Essence 1"
     ],
     [
