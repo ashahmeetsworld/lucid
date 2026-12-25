@@ -1,5 +1,5 @@
 """city.py · haven 3, the city. South to north: black water and the long pier, the quay, the avenue and its sign wall, the rails, then the street where the lights stop."""
-import sys, pathlib; from citykit import *
+import sys, pathlib; from citykit import *; from heartkit import ivy
 W, H = 1500, 1760; P = Place(W, H, (.33, .345, .575), 11); R = P.rng; G = P.g; FL = []
 SKY, BACK, RAILY, ROWB, AV0, RD0, RD1, AV1, ROWC, QUAY, SEA = 0, 345, 592, 700, 700, 730, 880, 922, 1180, 1272, 1296
 X0, X1 = 694, 804                                                     # the way through to the water
@@ -203,21 +203,28 @@ s = Spr(96, 62); s.r(1, 1, 94, 6, '#7a8ab8'); s.r(1, 1, 94, 1, '#c8d4f0'); s.r(3
 P.add(s.outline(), 1010, 914, solid=(0, -8, 96, 1)); P.light(1088, 922, 28, 90, PINK, .7); P.light(1040, 922, 44, 96, CREAM, .8)
 
 # --- the dead street
+IVY = ('#16302e', '#24504a', '#37785a', '#5a9a62', '#86bf78')
 for x, w, h, k, c in [(900, 134, 128, 'brick', '#5a5058'), (1034, 130, 96, 'panel', '#4c5a62'), (1404, 100, 118, 'brick', '#5c4e54')]:
     b = B(w, h, 40, R, k, c, 0, ac=.1); f = h + 40; shutter(b, 12, f, 48, 36, '#5a6068'); door(b, w - 40, f, 20, 40, '#4a4a58'); 
     for _ in range(3): i = R.randrange(10, w - 30); b.line(i, 40 + R.randrange(8, 40), i + R.randrange(8, 22), 40 + R.randrange(30, 60), '#2a2838')
     for i in range(0, w, 3):
         q = int(8 + 16 * abs(math.sin(i * .13 + x))); b.r(i, 41, 3, R.randrange(2, q), R.choice(['#3a6a50', '#4a7a58', '#2f5a48']))
-    place(b, x, 430, 40)
+    [ivy(b, i, h + 40, 34 + (x + i) % 20, 58 + (x + i * 7) % 44, x + i, IVY) for i in ((-4, w - 34) if x != 1034 else (54,))]; place(b, x, 430, 40)
 b = Spr(238, 118); rooftop(b, 238, 46, '#7a6a70', R); b.r(0, 46, 238, 72, '#8a9aa0'); b.r(0, 46, 238, 4, '#c0c8c8'); b.r(0, 62, 238, 8, '#a84a50'); b.r(0, 70, 238, 2, '#5a2a3a'); b.r(8, 74, 160, 26, '#24344e'); b.r(8, 74, 160, 8, '#33486a')
 for i in range(8, 172, 32): b.r(i, 74, 3, 26, '#a8b0b4')
 for i in range(20, 160, 32): b.r(i, 90, 14, 10, '#7a3a48'); b.r(i, 90, 14, 2, '#a85a60')
 b.line(40, 78, 62, 98, '#5a7088'); b.line(110, 96, 126, 76, '#5a7088'); b.r(0, 100, 238, 18, '#6a7a84'); b.r(0, 100, 238, 2, '#a0acb0'); door(b, 190, 118, 26, 40, '#8a4a50')
 for i in range(0, 90, 2): b.r(i, 46, 2, R.randrange(2, 14), R.choice(['#3a6a50', '#4a7a58']))
-place(b, 1166, 430, 46); sign(board(110, 20, '#8a4048', '#d8b8a0', R, 'cup', em=0), 1180, 430, 66, RED, 1, 0)
+ivy(b, -4, 118, 44, 74, 5, IVY); ivy(b, 214, 118, 30, 70, 9, IVY); place(b, 1166, 430, 46); sign(board(110, 20, '#8a4048', '#d8b8a0', R, 'cup', em=0), 1180, 430, 66, RED, 1, 0)
 sign(tube(30, 24, '#ffb060', R, 'cup', '#2a2440'), 1330, 430, 60, AMBER, 64, .5, 'f9')
 for x, y, c in ((946, 476, '#8a5a4a'), (1052, 520, '#a84448'), (1196, 484, '#5a7a88'), (1384, 526, '#8a8a68')): P.add(car(c, R, True, {946: 'open', 1052: 'flat', 1196: None, 1384: 'burnt'}[x]), x, y, solid=(4, -14, 78, 1))
 for _ in range(46): x, y = R.randrange(904, W - 24), R.choice([450, 452, 536, 540, 546, 470, 510]); P.add(weeds(R, R.randrange(12, 26), R.choice(['#4a8a58', '#5a9a5c', '#3a7a5a'])), x, y + R.randrange(4), mirror=0)
+def reeds(seed, w, h):
+    r = random.Random(seed); s = Spr(w + 6, h + 2)                                             # long grass, thick at the root, a few pale tips
+    for i in range(w): t = int(h * (.35 + .65 * r.random()) * math.sin((i + 2) / (w + 3) * 3.14) ** .5); k = r.randrange(-2, 3); c = r.choice(['#24504a', '#37785a', '#4a8a60', '#2c5e52']); [s.r(i + 3 + int(k * (z / max(1, t)) ** 2), h - z, 1, 1, lit(c, .35) if z > t - 3 else c) for z in range(t)]
+    return s.outline('#141a30')
+for i, (x, y, w, h) in enumerate(((906, 446, 30, 22), (1026, 446, 40, 26), (1150, 444, 26, 20), (1404, 446, 44, 28), (1462, 470, 30, 24), (912, 542, 38, 20), (1240, 541, 34, 18), (1350, 446, 24, 18), (1466, 541, 28, 20))): P.add(reeds(60 + i, w, h), x, y, mirror=.5)
+s = Spr(74, 30); s.r(2, 12, 70, 13, '#8a4048'); s.r(2, 12, 70, 2, '#c87a78'); s.r(2, 25, 70, 3, '#4a2038'); [glyph(s, 9 + i * 15, 15, 8, '#d8b8a0' if i != 2 else '#ffb060', R, 0 if i != 2 else 230) for i in range(4)]; s.line(6, 11, 14, 2, '#5a5e80'); s.line(60, 11, 66, 4, '#5a5e80'); P.add(s.outline(), 1096, 460, solid=(0, -8, 74, 1)); P.light(1132, 464, 26, 60, AMBER, .55)      # a sign that came down, and one letter that hasn't noticed
 for x in (1010, 1064):
     s = Spr(50, 30); s.r(6, 8, 4, 22, '#8a8a98'); s.r(40, 8, 4, 22, '#8a8a98'); [s.r(1 + i, 5, 1, 9, '#e8583e' if ((i + 3) // 8) % 2 else '#f0e4d8') for i in range(48)]; s.r(1, 5, 48, 1, '#fff4e8'); s.r(20, 0, 7, 5, '#e8a030', 200); P.add(s.outline(), x - 34 if x == 1010 else x + 26, 552, solid=(0, -4, 50, 1), tag='bl')
 s = Spr(56, 26); s.r(1, 10, 54, 15, '#3a4048'); s.r(3, 12, 50, 12, '#0c1420'); s.r(1, 10, 54, 2, '#9aa4a8'); [s.r(6, 14 + i * 3, 44, 1, mix('#4ad0a0', '#0c1420', .35 + i * .18), 200) for i in range(4)]; s.poly([(3, 9), (14, 1), (54, 1), (46, 9)], '#6a747a'); s.r(14, 1, 40, 1, '#a8b4b8'); P.add(s.outline(), 1296, 466, solid=(0, -14, 58, 1)); P.light(1324, 474, 2, 120, '#4af0b0', 1.15); P.meta['hatch'] = [1324, 474]

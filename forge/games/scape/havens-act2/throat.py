@@ -20,7 +20,7 @@ for side in (-1, 1):                                                            
         m = ((X >= e) & (X < riv0)) if side < 0 else ((X <= e) & (X >= riv0)); fh = int(17 - i * 2); up = np.zeros_like(m); hi = ~m & ((X < riv0) if side < 0 else (X >= riv0))
         for z in range(1, fh + 1): up |= np.roll(hi, z, 0)
         for y0 in range(0, H, 60):
-            r = m & box(0, W, y0, y0 + 60); far_ = hue(y0, '#e0a880', '#b4d4e4'); c = mix(mix(hue(y0, '#8a5c58', '#66789a'), '#2c2450', .22 - f * .14), far_, f * .66); G.c[r] = C(c)
+            r = m & box(0, W, y0, y0 + 60); far_ = hue(y0, '#a9a6e0', '#b4d4e4'); c = mix(mix(hue(y0, '#7c4a4c', '#66789a'), '#241c4c', .34 - f * .2), far_, min(.86, f * 1.05)); G.c[r] = C(c)
             G.c[r & (n3 > .74)] = C(mix(c, far_, .10)); G.c[r & (n1 < .42)] = C(mix(c, '#2c2450', .07 * (1 - f)))
             r2 = r & (np.roll(hi, 5 if side < 0 else -5, 1)); G.c[r2] = C(mix(c, '#2c2450', .24 * (1 - f)))                                    # what the shelf above keeps from the light
             faces.append((r & up, mix(c, '#2c2450', .40 * (1 - f * .7)), mix(c, '#2c2450', .28 * (1 - f * .7))))
@@ -29,11 +29,11 @@ for m, c, c2 in faces:
     G.c[m] = C(c)
     if c2: G.c[m & (noise(1, W, 9, 3)[0][None, :] > .52)] = C(c2)
 riv = [int(906 + 26 * math.sin(y * .006 + 1) + 9 * math.sin(y * .021)) for y in range(H)]                    # the river, a long way down
-for y in range(150, H): w = 6 + int(2 * math.sin(y * .013)); G.r(riv[y], y, w, 1, hue(y, '#8fa8a0', '#7cc8d4')); G.r(riv[y] - 1, y, 1, 1, hue(y, '#8a6a6a', '#6a90ac')); (y * 7) % 23 < 4 and G.r(riv[y] + 2 + y % 5, y, 2, 1, hue(y, '#d8d0b0', '#d8f6f6'))
+for y in range(150, H): w = 8 + int(3 * math.sin(y * .013)); G.r(riv[y] - 1, y, w, 1, hue(y, '#dfeaff', '#a8e6ee')); G.r(riv[y] - 2, y, 1, 1, hue(y, '#7c7cbc', '#6a90ac')); G.r(riv[y] + w - 1, y, 1, 1, hue(y, '#9c9cd8', '#8cc0d8')); (y * 7) % 23 < 4 and G.r(riv[y] + 2 + y % 5, y, 2, 1, hue(y, '#ffffff', '#ffffff'))
 for _ in range(330):                                                              # roofs and trees down there, no bigger than crumbs
     y = R.randrange(230, H); x = riv[y] + R.choice([-1, 1]) * R.randrange(9, 24); 
-    if R.random() < .4: c = hue(y, '#c08a68', '#a8a8c0'); G.r(x, y, 3, 1, lit(c, .2)); G.r(x, y + 1, 3, 1, dim(c, .2))
-    else: c = hue(y, '#8a7a5c', '#6a9a94'); G.r(x, y, 2, 1, c); G.r(x, y - 1, 1, 1, c)
+    if R.random() < .4: c = hue(y, '#c49ab4', '#a8a8c0'); G.r(x, y, 3, 1, lit(c, .2)); G.r(x, y + 1, 3, 1, dim(c, .2))
+    else: c = hue(y, '#7a86b4', '#6a9a94'); G.r(x, y, 2, 1, c); G.r(x, y - 1, 1, 1, c)
 # the sky over the terrace
 for y in range(0, 170): G.r(0, y, W, 1, mix('#7fb0d8', '#e8f0ec', (y // 9 * 9) / 170))
 def cloud(cx, cy, k, seed):
@@ -128,9 +128,11 @@ s = Spr(204, 150); copper(s, 0, 0, [(76, 86, 128, 0), (100, 0, 88, 1), (112, 90,
 t = seat(42, '#a8683c'); keep(t, 698, LEDGE + 26); keep(barrel_(), 752, LEDGE + 20); keep(barrel_(), 770, LEDGE + 26); keep(crate(26, 15, 18, '#a87048', R), 800, LEDGE + 22) if 0 else None
 G.r(700, LEDGE + 50, 64, 26, '#a8503c'); G.r(703, LEDGE + 53, 58, 20, '#c87850'); [G.r(700 + i, LEDGE + (48 if j else 76), 1, 2, '#e8d0a0') for i in range(0, 64, 3) for j in (0, 1)]
 for x in (670, 800): lamp(x, LEDGE + 16 if x < 700 else LOW - 14, k=.42)
-for x in (352, 470): keep(crate(24, 14, 16, '#a87048', R), x, LEDGE + 34); 
+for x in (352, 470): keep(crate(24, 14, 16, '#a87048', R), x, LEDGE + 34); keep(crate(20, 12, 14, '#8a7a60', R), 376, LEDGE + 27); keep(barrel_(), 338, LEDGE + 30); P.add(crate(20, 12, 12, '#c08850', R), 354, LEDGE + 33.5, lift=22, key=LEDGE + 34.5); keep(barrel_(), 782, LEDGE + 40)
 keep(notices(66, 40, R), 404, LEDGE + 26, 6); P.block(0, LEDGE, 336, LOW)
-for x, y in ((20, 1986), (92, 2000), (170, 1984), (238, 2010), (296, 1990), (60, 2036), (150, 2040), (320, 2040)): P.add(shrub(300 + x, 46, 30, ['#3a3038', '#54503c', '#74683e', '#98884c', '#c0ac60']), x, y)
+DRY = ['#3a3038', '#54503c', '#74683e', '#98884c', '#c0ac60']                              # thorn that has the end of the ledge to itself: thick at the wall, thinning out to nothing
+for i, (x, y, w, h) in enumerate(((-8, 1972, 92, 52), (70, 1966, 70, 40), (134, 1962, 58, 32), (186, 1960, 40, 24), (4, 2004, 74, 44), (74, 1998, 52, 30), (232, 1964, 30, 18), (22, 2036, 60, 34), (122, 2010, 34, 20), (96, 2042, 30, 18), (196, 2004, 24, 14), (270, 1962, 22, 13))): P.add(shrub(300 + i * 7, w, h, DRY), x, y)
+for i, (x, y, w, h) in enumerate(((222, 1996, 70, 36), (160, 2040, 52, 26), (286, 2030, 40, 24))): P.add(rubble(700 + i, w, h, '#a88c78'), x, y)                       # rock off the wall
 # ==== street 1: loud ===============================================================================================
 x = -8
 for w, h in ((96, 128), (78, 98), (112, 150), (70, 104), (98, 134), (86, 112)): s = house(w, h, 32, R, c=mix(BONE, R.choice(['#d89a58', '#c87a50', '#e0b878', '#a88a78']), .4), shop=R.choice(CLOTH)); P.add(s, x, B1 + 62 + (x % 3) * 3, roof=32, solid=(0, -70, s.w, 2)); x += w + (0 if w != 70 else 22)
@@ -225,6 +227,11 @@ def grove(x0, x1, y0, y1, gap, tries):
         spots.append((x, y)); t = R.choice(V); P.add(t, x - t.w // 2, y, solid=(t.w // 2 - 5, -5, t.w // 2 + 6, 1))
 [P.add((s := house(w, h, 44, R, c='#dcdee6', roof='#9aa4b8', shop=None)), x, y, roof=44, solid=(0, -60, s.w, 2)) for x, y, w, h in ((40, 316, 104, 62), (176, 290, 84, 54), (110, 408, 96, 58))]; spots += [(92, 300), (60, 312), (120, 312), (200, 286), (240, 288), (140, 402), (180, 404)]; grove(-10, 300, TOP + 30, T4 - 6, 50, 200); grove(300, 420, TOP + 22, TOP + 50, 46, 60); grove(-10, 345, B3 + 118, T3 - 6, 52, 90)
 for x, y in ((330, 416), (420, 424), (520, 426)): t = shrub(x, 36, 26, LEAF, '#f4f8fa'); keep(t, x, y)
+# behind the terrace the hill goes down out of sight: treetops first, then a low hedge, so the sky starts somewhere soft
+q = noise(1, W, 26, 88, 2)[0]; q2 = noise(1, W, 7, 89)[0]
+for x in range(300, EDGE[4] - 2): t = TOP - 4 - int(q[x] * 26 + q2[x] * 7); G.r(x, t, 1, TOP + 4 - t, '#3f7a5c'); G.r(x, t, 1, 2, '#7ab87c'); G.r(x, t + 2 + int(q2[x] * 4), 1, 3, '#549468')
+for i, x in enumerate(range(404, 768, 25)):
+    if not 640 < x < 742: P.add(shrub(900 + i, 34 + i * 7 % 12, 20 + i * 5 % 9, LEAF, '#f4f8fa' if i % 3 == 0 else None), x, TOP + 13 + i % 2 * 3, key=TOP + 4, mirror=0)
 # ==== who's about (working labels) =================================================================================
 S = lambda r, x, y, d='front', **k: dict(r=r, x=x, y=y, d=d, **k)
 P.meta['folk'] = [S(0, 338, 1001, dy=-46), S(1, 640, 1012), S(1, 470, 636, 'right'), S(2, 0, 0, path=[[660, 1000], [470, 1000]], sp=44, rest=1), S(2, 764, 632, 'right'), S(3, 566, 264, 'sit_front', dy=-14), S(8, 520, 398, 'sit_back' if 0 else 'back', dy=-14), S(4, 700, 330, 'left'), S(5, 502, 1318, 'back'), S(6, 520, 1318, 'back'), S(7, 238, 1300, 'right'), S(8, 380, 1292), S(9, 316, 1026, 'back'), S(9, 356, 1030, 'back'), S(10, 0, 0, path=[[60, 1322], [180, 1322]], sp=30, rest=2), S(6, 0, 0, path=[[80, 1480], [500, 1480]], sp=26, rest=2), S(5, 760, 1318, 'back'), S(7, 0, 0, path=[[728, 1440], [728, 1530]], sp=24, rest=3), S(8, 300, 1524, 'left'), S(0, 610, 1520), S(10, 200, 1010, 'back'), S(1, 0, 0, path=[[520, 660], [740, 660]], sp=16, rest=4), S(9, 640, 1530, 'left'), S(5, 220, 940, 'right'), S(8, 440, 2014, 'right'), S(2, 0, 0, path=[[848, 1330], [848, 1500]], sp=40, rest=2)]
