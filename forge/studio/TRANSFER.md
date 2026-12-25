@@ -198,3 +198,10 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - List the moments that aren't moves (being thrown off balance, holding someone, hurting yourself). They have no attack to hang a drawing on, so they stay as the idle frame, and they are often the most personal thing a character does. Remember them from the fight's own events, for drawing only.
 - Watch the state after the hit too. Our grab was drawn, but the hold that followed was still the idle stance.
 - Test new drawings by playing the same bot match with them on and off. If the two match tick for tick, the drawings can't have changed the fight.
+
+## 26 Dec 2026 · Fatal Frenzy · Test players must see what a person sees
+- **A scripted test player that can't see a hazard measures the script, not the game.** Ours couldn't see a gap in the floor or a floor about to give way. In the new levels they lost most lives with nobody touching them, and the level looked brutal: a newcomer won 6 to 11%. Once they could see what a person sees (the edge, the gap, the crack, the nearest ground to get back to), the same newcomer won 72 to 84%, the same as the plain level.
+- **Check where the lives go before believing a hard number.** If most losses happen with nobody hitting the player, suspect the test player first.
+- **Give test players the same senses the computer opponents have.** Ours had no arena sense, but the bots did, so every fight was tilted toward the bots.
+- **Report numbers from the shipped defaults only, and check them automatically.** We turned a feature on by hand in every test while the shipped file had part of it off. A small check that opens the shipped file fresh and compares every setting with the notes would have caught it at once.
+- **Before you tune a level for fairness, find out what actually ends the lives.** More warning before a floor broke changed nothing, because the test player didn't know to climb. It needed either a rule change or a player who can see, never more time.
