@@ -816,6 +816,13 @@
           "size": 42470464,
           "sha256": "16d34b9389f20f8b668fb8c4ff9101184fc668e10dfb1f5a7e9f8c1ae2c468cb",
           "notes": "Act 1 demo v0.99.32: Glints on what the story needs, all game; the rooster and first dungeon teach Shift; the first supper can be eaten"
+        },
+        {
+          "version": "0.99.33",
+          "path": "forge/platform/builds/scape/0.99.33/index.html",
+          "size": 42475007,
+          "sha256": "c85a801ae624c046dff29e914f6581f3e67042cffbb933d3aa9daf5d44dff23a",
+          "notes": "Ep 9 goat leads up the stair, ep 10 arrows glow, ep 15 goal says where; dark ground patch and cloud edge fixed"
         }
       ],
       "release": "upcoming",
