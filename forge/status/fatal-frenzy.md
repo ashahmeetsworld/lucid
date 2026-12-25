@@ -4,6 +4,14 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:05 AEDT · the nine v2.0, one idea for the whole set (DRAFT brief)
+
+- He asked to go back to the briefing level and tie the fighters together the way Scape's sets are. Draft idea: the city holds the abyss down, and each fighter has one way of holding their own thing down. Three teams by three ways makes nine with no doubles.
+- His calls: Anchor gets the leash. The magnet goes to Grappler. The Tear becomes a vortex fighter (draft).
+- Files: games/fatal-frenzy/design/essence-v2.0/. Not in the toy.
+
+---
+
 ## 25 Dec 2026, ~19:10 AEDT · toy 0.2.32 (toy link only): a fight vs Easy goes somewhere
 
 - Easy bots now sometimes botch the way home after a knock-off, so a newcomer's hits turn into lives taken (newcomer script wins 4 of 12 on Easy, was 1).
