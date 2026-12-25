@@ -142,3 +142,10 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - FOR LATER, small: ep 12, the black at the top of the big stair needs a lit, moving edge so it reads as spilling out; ep 15's first goal gives no place until the boy is near the gate; mine, broken bridge: a player who leaves the Ranger only learns by losing.
 - TOOLS: demo/lag-src/qa-traps/ (drv.js = real keys plus a monitor that flags held, dark or off-screen states; e.txt has a "curious player" who follows prompts instead of a script). LESSON: a scripted player walks past traps that a player who follows the signs falls into; run both.
 
+
+### Cliffs lane, 25 Dec 2026, about 7:07pm AEDT: v0.99.33 LIVE
+- weldV: ep 15's first goal names where to go. weldW: the two parked pieces (ep 9 goat leads up the great stair, ep 10 arrows carry a small light). weldX: the dark flat ground patch at the foot of ep 9's stair, and the straight cut edge on the lookout's cloud.
+- Dark patch cause: after a load, lagfix2b's HOLD hands out a shared blank picture for ground not painted yet; the cliffs' ground pieces (K39.cv) were built on that blank and kept. A piece built on a blank is no longer kept (`BLANK.blank`).
+- Cloud cause: the sheet's first cloud runs off the sheet's left side. It is rounded once into its own copy (FS8.cl).
+- Checked: 66 jumps, objects 0/0, old save, goat walk, arrows; frame times same as before (ep 9 about 2 ms of work, ep 10 about 3.8, frames 16.7). Not run: one unbroken key run of eps 9-10.
+- Logged, not built: the lit moving edge on the black at the top of ep 12's big stair.
