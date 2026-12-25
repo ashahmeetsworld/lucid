@@ -1314,6 +1314,13 @@
           "size": 2521873,
           "sha256": "284d294d3669b97f8de0d8ce6b673805bba55261a8d235e319443e6a1e162898",
           "notes": "Match intro: Fault Line VS for 1v1, match-up for 3 and 4"
+        },
+        {
+          "version": "0.2.52",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.52/index.html",
+          "size": 2657432,
+          "sha256": "256b35f4b273824ca9d3e7e8a0757dc9fa6a6d4755431bb950628f341a38fdcf",
+          "notes": "New match setup: fighters (Fault Line), arena (Skyline), then the intro"
         }
       ]
     }
