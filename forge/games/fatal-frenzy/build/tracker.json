@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 6:03 am Melbourne time",
+ "updated": "Sat 26 Dec, 6:12 am Melbourne time",
  "now": "All eight new move sets are live. New attack drawings are on the test link",
  "sections": [
   {
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.70",
+     "0.2.71",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -33,7 +33,7 @@
     [
      "wait",
      "Watch the finished trailers, wide and phone",
-     "v0.5",
+     "v0.6",
      "https://claude.ai/artifact/85e5cRC9q5hCcGwHCZgv48"
     ],
     [
@@ -264,6 +264,11 @@
      "done",
      "Easy gives newcomers a way home (on; Settings row 7 turns it off)",
      "0.2.70"
+    ],
+    [
+     "done",
+     "A gentler Normal for newer players (off; Settings row 7)",
+     "0.2.71"
     ]
    ],
    "run": true
