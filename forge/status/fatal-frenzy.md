@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~05:30 AEDT · Toy 0.2.60 (Catalyst + toy link)
+- Hexer's move set: hurt, her curse flips your controls; hold Space to curse herself, then E hands it to everyone. All eight fighters now have their new sets on.
+
 ## 26 Dec 2026 ~05:15 AEDT · Toy 0.2.59 (Catalyst + toy link)
 - Warden's move set: up to three solid walls (they box him in too), slams crack them, E smashes his own wall for his biggest hit.
 

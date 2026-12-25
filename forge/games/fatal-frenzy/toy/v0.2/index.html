@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.59';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.60';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -63,6 +63,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_slide:{cls:'special',sp:1,su:5,ac:14,re:14,dmg:7,kb:7,stun:18,hs:4,bx:null,reach:62,top:-30,h:30,kx:0.3,ky:1.05,slide:15},
   r_launch:{cls:'heavy',su:8,ac:4,re:16,dmg:9,kb:10,stun:28,hs:6,bx:-24,reach:96,top:-160,h:120,kx:0.2,ky:1.2,jc:1},
   /* v0.2.41 the magnet as one of Grappler's moves (his 25 Dec 18:55): anyone he has thrown stays charged for 2 s; his Q then flings them into the nearest rival, or calls them back to him in a 1v1 */
+  h_dump:{cls:'special',su:0,ac:0,re:0,dmg:5,kb:6,stun:20,hs:5,reach:0,top:0,h:0,kx:0.8,ky:0.5},
   w_slam:{cls:'special',su:0,ac:0,re:0,dmg:6,kb:3,stun:34,hs:7,reach:0,top:0,h:0,kx:1,ky:0.3},
   w_smash:{cls:'heavy',su:0,ac:0,re:0,dmg:15,kb:13,stun:30,hs:9,reach:0,top:0,h:0,kx:1,ky:0.5},
   a_open:{cls:'special',su:0,ac:0,re:0,dmg:0,kb:8,stun:24,hs:6,reach:0,top:0,h:0,kx:0.8,ky:0.6},
@@ -376,7 +377,7 @@ function step(S,ins){
     if(f.st==='atk')f.lastAtkE=S.tick;
     if(f.out){if(RULES.ghosts&&!S.ending&&!S.over)ghostStep(S,f,f.isBot?ghostBot(S,f):(ins[f.slot]|0));f.inp=0;f.prev=0;continue;}
     let inp=f.isBot?botThink(S,f):(ins[f.slot]|0);
-    if(f.curse>0&&TUNE.flip&&(f.ground||TUNE.flipAir))inp=(inp&~(B.L|B.R))|((inp&B.L)?B.R:0)|((inp&B.R)?B.L:0); // the Hexer's curse: left is right for a few seconds
+    if((f.curse>0&&TUNE.flip&&(f.ground||TUNE.flipAir))||(f.flip>0&&RULES.sets))inp=(inp&~(B.L|B.R))|((inp&B.L)?B.R:0)|((inp&B.R)?B.L:0); // the Hexer's curse: left is right for a few seconds
     const pr=inp&~f.prev; f.prev=inp; f.inp=inp;
     if(pr){f.q|=pr;f.qT=6;} else if(f.qT>0&&--f.qT===0) f.q=0;
     if(pr&(B.L|B.R)){const d=(pr&B.L)?B.L:B.R;if(f.tapD===d&&S.tick-f.tapF<=14){f.q|=B.DASH;f.qT=6;f.tapD=0;}else{f.tapD=d;f.tapF=S.tick;}}
@@ -418,7 +419,7 @@ function upd(S,f){
   if(f.mark&&--f.mark.t<=0) f.mark=null;
   if(f.tipN&&S.tick-(f.tipT|0)>TIP_KEEP)f.tipN=0;
   if(f.wound)for(const k in f.wound)if(S.tick-f.wound[k].t>WOUND_LIFE)delete f.wound[k];
-  if(f.dcw>0)f.dcw--;if(f.thread&&--f.thread.l<=0)f.thread=null;if(f.curse>0&&--f.curse===0)f.curseImm=120;if(f.curseImm>0)f.curseImm--;if(f.ledgeCD>0)f.ledgeCD--;if(f.chill>0)f.chill--;if(f.float>0)f.float--;if(f.hide>0)f.hide--;if(f.cage>0)f.cage--;
+  if(f.dcw>0)f.dcw--;if(f.thread&&--f.thread.l<=0)f.thread=null;if(f.curse>0&&--f.curse===0)f.curseImm=120;if(f.flip>0)f.flip--;if(f.hexSelf>0&&--f.hexSelf===0)f.flip=0;if(RULES.sets&&f.kind==='hex'){if((f.inp&B.LIGHT)&&f.ground&&!f.hexSelf&&!f.out&&!f.respawn){f.spH=(f.spH|0)+1;if(f.spH>=HEX_HOLD){f.spH=0;f.hexSelf=HEX_SELF;f.flip=HEX_SELF;ev(S,'hexself',{s:f.slot,x:f.x,y:f.y-60});}}else f.spH=0;}if(f.curseImm>0)f.curseImm--;if(f.ledgeCD>0)f.ledgeCD--;if(f.chill>0)f.chill--;if(f.float>0)f.float--;if(f.hide>0)f.hide--;if(f.cage>0)f.cage--;
   if(f.kind==='rush'&&f.fz>0)f.dashCD=Math.min(f.dashCD,2);
   if(f.fz>0){f.fz--;f.frenzy=f.fz/FZ_LEN*100;if(f.fz===0){f.frenzy=0;ev(S,'fzend',{s:f.slot});}}
   const inp=f.inp, dir=((inp&B.R)?1:0)-((inp&B.L)?1:0);
@@ -445,7 +446,7 @@ function upd(S,f){
   physics(S,f,dir);
   if(f.broken&&!f.sdBroken&&f.st!=='stun'&&f.ground){if(++f.brokenT>=BROKEN_GRACE){f.broken=false;f.hp=BROKEN_BACK;ev(S,'recover',{s:f.slot,x:f.x,y:f.y});}}
 }
-function startAtk(S,f,n){const m=MOVES[n];if(RULES.sets&&f.kind==='ward'&&m.cls==='heavy'&&!m.sp)wallSmash(S,f);if(RULES.sets&&f.kind==='ass'&&m.cls==='heavy')woundOpen(S,f);if(RULES.gears&&f.kind==='rush'){const gap=S.tick-(f.lastAtkE|0);f.dstop=(m.cls==='heavy'&&f.gear===3&&gap>=12&&gap<=45)?1:0;}f.st='atk';f.lastAtkF=S.tick;f.atkW=((f.atkW||0)*Math.pow(0.985,S.tick-(f.atkWF||S.tick)))+1;f.atkWF=S.tick;f.mv=n;f.mf=0;f.hitIds=0;f.chain=(m.cls==='light'&&(!m.air||m.ck))?1:0;
+function startAtk(S,f,n){const m=MOVES[n];if(RULES.sets&&f.kind==='hex'&&m.cls==='heavy'&&f.hexSelf>0)hexDump(S,f);if(RULES.sets&&f.kind==='ward'&&m.cls==='heavy'&&!m.sp)wallSmash(S,f);if(RULES.sets&&f.kind==='ass'&&m.cls==='heavy')woundOpen(S,f);if(RULES.gears&&f.kind==='rush'){const gap=S.tick-(f.lastAtkE|0);f.dstop=(m.cls==='heavy'&&f.gear===3&&gap>=12&&gap<=45)?1:0;}f.st='atk';f.lastAtkF=S.tick;f.atkW=((f.atkW||0)*Math.pow(0.985,S.tick-(f.atkWF||S.tick)))+1;f.atkWF=S.tick;f.mv=n;f.mf=0;f.hitIds=0;f.chain=(m.cls==='light'&&(!m.air||m.ck))?1:0;
   f.conn=0;if(m.rush&&!f.ground)f.sideUsed=true;ev(S,'swing',{s:f.slot,m:m.cls,mv:n});}
 /* v0.2.4 combo routes: what Space or E does next depends on the hit you are in, the direction you hold and your timing (a pause = late) */
 const ROUTES={
@@ -611,6 +612,9 @@ function tipX(f,m){return (RULES.sets&&f.kind==='boun'&&!m.around&&f.tipN)?1+0.1
 const WOUND_KEEP=0.35,WOUND_CAP=24,WOUND_CARRY=4,WOUND_LIFE=480,WOUND_NEAR=130;
 function woundOpen(S,a){for(const t of S.F){const o=t.wound&&t.wound[a.slot];if(!o)continue;delete t.wound[a.slot];if(t.out||t.respawn)continue;const near=Math.abs(t.x-a.x)<WOUND_NEAR&&Math.abs(t.y-a.y)<90&&Math.sign(t.x-a.x)===a.face;MOVES.a_open.dmg=o.d*(near?2:1)/(RULES.legacy?1:RULES.dmg);MOVES.a_open.kb=near?11:7;ev(S,'woundopen',{s:a.slot,v:t.slot,x:t.x,y:t.y-60,n:o.n,near:near?1:0});const st=t.blocking;t.blocking=false;applyHit(S,a,t,'a_open',Math.sign(t.x-a.x)||a.face,t.x,true);t.blocking=st;}}
 /* v0.2.59 Warden's move set (design/move-sets-v1.0): walls anything off. Q raises a wall (up to three at once, 7 s each) and the walls are solid for everyone, him too. Knock someone into a wall and they slam: stunned, the wall cracks (three slams and it falls). E next to his own wall smashes it: his biggest hit, and it costs him his shelter. RULES.sets */
+/* v0.2.60 Hexer's move set (design/move-sets-v1.0): passes the pain on. Her curse gets worse the more she's been hurt: under half health it also flips your controls (left is right). Her best curse and her last bit of health arrive together, so finish her while she glows. Hold Space for 0.6 s and she curses herself: her own controls flip for 4 s, and E in that time hands it to everyone near her at once (curse + flip + a hit). RULES.sets */
+const HEX_GLOW=50,HEX_FLIP=90,HEX_HOLD=36,HEX_SELF=240,HEX_REACH=420;
+function hexDump(S,f){f.hexSelf=0;f.flip=0;ev(S,'hexdump',{s:f.slot,x:f.x,y:f.y-60});for(const t of S.F){if(t===f||!hittable(t))continue;if(Math.hypot(t.x-f.x,t.y-f.y)>HEX_REACH)continue;t.curse=Math.max(t.curse|0,120);t.flip=Math.max(t.flip|0,150);applyHit(S,f,t,'h_dump',Math.sign(t.x-f.x)||f.face,t.x,true);}}
 const WALL_MAX=3,WALL_LIFE=420,WALL_HP=3,WALL_SLAM_V=5;
 function wallStep(S){if(!RULES.sets)return;const W=S.Z.filter(z=>z.k==='wall'&&!z.cell);if(!W.length)return;
   for(const t of S.F){if(t.out||t.respawn)continue;const d=DIM[t.kind];for(const z of W){if(z.life<=0)continue;if(!(t.y>z.y-z.h&&t.y-d.h<z.y))continue;const gap=z.w/2+d.w/2,dx=t.x-z.x;if(Math.abs(dx)>=gap)continue;
@@ -836,7 +840,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   /* v0.2.27 DRAFT a 1v1 fills frenzy 1.6 times faster: no third fighter piles on, so the first frenzy came at about 52 s against 27 s in a 4-way. Switch: RULES.duel */
   if(t.fz===0)t.frenzy=Math.min(100,t.frenzy+(RULES.legacy?5:(RULES.fzBase+dmg*RULES.fzHurt))*gm*g1);
   if(mv==='special'&&a.kind==='B')t.mark={by:a.slot,t:300};
-  if(m.curse&&!(t.curseImm>0))t.curse=Math.max(t.curse,m.curse);
+  if(m.curse&&!(t.curseImm>0)){t.curse=Math.max(t.curse,m.curse);if(RULES.sets&&a.kind==='hex'&&a.hp<HEX_GLOW){t.flip=Math.max(t.flip|0,HEX_FLIP);ev(S,'hexflip',{s:a.slot,v:t.slot,x:t.x,y:t.y-90});}}
   if(m.chill)t.chill=Math.max(t.chill|0,m.chill);if(m.sticky)t.stick={o:a.slot,t:m.sticky};
   if(t.kind==='echo'&&t.echo&&t.echo.follow&&!t.broken){ev(S,'shatter',{s:t.slot,x:t.echo.x,y:t.echo.y});t.echo=null;t.echoCD=90;} // hit Echo and the copy breaks for a moment
   if(m.cage){t.cage=m.stun;t.vx=0;t.vy=Math.min(t.vy,0)*0.2;}
@@ -941,6 +945,7 @@ function botThink(S,f){
   if(f.kind==='anch'&&f.leash&&f.st==='idle'){const t=S.F[f.leash.t];if(t){const nearEdge=!floorGone(S)&&Math.abs(t.x)>MAIN.x1-260,crowd=S.F.some(o=>o!==f&&o!==t&&!o.out&&!o.respawn&&Math.hypot(o.x-f.x,o.y-f.y)<240),r=rnd(S);b.hold=0;b.t=Math.max(b.t,4);
     if(nearEdge&&r<0.7)return B.SPECIAL;if(crowd&&r<0.7)return B.HEAVY;return (r<0.55&&!f.leash.yk)?B.LIGHT:(r<0.75?B.SPECIAL:B.HEAVY);}}
   if(f.kind==='grap'&&f.st==='idle'&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)&&rnd(S)<0.35){b.hold=0;return B.SPECIAL;}
+  if(f.kind==='hex'&&RULES.sets&&f.st==='idle'){if(f.hexSelf>0&&S.F.some(t=>t!==f&&!t.out&&!t.respawn&&Math.hypot(t.x-f.x,t.y-f.y)<HEX_REACH*0.8)&&rnd(S)<0.25){b.hold=0;return B.HEAVY;}if(!f.hexSelf&&f.ground&&f.hp>35&&!S.F.some(t=>t!==f&&!t.out&&!t.respawn&&Math.hypot(t.x-f.x,t.y-f.y)<260)&&rnd(S)<0.012){b.hold=B.LIGHT;b.t=HEX_HOLD+4;return B.LIGHT;}}
   if(f.kind==='ward'&&RULES.sets&&f.st==='idle'&&f.ground){const z=S.Z.find(z=>z.k==='wall'&&!z.cell&&z.o===f.slot&&z.life>0&&Math.abs(z.x-f.x)<140&&Math.abs(z.y-f.y)<60);if(z&&S.F.some(t=>t!==f&&!t.out&&!t.respawn&&Math.abs(t.x-z.x)<170&&Math.sign(t.x-f.x)===Math.sign(z.x-f.x))&&rnd(S)<0.3){b.hold=0;f.face=Math.sign(z.x-f.x)||f.face;return B.HEAVY;}}
   if(f.kind==='ass'&&RULES.sets&&f.st==='idle'){let w=0;for(const v of S.F)if(v.wound&&v.wound[f.slot])w+=v.wound[f.slot].d;if(w>=9&&rnd(S)<0.3){b.hold=0;return B.HEAVY;}}
   let gx=tg.x,gy=tg.y;
@@ -1483,6 +1488,9 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'drag':fx.beam(e.x,e.y,e.x+d*320,e.y+60,FT.anch.col,{w:14,ribbon:true,l:20});fx.kick(8,18);break;
     case 'magnet':fx.ring(e.x,e.y,FT.grap.col,e.home===2?36:60);if(e.home!==2)fx.prism(e.x,e.y,90,{n:10,l:18});fx.kick(5,12);break;
     case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
+    case 'hexself':fx.ring(e.x,e.y,FT.hex.col,50);fx.prism(e.x,e.y,80,{n:12,l:24});break;
+    case 'hexdump':fx.ring(e.x,e.y,FT.hex.col,140);fx.ring(e.x,e.y,CREAM,90);fx.prism(e.x,e.y,200,{n:24,l:30});fx.kick(8,14);break;
+    case 'hexflip':fx.crescents(e.x,e.y,1,FT.hex.col,2,{r:30,l:12});fx.crescents(e.x,e.y,-1,FT.hex.col,2,{r:30,l:12});break;
     case 'wallslam':fx.flame(e.x,e.y,50,0,CREAM,FT.ward.col,{n:10});fx.kick(5,10);break;
     case 'wallbreak':case 'wallsmash':for(let i=0;i<3;i++)fx.prism(e.x,e.y-40+i*40,70,{n:8,l:18});fx.kick(8,14);break;
     case 'inside':fx.ring(e.x,e.y,'#8a8a90',22);break;
@@ -2012,6 +2020,7 @@ function drawWorld(sil){
   if(!sil)for(const f of S.F){ // v0.2.41 the leash and the magnet
     if(f.leash&&!f.out&&!f.respawn){const t=S.F[f.leash.t];if(t){const hx=f.x+f.face*16,hy=f.y-62,tx=t.x,ty=t.y-DIM[t.kind].h*0.55,d=Math.hypot(tx-hx,ty-hy),taut=d>f.leash.len*0.92;ctx.save();ctx.strokeStyle=FT.anch.col;ctx.lineWidth=taut?5:3;ctx.globalAlpha=0.9;ctx.setLineDash([7,5]);ctx.beginPath();ctx.moveTo(hx,hy);
       if(taut)ctx.lineTo(tx,ty);else ctx.quadraticCurveTo((hx+tx)/2,Math.max(hy,ty)+Math.min(90,(f.leash.len-d)*0.5),tx,ty);ctx.stroke();ctx.setLineDash([]);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=0.35;ctx.lineWidth=10;ctx.stroke();ctx.restore();}}
+    if(RULES.sets&&!f.out&&!f.respawn&&((f.kind==='hex'&&(f.hp<HEX_GLOW||f.hexSelf>0))||f.flip>0)){const cy=f.y-DIM[f.kind].h*0.55,k=0.5+0.5*Math.sin(S.tick*0.3);ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=FT.hex.col;ctx.lineWidth=f.kind==='hex'&&f.flip<=0?4:2;ctx.globalAlpha=0.3+0.4*k;ctx.beginPath();ctx.ellipse(f.x,cy,f.kind==='hex'&&f.flip<=0?56:40,f.kind==='hex'&&f.flip<=0?74:20,0,0,7);ctx.stroke();ctx.restore();}
     if(f.wound&&!f.out&&!f.respawn){let n=0;for(const k in f.wound)n+=f.wound[k].n;if(n){const cy=f.y-DIM[f.kind].h*0.6;ctx.save();ctx.strokeStyle=RED;ctx.lineWidth=4;ctx.globalAlpha=0.85;for(let i=0;i<Math.min(n,6);i++){const ox=((i*37)%50)-25,oy=((i*23)%60)-30;ctx.beginPath();ctx.moveTo(f.x+ox-10,cy+oy-6);ctx.lineTo(f.x+ox+10,cy+oy+6);ctx.stroke();}ctx.restore();}}
     if((f.mag||f.magT)&&!f.out&&!f.respawn){const k=f.magT?1:0.5+0.5*Math.sin(S.tick*0.4);ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=FT.grap.col;ctx.globalAlpha=0.35+0.4*k;ctx.lineWidth=3;const cy=f.y-DIM[f.kind].h*0.55;
       for(let i=0;i<2;i++){ctx.beginPath();ctx.arc(f.x,cy,40+i*14+(S.tick%10)*0.8,0,Math.PI*2);ctx.stroke();}
