@@ -760,3 +760,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Wandering player, episodes 1 to 3. About 40 things poked round the ranch road: nearly all answer, most people have a second line. Boredom was worst on the first errand: about 25 seconds of the same paddock. Quail, a rabbit, butterflies and cloud shadow now answer as he and the dog cross it (days 1 to 3, by day; nothing gets up once the dog is gone). Source: demo/v0.83-src/ks4.js.
 - Marks (0 to 3, my own guess, nobody else has scored them): boredom 2 before; confusion 1 (the dog leads both errands, which works); frustration 1.
 - DRAFT for Ashah: the animals, and that the land goes still after the loss.
+
+## 25 Dec 2026, 12:27pm AEDT · Ranch feel test (eps 1 to 3), wrapped up
+- LIVE already: v0.91 (day 3 wick trap), v0.95 (paddock life).
+- PARKED, NOT SHIPPED: `ks5.js` (supper on day 1 can be eaten; `sup` run passed, 65 jump starts with 0 errors on an earlier base) and `ks6.js` (episode 1 without words: arrow keys drawn beside him until he walks, daylight at the door, a glint on whatever is next). Both in `games/scape/demo/v0.83-src/`. ks6 was played from New Game into day 2 on v0.95 + ks5; its 65 jump starts were NOT run, and neither module has been tested on v0.98.
+- TO SHIP: weld ks5 then ks6 on the newest live build, run all 65 jump starts, play New Game into day 2, ship.
+- WORST SPOT LEFT: with the words hidden, the opening room of the live build shows no way to move and no way out (ks6 is the fix). After that, days 2 and 3 have not been played with the words hidden.
