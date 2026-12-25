@@ -1335,6 +1335,13 @@
           "size": 2659655,
           "sha256": "c487005b625b38461753bf875a09197b42524ad0130f75a2a7a16e70abf50946",
           "notes": "Draft (off): Rushdown's three gears, can't brake, the dead stop"
+        },
+        {
+          "version": "0.2.55",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.55/index.html",
+          "size": 2661979,
+          "sha256": "2bf066c97e95613f7cc73b36bd86a0ccff27c22bca0f862b8ffbebc8b8440ad2",
+          "notes": "Move sets ON (his go): Rushdown's gears, Echo's following shadow; old sets in Settings"
         }
       ]
     }
