@@ -4,6 +4,26 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~20:00 AEDT · toy 0.2.37 (toy link only): draft, the ground breaks away
+
+- New draft switch, off by default: at 2, 3 and 4 minutes the floor's edges crack (shown 5 s first) and fall away, down to one island. In bot 1v1s, matches reaching the clock drop from 6 in 10 to 2. Waits on his call.
+
+---
+
+## 25 Dec 2026, ~19:45 AEDT · toy 0.2.36 on Catalyst: effects back as before, and locked
+
+- His call: the effects go back exactly as they were before today. Today's readability layers are off, big moments fire as often as 0.2.11, and a new test fails any build that falls below the 0.2.11 look. Catalyst moves from 0.2.28 (toned down) to 0.2.36.
+- Runes for one fighter per group: his idea to consider; goes to the fighter brief, not the toy.
+
+---
+
+## 25 Dec 2026, ~19:25 AEDT · runes v1.0, one fighter per team (DRAFT, a "consider")
+
+- He's considering bringing runes back for maybe one fighter in each team. Draft: Assassin, Warden and Hexer, with one rule: a rune is something that hasn't gone off yet, and E sets it off. It breaks before the x-ray shows.
+- Files: games/fatal-frenzy/design/runes-v1.0/ (three films and a review page that saves his marks). Not in the toy.
+
+---
+
 ## 25 Dec 2026, ~19:35 AEDT · toy 0.2.34 (toy link only): stay visible in danger, bots with a temper
 
 - Your fighter draws on top of the effects when broken or over the abyss. Easy and Normal bots are chasers, baiters or panickers, so a 1v1 has a shape.
@@ -241,3 +261,12 @@ For the A·M·W OS / Zeitgeist Hub:
 For the A·M·W OS / Zeitgeist Hub:
 - The playlist study is done for every Lucid game, so Scape's scheduled one doesn't need to run again. Source: forge/studio/PLAYLIST-STUDY.md.
 - Open: nothing about meme commerce is written in forge. If it was worked out in the OS chat, that chat should write the lesson into forge/studio.
+
+---
+
+## 25 Dec 2026 · learning report done again in full (v2.0)
+- His ask: the lessons from the videos, the A·M·W OS and Scape, all at once and with the detail, to read and then discuss.
+- Done: https://claude.ai/artifact/6PMnRJYJSNLaMMGpPHJxuJ (replaces v1.0). It uses SET-FROM-THE-CHAT.md, WORLD-AND-CAST-FROM-THE-OS.md and MEME-COMMERCE.md, which those projects wrote from their own chats.
+- DRAFT for him: one line per fighter, a gift and too much of it; a rising abyss; moves in layers and a replay of the loss; one fighter all the way, then equal rounds for the rest.
+- No game code changed, nothing shipped. Waiting on his reactions.
+- Studio Book: PLAYLIST-STUDY.md v1.1.

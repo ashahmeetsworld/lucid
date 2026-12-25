@@ -837,6 +837,34 @@
           "size": 42493699,
           "sha256": "1d944398143666cc4995cf114f96e1892f71ddef59eb52f9b985034dee5feb33",
           "notes": "Act 1 demo v0.99.35"
+        },
+        {
+          "version": "0.99.36",
+          "path": "forge/platform/builds/scape/0.99.36/index.html",
+          "size": 43635590,
+          "sha256": "7aeb68d873152f7aa783b2ee3a8596ddf3916c5ef89b397bef9e9bbec025436a",
+          "notes": "Act 1 demo v0.99.36: a small bird leads the way in episodes 6 and 8; the hall, store, inn, library and cafe repainted inside"
+        },
+        {
+          "version": "0.99.37",
+          "path": "forge/platform/builds/scape/0.99.37/index.html",
+          "size": 43638417,
+          "sha256": "9f050c75af7709a6c48a0549c2b39cf0acfcb1dace2e91e6af640e2c93edd85e",
+          "notes": "Act 1 demo v0.99.37: the port shows the way without words (gulls fly towards whoever's next) and both canals answer a pebble"
+        },
+        {
+          "version": "0.99.38",
+          "path": "forge/platform/builds/scape/0.99.38/index.html",
+          "size": 43643147,
+          "sha256": "b24cbb484c6ca43e24c944e441ae613fecbdde2196d4a616af709460bd36cd5c",
+          "notes": "Act 1 demo v0.99.38: Days 2 and 3: the dog leads the walks home and to the dam; three stutters gone"
+        },
+        {
+          "version": "0.99.39",
+          "path": "forge/platform/builds/scape/0.99.39/index.html",
+          "size": 43644577,
+          "sha256": "103a05b0aebd57dd09ff6e9b884412b8be87d0150eebe2c6a558cc01b51caae8",
+          "notes": "Ep 9: walk past the two seats and the fire calls you back"
         }
       ],
       "release": "upcoming",
@@ -1118,6 +1146,13 @@
           "size": 1186699,
           "sha256": "0c4926820d8f456e0de1d683de4d5ddfe974d748f65130bdec6783044e4a9928",
           "notes": "Fighter select shows what the hovered fighter owns; TIME label fixed to 5:00; names fit."
+        },
+        {
+          "version": "0.2.36",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.36/index.html",
+          "size": 1192220,
+          "sha256": "3fe44006b014b2008dbc0a996a1567f1716d7039a83e1d18ba216d0a4d043faf",
+          "notes": "Effects back exactly as 0.2.11 and locked (his call). Easy bot fights, rocket rider out, bot tempers, shake WILD/SOFT/OFF."
         }
       ]
     }

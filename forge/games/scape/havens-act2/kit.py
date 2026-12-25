@@ -60,7 +60,7 @@ class Thing:
     def __init__(s, spr, x, y, roof=0, lift=0, solid=None, name='', key=None, mirror=1.0, tag=None, shadow=0): s.spr, s.x, s.y, s.roof, s.lift, s.solid, s.name, s.key, s.mirror, s.tag, s.shadow = spr, int(x), int(y), roof, lift, solid, name, key if key is not None else y, mirror, tag, shadow
 
 class Place:
-    def __init__(s, w, h, ambient, seed=1): s.w, s.h = w, h; s.g = Spr(w, h); s.things = []; s.lights = []; s.amb = np.array(ambient, np.float32); s.wet = np.zeros((h, w), np.float32); s.walk = np.zeros((h, w), bool); s.rng = random.Random(seed); s.meta = {}; s.sky = np.ones((h, w), np.float32); s.steps = 14
+    def __init__(s, w, h, ambient, seed=1): s.w, s.h = w, h; s.g = Spr(w, h); s.things = []; s.lights = []; s.amb = np.array(ambient, np.float32); s.wet = np.zeros((h, w), np.float32); s.walk = np.zeros((h, w), bool); s.rng = random.Random(seed); s.meta = {}; s.sky = np.ones((h, w), np.float32); s.steps = 14; s.sun = np.float32(1)
     def add(s, spr, x, y, **k):
         t = Thing(spr, x, y, **k); s.things.append(t)
         if t.solid: a, b, c, d = t.solid; s.block(t.x + a, t.y + b, t.x + c, t.y + d)
@@ -68,6 +68,18 @@ class Place:
     def block(s, x0, y0, x1, y1): s.walk[max(0, int(y0)):max(0, int(y1)), max(0, int(x0)):max(0, int(x1))] = False
     def open(s, x0, y0, x1, y1): s.walk[max(0, int(y0)):max(0, int(y1)), max(0, int(x0)):max(0, int(x1))] = True
     def light(s, x, y, z, r, c, k=1.0, ground=1.0): s.lights.append((x, y, z, r, np.array(C(c), np.float32) / 255 * k, ground))
+    # ---- the sun
+    def sunfall(s, dx=.5, dy=.2, c=(.60, .58, .80)):
+        """by day everything that stands throws one shadow, all the same way: down and to the right"""
+        m = np.zeros((s.h, s.w), bool)
+        for t in s.things:
+            if not t.mirror: continue
+            sp = t.spr; h, w = sp.h, sp.w
+            for j in range(h):
+                z, y = (h - t.roof + t.lift, t.y - t.roof + j) if j < t.roof else (h - 1 - j + t.lift, t.y)
+                yy = int(y + z * dy); xx = int(t.x + z * dx); a, b = max(0, xx), min(s.w, xx + w)
+                if 0 <= yy < s.h and b > a: m[yy, a:b] |= sp.a[j, a - xx:b - xx]
+        m[1:] |= m[:-1]; s.shadow = m; s.sun = np.where(m[..., None], np.array(c, np.float32), 1.)
     # ---- light
     def _lamps(s, X, Y, Z, box, up):
         """X Y Z = where every pixel really is. up = 1 for flat ground and roofs"""
@@ -112,7 +124,7 @@ class Place:
                     if xb <= xa: break
                     m = sp.a[j, xa - t.x:xb - t.x]; row = v[j, xa - t.x:xb - t.x]; k = (1 - .55 * z / max(60, fh)) * t.mirror; refl[yy, xa:xb][m] = row[m] * k; has[yy, xa:xb][m] = 1
         L = s._lamps(np.broadcast_to(xs, (H, W)), np.broadcast_to(ys, (H, W)), np.zeros((H, W), np.float32), (0, 0, W, H), True); s.L = L
-        g = s.shade(s.g.c, s.g.e, L, s.amb[None, None, :] * s.sky[..., None], s.steps < 20)
+        g = s.shade(s.g.c, s.g.e, L, s.amb[None, None, :] * s.sky[..., None] * s.sun, s.steps < 20)
         if s.wet.any():
             r = np.random.RandomState(5); jit = np.round((noise(H, W, 7, 9) - .5) * 5).astype(int); X = np.clip(np.arange(W)[None, :] + jit, 0, W - 1); R = refl[np.arange(H)[:, None], X]
             R = (R + np.roll(R, 1, 0) + np.roll(R, 2, 0) + np.roll(R, 3, 0)) / 4                 # smeared downwards, as wet stone does
@@ -135,7 +147,7 @@ class Place:
         A = np.zeros((y + rh + 1, AW, 4), np.uint8)
         for t in rows: x, y = t.at; A[y:y + t.spr.h, x:x + t.spr.w, :3] = im8(t.v); A[y:y + t.spr.h, x:x + t.spr.w, 3] = t.spr.a * 255
         Image.fromarray(A, 'RGBA').save(path + '-things.png')
-        lm = np.clip((s.amb[None, None, :] * s.sky[..., None] + s.L), 0, 2) / 2; lm = lm[4::8, 4::8]; Image.fromarray(im8(lm)).save(path + '-light.png')
+        lm = np.clip((s.amb[None, None, :] * s.sky[..., None] * s.sun + s.L), 0, 2) / 2; lm = lm[4::8, 4::8]; Image.fromarray(im8(lm)).save(path + '-light.png')
         W4, H4 = s.w // 4, s.h // 4; wk = s.walk[:H4 * 4, :W4 * 4].reshape(H4, 4, W4, 4).min((1, 3)); Image.fromarray((wk * 255).astype(np.uint8)).convert('1').save(path + '-walk.png')
         meta = dict(w=s.w, h=s.h, things=[[t.at[0], t.at[1], t.spr.w, t.spr.h, t.x, t.y - t.spr.h + 0 - t.lift, t.key] + ([t.tag] if t.tag else []) for t in sorted(s.things, key=lambda t: (t.key, t.y))], **s.meta); json.dump(meta, open(path + '.json', 'w'), separators=(',', ':')); return meta
     def picture(s, box=None):
