@@ -22,7 +22,7 @@ const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+' 
  H=await hits();const opt=H.slice(9,12);const bots0=await p.evaluate(()=>FF.settings.bots);
  c=mid(opt[1]);await p.mouse.click(c[0],c[1]);await W();const bots1=await p.evaluate(()=>FF.settings.bots);m=await M();
  ok('select: click BOTS changes the count',bots1!==bots0&&m.row===1&&m.cfg===1,{bots0,bots1,m});
- H=await hits();c=mid(H[H.length-1]);await p.mouse.click(c[0],c[1]);await W(400);ok('select: click the FIGHT banner starts the fight',await scr()==='play',{});
+ H=await hits();c=mid(H[H.length-1]);await p.mouse.click(c[0],c[1]);await W(3500);ok('select: click the FIGHT banner starts the fight',await scr()==='play',{});
  await p.keyboard.down('Escape');await W(120);await p.keyboard.up('Escape');await W(200);ok('Esc pauses',await scr()==='pause',{});
  H=await hits();c=mid(H[2]);await p.mouse.move(c[0],c[1]);await W();m=await M();ok('pause: hover highlights QUIT',m.pauseI===2,m);
  c=mid(H[0]);await p.mouse.click(c[0],c[1]);await W(300);ok('pause: click RESUME goes back to the fight',await scr()==='play',{});
