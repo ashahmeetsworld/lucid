@@ -45,6 +45,8 @@ His direction (26 Dec 03:21): the moves on the nine-sets page go in; keep feel-t
 - **Breaks takes lives on its own**: a fifth to a third of a first-timer's lost lives there come with nobody hitting them (the floor goes). More warning time didn't help (tried, not shipped). A rule change would: e.g. on Easy the main floor waits while a person is on it. Your call.
 - **Easy to Normal**: a careful player still wins most fights on Normal; a first-timer drops from 75% to 16%. The gentler Normal draft puts them at 41%. With seeing test players the whole spread is Easy 88%, Normal 48%, Hard 17%.
 
+- **Smoothness, four fighters** (each arena, timed frame by frame): the game itself costs about 2 ms a frame (fight 0.2 ms, arena 0.6 to 1.2 ms, effects layer 0.5 to 1 ms). About a third of frames carry the colour split, and those cost about 14 ms more, all of it in four full-screen colour passes. This machine has no graphics card, so it draws those passes in software; on a PC with one, Chrome does them on the card. The only cheaper versions change the picture (lower resolution) or use a canvas filter, which stalls a real graphics card (an earlier lesson). So the machine is the limit here, not the game, and nothing was changed. Worth a check on your PC: Settings > FPS COUNTER in a four-fighter fight.
+
 ## Waiting on you
 - Easy "way home": keep it on? (our call, on)
 - Gentler Normal, frenzy fills faster, Hexer's doll, Space Q W E keys: all drafts, off.

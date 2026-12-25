@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~06:23 AEDT · Overnight run wrap-up (no new build)
+- Smoothness pass on a four-fighter fight in every arena: the game costs about 2 ms a frame. Frames with the colour split cost about 14 ms more, all in full-screen colour passes that this machine (no graphics card) draws in software. The only cheaper ways change the picture, so nothing changed. Worth a look on his PC with the FPS COUNTER on.
+- Overnight report for Ashah: qa/overnight-26dec/report.md (versions 0.2.61 to 0.2.72, test table, findings, what to play first, what waits on him).
+- Studio Book lesson: test players must see what a person sees, and numbers come from shipped defaults only (TRANSFER.md).
+
 ## 26 Dec 2026 ~06:17 AEDT · Toy 0.2.72 (Catalyst + toy link)
 - Tests only, same fight as 0.2.71: the player scripts now see the arena the way a person does (floors, cracks, the split). Rerun on shipped defaults: on Easy a first-timer wins 23 to 27 of 32 in breaks, sinks and splits, the same as the hall (24). The three main arenas are not too hard for a newcomer; our old numbers were blind scripts. Breaks still takes some lives on its own when the floor goes. Report: qa/arena-sense-0.2.71/report.md.
 - 0.2.72 adds a read-only hook the tests use (FF.sense); the game never reads it.
