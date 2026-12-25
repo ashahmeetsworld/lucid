@@ -662,6 +662,34 @@
           "size": 42016405,
           "sha256": "b55b547a4858086fc770aafa04aa5924ce6c8fdd84fee9d35db5028ff4c96704",
           "notes": "Act 1 demo v0.99.10: Kindlewick's streets come ready-made, so the town no longer freezes for five seconds the first time you see it"
+        },
+        {
+          "version": "0.99.11",
+          "path": "forge/platform/builds/scape/0.99.11/index.html",
+          "size": 42027414,
+          "sha256": "025737de4946147e2c13c876254c841a13e5690326b571e1ff4cd65c94175533",
+          "notes": "Lag fix 2b: ground painted and lit in slices (pixel identical); stealth worst 250->33ms"
+        },
+        {
+          "version": "0.99.12",
+          "path": "forge/platform/builds/scape/0.99.12/index.html",
+          "size": 42033031,
+          "sha256": "8a6b4ecf55eb10b134ef3aa02d12783228f6bc9b45e2efebfff64b1e158c0639",
+          "notes": "Act 1 demo v0.99.12: the letterboxes that came alive at night are gone; smoother nights and a smoother first haven"
+        },
+        {
+          "version": "0.99.13",
+          "path": "forge/platform/builds/scape/0.99.13/index.html",
+          "size": 42035210,
+          "sha256": "474b284590fbde79fceeaa506d4bc9538e344a759d43a9559e3dd3b9620508b3",
+          "notes": "Continue: dark hold while the save's ground paints (no visible freeze)"
+        },
+        {
+          "version": "0.99.14",
+          "path": "forge/platform/builds/scape/0.99.14/index.html",
+          "size": 42039371,
+          "sha256": "5bf49514c9f56d5704261a221bb88d4a8402b25eb58410cedd60a570c0b5e3d2",
+          "notes": "Act 1 demo v0.99.14: the cart, sheep and people in episode 7 no longer vanish, and stuck saves come right; act and episode number in the top left instead of the clock"
         }
       ],
       "release": "upcoming",

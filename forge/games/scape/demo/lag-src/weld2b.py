@@ -2,7 +2,9 @@
 import sys, re, os
 H=os.path.dirname(os.path.abspath(__file__)); R=lambda f: open(os.path.join(H,f)).read()
 s=open(sys.argv[1],encoding='utf-8').read()
-assert 'LAG FIX 2b' not in s
+if 'LAG FIX 2b' in s:  # already welded: swap in the newest block only
+  i=s.index('// ---- LAG FIX 2b'); e=s.index("window.__lagfix = '2b'; requestAnimationFrame(tick); })();\n",i); e=s.index('\n',e)+1
+  s=s[:i]+R('lagfix2b.js')+s[e:]; open(sys.argv[2],'w',encoding='utf-8').write(s); sys.exit(0)
 for f in ['lagfix.js','lagfix2.js']: assert s.count(R(f))==1, f; s=s.replace(R(f),'')
 def end(i):
   d=0;j=s.index('{',i)
