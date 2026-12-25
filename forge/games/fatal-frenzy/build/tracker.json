@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 5:31 am Melbourne time",
+ "updated": "Sat 26 Dec, 5:33 am Melbourne time",
  "now": "All eight new move sets are live. New attack drawings are on the test link",
  "sections": [
   {
@@ -17,6 +17,12 @@
      "Listen: the soundtrack, menu and three arenas",
      "Headphones",
      "https://claude.ai/artifact/RKGgpa1kMVypSS2yqEQz7h"
+    ],
+    [
+     "wait",
+     "Say yes or no: new attack drawings for all eight",
+     "5 minutes",
+     "https://claude.ai/artifact/FELecnKBTW1kLDBvr8BNRg"
     ],
     [
      "wait",
