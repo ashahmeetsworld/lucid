@@ -24,9 +24,9 @@ const POSEMV=%s;
 function poseOf(k,mv,mf){const q=TUNE.poses&&POSEMV[mv],fr=q&&SPR[k]&&SPR[k].fr;if(!fr)return null;const p=q[0],w=typeof p!=='string',F=w?p:[p+'w',p+'s',p+'r'];if(fr[F[0]]==null||fr[F[1]]==null)return null;const m=MOVES[mv];return posePick(fr,F,w?null:p+'t',m,mf,q[1],q[2]);}
 function posePick(fr,F,T,m,mf,hold,gap){const e=m.su+m.ac;return mf<m.su?F[0]:mf<e+hold?(T&&fr[T]!=null&&((mf-m.su)/(gap||3)|0)%%2?T:F[1]):mf<e+(m.re||8)*0.85?F[2]:'idle1';}
 /* moments that aren't a move of their own: remembered from the fight's events, for drawing only. PEV: slot -> what happened, and when */
-const PEV={};function poseEv(E){for(const e of E){const n=e.t==='wallsmash'||e.t==='hexself'||(e.t==='jerk'&&!e.off)?e.t:e.t==='hit'&&e.mv==='g_clutch'?'throw':null;if(e.t==='hit'&&e.v!=null)delete PEV[e.v];if(n)PEV[e.s]={n,t:S.tick,mv:S.F[e.s].st==='atk'?S.F[e.s].mv:null};}}
+const PEV={};function poseEv(E){for(const e of E){const n=e.t==='wallsmash'||e.t==='hexself'||(e.t==='jerk'&&!e.off)?e.t:e.t==='hit'&&e.mv==='g_clutch'?'throw':null;if(e.t==='hit'&&e.v!=null)delete PEV[e.v];if(n)PEV[e.s]={n,S,t:S.tick,mv:S.F[e.s].st==='atk'?S.F[e.s].mv:null};}}
 setTimeout(()=>{const ev0=fx.events.bind(fx);fx.events=function(E){ev0(E);if(TUNE.poses)poseEv(E);};},0);
-function poseAge(f,n){const p=PEV[f.slot];if(!p||p.n!==n)return 1e9;const a=S.tick-p.t;return a<0?1e9:a;}
+function poseAge(f,n){const p=PEV[f.slot];if(!p||p.n!==n||p.S!==S)return 1e9;const a=S.tick-p.t;return a<0?1e9:a;}
 /* the Grappler keeps hold (arms round you, the headbutt drawn for 9 ticks after each one lands) and turns his whole back into the throw. The Warden goes through his own wall. The Hexer winds a curse up on herself, takes it, and staggers with it */
 function holdPose(f){if(!TUNE.poses||!S||!SPR[f.kind])return null;const fr=SPR[f.kind].fr;
   if(f.kind==='ward'&&f.st==='atk'&&fr.xs!=null&&MOVES[f.mv].cls==='heavy'&&!MOVES[f.mv].sp&&poseAge(f,'wallsmash')<60&&PEV[f.slot].mv===f.mv)return posePick(fr,['xw','xs','xr'],null,MOVES[f.mv],f.mf,6);
