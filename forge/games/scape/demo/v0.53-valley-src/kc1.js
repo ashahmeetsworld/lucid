@@ -11,7 +11,7 @@ const SY53 = 2858, IN53 = (x, y) => x > 520 && x < 1790 && y > 2700 && y < 3060;
 { const need = Object.keys(ART53); let n = 0; for (const k of need) { const i = new Image(); i.onload = () => { if (++n === need.length) C53.loaded = true; }; i.src = 'data:image/png;base64,' + ART53[k]; C53.img[k] = i; } }
 const MAP53 = /*MAP53*/{};
 function init53() { if (C53.ready || !C53.loaded || !WL_READY || !K37.ready || !WL_BUCK.size) return; const cv = im => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d', {willReadFrequently: true}).drawImage(im, 0, 0); return c; };
-  for (const k of ['wall53', 'slip53', 'cart53']) { const day = cv(C53.img[k]), id = day.getContext('2d').getImageData(0, 0, day.width, day.height), T = {day, glow: C53.img[k + '_glow']}; for (const m of STATES) if (m !== 'day') T[m] = toCanvas(wlGrade(id, m, true)); C53.S[k] = T; }
+  for (const k of ['wall53', 'slip53', 'cart53']) { if (C53.pre && C53.pre[k] && C53.pre[k].night) { C53.S[k] = C53.pre[k]; continue; } const day = cv(C53.img[k]), id = day.getContext('2d').getImageData(0, 0, day.width, day.height), T = {day, glow: C53.img[k + '_glow']}; for (const m of STATES) if (m !== 'day') T[m] = toCanvas(wlGrade(id, m, true)); C53.S[k] = T; }
   for (const o of WL_OBJ) if (Math.abs(o.y - SY53) < 6 && o.x > 530 && o.x < 1775 && /^(hw2_|hwallh_|htower|hpostern)/.test(o.s)) o.w53 = true;
   // what stood in the middle of the stage: loose boulders and stones where the camp and the slip are
   const clear = o => o.y > 2852 && o.y < 2990 && o.x > 1255 && o.x < 1740 && /^(boulder|rock|berry|fern|bloom)/.test(o.s);
@@ -26,6 +26,9 @@ const s53 = k => k * k * (3 - 2 * k);
 // the camera looks at p; the wall is up when that is outside it
 const eye53 = () => { const [x, y] = [Math.round(cam.x + W / 2), Math.round(cam.y + H / 2) + 14]; return [x, y]; };
 function low53(dt) { const hx = scene === 'haven' ? hero.x + 597 : hero.x, hy = scene === 'haven' ? hero.y + 2198 : hero.y; const pan = X38.pan || V37b.pan || (P51.pan && P51.pan[2] === scene ? P51.pan : null), y = pan ? pan[1] + 10 : hy, inside = y < SY53 - 3 && y > 2150 && hx > 520 && hx < 1790; C53.low += ((inside ? 1 : 0) - C53.low) * Math.min(1, dt * 5); if (Math.abs(C53.low - (inside ? 1 : 0)) < .01) C53.low = inside ? 1 : 0; }
+{ C53.pre = {}; const jobs = []; const go = () => { if (C53.ready) return; if (!C53.loaded) return void setTimeout(go, 300);
+    if (!jobs.length) for (const k of ['wall53', 'slip53', 'cart53']) { let id; jobs.push(() => { const im = C53.img[k], c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0); id = x.getImageData(0, 0, c.width, c.height); C53.pre[k] = {day: c, glow: C53.img[k + '_glow']}; }); for (const m of STATES) if (m !== 'day') jobs.push(() => { C53.pre[k][m] = toCanvas(wlGrade(id, m, true)); }); }
+    const f = jobs.shift(); f(); if (jobs.length) setTimeout(go, 40); }; setTimeout(go, 300); }
 { const st = story13After; story13After = function (dt) { st(dt); if (scene === 'wild' || scene === 'haven') { init53(); if (C53.ready) low53(dt); } }; }
 { const v0 = wlVisible; wlVisible = function (cx, cy) { const L = v0(cx, cy); return C53.ready ? L.filter(o => !o.w53 && !(o.h53 && !story.dogGone) && !(camp53() && o.x > 1262 && o.x < 1746 && o.y > 2862 && o.y < 2968 && /^(grass|btuft|fern|reeds|bush|wheat|berry|bloom|flower|tuft|mush)/.test(o.s))) : L; }; }
 const camp53 = () => has3() && !!(r3().dawn8 || r3().done8);
@@ -408,10 +411,10 @@ function lantern53(x, y, i) { const s = Math.round(Math.sin(anim * .9 + i * 2) *
 const GB_ = {sit: ['....BBB....', '...BBBKBY..', '...BBWOO...', 'D..BBOOOO..', 'DDBBBOOOO..', '..DBBOOO...', '....L.L....'], up: ['...DD......', '...DDB.....', '...DBBBBB..', '....BBBKBY.', 'DDDBBOOOO..', '....BOOO...', '...........'], down: ['...........', '.....BBB...', '....BBBKBY.', 'DDDBBWOOO..', '....DDOO...', '...DDB.....', '...DD......']};
 const GD53 = {on: false, x: 0, y: 0, t: 0, T: 0, a: null, b: null, chirp: 3, off: false};
 // the roads he can really walk, round the lean-to, the fire and the roots; the bird keeps to them
-let BIRDS53 = false;   // off until its full test
+let BIRDS53 = true;
 function way53() { if (!BIRDS53 || scene !== 'wild' || !C53.ready || !has3() || cut || convo) return null; const r = r3(), E = [[1609, 2884], [1596, 2950], [1390, 2958]]; if (ep6On()) { const s = r.s6 || 0; if (X38.ph) return null; const A = CUT38[0], B = CUT38[1];
     return s === 0 ? [...E, [A[0] + 20, 2912]] : s === 1 ? [...E, [A[0], 2912], [B[0], B[1] + 14]] : s === 2 ? [[B[0], B[1] + 14], [A[0], 2912], [1390, 2958], [1590, 2950], [CUT38[2][0], CUT38[2][1] + 8]] : r.shoot ? [[1690, 2992], [1600, 2960], [1536, 2942]] : null; }
-  return r.dawn8 && !r.done8 && questText().startsWith("They've nailed") ? [[1605, 2920], [1575, 2952], [1470, 2952], [1250, 2928], [985, 2914]] : null; }
+  return r.dawn8 && !r.done8 && questText().startsWith("They've nailed") ? [[1605, 2920], [1575, 2952], [1470, 2952], [1250, 2948], [994, 2948], [985, 2914]] : null; }
 function on53(P) { let L = 0, best = null; for (let i = 0; i + 1 < P.length; i++) { const [ax, ay] = P[i], [bx, by] = P[i + 1], l = Math.hypot(bx - ax, by - ay) || 1, u = Math.max(0, Math.min(1, ((hero.x - ax) * (bx - ax) + (hero.y - ay) * (by - ay)) / l / l)), d = Math.hypot(ax + (bx - ax) * u - hero.x, ay + (by - ay) * u - hero.y); if (!best || d < best.d) best = {d, s: L + u * l}; L += l; } best.L = L; return best; }
 function at53(P, s) { for (let i = 0; i + 1 < P.length; i++) { const l = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]) || 1; if (s <= l) return [P[i][0] + (P[i + 1][0] - P[i][0]) * s / l, P[i][1] + (P[i + 1][1] - P[i][1]) * s / l]; s -= l; } return P[P.length - 1]; }
 function fly53(x, y) { const G = GD53; G.a = [G.x, G.y]; G.b = [Math.round(x), Math.round(Math.max(2878, y))]; G.t = 0; G.T = Math.max(.5, Math.min(1.5, Math.hypot(G.b[0] - G.x, G.b[1] - G.y) / 120)); v17Audio('chirp53'); }
@@ -419,7 +422,7 @@ function fly53(x, y) { const G = GD53; G.a = [G.x, G.y]; G.b = [Math.round(x), M
     if (G.on && G.b) { G.t += dt; const u = Math.min(1, G.t / G.T), e = u * u * (3 - 2 * u); G.x = G.a[0] + (G.b[0] - G.a[0]) * e; G.y = G.a[1] + (G.b[1] - G.a[1]) * e; if (u < 1) return; G.b = null; G.chirp = 1.2; if (G.off) { G.on = G.off = false; } return; }
     if (!p) { if (G.on) { G.off = true; fly53(G.x + 90, G.y); } return; }
     const K = on53(p), D = K.L - K.s, ahead = l => at53(p, Math.min(K.L, K.s + l)), end = p[p.length - 1];
-    if (!G.on) { if (D < 150 || K.d > 420) return; G.on = true; G.off = false; const [x, y] = ahead(84); G.x = x + (x < hero.x ? 70 : -70); G.y = y - 120; fly53(x, y); return; }
+    if (!G.on) { if (D < 150 || K.d > 420) return; G.on = true; G.off = false; const [x, y] = ahead(52); G.x = x + (x < hero.x ? 70 : -70); G.y = y - 120; fly53(x, y); return; }
     const d = Math.hypot(G.x - hero.x, G.y - hero.y), pd = Math.hypot(G.x - end[0], G.y - end[1]); if ((d < 48 && pd > 12) || d > 175) { const [x, y] = ahead(d > 175 ? 80 : 104); if (Math.hypot(x - G.x, y - G.y) > 24) fly53(x, y); }
     G.chirp -= dt; if (G.chirp < 0) { G.chirp = 4.5; G.hop = anim; v17Audio('chirp53'); } }; }
 { const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { vw(items_, a, b, t, n); const G = GD53; if (!G.on || scene !== 'wild') return; const N = n53(a, b, t), air = !!G.b, u = air ? Math.min(1, G.t / G.T) : 0, z = air ? Math.sin(u * 3.14) * 26 + (G.off ? u * u * 170 : 0) : Math.max(0, Math.sin(Math.min(1, (anim - (G.hop ?? -9)) * 3) * 3.14)) * 4, left = air ? G.b[0] < G.a[0] : hero.x < G.x, S = GB_[air ? (Math.floor(anim * 14) % 2 ? 'up' : 'down') : 'sit'], C = N > .5 ? {B: '#4a62a8', D: '#2c3a70', K: '#0e0e1e', O: '#a86a58', W: '#a8a8c8', Y: '#b09048', L: '#6a5048'} : {B: '#4f86d8', D: '#2f55a0', K: '#1a1424', O: '#f08a3c', W: '#fff0dc', Y: '#ffc83c', L: '#8a5a34'};

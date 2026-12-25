@@ -60,7 +60,7 @@ class Thing:
     def __init__(s, spr, x, y, roof=0, lift=0, solid=None, name='', key=None, mirror=1.0, tag=None, shadow=0): s.spr, s.x, s.y, s.roof, s.lift, s.solid, s.name, s.key, s.mirror, s.tag, s.shadow = spr, int(x), int(y), roof, lift, solid, name, key if key is not None else y, mirror, tag, shadow
 
 class Place:
-    def __init__(s, w, h, ambient, seed=1): s.w, s.h = w, h; s.g = Spr(w, h); s.things = []; s.lights = []; s.amb = np.array(ambient, np.float32); s.wet = np.zeros((h, w), np.float32); s.walk = np.zeros((h, w), bool); s.rng = random.Random(seed); s.meta = {}; s.sky = np.ones((h, w), np.float32)
+    def __init__(s, w, h, ambient, seed=1): s.w, s.h = w, h; s.g = Spr(w, h); s.things = []; s.lights = []; s.amb = np.array(ambient, np.float32); s.wet = np.zeros((h, w), np.float32); s.walk = np.zeros((h, w), bool); s.rng = random.Random(seed); s.meta = {}; s.sky = np.ones((h, w), np.float32); s.steps = 14
     def add(s, spr, x, y, **k):
         t = Thing(spr, x, y, **k); s.things.append(t)
         if t.solid: a, b, c, d = t.solid; s.block(t.x + a, t.y + b, t.x + c, t.y + d)
@@ -84,8 +84,10 @@ class Place:
         for t in s.things:
             if t.spr.w > 60 and t.mirror and t.y < H: n = min(H, t.y + 260) - max(0, t.y); a, b = max(0, t.x), min(W, t.x + t.spr.w); y0 = max(0, t.y); f[y0:y0 + n, a:b] = np.minimum(f[y0:y0 + n, a:b], np.arange(n)[:, None])
         return f
-    def shade(s, rgb, em, L, amb):
-        a = rgb.astype(np.float32) / 255; L = np.floor(L * 14 + .5) / 14                       # stepped light: it falls in bands, like the rest of the game
+    def shade(s, rgb, em, L, amb, dither=False):
+        a = rgb.astype(np.float32) / 255; q = .5
+        if dither: B = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + .03; h, w = L.shape[:2]; q = np.tile(np.repeat(np.repeat(B, 1, 0), 2, 1), (h // 4 + 1, w // 8 + 1))[:h, :w, None]          # on the ground the bands break into pixels
+        L = np.floor(L * s.steps + q) / s.steps                       # stepped light: it falls in bands, like the rest of the game
         v = a * (amb + L) + L * .035; e = (em.astype(np.float32) / 255)[..., None]; v = v * (1 - e) + a * e
         over = np.clip(v - 1, 0, 1); v = v + over.sum(-1, keepdims=True) * .18; return np.clip(v, 0, 1)
     def bake(s, amb_ground=None, haze=None):
@@ -110,14 +112,14 @@ class Place:
                     if xb <= xa: break
                     m = sp.a[j, xa - t.x:xb - t.x]; row = v[j, xa - t.x:xb - t.x]; k = (1 - .55 * z / max(60, fh)) * t.mirror; refl[yy, xa:xb][m] = row[m] * k; has[yy, xa:xb][m] = 1
         L = s._lamps(np.broadcast_to(xs, (H, W)), np.broadcast_to(ys, (H, W)), np.zeros((H, W), np.float32), (0, 0, W, H), True); s.L = L
-        g = s.shade(s.g.c, s.g.e, L, s.amb[None, None, :] * s.sky[..., None])
+        g = s.shade(s.g.c, s.g.e, L, s.amb[None, None, :] * s.sky[..., None], s.steps < 20)
         if s.wet.any():
             r = np.random.RandomState(5); jit = np.round((noise(H, W, 7, 9) - .5) * 5).astype(int); X = np.clip(np.arange(W)[None, :] + jit, 0, W - 1); R = refl[np.arange(H)[:, None], X]
             R = (R + np.roll(R, 1, 0) + np.roll(R, 2, 0) + np.roll(R, 3, 0)) / 4                 # smeared downwards, as wet stone does
             soft = R                                                                            # the further down the street, the less of a mirror: lights only, no lettering
             for sh in (4, 9): soft = (np.roll(soft, sh, 1) + np.roll(soft, -sh, 1) + soft) / 3; soft = (np.roll(soft, sh // 2, 0) + np.roll(soft, -(sh // 2), 0) + soft) / 3
             far = np.clip((s.far(H, W) - 26) / 30, 0, 1)[..., None]; R = R * (1 - far) + soft * far * 1.1; q = np.random.RandomState(4); cl = q.rand(H // 2 + 1, W // 5 + 9); yy = np.arange(H) // 2; off = q.randint(0, 5, H // 2 + 1)[yy]; cx = (np.arange(W)[None, :] + off[:, None]) // 5      # broken into short flat strokes, never a soft smear
-            br = cl[yy[:, None], cx]; st = R[(yy * 2)[:, None], np.clip(cx * 5 - off[:, None] + 2, 0, W - 1)]; st = np.round(st * 12) / 12 * np.where(br > .72, 1.25, np.where(br > .34, .85, .5))[..., None]; R = R * (1 - far) + st * far
+            br = cl[yy[:, None], cx]; st = R[(yy * 2)[:, None], np.clip(cx * 5 - off[:, None] + 2, 0, W - 1)]; st = np.clip(st - .13, 0, 1) * 1.05; st = np.round(st * 12) / 12 * np.where(br > .72, 1.3, np.where(br > .4, .75, .18))[..., None]; R = np.round(R * 11) / 11 * np.where(cl[yy[:, None], cx] > .3, .86, .42)[..., None] * (1 - far) + st * far
             w = s.wet[..., None]; s.refl = R; g = np.clip(g * (1 - .3 * w) + R * w, 0, 1)
         s.gv = g; return s
     # ---- out
