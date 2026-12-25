@@ -1,6 +1,6 @@
 // haven.js · walks the Act 2 haven drafts. A page of its own: it never reads or writes a Scape save.
 (() => {
-const D = window.HAVEN, cv = document.getElementById('c'), g = cv.getContext('2d', {alpha: false}); let W = 427, H = 240, K = 3;
+const D = window.HAVEN, cv = document.getElementById('c'), g = cv.getContext('2d', {alpha: false}); let W = 427, H = 240, K = 3, Z = 1;
 const IMG = {}, load = (k, s) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = r; i.src = s; });
 const keys = {}, MAP = {ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ShiftLeft: 'run', ShiftRight: 'run'};
 const DIRS = {'0,1': 0, '0,-1': 1, '-1,0': 2, '1,0': 3, '-1,1': 4, '1,1': 5, '-1,-1': 6, '1,-1': 7}, DV = [[0, 1], [0, -1], [-1, 0], [1, 0], [-1, 1], [1, 1], [-1, -1], [1, -1]];
@@ -9,8 +9,8 @@ const hero = {x: 0, y: 0, dir: 1, walk: 0, moving: false}, party = [{id: 'ranger
 let P = null, S = null, anim = 0, last = 0, cam = {x: 0, y: 0}, fade = 1, going = null, look = null, back = null, mode = {}, noSay = 0;
 const sayEl = document.getElementById('say'), tag = document.getElementById('tag'), rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-function fit() { const w = innerWidth, h = innerHeight, d = devicePixelRatio || 1; K = Math.max(1, Math.round(h * d / 270)); W = Math.ceil(w * d / K); H = Math.ceil(h * d / K); cv.width = W; cv.height = H; cv.style.width = W * K / d + 'px'; cv.style.height = H * K / d + 'px'; g.imageSmoothingEnabled = false; }
-addEventListener('resize', fit); fit();
+function fit() { const w = innerWidth, h = innerHeight, d = devicePixelRatio || 1; K = Math.max(1, Math.round(h * d / 270)); const k = K / Z; cv.style.imageRendering = Z > 1.01 && Math.abs(k - Math.round(k)) > .01 ? 'auto' : 'pixelated'; W = Math.ceil(w * d / k); H = Math.ceil(h * d / k); cv.width = W; cv.height = H; cv.style.width = W * k / d + 'px'; cv.style.height = H * k / d + 'px'; g.imageSmoothingEnabled = false; }
+addEventListener('resize', fit); fit(); const zoom = z => { z = Math.max(1, z); if (Math.abs(z - Z) > .004 || z === 1 && Z !== 1) { Z = z; fit(); } };
 
 // ---- a place
 function grid(im) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d', {willReadFrequently: true}); q.drawImage(im, 0, 0); return {w: im.width, h: im.height, d: q.getImageData(0, 0, im.width, im.height).data}; }
@@ -19,7 +19,7 @@ async function enter(id, at) {
   const M = D.places[id]; if (!PL[id]) { await Promise.all(['ground', 'things', 'light', 'walk', 'folk'].filter(k => D.img[(k === 'folk' ? M.cast || id : id) + '-' + k]).map(k => load(id + '-' + k, D.img[(k === 'folk' ? M.cast || id : id) + '-' + k]))); PL[id] = {walk: grid(IMG[id + '-walk']), light: grid(IMG[id + '-light']), g: await flat(IMG[id + '-ground']), t: await flat(IMG[id + '-things'])}; }
   P = M; S = PL[id]; S.id = id; hero.x = (at || M.start)[0]; hero.y = (at || M.start)[1]; hero.dir = (at || M.start)[2] ?? 1; trail.length = 0; for (const p of party) { p.x = hero.x; p.y = hero.y; p.dir = hero.dir; p.wait = 1; }
   S.folk = (M.folk || []).map((f, i) => ({...f, i, x: f.path ? f.path[0][0] : f.x, y: f.path ? f.path[0][1] : f.y, n: 1, t: i * 1.7, v: f.path ? (f.sp || 26 + i % 5 * 3) : 0, wait: 0})); S.folk.forEach(f => { if (f.path) { const k = (f.i * .37) % 1, [a, b] = f.path; f.x = a[0] + (b[0] - a[0]) * k; f.y = a[1] + (b[1] - a[1]) * k; } });
-  LIT.clear(); [cam.x, cam.y] = camT(); mode = {t: 0}; (window.HAVEN_FX[M.fx || id] || {}).init?.(api); tag.textContent = M.tag || ''; }
+  LIT.clear(); look = null; zoom(1); [cam.x, cam.y] = camT(); mode = {t: 0}; (window.HAVEN_FX[M.fx || id] || {}).init?.(api); tag.textContent = M.tag || ''; }
 async function flat(im) { try { return await createImageBitmap(im); } catch (e) { return im; } }
 const at = (G, x, y) => { x |= 0; y |= 0; return x < 0 || y < 0 || x >= G.w || y >= G.h ? -1 : (y * G.w + x) * 4; };
 const open = (x, y) => { const i = at(S.walk, x / 4, y / 4); return i >= 0 && S.walk.d[i] > 128 && !(mode.shut && mode.shut(x, y)); };
@@ -66,10 +66,12 @@ function update(dt) {
     if (mode.stop && mode.stop(f, dx, dy)) { f.d = f.h; continue; } if (f.wait > 0) { f.wait -= dt; f.d = f.h; continue; }
     if (d < 2) { f.n = (f.n + 1) % f.path.length; f.wait = f.rest ?? 1.2; f.d = f.h; continue; } const v = Math.min(d, f.v * dt); f.x += dx / d * v; f.y += dy / d * v; f.mv = true; }
   window.HAVEN_FX[P.fx || S.id]?.step?.(api, dt);
-  const [tx, ty] = camT(), e = look ? look.e ?? 1 : Math.min(1, dt * 4.2); if (look) { look.t += dt; if (look.t > look.d) { look = null; } } cam.x += (tx - cam.x) * e; cam.y += (ty - cam.y) * e; }
+  if (look?.wide || Z > 1) zoom(look?.wide ? look.wide + (1 - look.wide) * ease(look) : 1); const [tx, ty] = camT(), e = look ? look.e ?? 1 : Math.min(1, dt * 4.2); if (look) { look.t += dt; if (look.t > look.d) { look = null; } } cam.x += (tx - cam.x) * e; cam.y += (ty - cam.y) * e; }
 // where a place asks for it, the view leans ahead: [y0, y1, how much of the screen]
 function lead(x, y) { let v = 0; for (const [a, b, k, x0, x1] of P.lead || []) if ((x0 === undefined || x > x0 && x < x1)) v = Math.max(v, k * clamp(Math.min(y - a, b - y) / 60, 0, 1)); return v; }
+const ease = l => { const k = clamp((l.t - (l.h || 0)) / (l.d - (l.h || 0)), 0, 1); return k * k * k * (k * (k * 6 - 15) + 10); };
 function camT() { let x = hero.x, y = hero.y - 14; const hx = P.w <= W ? (P.w - W) / 2 : clamp(x - W / 2, 0, P.w - W), hy = P.h <= H ? (P.h - H) / 2 : clamp(y - H / 2 - lead(hero.x, hero.y) * H, 0, P.h - H); 
+  if (look?.wide) { const s = ease(look), cx = look.c[0] + (hx + W / 2 - look.c[0]) * s, cy = look.c[1] + (hy + H / 2 - look.c[1]) * s; return [P.w <= W ? (P.w - W) / 2 : clamp(cx - W / 2, 0, P.w - W), P.h <= H ? (P.h - H) / 2 : clamp(cy - H / 2, 0, P.h - H)]; }
   if (look) { const k = clamp(look.t / look.d, 0, 1), s = k * k * (3 - 2 * k), a = look.from, b = look.to || [hx, hy]; return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s]; } return [hx, hy]; }
 
 // ---- drawing
@@ -88,16 +90,16 @@ function draw() {
   near = null; if (!going && !look) for (const o of [...(P.doors || []), ...(mode.acts || [])]) if ((!o.when || o.when()) && Math.hypot(hero.x - o.x, (hero.y - o.y) * 1.3) < (o.r || 17)) near = o;
   bub(near, cx, cy); if (fade > 0) { g.fillStyle = `rgba(5,6,14,${fade})`; g.fillRect(0, 0, W, H); } }
 const bubEl = document.getElementById('bub'); let bubWas = '';
-function bub(o, cx, cy) { const d = devicePixelRatio || 1; if (!o) { if (bubWas) { bubEl.style.display = 'none'; bubWas = ''; } return; } if (bubWas !== o.label) { bubWas = o.label; bubEl.innerHTML = '<b>Enter</b><span></span>'; bubEl.lastChild.textContent = o.label; bubEl.style.display = 'flex'; } bubEl.style.left = (hero.x - cx) * K / d + 'px'; bubEl.style.top = (hero.y - 40 - cy) * K / d + 'px'; }
+function bub(o, cx, cy) { const d = devicePixelRatio || 1; if (!o) { if (bubWas) { bubEl.style.display = 'none'; bubWas = ''; } return; } if (bubWas !== o.label) { bubWas = o.label; bubEl.innerHTML = '<b>Enter</b><span></span>'; bubEl.lastChild.textContent = o.label; bubEl.style.display = 'flex'; } bubEl.style.left = (hero.x - cx) * K / Z / d + 'px'; bubEl.style.top = (hero.y - 40 - cy) * K / Z / d + 'px'; }
 let sayT = 0; function say(t, s = 3) { sayEl.textContent = t; sayEl.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => sayEl.classList.remove('on'), s * 1000); }
 const go = (id, a, then) => { if (!going) going = [id, a, then]; };
-const api = {g, hero, party, IMG, glow, say, go, rnd, clamp, free, shade, lightAt, figure, cell, get P() { return P; }, get S() { return S; }, get W() { return W; }, get H() { return H; }, get anim() { return anim; }, get mode() { return mode; }, get fade() { return fade; }, pan(from, to, d, e = 1, hold = 1) { look = {from, to, d, t: 0, e, hold}; }, get look() { return look; }, home: () => { const l = look; look = null; const c = camT(); look = l; return c; }, sound: (...a) => window.HAVEN_SND?.(...a)};
+const api = {g, hero, party, IMG, glow, say, go, rnd, clamp, free, shade, lightAt, figure, cell, get P() { return P; }, get S() { return S; }, get W() { return W; }, get H() { return H; }, get anim() { return anim; }, get mode() { return mode; }, get fade() { return fade; }, pan(from, to, d, e = 1, hold = 1) { look = {from, to, d, t: 0, e, hold}; }, wide(c, z, h, d) { z = Math.min(z, P.w * K / Math.ceil(innerWidth * (devicePixelRatio || 1)), P.h * K / Math.ceil(innerHeight * (devicePixelRatio || 1))); look = {wide: Math.max(1, z), c, h, d, t: 0, e: 1, hold: 1}; }, get look() { return look; }, home: () => { const l = look; look = null; const c = camT(); look = l; return c; }, sound: (...a) => window.HAVEN_SND?.(...a)};
 function press() { if (!near || going) return; if (near.act) return near.act(api); if (near.to === 'back') { const b = back; back = null; return go(b[0], b[1]); } back = [S.id, [hero.x, hero.y + 4, 0]]; go(near.to); }
 function jump(n) { const id = {3: 'city', 4: 'heart', 5: 'throat'}[n]; if (id && D.places[id]) { back = null; look = null; go(id); } }
-addEventListener('keydown', e => { const m = MAP[e.code]; if (m) { keys[m] = true; if (look && look.hold && look.t > .4) look.d = Math.min(look.d, look.t + .5); e.preventDefault(); } if (e.repeat) return; window.HAVEN_WAKE?.(); if (e.code === 'Enter' || e.code === 'KeyE' || e.code === 'Space') { press(); e.preventDefault(); } if (/^Digit[345]$/.test(e.code)) jump(+e.code[5]); if (e.code === 'Escape' && parent !== window) parent.postMessage('scape-haven-out', '*'); });
+addEventListener('keydown', e => { const m = MAP[e.code]; if (m) { keys[m] = true; if (look && look.wide) { if (look.t > .4 && look.t < look.h) { look.d = look.t + 1.6; look.h = look.t; } } else if (look && look.hold && look.t > .4) look.d = Math.min(look.d, look.t + .5); e.preventDefault(); } if (e.repeat) return; window.HAVEN_WAKE?.(); if (e.code === 'Enter' || e.code === 'KeyE' || e.code === 'Space') { press(); e.preventDefault(); } if (/^Digit[345]$/.test(e.code)) jump(+e.code[5]); if (e.code === 'Escape' && parent !== window) parent.postMessage('scape-haven-out', '*'); });
 addEventListener('keyup', e => { const m = MAP[e.code]; if (m) keys[m] = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 cv.addEventListener('pointerdown', () => { focus(); window.HAVEN_WAKE?.(); });
 const T = {n: 0, sum: 0, worst: 0, log: []}; function frame(now) { requestAnimationFrame(frame); const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; if (!P) return; const t0 = performance.now(); update(dt); if (P) draw(); const ms = performance.now() - t0; T.log.push(ms); if (T.log.length > 600) T.log.shift(); }
 (async () => { await Promise.all(Object.entries(D.crew).map(([k, s]) => load(k, s)).concat(load('umbrella', D.img.umbrella), load('train', D.img.train))); const want = +(location.hash.match(/\d/) || [window.HAVEN_AT || 3])[0]; await enter({4: 'heart', 5: 'throat'}[want] && D.places[{4: 'heart', 5: 'throat'}[want]] ? {4: 'heart', 5: 'throat'}[want] : 'city'); requestAnimationFrame(frame); window.__ready = true; })();
-window.__h = {hero, keys, T, enter, api, party, jump, get id() { return S && S.id; }, get near() { return near; }, get cam() { return cam; }, get going() { return going; }, clearLook: () => { look = null; }, open: (x, y) => open(x, y), free, get P() { return P; }};
+window.__h = {hero, keys, T, enter, api, party, jump, get id() { return S && S.id; }, get near() { return near; }, get cam() { return cam; }, get going() { return going; }, clearLook: () => { look = null; zoom(1); }, open: (x, y) => open(x, y), free, get P() { return P; }};
 })();

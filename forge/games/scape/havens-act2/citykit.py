@@ -26,7 +26,22 @@ def icon(s, x, y, n, c, e=255, k=1):
         for i, q in enumerate(r):
             if q == '#': s.r(x + i * k, y + j * k, k, k, c, e)
     return len(ICON[n][0]) * k, len(ICON[n]) * k
-def blade(w, h, face, ink, rng, ic=None, frame=None, em=235):
+def deep(s, d=3, top=False):
+    """gives a sign its thickness: a dark side to the right, a dark underside, and the irons that hold it"""
+    o = Spr(s.w + d, s.h + d + 3); face = s.c[s.h // 2, 2]; k = dim(face, .72)
+    for x in ((4, s.w - 8) if s.w > 26 else (s.w // 2 - 1,)): o.r(x, 0, 2, 6, '#5a5c80'); o.r(x, 0, 1, 6, '#8a8cb0')
+    m = Spr(s.w, s.h); m.a = s.a.copy(); m.c[m.a] = k
+    for i in range(d, 0, -1): o.put(m, i, 3 + i)
+    o.r(s.w + d - 1, 6, 1, s.h - 3, INK); o.r(d + 1, s.h + d + 2, s.w - 2, 1, INK); o.put(s, 0, 3); return o
+def bust(s, x, y, rng, e=150, k=None):
+    """somebody behind a counter, from the chest up. y = where the counter cuts them off"""
+    hair, top = rng.choice(['#3a2438', '#6a3a30', '#c89858', '#d8d8e8', '#2a3050', '#a84a50']), rng.choice(['#c84a58', '#4a7ab0', '#e8c060', '#5a9a78', '#f0ece0', '#8a5ab0']); skin = rng.choice(['#f0c098', '#c88a68', '#8a5a48', '#f8d0b0'])
+    s.r(x, y - 7, 10, 7, top, e); s.r(x + 1, y - 8, 8, 1, top, e); s.r(x, y - 7, 1, 7, dim(top, .3), e); s.r(x + 1, y - 15, 8, 7, skin, e); k = rng.randrange(4) if k is None else k
+    s.r(x + 1, y - 17, 8, 4, hair, e); s.r(x, y - 15, 2, 5 if k != 1 else 9, hair, e); s.r(x + 8, y - 15, 2, 5 if k != 1 else 9, hair, e)
+    if k == 2: s.r(x, y - 18, 10, 3, '#f8f4ec', e); s.r(x + 1, y - 20, 8, 2, '#f8f4ec', e)
+    if k == 3: s.r(x, y - 16, 10, 2, top, e)
+    s.p(x + 3, y - 11, INK, e); s.p(x + 6, y - 11, INK, e)
+def blade_(w, h, face, ink, rng, ic=None, frame=None, em=235):
     """a tall sign that sticks out of a wall"""
     s = Spr(w + 2, h + 2); s.r(1, 1, w, h, frame or dim(face, .6)); s.r(2, 2, w - 2, h - 2, face, em); s.r(2, 2, w - 2, 1, lit(face, .5), 255); s.r(w - 1, 3, 1, h - 3, mix(face, INK, .25), em)
     y = 5
@@ -34,7 +49,7 @@ def blade(w, h, face, ink, rng, ic=None, frame=None, em=235):
     n = min(w - 6, 9)
     while y + n < h - 2: glyph(s, 1 + (w - n) // 2, y, n, ink, rng); y += n + 3
     return s.outline()
-def board(w, h, face, ink, rng, ic=None, em=235, bulbs=None, k=1):
+def board_(w, h, face, ink, rng, ic=None, em=235, bulbs=None, k=1):
     """a wide sign over a shopfront"""
     s = Spr(w + 2, h + 2); s.r(1, 1, w, h, dim(face, .55)); s.r(2, 2, w - 2, h - 2, face, em); s.r(2, 2, w - 2, 1, lit(face, .5), 255); s.r(2, h - 1, w - 2, 1, mix(face, INK, .3), em); x = 5
     if ic: iw, ih = icon(s, x, 1 + (h - len(ICON[ic]) * k) // 2, ic, ink, 255, k); x += iw + 4
@@ -43,7 +58,7 @@ def board(w, h, face, ink, rng, ic=None, em=235, bulbs=None, k=1):
     if bulbs:
         for i in range(2, w, 6): s.p(i, 1, bulbs, 255); s.p(i, h, bulbs, 255)
     return s.outline()
-def tube(w, h, c, rng, ic=None, back='#1d1a38', k=2):
+def tube_(w, h, c, rng, ic=None, back='#1d1a38', k=2):
     """neon tube on a dark board: bright core, coloured skin"""
     s = Spr(w + 2, h + 2); s.r(1, 1, w, h, back); s.r(1, 1, w, 1, lit(back, .2)); t = Spr(w, h)
     if ic: iw, ih = len(ICON[ic][0]) * k, len(ICON[ic]) * k; icon(t, (w - iw) // 2, (h - ih) // 2, ic, c, 255, k)
@@ -55,6 +70,9 @@ def tube(w, h, c, rng, ic=None, back='#1d1a38', k=2):
     for i in (2, w - 1): s.p(i, 2, '#5a5680')
     return s.outline()
 
+def blade(*a, **k): return deep(blade_(*a, **k))
+def board(*a, **k): return deep(board_(*a, **k), 3 if a[1] > 19 else 2)
+def tube(*a, **k): return deep(tube_(*a, **k), 2)
 # ---- walls
 def wall(s, x, y, w, h, kind, c, rng):
     s.r(x, y, w, h, c); L, D, X = lit(c, .12), dim(c, .2), dim(c, .38)
@@ -108,10 +126,26 @@ def door(s, x, y, w=20, h=40, c='#3a4a78', glow=None):
 def shopfront(s, x, y, w, h, rng, c, glow, goods=1):
     """a lit window with things in it. y = ground line"""
     s.r(x, y - h, w, h, dim(c, .2)); s.r(x + 2, y - h + 2, w - 4, h - 12, glow, 225); s.r(x + 2, y - h + 2, w - 4, 4, lit(glow, .7), 250); s.r(x, y - 10, w, 10, c); s.r(x, y - 10, w, 1, lit(c, .35)); s.r(x, y - 2, w, 2, dim(c, .4))
-    if goods:
+    v = rng.randrange(6) if goods and w > 40 else 0
+    if v == 1:                                                                  # people eating under little lamps
+        s.r(x + 3, y - 13, w - 6, 3, '#a8683c', 160)
+        for i in range(x + 7, x + w - 12, 17): bust(s, i, y - 13, rng, 170); s.r(i + 3, y - h + 2, 1, 5, '#5a3a40', 150); s.r(i + 1, y - h + 6, 6, 3, '#ff8a58', 250); s.r(i + 11, y - 15, 5, 2, '#fff4e0', 200)
+    elif v == 2:                                                                # clothes on a rail
+        s.r(x + 4, y - h + 9, w - 8, 1, '#7a6a80', 160)
+        for i in range(x + 6, x + w - 11, 9): q = rng.choice(['#c84a58', '#5a7ab0', '#e8b858', '#6a9a78', '#f4ecdc', '#a86ab0']); z = rng.randrange(11, 17); s.r(i, y - h + 11, 7, z, q, 160); s.r(i - 1, y - h + 11, 9, 4, q, 160); s.r(i + 3, y - h + 11, 1, z, dim(q, .25), 160)
+        s.r(x + 3, y - 11, w - 6, 1, dim(glow, .55), 120)
+    elif v == 3:                                                                # plants, and whoever waters them
+        for i in range(x + 5, x + w - 12, 12): q = rng.choice(['#4a9a5c', '#7ab850', '#3a8a78']); z = rng.randrange(6, 15); s.ell(i + 4, y - 15 - z / 2, 5, z / 2 + 1, q, 150); s.ell(i + 3, y - 16 - z / 2, 2.6, z / 4 + 1, lit(q, .35), 160); s.r(i + 1, y - 15, 7, 5, rng.choice(['#c86a48', '#f0e4d0', '#5a7a98']), 150)
+        bust(s, x + w // 2 - 4, y - 11, rng, 170)
+    elif v == 5:                                                                # steamed right up: only shapes
+        for i in range(x + 3, x + w - 3): z = rng.randrange(3, 9); s.r(i, y - 11 - z - (i % 7), 1, z + (i % 7), mix(glow, '#ffffff', .55), 215)
+        for i in range(x + 9, x + w - 14, 16): s.ell(i + 5, y - 21, 4, 5, mix(glow, '#6a4a60', .4), 190); s.r(i, y - 17, 11, 6, mix(glow, '#6a4a60', .4), 190)
+        s.r(x + w - 17, y - h + 7, 9, 9, '#fff6e0', 240); s.r(x + w - 15, y - h + 9, 5, 1, RED, 240); s.r(x + w - 15, y - h + 12, 5, 1, RED, 240)
+    elif goods:
         for sh in (y - h + 17, y - 11):
             s.r(x + 3, sh, w - 6, 1, dim(glow, .55), 120); i = x + 4
             while i < x + w - 8: q = rng.randrange(3, 6); j = rng.randrange(4, 10); s.r(i, sh - j, q, j, rng.choice(['#c84a58', '#e8a040', '#4a90a8', '#6aa060', '#a86ab8', '#f0e0c0', '#5a5a90']), 130); s.r(i, sh - j, q, 1, '#fff0d0', 170); i += q + rng.randrange(1, 4)
+        if v == 4: bust(s, x + w // 3 + 4, y - 11, rng, 170)
     for i in range(x, x + w, max(14, w // 3)): s.r(i, y - h, 2, h - 9, dim(c, .3))
     s.r(x + w - 2, y - h, 2, h, dim(c, .45))
 def awning(s, x, y, w, c, d='#f0e4d0', h=13, em=0):
@@ -122,13 +156,35 @@ def shutter(s, x, y, w, h, c='#6a6e88'):
     s.r(x, y - h, w, h, c)
     for j in range(0, h, 3): s.r(x, y - h + j, w, 1, dim(c, .3)); s.r(x, y - h + j + 1, w, 1, lit(c, .12))
 def rooftop(s, w, d, c, rng, bits=True):
-    s.r(0, 0, w, d, dim(c, .3)); s.speck(rng, w * d // 40, dim(c, .4), (2, 3, w - 2, d - 2), 2, 1); s.r(0, 0, w, 3, lit(c, .16)); s.r(0, 3, w, 2, dim(c, .55)); s.r(0, 0, 3, d, lit(c, .1)); s.r(w - 3, 0, 3, d, dim(c, .1)); s.r(0, d - 4, w, 4, lit(c, .24)); s.r(0, d - 5, w, 1, dim(c, .55))
+    s.r(0, 0, w, d, dim(c, .3)); q = dim(c, .3)
+    for y in range(6, d - 5, 11): s.r(3, y, w - 6, 1, dim(c, .4)); [s.r(x, y, 1, min(11, d - 5 - y), dim(c, .38)) for x in range(3 + (y % 2) * 12, w - 4, 26)]
+    for _ in range(w * d // 2600):                                                # rain lying on the felt
+        x, y = rng.randrange(6, max(7, w - 26)), rng.randrange(7, max(8, d - 10)); a, b = rng.randrange(8, 17), rng.randrange(2, 5); s.ell(x + a, y + b, a, b, mix(q, '#5a6ab0', .35)); s.ell(x + a + 3, y + b + 1, a * .6, b * .6, mix(q, '#8a90d8', .4)); s.r(x + a - 3, y + b - 1, 6, 1, '#a8a8e0')
+    for _ in range(max(1, w // 70)): x = rng.randrange(6, max(7, w - 34)); y = rng.randrange(7, max(8, d - 8)); s.r(x, y, min(30, w - x - 4), 2, lit(c, .14)); s.r(x, y + 2, min(30, w - x - 4), 1, dim(c, .6))
+    s.speck(rng, w * d // 40, dim(c, .4), (2, 3, w - 2, d - 2), 2, 1); s.r(0, 0, w, 3, lit(c, .16)); s.r(0, 3, w, 2, dim(c, .55)); s.r(0, 0, 3, d, lit(c, .1)); s.r(w - 3, 0, 3, d, dim(c, .1)); s.r(0, d - 4, w, 4, lit(c, .24)); s.r(0, d - 5, w, 1, dim(c, .55))
 def tank(w=26, h=34, c='#7a5a58'):
     s = Spr(w + 2, h + 2); s.ell(w / 2, h - 13, w / 2 - 1, 5, dim(c, .25)); s.r(1, 7, w - 1, h - 20, c); s.ell(w / 2, 7, w / 2 - 1, 5, lit(c, .28)); s.r(1, 7, 4, h - 20, lit(c, .16)); s.r(w - 7, 7, 7, h - 20, dim(c, .25))
     for j in (14, h - 17): s.r(1, j, w - 1, 1, dim(c, .45))
     for i in (3, w - 5): s.r(i, h - 11, 2, 11, '#3a3858')
     s.line(4, h - 10, w - 5, h - 1, '#3a3858'); return s.outline()
-def vent(w=18, h=15): s = Spr(w + 2, h + 2); s.r(1, 1, w, h, '#6a6e8c'); s.r(1, 1, w, 5, '#9298b0'); s.ell(1 + w / 2, 3, 5, 1.6, '#3a3c5c'); s.r(3, 8, w - 4, 1, '#44466a'); s.r(3, 10, w - 4, 1, '#44466a'); s.r(3, 12, w - 4, 1, '#44466a'); return s.outline()
+def vent(w=22, h=11, d=9, fan=1):
+    """a cooling box: slotted front, fan on top"""
+    s = Spr(w + 2, h + d + 2); s.r(1, 1, w, d, '#a4aac0'); s.r(1, 1, w, 1, '#d0d4e2'); s.r(1, d + 1, w, h, '#666a8a'); s.r(1, d + 1, 1, h, '#8a8eac'); s.r(w - 1, d + 1, 2, h, '#4a4c6c'); [s.r(4, d + 3 + j, w - 7, 1, '#3a3c5a') for j in range(0, h - 4, 2)]
+    for i in range(fan): x = 1 + (i + .5) * w / fan; s.ell(x, 1 + d / 2, 4.6, 3, '#4a4c6c'); s.ell(x, 1 + d / 2, 3.4, 2, '#2a2c48'); s.r(x - 3, d // 2 + 1, 7, 1, '#7a7e9c'); s.r(x, d // 2 - 1, 1, 4, '#7a7e9c')
+    s.r(2, h + d - 1, 2, 2, INK); s.r(w - 2, h + d - 1, 2, 2, INK); return s.outline()
+def stairhut(w=34, h=22, d=12, c='#5a567c', on=True):
+    s = Spr(w + 2, h + d + 2); s.r(1, 1, w, d, lit(c, .16)); s.r(1, 1, w, 2, lit(c, .4)); s.r(1, d + 1, w, h, c); s.r(1, d + 1, w, 1, dim(c, .5)); s.r(w - 1, d + 1, 2, h, dim(c, .35)); s.r(6, d + 5, 11, h - 4, '#3a2c44'); s.r(7, d + 6, 9, h - 5, '#8a5048' if on else '#4a4a68'); s.r(21, d + 6, 8, 6, '#ffd890' if on else '#2a3058', 230 if on else 0)
+    if on: s.r(9, d + 3, 5, 2, CREAM, 255)
+    return s.outline()
+def skylight(w=34, d=14): s = Spr(w + 2, d + 5); s.r(1, 1, w, d, '#ffdf9a', 190); s.r(1, d + 1, w, 3, '#4a4a6c'); s.r(1, 1, w, 2, '#fff4cc', 220); [s.r(i, 1, 2, d, '#4a4a6c') for i in range(1, w + 1, 11)]; s.r(1, 1 + d // 2, w, 1, '#4a4a6c'); s.r(w - 1, 1, 2, d, '#4a4a6c'); return s.outline()
+def garden(rng, w=40):
+    s = Spr(w + 2, 24); s.r(1, 12, w, 10, '#8a5a48'); s.r(1, 12, w, 2, '#c08a68'); s.r(1, 14, w, 2, '#4a3038')
+    for i in range(3, w - 4, 6): q = rng.choice(['#4a9a68', '#6ab060', '#3a8a70']); s.ell(i + 2, 9 - rng.randrange(3), 4, 5, dim(q, .2)); s.ell(i + 1, 7 - rng.randrange(3), 2.6, 3, lit(q, .2)); rng.random() < .4 and s.r(i, 6, 2, 2, rng.choice([RED, PINK, AMBER]))
+    return s.outline()
+def washing(rng, w=52):
+    s = Spr(w, 28); [s.r(x, 0, 2, 28, '#5a5c80') for x in (0, w - 2)]; s.wire(1, 2, w - 2, 2, 3, '#a8aac8')
+    for i in range(5, w - 10, 10): q = rng.choice(['#e8e0d4', '#c86a70', '#6a9ac0', '#e0b058', '#9a78b8']); z = rng.randrange(9, 16); s.r(i, 5, 8, z, q); s.r(i, 5, 8, 1, lit(q, .5)); s.r(i + 5, 6, 3, z - 1, dim(q, .2))
+    return s.outline()
 def mast(h=44): s = Spr(16, h); s.r(7, 0, 2, h, '#5a5c80'); s.r(3, 8, 10, 1, '#7a7ca0'); s.r(1, 13, 14, 1, '#7a7ca0'); s.r(4, 18, 8, 1, '#7a7ca0'); s.r(7, 0, 2, 2, RED, 255); return s
 def building(w, h, d, rng, kind='panel', c='#3c3f6a', on=.5, win=(12, 16), gapx=22, gapy=34, base=50, top=8, ac=.25, balc=0, trim=None):
     """h = front wall height, d = how deep the roof looks from above. Leaves the ground floor (base px) for shopfronts"""
@@ -199,6 +255,7 @@ def tent(w, c, rng, goods=True, h=56, glow='#ffd890'):
     s.r(6, 24, w - 6, h - 40, '#2a2140'); s.r(6, 24, w - 6, 10, mix('#2a2140', glow, .25)); T = h - 20
     s.r(3, T, w, 6, '#a8703c'); s.r(3, T, w, 1, '#d8a060'); s.r(3, T + 6, w, 13, '#7a4a38'); s.r(3, T + 6, w, 2, '#5a3230')
     for i in range(8, w, 9): s.r(3 + i, T + 6, 1, 13, '#5a3230')
+    if h > 54: bust(s, 10 + rng.randrange(max(1, w - 34)), T, rng, 0); w > 90 and bust(s, w - 24, T, rng, 0)
     if goods:
         i = 6
         while i < w - 6:
@@ -214,7 +271,7 @@ def tent(w, c, rng, goods=True, h=56, glow='#ffd890'):
     s.r(8, 1, w - 11, 2, lit(c, .4)); 
     for i in range(1, w + 5): s.r(i, 21, 1, 5 if (i // 5) % 2 else 6, dim(c, .15)); s.r(i, 21, 1, 1, lit(c, .25))
     for _ in range(3): x = rng.randrange(12, w - 14); y = rng.randrange(6, 14); s.r(x, y, 7, 5, lit(c, .18)); s.r(x, y, 7, 1, dim(c, .3))
-    s.r(w // 2, 27, 1, 3, INK); s.ell(w // 2, 32, 2.6, 2.6, glow, 255); return s.outline()
+    [(s.r(q, 27, 1, 2, INK), s.ell(q, 30.5, 2.4, 2.4, glow, 255)) for q in ((w // 2,) if w < 80 else (w // 4, w * 3 // 4))]; return s.outline()
 def shack(w, h, d, rng, c='#5a5060', roof='#a8503c', inside='#ffb860'):
     """rusty tin roof tipped towards us, open front"""
     s = Spr(w + 6, h + d); wall(s, 3, d, w, h, 'tin', c, rng); s.r(8, d + 10, w - 10, h - 24, '#2c1f3a'); s.r(8, d + 10, w - 10, 8, mix('#2c1f3a', inside, .35)); s.r(8, d + h - 16, w - 10, 3, '#b07a48'); s.r(8, d + h - 13, w - 10, 13, '#6a4438')
@@ -261,13 +318,21 @@ def umbrella(c):
     for i in range(30):
         if m[12, i] and (i // 5) % 2: s.r(i, 13, 1, 1, dim(c, .3))
     Y, X = np.ogrid[:18, :30]; s.tint(m & ((X - 9) ** 2 / 40 + (Y - 5) ** 2 / 12 < 1), '#ffffff', .22); s.tint(m & (X > 20), INK, .28); s.r(14, 0, 1, 2, '#e8e0d0'); return s.outline()
-def car(c, rng, over=True, wreck=False):
-    """an old car seen from the side and a little above, left out for years"""
-    s = Spr(76, 40); g = '#2c3a58' if wreck else '#6a90b8'; s.poly([(16, 14), (24, 3), (52, 3), (61, 14)], lit(c, .12)); s.r(24, 2, 29, 4, lit(c, .35)); s.poly([(21, 14), (26, 7), (36, 7), (36, 14)], g); s.poly([(39, 14), (39, 7), (50, 7), (56, 14)], g); s.line(28, 12, 33, 8, '#7a8ab0'); s.r(4, 14, 69, 5, lit(c, .25)); s.r(3, 18, 71, 11, c); s.r(3, 27, 71, 3, dim(c, .4)); s.r(37, 14, 1, 14, dim(c, .4)); s.r(28, 20, 4, 1, dim(c, .5)); s.r(2, 20, 3, 4, '#d8d0b8'); s.r(72, 20, 3, 4, '#8a3a40')
-    for x in (17, 58): s.ell(x, 30, 7, 7, '#1c1a30'); s.ell(x, 30, 3, 3, '#6a6e88')
+def car(c, rng, over=True, state=None):
+    """a car lying across the view, seen from above and in front: roof, then glass, then its side"""
+    if state == 'burnt': c = mix(c, '#3a343c', .8)
+    s = Spr(80, 44); g, sh = ('#26304c', '#3a4668') if over else ('#46608c', '#9ab8dc'); T = lit(c, .16)
+    s.poly([(7, 13), (74, 13), (77, 22), (3, 22)], T); s.r(8, 13, 66, 1, lit(c, .42)); s.line(19, 14, 16, 21, dim(c, .3)); s.line(64, 14, 67, 21, dim(c, .3)); s.r(9, 17, 7, 1, dim(c, .15)); s.r(67, 17, 6, 1, dim(c, .15))
+    s.poly([(26, 3), (54, 3), (63, 22), (16, 22)], g); s.poly([(26, 3), (22, 11), (16, 22), (19, 22), (28, 10)], sh); s.poly([(54, 3), (58, 11), (63, 22), (60, 22), (53, 10)], dim(sh, .3))
+    s.poly([(27, 2), (53, 2), (56, 12), (24, 12)], lit(c, .24)); s.r(27, 2, 27, 1, lit(c, .55)); s.r(24, 12, 33, 1, dim(c, .3)); s.r(28, 5, 20, 2, lit(c, .36)); s.r(39, 13, 3, 9, dim(c, .1)); s.line(23, 13, 19, 21, dim(c, .1), w=2); s.line(56, 13, 60, 21, dim(c, .1), w=2); s.r(27, 19, 5, 1, sh); s.r(46, 19, 5, 1, sh)
+    s.r(3, 22, 74, 13, c); s.r(3, 22, 74, 1, lit(c, .38)); s.r(3, 28, 74, 1, dim(c, .2)); s.r(3, 32, 74, 3, dim(c, .45)); s.r(40, 23, 1, 9, dim(c, .45)); s.r(20, 23, 1, 8, dim(c, .3)); s.r(60, 23, 1, 8, dim(c, .3)); s.r(35, 25, 4, 1, lit(c, .5)); s.r(54, 25, 4, 1, lit(c, .5)); s.r(2, 23, 3, 5, '#d8d0b8'); s.r(75, 23, 3, 5, '#8a3a40'); s.r(1, 31, 5, 2, '#9a9cb0'); s.r(74, 31, 5, 2, '#9a9cb0')
+    for x in (17, 62): s.ell(x, 34, 8, 6.6, dim(c, .7)); s.ell(x, 36, 6.4, 6, '#1c1a30'); s.ell(x, 36, 3, 2.8, '#7a7e98'); s.p(x, 36, INK)
+    if state == 'open': s.poly([(5, 13), (16, 13), (13, 1), (3, 3)], lit(c, .1)); s.r(5, 14, 11, 7, '#2a2434'); s.r(7, 16, 4, 3, '#6a6e88'); s.line(3, 3, 13, 1, lit(c, .5))
+    if state == 'flat': s.ell(17, 40, 8, 2.4, '#1c1a30'); s.poly([(26, 3), (54, 3), (50, 8), (32, 9)], dim(c, .35))
+    if state == 'burnt': s.poly([(27, 13), (54, 13), (59, 21), (20, 21)], '#120f1c'); [s.r(rng.randrange(6, 70), rng.randrange(14, 30), rng.randrange(3, 9), 2, rng.choice(['#8a4a38', '#241e2c', '#6a3a34'])) for _ in range(16)]
     if over:
-        for _ in range(26): x = rng.randrange(3, 72); y = rng.choice([14, 15, 26, 29, 32, 34]); k = rng.choice(['#4a8a58', '#3a6a50', '#6aa860']); s.r(x, y - rng.randrange(4), 2, rng.randrange(2, 6), k)
-        for _ in range(9): x = rng.randrange(6, 66); s.r(x, 18 + rng.randrange(9), rng.randrange(2, 6), 2, '#7a4438')
+        for _ in range(34): x = rng.randrange(4, 74); y = rng.choice([22, 23, 31, 34, 37, 38, 13]); s.r(x, y - rng.randrange(4), 2, rng.randrange(2, 7), rng.choice(['#4a8a58', '#3a6a50', '#6aa860']))
+        for _ in range(9): s.r(rng.randrange(6, 68), 23 + rng.randrange(8), rng.randrange(2, 7), 2, '#7a4438')
     return s.outline()
 def weeds(rng, w=20, c='#4a8a58'):
     s = Spr(w + 2, 14)
