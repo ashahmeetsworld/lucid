@@ -399,3 +399,16 @@ For the A·M·W OS / Zeitgeist Hub:
 - Done: Fault Line is in the toy from 0.2.46. Skyline, the third look and the switch are ready in games/fatal-frenzy/design/main-menu-v1.2/ (weld.py, test.js, README). A separate reviewer checked the third look.
 - Review page, all three playable: https://claude.ai/artifact/4DwLyKDxMh9L6GGGkHQFBV.
 - No change to the fight: replay hash identical with and without the menu.
+
+---
+
+## 26 Dec 2026 · content style kit v1.0
+- His ask: make the Skyline and Fault Line menu looks into the style for Fatal Frenzy content.
+- Done: games/fatal-frenzy/design/content-kit/. Type a title, get a still or a seamless loop at 1080 x 1350, 1080 x 1920 or 1920 x 1080. Full alphabet and numbers in the menu's cut. Page to use it: https://claude.ai/artifact/R4Gc2srmnQ5HjwDP2aGMGa
+- Six samples, three in each look, reviewed. Pieces for the project deck are in its deck/ folder.
+- DRAFT: Skyline for titles and covers, Fault Line for clips, reveals and match-ups. The sample titles are his four dev note bins and placeholders.
+- Nothing posted, nothing shipped, the menu's own files untouched.
+- Studio Book: one lesson in TRANSFER.md (content from the game's own drawing code).
+
+For the A·M·W OS / Zeitgeist Hub:
+- Fatal Frenzy content now has a look, his call 26 Dec 2026: "i think the Skyline menu would look great as the visual style for Fatal Frenzy content...both fo thes ehonestly". The content side can make covers and titles with the kit.

@@ -153,3 +153,8 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Put every enemy in the game on one sheet at one size beside the hero. Odd ones out show at once, and so does the thread that ties the good ones together (ours: a dark body with light inside it).
 - Test each enemy in its own room, not on a plain sheet. Our orange heat monsters looked great alone and vanished on orange sand.
 - When you brief a reviewer, mark which rules are the owner's and which are yours. Ours scored against a rule the maker had only guessed.
+
+## 26 Dec 2026 · Fatal Frenzy · Make content from the game's own drawing code
+- When a screen in the game gets loved, turn its drawing code into a tool that takes a title and a size. Posts, covers and deck pages then match the game by construction, and nobody redraws the look by eye. Ours: games/fatal-frenzy/design/content-kit/.
+- To close a loop exactly, make every moving part a function of how far through the loop you are, never of the clock. For flowing noise, make the noise itself repeat along the flow and travel a whole number of repeats. Crossfading the ends always shows.
+- Ask a reviewer about feet and hands at every size. Poses that read in one shape lose a leg behind the title in another.

@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 2:30 am Melbourne time",
- "now": "Fault Line menu going to Catalyst first, then the arenas",
+ "updated": "Sat 26 Dec, 2:40 am Melbourne time",
+ "now": "New menus are live on Catalyst. Painted arenas next",
  "sections": [
   {
    "title": "Play, watch and mark",
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.44",
+     "0.2.47",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -26,9 +26,15 @@
     ],
     [
      "wait",
-     "The three menu directions",
+     "The three menu looks, all playable",
      "Marks save",
      "https://claude.ai/artifact/4DwLyKDxMh9L6GGGkHQFBV"
+    ],
+    [
+     "wait",
+     "The style kit: make a post, story or loop",
+     "New",
+     "https://claude.ai/artifact/R4Gc2srmnQ5HjwDP2aGMGa"
     ]
    ]
   },
@@ -37,13 +43,18 @@
    "note": "You've already called these. They go live as they pass.",
    "items": [
     [
-     "doing",
-     "Main menu: Fault Line, live on Catalyst as soon as it passes",
-     "You"
+     "done",
+     "Main menu: Fault Line, live on Catalyst",
+     "0.2.47"
     ],
     [
-     "todo",
-     "Skyline and an in-between menu, with a small button to switch all three",
+     "doing",
+     "Menu switch button: Skyline is in, the in-between look is next",
+     "0.2.47"
+    ],
+    [
+     "doing",
+     "Match setup: fighters in Fault Line, then arena in Skyline, pick the bots too",
      "You"
     ],
     [
@@ -92,9 +103,9 @@
      "You"
     ],
     [
-     "todo",
+     "done",
      "Skyline and Fault Line as a style kit for posts, clips and the deck",
-     "After 10 am"
+     "Style kit"
     ],
     [
      "todo",
@@ -129,14 +140,14 @@
      "0.2.42"
     ],
     [
-     "todo",
+     "done",
      "A last-moment block steals some of their frenzy",
-     "Essence 3"
+     "0.2.45"
     ],
     [
-     "todo",
+     "done",
      "A held breath before the big ones, silence after the last hit",
-     "Videos"
+     "0.2.45"
     ],
     [
      "todo",
