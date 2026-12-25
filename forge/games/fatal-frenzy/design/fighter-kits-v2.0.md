@@ -48,3 +48,7 @@ HITW per fighter scales screen shake (size and length) and burst on heavies and 
 ## DRAFT in 0.2.23 · bots ease off when winning
 
 EASED bot profiles for Easy and Normal, used while a bot is a life up or 35 health up on a human. Hard never eases. Settings row, RULES.ease.
+
+## Added in 0.2.24 · swing body
+
+MPROF.swing per fighter: wind-up lean back, strike snap, follow-through settle (heavies 1.7x, specials 1.3x). Switch: TUNE.swing.

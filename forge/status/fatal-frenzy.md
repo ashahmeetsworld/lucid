@@ -4,13 +4,19 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
-## 25 Dec 2026, ~18:25 AEDT · toy 0.2.23 shipped (DRAFT: bots ease off when winning)
+## 25 Dec 2026, ~18:20 AEDT · toy 0.2.24 shipped (a body for every swing)
+
+- Fighters lean back into a wind-up, snap through the strike and settle after; heavies swing bigger, Grappler biggest, Assassin tightest. Look only.
+
+---
+
+## 25 Dec 2026, ~18:08 AEDT · toy 0.2.23 shipped (DRAFT: bots ease off when winning)
 
 - On Easy and Normal a bot that is clearly winning eases off until the player catches up, so a first fight can be won. Hard never eases. A Settings switch, on by default; his call (discussion point 10).
 
 ---
 
-## 25 Dec 2026, ~18:05 AEDT · toy 0.2.22 shipped (hit weight per fighter)
+## 25 Dec 2026, ~18:03 AEDT · toy 0.2.22 shipped (hit weight per fighter)
 
 - Heavy fighters' heavies now shake the room harder and longer; swift fighters hit crisp and short. Look only. Pairs with 0.2.21's motion pass.
 

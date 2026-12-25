@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.23';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.24';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -232,7 +232,7 @@ const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
-const TUNE={hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
+const TUNE={swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
 const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
@@ -1555,16 +1555,16 @@ function tagOk(f,d){if(fx.slowT>0)return false;const ty=f.y-d.h-22;for(const p o
    Each fighter moves like who they are: lean into motion, squash on landing, stretch on take-off, breathe at rest, lean back into a heavy wind-up.
    lean = how far they tip into their run (radians) · ease = how fast they settle · squash/rec = landing give and recovery · stretch = take-off · breath = rest tempo
    kick = heavy landings jolt the camera · trail = afterimages at speed · pitch = the rocket tips nose up and down */
-const MPROF={_:{lean:0.12,ease:0.18,squash:0.16,rec:0.08,stretch:0.06,breath:0.08},
-  grap:{lean:0.06,ease:0.09,squash:0.26,rec:0.045,stretch:0.03,breath:0.05,kick:1},
-  anch:{lean:0.07,ease:0.11,squash:0.22,rec:0.055,stretch:0.04,breath:0.055,kick:1},
-  ward:{lean:0.05,ease:0.12,squash:0.2,rec:0.06,stretch:0.03,breath:0.06,kick:1},
-  boun:{lean:0.08,ease:0.2,squash:0.12,rec:0.1,stretch:0.05,breath:0.07},
-  ass:{lean:0.2,ease:0.3,squash:0.1,rec:0.16,stretch:0.1,breath:0.11,trail:1},
-  rush:{lean:0.17,ease:0.26,squash:0.14,rec:0.12,stretch:0.09,breath:0.12},
-  hex:{lean:0.1,ease:0.1,squash:0.12,rec:0.045,stretch:0.05,breath:0.045},
-  echo:{lean:0.14,ease:0.22,squash:0.12,rec:0.1,stretch:0.08,breath:0.09},
-  rock:{lean:0.1,ease:0.2,squash:0.14,rec:0.1,stretch:0.04,breath:0.08,pitch:1}};
+const MPROF={_:{swing:0.1,lean:0.12,ease:0.18,squash:0.16,rec:0.08,stretch:0.06,breath:0.08},
+  grap:{swing:0.16,lean:0.06,ease:0.09,squash:0.26,rec:0.045,stretch:0.03,breath:0.05,kick:1},
+  anch:{swing:0.13,lean:0.07,ease:0.11,squash:0.22,rec:0.055,stretch:0.04,breath:0.055,kick:1},
+  ward:{swing:0.1,lean:0.05,ease:0.12,squash:0.2,rec:0.06,stretch:0.03,breath:0.06,kick:1},
+  boun:{swing:0.12,lean:0.08,ease:0.2,squash:0.12,rec:0.1,stretch:0.05,breath:0.07},
+  ass:{swing:0.08,lean:0.2,ease:0.3,squash:0.1,rec:0.16,stretch:0.1,breath:0.11,trail:1},
+  rush:{swing:0.09,lean:0.17,ease:0.26,squash:0.14,rec:0.12,stretch:0.09,breath:0.12},
+  hex:{swing:0.07,lean:0.1,ease:0.1,squash:0.12,rec:0.045,stretch:0.05,breath:0.045},
+  echo:{swing:0.09,lean:0.14,ease:0.22,squash:0.12,rec:0.1,stretch:0.08,breath:0.09},
+  rock:{swing:0.06,lean:0.1,ease:0.2,squash:0.14,rec:0.1,stretch:0.04,breath:0.08,pitch:1}};
 const MO={};
 /* v0.2.21b hit weight: a heavy fighter's heavies shake the room harder and longer; a swift fighter's hits are crisp and short. Look only. Switch TUNE.hitW. */
 const HITW={grap:1.4,anch:1.25,ward:1.2,boun:1.1,rock:1.05,hex:1,echo:0.92,rush:0.85,ass:0.8};
@@ -1577,7 +1577,12 @@ function motionOf(f,wu){const P=MPROF[f.kind]||MPROF._;let M=MO[f.slot];if(!M||M
   if(!f.ground&&f.vy<-5&&f.st!=='stun'){my*=1+P.stretch;mx*=1-P.stretch*0.7;}
   if(f.st==='idle'&&f.ground&&Math.abs(f.vx)<0.5){const b=Math.sin(S.tick*P.breath+f.slot*1.7)*0.013;my*=1+b;mx*=1-b*0.5;}
   if(P.pitch&&!f.ground)rot+=clamp(f.vy*0.02,-0.24,0.24)*f.face;
-  M.rot=rot;M.mx=mx;M.my=my;return M;}
+  /* v0.2.24 every swing has a body: lean back in the wind-up, snap through on the strike, settle in the follow-through (heavies twice as big) */
+  let dx=0;if(TUNE.swing&&f.st==='atk'){const m=MOVES[f.mv];if(m&&!m.mash&&!m.tornado){const A=P.swing*(m.cls==='heavy'?1.7:m.sp?1.3:1),e=x=>x*x*(3-2*x);
+    if(f.mf<m.su){const k=e(Math.min(1,(f.mf+1)/Math.max(1,m.su)));rot-=f.face*A*0.8*k;dx=-f.face*5*A*10*k*0.4;}
+    else if(f.mf<m.su+m.ac){rot+=f.face*A;dx=f.face*6*A*10*0.4;mx*=1+A*0.4;}
+    else{const k=1-e(Math.min(1,(f.mf-m.su-m.ac+1)/Math.max(1,m.re||8)));rot+=f.face*A*k;dx=f.face*6*A*10*0.4*k;}}}
+  M.dx=dx;M.rot=rot;M.mx=mx;M.my=my;return M;}
 function drawSprite(f,sil,mode){
   const sp=SPR[f.kind],d=DIM[f.kind],col=pcol(f),nc=rimOf(f),gl=glowOf(f),t=S.tick;
   if(f.shield&&((t>>2)&1)&&!sil)return;
@@ -1589,7 +1594,7 @@ function drawSprite(f,sil,mode){
   let sx=sc,sy=sc;const m=f.st==='atk'?MOVES[f.mv]:null,act=m&&f.mf>=m.su&&f.mf<m.su+m.ac;
   if(act){const hv=m.cls==='heavy';sx*=hv?1.16:1.08;sy*=hv?0.9:0.96;}
   const wu=!sil&&!mode&&m&&m.cls==='heavy'&&f.mf<m.su?f.mf/m.su:0;if(wu>0.7)ctx.translate((Math.random()-0.5)*3,0);if(f.st==='jsq'){sy*=0.92;sx*=1.06;}
-  if(TUNE.motion&&!sil&&!xr){const M=mode?MO[f.slot]:motionOf(f,wu);if(M){ctx.rotate(M.rot);sx*=M.mx;sy*=M.my;}}
+  if(TUNE.motion&&!sil&&!xr){const M=mode?MO[f.slot]:motionOf(f,wu);if(M){if(M.dx)ctx.translate(M.dx,0);ctx.rotate(M.rot);sx*=M.mx;sy*=M.my;}}
   if(mode==='rim'&&!xrOn(f)){ctx.globalAlpha=0.95;sprBlit(sp,gl,i,f.face,sx,sy,1,0);sprBlit(sp,gl,i,f.face,sx,sy,0,-1);sprBlit(sp,gl,i,f.face,sx,sy,-1,0);sprBlit(sp,sp.img,i,f.face,sx,sy);ctx.restore();ctx.font='italic 900 20px '+FONT;ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(f.name,f.x,f.y-d.h-22-(labelUp[f.slot]||0));return;}
   // afterimages: dash, blink, and the Ghost frenzy
   if(!sil&&(f.st==='dash'||(m&&(m.blink||m.rush))||(f.fz>0&&Math.abs(f.vx)>2)||(TUNE.motion&&(MPROF[f.kind]||{}).trail&&Math.abs(f.vx)>6.5))){const dd=-(f.st==='dash'?f.dashDir:Math.sign(f.vx)||f.face);
