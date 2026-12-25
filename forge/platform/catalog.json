@@ -1363,6 +1363,13 @@
           "size": 2668936,
           "sha256": "c81639f2c9b13d07fa9e339aebe9c1ea780761fa5a1d8192da06cbea8ced6e5b",
           "notes": "Bouncer's move set: reach grows with every clean tip; soft inside it"
+        },
+        {
+          "version": "0.2.59",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.59/index.html",
+          "size": 2671534,
+          "sha256": "04fe75837cafb8ae774bb85ea59a3a7d5eafb65305882e6a9fd1e0faa4e9cf4d",
+          "notes": "Warden's move set: three solid walls, slams crack them, E smashes his own wall"
         }
       ]
     }
