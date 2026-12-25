@@ -594,3 +594,12 @@ For the A·M·W OS / Zeitgeist Hub:
 - Done: the heavy hit and the ten second fight, both with glow. games/fatal-frenzy/sound/v6.1/. A separate reviewer passed it, and v6.0's last changes too.
 - Waiting on his ear: v6.0 or v6.1. Nothing in the toy, nothing shipped.
 - For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · attack poses v1.3, every attack now has its own drawing
+- Done: E on every direction (and after a low Space), E in the air, Q on every direction, and a dash each, for all eight fighters. games/fatal-frenzy/art/attack-poses-v1.3/. v1.0 to v1.2 are untouched. Before and after: before-after-v1.3.jpg there.
+- Checked: three reviews on black shapes and two smaller checks, all eight named each time. One pose (Bouncer, air E + down) was redrawn after the last check. The six unseen v1.2 poses were reviewed: five passed, Echo's was redrawn and passed. The fight is unchanged with them on or off.
+- DRAFT until he has seen them. Behind the same switch, not on Catalyst. For the toy link only.
+- His review page covers v1.0 to v1.3: film first, stills folded by button, yes, close or no for each fighter. Private and ready.
+- For the A·M·W OS / Zeitgeist Hub: nothing.
