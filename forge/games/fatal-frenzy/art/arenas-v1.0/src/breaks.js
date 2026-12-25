@@ -24,7 +24,7 @@
       pool(P,-2000+cam.x*.2,Math.max(low+200,330),4000,520,1);},
     rainBack(){},rainFront(){edges();},
     floor(){const f=S&&S.tw?S.tw.fl.find(q=>q.main):null;slab('breaks','main',-800,0,f?f.c:0,f?f.st:0,f?f.t:0,S?S.tick:0);},
-    plats(){PLATS.forEach(p=>{if(p.fid!=null){const f=S.tw&&S.tw.fl.find(q=>q.id===p.fid);if(f){const s=seen&&seen.get(f.id),k=s?clamp((S.tick-s.b)/18,0,1):1;slab('breaks','floor',-520,f.y-(1-k)*(1-k)*160,f.c,f.st,f.t,S.tick,f.id%2);}}else put('breaks_beam',p.x0,p.y-8*PX);});},
+    plats(){PLATS.forEach(p=>{if(p.fid!=null){const f=S.tw&&S.tw.fl.find(q=>q.id===p.fid);if(f){const s=seen&&seen.get(f.id),k=s?clamp((S.tick-s.b)/18,0,1):1;slab('breaks',fv(f.id),-520,f.y-(1-k)*(1-k)*160,f.c,f.st,f.t,S.tick,f.id%2);}}else put('breaks_beam',p.x0,p.y-8*PX);});},
     tower(S){const t=S.tick,T=S.tw,low=Math.max(...T.fl.map(f=>f.y)),lo=T.fl.find(f=>f.y===low),gone=floorGone(S),k=clamp(lo.c/100,0,1);
       climb('breaks',low,gone?low+800:low+560,k,t,[-512,-300,304,504]);dust(T,t);
       if(gone){if(this.gS!==S){this.gS=S;this.gT=t;}deep(this,abOf(S),t,clamp((t-this.gT)/90,0,1));}fall(t);},

@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.43';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.45';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -244,20 +244,39 @@ const PLATS_BASE=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:13
    Standing on a cracked floor fills frenzy. Fall in and the frenzy you held runs up the cracks into the lowest floor (capped). When a floor opens, a new one is built on top; the camera climbs, its size stays. */
 const PLATS=PLATS_BASE.slice();
 const TW_GAP=200,TW_W=520,TW_CRACK=50,TW_OPEN=100,TW_WARN=300,TW_CREEP=0.8/60,TW_CREEP_FROM=30*60,TW_FILL=3/60,TW_KO_CAP=30,TW_DUEL=1.6,TW_PIT=360;
-function riseOn(S){return !!(RULES.rise&&S&&S.opts&&!S.opts.tutorial&&!S.opts.training);}
-function twNew(){return{v:1,fl:[{id:0,y:0,main:1,c:0,st:0,t:0},{id:1,y:-TW_GAP,c:0,st:0,t:0},{id:2,y:-2*TW_GAP,c:0,st:0,t:0}],nid:3};}
-const twLow=S=>Math.max(...S.tw.fl.map(f=>f.y)),twTop=S=>Math.min(...S.tw.fl.map(f=>f.y));
-const abOf=S=>(S&&S.tw&&!S.tw.fl.some(f=>f.main))?twLow(S)+TW_PIT:BLAST_DOWN; // the light is far below the lowest floor
-function floorGone(S){return !!(S&&S.tw&&!S.tw.fl.some(f=>f.main));}
+/* v0.2.44 the three main arenas (his 26 Dec 02:07: "it breaks", "it sinks", "it splits"; each its own place in the city) plus today's hall. Chosen on the fighter select screen. Shared rule in all three: cracked glows, feeds frenzy and is close to giving way; big slams and falls crack it. Per arena: how it goes. All DRAFT. */
+const ARENAS=['hall','breaks','sinks','splits'],ARENA_N={hall:'THE HALL',breaks:'DRAFT · IT BREAKS',sinks:'DRAFT · IT SINKS',splits:'DRAFT · IT SPLITS'};
+function arenaOf(S){if(!S||!S.opts||S.opts.tutorial||S.opts.training)return 'hall';return ARENAS.includes(S.opts.arena)?S.opts.arena:(RULES.rise?'breaks':'hall');}
+function riseOn(S){const a=arenaOf(S);return a==='breaks'||a==='sinks';}
+function twNew(S){if(arenaOf(S)==='sinks')return{v:1,fl:[0,1,2,3,4].map(i=>({id:i,y:-i*TW_GAP,main:i===0?1:0,c:0,st:0,t:0})),nid:5};return{v:1,fl:[{id:0,y:0,main:1,c:0,st:0,t:0},{id:1,y:-TW_GAP,c:0,st:0,t:0},{id:2,y:-2*TW_GAP,c:0,st:0,t:0}],nid:3};}
+const twLow=S=>Math.max(...S.tw.fl.map(f=>f.y)),twTop=S=>Math.min(...S.tw.fl.map(f=>f.y)),twLiveLow=S=>{let y=-1e9;for(const f of S.tw.fl)if(f.y<abOf(S)-12&&f.y>y)y=f.y;return y>-1e9?y:twTop(S);};
+const abOf=S=>!S?BLAST_DOWN:S.sink!=null?BLAST_DOWN-S.sink:(S.tw&&!S.tw.fl.some(f=>f.main))?twLow(S)+TW_PIT:BLAST_DOWN; // the light is far below the lowest floor
+function floorGone(S){return !!(S&&S.tw&&(S.sink!=null?abOf(S)<20:!S.tw.fl.some(f=>f.main)));}
 function platLive(S,p){return p.y<abOf(S)-12;}
 function platBelow(S,x,y){return PLATS.some(p=>platLive(S,p)&&p.y>=y-2&&x>p.x0-6&&x<p.x1+6);}
 function homePlat(S,f){let h=null,bs=1e9;for(const p of PLATS){if(!platLive(S,p))continue;const cx=clamp(f.x,p.x0+60,p.x1-60),sc=Math.abs(cx-f.x)+Math.abs(p.y-f.y)*0.8+(p.y<f.y-300?400:0);if(sc<bs){bs=sc;h=p;}}return h;}
 function twLowPlat(S){let b=null;for(const p of PLATS)if(platLive(S,p)&&(!b||p.y>b.y))b=p;return b;}
+/* DRAFT v0.2.45 the conversation (essence 3): a block raised at the last moment (in the 10 frames before the hit) steals frenzy from the attacker. Mashing is shouting, winning is listening. RULES.steal, Settings row 9 */
+const STEAL_WIN=10,STEAL_N=8;
+const GAP_STEP=80,GAP_MAX=560,GAP_WARN=180,GAP_NEAR=260,GAP_CREEP=0.9/60;
+function mainSpans(S){if(floorGone(S))return[];if(S&&S.gapR>0)return[[MAIN.x0,S.gapL],[S.gapR,MAIN.x1]];return[[MAIN.x0,MAIN.x1]];}
+function onMainX(S,x,m){for(const [a,b] of mainSpans(S))if(x>a+m&&x<b-m)return true;return false;}
+function gapCrack(S,x,n,why){if(!S.sp||S.sp.st===1||n<=0||S.gapR>=GAP_MAX)return;if(Math.abs(x)>S.gapR+GAP_NEAR)return;const was=S.sp.c;S.sp.c=Math.min(TW_OPEN,S.sp.c+n*twMul(S));if(was<TW_CRACK&&S.sp.c>=TW_CRACK)ev(S,'floorcrack',{y:0,why});if(S.sp.c>=TW_OPEN){S.sp.st=1;S.sp.t=GAP_WARN;ev(S,'gapwarn',{x:S.gapR});}}
+function splitStep(S){const P=S.sp;if(S.elapsed>=TW_CREEP_FROM)gapCrack(S,S.gapR,GAP_CREEP,'creep');
+  if(P.st===1&&--P.t<=0){P.st=0;P.c=0;const from=S.gapR;S.gapR=Math.min(GAP_MAX,S.gapR+GAP_STEP);S.gapL=-S.gapR;ev(S,'gapopen',{from,to:S.gapR});}
+  for(const f of S.F){if(f.out||f.respawn||f.fz>0||!f.ground||f.plat!==-1)continue;if(P.c>=TW_CRACK&&Math.abs(f.x)<S.gapR+GAP_NEAR)f.frenzy=Math.min(100,f.frenzy+TW_FILL);}}
 function setPlats(S){const k=riseOn(S)&&S.tw?'t'+S.tw.v:'b';if(PLATS._k===k)return;PLATS.length=0;if(k==='b')for(const p of PLATS_BASE)PLATS.push(p);else for(const f of S.tw.fl)if(!f.main)PLATS.push({x0:-TW_W,x1:TW_W,y:f.y,t:1,fid:f.id});PLATS._k=k;}
 function twFloorOf(S,f){if(!S.tw||!f.ground)return null;if(f.plat===-1)return S.tw.fl.find(q=>q.main)||null;const p=PLATS[f.plat];return p&&p.fid!=null?S.tw.fl.find(q=>q.id===p.fid):null;}
 const twMul=S=>S.F.filter(f=>!f.out).length<=2?TW_DUEL:1; // two left: the floors crack faster, so a 1v1 still climbs as often as a four-way
-function twCrack(S,fl,n,why){if(!fl||fl.st===2||n<=0)return;n*=twMul(S);const was=fl.c;fl.c=Math.min(TW_OPEN,fl.c+n);if(was<TW_CRACK&&fl.c>=TW_CRACK)ev(S,'floorcrack',{y:fl.y,why});if(fl.c>=TW_OPEN&&fl.st===0){fl.st=1;fl.t=TW_WARN;ev(S,'floorwarn',{y:fl.y});}}
-function twStep(S){const T=S.tw;
+function twCrack(S,fl,n,why){if(!fl||fl.st===2||n<=0)return;n*=twMul(S);if(S.sink!=null)S.sinkQ=(S.sinkQ||0)+n*SINK_LURCH;const was=fl.c;fl.c=Math.min(TW_OPEN,fl.c+n);if(was<TW_CRACK&&fl.c>=TW_CRACK)ev(S,'floorcrack',{y:fl.y,why});if(fl.c>=TW_OPEN&&fl.st===0){fl.st=1;fl.t=TW_WARN;ev(S,'floorwarn',{y:fl.y});}}
+const SINK_FROM=20*60,SINK_V=4/60,SINK_MAX=1320,SINK_LURCH=1.2,SINK_FLASH=60;
+function sinkStep(S){const T=S.tw;
+  if(S.elapsed>=SINK_FROM)S.sinkQ=(S.sinkQ||0)+SINK_V*twMul(S);
+  if(S.sinkQ>0){const d=Math.min(S.sinkQ,2);S.sinkQ-=d;const was=S.sink;S.sink=Math.min(SINK_MAX,S.sink+d);if(S.sink===SINK_MAX)S.sinkQ=0;
+    const ab=abOf(S);for(const fl of T.fl){const near=fl.y<ab-12&&fl.y>ab-12-SINK_FLASH;if(near&&fl.st===0){fl.st=1;ev(S,'floorwarn',{y:fl.y});}if(fl.y>=ab-12&&fl.st!==2&&BLAST_DOWN-was-12>fl.y){fl.st=2;ev(S,'flooropen',{y:fl.y,main:fl.main?1:0,sink:1});}}}
+  for(const fl of T.fl)if(fl.c>=TW_OPEN&&fl.st!==2){fl.c=TW_CRACK;S.sinkQ=(S.sinkQ||0)+60;ev(S,'lurch',{y:fl.y});} // a floor that gives way drags the whole building down a step
+  for(const f of S.F){if(f.out||f.respawn||f.fz>0)continue;const fl=twFloorOf(S,f);if(fl&&fl.c>=TW_CRACK)f.frenzy=Math.min(100,f.frenzy+TW_FILL);}}
+function twStep(S){const T=S.tw;if(S.sink!=null){sinkStep(S);return;}
   if(S.elapsed>=TW_CREEP_FROM){const lo=T.fl.reduce((a,b)=>a.y>b.y?a:b);twCrack(S,lo,TW_CREEP,'creep');}
   for(const fl of T.fl){if(fl.st===1&&--fl.t<=0)fl.st=2;}
   const open=T.fl.filter(f=>f.st===2);
@@ -272,7 +291,7 @@ function shrinkNext(S){if(!RULES.shrink||RULES.rise||S.opts.tutorial||S.opts.tra
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
 /* 25 Dec 19:15 his call: the effects stay exactly as 0.2.11. Layers that sat over or toned the effects are OFF (danger, pops, hold), and per-fighter weight can only add, never shrink. Locked by tests/look.js */
 const TUNE={lerp:1,mood:1,danger:0,pops:0,flub:1,arc:1,hold:0,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
-const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0,shrink:0,lossRep:0,rise:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
+const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0,shrink:0,lossRep:0,rise:0,steal:0,breath:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
@@ -318,7 +337,7 @@ function mkF(slot,kind,isBot,level,name){
 function botKindFor(p1,i){if(FT[p1]){const o=PLAY_SIM.filter(k=>k!==p1);return o.length?o[i%o.length]:p1;}return (i%2===0?(p1==='A'?'B':'A'):p1);}
 function newMatch(o){
   const S={v:VERSION,tick:0,elapsed:0,clock:MATCH_F,rs:(o.seed>>>0)||1,freeze:0,poster:null,ending:0,over:false,winner:-1,sd:false,
-    nextCharge:CHARGE_FIRST,charge:null,P:[],F:[],Z:[],G:[],H:[],lowG:0,dark:0,tide:null,close:null,raid:null,events:[],log:[],opts:JSON.parse(JSON.stringify(o)),mw:800};MAIN.x0=-800;MAIN.x1=800;if(riseOn(S))S.tw=twNew();setPlats(S);
+    nextCharge:CHARGE_FIRST,charge:null,P:[],F:[],Z:[],G:[],H:[],lowG:0,dark:0,tide:null,close:null,raid:null,events:[],log:[],opts:JSON.parse(JSON.stringify(o)),mw:800};MAIN.x0=-800;MAIN.x1=800;{const ar=arenaOf(S);if(ar==='breaks'||ar==='sinks')S.tw=twNew(S);if(ar==='sinks')S.sink=0;if(ar==='splits'){S.gapL=0;S.gapR=0;S.sp={c:0,st:0,t:0};}}setPlats(S);
   let slot=0;
   for(let i=0;i<o.players;i++){const f=mkF(slot,i===0?o.p1:o.p2,false,null,(o.names&&o.names[i])||('P'+(i+1)));f.prev=(o.prev0&&o.prev0[i])|0;S.F.push(f);slot++;}
   for(let i=0;i<o.bots;i++){const k=(o.botKinds&&o.botKinds[i])||botKindFor(o.p1,i);S.F.push(mkF(slot,k,true,o.level,'BOT '+(i+1)));slot++;}
@@ -361,6 +380,7 @@ function step(S,ins){
   S.elapsed++;
   {const nz=shrinkNext(S);if(nz&&S.elapsed===nz.at-SHRINK_WARN)ev(S,'crackwarn',{w:nz.w});const w=mainW(S);if(w!==(S.mw||800)){ev(S,'breakaway',{from:S.mw||800,w});S.mw=w;MAIN.x0=-w;MAIN.x1=w;}}
   if(S.tw){twStep(S);setPlats(S);}
+  if(S.sp)splitStep(S);
   if(!S.sd&&!S.opts.training&&--S.clock<=0){S.clock=0;bell(S);if(S.ending)return;}
   if(S.elapsed>=S.nextCharge){S.nextCharge+=CHARGE_EVERY;if(!S.charge){let cy=-70;if(floorGone(S)){const lp=PLATS.filter(p=>p.t&&platLive(S,p));cy=lp.length?lp[0].y-70:-70;}S.charge={x:0,y:cy};ev(S,'cspawn',{x:0,y:cy});}}
   for(const f of S.F) upd(S,f);
@@ -550,7 +570,7 @@ function spec9(S,f,m){
   if(m.whirl){const t=f.leash&&S.F[f.leash.t];if(t&&!t.out&&!t.respawn){f.whirl={t:t.slot,f:0,a0:Math.atan2(-(t.y-40-f.y),t.x-f.x),hm:0};t.st='stun';t.stun=m.whirl+6;t.mv=null;ev(S,'whirl',{s:f.slot,v:t.slot,x:f.x,y:f.y-60});}}
   if(m.magnet){for(const v of S.F){if(!v.mag||v.mag.by!==f.slot||v.out||v.respawn)continue;let to=null,bd=900;for(const r of S.F){if(r===f||r===v||r.out||r.respawn)continue;const d=Math.hypot(r.x-v.x,r.y-v.y);if(d<bd){bd=d;to=r;}}
       v.magT={to:to?to.slot:f.slot,home:to?0:1,t:to?50:36,by:f.slot};v.mag=null;v.st='stun';v.stun=Math.max(v.stun|0,40);v.mv=null;ev(S,'magnet',{s:f.slot,v:v.slot,x:v.x,y:v.y-60,home:to?0:1});}}
-  if(m.wave2){if(S.tw)twCrack(S,twFloorOf(S,f),12,'slam');for(const d of[-1,1])S.P.push({o:f.slot,x:f.x+d*60,y:f.y-14,vx:d*10,vy:0,life:45,w:50,h:26,mv:'wave'});ev(S,'slam',{s:f.slot,x:f.x,y:f.y});}
+  if(m.wave2){if(S.tw)twCrack(S,twFloorOf(S,f),12,'slam');if(S.sp&&f.ground&&f.plat===-1)gapCrack(S,f.x,12,'slam');for(const d of[-1,1])S.P.push({o:f.slot,x:f.x+d*60,y:f.y-14,vx:d*10,vy:0,life:45,w:50,h:26,mv:'wave'});ev(S,'slam',{s:f.slot,x:f.x,y:f.y});}
   if(m.blink){const t=foeNear(S,f,m.blink);const ox=f.x,oy=f.y;
     if(t){f.x=t.x-t.face*(DIM[t.kind].w/2+26);f.y=t.y;f.face=t.face;}else f.x+=f.face*150;
     f.x=clamp(f.x,-BLAST_X+80,BLAST_X-80);ev(S,'blink',{s:f.slot,x:ox,y:oy,x2:f.x,y2:f.y});}
@@ -661,20 +681,21 @@ function physics(S,f,dir){
     if(f.x+hw>zx0&&f.x-hw<zx1&&f.y>z.y-z.h&&f.y-d.h<z.y){if(ox<=z.x){f.x=zx0-hw;if(f.vx>0)f.vx=0;}else{f.x=zx1+hw;if(f.vx<0)f.vx=0;}}}
   f.ground=false;
   if(f.vy>=0){
-    if(oy<=0&&f.y>=0&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1&&!floorGone(S)){f.y=0;f.vy=0;f.ground=true;f.plat=-1;}
+    if(oy<=0&&f.y>=0&&mainSpans(S).some(([a,b])=>f.x+hw>a&&f.x-hw<b)){f.y=0;f.vy=0;f.ground=true;f.plat=-1;}
     else if(f.dropT===0){for(let i=0;i<PLATS.length;i++){const p=PLATS[i];if(!platLive(S,p))continue;
       if(oy<=p.y&&f.y>=p.y&&f.x>p.x0-hw*0.6&&f.x<p.x1+hw*0.6){f.y=p.y;f.vy=0;f.ground=true;f.plat=i;break;}}
       if(!f.ground)for(const z of S.Z){if(z.k!=='ledge'||z.life<=0)continue;if(oy<=z.y&&f.y>=z.y&&Math.abs(f.x-z.x)<z.w/2+hw*0.5){f.y=z.y;f.vy=0;f.ground=true;f.plat=-2;break;}}}
   }
   if(S.tw&&floorGone(S)&&f.vy<0){const lp=twLowPlat(S);if(lp&&oy-d.h>=lp.y+14-0.01&&f.y-d.h<lp.y+14&&f.x+hw>lp.x0&&f.x-hw<lp.x1){f.y=lp.y+14+d.h;f.vy=0;}} // v0.2.43 the floor over the pit is solid from below, as the ground was: come back round its edge
-  if(!f.ground&&!floorGone(S)&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1&&f.y>0&&f.y-d.h<MAIN.depth){
+  for(const [a,b] of mainSpans(S)){if(f.ground||!(f.x+hw>a&&f.x-hw<b&&f.y>0&&f.y-d.h<MAIN.depth))continue;const fromL=ox<(a+b)/2;
     if(oy-d.h>=MAIN.depth-0.01){f.y=MAIN.depth+d.h;if(f.vy<0)f.vy=0;}
-    else if(f.y<(f.kind==='grap'?110:40)&&f.st!=='stun'&&(f.inp&(ox<0?B.R:B.L))){ /* the Grappler's metal arm reaches the lip from much further down */f.y=0;f.vy=0;f.x=ox<0?MAIN.x0+hw*0.6:MAIN.x1-hw*0.6;f.ground=true;f.plat=-1;ev(S,'mantle',{s:f.slot,x:f.x,y:0});} // v0.2.14 mantle: hold toward the stage at its lip and you climb up (no hanging)
-    else if(f.x<0){f.x=MAIN.x0-hw;if(f.vx>0)f.vx=0;}else{f.x=MAIN.x1+hw;if(f.vx<0)f.vx=0;}
-  }
-  // v0.2.15 mantle: beside the stage at its lip, holding toward it, you climb up (no hanging). The Grappler's metal arm reaches from further down
-  if(!f.ground&&!floorGone(S)&&f.st!=='stun'&&!f.broken&&f.y>-12&&f.y<(f.kind==='grap'?110:56)&&Math.abs(f.x)>MAIN.x1-10&&Math.abs(f.x)<MAIN.x1+hw+30&&(f.inp&(f.x<0?B.R:B.L))){f.y=0;f.vy=0;f.x=f.x<0?MAIN.x0+hw*0.6:MAIN.x1-hw*0.6;f.ground=true;f.plat=-1;if(f.st==='atk'){f.st='idle';f.mv=null;f.chain=0;}ev(S,'mantle',{s:f.slot,x:f.x,y:0});}
-  if(f.ground){if(!wasG){if(vy0>3)ev(S,'land',{s:f.slot,x:f.x,y:f.y,v:vy0});if(S.tw&&vy0>12&&f.st==='stun')twCrack(S,twFloorOf(S,f),Math.min(15,(vy0-10)*2),'land'); // slammed into it, not an ordinary jump landing
+    else if(f.y<(f.kind==='grap'?110:40)&&f.st!=='stun'&&(f.inp&(fromL?B.R:B.L))){ /* the Grappler's metal arm reaches the lip from much further down */f.y=0;f.vy=0;f.x=fromL?a+hw*0.6:b-hw*0.6;f.ground=true;f.plat=-1;ev(S,'mantle',{s:f.slot,x:f.x,y:0});} // v0.2.14 mantle: hold toward the stage at its lip and you climb up (no hanging)
+    else if(fromL){f.x=a-hw;if(f.vx>0)f.vx=0;}else{f.x=b+hw;if(f.vx<0)f.vx=0;}}
+  // v0.2.15 mantle: beside the stage at its lip, holding toward it, you climb up (no hanging). The Grappler's metal arm reaches from further down. v0.2.44 every lip, the gap's too
+  if(!f.ground&&f.st!=='stun'&&!f.broken&&f.y>-12&&f.y<(f.kind==='grap'?110:56))for(const [a,b] of mainSpans(S)){
+    if(f.x<a+10&&f.x>a-hw-30&&(f.inp&B.R)){f.x=a+hw*0.6;}else if(f.x>b-10&&f.x<b+hw+30&&(f.inp&B.L)){f.x=b-hw*0.6;}else continue;
+    f.y=0;f.vy=0;f.ground=true;f.plat=-1;if(f.st==='atk'){f.st='idle';f.mv=null;f.chain=0;}ev(S,'mantle',{s:f.slot,x:f.x,y:0});break;}
+  if(f.ground){if(!wasG){if(vy0>3)ev(S,'land',{s:f.slot,x:f.x,y:f.y,v:vy0});if(vy0>12&&f.st==='stun'){if(S.tw)twCrack(S,twFloorOf(S,f),Math.min(15,(vy0-10)*2),'land');if(S.sp&&f.plat===-1)gapCrack(S,f.x,Math.min(15,(vy0-10)*2),'land');} // slammed into it, not an ordinary jump landing
       if(f.st==='adodge'||(f.st==='atk'&&(MOVES[f.mv].air||MOVES[f.mv].rise||MOVES[f.mv].rush))){f.st='idle';f.mv=null;f.chain=0;}}
     f.jumps=0;f.upUsed=false;f.sideUsed=false;f.adUsed=false;f.glide=0;f.gliding=0;}
   else if(wasG&&f.jumps===0) f.jumps=1;
@@ -733,7 +754,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   }
   if(m.cls!=='grab'&&!m.unbl&&!(TUNE.pullUnbl&&m.pull&&a.kind==='anch'&&(m.cls!=='light'||m.ck==='lunge'))&&t.blocking&&t.blockF>=2&&t.face===(m.pull?dir:-dir)){
     const chip=dmg*(1-BLOCK_CUT);t.hp=t.hp>1?Math.max(1,t.hp-chip):t.hp;t.vx=dir*kb*0.4;
-    t.hs=Math.max(2,m.hs-2);if(!proj){a.hs=t.hs+(TUNE.recoil&&(m.cls==='light'||m.cls==='heavy')?TUNE.recoil:0);a.chain=6;}t.blkT=S.tick;ev(S,'block',{s:a.slot,v:t.slot,x:hx,y:hy,d:dir});return; // v0.2.15 a blocked hit recoils: the string stops and the blocker moves first (mashing into a block loses)
+    t.hs=Math.max(2,m.hs-2);if(!proj){a.hs=t.hs+(TUNE.recoil&&(m.cls==='light'||m.cls==='heavy')?TUNE.recoil:0);a.chain=6;}t.blkT=S.tick;if(RULES.steal&&t.blockF<=STEAL_WIN&&a!==t){const g=Math.min(STEAL_N,a.fz>0?0:a.frenzy);a.frenzy-=g;if(t.fz===0)t.frenzy=Math.min(100,t.frenzy+STEAL_N);ev(S,'steal',{s:t.slot,v:a.slot,x:hx,y:hy,n:STEAL_N});}ev(S,'block',{s:a.slot,v:t.slot,x:hx,y:hy,d:dir});return; // v0.2.15 a blocked hit recoils: the string stops and the blocker moves first (mashing into a block loses)
   }
   if(t.mark&&t.mark.by===a.slot){dmg*=2;t.mark=null;ev(S,'markpop',{x:t.x,y:hy});}
   if(a.kind==='ass'&&a.fz>0&&t.face===dir&&!m.pull){dmg*=1.5;kb*=1.2;ev(S,'crit',{s:a.slot,x:hx,y:hy});}
@@ -776,6 +797,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   if(a.kind==='ass'&&mv==='dair'&&!proj){a.vy=-15;a.jumps=1;a.upUsed=false;a.sideUsed=false;a.adUsed=false;ev(S,'pogo',{s:a.slot,x:a.x,y:a.y});}
   a.hits++;a.dmg+=dmg;
   if(S.tw&&launch&&t.ground)twCrack(S,twFloorOf(S,t),8,'launch');
+  if(S.sp&&launch&&t.ground&&t.plat===-1)gapCrack(S,t.x,8,'launch');
   ev(S,'hit',{s:a.slot,v:t.slot,m:m.cls,mv,x:hx,y:hy,d:dir,launch,broken:t.broken,fz:fr,dm:dmg,k:a.kind,c:t.cmb|0});
 }
 function ko(S,f){
@@ -784,13 +806,15 @@ function ko(S,f){
   f.lives--;f.falls++;
   if(f.lastHit>=0&&f.lastHit!==f.slot&&S.tick-f.lastHitF<300)S.F[f.lastHit].kos++;
   ev(S,'ko',{s:f.slot,x:clamp(f.x,-BLAST_X,BLAST_X),y:clamp(f.y,BLAST_UP,BLAST_DOWN),by:f.lastHit,ago:S.tick-f.lastHitF,mv:f.lastHitMv||'',br:f.broken?1:0});
-  if(S.tw){const lo=S.tw.fl.reduce((a,b)=>a.y>b.y?a:b);twCrack(S,lo,Math.min(TW_KO_CAP,(f.fz>0?100:f.frenzy)*0.4),'fall');ev(S,'pitfeed',{s:f.slot,y:lo.y});f.frenzy=0;}
+  if(S.sp){gapCrack(S,S.gapR,Math.min(TW_KO_CAP,(f.fz>0?100:f.frenzy)*0.4),'fall');ev(S,'pitfeed',{s:f.slot,y:0});f.frenzy=0;}
+  if(S.tw){const lo=S.tw.fl.filter(q=>q.st!==2).reduce((a,b)=>a.y>b.y?a:b);twCrack(S,lo,Math.min(TW_KO_CAP,(f.fz>0?100:f.frenzy)*0.4),'fall');ev(S,'pitfeed',{s:f.slot,y:lo.y});f.frenzy=0;}
   if(f.fz>0){f.fz=0;f.frenzy=0;}
   Object.assign(f,{finT:0,thread:null,chill:0,stick:null,echoCD:0,tr:null,fuel:60,curse:0,float:0,hide:0,cage:0,echo:null,dcw:0,st:'idle',mv:null,vx:0,vy:0,broken:false,sdBroken:false,mark:null,blocking:false,blockF:0,hs:0,lastHit:-1,x:0,y:-3000,hitBy:[]});
   if(f.lives<=0){f.lives=0;f.out=true;}else f.respawn=RESPAWN_F;
 }
 function respawnAt(S,f){
   let rx=SPAWN[f.slot],ry=-520;if(floorGone(S)){const lp=PLATS.filter(p=>platLive(S,p));if(lp.length){const lo=Math.max(...lp.map(p=>p.y)),tier=lp.filter(p=>p.y<=lo+1&&p.y>=lo-190);const p=tier[f.slot%tier.length]||lp[0];rx=clamp(SPAWN[f.slot],p.x0+60,p.x1-60);ry=p.y-220;}}
+  if(S.gapR>0&&Math.abs(rx)<S.gapR+80)rx=(rx<0?-1:1)*Math.min(MAIN.x1-80,S.gapR+140);
   Object.assign(f,{x:rx,y:ry,vx:0,vy:0,ground:false,jumps:1,hp:100,broken:false,shield:SHIELD_F,st:'idle',upUsed:false,sideUsed:false,adUsed:false,dF:0,dodgeCD:0,conn:0,face:rx<0?1:-1,q:0});
   if(S.sd){f.hp=0;f.broken=true;f.sdBroken=true;}
   ev(S,'respawn',{s:f.slot,x:f.x,y:f.y});
@@ -823,7 +847,12 @@ function botThink(S,f){
   if(b.t>0){b.t--;const o=b.hold|b.tap;b.tap=0;return o;}
   b.t=P.react-1+((rnd(S)*3)|0);
   let hold=0,tap=0;
-  const off=f.x<MAIN.x0+12||f.x>MAIN.x1-12;
+  const off=S.sp?!onMainX(S,f.x,12):(f.x<MAIN.x0+12||f.x>MAIN.x1-12);
+  /* v0.2.44 fallen into the split: drift to the nearer inner lip, rise, and climb out */
+  if(S.sp&&S.gapR>0&&!f.ground&&f.st!=='stun'&&f.x>S.gapL-20&&f.x<S.gapR+20&&f.y>-60){const mj=maxJ(f),toL=f.x<0,hd=toL?B.L:B.R;
+    if(f.vy>-1&&f.jumps<mj){b.hold=hd;b.t=Math.min(b.t,4);return hd|B.JUMP;}
+    if(f.vy>0&&!f.upUsed&&f.jumps>=mj){b.hold=hd;b.t=Math.min(b.t,4);return hd|B.JUMP|B.SPECIAL;}
+    b.hold=hd;b.t=Math.min(b.t,4);return hd;}
   if(f.ground)b.flub=null;
   /* v0.2.41 once the abyss has the ground, home is the nearest platform still above it: drift to it, use every jump from below, then the up special */
   if(floorGone(S)&&!f.ground&&f.st!=='stun'){const h=homePlat(S,f);if(h&&(f.y>h.y-24||!platBelow(S,f.x,f.y))){
@@ -936,6 +965,8 @@ function botThink(S,f){
   hold=toward;
   if(FT[f.kind]&&FT[f.kind].b==='HOLDERS'&&f.ground&&gx===tg.x&&adx<RR*0.92&&Math.abs(tdy)<70)hold=0;
   const edge=MAIN.x1-70;
+  if(S.sp&&S.gapR>0&&f.ground&&f.plat===-1&&(hold&(B.L|B.R))){const dir=(hold&B.R)?1:-1;if((dir>0&&f.x<S.gapL&&f.x>S.gapL-70)||(dir<0&&f.x>S.gapR&&f.x<S.gapR+70)){ // the split ahead: jump it while it's narrow, otherwise stop at the lip
+    if(S.gapR-S.gapL<300&&Math.sign(gx)===dir)tap|=B.JUMP;else hold&=~(B.L|B.R);}}
   if(floorGone(S)&&f.ground&&f.plat>=0&&(hold&(B.L|B.R))){const p=PLATS[f.plat],dir=(hold&B.R)?1:-1;if(p&&(dir>0?f.x>p.x1-34:f.x<p.x0+34)){ // no ground under the platforms now: jump the gap to the next one, or stay put
     const nx=PLATS.some(q=>q!==p&&platLive(S,q)&&(dir>0?(q.x0>p.x1-40&&q.x0-p.x1<300):(q.x1<p.x0+40&&p.x0-q.x1<300))&&q.y>p.y-200&&q.y<p.y+400);if(nx)tap|=B.JUMP;else hold&=~(B.L|B.R);}}
   if(f.ground&&f.plat===-1&&Math.abs(f.x)>edge&&Math.sign(dx)===Math.sign(f.x)&&Math.abs(gx)>MAIN.x1)hold=0;
@@ -963,10 +994,10 @@ addEventListener('resize',resize);resize();
 const Q=new URLSearchParams(location.search);
 function load(k,d){try{const v=localStorage.getItem(k);return v?Object.assign({},d,JSON.parse(v)):d;}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-const DEF={players:1,p1:'ass',p2:'rush',bots:1,level:'easy'};
+const DEF={players:1,p1:'ass',p2:'rush',bots:1,level:'easy',arena:'hall'};
 const settings=load('ff.settings',DEF);if(settings.p1==='rock')settings.p1='echo';if(settings.p2==='rock')settings.p2='hex';
 /* v0.2.20 the undecided rules are DRAFTS he can switch in Settings (saved with the settings) */
-function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;RULES.shrink=0;RULES.rise=settings.dRise===true?1:0;RULES.lossRep=settings.dLoss===true?1:0;}
+function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;RULES.shrink=0;RULES.steal=settings.dSteal===true?1:0;RULES.breath=settings.dBreath===true?1:0;RULES.lossRep=settings.dLoss===true?1:0;}
 const stats=load('ff.stats',{matches:0,wins:0,kos:0,falls:0,finishers:0});
 if(Q.get('players'))settings.players=clamp(+Q.get('players'),1,2);
 if(Q.get('bots'))settings.bots=clamp(+Q.get('bots'),0,3);
@@ -1043,7 +1074,7 @@ function tickSelect(){
   pads().forEach((P,i)=>{const st=pb(P,9);if(st&&!startPrev[i]&&!sel.p2on)p2Join(i);startPrev[i]=st;});
   for(const i of [0,1]){const b=selBits(i),e=b&~sel.prev[i];sel.prev[i]=b;if(!e)continue;
     if(i===1&&!sel.p2on)continue;
-    if(i===0&&sel.row===1){const items=3,ch_=(e&M.right)?1:(e&M.left)?-1:0;
+    if(i===0&&sel.row===1){const items=4,ch_=(e&M.right)?1:(e&M.left)?-1:0;
       if(e&M.up){if(sel.cfg===0)sel.row=0;else sel.cfg--;}
       if(e&M.down)sel.cfg=Math.min(items-1,sel.cfg+1);
       if(ch_)selOpt(sel.cfg,ch_);
@@ -1058,7 +1089,7 @@ function tickSelect(){
 }
 function startMatch(o){LR.st={};LR.shots=[];LR.note=null;
   const user=lucidUser();
-  const opts=Object.assign({players:settings.players,p1:settings.p1,p2:settings.p2,bots:settings.bots,level:settings.level,
+  const opts=Object.assign({players:settings.players,p1:settings.p1,p2:settings.p2,bots:settings.bots,level:settings.level,arena:ARENAS.includes(settings.arena)?settings.arena:'hall',
     seed:(Q.get('seed')?+Q.get('seed'):(Date.now()%2147483647))|0,names:[user?user.name:'P1','P2'],lucidId:user?user.id:null},o||{});
   opts.prev0=humanInputs(opts.players); // a key held from the menu does not fire on frame one
   lastOpts=opts;S=newMatch(opts);if(!opts.tutorial)tut=null;else tut={i:0,walk:0,lx:0,ok:0,hitF:-999,launchF:-999};screen='play';savedThisMatch=false;resT=0;fx.reset();
@@ -1125,10 +1156,11 @@ function simStep(ins){S.log.push(ins.slice());step(S,ins);if(S.opts.tutorial)tut
 /* v0.2.5 menu actions shared by keys and mouse */
 function titleAct(i){menuI=i;if(i===0)enterSelect();else if(i===1)toast={s:'CAMPAIGN COMES AFTER BRAWL IS PERFECT',t:120};else if(i===2)enterSelect('training');else{screen='settings';setI=0;}}
 function setAct(i,ok){setI=i;if(i===0)settings.shake=settings.shake===true?'soft':settings.shake==='soft'?false:true; /* v0.2.35 WILD (default) / SOFT / OFF */else if(i===1)settings.rumble=!settings.rumble;else if(i===2){settings.fps=!settings.fps;showFps=settings.fps;}
-  else if(i===3)settings.flash=settings.flash===false;else if(i===4)settings.dGhost=!RULES.ghosts;else if(i===5)settings.dBlue=!RULES.blue;else if(i===6)settings.dLock=((TUNE.brokeLock|0)+1)%3;else if(i===7)settings.dEase=!RULES.ease;else if(i===8)settings.dDuel=!RULES.duel;else if(i===9)settings.dRise=!RULES.rise;else if(i===10)settings.dLoss=!RULES.lossRep;else if(i===11&&ok)screen='controls';else if(i===12&&ok)screen='title';applyDrafts();save('ff.settings',settings);}
+  else if(i===3)settings.flash=settings.flash===false;else if(i===4)settings.dGhost=!RULES.ghosts;else if(i===5)settings.dBlue=!RULES.blue;else if(i===6)settings.dLock=((TUNE.brokeLock|0)+1)%3;else if(i===7)settings.dEase=!RULES.ease;else if(i===8)settings.dDuel=!RULES.duel;else if(i===9)settings.dSteal=!RULES.steal;else if(i===10)settings.dBreath=!RULES.breath;else if(i===11)settings.dLoss=!RULES.lossRep;else if(i===12&&ok)screen='controls';else if(i===13&&ok)screen='title';applyDrafts();save('ff.settings',settings);}
 function pauseAct(i){pauseI=i;if(i===0)screen='play';else if(i===1)startMatch(Object.assign({},lastOpts,{seed:(lastOpts.seed+1)|0}));else screen='title';}
 function selOpt(cfg,ch_){if(cfg===0){if(sel.p2on)p2Leave();else{const P=pads();if(P.length)p2Join(P.length-1);else toast={s:'PLUG IN A CONTROLLER FOR PLAYER 2',t:120};}}
   else if(cfg===1){settings.bots+=ch_;fixCounts();}
+  else if(cfg===3){const i=ARENAS.indexOf(settings.arena||'hall');settings.arena=ARENAS[(i+ch_+ARENAS.length*2)%ARENAS.length];}
   else{const L=['easy','normal','hard'];settings.level=L[(L.indexOf(settings.level)+ch_+3)%3];}
   save('ff.settings',settings);}
 function tick(){
@@ -1173,7 +1205,7 @@ const SFX={ac:null,master:null,buf:{},last:{},take:'C',muted:false,label:0,rr:0,
     this.ac.decodeAudioData(b).then(d=>{this.buf[id]=d;}).catch(()=>{delete this.buf[id];});}},
   setTake(T){this.take=T;this.muted=false;settings.sfx=T;save('ff.settings',settings);this.label=150;if(this.ac)this.load(T);},
   mute(){this.muted=!this.muted;settings.sfx=this.muted?'off':this.take;save('ff.settings',settings);this.label=150;},
-  play(k,g,x,rate){if(!this.ac||this.muted)return;const b=this.buf[this.take+k];if(!b||b==='…')return;
+  play(k,g,x,rate){if(!this.ac||this.muted||fx.silT>0)return;const b=this.buf[this.take+k];if(!b||b==='…')return;
     const now=this.ac.currentTime;if(this.last[k]&&now-this.last[k]<0.035)return;this.last[k]=now;
     const s=this.ac.createBufferSource();s.buffer=b;s.playbackRate.value=rate||1;
     const gn=this.ac.createGain();gn.gain.value=g==null?1:g;let node=gn;
@@ -1191,7 +1223,8 @@ addEventListener('pointerdown',()=>SFX.init());
 /* ---------- effects (render side only, never in the hash) ---------- */
 const cam={x:0,y:-150,w:2000,punch:0,punchT:0};
 
-const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,finP:null,finZ:false,heat:0.1,chaos:0,cutin:null,edge:0,xray:0,xrayV:-1,parts:[],shake:0,shakeT:0,shakeMax:1,red:0,cream:0,flood:null,white:{},slash:[],
+const BREATH={last:14,fz:8,floor:10};
+const fx={breathT:0,silT:0,xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,finP:null,finZ:false,heat:0.1,chaos:0,cutin:null,edge:0,xray:0,xrayV:-1,parts:[],shake:0,shakeT:0,shakeMax:1,red:0,cream:0,flood:null,white:{},slash:[],
   /* v0.1.8 comic impact layer (his pinned post, slides 7 and 8): % pops, starbursts, focus lines, speed lines, RGB split, inverts, impact frames. Render only, never stops play. */
   pops:[],stars:[],focus:[],after:[],ca:0,caDir:1,inv:0,impact:0,lastFlash:-999,rush:0,jolt:{},
   F(){return settings.flash!==false;},
@@ -1205,7 +1238,7 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
     if(p){p.val+=dm;p.l=p.m;p.bump=7;p.at=now;p.x+=(x-p.x)*0.5;p.y=Math.min(p.y,y);p.big=p.big||o.big;return;}
     const near=this.pops.filter(q=>q.l>8&&Math.abs(q.x-x)<160&&Math.abs(q.y-y)<70).length;y-=near*46;
     this.pops.push({s,v,x,y,val:dm,l:56,m:56,bump:7,at:now,big:!!o.big,fin:!!o.fin,tilt:(Math.random()-0.5)*0.25});},
-  reset(){this.ready={};this.pops=[];this.stars=[];this.focus=[];this.ca=0;this.inv=0;this.impact=0;this.rush=0;this.jolt={};this.hold={};this.heat=0.1;this.chaos=0;this.cutin=null;this.edge=0;this.xray=0;this.xrs={};this.xrO={};this.xrCD={};this.xrB=0;this.xrBP=null;this.slowT=0;this.finV=-1;this.finP=null;this.finZ=false;this.parts=[];this.shake=0;this.shakeT=0;this.red=0;this.cream=0;this.flood=null;this.white={};cam.punch=0;cam.punchT=0;},
+  reset(){this.breathT=0;this.silT=0;this.ready={};this.pops=[];this.stars=[];this.focus=[];this.ca=0;this.inv=0;this.impact=0;this.rush=0;this.jolt={};this.hold={};this.heat=0.1;this.chaos=0;this.cutin=null;this.edge=0;this.xray=0;this.xrs={};this.xrO={};this.xrCD={};this.xrB=0;this.xrBP=null;this.slowT=0;this.finV=-1;this.finP=null;this.finZ=false;this.parts=[];this.shake=0;this.shakeT=0;this.red=0;this.cream=0;this.flood=null;this.white={};cam.punch=0;cam.punchT=0;},
   H(){return 0.45+0.85*this.heat;},
   holdA(k){return Math.min(1,(this.hold[k]||0)/6);},
   kick(a,t){const hw=this._hw||1;a*=this.H()*(TUNE.boom?Math.max(1,hw):hw)*(settings.shake===false?0:settings.shake==='soft'?0.45:1);t=Math.round(t*(hw>1?1+(hw-1)*0.6:hw));if(a>=this.shake||this.shakeT<=0){this.shake=a;this.shakeT=t;this.shakeMax=t;}},
@@ -1214,7 +1247,9 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
     this.parts.push({k:i%3===0?'ink':'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:22+Math.random()*16,m:38,s:4+Math.random()*7,c:i%3===0?INK:(i%3===1?col:CREAM)});}},
   ring(x,y,col,r){this.parts.push({k:'ring',x,y,vx:0,vy:0,l:16,m:16,s:r||30,c:col});},
   dust(x,y,n,w){w=Math.max(1,w||1);const sp=Math.sqrt(w);for(let i=0;i<n;i++)this.parts.push({k:'dust',x:x+(Math.random()-0.5)*30*sp,y:y-4,vx:(Math.random()-0.5)*3*sp,vy:-Math.random()*1.5*sp,l:18,m:18,s:(6+Math.random()*6)*sp,c:'#8a8a90'});},
-  events(E){for(const e of E){this._hw=(TUNE.hitW&&e.t==='hit'&&e.m!=='light'&&!e.launch)?Math.max(1,HITW[e.k]||1):1;const col=e.s!=null?COLS[e.s]:CREAM;
+  events(E){/* DRAFT v0.2.45 the breath (essence 4): the room holds still for a beat when a big moment lands (the last hit, a frenzy, a floor or the street giving way), then lets go; sound stays quiet for two seconds after the last hit. Render and sound only: the fight itself is untouched. RULES.breath, Settings row 10 */
+    if(RULES.breath)for(const e of E){const b=e.t==='finisher'?BREATH.last:e.t==='pop'?BREATH.fz:(e.t==='flooropen'||e.t==='gapopen')?BREATH.floor:0;if(b>this.breathT)this.breathT=b;if(e.t==='game')this.silT=120;}
+    for(const e of E){this._hw=(TUNE.hitW&&e.t==='hit'&&e.m!=='light'&&!e.launch)?Math.max(1,HITW[e.k]||1):1;const col=e.s!=null?COLS[e.s]:CREAM;
     switch(e.t){
       case 'hit':{/* v0.2.29 the explosiveness comes back: 0.2.13's rules made launches rare, so the big moments now also come from what the hit MEANS (a heavy or special on a broken fighter, in frenzy, or ending a 4-hit string). Switch TUNE.boom */
         const big=e.launch||(TUNE.boom&&e.m!=='light'&&(e.broken||e.fz||(e.c|0)>=3||(S&&S.F[e.v]&&S.F[e.v].hp<55)));/* 0.2.36: a heavy on a hurt fighter is big too, where 0.2.11's damage-scaled knockback would have launched them */if(TUNE.hold&&(big||e.m!=='light')){const L=big?16:8;this.hold[e.s]=Math.max(this.hold[e.s]||0,L);this.hold[e.v]=Math.max(this.hold[e.v]||0,L);}if(FT[e.k]){const nc=FT[e.k].col;this.ring(e.x,e.y,nc,big?70:34);if(S&&S.F[e.s]&&S.F[e.s].fz>0)this.split(4);}this.chaos+=big?6:e.m==='light'?1:2;
@@ -1367,9 +1402,13 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'drag':fx.beam(e.x,e.y,e.x+d*320,e.y+60,FT.anch.col,{w:14,ribbon:true,l:20});fx.kick(8,18);break;
     case 'magnet':fx.ring(e.x,e.y,FT.grap.col,e.home===2?36:60);if(e.home!==2)fx.prism(e.x,e.y,90,{n:10,l:18});fx.kick(5,12);break;
     case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
+    case 'steal':{const o=S&&S.F[e.v],t=S&&S.F[e.s];if(o&&t)fx.beam(o.x,o.y-60,t.x,t.y-60,pcol(t),{w:8,ribbon:true,l:14});fx.ring(e.x,e.y,CREAM,34);break;}
+    case 'lurch':fx.kick(6,16);for(let i=0;i<5;i++)fx.dust(-600+i*300,e.y,2,1);break;
+    case 'gapwarn':fx.kick(5,14);fx.banner={s:'THE STREET IS SPLITTING',c:'#9be8ff',t:110,m:110};break;
+    case 'gapopen':for(const sd of[-1,1]){fx.prism(sd*e.to,-10,100,{n:12,l:20});for(let i=0;i<4;i++)fx.dust(sd*(e.from+(e.to-e.from)*i/3),0,3,2);}fx.kick(10,22);fx.flash(2,0);fx.banner={s:'THE SPLIT WIDENS',c:'#9be8ff',t:110,m:110};break;
     case 'floorcrack':for(let i=0;i<5;i++)fx.dust(-600+i*300,e.y,2,1);fx.kick(3,8);break;
     case 'floorwarn':fx.kick(5,14);fx.banner={s:'THE FLOOR IS GIVING WAY',c:'#9be8ff',t:110,m:110};break;
-    case 'flooropen':for(let i=0;i<7;i++){const x=-900+i*300;fx.prism(x,e.y,90,{n:10,l:20});fx.dust(x,e.y,3,2);}fx.kick(10,22);fx.flash(2,0);fx.banner={s:'THE FLOOR OPENS',c:'#9be8ff',t:110,m:110};break;
+    case 'flooropen':for(let i=0;i<7;i++){const x=-900+i*300;fx.prism(x,e.y,90,{n:10,l:20});fx.dust(x,e.y,3,2);}fx.kick(10,22);fx.flash(2,0);fx.banner={s:e.sink?'THE PIT TAKES A FLOOR':'THE FLOOR OPENS',c:'#9be8ff',t:110,m:110};break;
     case 'floorbuild':for(let i=0;i<5;i++)fx.ring(-560+i*280,e.y-6,'#9be8ff',40);break;
     case 'pitfeed':fx.prism(0,e.y,120,{n:12,l:24});break;
     case 'crackwarn':fx.kick(4,12);fx.banner={s:e.w<=200?'THE LAST EDGES CRACK':'THE EDGES ARE CRACKING',c:'#9be8ff',t:110,m:110};break;
@@ -1418,7 +1457,7 @@ function camUpdate(){
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,n=0;
   for(const f of S.F){if(f.out||f.respawn)continue;n++;x0=Math.min(x0,f.x);x1=Math.max(x1,f.x);y0=Math.min(y0,f.y-100);y1=Math.max(y1,f.y);}
   let tx=0,ty=-150,tw=2000;
-  if(n){tx=clamp((x0+x1)/2,-700,700);ty=S.tw?clamp((y0+y1)/2,twTop(S)-200,twLow(S)-40):clamp((y0+y1)/2,-450,60);
+  if(n){tx=clamp((x0+x1)/2,-700,700);ty=S.tw?clamp((y0+y1)/2,twTop(S)-200,twLiveLow(S)-40):clamp((y0+y1)/2,-450,60);
     const asp=ch/cw;tw=clamp(Math.max(x1-x0+700,(y1-y0+520)/asp),1100,2000);}
   let lr=0.1;if(fx.slowT>0&&fx.finZ&&fx.finP){tx=fx.finP[0];ty=fx.finP[1]-40;tw=680;lr=0.2;}
   cam.x+=(tx-cam.x)*lr;cam.y+=(ty-cam.y)*lr;cam.w+=(tw-cam.w)*(lr*0.8);
@@ -1549,16 +1588,24 @@ const AR=(()=>{
     plats(){const gc=A.gcNow||[110,190,255];PLATS.forEach((p,i)=>{const P=p.t?A.platT:A.plat,tw=P.c.width*PX;if(p.x1-p.x0>tw+4){for(let x=p.x0;x<p.x1-2;x+=tw-2)ctx.drawImage(P.c,Math.min(x,p.x1-tw),p.y-P.top*PX,tw,P.c.height*PX);}else ctx.drawImage(P.c,p.x0,p.y-P.top*PX,tw,P.c.height*PX);
       ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+gc+',0.18)';ctx.fillRect(p.x0+12,p.y+28,p.x1-p.x0-24,3);ctx.globalCompositeOperation='source-over';});},
     /* v0.2.41 the rising abyss: the psychic glow itself, a wavering bright surface over deep violet; the band it will take next glows 5 s ahead */
+    /* v0.2.44 rough stand-in until the painted arenas land: the split, its crumbling lips and the light far down in it */
+    split(S){const P=S.sp,t=S.tick,gc=A.gcNow||[110,190,255],gR=S.gapR,k=P.c/TW_OPEN,warn=P.st===1,bl=warn?((t>>2)&1?1:0.45):1;
+      if(gR>0){const g=ctx.createLinearGradient(0,0,0,900);g.addColorStop(0,'rgba(2,3,8,0.92)');g.addColorStop(0.7,'rgba(40,16,110,0.9)');g.addColorStop(1,'rgba('+gc+',0.9)');ctx.fillStyle=g;ctx.fillRect(-gR,-2,2*gR,1200);}
+      if(k<=0)return;ctx.save();ctx.globalCompositeOperation='lighter';for(const sd of[-1,1]){const x=sd*gR;
+        if(P.c>=TW_CRACK){ctx.globalAlpha=(0.12+0.3*k)*bl;ctx.fillStyle='rgb('+gc+')';ctx.fillRect(sd>0?x:x-GAP_STEP,-10,GAP_STEP,28);}
+        ctx.strokeStyle='#bff4ff';ctx.lineWidth=2+3*k;ctx.globalAlpha=(0.35+0.6*k)*bl;ctx.beginPath();for(let i=0;i<Math.ceil(6*k);i++){const xx=x+sd*(8+((i*53)%70));ctx.moveTo(xx,-3);for(let j=1;j<=4;j++)ctx.lineTo(xx+((j%2)?7:-6)*(1+k),-3+j*6*(0.6+k));}ctx.stroke();
+        if(warn){ctx.globalAlpha=0.7*bl;ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.setLineDash([12,8]);ctx.lineDashOffset=-t*2;ctx.beginPath();ctx.moveTo(x+sd*GAP_STEP,-8);ctx.lineTo(x+sd*GAP_STEP,MAIN.depth);ctx.stroke();ctx.setLineDash([]);}}
+      ctx.restore();},
     tower(S){const T=S.tw,gc=A.gcNow||[110,190,255],t=S.tick,ys=T.fl.map(f=>f.y),top=Math.min(...ys),low=Math.max(...ys),gone=floorGone(S),lo=T.fl.reduce((a,b)=>a.y>b.y?a:b),kl=lo.c/TW_OPEN;
       ctx.fillStyle='#0a0d18';for(const x of[-TW_W+24,TW_W-56])ctx.fillRect(x,top,32,low-top+(gone?TW_PIT:160)); // the building's columns
       ctx.save();ctx.globalCompositeOperation='lighter';
       if(kl>0){ctx.strokeStyle='#bff4ff';ctx.lineWidth=2+2*kl;ctx.globalAlpha=0.25+0.6*kl;ctx.beginPath();for(const x of[-TW_W+40,TW_W-40]){const y0=low+(gone?TW_PIT:160);let yy=y0;ctx.moveTo(x,yy);const end=y0-(y0-low)*Math.min(1,kl*1.6);while(yy>end){yy-=18;ctx.lineTo(x+((yy/18|0)%2?8:-8),yy);}}ctx.stroke();} // the cracks climb the columns toward the lowest floor
-      for(const fl of T.fl){const w=fl.main?800:TW_W,k=fl.c/TW_OPEN;if(k<=0)continue;const warn=fl.st===1,bl=warn?((t>>2)&1?1:0.45):1;
+      for(const fl of T.fl){const w=fl.main?800:TW_W,k=fl.c/TW_OPEN;if((k<=0&&fl.st!==1)||fl.st===2)continue;const warn=fl.st===1,bl=warn?((t>>2)&1?1:0.45):1;
         if(fl.c>=TW_CRACK){ctx.globalAlpha=(0.12+0.25*k)*bl;ctx.fillStyle='rgb('+gc+')';ctx.fillRect(-w,fl.y-10,2*w,28);}
         ctx.strokeStyle='#bff4ff';ctx.lineWidth=2+3*k;ctx.globalAlpha=(0.35+0.6*k)*bl;ctx.beginPath();const n=Math.ceil(14*k);
         for(let i=0;i<n;i++){const x=-w+40+((i*397+fl.id*131)%1000)/1000*(2*w-80);ctx.moveTo(x,fl.y-3);for(let j=1;j<=4;j++)ctx.lineTo(x+((j%2)?9:-7)*(1+k),fl.y-3+j*5*(0.6+k));}ctx.stroke();
         if(warn){ctx.globalAlpha=0.7*bl;ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.setLineDash([16,10]);ctx.lineDashOffset=-t*2;ctx.beginPath();ctx.moveTo(-w,fl.y-8);ctx.lineTo(w,fl.y-8);ctx.stroke();ctx.setLineDash([]);}}
-      ctx.restore();if(gone)this.pit(abOf(S),t,null,0);},
+      ctx.restore();if(gone||S.sink>0)this.pit(abOf(S),t,null,0);},
     pit(ay,tick,wy,k){const gc=A.gcNow||[110,190,255],X0=-BLAST_X-500,X1=BLAST_X+500;
       if(wy!=null){const bl=(tick>>(k>0.7?1:2))&1?1:0.6,bot=Math.min(ay,BLAST_DOWN);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=(0.1+0.25*k)*bl;ctx.fillStyle='#6a3cff';ctx.fillRect(X0,wy,X1-X0,Math.max(0,bot-wy));
         ctx.globalAlpha=(0.5+0.5*k)*bl;ctx.strokeStyle='#9be8ff';ctx.lineWidth=3+k*4;ctx.setLineDash([18,12]);ctx.lineDashOffset=-tick*2;ctx.beginPath();ctx.moveTo(X0,wy);ctx.lineTo(X1,wy);ctx.stroke();ctx.setLineDash([]);ctx.restore();}
@@ -1584,7 +1631,8 @@ function drawWorld(sil){
     worldXf();AR.back(fx.heat,fx.rt||0);
     AR.rainBack(fx.rt||0);worldXf();
     if(fx.heat>0.15){screenXf();ctx.fillStyle='rgba(120,10,24,'+(0.2*Math.max(0,fx.heat-0.15))+')';ctx.fillRect(0,0,cw,ch);worldXf();}
-    if(!floorGone(S))AR.floor();
+    if(!floorGone(S)){if(S&&S.sp&&S.gapR>0){ctx.save();ctx.beginPath();ctx.rect(-3000,-3000,6000,2970);for(const [a,b] of mainSpans(S))ctx.rect(a,-30,b-a,3000);ctx.clip('evenodd');AR.floor();ctx.restore();}else AR.floor();}
+    if(S&&S.sp)AR.split(S);
     if(fzF.length&&!floorGone(S)){const f=fzF[(S.tick>>3)%fzF.length],top=COLS[f.slot];
       ctx.globalAlpha=0.22+0.1*Math.sin(S.tick*0.5);ctx.fillStyle=top;
       for(let i=0;i<20;i++){const x=MAIN.x0+i*80,hh=30+((S.tick*7+i*53)%50);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+40,-hh);ctx.lineTo(x+80,0);ctx.fill();}
@@ -2078,10 +2126,10 @@ function drawSelect(){
       else T('CHOOSING…',x+pw/2,py+ph*0.55,Math.min(16*u,pw/11),'#777','center');}
     if(sl.cpu)T(settings.level.toUpperCase(),x+pw-12,py+30,Math.min(12*u,pw/14),'#888','right',false);});
   // extras along the bottom right
-  const cx=cw*0.68,cy=py,cwd=cw*0.29,items=[['P2',sel.p2on?'ON':'OFF'],['BOTS',String(settings.bots)],['BOT LEVEL',settings.level.toUpperCase()],['LIVES',String(LIVES)],['TIME',(MATCH_F/3600|0)+':'+String((MATCH_F/60|0)%60).padStart(2,'0')]],rh=Math.min(40*u,ph/5.4);
+  const cx=cw*0.68,cy=py,cwd=cw*0.29,items=[['P2',sel.p2on?'ON':'OFF'],['BOTS',String(settings.bots)],['BOT LEVEL',settings.level.toUpperCase()],['ARENA',ARENA_N[settings.arena||'hall']||'THE HALL'],['LIVES',String(LIVES)],['TIME',(MATCH_F/3600|0)+':'+String((MATCH_F/60|0)%60).padStart(2,'0')]],rh=Math.min(40*u,ph/5.4);
   ctx.fillStyle='#16161a';ctx.fillRect(cx,cy,cwd,ph);
-  items.forEach(([l,v],i)=>{const y=cy+rh*(i+0.95),on=sel.row===1&&sel.cfg===i,lock=i>2;
-    if(i<3)hitRect(cx,y-rh*0.7,cwd,rh*0.92,()=>{sel.row=1;sel.cfg=i;},()=>{sel.row=1;sel.cfg=i;selOpt(i,1);});
+  items.forEach(([l,v],i)=>{const y=cy+rh*(i+0.95),on=sel.row===1&&sel.cfg===i,lock=i>3;
+    if(i<4)hitRect(cx,y-rh*0.7,cwd,rh*0.92,()=>{sel.row=1;sel.cfg=i;},()=>{sel.row=1;sel.cfg=i;selOpt(i,1);});
     if(on){ctx.fillStyle=RED;ctx.fillRect(cx,y-rh*0.7,cwd,rh*0.92);}
     T(l,cx+14,y,Math.min(17*u,rh*0.48),lock?'#555':(on?INK:CREAM),'left');T((on?'◂ ':'')+v+(on?' ▸':''),cx+cwd-14,y,Math.min(16*u,rh*0.45),lock?'#555':(on?INK:'#aaa'),'right',false);});
   T(sel.row===1?'↑ ↓ choose · ← → change · ↑ at the top goes back up':'← → or mouse choose · Space or click pick · Ctrl or E undo · ↓ for bots and options · player 2: Start on a controller',cw*0.03,py-14,Math.min(13*u,cw/95),'#77777e','left',false);
@@ -2093,7 +2141,7 @@ function drawSelect(){
 function drawSettings(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);ctx.fillStyle=RED;ctx.fillRect(0,0,cw,8);const u=UIS();
   T('SETTINGS',cw*0.06,ch*0.16,Math.min(80*u,cw/12),CREAM,'left');
-  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['DRAFT · THE CRACKS CLIMB · A TOWER OF FLOORS',RULES.rise?'ON':'OFF'],['DRAFT · RESULTS SHOW HOW YOU LOST',RULES.lossRep?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
+  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['DRAFT · A LAST-MOMENT BLOCK STEALS FRENZY',RULES.steal?'ON':'OFF'],['DRAFT · A HELD BREATH ON THE BIG MOMENTS',RULES.breath?'ON':'OFF'],['DRAFT · RESULTS SHOW HOW YOU LOST',RULES.lossRep?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
   it.forEach(([l,v],i)=>{const y=ch*0.32+i*rh,on=i===setI;hitRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84,()=>{setI=i;},()=>setAct(i,true));if(on){ctx.fillStyle=RED;ctx.fillRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84);}
     T(l,cw*0.06,y,Math.min(30*u,rh*0.5),on?INK:CREAM,'left');if(v)T(v,cw*0.06+Math.min(860*u,cw*0.84),y,Math.min(22*u,rh*0.4),on?INK:'#aaa','right',false);});
   T('↑ ↓ or mouse choose · ← → Space or click change · Esc back',cw*0.06,ch-24,Math.min(13*u,cw/90),'#77777e','left',false);
@@ -2241,10 +2289,10 @@ function render(){lrShot();HIT=[];if(screen==='play')cv.style.cursor='default';
   if(showFps){screenXf();T(fps+' fps',cw-12,22,13,'#8a8a90','right',false);}
 }
 let acc=0,last=performance.now();const DT=1000/60;
-function timeScale(){if(fx.slowT<=0)return 1;const k=fx.slowT/fx.slowM;return k>0.3?0.26:0.26+(1-k/0.3)*0.74;}
+function timeScale(){if(fx.breathT>0)return 0;if(fx.slowT<=0)return 1;const k=fx.slowT/fx.slowM;return k>0.3?0.26:0.26+(1-k/0.3)*0.74;}
 /* v0.2.39 smooth on fast screens: the fight steps 60 times a second, but a 120 or 144 Hz screen draws more often. Fighters are drawn between their last two positions (render only: real positions are put back straight after drawing), so motion glides instead of stuttering. Switch TUNE.lerp */
 const RP={};
-function frame(now){acc+=Math.min(250,now-last)*timeScale();if(fx.slowT>0)fx.slowT--;last=now;let n=0;const live=TUNE.lerp&&S&&screen==='play';
+function frame(now){acc+=Math.min(250,now-last)*timeScale();if(fx.silT>0)fx.silT--;if(fx.breathT>0)fx.breathT--;else if(fx.slowT>0)fx.slowT--;last=now;let n=0;const live=TUNE.lerp&&S&&screen==='play';
   while(acc>=DT&&n<8){if(live)for(const f of S.F)RP[f.slot]=[f.x,f.y,S];tick();acc-=DT;n++;}if(n>=8)acc=0;
   const al=acc/DT,keep=[];if(live&&S&&screen==='play'&&al>0&&al<1)for(const f of S.F){const p=RP[f.slot];if(!p||p[2]!==S)continue;const dx=f.x-p[0],dy=f.y-p[1];if(dx*dx+dy*dy>200*200)continue;keep.push([f,f.x,f.y]);f.x=p[0]+dx*al;f.y=p[1]+dy*al;}
   if(FF.dbg.rec&&S&&S.F[0])FF.dbg.rec.push([performance.now(),S.F[0].x]);

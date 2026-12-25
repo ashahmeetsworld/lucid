@@ -1265,6 +1265,13 @@
           "size": 1223421,
           "sha256": "9f86113950e3405c70be03ae87bc660c8b82373c0343162d6a54cb194aef9c80",
           "notes": "Arena select: the hall + drafts it breaks, it sinks, it splits"
+        },
+        {
+          "version": "0.2.45",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.45/index.html",
+          "size": 1224916,
+          "sha256": "dc1fdc4a2261675ebb1e393360c84d9aacd2e37199c97802b6fff34d67e7c473",
+          "notes": "Drafts off by default: last-moment block steals frenzy; held breath on the big moments"
         }
       ]
     }
