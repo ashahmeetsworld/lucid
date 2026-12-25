@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.15';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.16';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -231,14 +231,14 @@ const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
-const TUNE={recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
+const TUNE={pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
 const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0}; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
 const FT={
   rush:{n:'RUSHDOWN',b:'HUNTERS',col:'#b6ff3a',w:38,h:96,wt:1.05,walk:8.6,jumps:3,grav:1,sp:{n:'r_tornado',s:'r_rush',u:'r_knee',d:'r_slide'},end:'r_launch',shake:'rail',fzn:'OVERCLOCK',shn:'RAIL RUN'},
-  grap:{n:'GRAPPLER',b:'HUNTERS',col:'#ff2a4a',w:56,h:104,wt:0.74,walk:6,jumps:3,grav:1.05,sp:{n:'g_cgrab',s:'g_rgrab',u:'g_leap',d:'g_slam'},end:'g_hhay',shake:'beam',fzn:'IRON HOLD',shn:'BEAM DROP'},
+  grap:{n:'GRAPPLER',b:'HUNTERS',col:'#ff2a4a',w:56,h:104,wt:0.66,walk:6.4,jumps:3,grav:1.05,sp:{n:'g_cgrab',s:'g_rgrab',u:'g_leap',d:'g_slam'},end:'g_hhay',shake:'beam',fzn:'IRON HOLD',shn:'BEAM DROP'},
   ass:{n:'ASSASSIN',b:'HUNTERS',col:'#3ae8ff',w:36,h:94,wt:1.25,walk:8,jumps:2,grav:1,sp:{n:'a_blink',s:'a_blade',u:'a_vanish',d:'a_smoke'},end:'a_fin',shake:'dark',fzn:'GHOST',shn:'LIGHTS OUT'},
   anch:{n:'ANCHOR',b:'HOLDERS',col:'#2affc0',w:50,h:102,wt:0.8,walk:6.4,jumps:3,grav:1.05,sp:{n:'n_anchor',s:'n_reel',u:'n_swing',d:'n_plant'},end:'n_sweep',shake:'tide',fzn:'UNDERTOW',shn:'RIPTIDE'},
   boun:{n:'BOUNCER',b:'HOLDERS',col:'#ffc02a',w:48,h:108,wt:0.85,walk:6.2,jumps:3,grav:1,sp:{n:'b_whip',s:'b_barge',u:'b_swing',d:'dspecB'},end:'b_out',shake:'close',fzn:'LAST CALL',shn:'CLOSING TIME'},
@@ -288,6 +288,7 @@ function newMatch(o){
 function step(S,ins){
   S.tick++;
   for(const f of S.F){
+    if(f.st==='atk')f.lastAtkE=S.tick;
     let inp=f.out?0:(f.isBot?botThink(S,f):(ins[f.slot]|0));
     if(f.curse>0&&TUNE.flip&&(f.ground||TUNE.flipAir))inp=(inp&~(B.L|B.R))|((inp&B.L)?B.R:0)|((inp&B.R)?B.L:0); // the Hexer's curse: left is right for a few seconds
     const pr=inp&~f.prev; f.prev=inp; f.inp=inp;
@@ -342,7 +343,7 @@ function upd(S,f){
         const bt=(f.q&B.LIGHT)?'L':(f.q&B.HEAVY)?'H':'S';f.q&=~(B.LIGHT|B.HEAVY|B.SPECIAL);const mv=pick(f,bt,dir,true);if(mv){startAtk(S,f,mv);break;}}
       if(--f.js<=0){f.vy=-JUMPV*(f.kind==='rock'?0.92:1);f.ground=false;f.jumps=1;f.st='idle';ev(S,'jump',{s:f.slot,x:f.x,y:f.y});} break;
     case 'atk': atk(S,f); break;
-    case 'stun': if(--f.stun<=0) f.st='idle'; break;
+    case 'stun': if(--f.stun<=0){f.st='idle';if(TUNE.bufBlock&&f.ground&&(f.inp&B.BLOCK)&&!(f.inp&(B.L|B.R|B.DOWN|B.LIGHT))){f.blocking=true;f.blockF=2;}} break; /* v0.2.16 hold Shift while you're being hit and you block the instant you're free */
     case 'crack': if(--f.crack<=0) f.st='idle'; break;
     case 'roll': f.dF++;f.vx=f.dDir*9;if(f.dF>=ROLL_F){f.st='idle';f.vx=0;f.dodgeCD=DODGE_CD;} break;
     case 'spot': f.dF++;f.vx=0;if(f.dF>=SPOT_F){f.st='idle';f.dodgeCD=DODGE_CD;} break;
@@ -353,7 +354,7 @@ function upd(S,f){
   physics(S,f,dir);
   if(f.broken&&!f.sdBroken&&f.st!=='stun'&&f.ground){if(++f.brokenT>=BROKEN_GRACE){f.broken=false;f.hp=BROKEN_BACK;ev(S,'recover',{s:f.slot,x:f.x,y:f.y});}}
 }
-function startAtk(S,f,n){const m=MOVES[n];f.st='atk';f.mv=n;f.mf=0;f.hitIds=0;f.chain=(m.cls==='light'&&(!m.air||m.ck))?1:0;
+function startAtk(S,f,n){const m=MOVES[n];f.st='atk';f.lastAtkF=S.tick;f.atkW=((f.atkW||0)*Math.pow(0.985,S.tick-(f.atkWF||S.tick)))+1;f.atkWF=S.tick;f.mv=n;f.mf=0;f.hitIds=0;f.chain=(m.cls==='light'&&(!m.air||m.ck))?1:0;
   f.conn=0;if(m.rush&&!f.ground)f.sideUsed=true;ev(S,'swing',{s:f.slot,m:m.cls,mv:n});}
 /* v0.2.4 combo routes: what Space or E does next depends on the hit you are in, the direction you hold and your timing (a pause = late) */
 const ROUTES={
@@ -461,7 +462,7 @@ function atk(S,f){
     }
   }
   if(f.kind==='rush'&&f.mf>=m.su+m.ac&&(m.cls==='light'||f.fz>0)&&S.tick%3===0)f.mf++;
-  if(f.mf>=m.su+m.ac+m.re){f.st='idle';f.mv=null;f.chain=0;}
+  if(f.mf>=m.su+m.ac+m.re+((m.cls==='light'&&(m.lunge||m.rush)&&!m.air&&!f.conn)?TUNE.lungeRe:0)){f.st='idle';f.mv=null;f.chain=0;} // v0.2.16 a whiffed lunge or rush leaves you open
 }
 /* ---------- v0.2.0 the nine: special mechanics (all inside the step, seeded, no fx) ---------- */
 // the Assassin's thread: her thrown blade stays tied to her; Q again zips her to it (or to whoever it hit) for a free strike
@@ -635,7 +636,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){
     t.st='stun';t.stun=999;t.finT=40;t.vx=dir*55;t.vy=-14;t.mark=null; // blasted off; the fight never stops
     ev(S,'finisher',{s:a.slot,v:t.slot,x:t.x,y:hy});return;
   }
-  if(m.cls!=='grab'&&!m.unbl&&t.blocking&&t.blockF>=2&&t.face===(m.pull?dir:-dir)){
+  if(m.cls!=='grab'&&!m.unbl&&!(TUNE.pullUnbl&&m.pull&&a.kind==='anch'&&(m.cls!=='light'||m.ck==='lunge'))&&t.blocking&&t.blockF>=2&&t.face===(m.pull?dir:-dir)){
     const chip=dmg*(1-BLOCK_CUT);t.hp=t.hp>1?Math.max(1,t.hp-chip):t.hp;t.vx=dir*kb*0.4;
     t.hs=Math.max(2,m.hs-2);if(!proj){a.hs=t.hs+(TUNE.recoil&&(m.cls==='light'||m.cls==='heavy')?TUNE.recoil:0);a.chain=6;}t.blkT=S.tick;ev(S,'block',{s:a.slot,v:t.slot,x:hx,y:hy,d:dir});return; // v0.2.15 a blocked hit recoils: the string stops and the blocker moves first (mashing into a block loses)
   }
@@ -648,7 +649,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   let stuff=false;if(TUNE.stuff&&!proj&&FT[a.kind]&&FT[a.kind].b==='HOLDERS'&&a.ground&&Math.sign(t.vx)===Math.sign(a.x-t.x)&&Math.abs(t.vx)>3&&t.st!=='stun'){dmg*=1+TUNE.stuff;stuff=true;ev(S,'stuff',{s:a.slot,x:hx,y:t.y-DIM[t.kind].h*0.6,d:dir});} // Echo's copy hits at half strength
   if(a.kind==='boun')kx*=1.25;
   // v0.2.10 combo decay: a string keeps its bite for a few hits, then damage and hit-stun fade, and hit 13 breaks you out
-  {const cont=t.st==='stun'&&S.tick-(t.cmbF||-999)<=45;t.cmb=cont?(t.cmb||0)+1:1;t.cmbS=cont?(t.cmbS||0)+(m.multi?0.34:1):1;t.cmbF=S.tick;if(t.cmbS>3&&!m.sp)dmg*=Math.max(0.45,1-0.06*(t.cmbS-3));} // stun fades per hit; damage fades per move (a multi-hit counts a third a hit)
+  {const gap=S.tick-(t.cmbF||-999),cont=(t.st==='stun'&&gap<=45)||gap<=TUNE.cmbGap; /* v0.2.16 a hit within cmbGap frames of the last one still counts as the same string, so a 1-frame gap no longer resets decay and the breakout */t.cmb=cont?(t.cmb||0)+1:1;t.cmbS=cont?(t.cmbS||0)+(m.multi?0.34:1):1;t.cmbF=S.tick;if(t.cmbS>3&&!m.sp)dmg*=Math.max(0.45,1-0.06*(t.cmbS-3));} // stun fades per hit; damage fades per move (a multi-hit counts a third a hit)
   if(!RULES.legacy)dmg*=RULES.dmg;a.conn=1;const lost=100-t.hp,wasBroken=t.broken;let launch=false;
   t.hp-=dmg;
   if(!t.broken&&t.hp<=0){t.hp=0;t.broken=true;t.brokenT=0;launch=true;}
@@ -659,10 +660,10 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   if(a.kind==='boun'&&!t.ground&&!t.broken&&m.cls!=='grab'&&Math.abs(t.x)>MAIN.x1-30&&t.y>-140){dir=Math.sign(t.x);kx=0.55;ky=-0.55;ev(S,'edge',{s:a.slot,x:t.x,y:t.y-50,d:dir});} // waits at the edge so you never get back in
   t.vx=dir*k*kx;t.vy=(m.jab&&!t.broken)?-k*0.25:ky>=0?-(k*ky+2):-k*ky;
   if(m.jab&&!proj&&!t.broken&&a.ground)a.vx=dir*k; // step in with the push so the light chain stays together
-  t.st='stun';t.stun=t.broken?40:m.stun+(stuff?8:0);if(!t.broken&&t.cmb>4)t.stun=Math.max(3,Math.round(t.stun*Math.max(0.3,1-0.07*(t.cmb-4))));t.mv=null;t.dF=0;t.blocking=false;t.blockF=0;t.chain=0;t.brokenT=0;
+  t.st='stun';t.stun=(t.broken&&((TUNE.brokeLock&&(TUNE.brokeLock===3?a.kind==='echo':(m.cls!=='light'||a.kind==='echo'||TUNE.brokeLock>1)))||launch))?40:m.stun+(stuff?8:0)+(t.broken?6:0);if((!t.broken||!TUNE.brokeLock)&&t.stun<40&&t.cmb>TUNE.decayFrom)t.stun=Math.max(3,Math.round(t.stun*Math.max(0.3,1-TUNE.decay*(t.cmb-TUNE.decayFrom))));t.mv=null;t.dF=0;t.blocking=false;t.blockF=0;t.chain=0;t.brokenT=0;
   const hs=launch?8:m.hs;t.hs=hs;if(!proj)a.hs=Math.max(a.hs,hs); // impact stop on the two fighters only; everyone else keeps going
   t.lastHit=a.slot;t.lastHitF=S.tick;t.lastHitMv=mv;
-  if(t.cmb>=COMBO_BREAK&&!t.broken){t.stun=2;t.shield=Math.max(t.shield,18);t.vx=dir*Math.max(Math.abs(t.vx),9);t.vy=Math.min(t.vy,-5);t.cmb=0;t.cmbS=0;ev(S,'breakout',{s:t.slot,x:t.x,y:hy});}
+  if(t.cmb>=(t.broken?TUNE.brokeOut:COMBO_BREAK)&&(!t.broken||TUNE.brokeOut)){ /* v0.2.16 broken fighters can break out of a long string too (brokeLock:1 = old 40-frame lock) */ t.stun=2;t.shield=Math.max(t.shield,18);t.vx=dir*Math.max(Math.abs(t.vx),9);t.vy=Math.min(t.vy,-5);t.cmb=0;t.cmbS=0;ev(S,'breakout',{s:t.slot,x:t.x,y:hy});}
   if(a.fz===0&&a!==t)a.frenzy=Math.min(100,a.frenzy+(RULES.legacy?3:RULES.fzGive));
   t.hitBy=t.hitBy.filter(h=>S.tick-h.f<180&&h.s!==a.slot);t.hitBy.push({s:a.slot,f:S.tick});
   const n=t.hitBy.length,gm=n>=3?3:n===2?2:1;
@@ -705,9 +706,14 @@ function bell(S){
 /* ---------- bots (inside the step, seeded) ---------- */
 const BREACH={};function reachOf(k){if(BREACH[k]!=null)return BREACH[k];const ro=ROUTES[k],w=DIM[k]?DIM[k].w/2:20;let r=70;if(ro&&ro.open){r=Math.max(MOVES[ro.open.n].reach,MOVES[ro.open.f].reach*0.8)-8;}return BREACH[k]=Math.max(70,r)+w;}
 const BPERS={grap:{h:0.4,s:0.25,f:0.1},anch:{h:0.25,s:0.15,f:0.3},ward:{h:0.3,s:0.2,f:0.15},boun:{h:0.2,s:0.15,f:0.3},echo:{h:0.2,s:0.03,f:0.2}}; // v0.2.14 bots play each Holder/heavy the way the kit wants
+// v0.2.16 a bot blocks by holding Shift alone once it faces you (Shift + a fresh direction is a roll, which bots were doing by accident)
+function blkTo(f,dx){const d=dx>0?1:-1;return f.face===d?B.BLOCK:(d>0?B.R:B.L);}
 function botThink(S,f){
   if(f.level==='idle'||f.respawn>0)return 0;
   const P=BOT[f.level]||BOT.normal,b=f.bot;
+  // v0.2.16 Hard bots see a swing coming: a rival starting an attack in reach interrupts whatever they were about to do (after their reaction time)
+  if(b.t>0&&TUNE.see&&P.block>=0.5&&f.st==='idle'&&f.ground&&!(b.hold&B.BLOCK)){for(const t of S.F){if(t===f||t.out||t.respawn||t.st!=='atk'||t.mf!==P.react)continue;const m=MOVES[t.mv];if(!m||!m.reach||m.sp)continue;if(Math.abs(t.x-f.x)<reachOf(t.kind)+40&&Math.abs(t.y-f.y)<100&&rnd(S)<P.block){b.hold=blkTo(f,t.x-f.x);b.t=8;return b.hold;}}}
+  if(TUNE.bufBot&&f.st==='stun'&&f.ground&&P.block>=0.5){let near=0;for(const t of S.F)if(t!==f&&!t.out&&!t.respawn&&Math.abs(t.x-f.x)<220&&Math.abs(t.y-f.y)<110&&f.face===Math.sign(t.x-f.x))near=1;if(near){if(b.t<=0){b.t=P.react;b.stunBlk=rnd(S)<P.block;}else b.t--;if(b.stunBlk){b.hold=B.BLOCK;return B.BLOCK;}}}
   if(b.t>0){b.t--;const o=b.hold|b.tap;b.tap=0;return o;}
   b.t=P.react-1+((rnd(S)*3)|0);
   let hold=0,tap=0;
@@ -740,27 +746,38 @@ function botThink(S,f){
   // incoming shot
   for(const p of S.P){if(p.o===f.slot)continue;const pdx=f.x-p.x;
     if(Math.sign(pdx)===Math.sign(p.vx)&&Math.abs(pdx)<240&&Math.abs(p.y-(f.y-50))<60&&rnd(S)<P.block+0.15){
-      if(f.ground&&rnd(S)<0.5){b.hold=B.BLOCK|(p.vx>0?B.L:B.R);b.t=Math.max(b.t,8);return b.hold;}
+      if(f.ground&&rnd(S)<0.5){b.hold=blkTo(f,-p.vx);b.t=Math.max(b.t,8);return b.hold;}
       b.hold=0;return B.JUMP;}}
   // v0.2.10 escape: just out of hit-stun with the attacker still swinging, slip away (dodge) or jump out
-  if(f.ground&&f.st==='idle'&&S.tick-f.lastHitF<32&&tg.st==='atk'&&Math.abs(tdx)<160&&rnd(S)<P.escape){const q=rnd(S);if(q<0.45){b.hold=B.BLOCK|faceT;b.t=Math.max(b.t,10);return b.hold;}b.hold=0;b.t=Math.max(b.t,6);return q<0.8?(B.BLOCK|(tdx>0?B.L:B.R)):(B.JUMP|(tdx>0?B.L:B.R));} // v0.2.15 out of hit-stun under pressure: block, roll away or jump out
+  if(f.ground&&f.st==='idle'&&S.tick-f.lastHitF<32&&tg.st==='atk'&&Math.abs(tdx)<160&&rnd(S)<P.escape){const q=rnd(S);if(q<0.45){b.hold=blkTo(f,tdx);b.t=Math.max(b.t,10);return b.hold;}b.hold=0;b.t=Math.max(b.t,6);return q<0.8?(B.BLOCK|(tdx>0?B.L:B.R)):(B.JUMP|(tdx>0?B.L:B.R));} // v0.2.15 out of hit-stun under pressure: block, roll away or jump out
   // v0.2.10 punish: they whiffed and are stuck in recovery, hit them now
   if(tg.st==='atk'&&MOVES[tg.mv]&&tg.mf>=MOVES[tg.mv].su+MOVES[tg.mv].ac&&Math.abs(tdx)<(DIM[f.kind].w/2+80)&&Math.abs(tdy)<70&&f.st==='idle'&&rnd(S)<P.punish){b.hold=0;if(f.face!==Math.sign(tdx))return faceT;return rnd(S)<0.55?B.HEAVY:(b.combo=2,B.LIGHT);}
+  // v0.2.16 whiff punish from range: they swung at air just out of reach, step in with the forward hit
+  if(TUNE.whiff&&tg.st==='atk'&&MOVES[tg.mv]&&!tg.conn&&tg.mf>=MOVES[tg.mv].su+MOVES[tg.mv].ac&&Math.abs(tdx)<reachOf(f.kind)+70&&Math.abs(tdy)<70&&f.ground&&f.st==='idle'&&rnd(S)<P.punish){b.hold=0;b.combo=2;return faceT|B.LIGHT;}
   // v0.2.15 don't fight with your back to the abyss: jump over them toward the middle
   if(f.ground&&f.st==='idle'&&f.plat===-1&&Math.abs(f.x)>MAIN.x1-170&&Math.sign(tg.x-f.x)===-Math.sign(f.x)&&Math.abs(tdx)<220&&Math.abs(tdy)<80&&rnd(S)<P.escape*0.5){b.hold=f.x>0?B.L:B.R;b.t=Math.max(b.t,8);return b.hold|B.JUMP;}
   // v0.2.15 punish a blocked string: you blocked it, they are recoiling, hit back (grab or a quick hit)
   if(f.ground&&f.st==='idle'&&S.tick-(f.blkT||-99)<8&&Math.abs(tdx)<reachOf(f.kind)&&Math.abs(tdy)<70&&rnd(S)<P.punish){b.hold=0;if(f.face!==Math.sign(tdx))return faceT;return rnd(S)<0.4?(B.BLOCK|B.LIGHT):(b.combo=2,B.LIGHT);}
+  // v0.2.16 the masher read: Hard bots notice a rival who swings nonstop (about 4+ attacks in the last second and a half) and switch to block-then-punish while in reach
+  if(TUNE.read&&P.block>=0.5&&f.ground&&f.st==='idle'&&Math.abs(tdx)<reachOf(tg.kind)+60&&Math.abs(tdy)<90){const w=(tg.atkW||0)*Math.pow(0.985,S.tick-(tg.atkWF||S.tick));
+    if(w>=TUNE.read){const rec=tg.st==='atk'&&MOVES[tg.mv]&&tg.mf>=MOVES[tg.mv].su+MOVES[tg.mv].ac;
+      if((rec||tg.st==='stun'||S.tick-(f.blkT||-99)<10)&&tg.st!=='atk'||rec){if(f.face!==Math.sign(tdx))return faceT;b.hold=0;b.combo=2;return B.LIGHT;}
+      if(rnd(S)<P.block+0.2){b.hold=blkTo(f,tdx);b.t=Math.max(b.t,5);return b.hold;}}}
   // defend
-  if(tg.st==='atk'&&Math.abs(tdx)<150&&Math.abs(tdy)<100&&f.ground&&f.st==='idle'&&rnd(S)<P.block){
-    b.hold=B.BLOCK|faceT;b.t=Math.max(b.t,10);return b.hold;}
+  if((tg.st==='atk'||(S.tick-(TUNE.anticE?(tg.lastAtkE||-99):(tg.lastAtkF||-99))<TUNE.antic&&P.block>=0.5))&&Math.abs(tdx)<150&&Math.abs(tdy)<100&&f.ground&&f.st==='idle'&&rnd(S)<P.block){ // v0.2.16 Hard bots read pressure: someone swinging nonstop gets blocked before the next swing
+    b.hold=blkTo(f,tdx);b.t=Math.max(b.t,10);return b.hold;}
   // attack
   const RR=reachOf(f.kind);
+  // v0.2.16 Hard bots don't swing into a swing: if they're mid-attack in reach, block first (then the blocked-string punish fires)
+  if(TUNE.noTrade&&P.block>=0.5&&f.ground&&f.st==='idle'&&tg.st==='atk'&&MOVES[tg.mv]&&tg.mf<MOVES[tg.mv].su+MOVES[tg.mv].ac&&Math.abs(tdx)<RR+50&&Math.abs(tdy)<90&&rnd(S)<P.block+0.15){b.hold=blkTo(f,tdx);b.t=Math.max(b.t,6);return b.hold;}
   if(Math.abs(tdx)<RR&&Math.abs(tdy)<70&&rnd(S)<P.aggr){
     b.hold=0;
     if(tg.broken&&f.fz>0)return faceT|B.SPECIAL;
+    /* v0.2.16 under pressure (they swung in the last 20 frames), Hard bots don't throw slow heavies: they block a live swing or answer with the fastest jab */
+    if(TUNE.calm&&P.block>=0.5&&f.ground&&S.tick-(tg.lastAtkE||-99)<20){if(tg.st==='atk'&&rnd(S)<P.block){b.hold=blkTo(f,tdx);b.t=Math.max(b.t,6);return b.hold;}if(f.face!==Math.sign(tdx))return faceT;b.combo=1;return B.LIGHT;}
     const r=rnd(S),facing=f.face===Math.sign(tdx);
     if(tdy<-60&&f.ground)return B.JUMP|(r<0.5?B.HEAVY:B.LIGHT); // up move into the air: launch and chase
-    if(tg.blocking&&f.ground&&r<0.5){b.hold=B.BLOCK;b.t=Math.max(b.t,6);return B.BLOCK|B.LIGHT;} // grab beats block
+    if(tg.blocking&&f.ground&&r<(FT[f.kind]&&FT[f.kind].b==='HOLDERS'?TUNE.holdGrab:0.5)){b.hold=B.BLOCK;b.t=Math.max(b.t,6);return B.BLOCK|B.LIGHT;} // grab beats block
     if(!facing)return faceT;
     if(f.kind==='B'&&r<0.18)return B.SPECIAL;
     const PZ=BPERS[f.kind];if(PZ){const q=rnd(S);if(q<PZ.h)return rnd(S)<0.5?B.HEAVY:faceT|B.HEAVY;if(q<PZ.h+PZ.s){const q2=rnd(S);return q2<0.45?B.SPECIAL:q2<0.75?faceT|B.SPECIAL:B.DOWN|B.SPECIAL;}if(q<PZ.h+PZ.s+PZ.f)return faceT|B.LIGHT;b.combo=2;return B.LIGHT;}

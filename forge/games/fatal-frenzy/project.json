@@ -691,11 +691,11 @@
     }
   ],
   "toy": {
-    "version": "0.2.15",
+    "version": "0.2.16",
     "source": "forge/games/fatal-frenzy/toy/v0.2/index.html",
     "tests": "toy/v0.2/tests: rules 7, keys 28, combos 26, tut 10, ass 13, rush 9, routes 16, mouse 20; balance rr.js (round robin), mash.js, length.js, feel*.js",
     "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
-    "platform_build": "forge/platform/builds/fatal-frenzy/0.2.15/index.html",
+    "platform_build": "forge/platform/builds/fatal-frenzy/0.2.16/index.html",
     "log": "build/BUILD-LOG.md",
     "kits": "design/fighter-kits-v2.0.md"
   }

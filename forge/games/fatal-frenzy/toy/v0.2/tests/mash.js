@@ -2,8 +2,8 @@
 const {chromium}=require('playwright');
 const URL=process.env.FF_URL||'file://'+require('path').resolve(__dirname,'../index.html');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto(URL);await p.waitForTimeout(400);
-const res=await p.evaluate(()=>{
+await p.goto(URL);await p.waitForTimeout(400);await p.evaluate(t=>Object.assign(FF.tune,t),JSON.parse(process.env.TUNE||'{}'));await p.evaluate(t=>Object.assign(FF.rules,t),JSON.parse(process.env.RULESX==='null'||!process.env.RULESX?'{}':process.env.RULESX));
+const res=await p.evaluate(([CONDS,NSEED])=>{
  const B=FF.B,M=FF.MOVES;const out=[];
  function policy(kind,S,me,mem){
    const alive=S.F.filter(g=>g!==me&&!g.out&&!g.respawn);if(!alive.length)return 0;
@@ -53,7 +53,7 @@ const res=await p.evaluate(()=>{
    const sq=strings[mem.n++%strings.length];mem.seq=sq.map(s=>Object.assign({},s));mem.seqI=0;mem.seqW=0;mem.seqT=60;return 0;
  }
  const NINE=['ass','rush','grap','anch','boun','ward','hex','echo','rock'];
- for(const p1 of NINE)for(const [pol,level] of [['mash','easy'],['mash','normal'],['mash','hard'],['tact','hard']])for(const bots of [1])for(const sd of [0,1,2]){
+ for(const p1 of NINE)for(const [pol,level] of CONDS)for(const bots of [1])for(let sd=0;sd<NSEED;sd++){
    const seed=7+bots*3+(level.length)+sd*57;FF.start({players:1,bots,level,seed,p1});const S=FF.state,me=S.F[0];
    const mem={ph:seed%5,n:0,blockT:0,blockCD:0,seqT:0,seq:[],seqI:0,seqW:0,dash:0};
    const st={hits:0,dmg:0,heavyHits:0,moves:{},xr:0,launches:0,taken:0,blocked:0,meBlocked:0,presses:0,combos:[],gaps:[],selfFalls:0,kos:0,fins:0,pops:0};
@@ -76,7 +76,7 @@ const res=await p.evaluate(()=>{
      launches:st.launches,xr:st.xr,fins:st.fins,pops:st.pops,blockedByBots:st.blocked,iBlocked:st.meBlocked});
  }
  const bal=[];
- return {out,bal};});
+ return {out,bal};},[process.env.CONDS?JSON.parse(process.env.CONDS):[['mash','easy'],['mash','normal'],['mash','hard'],['tact','hard']],+(process.env.NSEED||3)]);
 require('fs').writeFileSync(require('path').resolve(__dirname,'selfplay-'+(process.env.TAG||'mash')+'.json'),JSON.stringify(res,null,1));
 for(const r of res.out)console.log([r.p1,r.pol,r.level,r.bots,'won:'+r.won,'sec:'+r.sec,'lives:'+r.lives,'kos:'+r.kos,'falls:'+r.falls,'hits:'+r.hits,'dmg:'+r.dmg,'taken:'+r.taken,'h/p:'+r.hitPerPress,'hv:'+r.heavyShare,'maxC:'+r.maxCombo,'avgC:'+r.avgCombo,'gap:'+r.medGap,'mv:'+r.distinctMoves,'L:'+r.launches,'xr:'+r.xr,'fin:'+r.fins,'pop:'+r.pops,'bb:'+r.blockedByBots,'ib:'+r.iBlocked].join(' '),'|',r.top);
 const w={};for(const x of res.bal){for(const k of [x.a,x.b]){w[k]=w[k]||{won:0,lost:0,draw:0,falls:0,hits:0};}

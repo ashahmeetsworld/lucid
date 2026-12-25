@@ -11,7 +11,7 @@ const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+' 
  r=await run(setup+"t.x=600;const y0=a.y;P(B.SPECIAL,1);P(0,8);for(let i=0;i<4;i++){P(B.JUMP,1);P(0,3);}return{climb:y0-a.y};");
  ok('tornado: tap jump to climb',r.climb>40,r);
  r=await run(setup+"t.x=600;let j=0;for(let i=0;i<6;i++){P(B.JUMP,1);P(0,10);}return{jumps:a.jumps};");
- ok('three jumps (0.2.15: everyone has 3; the glide is Rushdown's alone)',r.jumps===3,r);
+ ok('three jumps (0.2.15: everyone has 3; the glide belongs to Rushdown alone)',r.jumps===3,r);
  r=await run(setup+"t.x=600;a.y=-500;a.ground=false;a.jumps=4;a.vy=6;P(B.JUMP,20);const g=a.vy;P(0,10);return{glideVy:g,fallVy:a.vy};");
  ok('glide: hold jump with no jumps left and she floats',r.glideVy<=1.6&&r.fallVy>5,r);
  r=await run(setup+"t.x=600;let n=0;P(B.LIGHT,1);while(a.st==='atk'&&n<60){P(0,1);n++;}"+
