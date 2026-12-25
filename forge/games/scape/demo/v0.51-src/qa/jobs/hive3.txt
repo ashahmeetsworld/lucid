@@ -1,0 +1,7 @@
+#### h
+S.adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',200); else await wait(300); if(fn) await fn(i);} return 'NO';};
+await S.jumpT('Ep 6 · Roots cut'); await p.keyboard.down('ShiftLeft'); await walk(1230,2900,{r:10,max:30000,until:'!!X38.ph'}); await p.keyboard.up('ShiftLeft'); await S.adv('X38.ph==="A"&&!convo&&!cut',160);
+await p.keyboard.down('ShiftLeft'); await walk(758,3034,{r:8,max:20000}); await p.keyboard.up('ShiftLeft'); await press('Enter',250); await walk(712,3084,{r:8,max:15000,until:'X38.carry<0'}); L('one', await E('JSON.stringify([X38.put,X38.lost,F38.bee.x,F38.bee.y])'));
+// straight up and across, no path finding: what a person does
+const up=async(k)=>{ for(let i=0;i<14&&!(await E('!!interactNear()'));i++) await hold('ArrowUp',90); await wait(60); L('stop', await st()); await shot('u'+k+'.jpg'); await press('Enter',300); L('got', await E('JSON.stringify([X38.carry,!!convo,X38.put])')); for(let i=0;i<9&&await E('!!convo');i++) await press('Enter',250); if(await E('X38.carry>=0')) { await hold('ArrowDown',200); for(let i=0;i<14&&await E('X38.carry>=0');i++) await hold('ArrowDown',120); } };
+await up(1); await up(2); await up(3); await up(4); L('end', await E('JSON.stringify([X38.put,X38.lost,F38.bee.x,F38.bee.y,FR38.f|0])')); L(errs);
