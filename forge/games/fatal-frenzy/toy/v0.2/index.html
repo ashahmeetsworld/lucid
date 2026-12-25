@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.13';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.14';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -63,7 +63,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_launch:{cls:'heavy',su:8,ac:4,re:16,dmg:9,kb:10,stun:28,hs:6,bx:-24,reach:96,top:-160,h:120,kx:0.2,ky:1.2,jc:1},
   g_cgrab:{cls:'grab',sp:1,su:8,ac:4,re:26,dmg:12,kb:10,stun:24,hs:8,bx:null,reach:60,top:-92,h:70,kx:0.9,ky:0.6},
   g_rgrab:{cls:'grab',sp:1,su:6,ac:12,re:22,dmg:10,kb:10,stun:22,hs:7,bx:null,reach:52,top:-92,h:70,kx:0.9,ky:0.6,rush:12},
-  g_leap:{cls:'special',sp:1,su:6,ac:10,re:16,dmg:10,kb:9,stun:22,hs:6,around:1,reach:70,top:-120,h:120,kx:0.5,ky:1,rise:18},
+  g_leap:{cls:'special',sp:1,su:6,ac:10,re:16,dmg:10,kb:9,stun:22,hs:6,around:1,reach:70,top:-120,h:120,kx:0.5,ky:1,rise:21},
   g_slam:{cls:'special',sp:1,su:14,ac:4,re:22,dmg:9,kb:9,stun:22,hs:7,around:1,reach:120,top:-44,h:46,kx:0.3,ky:1.1,wave2:1},
   g_pile:{cls:'heavy',su:12,ac:4,re:20,dmg:14,kb:12,stun:26,hs:8,bx:null,reach:80,top:-96,h:70,kx:0.3,ky:1.3},
   g_beam:{cls:'special',dmg:6,kb:10,stun:24,hs:6,reach:0,top:0,h:0,kx:0,ky:1.35},
@@ -104,9 +104,9 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_c4:{cls:'light',su:4,ac:5,re:14,dmg:5,kb:7,stun:22,hs:4,bx:-20,reach:76,top:-170,h:110,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'jump'},
   n_anchor:{cls:'special',sp:1,su:12,ac:0,re:20,dmg:9,kb:7,stun:22,hs:6,reach:0,top:0,h:0,kx:0.8,ky:0.4,pull:1,shot:{vx:11,w:40,h:30,life:62,y:-50}},
   n_reel:{cls:'special',sp:1,su:10,ac:5,re:20,dmg:6,kb:9,stun:22,hs:5,bx:null,reach:210,top:-80,h:40,kx:0.8,ky:0.35,pull:1},
-  n_swing:{cls:'special',sp:1,su:5,ac:10,re:16,dmg:7,kb:7,stun:18,hs:5,around:1,reach:90,top:-130,h:120,kx:0.5,ky:1,rise:19},
+  n_swing:{cls:'special',sp:1,su:5,ac:10,re:16,dmg:7,kb:7,stun:18,hs:5,around:1,reach:90,top:-130,h:120,kx:0.5,ky:1,rise:21},
   n_plant:{cls:'special',sp:1,su:10,ac:0,re:14,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,zone:'pull'},
-  n_sweep:{cls:'heavy',su:12,ac:6,re:20,dmg:12,kb:11,stun:24,hs:7,around:1,reach:170,top:-50,h:50,kx:0.9,ky:0.6},
+  n_sweep:{cls:'heavy',su:10,ac:6,re:20,dmg:12,kb:11,stun:24,hs:7,around:1,reach:170,top:-50,h:50,kx:0.9,ky:0.6},
   b_whip:{cls:'special',sp:1,su:10,ac:5,re:18,dmg:8,kb:10,stun:20,hs:6,bx:null,reach:150,top:-82,h:30,kx:1.3,ky:0.25},
   b_barge:{cls:'special',sp:1,su:8,ac:12,re:16,dmg:9,kb:12,stun:22,hs:6,bx:null,reach:44,top:-96,h:80,kx:1.4,ky:0.3,rush:15},
   b_swing:{cls:'special',sp:1,su:5,ac:10,re:14,dmg:6,kb:7,stun:18,hs:5,bx:-30,reach:70,top:-140,h:120,kx:0.4,ky:1,rise:20},
@@ -114,11 +114,11 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   b_wall:{cls:'special',dmg:4,kb:9,stun:16,hs:4,reach:0,top:0,h:0,kx:1,ky:0.4},
   w_wall:{cls:'special',sp:1,su:10,ac:0,re:16,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,zone:'wall'},
   w_bash:{cls:'special',sp:1,su:8,ac:5,re:18,dmg:8,kb:9,stun:22,hs:6,bx:null,reach:66,top:-96,h:80,kx:1,ky:0.4,lunge:11,unbl:1},
-  w_step:{cls:'special',sp:1,su:5,ac:8,re:16,dmg:6,kb:7,stun:18,hs:5,bx:-30,reach:70,top:-130,h:110,kx:0.3,ky:1,rise:20},
+  w_step:{cls:'special',sp:1,su:5,ac:8,re:16,dmg:6,kb:7,stun:18,hs:5,bx:-30,reach:70,top:-130,h:110,kx:0.3,ky:1,rise:21},
   w_cage:{cls:'special',sp:1,su:10,ac:0,re:18,dmg:3,kb:0.5,stun:70,hs:4,reach:0,top:0,h:0,kx:0.2,ky:0.1,cage:1,shot:{vx:9,w:44,h:44,life:52,y:-50}},
   w_bashE:{cls:'heavy',su:12,ac:4,re:20,dmg:12,kb:11,stun:24,hs:7,bx:null,reach:84,top:-96,h:80,kx:1,ky:0.5,unbl:1},
   w_touch:{cls:'special',dmg:4,kb:8,stun:14,hs:3,reach:0,top:0,h:0,kx:1,ky:0.4},
-  h_bolt:{cls:'special',sp:1,su:10,ac:0,re:16,dmg:5,kb:4,stun:14,hs:4,reach:0,top:0,h:0,kx:0.6,ky:0.3,curse:150,shot:{vx:10,w:28,h:28,life:90,y:-70}},
+  h_bolt:{cls:'special',sp:1,su:10,ac:0,re:16,dmg:5,kb:4,stun:14,hs:4,reach:0,top:0,h:0,kx:0.6,ky:0.3,curse:90,sticky:70,shot:{vx:10,w:28,h:28,life:90,y:-70}},
   h_hook:{cls:'special',sp:1,su:10,ac:5,re:18,dmg:6,kb:8,stun:20,hs:5,bx:null,reach:165,top:-96,h:50,kx:0.9,ky:0.5,pull:1},
   h_float:{cls:'special',sp:1,su:4,ac:0,re:10,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,rise:12,float:80},
   h_circle:{cls:'special',sp:1,su:12,ac:0,re:16,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,zone:'curse'},
@@ -128,14 +128,92 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   e_jump:{cls:'special',sp:1,su:4,ac:10,re:14,dmg:6,kb:7,stun:18,hs:5,bx:-30,reach:70,top:-130,h:110,kx:0.3,ky:1,rise:21},
   e_recall:{cls:'special',sp:1,su:6,ac:0,re:10,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,echo:'recall'},
   e_double:{cls:'heavy',su:10,ac:12,re:18,dmg:6,kb:9,stun:20,hs:5,bx:null,reach:84,top:-92,h:60,kx:0.9,ky:0.55,multi:6},
-  k_rocket:{cls:'special',sp:1,su:12,ac:0,re:20,dmg:10,kb:10,stun:22,hs:7,reach:0,top:0,h:0,kx:0.9,ky:0.5,shot:{vx:13,w:64,h:28,life:90,y:-40}},
+  k_rocket:{cls:'special',sp:1,su:16,ac:0,re:22,dmg:7,kb:9,stun:22,hs:7,reach:0,top:0,h:0,kx:0.9,ky:0.5,shot:{vx:13,w:64,h:28,life:90,y:-40}},
   k_ride:{cls:'special',sp:1,su:6,ac:22,re:16,dmg:7,kb:8,stun:18,hs:5,bx:null,reach:40,top:-70,h:60,kx:0.9,ky:0.45,rush:19,ride:1},
   k_launch:{cls:'special',sp:1,su:4,ac:10,re:16,dmg:6,kb:7,stun:18,hs:5,bx:-36,reach:76,top:-110,h:100,kx:0.3,ky:1,rise:26},
   k_bomb:{cls:'special',sp:1,su:8,ac:0,re:16,dmg:9,kb:9,stun:22,hs:6,reach:0,top:0,h:0,kx:0.3,ky:1.1,shot:{vx:2,vy:9,w:30,h:30,life:70,y:-20}},
   k_ram:{cls:'heavy',su:10,ac:6,re:18,dmg:12,kb:11,stun:24,hs:7,bx:null,reach:70,top:-70,h:60,kx:1,ky:0.5,lunge:14},
   k_raid:{cls:'special',dmg:7,kb:8,stun:20,hs:5,reach:0,top:0,h:0,kx:0.3,ky:1},
-  k_flame:{cls:'special',dmg:2,kb:3,stun:8,hs:1,reach:0,top:0,h:0,kx:0.4,ky:0.6},
+  k_flame:{cls:'special',dmg:1,kb:3,stun:8,hs:1,reach:0,top:0,h:0,kx:0.4,ky:0.6},
   r_rail:{cls:'special',dmg:6,kb:6,stun:30,hs:4,reach:0,top:0,h:0,kx:0.2,ky:1},
+  // ---- v0.2.14 the seven get their own strings and heavies (forge design/fighter-kits-v2.0.md). Same grammar as all nine: Space x3 string (direction changes it), Space Space E = own ender, E + direction = 4 heavies
+  // Grappler: slow heavy hands; the string ends by grabbing you (beats block); armoured heavies; down E quakes the floor
+  g_c1:{cls:'light',su:4,ac:3,re:11,dmg:5,kb:4,stun:16,hs:4,bx:null,reach:72,top:-92,h:46,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
+  g_c2:{cls:'light',su:6,ac:3,re:12,dmg:6,kb:4,stun:17,hs:5,bx:null,reach:76,top:-98,h:52,kx:1,ky:0.2,jab:1,ck:'c2',fr:'blink'},
+  g_clutch:{cls:'grab',su:4,ac:5,re:20,dmg:9,kb:10,stun:22,hs:7,bx:null,reach:66,top:-94,h:72,kx:0.9,ky:0.6,ck:'end',fr:'slash'},
+  g_cstep:{cls:'light',su:6,ac:5,re:14,dmg:6,kb:7,stun:18,hs:5,bx:null,reach:72,top:-96,h:70,kx:1,ky:0.35,lunge:10,ck:'lunge',fr:'blink'},
+  g_cstomp:{cls:'light',su:6,ac:4,re:12,dmg:5,kb:6,stun:20,hs:4,around:1,reach:84,top:-26,h:26,kx:0.2,ky:1,ck:'low',fr:'slash'},
+  g_cup:{cls:'light',su:6,ac:4,re:14,dmg:6,kb:7,stun:22,hs:5,bx:-20,reach:84,top:-165,h:115,kx:0.15,ky:1.15,jc:1,ck:'rise',fr:'slash'},
+  g_hhay:{cls:'heavy',su:14,ac:4,re:22,dmg:15,kb:12,stun:24,hs:8,bx:null,reach:92,top:-98,h:62,kx:1,ky:0.5,fr:'slash',wf:'wind'},
+  g_hcharge:{cls:'heavy',su:12,ac:10,re:20,dmg:13,kb:12,stun:22,hs:8,bx:null,reach:52,top:-102,h:86,kx:1,ky:0.45,rush:12,fr:'blink',wf:'wind'},
+  g_hup:{cls:'heavy',su:12,ac:5,re:20,dmg:13,kb:12,stun:28,hs:8,bx:-40,reach:112,top:-188,h:122,kx:0.05,ky:1.25,jc:1,fr:'slash',wf:'wind'},
+  g_hquake:{cls:'heavy',su:16,ac:4,re:24,dmg:11,kb:10,stun:26,hs:8,around:1,reach:190,top:-30,h:34,kx:0.2,ky:1.2,unbl:1,quake:1,fr:'slash',wf:'wind'},
+  // Bouncer: long spacing hits with a sweet spot at the tip (x1.4); the third hit shoves you out; hits near the edge send you down (edge guard)
+  b_c1:{cls:'light',su:5,ac:3,re:10,dmg:3,kb:4,stun:14,hs:3,bx:null,reach:102,top:-86,h:30,kx:1,ky:0.2,jab:1,tip:1,ck:'c1',fr:'slash'},
+  b_c2:{cls:'light',su:5,ac:3,re:11,dmg:3,kb:4,stun:14,hs:3,bx:null,reach:106,top:-82,h:30,kx:1,ky:0.2,jab:1,tip:1,ck:'c2',fr:'blink'},
+  b_c3:{cls:'light',su:6,ac:4,re:16,dmg:5,kb:9,stun:18,hs:5,bx:null,reach:112,top:-92,h:42,kx:1.5,ky:0.25,tip:1,ck:'end',fr:'slash'},
+  b_cdel:{cls:'light',su:8,ac:3,re:14,dmg:6,kb:8,stun:18,hs:5,bx:null,reach:128,top:-80,h:26,kx:1.3,ky:0.2,lunge:6,tip:1,ck:'pierce',fr:'blink'},
+  b_cstep:{cls:'light',su:6,ac:4,re:12,dmg:4,kb:5,stun:15,hs:4,bx:null,reach:104,top:-84,h:30,kx:1,ky:0.3,lunge:9,tip:1,ck:'lunge',fr:'blink'},
+  b_clow:{cls:'light',su:5,ac:4,re:11,dmg:4,kb:5,stun:16,hs:3,bx:null,reach:112,top:-26,h:26,kx:0.5,ky:0.8,tip:1,ck:'low',fr:'slash'},
+  b_cup:{cls:'light',su:5,ac:5,re:12,dmg:5,kb:7,stun:20,hs:4,bx:-30,reach:104,top:-168,h:104,kx:0.2,ky:1.1,jc:1,tip:1,ck:'rise',fr:'slash'},
+  b_hthrust:{cls:'heavy',su:13,ac:4,re:22,dmg:13,kb:12,stun:22,hs:8,bx:null,reach:134,top:-86,h:34,kx:1.3,ky:0.3,lunge:7,tip:1,fr:'blink',wf:'wind'},
+  b_hup:{cls:'heavy',su:11,ac:6,re:18,dmg:11,kb:11,stun:28,hs:7,bx:-40,reach:112,top:-182,h:118,kx:0.05,ky:1.25,jc:1,tip:1,fr:'slash',wf:'wind'},
+  b_hsweep:{cls:'heavy',su:12,ac:5,re:22,dmg:11,kb:10,stun:22,hs:7,around:1,reach:124,top:-30,h:30,kx:1.2,ky:0.4,fr:'slash',wf:'wind'},
+  // Warden: shield jabs, a cold shove that chills (slow for a moment), an ice slide; heavies go through block
+  w_c1:{cls:'light',su:4,ac:3,re:10,dmg:3,kb:3,stun:14,hs:3,bx:null,reach:68,top:-92,h:52,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
+  w_c2:{cls:'light',su:4,ac:3,re:11,dmg:3,kb:3,stun:14,hs:3,bx:null,reach:68,top:-92,h:52,kx:1,ky:0.2,jab:1,ck:'c2',fr:'blink'},
+  w_c3:{cls:'light',su:6,ac:4,re:16,dmg:5,kb:8,stun:24,hs:5,bx:null,reach:82,top:-98,h:72,kx:1,ky:0.35,chill:90,ck:'end',fr:'slash'},
+  w_slide:{cls:'light',su:5,ac:14,re:14,dmg:5,kb:6,stun:20,hs:4,bx:null,reach:66,top:-30,h:30,kx:0.3,ky:1.05,slide:15,chill:60,ck:'low',fr:'blink'},
+  w_cshield:{cls:'light',su:6,ac:4,re:12,dmg:4,kb:6,stun:16,hs:4,bx:null,reach:66,top:-98,h:82,kx:1,ky:0.3,lunge:8,unbl:1,ck:'lunge',fr:'blink'},
+  w_cup:{cls:'light',su:5,ac:5,re:12,dmg:5,kb:7,stun:22,hs:4,bx:-24,reach:86,top:-172,h:112,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'slash'},
+  w_hram:{cls:'heavy',su:12,ac:8,re:20,dmg:12,kb:12,stun:22,hs:7,bx:null,reach:56,top:-102,h:92,kx:1.2,ky:0.35,rush:11,unbl:1,fr:'blink',wf:'wind'},
+  w_hspire:{cls:'heavy',su:12,ac:6,re:20,dmg:12,kb:11,stun:28,hs:7,bx:-20,reach:92,top:-202,h:132,kx:0.05,ky:1.3,jc:1,chill:60,fr:'slash',wf:'wind'},
+  w_hfrost:{cls:'heavy',su:14,ac:5,re:22,dmg:10,kb:7,stun:34,hs:7,around:1,reach:132,top:-30,h:34,kx:0.4,ky:0.8,chill:120,fr:'slash',wf:'wind'},
+  // Anchor: a long chain lash that drags you in, twice, then the anchor swings you out; his heavies pull everyone near while he winds up
+  n_c1:{cls:'light',su:5,ac:3,re:12,dmg:4,kb:3,stun:15,hs:3,bx:null,reach:122,top:-86,h:30,kx:0.9,ky:0.15,pull:1,ck:'c1',fr:'slash'},
+  n_c2:{cls:'light',su:5,ac:3,re:12,dmg:4,kb:3,stun:15,hs:3,bx:null,reach:122,top:-86,h:30,kx:0.9,ky:0.15,pull:1,ck:'c2',fr:'blink'},
+  n_c3:{cls:'light',su:7,ac:5,re:16,dmg:6,kb:8,stun:20,hs:5,around:1,reach:112,top:-102,h:92,kx:0.9,ky:0.6,ck:'end',fr:'slash'},
+  n_cspear:{cls:'light',su:7,ac:4,re:16,dmg:5,kb:6,stun:20,hs:4,bx:null,reach:182,top:-82,h:26,kx:0.8,ky:0.2,pull:1,ck:'lunge',fr:'blink'},
+  n_clow:{cls:'light',su:6,ac:4,re:12,dmg:4,kb:5,stun:16,hs:3,bx:null,reach:132,top:-26,h:26,kx:0.6,ky:0.7,pull:1,ck:'low',fr:'slash'},
+  n_cup:{cls:'light',su:6,ac:5,re:12,dmg:5,kb:7,stun:22,hs:4,bx:-30,reach:92,top:-172,h:112,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'slash'},
+  n_hspear:{cls:'heavy',su:14,ac:5,re:22,dmg:12,kb:11,stun:24,hs:7,bx:null,reach:222,top:-86,h:34,kx:0.7,ky:0.3,pull:1,fr:'blink',wf:'wind'},
+  n_hup:{cls:'heavy',su:12,ac:6,re:20,dmg:12,kb:11,stun:28,hs:7,around:1,reach:102,top:-192,h:132,kx:0.05,ky:1.25,jc:1,fr:'slash',wf:'wind'},
+  n_hdrop:{cls:'heavy',su:14,ac:4,re:22,dmg:12,kb:10,stun:24,hs:7,around:1,reach:142,top:-34,h:36,kx:0.2,ky:1.15,fr:'slash',wf:'wind'},
+  n_tele:{cls:'special',sp:1,su:8,ac:5,re:14,dmg:6,kb:7,stun:18,hs:5,around:1,reach:92,top:-112,h:112,kx:0.4,ky:1,tele:1},
+  // Hexer: staff jab, a hook that draws you in, a hex burst that curses; her heavies hit cursed fighters harder; mines and a sticky bolt that bursts later
+  h_c1:{cls:'light',su:4,ac:3,re:10,dmg:3,kb:3,stun:14,hs:3,bx:null,reach:82,top:-92,h:42,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
+  h_c2:{cls:'light',su:5,ac:3,re:11,dmg:3,kb:3,stun:15,hs:3,bx:null,reach:92,top:-92,h:42,kx:0.9,ky:0.2,pull:1,ck:'c2',fr:'blink'},
+  h_c3:{cls:'light',su:6,ac:6,re:14,dmg:4,kb:7,stun:18,hs:4,around:1,reach:92,top:-102,h:92,kx:0.6,ky:0.6,curse:60,ck:'end',fr:'slash'},
+  h_cstaff:{cls:'light',su:6,ac:4,re:12,dmg:4,kb:6,stun:16,hs:4,bx:null,reach:122,top:-86,h:28,kx:1,ky:0.3,lunge:5,ck:'lunge',fr:'blink'},
+  h_clow:{cls:'light',su:5,ac:4,re:11,dmg:4,kb:5,stun:16,hs:3,bx:null,reach:102,top:-26,h:26,kx:0.4,ky:0.8,curse:45,ck:'low',fr:'slash'},
+  h_cup:{cls:'light',su:5,ac:5,re:12,dmg:5,kb:7,stun:22,hs:4,bx:-24,reach:88,top:-172,h:112,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'slash'},
+  h_hstaff:{cls:'heavy',su:13,ac:4,re:22,dmg:12,kb:11,stun:22,hs:7,bx:null,reach:142,top:-92,h:36,kx:1,ky:0.4,fr:'blink',wf:'wind'},
+  h_hup:{cls:'heavy',su:11,ac:6,re:18,dmg:11,kb:11,stun:28,hs:7,bx:-30,reach:102,top:-188,h:122,kx:0.05,ky:1.25,jc:1,fr:'slash',wf:'wind'},
+  h_hsink:{cls:'heavy',su:13,ac:5,re:22,dmg:10,kb:8,stun:24,hs:7,around:1,reach:122,top:-30,h:32,kx:0.4,ky:0.9,curse:75,fr:'slash',wf:'wind'},
+  h_mine:{cls:'special',sp:1,su:8,ac:0,re:12,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,zone:'mine'},
+  h_det:{cls:'special',dmg:7,kb:8,stun:20,hs:5,reach:0,top:0,h:0,kx:0.3,ky:1.05,curse:60},
+  // Echo: quick pairs; the shadow copy follows a beat behind and repeats every hit at half strength
+  e_c1:{cls:'light',su:4,ac:3,re:10,dmg:3,kb:3,stun:16,hs:3,bx:null,reach:70,top:-88,h:40,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
+  e_c2:{cls:'light',su:4,ac:3,re:10,dmg:3,kb:3,stun:16,hs:3,bx:null,reach:70,top:-88,h:40,kx:1,ky:0.2,jab:1,ck:'c2',fr:'blink'},
+  e_c3:{cls:'light',su:5,ac:4,re:14,dmg:4,kb:7,stun:20,hs:4,bx:null,reach:82,top:-94,h:58,kx:1,ky:0.4,ck:'end',fr:'slash'},
+  e_cdash:{cls:'light',su:4,ac:6,re:12,dmg:4,kb:5,stun:16,hs:3,bx:null,reach:50,top:-88,h:56,kx:1,ky:0.3,rush:12,ck:'lunge',fr:'blink'},
+  e_clow:{cls:'light',su:5,ac:4,re:11,dmg:4,kb:5,stun:16,hs:3,bx:null,reach:88,top:-26,h:26,kx:0.4,ky:0.8,ck:'low',fr:'slash'},
+  e_cup:{cls:'light',su:5,ac:5,re:12,dmg:5,kb:7,stun:22,hs:4,bx:-24,reach:84,top:-170,h:110,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'slash'},
+  e_hthrust:{cls:'heavy',su:12,ac:4,re:20,dmg:11,kb:11,stun:22,hs:7,bx:null,reach:102,top:-88,h:40,kx:1,ky:0.45,lunge:8,fr:'blink',wf:'wind'},
+  e_hup:{cls:'heavy',su:10,ac:6,re:18,dmg:10,kb:11,stun:28,hs:7,bx:-30,reach:100,top:-182,h:118,kx:0.05,ky:1.25,jc:1,fr:'slash',wf:'wind'},
+  e_hsplit:{cls:'heavy',su:12,ac:5,re:22,dmg:10,kb:9,stun:22,hs:7,around:1,reach:100,top:-30,h:30,kx:0.8,ky:0.6,fr:'slash',wf:'wind'},
+  // Rocket rider: board kicks into a rocket ram; heavies are blasts; a turret on the ground; hold jump in the air to fly on the rocket (FLIGHT TEST)
+  k_c1:{cls:'light',su:4,ac:3,re:9,dmg:3,kb:3,stun:14,hs:3,bx:null,reach:74,top:-64,h:42,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
+  k_c2:{cls:'light',su:4,ac:3,re:10,dmg:3,kb:3,stun:14,hs:3,bx:null,reach:74,top:-64,h:42,kx:1,ky:0.2,jab:1,ck:'c2',fr:'blink'},
+  k_c3:{cls:'light',su:5,ac:6,re:14,dmg:5,kb:8,stun:18,hs:5,bx:null,reach:60,top:-72,h:52,kx:1,ky:0.45,rush:12,ck:'end',fr:'blink'},
+  k_cdash:{cls:'light',su:4,ac:6,re:12,dmg:4,kb:5,stun:16,hs:3,bx:null,reach:56,top:-70,h:50,kx:1,ky:0.3,rush:13,ck:'lunge',fr:'blink'},
+  k_clow:{cls:'light',su:5,ac:4,re:11,dmg:4,kb:5,stun:16,hs:3,bx:null,reach:90,top:-26,h:26,kx:0.4,ky:0.8,ck:'low',fr:'slash'},
+  k_cup:{cls:'light',su:5,ac:5,re:12,dmg:5,kb:7,stun:22,hs:4,bx:-24,reach:86,top:-150,h:110,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'slash'},
+  k_hblast:{cls:'heavy',su:12,ac:4,re:20,dmg:12,kb:12,stun:22,hs:7,bx:null,reach:96,top:-82,h:52,kx:1.1,ky:0.4,fr:'slash',wf:'wind'},
+  k_hup:{cls:'heavy',su:10,ac:6,re:18,dmg:10,kb:11,stun:28,hs:7,bx:-30,reach:102,top:-170,h:118,kx:0.05,ky:1.25,jc:1,fr:'slash',wf:'wind'},
+  k_hspin:{cls:'heavy',su:12,ac:5,re:22,dmg:10,kb:9,stun:22,hs:7,around:1,reach:110,top:-30,h:30,kx:0.8,ky:0.6,fr:'slash',wf:'wind'},
+  k_turret:{cls:'special',sp:1,su:10,ac:0,re:14,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,zone:'turret'},
+  k_tshot:{cls:'special',dmg:3,kb:4,stun:12,hs:2,reach:0,top:0,h:0,kx:0.8,ky:0.3},
   // Shift + Space
   grab:{cls:'grab',su:5,ac:3,re:22,dmg:8,kb:9,stun:20,hs:6,bx:null,reach:46,top:-86,h:60,kx:0.85,ky:0.55}
 };
@@ -153,28 +231,29 @@ const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
-const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzHurt:0.4,fzGive:1,walls:1,legacy:0}; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
+const TUNE={footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.6}; // v0.2.14 kit knobs for the balance runs
+const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0}; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
 const FT={
   rush:{n:'RUSHDOWN',b:'HUNTERS',col:'#b6ff3a',w:38,h:96,wt:1.05,walk:8.6,jumps:4,grav:1,sp:{n:'r_tornado',s:'r_rush',u:'r_knee',d:'r_slide'},end:'r_launch',shake:'rail',fzn:'OVERCLOCK',shn:'RAIL RUN'},
-  grap:{n:'GRAPPLER',b:'HUNTERS',col:'#ff2a4a',w:56,h:104,wt:0.8,walk:5.6,jumps:2,grav:1.05,sp:{n:'g_cgrab',s:'g_rgrab',u:'g_leap',d:'g_slam'},end:'g_pile',shake:'beam',fzn:'IRON HOLD',shn:'BEAM DROP'},
+  grap:{n:'GRAPPLER',b:'HUNTERS',col:'#ff2a4a',w:56,h:104,wt:0.8,walk:6,jumps:2,grav:1.05,sp:{n:'g_cgrab',s:'g_rgrab',u:'g_leap',d:'g_slam'},end:'g_hhay',shake:'beam',fzn:'IRON HOLD',shn:'BEAM DROP'},
   ass:{n:'ASSASSIN',b:'HUNTERS',col:'#3ae8ff',w:36,h:94,wt:1.25,walk:8,jumps:2,grav:1,sp:{n:'a_blink',s:'a_blade',u:'a_vanish',d:'a_smoke'},end:'a_fin',shake:'dark',fzn:'GHOST',shn:'LIGHTS OUT'},
-  anch:{n:'ANCHOR',b:'HOLDERS',col:'#2affc0',w:50,h:102,wt:0.85,walk:5.8,jumps:2,grav:1.05,sp:{n:'n_anchor',s:'n_reel',u:'n_swing',d:'n_plant'},end:'n_sweep',shake:'tide',fzn:'UNDERTOW',shn:'RIPTIDE'},
+  anch:{n:'ANCHOR',b:'HOLDERS',col:'#2affc0',w:50,h:102,wt:0.85,walk:6.4,jumps:2,grav:1.05,sp:{n:'n_anchor',s:'n_reel',u:'n_swing',d:'n_plant'},end:'n_sweep',shake:'tide',fzn:'UNDERTOW',shn:'RIPTIDE'},
   boun:{n:'BOUNCER',b:'HOLDERS',col:'#ffc02a',w:48,h:108,wt:0.85,walk:6.2,jumps:2,grav:1,sp:{n:'b_whip',s:'b_barge',u:'b_swing',d:'dspecB'},end:'b_out',shake:'close',fzn:'LAST CALL',shn:'CLOSING TIME'},
   ward:{n:'WARDEN',b:'HOLDERS',col:'#4a8aff',w:48,h:100,wt:0.9,walk:6.4,jumps:2,grav:1,sp:{n:'w_wall',s:'w_bash',u:'w_step',d:'w_cage'},end:'w_bashE',shake:'cells',fzn:'LOCKDOWN',shn:'CELL BLOCK'},
-  hex:{n:'HEXER',b:'TWISTERS',col:'#b066ff',w:40,h:100,wt:1.1,walk:6.6,jumps:2,grav:0.95,sp:{n:'h_bolt',s:'h_hook',u:'h_float',d:'h_circle'},end:'h_pop',shake:'grav',fzn:'WITCHING HOUR',shn:'GRAVITY FLIP'},
+  hex:{n:'HEXER',b:'TWISTERS',col:'#b066ff',w:40,h:100,wt:1.1,walk:6.6,jumps:2,grav:0.95,sp:{n:'h_bolt',s:'h_hook',u:'h_float',d:'h_mine'},end:'h_pop',shake:'grav',fzn:'WITCHING HOUR',shn:'GRAVITY FLIP'},
   echo:{n:'ECHO',b:'TWISTERS',col:'#ff3ad0',w:40,h:98,wt:1,walk:7.2,jumps:2,grav:1,sp:{n:'e_place',s:'e_swap',u:'e_jump',d:'e_recall'},end:'e_double',shake:'replay',fzn:'FEEDBACK',shn:'REPLAY'},
-  rock:{n:'ROCKET RIDER',b:'TWISTERS',col:'#ff7a2a',w:72,h:72,wt:1.15,walk:7.6,jumps:3,grav:0.8,sp:{n:'k_rocket',s:'k_ride',u:'k_launch',d:'k_bomb'},end:'k_ram',shake:'raid',fzn:'AFTERBURNER',shn:'AIR RAID'}
+  rock:{n:'ROCKET RIDER',b:'TWISTERS',col:'#ff7a2a',w:72,h:72,wt:1.15,walk:7.6,jumps:2,grav:0.88,sp:{n:'k_rocket',s:'k_ride',u:'k_launch',d:'k_bomb'},end:'k_ram',shake:'raid',fzn:'AFTERBURNER',shn:'AIR RAID'}
 };
 const PLAY_SIM=['ass','rush','grap','anch','boun','ward','hex','echo','rock']; // 0.2.11 all nine in (his call 13 Dec 03:04); seven of them on basic kits // fighters that are built (sim side: bots pick from these)
 const NINE=['rush','grap','ass','anch','boun','ward','hex','echo','rock'];
 for(const k of NINE)DIM[k]={w:FT[k].w,h:FT[k].h};
 const ftOf=f=>FT[f.kind]||null;
 function maxJ(f){const t=FT[f.kind];return (t?t.jumps:2)+(f.kind==='rock'&&f.fz>0?1:0);}
-function walkOf(S,f){const t=FT[f.kind];let w=t?t.walk:WALK;if(f.kind==='rush'&&f.fz>0)w*=1.3;if(f.curse>0)w*=0.55;return w;}
-function gravOf(S,f){const t=FT[f.kind];let g=t?t.grav:1;if(S.lowG>0)g*=0.45;if(f.float>0)g*=0.25;return g;}
+function walkOf(S,f){const t=FT[f.kind];let w=t?t.walk:WALK;if(f.kind==='rush'&&f.fz>0)w*=1.3;if(f.curse>0)w*=0.8;if(f.chill>0)w*=0.6;return w;}
+function gravOf(S,f){const t=FT[f.kind];let g=t?t.grav:1;if(S.lowG>0)g*=0.45;if(f.float>0)g*=0.25;if(f.curse>0&&TUNE.heavyLimb)g*=1.35;return g;}
 const SPAWN=[-360,360,-130,130];
 const COLS=['#ff2a3d','#19d9ff','#ffd21a','#b066ff'];
 const RED='#e0162b', INK='#0a0a0b', CREAM='#f2e8d5';
@@ -193,7 +272,7 @@ function mkF(slot,kind,isBot,level,name){
     st:'idle',mv:null,mf:0,chain:0,hitIds:0,stun:0,hs:0,blocking:false,blockF:0,crack:0,dashF:0,dashDir:1,dashCD:0,
     shield:0,respawn:0,dropT:0,finT:0,mark:null,hitBy:[],lastHit:-1,lastHitF:-9999,
     dF:0,dDir:1,dodgeCD:0,conn:0,upUsed:false,sideUsed:false,adUsed:false,inp:0,prev:0,q:0,qT:0,tapD:0,tapF:-99,bot:{t:0,hold:0,tap:0,combo:0},
-    hits:0,dmg:0,kos:0,falls:0,pops:0,fins:0,cmb:0,cmbS:0,cmbF:-999,dcw:0,thread:null,glide:0,gliding:0,curse:0,float:0,hide:0,cage:0,echo:null,hx:[],hy:[]};
+    chill:0,stick:null,fuel:60,echoCD:0,tr:null,plant:false,thrust:0,hits:0,dmg:0,kos:0,falls:0,pops:0,fins:0,cmb:0,cmbS:0,cmbF:-999,dcw:0,thread:null,glide:0,gliding:0,curse:0,float:0,hide:0,cage:0,echo:null,hx:[],hy:[]};
 }
 function botKindFor(p1,i){if(FT[p1]){const o=PLAY_SIM.filter(k=>k!==p1);return o.length?o[i%o.length]:p1;}return (i%2===0?(p1==='A'?'B':'A'):p1);}
 function newMatch(o){
@@ -209,7 +288,8 @@ function newMatch(o){
 function step(S,ins){
   S.tick++;
   for(const f of S.F){
-    const inp=f.out?0:(f.isBot?botThink(S,f):(ins[f.slot]|0));
+    let inp=f.out?0:(f.isBot?botThink(S,f):(ins[f.slot]|0));
+    if(f.curse>0&&TUNE.flip&&(f.ground||TUNE.flipAir))inp=(inp&~(B.L|B.R))|((inp&B.L)?B.R:0)|((inp&B.R)?B.L:0); // the Hexer's curse: left is right for a few seconds
     const pr=inp&~f.prev; f.prev=inp; f.inp=inp;
     if(pr){f.q|=pr;f.qT=6;} else if(f.qT>0&&--f.qT===0) f.q=0;
     if(pr&(B.L|B.R)){const d=(pr&B.L)?B.L:B.R;if(f.tapD===d&&S.tick-f.tapF<=14){f.q|=B.DASH;f.qT=6;f.tapD=0;}else{f.tapD=d;f.tapF=S.tick;}}
@@ -246,7 +326,7 @@ function upd(S,f){
   if(f.dodgeCD>0) f.dodgeCD--;
   if(f.dropT>0) f.dropT--;
   if(f.mark&&--f.mark.t<=0) f.mark=null;
-  if(f.dcw>0)f.dcw--;if(f.thread&&--f.thread.l<=0)f.thread=null;if(f.curse>0)f.curse--;if(f.float>0)f.float--;if(f.hide>0)f.hide--;if(f.cage>0)f.cage--;
+  if(f.dcw>0)f.dcw--;if(f.thread&&--f.thread.l<=0)f.thread=null;if(f.curse>0&&--f.curse===0)f.curseImm=120;if(f.curseImm>0)f.curseImm--;if(f.ledgeCD>0)f.ledgeCD--;if(f.chill>0)f.chill--;if(f.float>0)f.float--;if(f.hide>0)f.hide--;if(f.cage>0)f.cage--;
   if(f.kind==='rush'&&f.fz>0)f.dashCD=Math.min(f.dashCD,2);
   if(f.fz>0){f.fz--;f.frenzy=f.fz/FZ_LEN*100;if(f.fz===0){f.frenzy=0;ev(S,'fzend',{s:f.slot});}}
   const inp=f.inp, dir=((inp&B.R)?1:0)-((inp&B.L)?1:0);
@@ -282,11 +362,21 @@ const ROUTES={
     open:{n:'a_c1',f:'a_clunge',u:'a_c4',d:'a_clow',air:'a_ac1'},hopen:{n:'a_hcleave',f:'a_hdrive',u:'a_hup',d:'a_hsplit'}},
   rush:{L:{c1:'r_jabs',low:'r_low',dash:'r_jabs'},late:{},up:'r_c4',down:'r_low',lowRep:1,fwd:'r_dash',H:{c1:'r_launch',mash:'r_launch',dash:'r_launch',low:'r_launch'},auto:{mash:'r_jabend'},
     open:{n:'r_c1',f:'r_dash',u:'r_c4',d:'r_low'},hopen:{n:'r_hspin',f:'r_hthrust',u:'r_hup',d:'r_hsplit'}}};
+/* v0.2.14 the seven, same grammar (forge design/fighter-kits-v2.0.md) */
+for(const [k,p] of [['grap','g'],['boun','b'],['ward','w'],['anch','n'],['hex','h'],['echo','e'],['rock','k']]){
+  const f=p==='w'?'w_cshield':p==='n'?'n_cspear':p==='h'?'h_cstaff':p==='g'?'g_cstep':p==='b'?'b_cstep':p+'_cdash',lo=p==='w'?'w_slide':p==='g'?'g_cstomp':p+'_clow',
+    c3=p==='g'?'g_clutch':p+'_c3',end=FT[k].end;
+  ROUTES[k]={L:{c1:p+'_c2',c2:c3,lunge:p+'_c2',low:p+'_c2',pierce:c3},late:p==='b'?{c2:'b_cdel'}:{},up:p+'_cup',down:lo,fwd:f,
+    H:{c1:end,c2:end,lunge:end,pierce:end,low:p==='g'?'g_hquake':p==='w'?'w_hfrost':p==='n'?'n_hdrop':p==='h'?'h_hsink':p==='b'?'b_hsweep':p==='e'?'e_hsplit':'k_hspin'},
+    open:{n:p+'_c1',f,u:p+'_cup',d:lo},
+    hopen:{n:end,f:{g:'g_hcharge',b:'b_hthrust',w:'w_hram',n:'n_hspear',h:'h_hstaff',e:'e_hthrust',k:'k_hblast'}[p],u:p+'_hup',d:{g:'g_hquake',b:'b_hsweep',w:'w_hfrost',n:'n_hdrop',h:'h_hsink',e:'e_hsplit',k:'k_hspin'}[p]}};}
 /* which move a button makes: held direction picks it (up = jump key held, or pressed right before) */
 function pick(f,bt,dir,forceUp){
   const up=forceUp||(f.inp&B.JUMP),down=!up&&(f.inp&B.DOWN);
   const ft=FT[f.kind],ro=ROUTES[f.kind];
   if(ro&&bt!=='S'){const o=bt==='L'?ro.open:ro.hopen,k=f.ground?(up?o.u:down?o.d:dir?o.f:o.n):(bt==='L'&&!up&&!down&&!dir?o.air:null);if(k&&MOVES[k])return k;}
+  if(bt==='S'&&down&&!up&&f.kind==='anch'&&f.plant)return 'n_tele';
+  if(bt==='S'&&down&&!up&&f.kind==='rock'&&f.ground)return 'k_turret';
   if(bt==='S'){if(up)return f.upUsed?null:(ft?ft.sp.u:'uspec');if(down)return ft?ft.sp.d:(f.kind==='A'?'dspecA':'dspecB');if(dir)return(!f.ground&&f.sideUsed)?null:(ft?ft.sp.s:'sspec');return ft?ft.sp.n:'special';}
   if(f.ground){if(bt==='L')return up?'utilt':down?'dtilt':dir?'ftilt':'light';return up?'usmash':down?'dsmash':dir?'fsmash':'heavy';}
   if(bt==='L')return up?'uair':down?'dair':dir?'fair':'nair';
@@ -320,6 +410,7 @@ function idle(S,f,dir){
   if((q&B.DOWN)&&f.ground&&f.plat>=0){f.q&=~B.DOWN;f.dropT=12;f.ground=false;f.y+=1;}
 }
 function atk(S,f){
+  if(f.curse>0&&TUNE.heavyLimb&&S.tick%3===0)return; // heavy limbs: a cursed fighter's moves run slower
   const m=MOVES[f.mv]; f.mf++;
   const dir=((f.inp&B.R)?1:0)-((f.inp&B.L)?1:0),done=f.mf>=m.su+m.ac;
   if(m.lunge&&f.mf===m.su&&f.ground)f.vx=f.face*m.lunge;
@@ -390,6 +481,11 @@ function spec9(S,f,m){
   if(m.zone==='pull'){S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='pull'));S.Z.push({k:'pull',o:f.slot,x:f.x+f.face*70,y:f.y,r:170,life:300});ev(S,'zone',{s:f.slot,k:'pull',x:f.x+f.face*70,y:f.y});}
   if(m.zone==='wall'){S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='wall'&&!z.cell));S.Z.push({k:'wall',o:f.slot,x:f.x+f.face*(DIM[f.kind].w/2+30),y:f.y,w:22,h:150,life:240,hm:0,cd:0});ev(S,'zone',{s:f.slot,k:'wall',x:f.x+f.face*60,y:f.y});}
   if(m.zone==='curse'){S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='curse'));S.Z.push({k:'curse',o:f.slot,x:f.x,y:f.y,r:140,life:300});ev(S,'zone',{s:f.slot,k:'curse',x:f.x,y:f.y});}
+  if(m.zone==='mine'){const mn=S.Z.filter(z=>z.o===f.slot&&z.k==='mine'&&z.life>0);if(mn.length>=2)mn[0].life=0;S.Z.push({k:'mine',o:f.slot,x:f.x+f.face*34,y:f.y,arm:30,life:600,hm:0});ev(S,'zone',{s:f.slot,k:'mine',x:f.x+f.face*34,y:f.y});}
+  if(m.zone==='turret'){S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='turret'));S.Z.push({k:'turret',o:f.slot,x:f.x+f.face*44,y:f.y,face:f.face,cd:20,life:300,hm:0});ev(S,'zone',{s:f.slot,k:'turret',x:f.x+f.face*44,y:f.y});}
+  if(f.kind==='anch'&&m.rise&&!f.ground&&Math.abs(f.x)>MAIN.x1-40&&Math.abs(f.x)<MAIN.x1+320&&f.y>-170){const ex=Math.sign(f.x)*MAIN.x1;f.vx=-Math.sign(f.x)*12;f.vy=Math.min(f.vy,-15);ev(S,'tether',{s:f.slot,x:f.x,y:f.y-60,x2:ex,y2:0});}
+  if(f.kind==='ward'&&m.rise&&!f.ground&&!(f.ledgeCD>0)){S.Z=S.Z.filter(z=>!(z.o===f.slot&&z.k==='ledge'));S.Z.push({k:'ledge',o:f.slot,x:f.x,y:f.y+6,w:110,life:180,hm:0});f.ledgeCD=240;ev(S,'zone',{s:f.slot,k:'ledge',x:f.x,y:f.y});}
+  if(m.tele){const z=S.Z.find(z=>z.o===f.slot&&z.k==='pull');if(z){const ox=f.x,oy=f.y;f.x=z.x;f.y=z.y;f.vx=0;f.vy=0;z.life=0;f.plant=false;ev(S,'blink',{s:f.slot,x:ox,y:oy,x2:f.x,y2:f.y});}}
   if(m.echo==='place'){f.echo={x:f.x,y:f.y,face:f.face,t:720};ev(S,'echo',{s:f.slot,x:f.x,y:f.y});}
   if(m.echo==='swap'&&f.echo){const ex=f.echo.x,ey=f.echo.y;f.echo.x=f.x;f.echo.y=f.y;f.x=ex;f.y=ey;f.vy=0;ev(S,'blink',{s:f.slot,x:f.echo.x,y:f.echo.y,x2:f.x,y2:f.y});}
   if(m.echo==='recall'&&f.echo){const ox=f.x,oy=f.y;f.x=f.echo.x;f.y=f.echo.y;f.vx=0;f.vy=0;f.echo=null;ev(S,'blink',{s:f.slot,x:ox,y:oy,x2:f.x,y2:f.y});}
@@ -407,15 +503,29 @@ function world9(S){
   for(const z of S.Z){z.life--;const o=S.F[z.o];
     for(const t of S.F){if(t.slot===z.o||!hittable(t))continue;const dx=t.x-z.x,dy=(t.y-DIM[t.kind].h/2)-(z.y-50);
       if(z.k==='pull'){const r=z.r*(o.fz>0?1.6:1);if(Math.abs(dx)<r&&Math.abs(dy)<r*0.8&&t.st!=='atk')t.vx-=Math.sign(dx)*(o.fz>0?1.1:0.55);}
-      else if(z.k==='curse'){if(Math.hypot(dx,dy)<z.r)t.curse=Math.max(t.curse,40);}
+      else if(z.k==='curse'){if(Math.hypot(dx,dy)<z.r&&!(t.curseImm>0))t.curse=Math.max(t.curse,40);}
       else if(z.k==='flame'){if(Math.abs(dx)<z.r&&Math.abs(dy)<60)zoneHit(S,z,t,'k_flame',Math.sign(dx)||1);}
       else if(z.k==='wall'&&o.fz>0){if(z.cd>0)continue;const d=DIM[t.kind];if(Math.abs(dx)<z.w/2+d.w/2+4&&t.y>z.y-z.h&&t.y-d.h<z.y){applyHit(S,o,t,'w_touch',Math.sign(dx)||1,z.x,true);z.cd=30;}}
+      else if(z.k==='mine'){if(z.arm>0||z.life<=0)continue;if(Math.abs(t.x-z.x)<44&&t.y>z.y-100&&t.y-DIM[t.kind].h<z.y+10){applyHit(S,o,t,'h_det',Math.sign(t.x-z.x)||1,z.x,true);z.life=0;ev(S,'boom',{s:z.o,x:z.x,y:z.y,k:'hex'});}}
       else if(z.k==='bolt'){if(z.d>0)continue;if(t.ground&&Math.abs(t.x-z.x)<60)zoneHit(S,z,t,'r_rail',Math.sign(dx)||1);}}
-    if(z.cd>0)z.cd--;if(z.d>0)z.d--;if(z.k==='bolt'&&z.d<=0)z.x+=z.v;}
+    if(z.arm>0)z.arm--;
+    if(z.k==='turret'&&--z.cd<=0&&o&&!o.out){z.cd=40;S.P.push({o:z.o,x:z.x+z.face*30,y:z.y-38,vx:z.face*12,vy:0,life:60,w:22,h:12,mv:'k_tshot'});ev(S,'shot',{s:z.o,x:z.x,y:z.y-38,d:z.face,mv:'k_tshot'});}
+    if(z.k!=='turret'&&z.cd>0)z.cd--;if(z.d>0)z.d--;if(z.k==='bolt'&&z.d<=0)z.x+=z.v;}
   S.Z=S.Z.filter(z=>z.life>0);
+  // v0.2.14 Echo's shadow follows a beat behind (18 frames) until it is placed, swapped or broken
+  for(const f of S.F){if(f.kind!=='echo')continue;if(f.out||f.respawn){if(f.echo&&f.echo.follow)f.echo=null;f.tr=null;continue;}
+    if(!f.tr)f.tr=[];f.tr.push(f.x,f.y);if(f.tr.length>60)f.tr.splice(0,2);
+    if(f.echoCD>0){f.echoCD--;continue;}
+    if(!f.echo)f.echo={x:f.x,y:f.y,face:f.face,t:1e9,follow:1};
+    if(f.echo.follow){f.echo.x=f.tr[0];f.echo.y=f.tr[1];f.echo.face=f.face;f.echo.t=1e9;}}
+  // the Anchor drags everything toward him while he winds up a heavy; Hexer's sticky bolt bursts
+  for(const f of S.F){if(f.kind==='anch')f.plant=S.Z.some(z=>z.o===f.slot&&z.k==='pull'&&z.life>0);
+    if(f.kind!=='anch'||f.st!=='atk'||f.out||f.respawn)continue;const m=MOVES[f.mv];if(!m||m.cls!=='heavy'||f.mf>=m.su+m.ac)continue;
+    for(const t of S.F){if(t===f||!hittable(t)||t.st==='atk')continue;const dx=t.x-f.x;if(Math.abs(dx)<260&&Math.abs(dx)>44&&Math.abs(t.y-f.y)<160)t.vx-=Math.sign(dx)*0.8;}}
+  for(const t of S.F){if(t.stick&&--t.stick.t<=0){const o=S.F[t.stick.o];t.stick=null;if(o&&hittable(t)){applyHit(S,o,t,'h_det',Math.sign(t.x-o.x)||1,t.x,true);ev(S,'boom',{s:o.slot,x:t.x,y:t.y-50,k:'hex'});}}}
   // Echo's copies
   for(const g of S.G){g.mf++;const hb=ghostBox(g);if(!hb)continue;const o=S.F[g.o];
-    for(const t of S.F){if(t.slot===g.o||!hittable(t)||(g.hm&(1<<t.slot)))continue;if(ov(hb,body(t))){g.hm|=1<<t.slot;applyHit(S,o,t,g.mv,g.face,hb[0]+hb[2]/2,true);}}}
+    for(const t of S.F){if(t.slot===g.o||!hittable(t)||(g.hm&(1<<t.slot)))continue;if(ov(hb,body(t))){g.hm|=1<<t.slot;S._ghost=1;applyHit(S,o,t,g.mv,g.face,hb[0]+hb[2]/2,true);S._ghost=0;}}}
   S.G=S.G.filter(g=>{const m=MOVES[g.mv];return g.mf<m.su+m.ac+4;});
   for(const f of S.F)if(f.echo&&--f.echo.t<=0)f.echo=null;
   // Rocket rider's afterburner: a burning trail
@@ -444,6 +554,7 @@ function physics(S,f,dir){
   if(f.st==='idle'&&!f.blocking){
     const WK=walkOf(S,f);
   if(f.kind==='rush'&&!f.ground&&(f.inp&B.JUMP)&&f.vy>0&&(f.jumps>=maxJ(f)||f.glide)){f.gliding=1;f.vy=Math.min(f.vy,1.6);if(dir)f.vx=clamp(f.vx+dir*0.6,-9.5,9.5);}else f.gliding=0;
+    if(f.kind==='rock'){if(!f.ground&&(f.inp&B.JUMP)&&f.jumps>=maxJ(f)&&f.fuel>0&&f.vy>-6){f.fuel--;f.thrust=1;f.vy=Math.max(f.vy-GRAV*gravOf(S,f)-0.7,-3.6);if(dir)f.vx=clamp(f.vx+dir*0.5,-10,10);}else f.thrust=0;if(f.ground)f.fuel=Math.min(32,f.fuel+2);}
     if(f.ground){f.vx+=clamp(dir*WK-f.vx,-2.5,2.5);}
     else{if(dir&&Math.abs(f.vx)<=WK)f.vx=clamp(f.vx+dir*0.8,-WK,WK);if(Math.abs(f.vx)>WK)f.vx*=0.97;}
   }else if(f.st==='stun'){f.vx*=f.ground?0.85:0.965;}
@@ -457,7 +568,8 @@ function physics(S,f,dir){
   if(f.vy>=0){
     if(oy<=0&&f.y>=0&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1){f.y=0;f.vy=0;f.ground=true;f.plat=-1;}
     else if(f.dropT===0){for(let i=0;i<PLATS.length;i++){const p=PLATS[i];
-      if(oy<=p.y&&f.y>=p.y&&f.x>p.x0-hw*0.6&&f.x<p.x1+hw*0.6){f.y=p.y;f.vy=0;f.ground=true;f.plat=i;break;}}}
+      if(oy<=p.y&&f.y>=p.y&&f.x>p.x0-hw*0.6&&f.x<p.x1+hw*0.6){f.y=p.y;f.vy=0;f.ground=true;f.plat=i;break;}}
+      if(!f.ground)for(const z of S.Z){if(z.k!=='ledge'||z.life<=0)continue;if(oy<=z.y&&f.y>=z.y&&Math.abs(f.x-z.x)<z.w/2+hw*0.5){f.y=z.y;f.vy=0;f.ground=true;f.plat=-2;break;}}}
   }
   if(!f.ground&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1&&f.y>0&&f.y-d.h<MAIN.depth){
     if(oy-d.h>=MAIN.depth-0.01){f.y=MAIN.depth+d.h;if(f.vy<0)f.vy=0;}
@@ -526,7 +638,9 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   }
   if(t.mark&&t.mark.by===a.slot){dmg*=2;t.mark=null;ev(S,'markpop',{x:t.x,y:hy});}
   if(a.kind==='ass'&&a.fz>0&&t.face===dir&&!m.pull){dmg*=1.5;kb*=1.2;ev(S,'crit',{s:a.slot,x:hx,y:hy});}
-  if(mv==='h_pop'&&t.curse>0)dmg*=1.5;
+  if(a.kind==='hex'&&m.cls==='heavy'&&t.curse>0)dmg*=1.4; // her heavies hit cursed fighters harder
+  if(m.tip&&!proj){const rr=Math.abs(t.x-a.x)-DIM[a.kind].w/2;if(rr>m.reach*0.55){dmg*=1.4;kb*=1.3;ev(S,'tip',{s:a.slot,x:hx,y:t.y-DIM[t.kind].h*0.6,d:dir});}} // Bouncer's sweet spot
+  if(S._ghost)dmg*=TUNE.ghost; // Echo's copy hits at half strength
   if(a.kind==='boun')kx*=1.25;
   // v0.2.10 combo decay: a string keeps its bite for a few hits, then damage and hit-stun fade, and hit 13 breaks you out
   {const cont=t.st==='stun'&&S.tick-(t.cmbF||-999)<=45;t.cmb=cont?(t.cmb||0)+1:1;t.cmbS=cont?(t.cmbS||0)+(m.multi?0.34:1):1;t.cmbF=S.tick;if(t.cmbS>3&&!m.sp)dmg*=Math.max(0.45,1-0.06*(t.cmbS-3));} // stun fades per hit; damage fades per move (a multi-hit counts a third a hit)
@@ -534,9 +648,10 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   t.hp-=dmg;
   if(!t.broken&&t.hp<=0){t.hp=0;t.broken=true;t.brokenT=0;launch=true;}
   if(t.broken)t.hp=0;
-  const k=kb*(RULES.legacy?1+0.01*lost:RULES.kb)*(wasBroken?2.5:1)*(FT[t.kind]?FT[t.kind].wt:1)*(a.kind==='hex'&&a.fz>0&&t.curse>0?1.3:1);
+  const k=kb*(RULES.legacy?1+0.01*lost:RULES.kb)*(wasBroken?2.5:1)*(FT[t.kind]?FT[t.kind].wt:1)*(FT[t.kind]&&FT[t.kind].b==='HOLDERS'&&t.ground&&!wasBroken&&!RULES.legacy?TUNE.footing:1)*(a.kind==='hex'&&a.fz>0&&t.curse>0?1.3:1);
   if(m.jab&&t.broken)ky=0.55;
   if(ky<0&&t.ground)ky=0.5; // a spike on the ground just pops them up
+  if(a.kind==='boun'&&!t.ground&&!t.broken&&m.cls!=='grab'&&Math.abs(t.x)>MAIN.x1-30&&t.y>-140){dir=Math.sign(t.x);kx=0.55;ky=-0.55;ev(S,'edge',{s:a.slot,x:t.x,y:t.y-50,d:dir});} // waits at the edge so you never get back in
   t.vx=dir*k*kx;t.vy=(m.jab&&!t.broken)?-k*0.25:ky>=0?-(k*ky+2):-k*ky;
   if(m.jab&&!proj&&!t.broken&&a.ground)a.vx=dir*k; // step in with the push so the light chain stays together
   t.st='stun';t.stun=t.broken?40:m.stun;if(!t.broken&&t.cmb>4)t.stun=Math.max(3,Math.round(t.stun*Math.max(0.3,1-0.07*(t.cmb-4))));t.mv=null;t.dF=0;t.blocking=false;t.blockF=0;t.chain=0;t.brokenT=0;
@@ -546,9 +661,11 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   if(a.fz===0&&a!==t)a.frenzy=Math.min(100,a.frenzy+(RULES.legacy?3:RULES.fzGive));
   t.hitBy=t.hitBy.filter(h=>S.tick-h.f<180&&h.s!==a.slot);t.hitBy.push({s:a.slot,f:S.tick});
   const n=t.hitBy.length,gm=n>=3?3:n===2?2:1;
-  if(t.fz===0)t.frenzy=Math.min(100,t.frenzy+(RULES.legacy?5:(1+dmg*RULES.fzHurt))*gm);
+  if(t.fz===0)t.frenzy=Math.min(100,t.frenzy+(RULES.legacy?5:(RULES.fzBase+dmg*RULES.fzHurt))*gm);
   if(mv==='special'&&a.kind==='B')t.mark={by:a.slot,t:300};
-  if(m.curse)t.curse=Math.max(t.curse,m.curse);
+  if(m.curse&&!(t.curseImm>0))t.curse=Math.max(t.curse,m.curse);
+  if(m.chill)t.chill=Math.max(t.chill|0,m.chill);if(m.sticky)t.stick={o:a.slot,t:m.sticky};
+  if(t.kind==='echo'&&t.echo&&t.echo.follow&&!t.broken){ev(S,'shatter',{s:t.slot,x:t.echo.x,y:t.echo.y});t.echo=null;t.echoCD=150;} // hit Echo and the copy breaks for a moment
   if(m.cage){t.cage=m.stun;t.vx=0;t.vy=Math.min(t.vy,0)*0.2;}
   if(a.kind==='rush'&&!proj)a.dcw=24;
   if(mv==='a_blade')a.thread={x:t.x+dir*-10,y:t.y-62,d:dir,l:45};
@@ -563,7 +680,7 @@ function ko(S,f){
   if(f.lastHit>=0&&f.lastHit!==f.slot&&S.tick-f.lastHitF<300)S.F[f.lastHit].kos++;
   ev(S,'ko',{s:f.slot,x:clamp(f.x,-BLAST_X,BLAST_X),y:clamp(f.y,BLAST_UP,BLAST_DOWN)});
   if(f.fz>0){f.fz=0;f.frenzy=0;}
-  Object.assign(f,{finT:0,thread:null,curse:0,float:0,hide:0,cage:0,echo:null,dcw:0,st:'idle',mv:null,vx:0,vy:0,broken:false,sdBroken:false,mark:null,blocking:false,blockF:0,hs:0,lastHit:-1,x:0,y:-3000,hitBy:[]});
+  Object.assign(f,{finT:0,thread:null,chill:0,stick:null,echoCD:0,tr:null,fuel:60,curse:0,float:0,hide:0,cage:0,echo:null,dcw:0,st:'idle',mv:null,vx:0,vy:0,broken:false,sdBroken:false,mark:null,blocking:false,blockF:0,hs:0,lastHit:-1,x:0,y:-3000,hitBy:[]});
   if(f.lives<=0){f.lives=0;f.out=true;}else f.respawn=RESPAWN_F;
 }
 function respawnAt(S,f){
@@ -581,6 +698,7 @@ function bell(S){
 }
 
 /* ---------- bots (inside the step, seeded) ---------- */
+const BREACH={};function reachOf(k){if(BREACH[k]!=null)return BREACH[k];const ro=ROUTES[k],w=DIM[k]?DIM[k].w/2:20;let r=70;if(ro&&ro.open){r=Math.max(MOVES[ro.open.n].reach,MOVES[ro.open.f].reach*0.8)-8;}return BREACH[k]=Math.max(70,r)+w;}
 function botThink(S,f){
   if(f.level==='idle'||f.respawn>0)return 0;
   const P=BOT[f.level]||BOT.normal,b=f.bot;
@@ -589,10 +707,14 @@ function botThink(S,f){
   let hold=0,tap=0;
   const off=f.x<MAIN.x0+12||f.x>MAIN.x1-12;
   if(!f.ground&&(off||f.y>0)&&f.st!=='stun'){
-    hold=f.x<0?B.R:B.L;
-    if(f.vy>-1&&f.jumps<2)tap=B.JUMP;
-    else if(f.vy>0&&!f.upUsed&&f.jumps>=2&&(f.y>-60||Math.abs(f.x)>880)){b.hold=hold;b.t=Math.min(b.t,4);return hold|B.JUMP|B.SPECIAL;} // up + Q to recover
-    else if((f.y>-40||Math.abs(f.x)>900)&&f.dashCD===0&&f.jumps>=2)tap=B.DASH;
+    // v0.2.14 every fighter recovers the same smart way: below the lip, drift out to the side first; use every jump, then the up special; fliers and gliders hold jump
+    const under=f.y>-10&&Math.abs(f.x)<MAIN.x1+DIM[f.kind].w/2+6,mj=maxJ(f);
+    hold=under?(f.x<0?B.L:B.R):(f.x<0?B.R:B.L);
+    if(f.vy>-1&&f.jumps<mj&&!(under&&f.y<MAIN.depth))tap=B.JUMP;
+    else if(f.vy>0&&!f.upUsed&&f.jumps>=mj&&!under&&(f.y>-60||Math.abs(f.x)>880)){b.hold=hold;b.t=Math.min(b.t,4);return hold|B.JUMP|B.SPECIAL;} // up + Q to recover
+    else if((f.y>-40||Math.abs(f.x)>900)&&f.dashCD===0&&f.jumps>=mj&&!under)tap=B.DASH;
+    if(f.jumps>=mj&&(f.kind==='rock'||f.kind==='rush')&&!under)hold|=B.JUMP; // fly on the rocket / glide
+    if(f.kind==='echo'&&f.echo&&f.echo.y<f.y-50&&f.jumps>=mj&&f.vy>0){b.t=Math.min(b.t,4);return B.DOWN|B.SPECIAL;} // rewind to the shadow
     b.hold=hold;b.tap=0;b.t=Math.min(b.t,4);return hold|tap;
   }
   let tg=null,best=1e9;
@@ -622,7 +744,8 @@ function botThink(S,f){
   if(tg.st==='atk'&&Math.abs(tdx)<150&&Math.abs(tdy)<100&&f.ground&&f.st==='idle'&&rnd(S)<P.block){
     b.hold=B.BLOCK|faceT;b.t=Math.max(b.t,10);return b.hold;}
   // attack
-  if(Math.abs(tdx)<(DIM[f.kind].w/2+70)&&Math.abs(tdy)<70&&rnd(S)<P.aggr){
+  const RR=reachOf(f.kind);
+  if(Math.abs(tdx)<RR&&Math.abs(tdy)<70&&rnd(S)<P.aggr){
     b.hold=0;
     if(tg.broken&&f.fz>0)return faceT|B.SPECIAL;
     const r=rnd(S),facing=f.face===Math.sign(tdx);
@@ -639,8 +762,9 @@ function botThink(S,f){
   if(FT[f.kind]&&Math.abs(tdx)>200&&Math.abs(tdy)<70&&rnd(S)<0.18*P.aggr&&f.ground){b.hold=0;if(f.face!==Math.sign(tdx))return faceT;
     const z=f.kind;return (z==='ass'||z==='anch'||z==='hex'||z==='rock'||z==='ward')?B.SPECIAL:(z==='rush'||z==='boun'||z==='grap')?faceT|B.SPECIAL:B.SPECIAL;}
   if(f.kind==='A'&&Math.abs(tdx)>260&&Math.abs(tdy)<60&&rnd(S)<0.3*P.aggr){b.hold=0;return f.face===Math.sign(tdx)?B.SPECIAL:faceT;}
-  // move
+  // move (Holders keep their spacing: they stop at the tip of their reach and let you walk in)
   hold=toward;
+  if(FT[f.kind]&&FT[f.kind].b==='HOLDERS'&&f.ground&&gx===tg.x&&adx<RR*0.92&&Math.abs(tdy)<70)hold=0;
   const edge=MAIN.x1-70;
   if(f.ground&&f.plat===-1&&Math.abs(f.x)>edge&&Math.sign(dx)===Math.sign(f.x)&&Math.abs(gx)>MAIN.x1)hold=0;
   if(dy<-110&&f.ground&&rnd(S)<0.6)tap|=B.JUMP;
@@ -1052,8 +1176,13 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'finisher':break; // v0.2.7: nothing on top of the x-ray; the poster follows
     case 'shake':if(S&&S.F[e.s]){fx.prism(e.x,e.y-50,230,{n:30,l:50});}break;
     case 'ko':fx.prism(e.x,e.y,150,{n:18,l:30});break;
-    case 'blink':fx.smoke(e.x,e.y-50,e.x2,e.y2-50,FT.ass.col,{puff:'#4d6a72',n:8,r:20,l:24,w:9});break;
+    case 'blink':fx.smoke(e.x,e.y-50,e.x2,e.y2-50,(S&&S.F[e.s])?pcol(S.F[e.s]):FT.ass.col,{puff:'#4d6a72',n:8,r:20,l:24,w:9});break;
     case 'smoke':fx.smoke(e.x-50,e.y-30,e.x+50,e.y-70,FT.ass.col,{puff:'#22313a',n:14,r:36,l:64,w:3});break;
+    case 'tip':fx.crescents(e.x,e.y,d,'#fff6e6',2,{r:44,l:12});fx.flame(e.x,e.y,56,d,CREAM,nc,{n:10,l:12});break;
+    case 'edge':fx.beam(e.x,e.y-120,e.x+d*40,e.y+260,nc,{w:12,ribbon:true,l:18});fx.crescents(e.x,e.y,d,CREAM,2,{r:40});break;
+    case 'tether':fx.beam(e.x,e.y,e.x2,e.y2,nc,{w:6,ribbon:true,l:16});break;
+    case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
+    case 'boom':fx.flame(e.x,e.y,70,0,CREAM,nc,{n:14,l:16});fx.prism(e.x,e.y-20,80,{n:10,l:16});break;
     case 'crit':fx.flame(e.x,e.y,84,0,'#ffffff',FT.ass.col,{n:16});fx.crescents(e.x,e.y,1,CREAM,2,{r:36});fx.crescents(e.x,e.y,-1,CREAM,2,{r:36});break;
   }}}
 {const ev1=fx.events.bind(fx);fx.events=function(E){ev1(E);v2events(E);};}
@@ -1258,6 +1387,30 @@ function drawWorld(sil){
     ctx.fillStyle='rgba(242,232,213,0.18)';ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fill();
     ctx.fillStyle=CREAM;ctx.fillRect(-14,-14,28,28);ctx.fillStyle=INK;ctx.fillRect(-6,-6,12,12);ctx.restore();
     ctx.setTransform(1,0,0,1,0,0);worldXf();}
+  // v0.2.14 the seven's tools on screen (they were invisible): walls, the anchor, hex mines, the turret, Echo's shadow, curses and chills
+  if(!sil){ctx.save();const T=S.tick;
+    for(const z of S.Z){const o=S.F[z.o],c=o?pcol(o):CREAM,a=Math.min(1,z.life/30);ctx.globalAlpha=a;
+      if(z.k==='wall'){ctx.fillStyle='rgba(8,16,40,0.85)';ctx.fillRect(z.x-z.w/2,z.y-z.h,z.w,z.h);ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.lineWidth=3;ctx.globalAlpha=a*(o&&o.fz>0?0.95:0.6);ctx.strokeRect(z.x-z.w/2,z.y-z.h,z.w,z.h);
+        ctx.beginPath();for(let y=z.y-z.h+20;y<z.y;y+=26){ctx.moveTo(z.x-z.w/2,y);ctx.lineTo(z.x,y-10);ctx.lineTo(z.x+z.w/2,y);}ctx.stroke();ctx.globalAlpha=a*0.18;ctx.fillStyle=c;ctx.fillRect(z.x-z.w/2-10,z.y-z.h,z.w+20,z.h);ctx.globalCompositeOperation='source-over';}
+      else if(z.k==='pull'){const r=z.r*(o&&o.fz>0?1.6:1),cy=z.y-50;ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;for(let i=0;i<3;i++){const q=1-((T*0.015+i/3)%1);ctx.globalAlpha=a*0.45*(1-q*0.6);ctx.lineWidth=2+q*2;ctx.beginPath();ctx.arc(z.x,cy,r*q,0,7);ctx.stroke();}
+        ctx.globalAlpha=a;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(z.x,z.y-70);ctx.lineTo(z.x,z.y-12);ctx.moveTo(z.x-16,z.y-58);ctx.lineTo(z.x+16,z.y-58);ctx.moveTo(z.x-22,z.y-26);ctx.quadraticCurveTo(z.x,z.y+2,z.x+22,z.y-26);ctx.stroke();ctx.globalCompositeOperation='source-over';}
+      else if(z.k==='curse'){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.globalAlpha=a*0.5;ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.lineDashOffset=-T;ctx.beginPath();ctx.ellipse(z.x,z.y-4,z.r,z.r*0.22,0,0,7);ctx.stroke();ctx.setLineDash([]);ctx.globalCompositeOperation='source-over';}
+      else if(z.k==='mine'){const arm=!(z.arm>0),bl=arm&&(T>>3)%2===0;ctx.save();ctx.translate(z.x,z.y-14);ctx.rotate(T*0.03);ctx.fillStyle=INK;ctx.strokeStyle=c;ctx.lineWidth=3;ctx.globalAlpha=a*(arm?1:0.45);ctx.beginPath();for(let i=0;i<6;i++){const g=i/6*6.283;ctx.lineTo(Math.cos(g)*13,Math.sin(g)*13);}ctx.closePath();ctx.fill();ctx.stroke();
+        if(arm){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*(bl?0.9:0.35);ctx.fillStyle=c;ctx.beginPath();ctx.arc(0,0,bl?24:16,0,7);ctx.fill();}ctx.restore();}
+      else if(z.k==='turret'){ctx.fillStyle=INK;ctx.strokeStyle=c;ctx.lineWidth=3;ctx.fillRect(z.x-16,z.y-34,32,34);ctx.strokeRect(z.x-16,z.y-34,32,34);ctx.fillRect(z.x+(z.face>0?10:-34),z.y-42,24,8);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*(z.cd<8?1:0.5);ctx.fillStyle=c;ctx.beginPath();ctx.arc(z.x,z.y-20,6,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';}
+      else if(z.k==='ledge'){ctx.fillStyle='rgba(10,20,46,0.9)';ctx.beginPath();ctx.moveTo(z.x-z.w/2,z.y);ctx.lineTo(z.x+z.w/2,z.y);ctx.lineTo(z.x+z.w/2-14,z.y+16);ctx.lineTo(z.x-z.w/2+14,z.y+16);ctx.closePath();ctx.fill();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.lineWidth=3;ctx.globalAlpha=a*(z.life<45&&(T>>2)%2?0.3:0.85);ctx.stroke();ctx.globalCompositeOperation='source-over';}
+      else if(z.k==='flame'){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*0.5;ctx.fillStyle=c;ctx.beginPath();ctx.arc(z.x,z.y,z.r*(0.6+0.4*Math.sin(T*0.5+z.x)),0,7);ctx.fill();ctx.globalCompositeOperation='source-over';}
+      else if(z.k==='bolt'&&!(z.d>0)){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(z.x-30,0);for(let i=0;i<5;i++)ctx.lineTo(z.x-30+i*15,-(i%2?24:6));ctx.stroke();ctx.globalCompositeOperation='source-over';}}
+    ctx.globalAlpha=1;
+    for(const f of S.F){if(f.out||f.respawn||!f.echo||!sprOk(f.kind))continue;const sp=SPR[f.kind],e=f.echo;ctx.save();ctx.translate(e.x,e.y);ctx.globalAlpha=(e.follow?0.42:0.62)*(0.85+0.15*Math.sin(T*0.2));sprBlit(sp,sp.glow,Math.abs(f.vx)>1.5?((T>>3)&1?sp.fr.run0:sp.fr.run1):f.ground?sp.fr.idle0:sp.fr.jump,e.face,sp.sc,sp.sc);ctx.restore();}
+    for(const g of S.G){const f=S.F[g.o];if(!f||g.mf<0||!sprOk(f.kind))continue;const sp=SPR[f.kind],m=MOVES[g.mv];ctx.save();ctx.translate(g.x,g.y);ctx.globalAlpha=0.75;sprBlit(sp,sp.glow,g.mf<m.su?sp.fr.wind:sp.fr.slash,g.face,sp.sc,sp.sc);ctx.restore();}
+    for(const f of S.F){if(f.out||f.respawn)continue;const hy=f.y-DIM[f.kind].h-30;
+      if(f.curse>0){const c=FT.hex.col;ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.lineWidth=3;ctx.globalAlpha=Math.min(1,f.curse/20);ctx.beginPath();ctx.moveTo(f.x-18,hy-6);ctx.lineTo(f.x+18,hy-6);ctx.lineTo(f.x+11,hy-12);ctx.moveTo(f.x+18,hy+6);ctx.lineTo(f.x-18,hy+6);ctx.lineTo(f.x-11,hy+12);ctx.stroke();
+        ctx.globalAlpha*=0.35;ctx.beginPath();ctx.ellipse(f.x,f.y-4,30,7,0,0,7);ctx.stroke();ctx.globalCompositeOperation='source-over';}
+      if(f.chill>0){const c=FT.ward.col;ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.lineWidth=2;ctx.globalAlpha=Math.min(1,f.chill/20)*0.8;for(let i=0;i<3;i++){const x=f.x-16+i*16,y=f.y-10-((T*0.6+i*13)%40);ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke();}ctx.globalCompositeOperation='source-over';}
+      if(f.stick){const c=FT.hex.col,k=1-f.stick.t/70,p=(Math.sin(T*(0.2+k*0.8))+1)/2;ctx.globalCompositeOperation='lighter';ctx.fillStyle=c;ctx.globalAlpha=0.5+0.5*p;ctx.beginPath();ctx.arc(f.x,f.y-DIM[f.kind].h*0.55,7+k*9*p,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';}
+      if(f.thrust){const c=pcol(f);ctx.globalCompositeOperation='lighter';ctx.fillStyle=c;for(let i=0;i<4;i++){ctx.globalAlpha=0.6-i*0.13;ctx.beginPath();ctx.arc(f.x-f.face*30,f.y+6+i*12+((T*3)%12),12-i*2,0,7);ctx.fill();}ctx.globalCompositeOperation='source-over';}}
+    ctx.globalAlpha=1;ctx.restore();}
   // projectiles
   for(const p of S.P){if(p.mv==='a_blade'){const c=FT.ass.col,dd=Math.sign(p.vx)||1;ctx.save();ctx.lineCap='round';
     if(sil){ctx.strokeStyle=INK;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(p.x-dd*80,p.y);ctx.lineTo(p.x+dd*20,p.y);ctx.stroke();ctx.restore();continue;}
@@ -1266,6 +1419,10 @@ function drawWorld(sil){
     ctx.fillStyle=CREAM;ctx.beginPath();ctx.moveTo(p.x+dd*38,p.y);ctx.lineTo(p.x-dd*4,p.y-15);ctx.lineTo(p.x+dd*8,p.y);ctx.lineTo(p.x-dd*4,p.y+15);ctx.closePath();ctx.fill();
     for(let i=0;i<3;i++){const cx=p.x-dd*(52+i*34),r=20-i*4;ctx.globalAlpha=0.9-i*0.25;ctx.save();ctx.translate(cx,p.y);ctx.scale(dd,1);ctx.beginPath();ctx.arc(0,0,r,-1.2,1.2);ctx.arc(-r*0.36,0,r*0.84,1.0,-1.0,true);ctx.fill();ctx.restore();}
     ctx.restore();continue;}
+    if(!sil&&S.F[p.o]&&FT[S.F[p.o].kind]){const o=S.F[p.o],c=pcol(o);ctx.save();
+      if(p.mv==='n_anchor'){ctx.strokeStyle=c;ctx.lineWidth=3;ctx.globalAlpha=0.7;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(o.x,o.y-60);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.setLineDash([]);}
+      ctx.globalCompositeOperation='lighter';ctx.fillStyle=c;ctx.globalAlpha=0.3;ctx.beginPath();ctx.ellipse(p.x-p.vx*2,p.y,p.w*0.9+Math.abs(p.vx)*2,p.h*0.8,0,0,7);ctx.fill();ctx.globalAlpha=0.9;ctx.beginPath();ctx.ellipse(p.x,p.y,p.w/2,p.h/2,0,0,7);ctx.fill();
+      ctx.globalCompositeOperation='source-over';ctx.fillStyle='#fff6e6';ctx.beginPath();ctx.ellipse(p.x,p.y,p.w/5,p.h/5,0,0,7);ctx.fill();ctx.restore();continue;}
     ctx.fillStyle=sil?INK:COLS[p.o];ctx.globalAlpha=0.35;ctx.fillRect(p.x-p.w/2-p.vx*2,p.y-p.h/4,p.w,p.h/2);ctx.globalAlpha=1;
     ctx.fillStyle=sil?INK:'#d8d8de';ctx.fillRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h);if(!sil){ctx.fillStyle=COLS[p.o];ctx.fillRect(p.x-4,p.y-p.h/2,8,p.h);}}
   labelUp={};for(const f of S.F){if(f.out||f.respawn)continue;let n=0;for(const g of S.F){if(g===f)break;if(!g.out&&!g.respawn&&Math.abs(g.x-f.x)<90&&Math.abs(g.y-f.y)<60)n++;}labelUp[f.slot]=n*22;}
@@ -1787,7 +1944,7 @@ function frame(now){acc+=Math.min(250,now-last)*timeScale();if(fx.slowT>0)fx.slo
 
 /* ---------- test and network hooks ---------- */
 const FF=window.FF={version:VERSION,B,MOVES,sprFrame:f=>sprFrame(f),roster:()=>ROSTER,hits:()=>HIT.map(h=>h.poly),menu:()=>({menuI,setI,pauseI,cur:sel.cur[0],pick:sel.pick[0],row:sel.row,cfg:sel.cfg}),fps:60,fx,sfx:SFX,
-  get rules(){return RULES;},get state(){return S;},get sel(){return sel;},get tut(){return tut;},tutSkip(i){if(tut){tut.i=i;tut.ok=0;const n=TUT[i];if(n&&n.enter)n.enter();}},get screen(){return screen;},get settings(){return settings;},
+  get rules(){return RULES;},get tune(){return TUNE;},get state(){return S;},get sel(){return sel;},get tut(){return tut;},tutSkip(i){if(tut){tut.i=i;tut.ok=0;const n=TUT[i];if(n&&n.enter)n.enter();}},get screen(){return screen;},get settings(){return settings;},
   start(o){return startMatch(o);},
   /* run n frames at full speed. ins = array of input bitmasks per human slot (held the whole time) */
   run(n,ins){for(let i=0;i<n&&S&&!S.over;i++){simStep(ins||[0,0]);fx.update();}if(S&&S.over&&screen==='play'){endMatch();screen='results';}return S;},
