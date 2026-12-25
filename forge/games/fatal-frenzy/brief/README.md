@@ -25,6 +25,10 @@ One essence at a time, each with an end date (HIS: "lets do them one by one"; "k
 - Wants our own blue shell (first asked 18 Dec). Draft: the pit reaches for whoever holds the most, aimed by whoever is out or furthest behind; takes frenzy, always dodgeable.
 - The cult mix comes from HIS list of references (names in private memory), not the outside ten.
 
+## The arena, 26 Dec 2026, 01:50 AEDT
+- HIS: "the rising floor is a great idea", but "its psychic energy from the cracks...so this reads a little differently to how it was itennded".
+- DRAFT answer (replaces the rising glow and "low charges, high leaks"): the abyss stays far below and the cracks climb. People and floors crack the same way: cracked is powerful and close to breaking. A floor is whole, cracked, then open; big slams, falls and a slow creep crack it. A fall sends the held frenzy up the cracks. The city builds a floor on top. Drawing: design/arena-logic-v1.1/.
+
 ## Settled (his, 25 Dec 2026, 21:50 AEDT)
 - "A gift, and too much of it" for each fighter: he backs it.
 - The abyss rises, and arenas get taller: "A RISING FLOOR AND A TALL ARENA OF PLATFORMS!"
