@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~04:53 AEDT · Toy 0.2.64 (Catalyst + toy link)
+- Anchor's whole move set (from the move-set page: "Can't be moved / The leash ties both ends / rides the chain"). Planted on the ground he takes about a quarter less knockback. The chain is his too: dash away hard on a tight chain and he's pulled off his feet (the chain drops); drop off a ledge on it and he's dragged after you. E on a tight chain while you run = he rides it in, with your speed added to his, and hits on arrival (Space, wait for them to run, E). Otherwise E still swings as before.
+- Balance after: Anchor 38 of 70 (was 36), the rest within noise; 1 draw in 280.
+- The 4-player frame-rate test now averages three fights instead of one; one fight's opening seconds measured what happened in it more than the cost of a frame (0.2.63 and 0.2.64 both average 59 to 60 over 16 s in four fights). Bar unchanged at 55.
+
 ## 26 Dec 2026 ~04:27 AEDT · Toy 0.2.63 (Catalyst + toy link)
 - Filmed every fighter's first Space with names hidden. The numbers differed after 0.2.61 and 0.2.62, but the pictures didn't: six of the eight sprite sheets have only one swing pose, so a shove, an overhead and a reach all drew the same arm. Each new move now draws its own shape from the shared effects library (added on top; nothing in the locked effects changed): Rushdown twin streaks, Assassin a trail behind her dash, Warden a falling bar, Grappler a drag line back to him, Hexer a pillar away from her and a creeping floor hex, Anchor a chain up, Echo's string and rises in her shadow colour, and so on.
 - Still to do for a fully readable first Space: own poses per fighter (sprite work, for the art thread).

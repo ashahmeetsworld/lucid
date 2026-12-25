@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.63';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.64';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -83,6 +83,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   g_cupn:{cls:'light',su:8,ac:3,re:14,dmg:8,kb:7,stun:22,hs:5,bx:-20,reach:60,top:-150,h:120,kx:-0.2,ky:1.25,jc:1,ck:'rise',fr:'slash'},
   h_hsinkn:{cls:'heavy',su:16,ac:10,re:20,dmg:9,kb:4,stun:30,hs:6,bx:80,reach:140,top:-24,h:24,kx:0.1,ky:0.5,curse:90,fr:'slash',wf:'wind'},
   e_hsplitn:{cls:'heavy',su:9,ac:3,re:18,dmg:10,kb:7,stun:24,hs:7,around:1,reach:96,top:-130,h:130,kx:0.4,ky:1.0,fr:'slash',wf:'wind'},
+  n_ride:{cls:'heavy',su:2,ac:24,re:16,dmg:9,kb:9,stun:24,hs:7,bx:null,reach:72,top:-104,h:84,kx:1,ky:0.45,fr:'blink',wf:'wind'},
   h_dump:{cls:'special',su:0,ac:0,re:0,dmg:5,kb:6,stun:20,hs:5,reach:0,top:0,h:0,kx:0.8,ky:0.5},
   w_slam:{cls:'special',su:0,ac:0,re:0,dmg:6,kb:3,stun:34,hs:7,reach:0,top:0,h:0,kx:1,ky:0.3},
   w_smash:{cls:'heavy',su:0,ac:0,re:0,dmg:15,kb:13,stun:30,hs:9,reach:0,top:0,h:0,kx:1,ky:0.5},
@@ -529,7 +530,7 @@ function idle(S,f,dir){
     if(f.ground){f.st='jsq';f.js=3;return;}
     if(f.jumps<maxJ(f)){f.jumps=Math.max(2,f.jumps+1);f.vy=-JUMP2V;ev(S,'jump2',{s:f.slot,x:f.x,y:f.y});}}
   if(f.hold!=null&&RULES.sets){holdAct(S,f,q);return;}
-  if(f.kind==='anch'&&f.leash){if((q&B.LIGHT)&&!f.leash.yk){f.q&=~B.LIGHT;startAtk(S,f,'n_yank');return;}/* v0.2.53 one yank per hook: a second Space is a normal jab, so hook, yank, yank... can no longer lock someone forever. E (swing) and Q (drag) still follow the yank */if(q&B.HEAVY){f.q&=~B.HEAVY;startAtk(S,f,'n_whirl');return;}if(q&B.SPECIAL){f.q&=~B.SPECIAL;startAtk(S,f,'n_drag');return;}}
+  if(f.kind==='anch'&&f.leash){if((q&B.LIGHT)&&!f.leash.yk){f.q&=~B.LIGHT;startAtk(S,f,'n_yank');return;}/* v0.2.53 one yank per hook: a second Space is a normal jab, so hook, yank, yank... can no longer lock someone forever. E (swing) and Q (drag) still follow the yank */if(q&B.HEAVY){f.q&=~B.HEAVY;if(RULES.sets&&anchRide(S,f))return;startAtk(S,f,'n_whirl');return;}if(q&B.SPECIAL){f.q&=~B.SPECIAL;startAtk(S,f,'n_drag');return;}}
   if(f.kind==='grap'&&(q&B.SPECIAL)&&!(f.inp&(B.JUMP|B.DOWN))&&S.F.some(v=>v.mag&&v.mag.by===f.slot&&!v.out&&!v.respawn)){f.q&=~B.SPECIAL;startAtk(S,f,'g_magnet');return;}
   if(f.kind==='hex'&&(q&B.LIGHT)&&f.ground&&!dir&&!(f.inp&(B.JUMP|B.DOWN))&&S.P.some(p=>p.o===f.slot&&p.mv==='h_bolt')){f.q&=~B.LIGHT;startAtk(S,f,'h_c1');return;} // v0.2.43 one bolt in the air at a time: Space while it flies swings her staff (stops the bolt spam)
   if(q&B.LIGHT){f.q&=~B.LIGHT;startAtk(S,f,pick(f,'L',dir));return;}
@@ -665,10 +666,28 @@ function holdStep(S){if(!RULES.sets)return;for(const a of S.F){if(a.hold==null)c
   a.holdT++;a.holdI++;a.vx*=0.5;t.x=a.x+a.face*58;t.y=a.y;t.vx=0;t.vy=0;t.face=-a.face;t.st='stun';t.stun=Math.max(t.stun,2);
   if((t.q&B.HEAVY)&&S.tick-t.held.bT<=HOLD_BREAK){t.q&=~B.HEAVY;holdEnd(S,a,2);a.st='stun';a.stun=26;a.mv=null;a.vx=-a.face*4;t.vx=-a.face*-6;ev(S,'breakout',{s:t.slot,v:a.slot,x:t.x,y:t.y-60});continue;}
   if(a.holdT>HOLD_MAX||a.holdI>HOLD_IDLE)holdEnd(S,a,0);}}
+/* v0.2.64 Anchor's whole set (forge design/move-sets-v1.0: "Can't be moved / The leash ties both ends / Stops digging in, rides the chain").
+   Planted he takes less knockback. The chain is his too: run hard on it, or drop off a ledge on it, and he comes with you. E on a tight chain while they run away = he rides it in, with their speed added to his */
+const ANCH_PLANT=0.72,ANCH_JERK=10.5,ANCH_RIDE=15;
+function anchTight(f,t){const d=Math.hypot(t.x-f.x,t.y-f.y);return d>f.leash.len-14;}
+function anchRide(S,f){const t=S.F[f.leash.t];if(!t||!anchTight(f,t))return false;const dx=t.x-f.x,dy=t.y-f.y,vr=(S.tick-(f.leash.vt|0)<=3)?(f.leash.vr||0):0;if(vr<2.5)return false;
+  startAtk(S,f,'n_ride');f.face=Math.sign(dx)||f.face;f.ride={t:t.slot,v:ANCH_RIDE+Math.min(14,vr),n:0};f.leash=null;ev(S,'ride',{s:f.slot,v:t.slot,x:f.x,y:f.y-60,sp:Math.round(f.ride.v)});return true;}
+function anchRideStep(S,f){const r=f.ride,t=S.F[r.t];if(!t||t.out||t.respawn||f.mv!=='n_ride'||f.st!=='atk'||f.conn||++r.n>26){f.ride=null;return;}
+  const dx=t.x-f.x,dy=(t.y-30)-(f.y-30),d=Math.hypot(dx,dy)||1;f.face=Math.sign(dx)||f.face;f.vx=dx/d*r.v;f.vy=Math.min(f.vy,dy/d*r.v);if(d<70){f.vx*=0.4;}}
+function anchEnds(S,f,t,dx,dy,d,k,vr){
+  // dropping off the stage on the chain drags him along (shares the pull)
+  const off=!t.ground&&t.y>30&&Math.abs(t.x)>MAIN.x1;
+  if(off){f.x+=dx*k*0.45;f.y+=Math.max(0,dy*k*0.45);t.x-=dx*k*0.35;t.y-=dy*k*0.35;if(f.ground&&!((f.jerkT|0)>S.tick-60)){f.jerkT=S.tick;ev(S,'jerk',{s:f.slot,x:f.x,y:f.y-50,off:1});}return true;}
+  // a hard run or dash away on a tight chain pulls him off his feet
+  if(vr>ANCH_JERK&&f.ground&&f.st!=='atk'){f.vx=dx/d*11;f.vy=-7;f.st='stun';f.stun=Math.max(f.stun|0,20);ev(S,'jerk',{s:f.slot,x:f.x,y:f.y-50});f.leash=null;ev(S,'unleash',{s:f.slot});return true;}
+  return false;}
 function leashStep(S){
   for(const f of S.F){
     if(f.leash){const t=S.F[f.leash.t];if(!t||t.out||t.respawn||f.out||f.respawn||f.st==='stun'||--f.leash.l<=0){f.leash=null;ev(S,'unleash',{s:f.slot});}
-      else if(!t.yank&&!(f.whirl)){const dx=t.x-f.x,dy=(t.y-40)-(f.y-40),d=Math.hypot(dx,dy)||1;if(d>f.leash.len){const k=(d-f.leash.len)/d;t.x-=dx*k*0.6;t.y-=dy*k*0.6;const vr=(t.vx*dx+t.vy*dy)/d;if(vr>0){t.vx-=vr*dx/d;t.vy-=vr*dy/d;}}}}
+      else if(!t.yank&&!(f.whirl)){const dx=t.x-f.x,dy=(t.y-40)-(f.y-40),d=Math.hypot(dx,dy)||1;if(d>f.leash.len){const k=(d-f.leash.len)/d,vr=(t.vx*dx+t.vy*dy)/d;
+        f.leash.vr=vr;f.leash.vt=S.tick;if(RULES.sets&&anchEnds(S,f,t,dx,dy,d,k,vr))continue;
+        t.x-=dx*k*0.6;t.y-=dy*k*0.6;if(vr>0){t.vx-=vr*dx/d;t.vy-=vr*dy/d;}}}}
+    if(f.ride)anchRideStep(S,f);
     if(f.whirl){const w=f.whirl,t=S.F[w.t];w.f++;if(!t||t.out||t.respawn||f.st!=='atk'||f.mv!=='n_whirl'){f.whirl=null;continue;}
       const a=w.a0+f.face*(w.f/28)*Math.PI*1.5,px=f.x+Math.cos(a)*140,py=f.y-40-Math.sin(a)*110+40;t.x=px;t.y=Math.min(py,f.y);t.vx=0;t.vy=0;t.st='stun';t.stun=Math.max(t.stun,4);
       for(const o of S.F){if(o===f||o===t||!hittable(o)||(w.hm&(1<<o.slot)))continue;if(ov(body(o),body(t))){w.hm|=1<<o.slot;applyHit(S,f,o,'n_whirlhit',Math.sign(o.x-f.x)||f.face,o.x,true);}}
@@ -853,7 +872,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){const g1=(RULES.duel&&!RULES.legacy&&S.F
   t.hp-=dmg;
   if(!t.broken&&t.hp<=0){t.hp=0;t.broken=true;t.brokenT=0;launch=true;}
   if(t.broken)t.hp=0;
-  const k=kb*(RULES.legacy?1+0.01*lost:RULES.kb)*(wasBroken?2.5:1)*(FT[t.kind]?FT[t.kind].wt:1)*(FT[t.kind]&&FT[t.kind].b==='HOLDERS'&&t.ground&&!wasBroken&&!RULES.legacy?TUNE.footing:1)*(a.kind==='hex'&&a.fz>0&&t.curse>0?1.3:1);
+  const k=kb*(RULES.legacy?1+0.01*lost:RULES.kb)*(wasBroken?2.5:1)*(FT[t.kind]?FT[t.kind].wt:1)*(FT[t.kind]&&FT[t.kind].b==='HOLDERS'&&t.ground&&!wasBroken&&!RULES.legacy?TUNE.footing:1)*(a.kind==='hex'&&a.fz>0&&t.curse>0?1.3:1)*(RULES.sets&&t.kind==='anch'&&t.ground&&!wasBroken&&t.st!=='atk'?ANCH_PLANT:1);
   if(m.jab&&t.broken)ky=0.55;
   if(ky<0&&t.ground)ky=0.5; // a spike on the ground just pops them up
   if(a.kind==='boun'&&!t.ground&&!t.broken&&m.cls!=='grab'&&Math.abs(t.x)>MAIN.x1-30&&t.y>-140){dir=Math.sign(t.x);kx=0.55;ky=-0.55;ev(S,'edge',{s:a.slot,x:t.x,y:t.y-50,d:dir});} // waits at the edge so you never get back in
@@ -1517,6 +1536,8 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'drag':fx.beam(e.x,e.y,e.x+d*320,e.y+60,FT.anch.col,{w:14,ribbon:true,l:20});fx.kick(8,18);break;
     case 'magnet':fx.ring(e.x,e.y,FT.grap.col,e.home===2?36:60);if(e.home!==2)fx.prism(e.x,e.y,90,{n:10,l:18});fx.kick(5,12);break;
     case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
+    case 'jerk':{fx.crescents(e.x,e.y,1,FT.anch.col,2,{r:30,l:12});fx.dust(e.x,e.y+50,8,2);fx.kick(5,8);break;}
+    case 'ride':{const f=S&&S.F[e.s],t=S&&S.F[e.v];if(f&&t)fx.beam(f.x,f.y-60,t.x,t.y-60,FT.anch.col,{w:10,ribbon:true,l:16});fx.flame(e.x,e.y,50,0,CREAM,FT.anch.col,{n:10,l:12});fx.kick(5,8);break;}
     case 'hexself':fx.ring(e.x,e.y,FT.hex.col,50);fx.prism(e.x,e.y,80,{n:12,l:24});break;
     case 'hexdump':fx.ring(e.x,e.y,FT.hex.col,140);fx.ring(e.x,e.y,CREAM,90);fx.prism(e.x,e.y,200,{n:24,l:30});fx.kick(8,14);break;
     case 'hexflip':fx.crescents(e.x,e.y,1,FT.hex.col,2,{r:30,l:12});fx.crescents(e.x,e.y,-1,FT.hex.col,2,{r:30,l:12});break;
