@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""weld.py <live build> <out.html> <version>: the way from the mine to Kindlewick. Goes on top of any build from v0.99.26 on. Run mkdeco.py and lake.py first if the land changes."""
+import sys, pathlib, re, base64, json
+src, out, ver = sys.argv[1:4]; D = pathlib.Path(__file__).parent; h = pathlib.Path(src).read_text(encoding='utf-8')
+MARK = '\n// =====================================================================================================================\n// v0.19 · SOUND, FIRST PASS (s19.js)'; assert h.count(MARK) == 1
+A, Z = '\n/*KL1*/\n', '\n/*KL1 END*/\n'
+if A in h: h = h[:h.index(A)] + h[h.index(Z) + len(Z):]
+J = json.load(open(D / 'lake.json')); js = (D / 'kl1.js').read_text(encoding='utf-8')
+for k, v in {'__MOUTH__': json.dumps(J['mouth']), '__GW__': str(J['gw']), '__GH__': str(J['gh']), '__GRID__': J['grid'], '__DECO__': (D / 'deco.json').read_text(), '__PNG__': base64.b64encode((D / 'lake.png').read_bytes()).decode()}.items(): js = js.replace(k, v)
+h = h.replace(MARK, A + js + Z + MARK)
+for a, b in [("hero.x > 3700 && hero.x < 5420 && hero.y > -60 && hero.y < 1800;", "(hero.x > 3700 && hero.x < 5420 && hero.y > -60 && hero.y < 1800 || typeof lkSee === 'function' && lkSee());"),
+             ("else if (ep14On()) hr6(dt, 19.2);", "else if (ep14On()) hr6(dt, typeof lkHour === 'function' ? lkHour() : 19.2);"),
+             ("need = best ? bd : 0; if (best) return best; }", "need = best ? bd : 0; if (best) return best; if (!sv && typeof lkWant === 'function') { const q = lkWant(); if (q) { need = 999; return q; } } }")]:
+    if b not in h: assert h.count(a) == 1, a; h = h.replace(a, b)
+tag = re.findall(r'demo v[\d.]+</div>', h)
+if len(tag) == 1: h = h.replace(tag[0], f'demo v{ver}</div>')
+else: print('no version tag found:', len(tag))
+pathlib.Path(out).write_text(h, encoding='utf-8'); print('ok', out, len(h))
