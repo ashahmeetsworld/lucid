@@ -16,7 +16,7 @@ b=lambda f:"data:image/png;base64,"+base64.b64encode(f.read_bytes()).decode()
 if '/*MENU>*/' not in s:sys.exit('STOP: put the menu looks in first, main-menu-v1.2/weld.py')
 js=(MENU/'menus.js').read_text();ret='return{draw,M,'
 if js.count(ret)!=1:sys.exit('STOP: menus.js has moved')
-js=js.replace(ret,(D/'setup.js').read_text()+'return{setup:(c,o)=>screen(c,o,fightersScene),arena:(c,o)=>screen(c,o,arenaScene),PLACE,pulse(v=1){M.pulse=v;},draw,M,')
+js=js.replace(ret,(D/'setup.js').read_text()+'return{setup:(c,o)=>screen(c,o,fightersScene),arena:(c,o)=>screen(c,o,arenaScene),PLACE,shards:()=>FL_SH,pulse(v=1){M.pulse=v;},draw,M,')
 js+=f"FL.city.src='{b(MENU/'city.png')}';FL.logo.src='{b(MENU/'logo.png')}';\n"+''.join(f"(FL.PLACE['{p.stem}']=new Image()).src='{b(p)}';" for p in sorted((D/'places').glob('*.png')))+'\n'
 cut('/*MENU>*/','/*<MENU*/','/*MENU>*/\n'+js,'the menu block')
 L=(D/'logic.js').read_text();part=lambda n:L.split('/*== '+n+' ==*/')[1].split('/*== ')[0].strip()+'\n'
