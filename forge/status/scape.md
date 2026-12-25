@@ -852,3 +852,11 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - What happened: two builds went up as v0.99.41 twenty seconds apart (the port's morning sun, then the ranch's paths), and the second replaced the first. The port's part came back in v0.99.43.
 - Checked every build from v0.99.26 to v0.99.45: nothing that shipped is missing from v0.99.45, lag fixes included.
 - `forge/platform/ship.py` v0.4 now stops a Scape build that reuses a number, was made on an older copy, or lost anything live. Fatal Frenzy gets the same report as a warning only.
+## 25 Dec 2026, 8:25pm AEDT · Scape · smell dungeon v0.99.42 live; mine choir and boss in feel test
+- LIVE v0.99.42: clean air has a clear edge in the first smell room, the witch pulls you back into her circle, a fall keeps what you won off the king. Second feel test passed from stills, sound off. NOT checked: by a person, or by ear.
+- In feel test, not live: mine choir and boss, clearer when you're lost.
+- New lesson in `studio/DUNGEON-ROOMS.md`: play every room as someone who hasn't understood it.
+
+## 25 Dec 2026, evening AEDT · Scape · mine choir and boss v0.99.47 live
+- Help once you're lost in both fights, and damage to the boss stays after a fall. Feel test cleared it on results (test player: choir 78 s, boss 140 s with 2 falls). Not judged: how the shove and the arrows feel, by a person.
+- Still open: the boss's last part is still inside the mouth Ashah called too nightmarish. The shadow boss replaces it after the notes and Saturday's review.

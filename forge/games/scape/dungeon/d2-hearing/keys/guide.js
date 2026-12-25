@@ -25,6 +25,10 @@ function gKeys() { if (mode !== 'play') return; const B = BOY, Rg = units[1], ta
   if (K.id === 'plant') { const S = K.R;
     if (S.st === 2 && !gTeach.cover && !Rg.down) { if (S.held > 1) gTeach.cover = 1; const q = pMasks()[0]; if (q && hyp(q.x - B.x, q.y - B.y) < 60) gKey('Space', q.x, q.y - 48, tap); }
     if (S.st === 5) { const T = pTarget(Rg); if ((K.prog.callerHits || 0) < 3) { if (keys.slip) gTeach.q = 1; if (T && Rg.cd <= .15 && S.aim > .5) gKey('Space', Rg.x, Rg.y - 46, tap); else if (!gTeach.q || S.aim < .5) gKey('Q', Rg.x, Rg.y - 46, true); } } }
+  // lost in the dark with three knocks: once it has bitten and he still isn't found, the true ripple points to him while it lasts
+  if (K.id === 'boss' && K.boss && K.boss.m === 'in' && K.boss.miss) { const w = D2.rings.find(q => q.r === 74); if (w) gPoint(B, w.x, w.y); }
+  // the singer that has sung itself hoarse is the one to hit: say so until it's been done twice, and point to it from the big skull
+  if (K.id === 'choir' && K.boss && K.boss.m === 'sag') { const q = K.boss.sagV; if (q && q.air >= 1 && q.state !== 'calm' && B.y > 0) { const d = hyp(q.x - B.x, (q.y - B.y) / .72); if (d < 40 && (K.prog.sagHits || 0) < 4) gKey('Space', q.x, q.y - 40, tap); else if (d >= 40) gPoint(B, q.x, q.y); } }
   const w = K.waves.find(w => !w.soft && !w.hit.has(B) && Math.abs(hyp(B.x - w.x, (B.y - w.y) / .72) - w.r) < 58 && hyp(B.x - w.x, (B.y - w.y) / .72) > w.r); if (w && (K.prog.rolled || 0) < 2) gKey('Shift', B.x, B.y - 44, tap); }
 const g_top = kTop; kTop = function () { gEdges(); g_top(); gExitMark(); gKeys(); };
 const g_lights = kLights; kLights = function () { const L = g_lights(), LU = lampU(); gExitLight(L); if (!K.hideR) for (const u of units) if (u !== LU && !u.down && hyp(u.x - LU.x, u.y - LU.y) > D2.lamp * .7) L.push([u.x, u.y - 2, 17, .75]); for (const s of spirits) if (!KB[s.kind] && (s.state === 'windup' || s.state === 'attack' || s.gs === 'tell')) L.push([s.x, s.y - 8, 21, .85]); return L; };   // whatever is about to hit you can be seen, and nobody you know floats: there's always ground under their feet
