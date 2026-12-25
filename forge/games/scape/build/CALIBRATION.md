@@ -270,3 +270,5 @@ Reviewer questions learned (ask every time):
 - MISS 25 Dec, the choir against the bell · Ashah: "the bell is the best fight, the choir the worst" · our blind reviewer: choir finish 8 / potential 9, bell 7.5 / 9, so we had them the wrong way round. WHY: the reviewer scored pictures; the choir's lit moments are the prettier stills, but about two thirds of the fight was a black screen and the big skull took no damage. LESSON: score a fight on what the player does each second (is there a target, does a hit answer, do I know why I was hurt), never on its best frame.
 
 - WHOLE MINE 25 Dec · Ashah: potential 9 to 10, execution 4 to 5. Keep: walking into the dark, the first echoes, learning fast, the atmosphere. Missing: each room teaching something new.
+
+- 25 Dec 2026, 7:38pm AEDT · Act 2 Touch entrance v0.1: Ashah potential 9, execution 5 to 6. Reviewer had said 8.5 / 6.5, so the reviewer was about one point generous on finish. Miss: flat fronts, no real roofs, everything lit at once, drawn without Ashah's own crypt picture.
