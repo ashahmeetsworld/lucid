@@ -65,6 +65,11 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Check a pixel font's digits side by side before a number carries meaning. In ours 2, 5 and 8 look alike, so the episode number is drawn by hand.
 - Test speed where the player really plays, not only the game file on its own (Scape, 25 Dec 2026). Our launcher's page kept its videos and banner running under the open game, and no test of the build could show it. Fatal Frenzy runs in the same launcher and has the same cost; Scape's build switches the page off itself (scape/demo/lag-src/catquiet.js).
 - A picture that always comes out the same should be stored in the build, not painted on first sight. Compare it with the painted one pixel for pixel, and keep the painter as the fallback.
+- Hunt freezes by the worst frame, never the average (Scape, 25 Dec 2026). Averages said 60 while a companion's path search froze the game for 0.4 s. Walk about from every save point, and have the profiler name the function behind each slow frame (scape/demo/lag-src/perf-spikes.js).
+- No canvas `filter` on the main picture, and never copy the main picture onto itself every frame. Each one costs a full-screen layer per draw. Work the colour out, or bake the sprite.
+- In any check that runs per person or object, test the position first and the story question last.
+- Before blaming the newest build for lag, time the same walk in old builds. One of Scape's worst was there 50 versions earlier.
+- Give the player's own PC a way to report slow moments. A test machine without a graphics card can't stand in for it (scape/demo/lag-src/lagrec.js: F9 shows and copies the list; nothing leaves the PC).
 
 ## Per-game translation notes
 - Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud). Window: games/fatal-frenzy/build/READINESS.md (24 Dec). Its reply on these notes: games/fatal-frenzy/build/TRANSFER-RESPONSE.md.
