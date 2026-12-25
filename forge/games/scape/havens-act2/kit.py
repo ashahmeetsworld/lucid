@@ -73,7 +73,7 @@ class Place:
         """by day everything that stands throws one shadow, all the same way: down and to the right"""
         m = np.zeros((s.h, s.w), bool)
         for t in s.things:
-            if not t.mirror: continue
+            if not t.mirror or t.mirror == .001: continue
             sp = t.spr; h, w = sp.h, sp.w
             for j in range(h):
                 z, y = (h - t.roof + t.lift, t.y - t.roof + j) if j < t.roof else (h - 1 - j + t.lift, t.y)

@@ -68,3 +68,9 @@ Ashah: "boring confusing and frustrating all at once"; "the worst moment in the 
 - Plainest view was the morning street: flat light, no direction. Now low sun from the sea on the house fronts, panes catching it, chimney smoke, light on the water. NOT reviewed or scored. DRAFT for Ashah.
 - Test lesson: the title's slot menu can sit over a jump-start test; close #slot49 or the pictures are useless even though the run passes.
 - Ship lesson: v0.99.42 was built on .40 and dropped .41. Re-read the newest version right before shipping, every lane.
+
+## 25 Dec 2026, 8:45pm AEDT · ranch thread · unseen walls and life past the first haven
+- Mapped blocked ground in 40 or so screens of the outlands from the first haven to the coast (episode 9 state): every stop is a cliff, trees, water or a thing you can see. What reads as a hard wall is the thin side cliffs that climb in steps; how to soften them waits for the outlands picks (row 3).
+- Found: a dark green strip standing on the empty beach before the harbour exists. Gone in v0.99.49.
+- Quail, rabbits and butterflies get up past the first haven too, from episode 6, by day (v0.99.49). Grandma's valley stays still once the dog is gone. NOT checked: by a person, or by ear.
+- Moving daylight (cloud shade, warm sun) is a draft only: art/outlands-refs/daylight-before-after-v0.1.png in the project files.

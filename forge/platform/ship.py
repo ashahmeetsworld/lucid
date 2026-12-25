@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Ship a game build to the Lucid platform in one command. v0.3
+"""Ship a game build to the Lucid platform in one command. v0.4
 
     python3 forge/platform/ship.py <game-id> <version> <path/to/build.html> "What changed, in one line."
 
 Run it from the root of a checkout of branch `forge`. It:
+ 0. stops if the version number is taken, or if the build is missing anything the newest live one has (keepall.py)
  1. copies the build to forge/platform/builds/<game>/<version>/index.html
  2. adds the build (size + sha256 + notes) to your entry in catalog.json and sets status "playable"
  3. commits and pushes `forge` (retries on network errors, merges if someone else pushed first)
@@ -13,8 +14,12 @@ Only touches your own game's entry and folder. Standard library only.
 """
 import hashlib, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import keepall
+
 PLATFORM = os.environ.get('LUCID_PLATFORM', 'https://lucid-platform.ashahpeters.workers.dev')
 CAT = 'forge/platform/catalog.json'
+STRICT = {'scape'}                                           # games with several lanes shipping: the checks stop the build. For the others they only warn
 
 
 def die(msg):
@@ -27,6 +32,27 @@ def git(*a, check=True):
     if check and r.returncode:
         die('git ' + ' '.join(a) + '\n' + r.stderr.strip())
     return r
+
+
+def newest(game):
+    """the newest build of this game that is on GitHub right now"""
+    r = git('ls-tree', '--name-only', 'origin/forge', f'forge/platform/builds/{game}/', check=False).stdout.split()
+    return max((x.rsplit('/', 1)[1] for x in r), key=keepall.key, default=None)
+
+
+def guard(game, version, src):
+    """Two lanes once shipped the same number 20 seconds apart and the second wiped out the first (25 Dec 2026)."""
+    stop = die if game in STRICT else lambda m: print('WARNING: ' + m)
+    if os.path.exists(f'forge/platform/builds/{game}/{version}/index.html'):
+        stop(f'version {version} is already on the shelf (newest: {newest(game)}). Weld onto the newest build and take the next number.')
+    allow = [a.strip() for a in os.environ.get('KEEPALL_OK', '').split(',')]
+    base, bad = keepall.check(game, src, allow)
+    if base and keepall.key(version) <= keepall.key(base):
+        stop(f'version {version} is not newer than {base}, the newest on the shelf')
+    if bad:
+        stop(f'{len(bad)} thing(s) in the live {base} are missing from this build. It was probably made on an older copy.\n  ' + '\n  '.join(bad[:40])
+            + f'\nWeld your change onto the newest build ({base}) and try again. Taken out on purpose? See the top of forge/platform/keepall.py.')
+    print(f'keeps everything in {base}' if base else 'first build of this game')
 
 
 def main():
@@ -47,6 +73,8 @@ def main():
     sha, size = hashlib.sha256(data).hexdigest(), len(data)
 
     git('pull', '-q', '--no-rebase', '--no-edit', 'origin', 'forge')
+    guard(game, version, src)
+    seen = newest(game)
     cat = json.load(open(CAT))
     entry = next((g for g in cat['games'] if g['id'] == game), None)
     if not entry:
@@ -68,6 +96,11 @@ def main():
         if not r.returncode:
             break
         if 'rejected' in r.stderr or 'fetch first' in r.stderr:
+            git('fetch', '-q', 'origin', 'forge')
+            now = newest(game)
+            if now != seen and game in STRICT:                                  # another lane got in between: this build doesn't have their work
+                git('reset', '-q', '--keep', 'HEAD~1')
+                die(f'{game} {now} went up while this one was being sent. Nothing was shipped. Weld your change onto {now} and try again.')
             git('pull', '-q', '--no-rebase', '--no-edit', 'origin', 'forge')
         time.sleep(2 ** i * 2)
     else:

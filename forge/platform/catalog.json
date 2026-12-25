@@ -907,6 +907,48 @@
           "size": 43744130,
           "sha256": "cb47ba1d7c82c6fc8b71fd450ba0084c5b408a3a255697adc7e17a3379f5e37c",
           "notes": "Eps 15 and 16 keep their goal outside Kindlewick's gate"
+        },
+        {
+          "version": "0.99.46",
+          "path": "forge/platform/builds/scape/0.99.46/index.html",
+          "size": 43748850,
+          "sha256": "2b7ae47ef7248691b53cfadd36eb8386c6602dc752c1c502c8f68538a214c648",
+          "notes": "Act 1 demo v0.99.46: ep 4: a thud and dust call you back to the crack, and show the house where it stops"
+        },
+        {
+          "version": "0.99.47",
+          "path": "forge/platform/builds/scape/0.99.47/index.html",
+          "size": 43750938,
+          "sha256": "991e5a7f57d4a98ab3cc8a8cdbabe3dc4fc71eeee090aaa45a4b31e01c585ed2",
+          "notes": "Act 1 demo v0.99.47"
+        },
+        {
+          "version": "0.99.48",
+          "path": "forge/platform/builds/scape/0.99.48/index.html",
+          "size": 46128948,
+          "sha256": "3f8fe6b0591c97e16169d81e3d5d5602e4bc27691dbfedfcc1890c7b7d815200",
+          "notes": "Act 1 demo v0.99.48: the end of Act 1 carries straight on to Act 2's city pier (first draft), with a way back, a new jump start, and the jump menu's headings straightened"
+        },
+        {
+          "version": "0.99.49",
+          "path": "forge/platform/builds/scape/0.99.49/index.html",
+          "size": 46130784,
+          "sha256": "8816d5ef02c3dc7074ef104c4604439407e9721915123a7ed8e4d2be87ecbd26",
+          "notes": "Act 1 demo v0.99.49: quail, rabbits and butterflies get up past the first haven too; the green strip on the empty beach is gone"
+        },
+        {
+          "version": "0.99.50",
+          "path": "forge/platform/builds/scape/0.99.50/index.html",
+          "size": 46159733,
+          "sha256": "36f72b3e7e690115b0ac3277bac767b60e71eb39653c69ee44571aa27f443d8c",
+          "notes": "Act 1 demo v0.99.50: the crossing's own ship waits at the city pier with everyone beside it, the corner shop rebuilt, Continue lights up for a save in any slot"
+        },
+        {
+          "version": "0.99.51",
+          "path": "forge/platform/builds/scape/0.99.51/index.html",
+          "size": 46159953,
+          "sha256": "32b42f6049bfd986e99626fb7a74dedff33bff09ee00f351dc6ec1ab13c7ccb0",
+          "notes": "Act 1: a New Game played in one sitting no longer freezes on the west road in ep 4"
         }
       ],
       "release": "upcoming",

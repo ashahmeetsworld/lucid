@@ -41,7 +41,7 @@ def table(w, seed=1):
     def stew(x, y): s.ell(x, y + 1, 11, 6, '#3a3040'); s.r(x - 11, y - 7, 22, 8, '#4a4454'); s.r(x - 11, y - 7, 3, 8, '#7a748a'); s.ell(x, y - 7, 11, 4, '#7a748a'); s.ell(x, y - 7, 9, 2.8, '#d0803e'); s.ell(x - 3, y - 8, 2.4, 1, '#f8c070'); s.line(x + 5, y - 8, x + 11, y - 17, '#d8b088', w=2)
     def loaf(x, y): s.r(x - 14, y - 1, 28, 5, '#8a5a40'); s.r(x - 14, y - 1, 28, 1, '#b8805a'); [(s.ell(x - 8 + i * 8, y - 4, 5, 4, c), s.r(x - 10 + i * 8, y - 7, 4, 1, '#f8dca0')) for i, c in enumerate(('#d89a50', '#c8843c', '#e0a85c'))]
     def candle(x, y): s.r(x - 8, y + 1, 17, 3, '#8a7060'); [(s.r(x - 7 + i * 6, y - 8 + abs(i - 1) * 3, 3, 9 - abs(i - 1) * 3, '#f4e8d0'), s.r(x - 7 + i * 6, y - 11 + abs(i - 1) * 3, 3, 3, '#ffd880', 250)) for i in range(3)]
-    def jug(x, y): s.r(x - 4, y - 11, 9, 13, '#4a7a78'); s.r(x - 4, y - 11, 3, 13, '#8ab8a8'); s.r(x - 2, y - 14, 6, 4, '#4a7a78'); s.r(x + 5, y - 9, 3, 7, '#3a5a5c')
+    def jug(x, y): s.ell(x, y + 1, 7, 3, '#8a5a40'); s.ell(x, y - 3, 6, 5, '#4668a0'); s.ell(x - 2, y - 4, 2, 3, '#88a8d8'); s.r(x - 6, y - 3, 12, 2, '#f4ecd8'); s.r(x - 3, y - 11, 6, 5, '#4668a0'); s.r(x - 4, y - 12, 8, 2, '#c8d8f0'); s.r(x + 5, y - 9, 3, 2, '#34507e'); s.r(x + 7, y - 8, 2, 5, '#34507e')
     def fruit(x, y): s.ell(x, y, 10, 4, '#7a5a3c'); [s.ell(x - 6 + i * 4, y - 3 - (i % 2) * 2, 3, 3, c) for i, c in enumerate(('#d85a40', '#e8b048', '#8aa050', '#d87a48'))]
     s.ell(4, 28, 1, 1, '#b0703f'); L = [stew, candle, bird, jug, loaf, candle, fruit, stew, bird]; R.shuffle(L); x = 20
     for f in L:
@@ -64,7 +64,7 @@ def tavern():
     G.r(0, y0, x0, 80, '#15101a'); G.r(x1, y0, 60, 80, '#15101a'); G.r(x0 - 9, y0, 9, 72, '#6a4a44'); G.r(x1, y0, 9, 72, '#6a4a44')
     G.r(x0, y0, bx, 9, '#4a2c30')
     for y in range(DY, y1, 9): [G.r(x, y, 39, 8, mix('#7a5a50', R.choice(['#94705c', '#604850']), .4)) or G.r(x, y, 39, 1, '#98786a') for x in range(x0 + (y // 9 % 2) * 20 - 20, x1, 40)]; G.r(x0, y + 8, bx, 1, '#4a3440')
-    G.r(0, DY, x0, H, '#15101a'); G.r(x1, DY, 60, H, '#15101a'); SX = 62
+    G.r(0, DY, x0, H, '#15101a'); G.r(x1, DY, 60, H, '#15101a'); [G.r(x, DY, 9, y1 - DY + 9, '#6a4a44') for x in (x0 - 9, x1)]; G.r(x0, y1, cx - 26 - x0, 9, '#6a4a44'); G.r(cx + 26, y1, x1 - cx - 26, 9, '#6a4a44'); SX = 62
     def under(a, b):
         s = Spr(b - a, FY - DY + 16); s.r(0, 16, b - a, FY - DY, '#4a2c30'); [s.r(x, 22, 60, FY - DY - 6, '#6a4a44') for x in range(6, b - a, 74)]; s.r(0, 13, b - a, 8, '#8a5638'); s.r(0, 13, b - a, 1, '#e0a870'); s.r(0, 21, b - a, 2, '#3a2028'); s.r(0, 0, b - a, 3, '#b07a50'); s.r(0, 0, b - a, 1, '#f0c090'); [s.r(x, 3, 3, 11, '#8a5638') or s.r(x, 3, 1, 11, '#c89060') for x in range(2, b - a, 9)]
         for x in range(0, b - a, 74): s.r(x, 21, 6, FY - DY - 5, '#7a4c38'); s.r(x, 21, 2, FY - DY - 5, '#b88058')
@@ -75,13 +75,19 @@ def tavern():
     P.add(s, SX + 46, FY, key=DY - 1, solid=(0, -66, x1 - SX - 46, 2), mirror=0); s = under(x0, SX - 2); P.add(s, x0, FY, key=DY - 1, solid=(0, -66, SX - 2 - x0, 2), mirror=0); FX = SX + 46 + fx_ + 35; P.light(FX, FY + 6, 24, 190, '#ff9a48', .95)
     for i in range(9): y = DY - 6 + i * 7; k = mix('#a8704c', '#7a4c38', i / 9); G.r(SX, y, 46, 7, k); G.r(SX, y, 46, 2, lit(k, .45)); G.r(SX, y + 6, 46, 1, '#3a2028')
     P.open(SX + 4, DY - 12, SX + 42, FY + 14)
+    yy, xx = np.mgrid[:H, :W]; d = np.maximum(np.abs(xx - cx) / 205., np.abs(yy - 400) / 150.); [G.tint((d > a) & (yy > FY + 12) & (xx >= x0) & (xx < x1) & (yy < y1), '#262a54', .16) for a in (.68, .78, .87, .95)]      # the room goes blue and quiet away from the tables
+    for x in (SX - 5, SX + 46): G.r(x, DY - 8, 5, 74, '#6a3e30'); G.r(x, DY - 8, 2, 74, '#c08860'); G.r(x + 5, DY, 3, 62, '#4a2c30')
+    for q, z in ((0, .3), (5, .22), (11, .14)): G.tint((yy >= 270) & (yy < 280 + q) & (xx > 110 - q) & (xx < 258 + q), '#140c1c', z)                                              # what the bar keeps from the light
+    for a, b, w_ in ((62, 392, 13), (84, 470, 8), (402, 420, 11), (386, 372, 7)): G.tint(((xx - a) / w_) ** 2 + ((yy - b) / (w_ * .5)) ** 2 < 1, '#2a1a2c', .4); G.r(a - w_ // 2, b - 2, 4, 1, '#a07a68')          # spills
+    for k, (y, c) in enumerate(((330, '#4a6a78'), (372, '#8a4a40'), (414, '#6a6a4a'))):                       # coats on the posts by the wall
+        q = Spr(18, 58); q.r(7, 2, 3, 53, '#6a4034'); q.r(7, 2, 1, 53, '#b07a50'); q.r(3, 54, 12, 3, '#5a3230'); q.poly([(3, 12), (14, 12), (17, 38), (1, 38)], c); q.r(3, 12, 11, 2, lit(c, .35)); q.r(8, 14, 1, 24, dim(c, .3)); q.r(2, 6, 13, 3, '#a86a40'); q.ell(5, 5, 4, 3, ('#c89058', '#5a4a58', '#a8503c')[k]); P.add(q.outline('#22121a'), x0 + 4 if k != 1 else x1 - 24, y + 8, solid=(3, -5, 15, 0))
     # the tables
     TX, TW = 128, 232; ROWS = (356, 460)
     for i, y in enumerate(ROWS):
         G.r(TX - 14, y - 58, TW + 28, 84, '#5a3a40'); G.r(TX - 12, y - 56, TW + 24, 80, '#70424a'); G.r(TX - 8, y - 52, TW + 16, 72, '#64383f')
         P.add(benchw(TW - 16), TX + 8, y - 34, key=y - 46, solid=(0, -14, TW - 16, 0), mirror=.3); P.add(table(TW, 5 + i * 6), TX, y, solid=(0, -44, TW, 0)); P.add(benchw(TW - 24), TX + 12, y + 20, key=y + 10, solid=(0, -16, TW - 24, -2), mirror=.3)
         [P.light(TX + q, y - 16, 34, 92, '#ffc070', .55) for q in (50, 180)]
-    for x, y in ((166, 330), (300, 330), (232, 436), (80, 420)):                                    # lamps on long chains
+    for x, y in ((104, 330), (366, 330), (104, 440), (366, 440)):                                    # lamps on long chains
         s = Spr(20, 70); s.r(9, 0, 1, 52, '#3a2428'); s.poly([(9, 50), (19, 60), (0, 60)], '#a8603c'); s.r(4, 60, 11, 4, '#ffd890', 250); P.add(s, x, y, lift=66, key=y + 90, mirror=0); P.light(x + 10, y, 66, 104, '#ffc070', .42)
     # the bar, tucked under the balcony: shelves, somebody behind, everything he pours from
     for x in (116, 160, 204):
@@ -105,8 +111,8 @@ def tavern():
     P.block(x0, y0, x1, y0 + 8); G.r(cx - 26, 510, 52, 14, '#a87a58'); G.r(cx - 26, 522, 52, 9, '#f0d0a0'); P.open(cx - 22, 504, cx + 22, 530); P.light(cx, 528, 20, 90, '#ffe0a8', .6)
     f = [dict(r=8, x=176, y=250, d='front', look=0), dict(r=2, x=136, y=287, d='back', dy=-6, look=0), dict(r=10, x=222, y=287, d='back', dy=-6, look=0)]
     for (i, y), back, front in zip(enumerate(ROWS), (((5, 22), (0, 58), (3, 96), (9, 132), (7, 176), (1, 210)), ((6, 28), (10, 66), (4, 120), (8, 156), (2, 204))), (((6, 40), (10, 116), (2, 152), (5, 196)), ((0, 34), (9, 84), (1, 104), (7, 178)))):
-        f += [dict(r=r_, x=TX + q, y=y - 45, d='front', dy=4, look=0) for r_, q in back] + [dict(r=r_, x=TX + q, y=y + 12, d='back', dy=-3, cut=7, look=0) for r_, q in front]
+        f += [dict(r=r_, x=TX + q, y=y - 45, d=('right', 'left', 'front', 'front', 'right', 'left')[(k + i * 2) % 6], dy=4, look=0, **({'cut': 9} if r_ in (3, 4) else {})) for k, (r_, q) in enumerate(back)] + [dict(r=r_, x=TX + q, y=y + 12, d='back', dy=-3, cut=7, look=0) for r_, q in front]
     f += [dict(r=3, x=172, y=143, d='left'), dict(r=4, x=112, y=143, d='right'), dict(r=1, x=330, y=143, d='left'), dict(r=6, x=272, y=143, d='right'), dict(r=10, x=318, y=262, d='back'), dict(r=9, x=0, y=0, d='left', path=[[106, 400], [370, 400]], sp=30, rest=2)]
-    P.meta.update(name='tavern', cast='throat', tag='Draft 0.1  ·  the long tables', start=[cx, 516, 1], doors=[dict(x=cx, y=520, to='back', label='to go out', r=20)], folk=f, floor=.12, mirror=0, fires=[[FX, FY - 2]], hang=[[x + 10, y - 70] for x, y in ((166, 330), (300, 330), (232, 436), (80, 420))]); P.bake(); P.write('out/tavern'); return P
+    P.meta.update(name='tavern', cast='throat', tag='Draft 0.1  ·  the long tables', start=[cx, 516, 1], doors=[dict(x=cx, y=520, to='back', label='to go out', r=20)], folk=f, floor=.12, mirror=0, fires=[[FX, FY - 2]], hang=[[x + 10, y - 70] for x, y in ((104, 330), (366, 330), (104, 440), (366, 440))]); P.bake(); P.write('out/tavern'); return P
 if __name__ == '__main__':
     for n, f in (('belly', belly), ('tavern', tavern)): p = f().picture(); p.resize((p.width * 2, p.height * 2), 0).save(f'/tmp/h/{n}.png')

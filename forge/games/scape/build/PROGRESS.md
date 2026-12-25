@@ -172,3 +172,14 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 
 ## 25 Dec 2026, 8:05pm AEDT · v0.99.44 LIVE · Kindlewick's leftovers
 - Cutaway house at the foot of the square, street lanterns above heads, ep 17's dome from our angle. Patches live in demo/v1-lake/weld.py + dome.py. Jumps 66, no errors; looked at in eps 14, 17 and 18. Not re-scored.
+- v0.99.46 (8:27pm AEDT): ep 4, found by another thread's check (kc1.js Part Q). Outside the gate while the crack runs, or away from the house where it stops, the view leans over once to a thud and dust there, then it repeats every 7 s without the lean. No bird, since the birds have gone quiet by then. Tested out and back in, and through to the boarded door.
+- Kindlewick's pub, bakery, record shop and guard room are painted but NOT in the live build (weld with KW=1). Their doors have been shut for all of Act 1 since the v0.41 rebuild switched the old town's doors off in one go. Card with Ashah: open them only in ep 14, early ep 16 and early ep 17. If yes: take out the pub regular's Undercroft line (it gives away ep 19), then play-test going in and out mid-scene. Picture: haven-rooms-v0.99.36/kindlewick-four-draft.png.
+
+## 25 Dec 2026, 8:56pm AEDT · Scape · the end of Act 1 now carries on to Act 2's city pier (LIVE v0.99.48, then v0.99.50)
+- After "End of Act 1" the black opens on the water and skyline, then the pier. Back by the prompt at the boat or Esc; go ashore again from the front of the boat. Jump start: "Act 2 · The city pier".
+- The city loads only when the boat sails off, runs in its own frame and never writes to the Act 1 save. Where he stands is kept in a separate key per slot.
+- v0.99.50: the same ship waits at the pier, the other two stand there on arrival, the corner shop is rebuilt, and Continue lights up for a save in any slot.
+- TESTED with real keys: ep 20 supper to the pier (v0.99.45 base), look back to pier, reload, back to the boat, ashore again, shop in and out; all 67 jumps open. NOT checked: by ear, or by a person.
+- DRAFT for Ashah: the goal line after the end; the older boy isn't drawn.
+- Source: games/scape/demo/act2-join/ (weld.py joins a build, update.py refreshes one that's already joined).
+- STOPPED 25 Dec, 9:17pm AEDT (Ashah: "Stop for now"). Ashah had just said yes to opening Kindlewick's four doors in calm moments. Only the code was read; nothing changed or shipped. Plan: in rooms53.js, wrap the four wild doors' `when` (shut by has6()): ep 14 s14 1 for the guard room and s14 3 for all four, ep 16 s16 0, ep 17 s17_ 0 and 1. Hold the clock while inside (step code sends ep 14's hour to the lake road's when the scene isn't the town), and give the goal line its town wording inside (GATE GOAL FIX Z says "through the gate" there). Remove regular2's Undercroft line. Weld KW=1, test in and out, saves inside, Ranger, frame times; keepall.py before shipping.

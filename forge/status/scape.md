@@ -847,3 +847,27 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Ashah on the city and Heart, 7:31 to 7:34pm: "absolutely stunning", and the standard is set; the Act 2 full build waits for the plot.
 - Reviewer, finish / potential, last scores: city approach 7.5/9, city streets 7/8.5, dead street + lab 6.5/8.5, shop 6/8; Heart approach 7/8.5, lanes 6.5/8.5, fountain 7.5/8.5, hall 7/8.5; Throat lower streets 7/9, top 6.5/8.5, opening + ledge 6.5/8.5, passage 7.5/8.5, long-table hall 6/8.5. Main faults in those under 7 fixed after, not re-scored.
 - Walked with real keys, no errors, about 0.3 to 0.5 ms of work a frame. NOT checked: sound by ear.
+
+## 25 Dec 2026, 8:40pm AEDT · Scape · builds can't drop each other's work any more
+- What happened: two builds went up as v0.99.41 twenty seconds apart (the port's morning sun, then the ranch's paths), and the second replaced the first. The port's part came back in v0.99.43.
+- Checked every build from v0.99.26 to v0.99.45: nothing that shipped is missing from v0.99.45, lag fixes included.
+- `forge/platform/ship.py` v0.4 now stops a Scape build that reuses a number, was made on an older copy, or lost anything live. Fatal Frenzy gets the same report as a warning only.
+## 25 Dec 2026, 8:25pm AEDT · Scape · smell dungeon v0.99.42 live; mine choir and boss in feel test
+- LIVE v0.99.42: clean air has a clear edge in the first smell room, the witch pulls you back into her circle, a fall keeps what you won off the king. Second feel test passed from stills, sound off. NOT checked: by a person, or by ear.
+- In feel test, not live: mine choir and boss, clearer when you're lost.
+- New lesson in `studio/DUNGEON-ROOMS.md`: play every room as someone who hasn't understood it.
+
+## 25 Dec 2026, evening AEDT · Scape · mine choir and boss v0.99.47 live
+- Help once you're lost in both fights, and damage to the boss stays after a fall. Feel test cleared it on results (test player: choir 78 s, boss 140 s with 2 falls). Not judged: how the shove and the arrows feel, by a person.
+- Still open: the boss's last part is still inside the mouth Ashah called too nightmarish. The shadow boss replaces it after the notes and Saturday's review.
+
+## 25 Dec 2026, 8:45pm AEDT · Scape · v0.99.49 LIVE
+- Birds, rabbits and butterflies past the first haven; a stray green strip on the empty beach gone. Moving daylight is a draft for the 9am session, not live.
+
+## 25 Dec 2026, 8:56pm AEDT · Scape · the end of Act 1 now carries on to Act 2's city pier (LIVE v0.99.48, then v0.99.50)
+- After "End of Act 1" the black opens on the water and skyline, then the pier. Back by the prompt at the boat or Esc; go ashore again from the front of the boat. Jump start: "Act 2 · The city pier".
+- The city loads only when the boat sails off, runs in its own frame and never writes to the Act 1 save. Where he stands is kept in a separate key per slot.
+- v0.99.50: the same ship waits at the pier, the other two stand there on arrival, the corner shop is rebuilt, and Continue lights up for a save in any slot.
+- TESTED with real keys: ep 20 supper to the pier (v0.99.45 base), look back to pier, reload, back to the boat, ashore again, shop in and out; all 67 jumps open. NOT checked: by ear, or by a person.
+- DRAFT for Ashah: the goal line after the end; the older boy isn't drawn.
+- Source: games/scape/demo/act2-join/ (weld.py joins a build, update.py refreshes one that's already joined).

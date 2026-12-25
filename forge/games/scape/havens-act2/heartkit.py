@@ -110,7 +110,7 @@ def rubble(seed, w=54, h=34, c='#b8a898'):
     r = random.Random(seed); s = Spr(w + 2, h + 2)
     for x, y in sorted([(r.randrange(1, w - 14), r.randrange(4, h - 12)) for _ in range(w // 7)], key=lambda q: q[1]):
         a, t, f = r.randrange(9, 19), r.randrange(4, 8), r.randrange(5, 11); k = mix(c, '#7a6a80', r.random() * .4); s.r(x, y, a, t, lit(k, .36)); s.r(x, y + t, a, f, k); s.r(x + a - 2, y + t, 2, f, dim(k, .35)); s.r(x, y + t + f, a, 1, '#3a2840'); r.random() < .3 and s.r(x + 1, y, a // 2, 2, MOSS)
-    return s.outline('#2a1c30')
+    low = h + 1 - int(np.nonzero(s.a.any(1))[0].max()); s.c, s.a, s.e = (np.roll(q, low - 1, 0) for q in (s.c, s.a, s.e)); return s.outline('#2a1c30')                      # it sits on the ground, not above it
 def pillar(h=70, broken=False, c='#c4b4a0', w=20):
     s = Spr(w + 8, h); top = 0 if not broken else 5; s.r(4, 8 + top, w, h - 16 - top, c); s.r(4, 8 + top, 4, h - 16 - top, lit(c, .35)); s.r(w - 1, 8 + top, 5, h - 16 - top, dim(c, .35)); [s.r(x, 12 + top, 1, h - 24 - top, dim(c, .2)) for x in range(9, w, 4)]
     if broken: [s.clear(4 + i, 0, 1, 8 + top + [0, 0, 1, 1, 2, 5, 6, 6, 7, 10, 11, 11, 8, 8, 7, 3, 3, 2, 2, 1][i % 20]) for i in range(w)]

@@ -20,7 +20,7 @@ for side in (-1, 1):                                                            
         m = ((X >= e) & (X < riv0)) if side < 0 else ((X <= e) & (X >= riv0)); fh = int(17 - i * 2); up = np.zeros_like(m); hi = ~m & ((X < riv0) if side < 0 else (X >= riv0))
         for z in range(1, fh + 1): up |= np.roll(hi, z, 0)
         for y0 in range(0, H, 60):
-            r = m & box(0, W, y0, y0 + 60); far_ = hue(y0, '#e0a880', '#b4d4e4'); c = mix(mix(hue(y0, '#8a5c58', '#66789a'), '#2c2450', .22 - f * .14), far_, f * .66); G.c[r] = C(c)
+            r = m & box(0, W, y0, y0 + 60); far_ = hue(y0, '#7f78c4', '#b4d4e4'); c = mix(mix(hue(y0, '#7c4a4c', '#66789a'), '#1c1646', .46 - f * .2), far_, min(.86, f * 1.05)); G.c[r] = C(c)
             G.c[r & (n3 > .74)] = C(mix(c, far_, .10)); G.c[r & (n1 < .42)] = C(mix(c, '#2c2450', .07 * (1 - f)))
             r2 = r & (np.roll(hi, 5 if side < 0 else -5, 1)); G.c[r2] = C(mix(c, '#2c2450', .24 * (1 - f)))                                    # what the shelf above keeps from the light
             faces.append((r & up, mix(c, '#2c2450', .40 * (1 - f * .7)), mix(c, '#2c2450', .28 * (1 - f * .7))))
@@ -28,12 +28,29 @@ for side in (-1, 1):                                                            
 for m, c, c2 in faces:
     G.c[m] = C(c)
     if c2: G.c[m & (noise(1, W, 9, 3)[0][None, :] > .52)] = C(c2)
-riv = [int(906 + 26 * math.sin(y * .006 + 1) + 9 * math.sin(y * .021)) for y in range(H)]                    # the river, a long way down
-for y in range(150, H): w = 6 + int(2 * math.sin(y * .013)); G.r(riv[y], y, w, 1, hue(y, '#8fa8a0', '#7cc8d4')); G.r(riv[y] - 1, y, 1, 1, hue(y, '#8a6a6a', '#6a90ac')); (y * 7) % 23 < 4 and G.r(riv[y] + 2 + y % 5, y, 2, 1, hue(y, '#d8d0b0', '#d8f6f6'))
-for _ in range(330):                                                              # roofs and trees down there, no bigger than crumbs
-    y = R.randrange(230, H); x = riv[y] + R.choice([-1, 1]) * R.randrange(9, 24); 
-    if R.random() < .4: c = hue(y, '#c08a68', '#a8a8c0'); G.r(x, y, 3, 1, lit(c, .2)); G.r(x, y + 1, 3, 1, dim(c, .2))
-    else: c = hue(y, '#8a7a5c', '#6a9a94'); G.r(x, y, 2, 1, c); G.r(x, y - 1, 1, 1, c)
+for x in range(26):                                                               # the lip throws its own dark down the wall
+    m = (X == near + x) & (Y > B2) ; G.tint(m, '#1c1440', .5 * (1 - x / 26) ** 1.3 // .08 * .08)
+riv = [int(906 + 26 * math.sin(y * .006 + 1) + 9 * math.sin(y * .021)) for y in range(H)]                    # the river, a long way down: wide and slow, then squeezed thin
+rw = [int(13 + 5 * math.sin(y * .0113 + 2) + 3 * math.sin(y * .037)) for y in range(H)]
+for y in range(150, H):
+    x, w = riv[y] - rw[y] // 2 + 4, rw[y]; G.r(x - 3, y, 3, 1, hue(y, '#5c4f92', '#6a90ac')); G.r(x + w, y, 4, 1, hue(y, '#8a74b8', '#8cc0d8')); G.r(x, y, w, 1, hue(y, '#b79ad0', '#8ad4e0')); G.r(x + 2, y, max(2, w // 2), 1, hue(y, '#e8c0c4', '#a8e6ee')); G.r(x + 3, y, max(1, w // 5), 1, hue(y, '#fbe4c8', '#d8f8f8'))
+    if (y * 7) % 23 < 4: G.r(x + 2 + y % max(3, w - 4), y, 3, 1, hue(y, '#fff4e0', '#ffffff'))
+def hut(x, y, c, on):                                                             # a whole house, seen from this high up
+    G.r(x, y, 7, 3, lit(c, .28)); G.r(x, y, 7, 1, lit(c, .5)); G.r(x, y + 3, 7, 4, dim(c, .3)); G.r(x + 7, y + 4, 3, 3, hue(y, '#4a3c74', '#5a7a94')); on and G.r(x + 1 + R.randrange(4), y + 4, 2, 2, '#ffd890')
+for cy_ in range(1190, H, 96):                                                    # people live along the bottom too, in small bunches, on shelves cut into the far bank
+    cy_ += R.randrange(-24, 24)
+    for side in (1, 1, -1):
+        for k in range(3 if side > 0 else 1):
+            n = R.randrange(2, 5) if side > 0 else 2; y0 = cy_ + k * 11 + R.randrange(3) + (40 if side < 0 else 0); 
+            if y0 > H - 12: continue
+            x0 = riv[y0] + (18 + k * 13 if side > 0 else -34); 
+            if x0 < near[y0, 0] + 14 or x0 + n * 9 > 1000: continue
+            G.r(x0 - 3, y0 + 7, n * 9 + 5, 2, hue(y0, '#a088b4', '#a8a8c0')); G.r(x0 - 3, y0 + 9, n * 9 + 5, 5, hue(y0, '#43346a', '#5a7a94')); [hut(x0 + q * 9, y0 - R.randrange(3), R.choice(['#a0708c', '#8a6494', '#b07c84', '#76609a']), R.random() < .6) for q in range(n)]
+for y0 in (1236, 1492, 1700, 1884):                                               # footbridges, thin as thread
+    a, b = max(int(near[y0, 0]) + 22, riv[y0] - 30), min(996, riv[y0] + 46)
+    for x in range(a, b): z = int(5 * 4 * (x - a) / (b - a) * (1 - (x - a) / (b - a))); G.r(x, y0 + z, 1, 2, '#c89890'); G.r(x, y0 + z + 2, 1, 1, '#3c2e60'); G.r(x + 1, y0 + z + 12, 1, 1, '#6a5890'); (x - a) % 14 == 7 and G.r(x, y0 + z - 2, 1, 2, '#ffd890')
+for _ in range(240):                                                              # trees down there, no bigger than crumbs
+    y = R.randrange(230, H); x = riv[y] + R.choice([-1, 1]) * R.randrange(14, 30); c = hue(y, '#6a5c98', '#6a9a94'); G.r(x, y, 3, 2, c); G.r(x, y - 1, 2, 1, lit(c, .25)); G.r(x + 1, y + 2, 2, 1, dim(c, .3))
 # the sky over the terrace
 for y in range(0, 170): G.r(0, y, W, 1, mix('#7fb0d8', '#e8f0ec', (y // 9 * 9) / 170))
 def cloud(cx, cy, k, seed):
@@ -56,7 +73,7 @@ m = box(0, EDGE[4], TOP, T4); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6
 ter = box(300, EDGE[4], TOP + 20, T4) & (((X - 560) / 262.) ** 2 + ((Y - 330) / 128.) ** 2 < 1 + (n1 - .5) * .12) | box(560, EDGE[4], TOP + 34, T4) | box(300, 800, T4 - 44, T4); flags(G, R, 280, TOP, EDGE[4], T4, '#dde2ea', ter, 15, .05); free |= ter & box(312, EDGE[4] - 6, TOP + 40, T4 - 6)
 e = ter & ~np.roll(ter, 2, 0); G.c[e] = C('#ffffff'); e = ter & ~np.roll(ter, 2, 1); G.c[e] = C('#f4f6fa')
 m = box(0, 400, B3, T3); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6cab60'); G.c[m & (n1 < .4)] = C('#4a864f')
-street(352, EDGE[3], B3, T3, '#ccccd0', 15, .1); m = box(340, 440, B3, T3) & (X < 356 + 70 * noise(H, W, 22, 77, 2)); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6cab60'); e = m & ~np.roll(m, -2, 1); G.c[e] = C('#3f7a4c'); street(0, EDGE[2], B2, T2, '#c4ac8a', 13, .06); street(0, EDGE[1], B1, T1, '#c89868', 12, .04)
+street(352, EDGE[3], B3, T3, '#ccccd0', 15, .1); m = box(340, 440, B3, T3) & (X < 356 + 70 * noise(H, W, 22, 77, 2)) & ~box(362, 470, B3, B3 + 56); G.c[m] = C('#5c9a5a'); G.c[m & (n1 > .52)] = C('#6cab60'); e = m & ~np.roll(m, -2, 1); G.c[e] = C('#3f7a4c'); street(0, EDGE[2], B2, T2, '#c4ac8a', 13, .06); street(0, EDGE[1], B1, T1, '#c89868', 12, .04)
 street(0, EDGE[0], LEDGE, LOW, '#a8927c', 14, .12)
 free |= box(360, EDGE[3] - 6, B3 + 6, T3 - 6) | box(0, EDGE[2] - 6, B2 + 4, T2 - 6) | box(6, EDGE[1] - 6, B1 + 4, T1 - 6) | box(330, EDGE[0] - 6, LEDGE + 4, LOW - 8)
 G.c[box(0, EDGE[1], B1, T1) & (n1 > .6) & (n3 > .3)] = (G.c[box(0, EDGE[1], B1, T1) & (n1 > .6) & (n3 > .3)] * np.array([.93, .88, .86])).astype(np.uint8)
@@ -95,6 +112,9 @@ wall(T1, LEDGE, ((0, EDGE[1]),), lambda w, h: crag(w, h, R, '#987260', foot=.55,
 wall(LOW, H, ((0, EDGE[0]),), lambda w, h: crag(w, h, R, '#6a5460', foot=.9, cap='#b89878'))
 P.walk = free.copy()
 def keep(s, x, y, d=8, **k): return P.add(s, x, y, solid=(2, -d, s.w - 2, 1), **k)
+def rest(s, x, y, **k):
+    """loose stone: every block has its own shade right under it, not one long shadow for the heap"""
+    a = np.roll(np.roll(s.a, 3, 0), 5, 1); a[:3] = False; a[:, :5] = False; yy, xx = np.nonzero(a & ~s.a); yy, xx = yy + int(y) - s.h + 1, xx + int(x); ok = (yy >= 0) & (yy < H) & (xx >= 0) & (xx < W); m = np.zeros((H, W), bool); m[yy[ok], xx[ok]] = True; G.tint(m, '#3a2c5c', .38); return keep(s, x, y, mirror=.001, **k)
 def lamp(x, y, c='#ffc878', k=.3, r=46): t = lantern(); keep(t, x - t.w // 2, y, 5); P.light(x, y + 2, 38, r, c, k)
 # ==== the far cliff: sheer, and the whole height of the place ======================================================
 y, i = 330, 0
@@ -111,6 +131,7 @@ while y < H + 420:                                                              
         if yy < 1500: leaves(s, [(R.randrange(4, w), R.randrange(0, 9), 11, 6) for _ in range(9 if yy < 800 else 5)], LEAF, i, 4, .3)
         if i % 5 == 1 and yy < 1500: s.r(40, 10, 8, hh - 10, '#a4dce4'); s.r(41, 10, 2, hh - 10, '#f0fcfb')
         for _ in range(3): z, q = R.randrange(24, hh - 60), R.randrange(16, 40); a = R.randrange(2, max(3, w - q)); s.r(a, z, q, 3, lit(c, .4)); s.r(a, z + 3, q, 5, dim(c, .38)); R.random() < .6 and [s.r(a + 4 + k * 7, z - 6, 3, 5, '#ffd890' if k % 2 else '#4a3c50', 200 if k % 2 else 0) for k in range(q // 8)]
+        if x < 1040: [s.clear(0, hh - 1 - z, int((1 - (z // 7 * 7) / 110) ** 1.6 * w), 1) for z in range(110)]                        # it leans back into the wall at its foot
         P.add(s, x, yy, key=yy, mirror=0); i += 1
     y += 250
 # ==== the ledge, and the way in underneath =========================================================================
@@ -128,9 +149,14 @@ s = Spr(204, 150); copper(s, 0, 0, [(76, 86, 128, 0), (100, 0, 88, 1), (112, 90,
 t = seat(42, '#a8683c'); keep(t, 698, LEDGE + 26); keep(barrel_(), 752, LEDGE + 20); keep(barrel_(), 770, LEDGE + 26); keep(crate(26, 15, 18, '#a87048', R), 800, LEDGE + 22) if 0 else None
 G.r(700, LEDGE + 50, 64, 26, '#a8503c'); G.r(703, LEDGE + 53, 58, 20, '#c87850'); [G.r(700 + i, LEDGE + (48 if j else 76), 1, 2, '#e8d0a0') for i in range(0, 64, 3) for j in (0, 1)]
 for x in (670, 800): lamp(x, LEDGE + 16 if x < 700 else LOW - 14, k=.42)
-for x in (352, 470): keep(crate(24, 14, 16, '#a87048', R), x, LEDGE + 34); 
+for x in (352, 470): keep(crate(24, 14, 16, '#a87048', R), x, LEDGE + 34); keep(crate(20, 12, 14, '#8a7a60', R), 376, LEDGE + 27); keep(barrel_(), 338, LEDGE + 30); P.add(crate(20, 12, 12, '#c08850', R), 354, LEDGE + 33.5, lift=22, key=LEDGE + 34.5); keep(barrel_(), 782, LEDGE + 40)
 keep(notices(66, 40, R), 404, LEDGE + 26, 6); P.block(0, LEDGE, 336, LOW)
-for x, y in ((20, 1986), (92, 2000), (170, 1984), (238, 2010), (296, 1990), (60, 2036), (150, 2040), (320, 2040)): P.add(shrub(300 + x, 46, 30, ['#3a3038', '#54503c', '#74683e', '#98884c', '#c0ac60']), x, y)
+s = Spr(112, 66); plaster(s, R, 0, 4, 112, 61, '#c0a078'); s.r(0, 0, 112, 5, '#8a5a44'); s.r(0, 0, 112, 1, '#d09468'); s.r(8, 24, 20, 41, '#5a3a34'); s.r(11, 27, 14, 38, '#3e5a54'); s.r(11, 27, 14, 1, '#6a8a7c'); s.r(21, 46, 2, 2, '#e8c070')      # a room somebody has built into the foot of the wall
+daywin(s, 42, 30, 20, 15, R, True); daywin(s, 76, 30, 20, 15, R, True); awning(s, 36, 14, 68, '#8a4a3c', '#e0c8a0', 11); P.add(s.outline('#2c1a28'), 214, LEDGE - 1, key=LEDGE - 1.75, mirror=.01); P.light(270, LEDGE + 6, 50, 60, '#ffc070', .4)
+P.add(washing(R, 60), 640, LEDGE - 2, lift=34, key=LEDGE - 1.6, mirror=.01, tag='cl'); keep(tent(58, '#5a7a78', R, h=52), 744, LEDGE + 52)
+DRY = ['#3a3038', '#54503c', '#74683e', '#98884c', '#c0ac60']                              # thorn that has the end of the ledge to itself: thick at the wall, thinning out to nothing
+for i, (x, y, w, h) in enumerate(((-8, 1972, 92, 52), (70, 1966, 70, 40), (134, 1962, 58, 32), (186, 1960, 40, 24), (4, 2004, 74, 44), (74, 1998, 52, 30), (232, 1964, 30, 18), (22, 2036, 60, 34), (122, 2010, 34, 20), (96, 2042, 30, 18), (196, 2004, 24, 14), (270, 1962, 22, 13))): P.add(shrub(300 + i * 7, w, h, DRY), x, y)
+for i, (x, y, w, h) in enumerate(((222, 1996, 70, 36), (160, 2040, 52, 26), (286, 2030, 40, 24))): rest(rubble(700 + i, w, h, '#a88c78'), x, y)                       # rock off the wall
 # ==== street 1: loud ===============================================================================================
 x = -8
 for w, h in ((96, 128), (78, 98), (112, 150), (70, 104), (98, 134), (86, 112)): s = house(w, h, 32, R, c=mix(BONE, R.choice(['#d89a58', '#c87a50', '#e0b878', '#a88a78']), .4), shop=R.choice(CLOTH)); P.add(s, x, B1 + 62 + (x % 3) * 3, roof=32, solid=(0, -70, s.w, 2)); x += w + (0 if w != 70 else 22)
@@ -171,8 +197,11 @@ P.add(archive(R), 478, B3 + 58, roof=40, solid=(0, -62, 214, 2))
 for x, y in ((452, 616), (740, 716), (560, 716)): lamp(x, y, '#e8f0ff', .2)
 P.add(rope_post(), 776, 640, solid=(8, -5, 20, 1)); keep(crate(22, 13, 12, '#b0a08c', R), 752, 604)
 for x, w, h in ((16, 96, 84), (124, 82, 66), (222, 100, 92)): s = house(w, h, 40, R, c=mix('#dcdce0', R.choice(['#c8b8a8', '#c8d0dc']), .4), roof='#8a92a4', shop=None); P.add(s, x, B3 + 72, roof=40, solid=(0, -60, s.w, 2))
-t = seat(); keep(t, 640, 714); 
-for i, (x, y) in enumerate(((372, 590), (380, 724), (520, 722), (700, 722))): t = shrub(x, 34, 28, LEAF, '#f4f8fa'); keep(t, x, y)
+t = seat(); keep(t, 640, 714)
+s = Spr(48, 38); s.r(3, 14, 42, 4, '#a8744c'); s.r(3, 14, 42, 1, '#e0b080'); s.r(3, 26, 42, 4, '#8a5a40'); [s.r(x, 4, 3, 28, '#6a4434') for x in (2, 43)]; [s.r(6 + i * 4, y - 8 - i % 3, 3, 8 + i % 3, R.choice(['#c8a878', '#a86a4a', '#e0cc9c', '#5a7a80', '#8a4a40'])) for i in range(9) for y in (14, 26)]; s.ell(9, 34, 3.5, 3.5, '#4a3a40'); s.ell(38, 34, 3.5, 3.5, '#4a3a40'); keep(s.outline('#2c1a28'), 508, 642)      # books on their way back in
+for x, y, n in ((566, 652, 5), (650, 636, 4)): s = Spr(16, n * 4 + 3); [s.r(1 + i % 2, 1 + i * 4, 13, 4, q) or s.r(1 + i % 2, 1 + i * 4, 13, 1, lit(q, .4)) for i, q in enumerate(R.sample(['#c8a878', '#a86a4a', '#e0cc9c', '#5a7a80', '#8a4a40'], n))]; keep(s.outline('#2c1a28'), x, y)
+
+for i, (x, y) in enumerate(((338, 604), (380, 724), (412, 727), (700, 722))): t = shrub(x, 34, 28, LEAF, '#f4f8fa'); keep(t, x, y)
 def pool(cx, cy, rx, ry): G.ell(cx, cy, rx + 5, ry + 4, '#7f88ac'); G.ell(cx, cy - 2, rx + 5, ry + 3, '#f0f2f6'); G.ell(cx, cy, rx, ry, '#2f86a0'); G.ell(cx, cy + 2, rx - 1, ry - 2, '#4cc0c8'); P.walk[(((X - cx) / (rx + 4)) ** 2 + ((Y - cy) / (ry + 3)) ** 2) < 1] = False
 FALL = []
 def fall(x, y, h, w):
@@ -180,7 +209,7 @@ def fall(x, y, h, w):
 pool(410, B3 + 20, 42, 17); fall(398, B3 + 18, 132, 24)
 # ==== the white terrace ============================================================================================
 CX, CY = 596, 330; hz = np.zeros((H, W), np.float32); d = np.hypot((X - CX), (Y - CY) / .66); west = X < CX + 6
-for i, (a, b) in enumerate(((84, 104), (104, 124), (124, 146))): hz[(d >= a) & (d < b) & west] = (i + 1) * 7
+for i, (a, b) in enumerate(((84, 104), (104, 124), (124, 146))): hz[(d >= a) & (d < b) & west & (Y < CY)] = (i + 1) * 7
 aisle = (abs(Y - CY) < 13) & (X < CX - 60); hz[aisle] = 0; P.walk[hz > 0] = False; ringm = hz > 0
 def seats(y0, y1, tgt, ox, oy):
     """rows of stone, each a step higher than the one in front"""
@@ -193,9 +222,10 @@ def seats(y0, y1, tgt, ox, oy):
             tgt.r(x - ox, y - z - oy, 1, 1, k); 
             if hz[y - 1, x] < z and y > CY: tgt.r(x - ox, y - z - oy - 1, 1, 1, '#6f7aa4'); tgt.r(x - ox, y - z - oy, 1, 1, '#ffffff')
             if hz[y + 1, x] < z: q = z - int(hz[y + 1, x]); tgt.r(x - ox, y - z + 1 - oy, 1, q, '#9aa4c4'); tgt.r(x - ox, y - z + 1 - oy, 1, 1, '#7f88ac')
-seats(CY - 100, CY, G, 0, 0); s = Spr(160, 130); seats(CY, CY + 100, s, CX - 152, CY - 26); P.add(s, CX - 152, CY - 26 + 130, key=CY + 62, mirror=.01)
-for i, r_ in enumerate((94, 114, 135)):                                                 # every row ends in a cut block
-    for m in (-1, 1): z = (i + 1) * 7; q = Spr(18, z + 16); q.r(0, 0, 18, 13, '#f4f6fa'); q.r(0, 0, 18, 1, '#ffffff'); q.r(0, 13, 18, z + 3, '#a8b2cc'); q.r(0, 13, 4, z + 3, '#c4cad8'); q.r(0, 13, 18, 1, '#7f88ac'); P.add(q.outline('#6a7498'), CX + 1, int(CY + m * r_ * .66 + 7), solid=(0, -13, 18, 0), mirror=.4)
+seats(CY - 100, CY, G, 0, 0); P.block(CX - 148, CY - 4, CX - 76, CY + 14)
+q = Spr(14, 72)                                                                    # one end wall, stepping down with the rows
+for i, (y0_, y1_) in enumerate(((1, 22), (22, 43), (43, 64))): z = (2 - i) * 7 + 7; q.r(0, y0_, 12, y1_ - y0_, ('#f4f6fa', '#e8ecf2', '#dde2ea')[i]); q.r(0, y0_, 12, 1, '#ffffff'); q.r(0, y1_, 12, 6, '#8f9abc'); q.r(0, y1_, 12, 1, '#6f7aa4'); q.r(0, y0_, 2, y1_ - y0_, '#ffffff')
+leaves(q, [(3 + k % 3 * 3, 6 + k * 4, 5, 4) for k in range(4)], LEAF, 5, 4, .3); P.add(q.outline('#6a7498'), CX + 5, CY - 53, solid=(0, -66, 12, 0), mirror=.3)
 for a in (26, 48): e = abs(np.hypot((X - CX) / 1.0, (Y - CY) / .66) - a) < 1.6; G.c[e & ter] = C('#a8b2cc')
 G.r(CX - 4, CY - 3, 9, 6, '#a8b2cc'); G.r(CX - 3, CY - 2, 7, 4, '#6fd0d4')
 P.add(arch(R=R), 650, TOP + 50, solid=(0, -12, 28, 0)); P.block(714, TOP + 38, 744, TOP + 50)
@@ -209,7 +239,7 @@ LX, LY = 802, TOP + 62
 for y in range(LY, 1112):
     k = (y - LY) / (1112 - LY); w = 24 - int(k * 7) - R.choice([0, 0, 1, 2])
     for i, c in ((0, '#5ab4c4'), (3, '#e8fcfb'), (7, '#8adcdc'), (12, '#f4fefe'), (16, '#a4e8e6'), (21, '#5ab4c4')):
-        a = 1 - k * .42; 
+        a = (1 - k * .42) * (.55 if (xx_ := (i + y * 3) % 17) < 2 else 1); 
         for j in range(4):
             xx = LX + 38 + int(min(1, (y - LY) / 70) ** .5 * 0) + i + j
             if xx < LX + 38 + w and y > LY + ((xx - EDGE[4]) / 62) ** 2 * 26 + 5: G.c[y, xx] = (G.c[y, xx] * (1 - a) + np.array(C(c)) * a).astype(np.uint8)
@@ -225,11 +255,21 @@ def grove(x0, x1, y0, y1, gap, tries):
         spots.append((x, y)); t = R.choice(V); P.add(t, x - t.w // 2, y, solid=(t.w // 2 - 5, -5, t.w // 2 + 6, 1))
 [P.add((s := house(w, h, 44, R, c='#dcdee6', roof='#9aa4b8', shop=None)), x, y, roof=44, solid=(0, -60, s.w, 2)) for x, y, w, h in ((40, 316, 104, 62), (176, 290, 84, 54), (110, 408, 96, 58))]; spots += [(92, 300), (60, 312), (120, 312), (200, 286), (240, 288), (140, 402), (180, 404)]; grove(-10, 300, TOP + 30, T4 - 6, 50, 200); grove(300, 420, TOP + 22, TOP + 50, 46, 60); grove(-10, 345, B3 + 118, T3 - 6, 52, 90)
 for x, y in ((330, 416), (420, 424), (520, 426)): t = shrub(x, 36, 26, LEAF, '#f4f8fa'); keep(t, x, y)
+# behind the terrace the hill goes down out of sight: treetops first, then a low hedge, so the sky starts somewhere soft
+q = noise(1, W, 26, 88, 2)[0]; q2 = noise(1, W, 7, 89)[0]
+for x in range(300, EDGE[4] - 2): f = min(1, (EDGE[4] - 2 - x) / 90); t = TOP + int((1 - f) ** 2 * 30) - int((4 + q[x] * 26 + q2[x] * 7) * f); G.r(x, TOP - 2, 1, max(0, t - TOP + 2), '#86a4c0'); G.r(x, t, 1, max(2, TOP + 4 - t), '#3f7a5c'); G.r(x, TOP - int(6 + q2[x] * 12), 1, 22, '#4a864f') if t < TOP - 16 else 0; G.r(x, t, 1, 2, '#7ab87c'); G.r(x, t + 2 + int(q2[x] * 4), 1, 3, '#549468')
+for i, x in enumerate(range(404, 640, 25)):
+    if not 640 < x < 742: P.add(shrub(900 + i, 34 + i * 7 % 12, 20 + i * 5 % 9, LEAF, '#f4f8fa' if i % 3 == 0 else None), x, TOP + 13 + i % 2 * 3, key=TOP + 4, mirror=0)
+m = ter & (n1 > .62) & (n3 > .45); G.tint(m, '#b8b4c4', .3); m = ter & (n1 < .34) & (n3 > .5); G.tint(m, '#a8b88c', .34)                            # moss where nobody walks, wear where they do
+for cx_, cy_, a_, b_ in ((740, 372, 60, 40), (330, 330, 40, 60), (690, 262, 50, 26), (560, 400, 90, 18)):
+    for _ in range(26): x, y = int(R.gauss(cx_, a_ / 2)), int(R.gauss(cy_, b_ / 2)); 280 < x < 790 and TOP + 30 < y < T4 - 4 and ter[y, x] and G.r(x, y, 2, 1, R.choice(['#6aa860', '#8cc070', '#f4f0d8', '#548c58']))
+for x, y, w, h in ((752, 304, 40, 28), (350, 300, 50, 32), (736, 414, 34, 26)): rest(rubble(820 + x, w, h, '#ccd2de'), x, y)
 # ==== who's about (working labels) =================================================================================
 S = lambda r, x, y, d='front', **k: dict(r=r, x=x, y=y, d=d, **k)
-P.meta['folk'] = [S(0, 338, 1001, dy=-46), S(1, 640, 1012), S(1, 470, 636, 'right'), S(2, 0, 0, path=[[660, 1000], [470, 1000]], sp=44, rest=1), S(2, 764, 632, 'right'), S(3, 566, 264, 'sit_front', dy=-14), S(8, 520, 398, 'sit_back' if 0 else 'back', dy=-14), S(4, 700, 330, 'left'), S(5, 502, 1318, 'back'), S(6, 520, 1318, 'back'), S(7, 238, 1300, 'right'), S(8, 380, 1292), S(9, 316, 1026, 'back'), S(9, 356, 1030, 'back'), S(10, 0, 0, path=[[60, 1322], [180, 1322]], sp=30, rest=2), S(6, 0, 0, path=[[80, 1480], [500, 1480]], sp=26, rest=2), S(5, 760, 1318, 'back'), S(7, 0, 0, path=[[728, 1440], [728, 1530]], sp=24, rest=3), S(8, 300, 1524, 'left'), S(0, 610, 1520), S(10, 200, 1010, 'back'), S(1, 0, 0, path=[[520, 660], [740, 660]], sp=16, rest=4), S(9, 640, 1530, 'left'), S(5, 220, 940, 'right'), S(8, 440, 2014, 'right'), S(2, 0, 0, path=[[848, 1330], [848, 1500]], sp=40, rest=2)]
+P.meta['folk'] = [S(9, 773, LEDGE + 72, 'back'), S(5, 300, LEDGE + 24), S(6, 316, LEDGE + 26, 'left'), S(8, 684, LEDGE + 36, 'right'), S(0, 338, 1001, dy=-46), S(1, 640, 1012), S(1, 470, 636, 'right'), S(2, 0, 0, path=[[660, 1000], [470, 1000]], sp=44, rest=1), S(2, 764, 632, 'right'), S(3, 566, 264, 'sit_front', dy=-14), S(8, 548, 388, 'back'), S(6, 486, 304, 'sit_front', dy=-14), S(4, 700, 330, 'left'), S(5, 502, 1318, 'back'), S(6, 520, 1318, 'back'), S(7, 238, 1300, 'right'), S(8, 380, 1292), S(9, 316, 1026, 'back'), S(9, 356, 1030, 'back'), S(10, 0, 0, path=[[60, 1322], [180, 1322]], sp=30, rest=2), S(6, 0, 0, path=[[80, 1480], [500, 1480]], sp=26, rest=2), S(5, 760, 1318, 'back'), S(7, 0, 0, path=[[728, 1440], [728, 1530]], sp=24, rest=3), S(8, 300, 1524, 'left'), S(0, 610, 1520), S(10, 200, 1010, 'back'), S(1, 0, 0, path=[[520, 660], [740, 660]], sp=16, rest=4), S(9, 640, 1530, 'left'), S(5, 220, 940, 'right'), S(8, 440, 2014, 'right'), S(2, 0, 0, path=[[848, 1330], [848, 1500]], sp=40, rest=2)]
 P.block(0, B1, 596, B1 + 62); P.block(0, B2, 400, B2 + 44); P.block(836, B1, 866, B1 + 50); P.meta.update(acts_from=[[622, 1474]], tag='Draft 0.1  ·  the Throat', mirror=0, name='throat', start=[742, 2016, 1], back='#7c6a78', lift=1.0, floor=.06, fall=FALL, long=[LX + 38, LY + 14, 20, 1112 - LY - 20], edges=[[848, 1400, 0], [820, 962, 1], [788, 668, 2], [780, 330, 3]], lead=[[1900, 2100, .2], [560, 760, .12], [250, 432, .1]],
     doors=[dict(x=589, y=LEDGE + 12, to='belly', at=[230, 372, 1], label='to go under the city', r=20), dict(x=KX + 56, y=1460, to='belly', at=[230, 176, 0], label='to go down', r=24), dict(x=596, y=B2 + 62, to='tavern', label='to go in', r=20)])
 P.sunfall(); P.sun[(X > near + 4) & (Y > TOP)] = 1; t = np.clip((np.arange(H) - 380) / 760., 0, 1)[:, None]; P.tone = (np.array([.97, 1.0, 1.06]) * (1 - t) + np.array([1.03, .95, .82]) * t).astype(np.float32); P.bake(); m = (Y < TOP) & (P.gv[..., 0] >= 0); P.gv[m] = G.c[m] / 255.
+m = (Y >= TOP) & (P.gv[..., 0] >= 0) & ((X >= EDGE[4]) & (Y < TOP + 90) | (Y < TOP + 40) & ~ter); k = np.where(X >= EDGE[4], 1 - (Y - TOP) / 90., 1 - (Y - TOP) / 40.)[m][:, None]; P.gv[m] = P.gv[m] * (1 - k) + G.c[m] / 255. * k      # no line where the open sky stops and the light begins
 if __name__ == '__main__':
     P.write('out/throat'); im = P.picture(); im.save('/tmp/h/throat.png'); print(im.size, len(P.things), len(P.lights))

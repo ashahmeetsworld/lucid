@@ -24,6 +24,14 @@ python3 forge/platform/ship.py <game-id> <version> <path/to/build.html> "What ch
 
 It copies the build to `forge/platform/builds/<game-id>/<version>/index.html`, adds size + sha256 + notes to your catalogue entry, sets `"status": "playable"`, pushes `forge`, and waits until the build is live in every library (a minute or two). It ends with `LIVE:`, or `SHIPPED:` when your session can't reach the platform (then it goes live at the next 30-minute pull, which is fine), or `SHIP FAILED:` plus the reason. The forge is public, so only ship builds that are fine to be public.
 
+**Nothing live gets lost (v0.4, 25 Dec 2026).** Before it sends anything, `ship.py` pulls, then stops a Scape build when the version number is taken, when another build went up in the meantime, or when anything in the newest live build is missing (dungeon pages packed inside included). Other games get the same report as a warning. Check a build early, before the long tests, with:
+
+```
+git pull -q --no-edit origin forge && python3 forge/platform/keepall.py <game-id> <path/to/build.html>
+```
+
+If it stops you: weld your change onto the newest build and take the next number. Only if you took a piece out on purpose, put a word from that line in `KEEPALL_OK="..."` in front of the command. Never use it to get past a line you don't recognise.
+
 Ship **every** build you publish, the same turn you publish it. The platform is how he plays the games.
 
 Keep the last 2 builds in the folder; delete older ones from the folder (the platform keeps its copy).
