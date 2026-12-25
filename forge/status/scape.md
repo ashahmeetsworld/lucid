@@ -827,6 +827,17 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - New page for the walk from the mine to Kindlewick; episode 12's directions; the act and episode label; pictures swapped where the game changed (eps 3, 7, 8, 9, 10, 12, 16, 17). 130 pages.
 - The mine's pages are marked in progress with Ashah's 25 Dec notes, and keep their v0.88 pictures until its rooms settle.
 
+## 25 Dec 2026, evening AEDT · Act 2 dungeons v0.3: Touch's entrance repainted, insides waiting for Ashah's picks
+- Ashah, 7:38pm: Touch's entrance potential 9, execution 5 to 6 ("i love the entrance"); "we need to properly design and get references for the insdies of both these dungeons". Loves the Thinking idea ("very inventive").
+- Touch entrance v0.2: two roofed stone crypts joined by the wall, a dark walk in first, warm light spreading from each hand. Reviewer, blind: finish 7, potential 9, before the last fixes, not re-scored. Fixed after: one person could open both doors, helper stuck, reveal too early.
+- Checked with real keys: entrance to the end of the first room, with and without the friend move, no errors. NOT checked: sound by ear.
+- Touch's inside is unchanged. A repaint is parked in `dungeon/act2/parked/`.
+- Pick sheet for both insides sent to Ashah (kept off this repo, it holds other people's pictures). Taste's inside waits for Ashah's play notes.
 ## 25 Dec 2026, evening AEDT · Scape · Act 2 story talk: starting page v0.1
 - A private Claude Doc holds what Ashah has settled for Act 2 (with dates) and what is still open, one question per gap. Nothing new was decided.
 - Next: the act mission, with Ashah, then zones, arcs and episodes. The Act 2 full build waits on this.
+
+## 25 Dec 2026, 7:45pm AEDT · Scape · ranch and valley: walks that need no words, paths, unseen walls
+- v0.99.38 LIVE: the dog leads four walks on days 2 and 3 where nothing showed the way; three load stutters gone.
+- v0.99.41 (going up): Grandma's paths join the roads smoothly, the yard's unseen edge has a fence and trees, the dog leads home on day 1.
+- Outlands reference sheet v1.0 ready for Ashah to pick from (project files, private). The bigger outlands look waits for those picks.

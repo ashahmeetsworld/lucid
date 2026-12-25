@@ -94,6 +94,8 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 
 - **Drawing code must never write to the game state (Fatal Frenzy, 25 Dec 2026).** A readability layer stored a per-frame flag on the fighter object; the replay check (same seed and inputs give the same state hash) failed at once, because the drawing pass now changed what the simulation saw. Keep render-only values in the effects layer's own tables, and keep a replay check in the test set so this is caught the same day.
 
+- **A fixed-step game stutters on fast screens unless it draws between steps (Fatal Frenzy, 25 Dec 2026).** A game that steps its world 60 times a second and draws on every screen refresh shows the same picture twice or three times on a 120 or 144 Hz screen, then jumps: walking at 144 Hz, 59% of frames showed no movement. Draw moving things between their last two positions (keep the previous position before each step, blend by the leftover time, skip big jumps like respawns), and keep it render only. Measure it by forcing the frame clock to 144 Hz in a headless browser and counting frames where nothing moved.
+
 ## Per-game translation notes
 - Fatal Frenzy (from Scape, 24 Dec): first write its readiness pack; lock each fighter's essence line; masher and edge bots in the round robin (a kit where mashing wins fails); fix the edge-KO gap against his 18 Dec rule; lift the core four to 8+ before all nine; readability gate for X-RAY and frenzy at four fighters, full chaos. Import Scape's METHOD, never its mood (Scape is slow and wistful, Fatal Frenzy is fast, social and loud). Window: games/fatal-frenzy/build/READINESS.md (24 Dec). Its reply on these notes: games/fatal-frenzy/build/TRANSFER-RESPONSE.md.
 
@@ -116,4 +118,15 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **Check it's on in the build, not in the commit note** (25 Dec 2026, Scape beats book): before a document says a feature is live, look for its switch or its picture in the shipped file. A guide bird was named in a commit but switched off in the build, and nearly went into the book.
 
 - **Repaint a room without breaking it (Scape, 25 Dec 2026).** Keep the old footprint, doors and prompts and change only the picture. Build one shared kit (walls, windows, shelves, counters, light) first, so each later room takes minutes. The boxes that hide a person behind furniture must cover only the furniture: ours included the wall above the counter and hid every shopkeeper. Before painting, check that a door still opens onto the room.
+
+## 25 Dec 2026 · Scape · Look through the whole board before saying there is no picture
+- We told Ashah there were no pictures for a dungeon. The board had a crypt, two graveyards and a doorway that fitted. Open every picture on the board before you say one is missing, and before you draw from your own head.
+- Show the entrance and the room as separate things to judge. Ashah loved one and wanted the other designed together first.
 - (Scape, 25 Dec 2026) **Test the skip, not only the path.** For every story step, stand where the next one happens with this one undone. If the place is empty and the goal doesn't say where to go back to, the player is stranded. Best fix: the hero himself turns back towards the missed thing.
+- (25 Dec 2026, Scape) **Give a walk one feeling per stretch, and let the light change with it.** The road out of the mine went from a tidy path (reviewer's potential 5) to 8.5 by naming three feelings in order (forgotten, free, lived in), giving each its own ground, props and hour of the day, and asking nothing of the player.
+- (25 Dec 2026, Scape) **Reward standing still.** If the player stops somewhere beautiful, let the wind rise and the view open; moving hands control straight back. No prompt, no words.
+- (25 Dec 2026, Scape) **Draw light on water before the things standing in it.** Reflections drawn last were painted over a tree's leaves.
+
+- (Scape, 25 Dec 2026) **A companion can replace the goal text.** Hide every word and play: each walk where nothing on screen points the way is a gap. If a companion already leads once, let them lead every such walk: trot ahead, look back, wait, and simply come along if the player wanders. Test it with a bot that can only follow the companion.
+- (Scape, 25 Dec 2026) **To find walls players can't see, paint the blocked ground red over a screenshot.** Anywhere red covers plain grass is an unseen wall; put a real thing there (fence, bush, tree). Then flood-fill the walkable ground before and after, so the fix never cuts off a place.
+- Speed (Scape, 25 Dec 2026): anything you prepare ahead must look ahead along everything that changes the picture: where the player goes, what the light does, where a scene moves the camera. And time the first six seconds after every load, not only the settled game.

@@ -478,3 +478,17 @@ function mend53P() { const s = S17(), in_ = scene !== 'wild' && scene !== 'out' 
   if (in_ || ward) { const c = r3().s7 === 2 && !r3().done7; scene = 'wild'; hero.x = c ? XR38.x + 34 : CAMP37.x - 8; hero.y = c ? XR38.y + 16 : CAMP37.y + 34; hero.dir = c ? 2 : 1; hero.moving = false; X7.cart = null; s.lastRest = {sc: 'wild', x: CAMP37.x, y: CAMP37.y + 20}; placed38 = ''; snapCam(); uiSync(); }
   questSync(); saveGame('mend'); }
 { const st = story13After; story13After = function (dt) { if (story.s17 && (story.s17.vouched || story.s17.jobOn) && road53P() && !old53P() && !cut && !convo && !TITLE) mend53P(); if (road53P() && !old53P() && !S17().shedOK) { S17().chair = S17().shedOK = true; E32().paid = 1; }   /* what ep 5's end leaves; v0.99.14's mend took it off */ st(dt); }; }
+// ---- Part Q · ep 4, where the crack went: nothing outside the gate said so, and the last house looked like any other. The birds have gone quiet by then, so
+// it's the ground that calls: a thud, a shiver, dust going up, over the gate while he's outside it and from under the door once the crack stops there.
+const DUST53 = {t: -9, x: 0, y: 0, next: 2.5, on: false};
+const calls53 = () => { const e = e37(); if (scene !== 'wild' || !ep4On() || e.board || e.seen || (e.crack !== 3 && e.crack !== 4)) return null;
+  return hero.y > 2872 ? {k: 'out53', x: GATE17.x, y: GATE17.y, look: [GATE17.x, GATE17.y - 26], w: 26} : e.crack === 4 && hero.y < 2620 && hero.x > 1200 ? {k: 'door53', x: 1690, y: 2350, look: [1690, 2350], w: 13} : null; };
+{ const puff = c => { DUST53.t = anim; DUST53.x = c.x; DUST53.y = c.y; DUST53.w = c.w; v17Audio('thud'); };
+  const st = story13After; story13After = function (dt) { st(dt); const c = calls53(); if (!c) { DUST53.next = 2.5; return; } if (cut || convo || DUST53.on || V37b.busy || (P51.pr && P51.pr.k)) return; if ((DUST53.next -= dt) > 0) return;
+    const e = e37(), d = Math.hypot(hero.x - c.x, hero.y - c.y); DUST53.next = 7; if (e[c.k] || d < 60) { if (d < 330) puff(c); if (d < 200) shakeT = Math.max(shakeT, .12); return; }
+    DUST53.on = true; hero.moving = false;
+    runCut([{at: .1, fn: () => { v17Audio('growl'); shakeT = .25; }}, {at: .5, fn: () => { P51.pan = [c.look[0], c.look[1], 'wild', 1]; }}, {at: 1.4, fn: () => { puff(c); shakeT = .35; }}, {at: 3.2, fn: () => { P51.pan = null; }}, {at: 3.9, fn: () => { e[c.k] = 1; DUST53.on = false; }}]); };
+  const lg = loadGame; loadGame = function () { DUST53.on = false; DUST53.t = -9; DUST53.next = 2.5; return lg.apply(this, arguments); };
+  const vw = v17WildItems; v17WildItems = function (items_, a, b, t, n) { vw(items_, a, b, t, n); const D = DUST53, q = anim - D.t; if (scene !== 'wild' || q < 0 || q > 2.6) return; const P = n > .5 ? ['#3c4468', '#4c5678', '#606a8c'] : ['#a8987a', '#c8b894', '#e6dab8'];
+    items_.push({x: D.x, y: D.y + 30, hw: 60, hh: 90, d: () => { for (let i = 0; i < 9; i++) { const u = (q - (i % 4) * .16) / 2; if (u <= 0 || u >= 1) continue; const e = 1 - (1 - u) * (1 - u), X = D.x + ((i * 37) % (D.w * 2)) - D.w + (i % 2 ? 1 : -1) * e * 9, Y = D.y - (i * 13) % 9 - e * (16 + (i * 7) % 18), r = Math.round((3 + i % 4) * (u < .3 ? .5 + u / .6 : 1 - (u - .3) / .75)); g.fillStyle = P[i % 3];
+      for (let j = -r; j <= r; j++) { const w = Math.round(Math.sqrt(r * r - j * j)); g.fillRect(Math.round(X) - w, Math.round(Y) + j, w * 2 + 1, 1); } } }}); }; }
