@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v1.8, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v1.9, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -25,6 +25,8 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Smell may be built first (his lean, 23 Dec: "its already a 9").
 
 ## His verdicts (newest first)
+- 26 Dec 2026, 12:54am AEDT, Taste's vending machine, open frame (taste-redrawn-v0.4, pinned on the eyes inside): "cool idea needs work but its cool af". Keep the idea, lift the drawing.
+- 26 Dec 2026, 12:54am AEDT: "we dont need the boy as a monster sprite". The boy is off the 3x3 sheet from v0.5; don't put him back on monster sheets.
 - TASTE ROUND (26 Dec, sheet-r1 v0.4, drawing only, Ashah hasn't judged it): DRAFT rule "everything here offers you something; the light is the lure". Lurker = a sweet over a puddle that is a hand; cat = the neon was keeping the cat in; vending machine = the front is a door; dealer unchanged at rest, opens his coat (NOT an enemy). Reviewer finish / potential on v0.3, before one fix round, not scored again: lurker 7/9, cat 6.5/9, vending machine 7/9, dealer 6.5/8. The dealer's hat, black face and yellow eyes recall a known game character: flagged to Ashah, not changed. Sight and Taste are zoomed in on the 3x3 sheet, the boy with them.
 - 26 Dec 2026, 12:43am AEDT, the whole 3x3 sheet (Ashah): "so far smell, ego memory are the best...hearing shorltyy after that...sight is fine as is tits whati tsm enat to be...taste needs to be borught up". Sight and Taste to be scaled up so they can be read.
 - 26 Dec 2026, 12:41am AEDT, SMELL redrawn (sheet-r1 v0.2): Ashah typed one key to the left, "twa tiycw bUKWS ANWKK", read as "yes youve nailed smell". All five kept as drawn, including the ghost. Ashah confirmed it at 12:42am: "yeh thats it". Ego, Memory and Taste not judged yet.

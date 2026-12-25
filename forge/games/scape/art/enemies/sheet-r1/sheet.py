@@ -17,15 +17,15 @@ R = [('1', 'Sight', D1BG, [], [('pip', old(D1, 'pip')), ('moss', old(D1, 'moss')
  ('8', 'Memory', D8BG, [('the dreamer, mini boss', mine('memory', 'dreamer', ('idle0',))), ('the way home, boss', mine('memory', 'wayhome'))], [('sitting sun', mine('memory', 'sunsit')), ('little door', mine('memory', 'step')), ('heat: old friends, remembered wrong', [mine('memory', n, ('idle0',))[0] for n in ('h1-moss', 'h2-flame', 'h3-mourner', 'h4-cat')])]),
  ('9', 'Awareness', (18, 18, 34, 255), None, None)]
 def trim(i): return i.crop(i.getbbox())
-ZOOM = {'Sight': 10, 'Taste': 4}                             # these two are small, so they're brought closer. the boy comes with them
+ZOOM = {'Sight': 14, 'Taste': 4}                             # these two are small, so they're brought closer
 def region(no, name, bg, back, front):
     Z = ZOOM.get(name, 3)
     t = Image.new('RGBA', (RW, RH), bg); d = ImageDraw.Draw(t); d.text((30, 18), no, font=FN(60, 'JetBrainsMono-Bold'), fill=(255, 214, 120)); d.text((92, 18), name, font=FN(60, 'JetBrainsMono-Bold'), fill=(255, 246, 228))
-    if name in ZOOM: d.text((RW - 30, 42), 'zoomed in, boy too', font=FN(29), fill=(200, 194, 214), anchor='ra')
+    if name in ZOOM: d.text((RW - 30, 42), 'zoomed in', font=FN(29), fill=(200, 194, 214), anchor='ra')
     if back is None:
         return t
-    def row(items, base, boy=False):
-        its = ([('you', [BOY])] if boy else []) + [(n, [trim(f) for f in fr]) for n, fr in items]
+    def row(items, base):
+        its = [(n, [trim(f) for f in fr]) for n, fr in items]
         if not its: return
         w = [max(sum(f.width * Z for f in fr) + 22 * (len(fr) - 1), int(d.textlength(n, font=FN(29)))) for n, fr in its]; free = RW - 60 - sum(w); g = min(110 if Z < 9 else 200, free / max(1, len(its) - 1)) if len(its) > 1 else 0
         if free < 0: print('TOO WIDE', name, free)
@@ -35,9 +35,9 @@ def region(no, name, bg, back, front):
             for f in fr:
                 u = up(f, Z); (base - u.height < 60) and print('TOO TALL', name, n, base - u.height); t.alpha_composite(u, (int(q), int(base - u.height))); q += u.width + 22
             d.text((x + ww / 2, base + 10), n, font=FN(29), fill=(226, 220, 238), anchor='ma'); x += ww + g
-    row(back, 740 if name == 'Taste' else 756); row(front, RH - 66 if back else 780, True); return t
+    row(back, 740 if name == 'Taste' else 756); row(front, RH - 66 if back else 780); return t
 W = 3 * RW + 4 * GAP; HD = 150; Hh = HD + 3 * RH + 3 * GAP + 20; o = Image.new('RGBA', (W, Hh), BGC); d = ImageDraw.Draw(o)
-d.text((GAP + 6, 26), 'SCAPE, EVERY MONSTER', font=FN(88, 'PixelifySans-Medium'), fill=(255, 246, 228), features=['-liga']); d.text((W - GAP - 6, 60), f'Three acts down, nine dungeons, each beside the boy for size. Pairs are resting, then attacking. v{VER}', font=FN(32), fill=(200, 194, 214), anchor='ra')
+d.text((GAP + 6, 26), 'SCAPE, EVERY MONSTER', font=FN(88, 'PixelifySans-Medium'), fill=(255, 246, 228), features=['-liga']); d.text((W - GAP - 6, 60), f'Three acts down, nine dungeons. Pairs are resting, then attacking. v{VER}', font=FN(32), fill=(200, 194, 214), anchor='ra')
 for i, r in enumerate(R): o.alpha_composite(region(*r), (GAP + (i % 3) * (RW + GAP), HD + (i // 3) * (RH + GAP)))
 o.convert('RGB').save(f'{OD}/monster-sheet-3x3-v{VER}.png'); print(o.size)
 # close-ups: before, resting, attacking, and healed where a dungeon has healed ones
