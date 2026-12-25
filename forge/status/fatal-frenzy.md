@@ -4,6 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~23:35 AEDT · one central thread until 1 February
+- His call: everything is now run from one central thread until 1 Feb, and builds get their own threads. The brief page carries the catch-up, the five essences and layer 1: https://claude.ai/artifact/RkHQsVcLAzejwPSqBnLshx
+- Five areas picked where finding the essence settles the most: the law, the people, the conversation, the breath, the soul. Drafts, waiting on him. He is also gathering ten outside references for the cult classic side.
+- The game itself hasn't changed. The build is still on hold.
+
+---
+
 ## 25 Dec 2026, ~22:20 AEDT · clip board 1, and the crew lined up with Scape's record
 - First clip board is ready for him to mark: ten clips of toy 0.2.40, potential and execution out of 10. Our judges' guesses were written down first (qa/clip-boards/board-1/guesses.json). https://claude.ai/artifact/AYJx7idU7ZBjsjvTHcaN4o
 - studio/TEAM.md v1.1 takes in Scape's answers (its section 7): split by place, the script refuses, scores before history.

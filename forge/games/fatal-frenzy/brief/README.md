@@ -4,6 +4,13 @@ The brief he reads and marks up: https://claude.ai/artifact/RkHQsVcLAzejwPSqBnLs
 
 Order: 1 the big picture · 2 the fight · 3 the nine · 4 the hands · 5 the world · 6 the build. One layer at a time, he reacts to each. Deadline: 1 Feb 2027, feeling 8/10 by his mark. The build is on hold while the brief is worked out.
 
+## The page now has three tabs (25 Dec 2026, ~23:35 AEDT)
+Catch-up (where everything stands, the road, what waits on him) · The five essences · Layer 1, the big picture. New layers go in as tabs.
+
+The five essences (our pick, DRAFT except where marked): 1 the law (closer to falling, more dangerous) · 2 the people (a gift, and too much of it: HIS) · 3 the conversation (mashing is shouting, winning is listening; idea: a last-moment block steals frenzy) · 4 the breath (the quiet makes it loud; effects stay locked) · 5 the soul (why they fight, music, the never list).
+
+Found in toy 0.2.40: a block stops the attacker's string but pays the blocker no frenzy, and timing it well pays nothing extra. Probably part of why mashing beats timing on Hard. Not tested.
+
 ## Settled (his, 25 Dec 2026, 21:50 AEDT)
 - "A gift, and too much of it" for each fighter: he backs it.
 - The abyss rises, and arenas get taller: "A RISING FLOOR AND A TALL ARENA OF PLATFORMS!"
