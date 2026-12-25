@@ -4,7 +4,7 @@ import os, sys
 from PIL import Image, ImageDraw, ImageFont
 D = os.path.dirname(os.path.abspath(__file__)) + '/'; FONT, HERO, OUT = sys.argv[1:4]; Z = 6
 F = lambda n: ImageFont.truetype(FONT, n)
-V = {'taste': 'v0.3', 'touch': 'v0.2', 'thinking': 'v0.2'}
+V = {'taste': 'v0.3', 'touch': 'v0.2', 'thinking': 'v0.3'}
 SETS = {
  'taste': ('TASTE', 'Dungeon 4', (30, 22, 48), (255, 92, 168), [
    ('lurk', 'Lurk', 'Comes up through the floor where you stop.', 'Rising'),

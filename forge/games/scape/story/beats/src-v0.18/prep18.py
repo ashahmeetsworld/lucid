@@ -37,7 +37,7 @@ for k, (p, box) in {'r9_bell': ('bell', (260, 60, 980, 640)), 'r9_bellend': ('be
                     'r9_heard': ('heard', (100, 0, 760, 590)), 'r9_eye': ('eye', (230, 130, 980, 720)), 'r9_dawn': ('dawn', (300, 60, 980, 680)),
                     'r9_wall': ('wall', (200, 10, 900, 590)), 'r9_burn': ('burn', (240, 0, 920, 590)), 'r9_cross': ('cross', (300, 10, 980, 600)),
                     'r9_heart': ('heart', (330, 90, 950, 630)), 'r9_hears': ('hears', (330, 150, 950, 690)), 'r9_him': ('him', (290, 60, 970, 650)),
-                    'r9_seat': ('seat', (290, 0, 990, 610)), 'r9_blaze': ('blaze', (290, 60, 990, 670)), 'r9_blue': ('blue', (290, 0, 990, 610)), 'r9_choir': ('choir', CB), 'r9_voice': ('voice', (230, 90, 870, 650)), 'r9_choirend': ('choirend', CB), 'r9_keeper': ('keeper', CB), 'r9_flame': ('flame', CB), 'r9_keeperend': ('keeperend', CB)}.items():
+                    'r9_seat': ('seat', (290, 0, 990, 610)), 'r9_blaze': ('blaze', (290, 60, 990, 670)), 'r9_blue': ('blue', (290, 0, 990, 610)), 'wk_shelf': ('wk_shelf', (280, 60, 960, 640)), 'wk_lights': ('wk_lights', (560, 60, 1240, 640)), 'wk_gate': ('wk_gate', (0, 0, 790, 674)), 'r9_choir': ('choir', CB), 'r9_voice': ('voice', (230, 90, 870, 650)), 'r9_choirend': ('choirend', CB), 'r9_keeper': ('keeper', CB), 'r9_flame': ('flame', CB), 'r9_keeperend': ('keeperend', CB)}.items():
     Image.open(os.path.join(HERE, '..', 'shots', 'rooms', p + '.jpg')).convert('RGB').crop(box).save(f'{OUT}/{k}.jpg', quality=92)
 import glob
 for p in glob.glob(os.path.join(HERE, '..', 'shots', 'live', '*.jpg')): Image.open(p).save(f'{OUT}/lv_{os.path.basename(p)}', quality=80)   # the live game, picked in shots/picks.txt

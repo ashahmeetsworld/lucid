@@ -71,6 +71,7 @@ function kStart(id) { A2.fade = 1; A2.fadeTo = 0; A2.fadeS = 1.6; A2.after = nul
 function aLeave(then) { if (A2.after) return; mode = 'ending'; for (const k in keys) keys[k] = false; PIN.punch = PIN.tap = false; A2.fadeTo = 1; A2.fadeS = 1.5; A2.after = then || aNext; }
 function aNext() { const n = AORDER[AORDER.indexOf(A2.id) + 1]; if (n) { aGo(n); A2.fadeTo = 0; return; } A2.fade = A2.fadeTo = 0; aOver(); }
 function aOver() { mode = 'over'; const q = A2.R.done ? A2.R.done() : ['', '']; document.getElementById('ovWaves').textContent = q[0]; document.getElementById('ovLine').textContent = q[1]; showScreen('over'); }
+function aOverIn() { A2.fade = A2.fadeTo = 0; aOver(); }
 function startRun() { kStart(AORDER[0]); }
 function buildPick() { kStart(AORDER[0]); }
 function gameOver() { A2.retry++; aLeave(() => { aGo(A2.id); A2.fadeTo = 0; }); }

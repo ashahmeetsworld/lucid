@@ -8,7 +8,7 @@ def _what(xs): return '<div class="wh18">' + "".join(f'<div class="zb{"" if v el
 ZN = {z["id"]: z for z in ZONES}
 def live18(n, t):   # six moments from the live game, in play order, in the same boxes as episodes 1 to 3
     b = "".join(f'<div class="shotw fr-cream"><img src="{_im(k)}"/><div class="cap">{E(c)}</div></div>' for k, c in live6(n))
-    page(f'''<div class="eph"><span class="rn">E{n:02d}</span><div><div class="rnm">{E(t.upper())}</div><div class="rw">In play order · {bchip("yes")} live game {LIVE_BUILD}</div></div></div><div class="epg lv18">{b}</div>''', f"Act 1 · E{n:02d} · {t}, in the game", cls="epp")
+    page(f'''<div class="eph"><span class="rn">E{n:02d}</span><div><div class="rnm">{E(t.upper())}</div><div class="rw">In play order · {bchip("yes")} live game {LIVE_BUILD}{" · mine rooms in progress, shown as of v0.88" if n == 13 else ""}</div></div></div><div class="epg lv18">{b}</div>''', f"Act 1 · E{n:02d} · {t}, in the game", cls="epp")
 def ep18(e):
     n, z, t, line, pic, cap, tri, what, op = e
     if "L" in LIVE[n]: pic, cap = LIVE[n]["L"]
@@ -43,7 +43,7 @@ trio18("Act 1 · the ranch, two additions", "THE RANCH · TWO THINGS TO ADD", [
     (pic18("haven_arrive"), "Errands to the haven", "They send him up to the haven, and to other parts of the valley. He meets people and leaves threads open. Once she's gone, the haven is a hunch he already has."),
     (pic18("woodcutter_night"), "Then nobody's there", "He never hangs the lamp up again. He takes it with him. In bed he lies awake and hops straight out: only players who try will find it.")],
     "Everything else in episodes 1 to 3 stays exactly as it is.",
-    ["Which errands go where on the new land."])
+    ["Which errands go where on the new land.", "In the live game he now hangs the lamp up on the last night and takes it down in the morning. Does that soften letting it go in dungeon 8?"])
 
 # the valley
 zone18("valley", [], ["The home you knew, turned. People and places from the errands come back changed.", "After Grandma, he's lost. Nothing says go to the haven; it's a hunch.", "The boy is never the centre. The town blames outlanders in general.", "Things open up by what you've found, not by a set order. A challenge, never a maze."])

@@ -27,4 +27,7 @@ R2 = np.random.default_rng(31)
 for cx, cy, n in [(690,400,9),(760,366,8),(660,486,6),(860,470,10),(1010,462,11),(1120,440,9),(960,356,7),(1080,330,6),(1210,440,8),(1300,470,9),(1400,420,9),(1424,330,8),(1340,300,7),(1366,176,5),(1432,206,6),(470,238,6),(250,320,5),(400,300,4),(626,246,5)]:
     for _ in range(n): P('tuft%d' % R2.integers(0, 3), cx + R2.normal(0, 17), cy + R2.normal(0, 7))
 for n, x, y in [('red0',1436,352),('oak0',1450,420),('red2',1446,470),('rock1',1444,300),('pine1',690,498),('pine0',668,506)]: P(n, x, y)
+D = [q for q in D if not (q[0].startswith(('pine', 'oak', 'red', 'rock')) and 1424 < q[1] < 1600 and 196 < q[2] < 372)]
+D = [q for q in D if not (390 < q[1] < 712 and 120 < q[2] < 242) and not (q[0].startswith(('pine', 'oak')) and 690 < q[1] < 1400 and q[2] > 330 and (int(q[1]) * 7) % 10 < 7) and not (q[0].startswith(('pine', 'oak', 'red', 'rock')) and 1400 < q[1] < 1622 and 196 < q[2] < 478)]
+for n, x, y in [('red1',948,236),('tuft1',936,238),('tuft2',962,235),('oak1',1112,234),('red0',1086,238),('tuft0',1140,236),('tuft2',1160,234),('tuft1',1290,236),('red2',1312,236),('tuft0',820,226),('red1',1606,322)]: P(n, x, y)
 D.sort(key=lambda d: d[2]); json.dump(D, open('deco.json', 'w'), separators=(',', ':')); print(len(D))

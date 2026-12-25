@@ -9,7 +9,7 @@ EP17 = {
      ["He follows the dog to a ring of stones nobody talks about.", "His hand on the big stone. The mark breaks.", "The spirit wood: read it, then hit it."],
      "Something got out."),
  3: (["No errands today.", "A magpie in the wreck.", "Her bucket, and a dead thing.", "Too many.", "He didn't slow down.", "A mound by the kennel."],
-     ["A whole day with the dog: the wreck, the shed, the stink of him.", "A swim at the dam at dusk. The pack comes.", "The slip, the big one, and the dog gets there first.", "He carries him home. He can't hang the lamp up (draft). The house is empty."],
+     ["A whole day with the dog: the wreck, the shed, the stink of him.", "A swim at the dam at dusk. The pack comes.", "The slip, the big one, and the dog gets there first.", "He carries him home. He hangs the lamp up for the night (draft). The house is empty."],
      "Everything after this is walked without him."),
  4: (["A visitor's bench.", "One hour, by the handbell.", "The wall of family names.", "The bell's gone."],
      ["Without Grandma he's a visitor: one hour at noon.", "A wall of family names, one branch scratched out.", "An old button seller knows his hands."],
