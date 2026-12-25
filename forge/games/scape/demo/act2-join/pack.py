@@ -9,7 +9,7 @@ for n in ('city', 'shop', 'lab'):
     PL[n] = json.loads((O / f'{n}.json').read_text())
     for k in ('ground', 'things', 'light', 'walk'): IM[f'{n}-{k}'] = pic(O / f'{n}-{k}.png')
     PL[n]['tag'] = 'Act 2, first draft'
-PL['city']['doors'].append({'x': 716, 'y': 1602, 'r': 24, 'out': 1, 'label': 'to go back to the boat'})
+PL['city']['doors'].append({'x': 716, 'y': 1630, 'r': 24, 'out': 1, 'label': 'to go back to the boat'})
 crew = {k: pic(H / 'crew' / f'{k}.png') for k in ('boy', 'ranger', 'witch')}
 data = 'window.HAVEN_JOIN = 1; window.HAVEN = ' + json.dumps(dict(places=PL, img=IM, crew=crew, cols=json.loads((O / 'folk.json').read_text())['cols']), separators=(',', ':')) + ';'
 h = (H / 'page.html').read_text(); h = re.sub(r'<meta name="claude:search"[^>]*>', '', h)
