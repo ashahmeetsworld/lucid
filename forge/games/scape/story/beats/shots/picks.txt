@@ -19,7 +19,7 @@
 3 | 3 | ep03~n3d~083 | Too many.
 3 | 4 | ep03~n3e~002 | He didn't slow down. | 640,360,900
 3 | 5 | ep03-n3e-n3grave | A mound by the kennel. | 400,340,800
-3 | 6 | ep03~n3f~012 | Not on its hook. Not tonight. | 600,330,720
+3 | 6 | ep03~n3f~007 | Hung on its hook for the night. | 600,330,720
 4 | L | ep04~haven~035 | The haven's square, in the game now
 4 | 1 | ep04~haven~006 | Up to the haven to find Grandma.
 4 | 2 | ep04~f4~007 | The koi pond cracks and drains.
@@ -41,29 +41,29 @@
 6 | 4 | ep06-e6c-f_20 | The second cut runs under the row.
 6 | 5 | ep06-e6e-h_7 | He stands on the last one. | 600,440,900
 6 | 6 | ep06~e6e~044 | They lift him off it, and cut. | 640,420,960
-7 | L | ep06~e7f~048 | He turns the cart round, in the game now
+7 | L | ep06~e7f~041 | He turns the cart round, in the game now | 650,0,0
 7 | 1 | ep06~e6f~024 | The valley starts to turn.
 7 | 2 | ep06~e7b~016 | Tracking the drover's sheep. | 640,360,800
-7 | 3 | ep06~e7b~069 | Back to the drover, one by one. | 760,340,860
-7 | 4 | ep06~e7e~000 | A cart of the neighbours' front doors. | 640,340,900
-7 | 5 | ep06~e7e~040 | A fight on the road up. | 640,400,900
+7 | 3 | ep06~e7b~030 | Back to the drover, one by one. | 640,360,860
+7 | 4 | ep06~e7e~024 | A cart of the neighbours' front doors. | 640,350,900
+7 | 5 | ep06~e7e~035 | A fight on the road up. | 640,400,900
 7 | 6 | ep06~e7f~028 | The gate. They'd let in only him. | 640,360,960
 8 | L | ep08~e8b~043 | Holding the hill, in the game now | 560,0,0
 8 | 1 | ep08~e8a~015 | The rain sets in. | 640,360,960
-8 | 2 | ep08~e8b~019 | Front doors go up against the mud. | 640,360,960
+8 | 2 | ep08~e8b~011 | Front doors go up against the mud. | 640,360,960
 8 | 3 | ep08~e8c~013 | All of them together at the gap. | 700,400,960
 8 | 4 | ep08~e8d~016 | The hill holds, and every door lights up. | 640,360,1280
 8 | 5 | ep08~e8d~028 | Morning. Asleep against the doors.
 8 | 6 | ep08-e8e-r_1 | The founders nail up a notice.
 9 | L | ep09~t20~114 | After dark: the town he left, far below | 580,360,1280
-9 | 1 | ep09~t20~007 | Up the stair, out of the valley.
+9 | 1 | ep09~t20~007 | Up the stair, out of the valley. A goat shows the way.
 9 | 2 | ep09~t20~025 | The first fire he lays. | 640,360,900
 9 | 3 | ep09~t20~043 | Kicked apart. | 640,360,900
 9 | 4 | ep09~t20~076 | Up through the red rock, lamp first.
 9 | 5 | ep09~t20~086 | The second fire, with the whole valley under him.
 9 | 6 | ep09~t20~145 | A third fire, with two seats. | 640,330,1100
 10 | L | ep10~b~029 | Back to back, in the game now
-10 | 1 | ep10~b~006 | A trail of arrows, and signs of a struggle. | 640,360,800
+10 | 1 | ep10~b~004 | A trail of arrows, and signs of a struggle. | 640,360,800
 10 | 2 | ep10~b~012 | Something has somebody surrounded. | 640,270,960
 10 | 3 | ep10~b~014 | He runs in. | 640,270,960
 10 | 4 | ep10~b~025 | Arrows, pushed back into his hand. | 700,300,800
@@ -77,12 +77,12 @@
 11 | 5 | ep10~c~076 | One by one the lights go out. He sleeps.
 11 | 6 | ep10~c~091 | Morning. The Ranger's still up.
 12 | L | ep12~a5~014 | The old war road, in the game now | 620,360,1280
-12 | 1 | ep12~a2~002 | Morning on the cliffs.
+12 | 1 | ep12-a2-n8 | Morning on the cliffs.
 12 | 2 | ep12~a3~018 | Into the black, door by door.
 12 | 3 | ep12~a4~017 | He leads people out by lamplight.
 12 | 4 | ep12~a5~060 | A grave with fireflies round it. | 560,380,900
-12 | 5 | ep12~a6~011 | The fight at the pass. | 640,400,960
-12 | 6 | ep12~a6~043 | Sealed. The fireflies go out.
+12 | 5 | ep12~a6~043 | Sealed. The fireflies go out.
+12 | 6 | ep12~a6~048 | The view shows him the way on: where the rails go in.
 13 | 1 | ep13~b1~064 | The other way in, by lamplight. | 640,360,900
 13 | 2 | ep13~b2~043 | They pull the boards off together, and it breathes out. | 640,340,1160
 13 | 3 | mine/plant/43-st5-heard | You are the Ranger: fire at what you hear.
@@ -105,10 +105,10 @@
 16 | 1 | ep16~h3~010 | Festival night, the stalls out.
 16 | 2 | ep16~i1~016 | Everyone round the great lamp.
 16 | 3 | ep16~i1~026 | It lights with a bang. The Ranger's gone.
-16 | 4 | ep16~i2~017 | Looking for him in the dark. | 640,360,800
+16 | 4 | ep16~i2~027 | Moths show him the way. | 600,400,900
 16 | 5 | ep16~i2~032 | Away from the lights. | 640,360,800
 16 | 6 | ep16-i2-i2d00 | He turns his own lamp down, and sits. | 630,380,800
-17 | 1 | ep17-t1-a6_100 | His lamp picks out the carvings behind the ivy. | 600,380,900
+17 | 1 | ep17~t1~067 | His lamp picks out the carvings behind the ivy. | 600,380,900
 17 | 2 | ep17-t1b-a91_09 | Over the wall, the gold dome.
 17 | 3 | shrine/thunder-10-rain | The thunderhead rains.
 17 | 4 | shrine/witch-22-burn-2 | The witch burns a room clean.

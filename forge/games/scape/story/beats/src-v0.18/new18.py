@@ -26,12 +26,12 @@ hero("Act 1 · dungeon 2, the mine", "DUNGEON 2 · CLIFF COUNTRY", "The mine", "
      ["Kindlewick and the cliff folk dug out its glowing ore. That's why it's pure dark.", "The rot poured into that old wound, and now it spills out.", "Seven to nine rooms. The dark in here is a substance."],
      ["sn003_005", "sn003_004", "d2_rock"], "ranger", ("Target mode", "He plants, and fires at what he hears. The boy covers him."), "LOCKED",
      cap="His refs, for timber and crystal light. The mine itself is far darker.")
-trio18("Act 1 · dungeon 2, room by room", "THE MINE · THREE KEY ROOMS", [
+trio18("Act 1 · dungeon 2, room by room", "THE MINE · THREE KEY ROOMS · IN PROGRESS", [
     (pic18("sn003_004"), "The first room", "You can't see the floor. The lamp reaches arm's length. A sound comes first, from its own side; its ripple follows a beat later. Shadows only."),
     (stage18(["m_bell0", "m_choir0"], "f2", 2), "Two mini-bosses", "The great bell and the great choir. Both are great skull-flames: they light the room, and their light pulls you toward the shadows."),
     (pic18("ho_heard"), "The boss: the hanging one", "A great shadow where the light seam once glowed brightest. It swings from the roof, and then you're inside its mouth.")],
     "The final blow is the first swing they ever pass. Either one can finish it.",
-    ["Draft: the bell comes earlier, the choir deeper. Both are built, as drafts."])
+    ["Draft: the bell comes earlier, the choir deeper. Both are built, as drafts.", "In progress: Ashah played the mine on 25 Dec. Coming: about twice as many rooms, each much shorter, each teaching one new thing."])
 trio18("Act 1 · dungeon 2, what it means", "WHY IT HAS TO BE THE MINE", [
     (stage18(["m_ranger0"], "f2", 8), "It's his wound", "The war's grave, tied to his dad. The Ranger faces it here. The spill threatens his country, so he has no choice."),
     (pic18("d2_rock"), "People made this dark", "Kindlewick and the cliff folk took the light out of the mountain. Shadows moved in."),
@@ -51,30 +51,36 @@ family("Enemies · the skull-flames", "ENEMY FAMILY · THE MINE", "The skull-fla
 
 def bstep(imgs, w): return '<div class="bst">' + "".join(f'<div class="bs" style="width:{w}px">{pic}<b>{i}. {E(h)}</b><i class="{"lk1" if k else "dr1"}">{"LOCKED" if k else "DRAFT"}</i><span>{E(t)}</span></div>' for i, (pic, h, t, k) in enumerate(imgs, 1)) + '</div>'
 page(f'''<div class="fam18 bosp f2">{bstep([(pic18("ho_seam"), "It arrives", "A flare catches a split in the wall, and one eye. Then it's gone.", 1), (pic18("ho_hang"), "It hangs", "It swings from the roof. You follow it by sound.", 1), (pic18("ho_heard"), "It heard you", "It stops dead and opens its eyes. Move.", 0),
- (pic18("ho_bite"), "It bites", "It lands where the last sound was.", 0), (pic18("ho_in"), "Inside its mouth", "It lets go of the roof. Sound comes from everywhere.", 1), (pic18("ho_end"), "The eye opens", "The first swing they ever pass lands here.", 1)], 226)}</div><div class="ztxt"><div class="zk">BOSS · THE MINE</div><h2 class="zt zt18">The hanging one</h2>
-<p class="zl">The great shadow, head down from the roof, where the richest light was dug out.</p>{_beats(["You only ever get it in pieces, when a flare goes off.", "Inside its mouth it throws false sounds. The ones with no ripple are lies.", "The Ranger or the boy can land the last blow: play one, pass to the other.", "Then light shows at the tunnel's end, and fireflies come back."])}{_open(["Ashah hasn't judged the built fight yet. Next page.", "Steps 3 and 4 were added after Ashah said yes to the rest."])}</div>''', "Enemies · the hanging one", cls="z z18")
+ (pic18("ho_bite"), "It bites", "It lands where the last sound was.", 0), (pic18("ho_in"), "Inside its mouth", "It lets go of the roof. Sound comes from everywhere.", 0), (pic18("ho_end"), "The eye opens", "The first swing they ever pass lands here.", 1)], 226)}</div><div class="ztxt"><div class="zk">BOSS · THE MINE</div><h2 class="zt zt18">The hanging one</h2>
+<p class="zl">The great shadow, head down from the roof, where the richest light was dug out.</p>{_beats(["You only ever get it in pieces, when a flare goes off.", "Inside its mouth it throws false sounds. The ones with no ripple are lies.", "The Ranger or the boy can land the last blow: play one, pass to the other.", "Then light shows at the tunnel's end, and fireflies come back."])}{_open(["In progress: Ashah wants it as spirit and shadow, never a physical mouth. This fight is being reworked.", "Steps 3 and 4 were added after Ashah said yes to the rest."])}</div>''', "Enemies · the hanging one", cls="z z18")
 
-trio18("Act 1 · the great bell, as built", "THE GREAT BELL · AS BUILT, v0.44 TO v0.88 · DRAFT", [
+trio18("Act 1 · the great bell, as built", "THE GREAT BELL · IN PROGRESS · AS BUILT TO v0.88", [
     (stage18(["m_bell0", "m_bell1"], "f2"), "It takes the bell's shape", "The hoist hall. The shift bell is gone from its yoke. Two tolls in the dark, then a flame lights where it hung."),
     (pic18("r9_bell"), "Toll, snuff, swing", "The dong comes first, and its ring hurts a beat later. Or its flame goes out, it taps three times, and drops on you. Hug it and the skull swings."),
     (pic18("r9_bellend"), "One breath of light", "The flame runs back into every empty socket. The skull drops down the shaft, and the lights go out one by one.")],
-    "It sags after each attack. That's the best time to hit.", ["Ashah hasn't judged any of this yet. Only the drawing and its place as a mini-boss are locked."])
-trio18("Act 1 · the great choir, as built", "THE GREAT CHOIR · AS BUILT, v0.62 TO v0.88 · DRAFT", [
+    "It sags after each attack. That's the best time to hit.", ["In progress: Ashah played the mine on 25 Dec. The best fight in the mine. It gets twice as long, with new phases."])
+trio18("Act 1 · the great choir, as built", "THE GREAT CHOIR · IN PROGRESS · AS BUILT TO v0.88", [
     (pic18("r9_choir"), "Seven voices", "Past the breach, stone grown like organ pipes. Seven small flames sing under it, each with its own note and its own line across the floor."),
     (pic18("r9_voice"), "Find them by ear", "They go quiet and scatter. Each one you put out is a note gone from the chord, and a line of floor that's safe for good."),
     (pic18("r9_choirend"), "The stone lights up", "The seven come home one note at a time, and the stone they sang under takes each one up.")],
-    "The mine's second mini-boss, deeper than the bell.", ["Ashah hasn't judged any of this yet. Only the drawing and its place as a mini-boss are locked."])
-trio18("Act 1 · the hanging one, as built", "THE HANGING ONE · AS BUILT, v0.46 TO v0.88 · DRAFT", [
+    "The mine's second mini-boss, deeper than the bell.", ["In progress: Ashah played the mine on 25 Dec. The weakest fight in the mine. It gets reworked with what makes the bell work."])
+trio18("Act 1 · the hanging one, as built", "THE HANGING ONE · IN PROGRESS · AS BUILT TO v0.88", [
     (pic18("r9_heard"), "It hunts by ear", "Your fists go straight through it. Hit an ore cart and get away: the ring shows the whole hall, it bites the iron, and the Ranger shoots."),
     (pic18("r9_eye"), "Lost in its mouth", "Several knocks sound like the Ranger. Only the real one leaves a ripple. Find him three times, and the eye opens."),
     (pic18("r9_dawn"), "Daylight", "The first swing that ever lands is the last one. Fireflies come in, fill the empty sockets, and stay.")],
-    "Its own bites and the Ranger's bolts wear it down.", ["Ashah hasn't judged how it plays yet. The order of the phases is locked."])
+    "Its own bites and the Ranger's bolts wear it down.", ["In progress: Ashah played the mine on 25 Dec. The mouth is too physical. Its new shape: a shadow only lamp light can show, striking as echoes along the rails, breaking into small shadows and gathering again. Three times as long.", "Open: do the boy and the Ranger land the last blow together?"])
 
-trio18("Act 1 · the broken crossing, as built", "THE BROKEN CROSSING · AS BUILT, v0.49 TO v0.88 · DRAFT", [
+trio18("Act 1 · the broken crossing, as built", "THE BROKEN CROSSING · IN PROGRESS · AS BUILT TO v0.88", [
     (pic18("r9_heart"), "Stay by him", "The Ranger hears them, lifts his bow, and can't. His heartbeat rings out ragged and loud. Stand by him and fight, and it settles."),
     (pic18("r9_hears"), "He hears it", "He shuts his good eye and turns his head. One knock, and its ring draws the whole hall for him."),
     (pic18("r9_him"), "Then you are him", "Stand still and he plants. A sound, a ring, a bolt. Planted, he can't look after himself, so the boy covers him.")],
-    "You can't get past without it. It comes after the first room, before the bell.", ["Ashah hasn't judged how it plays yet. What he can do, and that the boy covers him, is locked."])
+    "You can't get past without it. It comes after the first room, before the bell.", ["In progress: Ashah played the mine on 25 Dec. Great idea, confusing to play. It gets short and clear, and a room before it teaches playing as the Ranger."])
+
+trio18("Act 1 · out of the mine, as built", "OUT OF THE MINE, DOWN TO KINDLEWICK · AS BUILT, v0.99.28 · DRAFT", [
+    (pic18("wk_shelf"), "The far side", "The mine lets go of them on the back of its own hill, at the end of the day. Old rails, an ore cart, a shelf with a view."),
+    (pic18("wk_lights"), "The town's lights come up", "The sun goes down as he walks. Across the lake the lamps come on along Kindlewick's wall, and they lie on the water."),
+    (pic18("wk_gate"), "Round the lake", "Down the steps and along the shore to the gate. Fireflies come with them. The label top left is new: the act and the episode.")],
+    "Only once the mine is done. It joins episode 13 to episode 14.", ["Ashah asked for this walk on 25 Dec. How it plays hasn't been judged yet."])
 
 # ---- dungeon 3: the shrine
 hero("Act 1 · dungeon 3, the shrine", "DUNGEON 3 · KINDLEWICK'S OUTSKIRTS", "The golden shrine", "A famous dome, built by the old masters of fire. Beautiful from outside, rotten from the first step.",

@@ -8,21 +8,22 @@
 # Keep the hidden layer OUT of titles, lines and webs. It lives only in HIDDEN_OVERVIEW (overview page, marked internal).
 
 TITLE = "Scape · Story beats"
-VERSION = "v0.23"
+VERSION = "v0.24"
 DATE = "25 Dec 2026"
-BUILT_NOTE = "All 21 episodes of Act 1 play through in the live game, and every episode has had its second pass. The pictures on their pages come from v0.82 to v0.90. The old build at the back shows v0.29 to v0.32."
+BUILT_NOTE = "All 21 episodes of Act 1 play through in the live game, and every episode has had its second pass. The pictures on their pages come from v0.82 to v0.99.35. The mine is being reworked. The old build at the back shows v0.29 to v0.32."
 
-AS_OF = "Current to 25 Dec, morning, and with the live build to v0.90: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. Every new line says if it is locked or draft."
+AS_OF = "Current to 25 Dec, evening, and with the live build to v0.99.35: all of Act 1, haven 1, Kindlewick, the port, dungeons 1 to 3 and their enemies. The mine's pages are in progress. Every new line says if it is locked or draft."
 
 CHANGES = [
-    ("All of Act 1, second pass", "Every episode and both dungeons were lifted overnight. The pictures are new, and each episode has a line on what changed. All drafts."),
-    ("Two new mini-bosses, as built", "The great choir in the mine, and the incense keeper in the shrine. Drafts."),
-    ("The ranch, second pass", "Episodes 1 to 3, lifted. New pictures: the violet light past the windmill, now seen on screen, and the lamp he can't hang up on the last night. That lamp moment is a draft."),
+    ("The walk to Kindlewick", "The mine no longer opens at the town's front door. New page: out the far side, down to a lake, round to the gate as the lights come up. Draft."),
+    ("Episode 12 shows the way", "At the big stair he says where they're going, the view shows it, and the Ranger walks ahead. Draft."),
+    ("The episode label", "The top left of the screen now says the act and the episode number, in place of the clock."),
+    ("Guides without words", "A goat on the great stair, moths on festival night, a butterfly in episode 17, glints on what the story needs. Drafts."),
+    ("The mine, in progress", "Ashah has played it. Its rooms are being reworked, so its pages are marked and keep their old pictures for now."),
+    ("The last night at the ranch", "It stays night after the dam. He hangs the lamp up, and takes it down in the morning. Draft."),
     ("Every episode, in the live game", "All 21 episodes of Act 1 now have a page of six pictures in play order, all from the live game. After each round, only the ones that changed get swapped."),
     ("Each with their own light", "A new page on light, the spine of the whole game, and each of the crew's own light."),
     ("Act 1, re-shaped", "Four countries, 21 episodes. Each one says what it means and what is locked or draft. The old episodes 4 to 21 sit at the back."),
-    ("Dungeon 2 is the mine", "The old dark is gone. New pages: the place, its three key rooms, why it matters."),
-    ("Dungeon 3 is the golden shrine", "Two halves, her burn-clean loop, and the king who makes the stench."),
     ("Enemy families", "One page per family, sitting with its dungeon."),
     ("How current is this book?", AS_OF),
 ]
@@ -68,7 +69,7 @@ HIDDEN_OVERVIEW = "Havens rise through seven body centres (Root, Sacral · Solar
 # ---------------------------------------------------------------- combat: dungeons and families
 DUNGEONS = [
     dict(n=1, act=1, place="the spirit wood", lesson="Read it, then hit it", how="Every spirit breathes open and guarded. Watch the tell, strike while it's open.", st="HIS", spirits="wisps, sprouts, antlered sheets: upset, not evil"),
-    dict(n=2, act=1, place="the mine", lesson="Fight by ear", how="An old mine sealed off in cliff country, eaten by shadow; the way through the mountain. Sound first, then its ripple. The Ranger plants and fires at what he hears while the boy covers him. The boss is the hanging one: it arrives at the seam, hangs and swings, then you're inside its mouth, where false sounds have no ripple; its eye opens and the first swing ever lands. Draft in between: it stops dead when it hears you, and bites where the last sound was.", st="HIS", spirits="true-black shadows; skull-flames whose light isn't safe; two mini-bosses, the great bell and the great choir (order is a draft: bell earlier, choir deeper); boss, the hanging one (locked)"),
+    dict(n=2, act=1, place="the mine", lesson="Fight by ear", how="An old mine sealed off in cliff country, eaten by shadow; the way through the mountain. Sound first, then its ripple. The Ranger plants and fires at what he hears while the boy covers him. The boss is the hanging one: it arrives at the seam, hangs and swings, then you're inside its mouth, where false sounds have no ripple; its eye opens and the first swing ever lands. Draft in between: it stops dead when it hears you, and bites where the last sound was.", st="HIS", spirits="true-black shadows; skull-flames whose light isn't safe; two mini-bosses, the great bell and the great choir (order is a draft: bell earlier, choir deeper); boss, the hanging one (being reworked as spirit and shadow)"),
     dict(n=3, act=1, place="the golden shrine", lesson="Follow the clean air, then the stench", how="A golden dome in Kindlewick's outskirts. Clean trails lead to the witch; then only she can follow the stench to its source, the skeleton king. She shoves spirits out of the fumes, the crew strikes, she burns the room clean.", st="HIS", spirits="mutated spirits that turn back to clean blue; first mini-boss, the thunderhead (Ashah's pick for now; all six options stay swappable), second not chosen; the skeleton king"),
     dict(n=4, act=2, place="the market below", lesson="Know the price", how="Power-ups on offer mid-fight. Take them now and pay later. Spend well or run dry.", st="DRAFT", spirits="first dream beasts: hungry, bargaining"),
     dict(n=5, act=2, place="the heavy rooms", lesson="Brace and hold", how="Weight and contact. Some hits must be taken and held, not dodged. The Mender keeps you up.", st="DRAFT", spirits="beasts that cling and press"),
@@ -513,7 +514,7 @@ SEASON = [
 # (n, name, what arrives, state)  state: playable / next / waiting
 # the live game's pictures: shots/picks.txt is the one list (episode, place, frame, caption); shots/place.py makes the files
 import os as _os
-LIVE_BUILD = "v0.90"
+LIVE_BUILD = "v0.99.35"
 LIVE = {}
 for _l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "shots", "picks.txt")):
     if _l.strip() and _l[0] != "#":
@@ -534,7 +535,7 @@ SEASON_NOTE = "The whole Act 1 season is built and has had its final pass: all 2
 EP_DEEP = [
   dict(n=1, title="Three days at the ranch", sub="Days 1 and 2 of the three · pilot", kind="pilot", demo=LIVE_BUILD,
        shots=live6(1),
-       beats=["He wakes; Grandma's in the yard. The gate waits till he's seen her.", "Chores: hens, the crate lid (three quick hits), the stump (a held hit). Grandma names what's left, with a small glint on it.",
+       beats=["He wakes; Grandma's in the yard. Daylight in the doorway shows the way out, no words needed. The gate waits till he's seen her.", "Chores: hens, the crate lid (three quick hits), the stump (a held hit). Grandma names what's left, with a small glint on it.",
               "The rooster won't eat. He puffs up and scrapes the dirt; the world slows, Shift shows: dodge in time. Miss, and he'll come again.",
               "The jam next door, past the empty farm. The bus woman stops hard on the bridge.", "Walking home the dog goes stiff. A violet light. Then supper.",
               "Day 2: eggs down the stair to the haven. On the way home the light again. The dog bolts after it."],
@@ -548,7 +549,7 @@ EP_DEEP = [
        shots=live6(3),
        beats=["No errands today. Take him out. And her good bucket's in the empty farm's shed: their girl borrowed it nineteen years ago.", "He sits at the low gate till you come, then leads you west. At the first wreck he stops: a magpie has built in the steering wheel, lined with bus tickets.",
               "The shed: dust, a calendar nobody wrote on, her bucket. Behind you he rolls in something dead, delighted. Home: the stink of him, your grandfather's dog at shearing, the porch all afternoon.", "Light's going gold. A swim at the dam before tea. The light holds at the edge of dusk until you get there.",
-              "The pack in the reeds, the alert, the waves. Too many. The water goes flat and something under it comes up. Q: the dream slip, forced on, won't let go. When it runs dry the big one is there. The dog gets there first.", "You finish alone. You go to him. You carry him home. At the door he lifts the lamp to its hook, and can't. He sets it down on the boards, still lit. (Draft)", "The house is empty. He takes one thing from home."],
+              "The pack in the reeds, the alert, the waves. Too many. The water goes flat and something under it comes up. Q: the dream slip, forced on, won't let go. When it runs dry the big one is there. The dog gets there first.", "You finish alone. You go to him. You carry him home. The night stays dark. He hangs the lamp on its hook, and takes it down again in the morning. (Draft)", "The house is empty. He takes one thing from home."],
        plants="The magpie's bus tickets, the girl from the empty farm, a slip he can't do again. Everything after this is walked without him."),
   dict(n=4, title="Visiting Hour", sub="The day after · haven 1, from outside · noon", kind="haven 1", demo="v0.32",
        shots=[("s7_e4_bench", "Morning at the gate. Without her token he's a visitor: noon, one hour."), ("s10_e4_ringer", "Noon. In for the hour, while the handbell goes once round the fountain."),

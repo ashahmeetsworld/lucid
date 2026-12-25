@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.33';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.34';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -232,7 +232,7 @@ const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
-const TUNE={pops:1,flub:1,arc:1,hold:1,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
+const TUNE={mood:1,danger:1,pops:1,flub:1,arc:1,hold:1,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
 const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
@@ -772,6 +772,20 @@ function botThink(S,f){
   if(S.charge&&f.fz===0&&f.frenzy<100){const dc=Math.abs(S.charge.x-f.x)+Math.abs(S.charge.y-f.y);if(dc<best*0.9){gx=S.charge.x;gy=S.charge.y+20;}}
   const dx=gx-f.x,dy=gy-f.y,adx=Math.abs(dx),tdx=tg.x-f.x,tdy=tg.y-f.y;
   const toward=dx>0?B.R:B.L,faceT=tdx>0?B.R:B.L;
+  /* v0.2.34 an Easy or Normal bot has a temper, so a 1v1 has a shape: a CHASER presses and dashes in; a BAITER backs off a step, then dashes in hard; a PANICKER flails and runs when low on health (go and finish it). Hard stays pure. Switch TUNE.mood */
+  if(TUNE.mood&&(f.level==='easy'||f.level==='normal')&&f.ground&&f.st==='idle'){
+    if(b.mood==null)b.mood=['chase','bait','panic'][(rnd(S)*3)|0];
+    const away=tdx>0?B.L:B.R,room=Math.abs(f.x)<MAIN.x1-220;
+    if(b.mood==='chase')P=Object.assign({},P,{aggr:Math.min(1,P.aggr*1.15),dash:Math.min(1,P.dash*1.8)});
+    else if(b.mood==='bait'){
+      if(b.baitE&&S.tick<b.baitE&&room){b.hold=away;b.t=4;return away;}
+      if(b.baitE){b.baitE=0;b.baitCD=S.tick+240;b.hold=toward;b.t=6;return toward|B.DASH;}
+      if(S.tick>(b.baitCD|0)&&best>140&&best<330&&room&&rnd(S)<0.25)b.baitE=S.tick+20+((rnd(S)*20)|0);
+    }else if(b.mood==='panic'&&f.hp<35&&best<260&&rnd(S)<0.5){
+      if(best<90){b.hold=0;b.t=2;return B.LIGHT;}
+      if(room){b.hold=away;b.t=8;return rnd(S)<0.3?away|B.JUMP:away;}
+    }
+  }
   // combo: keep the string going, chase a launch
   if(f.st==='atk'&&MOVES[f.mv].cls==='light'&&b.combo>0){b.combo--;b.hold=0;b.t=3;return B.LIGHT;}
   if(f.st==='atk'&&MOVES[f.mv].jc&&f.hitIds&&rnd(S)<P.aggr){b.hold=0;b.t=2;return B.JUMP;}
@@ -1607,7 +1621,7 @@ function drawSprite(f,sil,mode){
   if(act){const hv=m.cls==='heavy';sx*=hv?1.16:1.08;sy*=hv?0.9:0.96;}
   const wu=!sil&&!mode&&m&&m.cls==='heavy'&&f.mf<m.su?f.mf/m.su:0;if(wu>0.7)ctx.translate((Math.random()-0.5)*3,0);if(f.st==='jsq'){sy*=0.92;sx*=1.06;}
   if(TUNE.motion&&!sil&&!xr){const M=mode?MO[f.slot]:motionOf(f,wu);if(M){if(M.dx)ctx.translate(M.dx,0);ctx.rotate(M.rot);sx*=M.mx;sy*=M.my;}}
-  if((mode==='rim'||mode==='hold')&&!xrOn(f)){ctx.globalAlpha=mode==='hold'?fx.holdA(f.slot):0.95;sprBlit(sp,gl,i,f.face,sx,sy,1,0);sprBlit(sp,gl,i,f.face,sx,sy,0,-1);sprBlit(sp,gl,i,f.face,sx,sy,-1,0);sprBlit(sp,gl,i,f.face,sx,sy,0,1);sprBlit(sp,wh?sp.white:sp.img,i,f.face,sx,sy);ctx.restore();if(mode==='hold')return;ctx.font='italic 900 20px '+FONT;ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(f.name,f.x,f.y-d.h-22-(labelUp[f.slot]||0));return;}
+  if((mode==='rim'||mode==='hold')&&!xrOn(f)){ctx.globalAlpha=mode==='hold'?Math.max(fx.holdA(f.slot),(fx.dg&&fx.dg[f.slot])||0):0.95;sprBlit(sp,gl,i,f.face,sx,sy,1,0);sprBlit(sp,gl,i,f.face,sx,sy,0,-1);sprBlit(sp,gl,i,f.face,sx,sy,-1,0);sprBlit(sp,gl,i,f.face,sx,sy,0,1);sprBlit(sp,wh?sp.white:sp.img,i,f.face,sx,sy);ctx.restore();if(mode==='hold')return;ctx.font='italic 900 20px '+FONT;ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(f.name,f.x,f.y-d.h-22-(labelUp[f.slot]||0));return;}
   // afterimages: dash, blink, and the Ghost frenzy
   if(!sil&&(f.st==='dash'||(m&&(m.blink||m.rush))||(f.fz>0&&Math.abs(f.vx)>2)||(TUNE.motion&&(MPROF[f.kind]||{}).trail&&Math.abs(f.vx)>6.5))){const dd=-(f.st==='dash'?f.dashDir:Math.sign(f.vx)||f.face);
     for(let k=1;k<=3;k++){ctx.globalAlpha=al*0.32/k;ctx.save();ctx.translate(dd*k*22,0);sprBlit(sp,gl,i,f.face,sx,sy);ctx.restore();}}
@@ -2060,7 +2074,8 @@ function render(){HIT=[];if(screen==='play')cv.style.cursor='default';
       if(fx.flood){ctx.fillStyle=fx.flood.c;ctx.globalAlpha=0.16*fx.H()*fx.flood.t/20;ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1;}
       for(const s of fx.slash){const[x,y]=w2s(s.x,s.y);ctx.strokeStyle=s.c;ctx.globalAlpha=s.l/30;ctx.lineWidth=18*s.l/30;ctx.beginPath();ctx.moveTo(x-200,y+120);ctx.lineTo(x+200,y-120);ctx.stroke();ctx.globalAlpha=1;}
       /* v0.2.29 readability without cutting the spectacle: the two fighters in a heavy or big hit are redrawn on top of the burst for a beat, rimmed in their own glow, so the explosion frames them instead of hiding them */
-      if(TUNE.hold&&!imp&&fx.hold){worldXf();for(const f of S.F)if(fx.hold[f.slot]>0&&!f.out&&!f.respawn&&sprOk(f.kind)&&!(f.hide>0))drawSprite(f,false,'hold');screenXf();}
+      /* v0.2.34 danger to a human player draws on top: broken, or off the stage over the abyss, their fighter is redrawn above the effects so they never lose themselves in the chaos. Switch TUNE.danger */
+      if(TUNE.hold&&!imp&&fx.hold){worldXf();const DG=fx.dg={};for(const f of S.F){DG[f.slot]=TUNE.danger&&!f.isBot&&(f.broken||(!f.ground&&(f.x<MAIN.x0||f.x>MAIN.x1||f.y>0)))?0.9:0;}for(const f of S.F)if((fx.hold[f.slot]>0||DG[f.slot])&&!f.out&&!f.respawn&&sprOk(f.kind)&&!(f.hide>0))drawSprite(f,false,'hold');screenXf();}
       postFx(imp,live);drawArrows();drawHUD();drawBanner();if(fx.cutin)drawCutin();
     }
     if(screen==='pause')drawPause();else if(screen==='results')drawResults();

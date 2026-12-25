@@ -115,5 +115,4 @@ function tPostBit(x, y) { const P = pen(g); pixDisc(x, y, 5, 2, 'rgba(4,2,10,.5)
 function tGate(k) { const P = pen(g), h = Math.round(41 * (1 - k)); for (let j = 0; j < h; j++) { const q = Math.min(15, Math.round(10 + j * .5)); P(j % 4 === 3 ? '#2c1430' : j === h - 1 ? '#ffd9a0' : (j >> 2) % 2 ? '#7a3a5c' : '#5c2c4c', CATX - q, TB - 42 + j, q * 2 + 1, 1); }
   for (const [q, l] of [[-10, 7], [-5, 3], [-1, 3], [3, 3], [8, 7]]) for (let j = 0; j < l; j++) P('#fff0d4', CATX + q + (j >> 2), TB - 43 + j, Math.max(1, 3 - (j >> 1) * (l > 4 ? .5 : 1)), 1);
   if (k < .75) { const lid = Math.round(13 * (1 - k / .75)); for (const f of [-1, 1]) for (let j = 0; j < lid; j++) { const q = Math.round(8 * Math.sqrt(Math.max(0, 1 - ((j - 8) / 8.5) ** 2))); P('#17101c', CATX + f * 13 - q, TB - 69 + j, q * 2 + 1, 1); } } }          // its eyes open as the door does
-function aOverIn() { A2.fade = A2.fadeTo = 0; aOver(); }
 AORDER.push('ent', 'r1');
