@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~18:35 AEDT · toy 0.2.25 shipped (Normal balance)
+
+- Grappler and Warden hit 10% harder; on Normal every fighter now wins 36-60% of bot matches (Grappler was 32). Hard stays 38-57.
+
+---
+
 ## 25 Dec 2026, ~18:20 AEDT · toy 0.2.24 shipped (a body for every swing)
 
 - Fighters lean back into a wind-up, snap through the strike and settle after; heavies swing bigger, Grappler biggest, Assassin tightest. Look only.
