@@ -19141,7 +19141,8 @@ for (const k of ['day', 'night']) { const im = new Image(); im.src = 'data:image
       const P0 = wpos(); if (P0) { if (lx !== null && dt > 0) { vx = vx * .8 + .2 * (P0[0] - lx) / dt; vy = vy * .8 + .2 * (P0[1] - ly) / dt; } lx = P0[0]; ly = P0[1]; } else lx = null;
       const tl = typeof TITLE !== 'undefined' && !!TITLE; if (wasT && !tl && scene === 'wild') { HOLD = 1; holdT = now; blanks = 1; cover(true); } wasT = tl;
       if (HOLD) { if ((blanks === 0 && now - holdT > 120) || now - holdT > 3000) { HOLD = 0; cover(false); } blanks = 0; }
-      const b = pick(); if (b && b[2] && !job) { job = make(b[0], b[1], b[2]); jb = b; } else if (b && !b[2] && !job && !bg) bg = make(b[0], b[1], null);
+      const b = pick(); if (!job && !(b && b[2]) && document.getElementById('dngFrame')) return;   // LAG FIX I: no far ground behind a dungeon
+      if (b && b[2] && !job) { job = make(b[0], b[1], b[2]); jb = b; } else if (b && !b[2] && !job && !bg) bg = make(b[0], b[1], null);
       const urgent = !HOLD && job && jb && P0 && Math.abs((jb[0] + .5) * WL.CH - P0[0]) < 128 + 240 + 40 && Math.abs((jb[1] + .5) * WL.CH - P0[1]) < 128 + 135 + 40;
       if (urgent) { while (!job.next().done); job = null; jb = null; return; }
       WL_DL = performance.now() + (HOLD ? 45 : job && need < 420 ? 8 : BUD);

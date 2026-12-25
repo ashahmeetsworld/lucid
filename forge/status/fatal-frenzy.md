@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~18:05 AEDT · toy 0.2.20 shipped (drafts as Settings switches)
+
+- Settings now holds the three open rules as switches: knocked-out players steer the abyss; the abyss hunts the leader; what pins a broken fighter. He can feel each way without code.
+
+---
+
 ## 25 Dec 2026, ~17:45 AEDT · toy 0.2.19 shipped (invert without a canvas filter) + feel test on 0.2.18
 
 - Same invert look, done with blend modes (smoother on a real graphics card). Feel test re-run: every fighter now has 12 of 12 own moves; masher on Hard 8/24 (was 22/24). TRANSFER.md: seven lessons.

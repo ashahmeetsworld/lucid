@@ -2,6 +2,14 @@
 
 **LASTING TREASURES (Ashah, A·M·W OS, 25 Dec 2026, project-wide; full text in the shared store on forge, use beside the cult classic standard):** nothing that is only good enough; elegance and essence; nothing we do not need to be doing; nothing missed that we should be. Tonight: a change that does not earn its place does not ship.
 
+**CLIFF COUNTRY, eps 9-13, NOW A BENCHMARK beside the ranch and Kindlewick (Ashah, having played all of it, 25 Dec 2026 5:27pm AEDT): "ALL of cliff country is like potential 10 and finish like 8-9/10!"** Reviewer's last scores, finish / potential: ep 9 7.5 / 9, ep 10 8.5 / 10, ep 11 7.5 / 10, ep 12 8 / 9.5, ep 13 7 / 9 (last fixes never re-scored). So the reviewer was about 1 low on finish and 0.5 low on potential, most of all on eps 9 and 13. Played beats stills: weight how a place feels to walk through.
+What other places can copy (our read, not Ashah's words):
+- One huge thing per place, seen by a small figure: the drop, the great stair, the sea of cloud, the sealed mine. The rest stays calm round it.
+- One light with a reason, and it changes because of what the player does (fireflies lift, the last light closes with each board, lamps go out one by one).
+- Height is shown, not said: walls many people tall, doors 1.3x a person, ledges with side faces, the camera leaning out over the edge.
+- The quiet walk is part of the story: glimpses, goats, a pause to listen. Few words.
+- Watch out for: a scene that ends on a line and snaps the view back (ep 12 stair). It read as a bug to Ashah in an otherwise loved place.
+
 **THE VIEW DOWN FROM THE CLIFF, ep 9 (Ashah, playing it, 25 Dec 2026 4:58pm AEDT): potential 9 / finish 7. "that's dope it captures the height".** Reviewer's last score for ep 9 as a whole: 7.5 / 9 (v0.70, beside Ashah's pictures; this view was not scored on its own). So potential matched, finish was read half a point high.
 - What cost the finish (our read, not Ashah's words): Ashah's first message was "What's this thing happening on the left?" A flat, chequered mist bank slid across the drop (fixed in v0.99.19), so the first second read as a glitch, not a view.
 - What would lift it, after the lag is solved: cliff steps that step down in size and lose contrast with depth; the haze thickening smoothly towards the river; a cloud shadow or bird crossing below for scale. Keep the drop, cliffs and valley as they are.
