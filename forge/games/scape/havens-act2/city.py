@@ -1,5 +1,5 @@
 """city.py · haven 3, the city. South to north: black water and the long pier, the quay, the avenue and its sign wall, the rails, then the street where the lights stop."""
-import sys; from citykit import *
+import sys, pathlib; from citykit import *
 W, H = 1500, 1760; P = Place(W, H, (.33, .345, .575), 11); R = P.rng; G = P.g; FL = []
 SKY, BACK, RAILY, ROWB, AV0, RD0, RD1, AV1, ROWC, QUAY, SEA = 0, 345, 592, 700, 700, 730, 880, 922, 1180, 1272, 1296
 X0, X1 = 694, 804                                                     # the way through to the water
@@ -277,8 +277,12 @@ def boat():
     s.r(26, 38, 41, 26, '#3a2440'); s.r(24, 34, 44, 24, '#d8d0c4'); s.r(24, 34, 44, 2, '#fffaf0'); s.r(24, 34, 2, 24, '#f4ece0'); s.r(65, 36, 3, 22, '#a89ca0'); [s.r(x, 37, 1, 19, '#b8aeac') for x in range(32, 66, 8)]; s.r(23, 57, 46, 3, '#8a4a50'); s.r(26, 60, 40, 27, '#5a7a90'); s.r(26, 60, 40, 3, '#33485e'); s.r(26, 60, 2, 27, '#84a4b4'); s.r(63, 60, 3, 27, '#3e586e')
     s.r(30, 65, 13, 11, '#33304c'); s.r(31, 66, 11, 9, '#ffd890', 240); s.r(36, 66, 1, 9, '#33304c'); s.r(48, 64, 13, 23, '#33304c'); s.r(49, 65, 11, 22, '#8a5048'); s.r(51, 67, 7, 8, '#ffd890', 235)
     s.r(44, 14, 4, 30, '#5a4050'); s.r(44, 14, 1, 30, '#b88a80'); s.r(41, 10, 10, 6, '#fff0c0', 255); s.r(40, 8, 12, 2, '#4a4a68'); s.ell(27, 95, 6, 4, '#c8a070'); s.ell(27, 95, 3, 2, '#8a6048'); s.r(58, 89, 14, 4, '#d8a058'); s.r(58, 93, 14, 8, '#9a6240'); s.r(58, 96, 14, 1, '#6a4034'); return s.outline('#1c1230')
-P.add(boat(), 588, 1668, key=1672, mirror=0); P.light(633, 1600, 40, 110, AMBER, .8); s = Spr(36, 10); [s.r(i, 1, 5, 8, '#a87a70') or s.r(i, 1, 5, 1, '#e0b098') for i in range(1, 34, 6)]; P.add(s.outline(), 671, 1618, key=1.0)
-P.meta['boat'] = [588, 1526, 92, 142]
+def ship():
+    """the same ship Act 1 crosses on (its own drawing, saved out of the port), tied up nose to the pier"""
+    a = np.array(Image.open(pathlib.Path(__file__).parent / 'crew' / 'ship.png').convert('RGBA')); h, w = a.shape[:2]; s = Spr(w, h); s.a[:] = a[..., 3] > 128; c = a[..., :3].astype(np.float32); lamp = (c[..., 0] > 225) & (c[..., 1] > 170) & (c[..., 2] < 215) & s.a
+    s.c[:] = np.where(lamp[..., None], c, np.clip(c * 1.18 + 8, 0, 255)).astype(np.uint8); s.e[lamp] = 250; return s
+P.add(ship(), 486, 1676, key=1680, mirror=0); P.light(500, 1626, 40, 90, AMBER, .8); P.light(590, 1640, 60, 60, AMBER, .45); s = Spr(36, 10); [s.r(i, 1, 5, 8, '#a87a70') or s.r(i, 1, 5, 1, '#e0b098') for i in range(1, 34, 6)]; P.add(s.outline(), 671, 1640, key=1.0)
+P.meta['boat'] = [486, 1473, 212, 203]
 for x, y, c in ((410, 1376, '#4a7a90'), (980, 1420, '#a85a50'), (1210, 1350, '#5a8a6a'), (180, 1450, '#8a6a90')):
     s = Spr(64, 30); s.ell(32, 11, 30, 9, c); s.poly([(2, 11), (62, 11), (54, 23), (46, 27), (18, 27), (10, 23)], dim(c, .2)); [s.line(5 + i * 3, 16 + i * 4, 58 - i * 3, 16 + i * 4, dim(c, .5)) for i in range(3)]; s.ell(32, 10, 30, 8, lit(c, .4)); s.ell(32, 11, 27, 6.4, '#2e2238'); s.ell(32, 13, 24, 4.4, '#5a4048'); [(s.r(q, 5, 6, 13, '#c89870'), s.r(q, 5, 1, 13, '#f0c8a0')) for q in (17, 40)]; s.line(26, 14, 52, 8, '#d8b088', w=2); P.add(s.outline(), x, y, mirror=0, tag='bob')
 
