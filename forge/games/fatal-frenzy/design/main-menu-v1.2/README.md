@@ -8,4 +8,6 @@ His call, 26 Dec 2026: "maybe go live and make a small button allow u to switch 
 
 **One toy test changes:** `tests/mouse.js` expects 4 title targets; it is now 5 (three words, gear, menu look).
 
+**Review page:** `python3 page/build.py` makes `main-menu-v1.2.html`, published at https://claude.ai/artifact/4DwLyKDxMh9L6GGGkHQFBV. Answers save in its db: `ratings/a` (Fault line), `ratings/b` (Skyline), `ratings/d` (between), `picks/menu`.
+
 **Check it:** `node test.js <before.html> <after.html> <looks> [one look, from 0]`, 24 checks a look. `node shot.js <after.html> <dir> <look 0-2>` for stills and ms a frame.
