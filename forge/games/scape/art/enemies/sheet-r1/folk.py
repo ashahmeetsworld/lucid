@@ -24,7 +24,8 @@ def doctor(t):
     if t:                                                    # and there is only fire holding it up
         m = L(s.w, s.h); m.poly(P([(cx, 72), (cx-13, 84), (cx-15, 112), (cx-21, 144), (cx, 138), (cx+21, 144), (cx+15, 112), (cx+13, 84)]), INK); s.add(m)
         for q, w in (([(cx-9, 142), (cx-12, 120), (cx-4, 104), (cx-8, 86)], 5), ([(cx+10, 142), (cx+6, 122), (cx+11, 104), (cx+4, 88)], 5), ([(cx, 140), (cx+3, 116), (cx-3, 98), (cx+1, 78)], 7)): fire(s, q, w, GF)
-        for i, y in enumerate((88, 98, 108)): [s.line([(cx+d*2, y), (cx+d*(9+i), y-3), (cx+d*(12+i), y+3)], INK, 2) for d in (-1, 1)]
+        body(s, lambda m: m.ell(cx, 88, 8, 9, K), GF, band=0); [s.ell(cx+d*3, 87, 2, 2.6, INK) for d in (-1, 1)]; s.ell(cx, 93, 1.6, 2, INK); [limb(s, [(cx+d*7, 104), (cx+d*13, 98), (cx+d*17, 88)], 3, 2, GF, band=0) or [limb(s, [(cx+d*17, 88), (cx+d*(15+q*3), 80+q)], 1.6, 1, GF, band=0) for q in (0, 1, 2)] for d in (-1, 1)]
+        for i, y in enumerate((88, 98, 108)): 0 and [s.line([(cx+d*2, y), (cx+d*(9+i), y-3), (cx+d*(12+i), y+3)], INK, 2) for d in (-1, 1)]
     else:
         lines(s, [[(cx, 72), (cx-1, 104), (cx-4, 142)]], INK, 2); [s.ell(cx+4, y, 1.6, 1.6, BR[4]) for y in (80, 91, 102)]; lines(s, [[(cx-13, 78), (cx-17, 108), (cx-25, 140)], [(cx+14, 80), (cx+18, 110), (cx+24, 138)]], SM[0], 2)
     # shoulder cape
@@ -44,23 +45,6 @@ def doctor(t):
     # a hat as wide as a table
     shape(s, [(cx-34, hy-13), (cx-12, hy-18), (cx+14, hy-18), (cx+36, hy-12), (cx+14, hy-8), (cx-14, hy-8)], SM, band=.1, dim=.04); shape(s, [(cx-14, hy-15), (cx-13, hy-32), (cx-4, hy-36), (cx+11, hy-33), (cx+14, hy-15), (cx, hy-12)], SM, band=.18, gap=6); s.line(curve([(cx-13, hy-18), (cx, hy-15), (cx+14, hy-18)], 6), GF[2], 2)
     return s
-# ------------------------------------------------ HEARING: the tuner. it is looking for the one note that is wrong, and it thinks it is you
-def tuner(t):
-    s = L(190, 162); cx = 78; g = 154; floor(s, cx, g, 32); d0 = 0 if not t else -6
-    def fork(x0, y0, a, ring):                                # a tuning fork, twice as tall as it needs to be
-        R = lambda x, y: (x0 + x*math.cos(a) - y*math.sin(a), y0 + x*math.sin(a) + y*math.cos(a)); m = L(s.w, s.h); m.limb([R(0, 62), R(0, -20)], 2, 2, K); m.limb(curve([R(-11, -70), R(-11, -34), R(0, -22), R(11, -34), R(11, -70)], 10), 3.4, 3.4, K)
-        s.add(lit(m, TE, band=0, stars=0, wide=3).outline(INK))
-        if ring: [s.line(curve([R(q, -72), R(q*1.25, -52), R(q, -32)], 8), TE[c]) for q, c in ((-18, 4), (-24, 3), (18, 4), (24, 3), (30, 2), (-30, 2))]; glow(s, *map(int, R(0, -56)), 14, TE[3], .8); eclipse(s, *R(0, -56), 4, 1, TE[5], TE[3])
-    if not t: fork(cx+40, 90, 0, False)
-    shape(s, [(cx-7, 46), (cx-22, 58), (cx-24, 96), (cx-33, 154), (cx+31, 154), (cx+20, 96), (cx+20, 58), (cx+7, 46)], BL, tear=(112, 151, 5, 4), band=.26, gap=9, wide=14); lines(s, [[(cx-9, 66), (cx-12, 104), (cx-18, 140)], [(cx+6, 66), (cx+6, 104), (cx+11, 142)]], '#20284a', 2)
-    # scarf of pages of sound
-    shape(s, [(cx-16, 50), (cx+15, 49), (cx+18, 60), (cx, 67), (cx-19, 61)], TE, band=.25, gap=5, dim=.06); [limb(s, [(cx-13, 58), (cx-28+d0, 60+q), (cx-42+d0*2, 54+q*2+d0*2), (cx-54+d0*2, 64+q*2.4+d0*3), (cx-66+d0*2, 58+q*3+d0*3)], 5, 1, TE, band=.2, gap=5, dim=.1) for q in (0, 5)]
-    # bald pale head tipped, listening: no face but a keyhole ear
-    hx, hy = cx + (6 if t else -2), 34; shape(s, [(hx-14, hy+8), (hx-17, hy-6), (hx-9, hy-20), (hx+6, hy-22), (hx+17, hy-10), (hx+15, hy+7), (hx+5, hy+19), (hx-7, hy+17)], TE, band=.13, gap=8, dim=-.04); r = 8 if t else 5.5; [s.ell(hx+1, hy-2, q, q*1.15, c) for q, c in ((r+2, TE[1]), (r, INK))]; s.poly([(hx-2, hy+2), (hx+4, hy+2), (hx+6, hy+13 + (3 if t else 0)), (hx-4, hy+13 + (3 if t else 0))], INK); t and (s.ring(hx+1, hy-2, 5, 6, TE[4], 0, 360), s.ell(hx+1, hy-2, 1.5, 1.8, TE[5]))
-    if t:
-        limb(s, [(cx+18, 62), (cx+34, 50), (cx+50, 60)], 8, 4, BL, band=.24, gap=6); limb(s, [(cx-20, 64), (cx-2, 86), (cx+32, 84)], 8, 4, BL, band=.24, gap=6); fork(cx+56, 72, .42, True); [body(s, lambda m: m.ell(x, y, 5, 5, K), TE, band=0) for x, y in ((cx+52, 62), (cx+36, 84))] if False else [s.ell(x, y, 4, 4, INK) or s.ell(x, y, 3, 3, TE[4]) for x, y in ((cx+56, 64), (cx+44, 88))]
-    else: limb(s, [(cx+19, 62), (cx+34, 78), (cx+38, 92)], 8, 4, BL, band=.24, gap=6); s.ell(cx+40, 94, 4, 4, INK); s.ell(cx+40, 94, 3, 3, TE[4]); limb(s, [(cx-20, 62), (cx-32, 84), (cx-27, 106)], 8, 4, BL, band=.24, gap=6); s.ell(cx-26, 108, 4, 4, INK); s.ell(cx-26, 108, 3, 3, TE[4])
-    return s
 # ------------------------------------------------ TASTE: the diver. it went down into the black street for something shiny, and is still going
 def diver(t):
     s = L(214, 164); cx = 92; g = 156; s.ell(cx, g, 58, 6, '#0a0616'); s.ring(cx, g, 58, 6, VR[4]); s.ring(cx, g, 44, 4, VR[2], 0, 360, 1, 5)
@@ -78,7 +62,9 @@ def diver(t):
     for i in range(26): a = i * 2.4; r = (i * 7 % 16); s.px(cx + r*math.cos(a), y+1 + r*.92*math.sin(a), (VR[3], VR[4], PKL, CR)[i % 4])
     if not t: eclipse(s, cx, y+2, 6, .5, GO, GOD); s.line([(cx-11, y-7), (cx-6, y-11)], '#dfe6ff', 2)
     else:                                                    # the glass is open, and the street it fell into comes out
-        for q, a, b in (([(cx-4, y+8), (cx-18, y+34), (cx-6, y+54), (cx-24, y+74), (cx-14, y+92)], 6, 1), ([(cx+6, y+8), (cx+22, y+30), (cx+14, y+52), (cx+32, y+72), (cx+24, y+96)], 6, 1), ([(cx+10, y+2), (cx+36, y+12), (cx+48, y-6), (cx+72, y+2), (cx+84, y-14)], 6, 1), ([(cx-10, y), (cx-34, y+10), (cx-44, y-8), (cx-64, y-2)], 5, 1)): limb(s, q, a, b, ('#07050f', '#0e0a1c', '#1b1332', '#4a1478', '#6a35cc', VR[4]), band=.3, gap=5, stars=.03)
+        W = ('#07050f', '#120a26', '#241446', '#4a1478', '#6a35cc', VR[4]); shape(s, [(cx-15, y+6), (cx-19, y+26), (cx-14, y+52), (cx-25, y+84), (cx-46, y+120), (cx+44, y+121), (cx+24, y+86), (cx+18, y+54), (cx+20, y+26), (cx+15, y+6)], W, band=.3, gap=6, stars=.03)
+        for q in (-9, 1, 10): s.line(curve([(cx+q, y+16), (cx+q*1.2, y+44), (cx+q*1.6, y+78), (cx+q*3, y+116)], 12), VR[3 + (q == 1)])
+        for a, b, c, d in ((-7, 36, MG[3], 1), (8, 56, EM[4], -1), (-12, 78, GF[3], 1), (14, 98, MG[4], -1), (54, 40, EM[4], 1), (-52, 60, MG[3], -1)): glow(s, cx+a, y+b, 8, c, .7); s.ell(cx+a, y+b, 4, 2.5, c); s.poly([(cx+a-d*3, y+b), (cx+a-d*8, y+b-3), (cx+a-d*8, y+b+3)], c); s.px(cx+a+d*2, y+b-1, INK)
         eclipse(s, cx, y+2, 10, 1, GO, GOD); shape(s, [(cx-22, y-14), (cx-46, y-26), (cx-54, y-6), (cx-34, y+4)], EM, 6, band=.1); s.poly(P([(cx-26, y-12), (cx-43, y-20), (cx-49, y-7), (cx-34, y-1)], 5), '#3a2a6a'); s.line([(cx-42, y-15), (cx-36, y-10)], '#dfe6ff', 2)
     return s
 # ------------------------------------------------ MEMORY: the carrier. it is bringing the whole house with it, in case you want to go back
@@ -90,7 +76,6 @@ def carrier(t):
         for a, b, o in win: s.rect(x+a-1, y+b-1+u, 9, 11, INK); s.rect(x+a, y+b+u, 7, 9, OR[4]); s.rect(x+a+3, y+b+u, 1, 9, OR[2]); s.rect(x+a, y+b+4+u, 7, 1, OR[2]); o and t and (s.rect(x+a, y+b+u, 7, 9, INK), eclipse(s, x+a+3, y+b+4+u, 3, 1, OR[5], OR[2]))
     box(68, 44, 46, 40, TL, ((8, 10, 1), (28, 10, 0))); box(112, 36, 42, 48, OR, ((8, 14, 0), (24, 14, 1))); box(84, 16, 40, 30, PU, ((8, 9, 1), (24, 9, 1)))
     shape(s, [(76, 18+u), (104, -4+u+4), (132, 18+u), (128, 23+u), (80, 23+u)], OR, 0, band=.1); shape(s, [(110, 38+u), (134, 24+u), (160, 38+u), (156, 43+u), (114, 43+u)], TL, 0, band=.1); body(s, lambda m: m.rect(116, 2+u+2, 8, 12, K), OR, band=0)
-    fire(s, [(120, 3+u), (124, -4+u), (118, -12+u+4)], 3, PU) if False else None
     s.ell(166, 58+u, 11, 11, INK); s.ell(166, 58+u, 9, 9, OR[5]); s.line([(166, 58+u), (166, 52+u)], INK); s.line([(166, 58+u), (171, 60+u)], INK)       # the hall clock
     # the bearer: one long back, long arms, head hung low
     for x, w in ((82, 13), (134, 14)): limb(s, [(x, 112), (x-3, 138), (x-1, 160)], w, w-1, TL, band=.24, gap=9, dim=.1); shape(s, [(x-16, 158), (x+10, 156), (x+13, 168), (x-19, 168)], TL, 5, band=.1, dim=.06)
@@ -102,10 +87,10 @@ def carrier(t):
     else: limb(s, [(62, 102), (40, 122), (44, 148)], 13, 9, TL, band=.24, gap=8); [limb(s, [(44+q, 152), (43+q*1.4, 164)], 4, 3, TL, band=0) for q in (-6, 0, 6)]
     hx, hy = 60, 112 + (-8 if t else 0); shape(s, [(hx-21, hy-2), (hx-14, hy-19), (hx+6, hy-22), (hx+20, hy-8), (hx+17, hy+12), (hx, hy+21), (hx-17, hy+14)], TL, band=.14, gap=9, dim=-.06)
     # a door where a face goes
-    s.poly(P([(hx-9, hy+15), (hx-10, hy-4), (hx-2, hy-13), (hx+7, hy-4), (hx+7, hy+15)], 5), OR[3]); q = P([(hx-7, hy+14), (hx-7, hy-3), (hx-2, hy-10), (hx+4, hy-3), (hx+4, hy+14)], 5); s.poly(q, INK if t else OR[1])
+    s.rect(hx-12, hy-12, 21, 28, INK); s.rect(hx-11, hy-11, 19, 27, OR[4]); s.rect(hx-9, hy-9, 15, 25, INK if t else TL[1])
     if t: eclipse(s, hx-2, hy+2, 4, 1, OR[5], OR[2]); [s.poly([(hx-7, hy+13), (hx+4, hy+13), (hx-6, 168), (hx-46, 168)], OR[4])] and [s.line([(hx-7+11*k/4, hy+13), (hx-46+40*k/4, 168)], OR[2]) for k in range(5)]; m = None
-    else: s.line([(hx-2, hy-9), (hx-2, hy+13)], INK); s.px(hx+1, hy+4, OR[5]); s.px(hx-4, hy+4, OR[5])
+    else: [s.rect(hx-7+a*7, hy-7+b*11, 5, 9, TL[3]) or s.rect(hx-6+a*7, hy-6+b*11, 4, 8, TL[2]) for a in (0, 1) for b in (0, 1)]; s.ell(hx+4, hy+4, 1.6, 1.6, OR[5]); s.rect(hx-13, hy+16, 23, 3, OR[3])
     return s
-ALL = dict(doctor=doctor, tuner=tuner, diver=diver, carrier=carrier)
+ALL = dict(doctor=doctor, diver=diver, carrier=carrier)
 if __name__ == '__main__':
     for n in sys.argv[1:] or ALL: ALL[n](False).im.save(f'{OUT}{n}-rest.png'); ALL[n](True).im.save(f'{OUT}{n}-rise.png')

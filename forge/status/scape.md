@@ -912,3 +912,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 26 Dec 2026 · Scape · eleven new monster drafts from Ashah's pins (drawing only, nothing in the game changed)
 - Ashah, 1:30am AEDT: Taste should lean into the nine-monster picture and get creatures that "belong to this setting"; more for Hearing and Smell like the six-spirits picture.
 - DRAFT, not judged: 3 Hearing, 3 Smell, 5 Taste. `games/scape/art/enemies/sheet-r1/new-monsters-v0.1.png` and `monster-sheet-3x3-v0.7.png`. Verdicts and scores: `art/enemies/SOURCE.md` v2.4.
+
+## 26 Dec 2026 · Scape · Hearing gets two whole monster families (drawing only, nothing in the game changed)
+- Ashah, 1:45am AEDT: "i like the two styles we have...fire skull and shadow...i wanna see a whoel family of each". The three newer Hearing drafts are off.
+- DRAFT, not judged: six fire skulls, six shadows, three big characters, four small strange ones. `games/scape/art/enemies/sheet-r1/new-monsters-v0.2.png` and `monster-sheet-3x3-v0.8.png`. Verdicts and scores: `art/enemies/SOURCE.md` v2.5.

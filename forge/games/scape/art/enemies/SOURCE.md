@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v2.4, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.5, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -88,3 +88,10 @@ Sheets: each creature appears once (frames + one in-game panel), no self-awarded
 - 24 Dec 4:00am (Ashah, round 5): first Smell mini-boss = THE THUNDERHEAD "for now...but lets keep these avaialble bc i migh change it later". All six stay available. "with a level up to a 9 theyd all be amazing...so its really where the potential and the resonance is".
 - 24 Dec 4:02am (Ashah, round 5): Hearing boss = C THE HANGING ONE. "i can lowkey see like B and C being two phases. im laning C for sure, but B and maybe A in some ways could be the phases or something. if anything i choose C". Phase plan A arrival > C phase 1 > B phase 2 = suggested back; Ashah replied "dope af" (4:03am), taken as a yes.
 - 24 Dec, round 5 LIFTS (bosses-r5/thunderhead-*.png, hanging-*.png; boards thunderhead-lift.png, hanging-one-lift.png): reviewer idea 7.5 / finish 7.5 and idea 8.5 / finish 7, before the last fixes. Ashah has not seen the lifted versions yet.
+
+## 26 Dec 2026, 1:44 to 1:46am AEDT (Ashah, pins on the full sheet v0.7)
+- Knights picture: "GET SOME VIBES FROM THESE GUYS...plague doctor for smell makes sense...tihnk about some others too".
+- Tiny-sprites sheet: "this is a great esource of inspiration so our monsters have variety, range, that surrealist whimsy strangeness...but made for our game". Two other creature sheets: "remove photo".
+- HEARING, pinned on the new row (listener, hush, wail): "nah thesedont work...i like the two styles we have...fire skull and shadow...i wanna see a whoel family of each". So: those three are OFF, and Hearing only ever uses its two styles.
+- DRAWN, NOT JUDGED (sheet-r1/new-monsters-v0.2.png, monster-sheet-3x3-v0.8.png; code families.py, folk.py, odd.py). Reviewer finish / potential, taken BEFORE the fixes and not rescored: runner 6/8, whisper 6/8, wings 7/9, ribbon 5/7, wheel 6/8, bearer 7/9; cupper 5/8, juggler 6/8, stack 7/9, echo 4/7, palm 7/8, doorway 7/9; doctor 8/9, diver 7/8, carrier 7/9; bath 6/8, hats 6/8, plinth 7/9, chair 6/8.
+- Still unjudged from v0.1: Smell's breath, Taste's moth, queue and brim.
