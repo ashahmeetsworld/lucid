@@ -4,6 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:25 AEDT · runes v1.0, one fighter per team (DRAFT, a "consider")
+
+- He's considering bringing runes back for maybe one fighter in each team. Draft: Assassin, Warden and Hexer, with one rule: a rune is something that hasn't gone off yet, and E sets it off. It breaks before the x-ray shows.
+- Files: games/fatal-frenzy/design/runes-v1.0/ (three films and a review page that saves his marks). Not in the toy.
+
+---
+
 ## 25 Dec 2026, ~19:35 AEDT · toy 0.2.34 (toy link only): stay visible in danger, bots with a temper
 
 - Your fighter draws on top of the effects when broken or over the abyss. Easy and Normal bots are chasers, baiters or panickers, so a 1v1 has a shape.
