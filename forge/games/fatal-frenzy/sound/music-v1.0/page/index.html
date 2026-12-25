@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Frenzy soundtrack</title>
+<meta name="claude:search" content="Listening page for the Fatal Frenzy game soundtrack: a title menu track and one track for each of three arenas. Press play, drag a slider from calm to chaos and hit the frenzy button to hear the music change with the fight, then save a verdict and a note for each track. Dark pixel-art game look, like a music player or jukebox.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#07060c;--cream:#f2e8d5;--red:#e0162b;--dim:#a9a3b8;--line:#2c2740;--ice:#7cf7ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font:italic 800 34px/1 'Barlow Condensed',Impact,sans-serif;margin:0}
+button,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;background:none;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 16px}
+#stage{position:relative;overflow:hidden;background:#0c0830;height:min(56.25vw,58vh);min-height:300px}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;transform:scale(var(--k,1))}
+#stage img.on{opacity:1}
+#stage::after{content:"";position:absolute;inset:0;background:linear-gradient(#07060c99,transparent 26%,transparent 50%,#07060cf2);pointer-events:none}
+#stage.frz::before{content:"";position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 120px 30px #e0162bcc;opacity:calc(.55 + var(--b,0)*.45)}
+#over{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:18px}
+#over .wrap{display:flex;align-items:end;gap:18px}
+#play{flex:none;width:84px;height:84px;background:var(--red);color:#fff;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
+#play svg{width:34px;height:34px;display:block;margin:auto}
+#name{font-size:clamp(36px,6.5vw,68px);text-shadow:4px 4px 0 var(--red)}
+#say{margin:6px 0 0;max-width:56ch;text-shadow:0 1px 4px #000,0 0 14px #000}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:4px}
+#tabs button{padding:10px 6px;background:#161226;font:italic 800 21px/1.05 'Barlow Condensed',Impact,sans-serif;color:var(--dim)}
+#tabs button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+#desk{padding-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:10px 28px;align-items:end}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.marks button{color:var(--dim);font-weight:600;padding:4px;line-height:1.2}
+.marks button.on{color:var(--cream)}
+.marks button.next{color:var(--ice)}
+#heat{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab;touch-action:pan-y}
+#heat::-webkit-slider-runnable-track{height:14px;background:linear-gradient(90deg,#3029a0,#9a4bff 50%,var(--red))}
+#heat::-moz-range-track{height:14px;background:linear-gradient(90deg,#3029a0,#9a4bff 50%,var(--red))}
+#heat::-webkit-slider-thumb{appearance:none;width:22px;height:40px;margin-top:-13px;background:var(--cream);border:0;border-radius:0;transform:skewX(-10deg)}
+#heat::-moz-range-thumb{width:22px;height:40px;background:var(--cream);border:0;border-radius:0;transform:skewX(-10deg)}
+#frz{width:100%;min-height:76px;font:italic 800 30px/1 'Barlow Condensed',Impact,sans-serif;border:3px solid var(--red);color:var(--cream)}
+#frz[aria-pressed=true]{background:var(--red)}
+#row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;color:var(--dim)}
+#ride{border:2px solid var(--line);padding:0 18px;color:var(--cream);font-weight:600}
+#ride[aria-pressed=true]{border-color:var(--ice);color:var(--ice)}
+#lamps{display:flex;gap:6px}#lamps i{width:16px;height:16px;background:var(--line);transform:skewX(-10deg)}#lamps i.on{background:var(--ice)}
+#row label{display:flex;align-items:center;gap:8px;margin-left:auto}#vol{width:120px;height:44px;accent-color:var(--cream)}
+#talk{margin-top:34px;padding:26px 0 40px;background:#120e20}
+.votes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0;max-width:560px}
+.votes button{border:2px solid #473f66;font-weight:600;padding:8px 4px}
+.votes button[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+textarea{width:100%;max-width:760px;display:block;background:var(--ink);border:2px solid #473f66;padding:12px;min-height:84px;font-size:16px;margin-top:6px}
+#saved{color:var(--dim);min-height:24px;margin:8px 0 0}
+@media(max-width:700px){#desk{grid-template-columns:minmax(0,1fr)}#tabs button{font-size:17px}#play{width:66px;height:66px}#row label{margin-left:0}#over .wrap{gap:12px}#say{font-size:15px;line-height:1.35}}
+@media(prefers-reduced-motion:reduce){#stage img{transition:none;transform:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage"><div id="over"><div class="wrap">
+<button id="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path id="ico" d="M5 2l16 10L5 22z"/></svg></button>
+<div><h1 id="name">Title menu</h1><p id="say"></p></div></div></div></div>
+<div class="wrap">
+<div id="tabs"></div>
+<div id="desk">
+<div><div class="marks" id="marks"></div><input id="heat" type="range" min="0" max="100" value="0" aria-label="From calm to chaos"></div>
+<button id="frz" aria-pressed="false">Frenzy</button>
+<div id="row"><button id="ride" aria-pressed="false">Play the build for me</button><span id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="stat" role="status">Headphones are best.</span><label>Volume <input id="vol" type="range" min="0" max="100" value="80"></label></div>
+</div></div>
+<section id="talk"><div class="wrap"><h2 id="ask"></h2>
+<div class="votes" id="votes"></div>
+<label for="note">What would you change?</label><textarea id="note"></textarea>
+<p id="saved" role="status"></p></div></section>
+</main>
+<script src="music.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const ARENA = ['Whole', 'Cracked', 'Giving way'];
+const TR = {
+  menu: { tab: 'Title menu', name: 'Title menu', marks: ['Calm: Skyline', 'Between', 'Loud: Fault Line'], say: ['The tune on glass bells over the trailer chords, with a slow heartbeat.', 'The Skyline trailer beat, opened out, with the tune on top.', 'Same chords, rough bass, steel, and the tune sung out loud.'] },
+  breaks: { tab: 'It breaks', name: 'It breaks', marks: ARENA, say: ['Straight beat. The tune is struck on steel beams.', 'A beat drops out of every bar, and steel lands in the hole.', 'Half the kicks have gone. Steel and rough bass hold it up.'] },
+  sinks: { tab: 'It sinks', name: 'It sinks', marks: ARENA, say: ['An old lounge band heard through a wall, over the beat.', 'The band goes a little seasick. The bass wakes up.', 'The whole band slides downwards, then finds its feet, over and over.'] },
+  splits: { tab: 'It splits', name: 'It splits', marks: ARENA, say: ['Plucked strings and wooden taps, all in the middle of the street.', 'The tune is a call in one ear and an answer in the other.', 'The street drifts to the walls, one beat of air, then it slams back together.'] }
+};
+const VOTES = [['yes', 'That\u2019s it'], ['close', 'Close'], ['no', 'Not it']];
+const st = { t: 'menu', h: 0, s: 0, frz: false, on: false, ride: false, busy: 0 };
+let ctx, m, an, score, picks = {}, db = null, dbState = 'wait', rideAt = 0;
+
+$('tabs').innerHTML = Object.keys(TR).map(k => `<button data-t="${k}">${TR[k].tab}</button>`).join('');
+$('votes').innerHTML = VOTES.map(([k, n]) => `<button data-v="${k}" aria-pressed="false">${n}</button>`).join('');
+for (const k in TR) for (let i = 0; i < 3; i++) { const im = new Image(); im.alt = ''; im.id = `p-${k}-${i}`; if (k !== 'menu') im.loading = 'lazy'; im.src = `img/${k}-${i}.jpg`; $('stage').prepend(im); }
+const stage = FFMusic.stageOf;
+
+function draw() {
+  const T = TR[st.t], s = st.s = stage(st.h, st.s);
+  $('name').textContent = T.name; $('say').textContent = T.say[s];
+  document.querySelectorAll('#stage img').forEach(i => i.classList.toggle('on', i.id === `p-${st.t}-${s}`));
+  $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === st.t));
+  $('marks').innerHTML = T.marks.map((n, i) => `<button data-i="${i}" class="${i === s ? 'on' : ''}">${n}</button>`).join('');
+  $('heat').value = st.h * 100; $('heat').setAttribute('aria-valuetext', T.marks[s]);
+  $('frz').style.visibility = st.t === 'menu' ? 'hidden' : ''; $('frz').setAttribute('aria-pressed', st.frz);
+  $('stage').classList.toggle('frz', st.frz);
+  $('ride').setAttribute('aria-pressed', st.ride);
+  $('ico').setAttribute('d', st.on ? 'M5 3h5v18H5zM14 3h5v18h-5z' : 'M5 2l16 10L5 22z'); $('play').setAttribute('aria-label', st.on ? 'Stop' : 'Play');
+  $('ask').textContent = `${T.name}: is this the one?`;
+}
+function drawPick() {
+  const p = picks[st.t] || {};
+  $('votes').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === p.vote));
+  if (document.activeElement !== $('note')) $('note').value = p.note || '';
+}
+
+async function start() {
+  const t = st.t, mine = ++st.busy;
+  try {
+    if (!ctx) {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+      an = ctx.createAnalyser(); an.fftSize = 1024; an.connect(ctx.destination);
+    }
+    ctx.resume();
+    if (m) m.stop(.5); st.on = true; draw(); $('stat').textContent = 'Loading the track\u2026';
+    score = score || await (await fetch('score.json')).json();
+    let done = 0; const all = Object.keys(score[t].stems).length + 1;
+    m = m || FFMusic(ctx, an, score, async n => { const r = await fetch(`a/${n}.mp3`); if (!r.ok) throw Error(n); const b = await r.arrayBuffer(); tick(n); return b; });
+    tick = n => { if (n.startsWith(t) && mine === st.busy) $('stat').textContent = `Loading the track\u2026 ${Math.round(++done / all * 100)}%`; };
+    await m.load(t);
+    if (mine !== st.busy) return;
+    m.out.gain.value = vol(); m.play(t, { heat: st.h, frenzy: st.frz }); rideAt = 0;
+    for (const k in TR) if (k !== t) m.free(k);
+    $('stat').textContent = '';
+  } catch (e) { if (mine === st.busy) { st.on = false; draw(); $('stat').textContent = 'The track didn\u2019t load. Press play to try again.'; } }
+}
+let tick = () => {};
+const vol = () => (($('vol').value / 100) ** 2) * 1.25;
+function halt() { st.busy++; st.on = false; st.ride = false; if (m) m.stop(.4); $('stat').textContent = ''; draw(); }
+function setHeat(h, byHand) { if (byHand) st.ride = false; st.h = h; if (m && m.now) m.heat(h); if (byHand || stage(h, st.s) !== st.s) draw(); else $('heat').value = h * 100; }
+function setFrz(v, byHand) { if (byHand) st.ride = false; st.frz = v; if (m && m.now) m.frenzy(v); draw(); }
+
+$('play').onclick = () => st.on ? halt() : start();
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.t === st.t) return; flush(); st.t = b.dataset.t; st.h = 0; st.s = 0; st.frz = false; $('note').blur(); draw(); drawPick(); if (st.on) start(); };
+$('marks').onclick = e => { const b = e.target.closest('button'); if (b) setHeat(+b.dataset.i / 2, true); };
+$('heat').oninput = e => setHeat(e.target.value / 100, true);
+$('frz').onclick = () => setFrz(!st.frz, true);
+$('vol').oninput = () => { if (m) m.out.gain.setTargetAtTime(vol(), ctx.currentTime, .02); };
+$('ride').onclick = () => { if (st.ride) { st.ride = false; draw(); return; } st.ride = true; st.h = 0; st.s = 0; st.frz = false; draw(); start(); };
+
+// eight bars whole, eight cracked, eight giving way, eight in frenzy, then round again
+function rideStep(n) {
+  const bar = n.beat / 4, menu = st.t === 'menu', len = menu ? 24 : 32, b = bar % len;
+  const h = b < 6 ? b / 6 * .3 : b < 14.5 ? .34 + (b - 6) / 8.5 * .3 : b < 22.5 ? .67 + (b - 14.5) / 8 * .33 : 1;
+  const end = b > len - 1.2, f = !menu && b > 22.6 && !end;
+  if (f !== st.frz) setFrz(f);
+  const v = end ? 0 : b < 7.2 ? Math.min(h, .3) : b < 15 ? Math.min(Math.max(h, .34), .65) : Math.max(h, .67);
+  if (Math.abs(v - st.h) > .004) setHeat(v);
+}
+const wave = new Uint8Array(1024), still = matchMedia('(prefers-reduced-motion:reduce)').matches; let lastRide = 0, pulse = 0;
+(function loop(t) {
+  requestAnimationFrame(loop);
+  const n = m && m.now; const L = $('lamps').children;
+  if (!n) { for (const i of L) i.className = ''; pulse *= .9; }
+  else {
+    if (n.beat >= 0) for (let i = 0; i < 4; i++) L[i].className = i === Math.floor(n.beat) % 4 ? 'on' : '';
+    if (st.ride && t - lastRide > 90) { lastRide = t; rideStep(n); }
+    $('stat').textContent = n.waiting ? 'Lands on the next bar\u2026' : '';
+    $('marks').children[st.s].classList.toggle('next', n.waiting);
+    an.getByteTimeDomainData(wave); let s = 0; for (const v of wave) s += (v - 128) ** 2; pulse = Math.max(pulse * .88, Math.min(1, Math.sqrt(s / 1024) / 50));
+  }
+  if (!still) { $('stage').style.setProperty('--k', (1 + pulse * .018).toFixed(4)); $('stage').style.setProperty('--b', pulse.toFixed(2)); }
+})(0);
+
+// verdicts: one document per track, so nothing overwrites anything else
+const LS = 'ff.soundtrack.v1'; const dirty = new Set(); let timer = 0, writing = false;
+const local = () => { try { localStorage.setItem(LS, JSON.stringify(picks)); } catch {} };
+try { picks = JSON.parse(localStorage.getItem(LS)) || {}; } catch {}
+function edit(o) { picks[st.t] = { ...(picks[st.t] || {}), ...o, at: new Date().toISOString() }; dirty.add(st.t); local(); drawPick(); $('saved').textContent = 'Saving\u2026'; clearTimeout(timer); timer = setTimeout(flush, 500); }
+async function flush() {
+  clearTimeout(timer); if (!dirty.size || writing) return;
+  if (!db) { if (dbState === 'none') $('saved').textContent = 'Kept in this browser only. Open the page signed in to save it for Claude.'; return; }
+  writing = true;
+  for (const k of [...dirty]) { dirty.delete(k); try { await db.doc('picks/' + k).set(picks[k]); $('saved').textContent = 'Saved. Claude can read this.'; } catch { dirty.add(k); $('saved').textContent = 'Not saved yet. Trying again\u2026'; clearTimeout(timer); timer = setTimeout(flush, 4000); break; } }
+  writing = false; if (dirty.size && !timer) flush();
+}
+$('votes').onclick = e => { const b = e.target.closest('button'); if (b) edit({ vote: (picks[st.t] || {}).vote === b.dataset.v ? null : b.dataset.v }); };
+$('note').oninput = e => edit({ note: e.target.value });
+$('note').onblur = () => flush();
+draw(); drawPick();
+(async () => {
+  try { db = window.claude ? await claude.use('db') : null; } catch {}
+  dbState = db ? 'ok' : 'none';
+  if (!db) return flush();
+  try { const q = await db.collection('picks').get(); q.docs.forEach(d => { const v = d.data(); if (TR[d.id] && !dirty.has(d.id) && (v.at || '') >= ((picks[d.id] || {}).at || '')) picks[d.id] = { ...v }; }); local(); drawPick(); } catch {}
+  flush();
+})();
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({ t: st.t, h: st.h }));
+hot?.ready?.(d => { if (d && TR[d.t]) { st.t = d.t; st.h = +d.h || 0; draw(); drawPick(); } });
+}
+</script>
+</body>
+</html>

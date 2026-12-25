@@ -175,3 +175,10 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Write the frame map from the game's own log, then put the attack of each recording on the contact frame, not the start of the file. Measure it in the finished video.
 - Look inside each recording for a second hit. A repeat 0.2 seconds later played as a stray slap before the landing.
 - Test each layer alone. Whooshes made with a mouth were heard as speech, and two "punches" as knocking on a door.
+
+## 26 Dec 2026 · Fatal Frenzy · Music that follows the fight (draft, not heard by the owner yet)
+- **Start from the music the owner already loves.** Rebuild new tracks from its own voices, chords and pump, then change one idea per place. Measure each new stage beside the original, band by band.
+- **Draw loops on a circle.** Let tails, echoes and reverb wrap from the end to the start, so there is no seam to hide. Give each mp3 a tenth of a second of its own loop on both sides, and loop between those points.
+- **Swap beats exactly on the bar line; fade long notes across it.** Keep the pump going when beats drop out, so holes sound meant.
+- **Test the player by changing your mind.** Many changes inside one bar must end in the same sound as one clean change. Also stop it while something is queued.
+- **When a layer is swung, everything sharing its tune must swing.** Ninety milliseconds apart reads as a mistake.
