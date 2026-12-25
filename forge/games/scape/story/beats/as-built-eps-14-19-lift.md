@@ -38,3 +38,5 @@ Left: the path below the gate at dusk still has stepped edges (wild ground); the
 - **The canal holds.** You cross by the footbridge; the water blocks from either bank. Anyone already standing in it (an old save) can walk out.
 - **The Hanging Field** (from ep 17 on): lines between the crooks with coloured candles drying on them, and mist lying in it from about 5 to 10:30 in the morning.
 - Three trees added (4606,196), (4648,222), (4322,226), solid at the trunk. The wall's evening shadow fades out softly, the arches are bigger, the candles leave short broken streaks in the water.
+
+**25 Dec 2026, 8:05pm AEDT, v0.99.44:** the leftovers above are cleared: path edges below the gate (replaced by the road, v0.99.40), the house at the foot of the square is now a cutaway, street lanterns hang above heads on Main Street and the gate plaza, ep 17's dome is drawn from the game's own angle (demo/v1-lake/dome.py). Still open: the noisy stair and terraces through the gap.

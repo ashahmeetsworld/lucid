@@ -169,3 +169,6 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 ## 25 Dec 2026, 7:56pm AEDT · Act 2 havens · first drafts of the city, the Heart and the Throat (NOT in the live game)
 - Page (keys 3, 4, 5): https://claude.ai/artifact/3oYgRxabq8hcBKGdpd6ZKB. Source: forge games/scape/havens-act2/. Pictures: build/act2-havens/shots-city, shots-heart, shots-throat.
 - Waiting on Ashah's notes and the Act 2 plot. Scores in forge/status/scape.md. Weakest: long-table hall, corner shop, gorge depth.
+
+## 25 Dec 2026, 8:05pm AEDT · v0.99.44 LIVE · Kindlewick's leftovers
+- Cutaway house at the foot of the square, street lanterns above heads, ep 17's dome from our angle. Patches live in demo/v1-lake/weld.py + dome.py. Jumps 66, no errors; looked at in eps 14, 17 and 18. Not re-scored.
