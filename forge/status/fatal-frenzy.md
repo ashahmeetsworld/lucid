@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~06:49 AEDT · Last three air slots built, held (draft 0.2.74, not shipped)
+- Correction to the 0.2.73 entry: on the ground no move is shared any more, but in the air only four of seven slots are each fighter's own. Air up Space, air up E and air down E are still the shared set in 0.2.73.
+- Those three are built for all eight (0 of 56 air slots shared; balance within 6 points), but held: the effects-lock check read 18/19 (four-way heat 0.44 on its four fights, floor 0.45; 24 fights read 0.481 against 0.489). Waits for a call: widen the check, or keep them shared. Draft in qa/strings-audit-0.2.73/.
+- Final build stays 0.2.73. Last wide playtest on it: 0 page errors.
+
 ## 26 Dec 2026 ~06:38 AEDT · Toy 0.2.73: no two fighters share a move
 - Audit of every string for all eight fighters (rhythm, reach, where the rival goes, how it ends, who moves first): seven of eight shared one set of air attacks, and six shared one up E launcher. Now each has their own, from their hands in the approved move sets. 77 shared slots to 0; closest pair 0.05 to 1.27. No new effects.
 - Balance (560 Hard fights): every fighter within 7 points. A first try lifted Warden 19 points, so his E and forward E went back.

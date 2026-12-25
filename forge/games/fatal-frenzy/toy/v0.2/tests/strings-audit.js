@@ -21,7 +21,7 @@ const r=await p.evaluate(()=>{const K=['rush','grap','ass','anch','boun','ward',
   'E':[[0,H,0]],'fwd E':[[0,H,R]],'up E':[[0,H|J,0]],'down E':[[0,H,D]],
   'Q':[[0,Q,0]],'fwd Q':[[0,Q,R]],'up Q':[[0,Q|J,0]],'down Q':[[0,Q,D]],
   'air Space x5':[[0,J,0],...mash(L,0,8).map(([t,b2,h])=>[t+12,b2,h])],
-  'air E':[[0,J,0],[12,H,0]],'air fwd Space':[[0,J,0],[12,L,R]],'air down Space':[[0,J,0],[12,L,D]],
+  'air E':[[0,J,0],[12,H,0]],'air fwd Space':[[0,J,0],[12,L,R]],'air down Space':[[0,J,0],[12,L,D]],'air up Space':[[0,J,0],[12,L|J,0]],'air up E':[[0,J,0],[12,H|J,0]],'air down E':[[0,J,0],[12,H,D]],
  };
  const out={};let CAP=[];const ofx=FF.fx.events;FF.fx.events=function(E){for(const e of E)CAP.push(e);return ofx.call(this,E);};
  for(const k of K){out[k]={};for(const [nm,seq] of Object.entries(ST)){
@@ -32,7 +32,7 @@ const r=await p.evaluate(()=>{const K=['rush','grap','ass','anch','boun','ward',
   for(let i=0;i<maxRun;i++){let pr=0,hd=0;for(const [tt,bb,hh] of seq){if(tt===i)pr|=bb;if(i>=tt&&i<tt+3)hd|=hh;}
    // keep holding the direction through the whole string, like a player
    const lastT=seq[seq.length-1][0];if(i<=lastT+2)for(const [tt,bb,hh] of seq)hd|=hh;
-   const air=nm.startsWith('air');if(air&&last<0&&i>=8){t.y=f.y;t.vy=0;t.ground=f.ground;t.x=f.x+70*f.face;} // air strings: the rival hangs beside you until the first hit, so the string's shape is measured, not the approach
+   const air=nm.startsWith('air');if(air&&last<0&&i>=8){const dn=nm.includes('down'),upp=nm.includes('up');t.y=f.y+(dn?60:upp?-90:0);t.vy=0;t.ground=false;t.x=f.x+(dn||upp?20:70)*f.face;} // air strings: the rival hangs beside you until the first hit, so the string's shape is measured, not the approach
    FF.run(1,[pr|hd,0]);
    for(const e of CAP){if(e.t==='hit'&&e.s===0){hits.push({i,mv:e.mv,dm:e.dm,launch:!!e.launch});last=i;}}CAP=[];
    if(f.mv&&mv[mv.length-1]!==f.mv)mv.push(f.mv);

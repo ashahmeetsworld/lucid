@@ -1,96 +1,43 @@
-SAME MOVE NAME on two fighters: 77
-  rush grap air Space x5 nair
-  rush anch air Space x5 nair
-  rush boun air Space x5 nair
-  rush ward air Space x5 nair
-  rush hex air Space x5 nair
-  rush echo air Space x5 nair
-  rush grap air E aheavy
-  rush ass air E aheavy
-  rush anch air E aheavy
-  rush boun air E aheavy
-  rush ward air E aheavy
-  rush hex air E aheavy
-  rush echo air E aheavy
-  rush grap air fwd Space fair
-  rush ass air fwd Space fair
-  rush anch air fwd Space fair
-  rush boun air fwd Space fair
-  rush ward air fwd Space fair
-  rush hex air fwd Space fair
-  rush echo air fwd Space fair
-  grap anch air Space x5 nair
-  grap boun air Space x5 nair
-  grap ward air Space x5 nair
-  grap hex air Space x5 nair
-  grap echo air Space x5 nair
-  grap ass air E aheavy
-  grap anch air E aheavy
-  grap boun air E aheavy
-  grap ward air E aheavy
-  grap hex air E aheavy
-  grap echo air E aheavy
-  grap ass air fwd Space fair
-  grap anch air fwd Space fair
-  grap boun air fwd Space fair
-  grap ward air fwd Space fair
-  grap hex air fwd Space fair
-  grap echo air fwd Space fair
-  ass anch air E aheavy
-  ass boun air E aheavy
-  ass ward air E aheavy
-  ass hex air E aheavy
-  ass echo air E aheavy
-  ass anch air fwd Space fair
-  ass boun air fwd Space fair
-  ass ward air fwd Space fair
-  ass hex air fwd Space fair
-  ass echo air fwd Space fair
-  anch boun air Space x5 nair
-  anch ward air Space x5 nair
-  anch hex air Space x5 nair
-  anch echo air Space x5 nair
-  anch boun air E aheavy
-  anch ward air E aheavy
-  anch hex air E aheavy
-  anch echo air E aheavy
-  anch boun air fwd Space fair
-  anch ward air fwd Space fair
-  anch hex air fwd Space fair
-  anch echo air fwd Space fair
-  boun ward air Space x5 nair
+SAME MOVE on two fighters: 756 pairs; by input slot (fighters sharing it):
+  air Space x5         7 fighters share nair x7
+  air E                8 fighters share aheavy x8
+  air fwd Space        8 fighters share fair x8
+  air down Space       8 fighters share dair x8
+  air up Space         8 fighters share uair x8
+  air up E             8 fighters share aup x8
+  air down E           8 fighters share spike x8
 
 CLOSEST, same input, two fighters
-   0.05 up E                 boun:b_hup  ~  hex:h_hup
-   0.15 up E                 ass:a_hup  ~  ward:usmash
-   0.25 up E                 ass:a_hup  ~  echo:e_hup
-   0.25 up E                 hex:h_hup  ~  echo:e_hup
-   0.30 up E                 boun:b_hup  ~  echo:e_hup
-   0.40 up E                 ward:usmash  ~  echo:e_hup
-   0.50 up E                 ass:a_hup  ~  hex:h_hup
-   0.55 up E                 ass:a_hup  ~  boun:b_hup
-   0.58 fwd Q                anch:n_reel  ~  hex:h_hook
-   0.65 up E                 ward:usmash  ~  hex:h_hup
-   0.70 up E                 boun:b_hup  ~  ward:usmash
-   0.70 fwd E                grap:g_hcharge  ~  ass:a_hdrive
-   0.81 fwd E                ass:a_hdrive  ~  ward:w_hram
-   0.90 up E                 grap:g_hup  ~  boun:b_hup
-   0.90 up E                 grap:g_hup  ~  hex:h_hup
-   1.00 E                    grap:g_hhay  ~  hex:h_pop
-   1.01 fwd E                grap:g_hcharge  ~  ward:w_hram
-   1.08 E                    grap:g_hhay  ~  ward:w_bashE
-   1.12 E                    ward:w_bashE  ~  hex:h_pop
-   1.15 up E                 grap:g_hup  ~  echo:e_hup
-   1.27 Space E              anch:n_hook  ~  hex:h_bolt
-   1.40 up E                 grap:g_hup  ~  ass:a_hup
-   1.52 fwd E                hex:h_hstaff  ~  echo:e_hthrust
-   1.54 up Space x6          anch:n_cupn>n_hook  ~  hex:h_cupn>h_bolt
-   1.55 up E                 grap:g_hup  ~  ward:usmash
-   1.55 E                    ass:a_hcleave  ~  ward:w_bashE
-   1.58 down E               ass:a_hsplit  ~  ward:w_hfrost
-   1.62 up Q                 grap:g_leap  ~  anch:n_swing
-   1.63 E                    grap:g_hhay  ~  ass:a_hcleave
-   1.64 fwd Space x6         boun:b_cstep>b_c2>b_cstep>b_c2  ~  ward:w_cshield>w_c2>w_cshield>w_c2
+   0.00 air E                rush:aheavy  ~  ass:aheavy
+   0.00 air E                rush:aheavy  ~  ward:aheavy
+   0.00 air E                rush:aheavy  ~  echo:aheavy
+   0.00 air up E             rush:aup  ~  ass:aup
+   0.00 air up E             rush:aup  ~  ward:aup
+   0.00 air up E             rush:aup  ~  echo:aup
+   0.00 air down E           rush:spike  ~  ass:spike
+   0.00 air down E           rush:spike  ~  ward:spike
+   0.00 air down E           rush:spike  ~  echo:spike
+   0.00 air Space x5         grap:nair  ~  anch:nair
+   0.00 air fwd Space        grap:fair  ~  anch:fair
+   0.00 air down Space       grap:dair  ~  anch:dair
+   0.00 air up Space         grap:uair  ~  anch:uair
+   0.00 air up E             grap:aup  ~  anch:aup
+   0.00 air down E           grap:spike  ~  anch:spike
+   0.00 air E                ass:aheavy  ~  ward:aheavy
+   0.00 air E                ass:aheavy  ~  echo:aheavy
+   0.00 air fwd Space        ass:fair  ~  echo:fair
+   0.00 air down Space       ass:dair  ~  ward:dair
+   0.00 air down Space       ass:dair  ~  echo:dair
+   0.00 air up Space         ass:uair  ~  ward:uair
+   0.00 air up Space         ass:uair  ~  echo:uair
+   0.00 air up E             ass:aup  ~  ward:aup
+   0.00 air up E             ass:aup  ~  echo:aup
+   0.00 air down E           ass:spike  ~  ward:spike
+   0.00 air down E           ass:spike  ~  echo:spike
+   0.00 air Space x5         ward:nair  ~  echo:nair
+   0.00 air E                ward:aheavy  ~  echo:aheavy
+   0.00 air down Space       ward:dair  ~  echo:dair
+   0.00 air up Space         ward:uair  ~  echo:uair
 
 CLOSEST inside one fighter (different end move)
    1.07 boun  down E (b_hsweep)  ~  Q (b_whip)
@@ -100,16 +47,16 @@ CLOSEST inside one fighter (different end move)
    1.82 hex   Space E (h_bolt)  ~  Q (h_c1)
    1.82 hex   Space Space E (h_bolt)  ~  Q (h_c1)
    1.82 hex   Space Q (h_bolt)  ~  Q (h_c1)
+   1.91 grap  air down Space (dair)  ~  air down E (spike)
+   1.91 anch  air down Space (dair)  ~  air down E (spike)
    2.04 grap  down E (g_hquake)  ~  down Q (g_slam)
    2.15 anch  E (n_sweep)  ~  fwd Q (n_reel)
    2.16 anch  Q (n_anchor)  ~  fwd Q (n_reel)
+   2.27 hex   air down Space (dair)  ~  air down E (spike)
+   2.29 ass   air down Space (dair)  ~  air down E (spike)
+   2.29 boun  air down Space (dair)  ~  air down E (spike)
+   2.29 ward  air down Space (dair)  ~  air down E (spike)
+   2.29 echo  air down Space (dair)  ~  air down E (spike)
    2.31 anch  E (n_sweep)  ~  Q (n_anchor)
    2.32 ward  up Space x6 (w_cupn>w_c1n)  ~  E (w_bashE)
    2.33 ass   E (a_hcleave)  ~  down E (a_hsplit)
-   2.62 anch  Space E (n_hook)  ~  E (n_sweep)
-   2.63 anch  fwd E (n_hspear)  ~  fwd Q (n_reel)
-   2.65 rush  fwd Q (r_rush)  ~  down Q (r_slide)
-   2.66 anch  Space E (n_hook)  ~  Q (n_anchor)
-   2.66 boun  fwd E (b_hthrust)  ~  Q (b_whip)
-   2.67 boun  E (b_out)  ~  down E (b_hsweep)
-   2.68 ward  up Space x6 (w_cupn>w_c1n)  ~  fwd Q (w_bash)
