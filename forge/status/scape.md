@@ -777,3 +777,10 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Fix: `demo/v0.83-src/ks7.js` (talkClose does nothing while a conversation runs; a lost box reopens; stuck inside a solid = moved to open ground when an arrow is held).
 - Checked: day 2 north gate with real keys on v0.99.2 (hidden) and v0.99.3 (shown); 65 jump starts; four saves; day 1 from New Game. NOT checked: every real scene by hand.
 - STILL PARKED: ks5.js (day 1 supper).
+
+## 25 Dec 2026, 2:09pm AEDT · v0.99.5 LIVE: night stays after the dam fight, the lamp comes home (v0.99.4, the lag fix, live 1:56pm)
+- Ashah: "suddenly it's not night time anymore it's day…that's a real miss"; then on the lamp, "it makes sense to hook it up and go to bed and grab it again before u go that's fine".
+- Fix: `demo/v0.83-src/ks8.js` + `weld8.py`. The walk home and the yard no longer turn the clock back; the lamp shows in his hand the whole way; one Enter hangs it (or the door does); a save made on the walk home picks the walk up again.
+- Checked: dam fight to taking the lamp in the morning, on the same module before two small save fixes; those fixes (reload mid-walk, reload after hanging, straight to the door) checked on their own; 65 jump starts; four saves. NOT checked: leaving by the north gate after taking the lamp, on this build.
+- OPEN for Ashah: 19 Dec lock had the lamp not hung once Grandma's gone, so D8 is the let-go moment; hanging it this night softens that.
+- STILL PARKED: ks5.js (day 1 supper).
