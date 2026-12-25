@@ -578,6 +578,13 @@
           "size": 38936699,
           "sha256": "c9b5ad15d467a3991d93a027113d8fe675e33021ecac71286dc3e46398410113",
           "notes": "Act 1 demo v0.97"
+        },
+        {
+          "version": "0.98",
+          "path": "forge/platform/builds/scape/0.98/index.html",
+          "size": 38939462,
+          "sha256": "2cc7047ed10c726278b9e533b8f1d3efe0b9bc3963661578e2c45c6ff9182a70",
+          "notes": "Act 1 demo v0.98: sit at supper from anywhere along the table; a pebble and leaping fish at the quay's edge"
         }
       ],
       "release": "upcoming",
