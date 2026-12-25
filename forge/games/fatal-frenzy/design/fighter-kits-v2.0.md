@@ -26,5 +26,12 @@ Sources: the fighter lines (his words, project.json brief.cast_group), the locke
 ## Switches for the balance runs (in the toy: TUNE)
 flip (Hexer's reversed controls) · flipAir (off: reversed only on the ground, so a curse alone can't drop you in the abyss) · heavyLimb · ghost (Echo's copy strength) · footing (Holders' planted knockback).
 
+## Added in 0.2.16 (all switches in FF.tune)
+cmbGap 20 (hits within 20 frames are one string, so decay and the breakout always fire) · brokeLock 1 (heavies and specials pin a broken fighter for 40 frames; lights don't, except Echo's; 2 = everything pins, 0 = nothing pins) · brokeOut 8 (a broken fighter breaks out after 8 hits) · bufBlock (hold Shift while being hit and you block the instant you're free) · pullUnbl (Anchor's chain and spear pull through a guard; the plain string doesn't) · holdGrab 0.85 (Holder bots grab a blocking rival) · read 4, calm, see, whiff, anticE (Hard bot habits: notice nonstop swinging and block-then-punish, no slow heavies under pressure, punish whiffs). Grappler wt 0.66, walk 6.4.
+
+## DRAFTS in 0.2.17 (FF.rules; 0 switches each off) · his call
+- **ghosts**: out of lives, your glow runs along the cracks under the stage (left/right). Any attack cracks it open: a 0.7 s warning glow, then an eruption that throws whoever stands on it up. Up is a wall, so it can't knock anyone out alone; it breaks bars and sets up the living. Every 5 s.
+- **blue**: the eruption hits the clear leader (most lives, alone) 1.6x harder. The abyss hunts whoever's winning: a comeback without an item box.
+
 ## Not yet
 Own animation frames for the seven (they share 10 frames each: idle, run, jump, wind, slash, blink, hurt, block); his 18 Dec animation note waits for its own pass.

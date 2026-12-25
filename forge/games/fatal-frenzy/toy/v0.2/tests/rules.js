@@ -15,5 +15,15 @@ r=await ev(()=>{FF.start({players:1,bots:1,level:'idle',p1:'ass',seed:3});const 
 ok('getting hit fills your frenzy more than hitting',r.t>r.a&&r.t>0,r);
 r=await ev(()=>{FF.start({players:1,bots:1,level:'idle',p1:'ass',seed:3});return FF.state.clock;});
 ok('the clock leaves room for a 3-5 min round',r===300*60,r);
+// 0.2.16 DRAFTS: knocked-out players steer the abyss (FF.rules.ghosts), the eruption hits the clear leader harder (FF.rules.blue)
+const ghostRun=(G,blue)=>ev(([G,blue])=>{FF.rules.ghosts=G;FF.rules.blue=blue;FF.start({players:1,bots:2,level:'idle',p1:'ass',seed:3});const S=FF.state,me=S.F[0],t=S.F[1],u=S.F[2];FF.run(30);u.lives=1;me.lives=1;me.x=0;me.y=900;FF.run(2);
+  t.x=300;t.y=0;t.hp=100;u.x=-500;FF.run(1);const B=FF.B;let k=0,i=0;while(i<400){k=0;if(me.gx!=null){k=t.x>me.gx+8?B.R:t.x<me.gx-8?B.L:0;if(i%30<2&&Math.abs(t.x-me.gx)<20)k|=B.LIGHT;}FF.run(1,[k]);i++;if(t.hp<100)break;}
+  const r={out:me.out,gx:me.gx,hp:t.hp,vy:t.vy,frames:i};FF.rules.ghosts=1;FF.rules.blue=1;return r;},[G,blue]);
+r=await ghostRun(1,0);
+ok('out of lives, you can still crack the abyss open under someone (draft)',r.out&&r.hp<100,r);
+const h1=r.hp;r=await ghostRun(1,1);
+ok('the eruption hits the clear leader harder (blue draft)',r.hp<h1,{lead:r.hp,plain:h1});
+r=await ghostRun(0,0);
+ok('ghosts off: the knocked-out only watch',r.out&&r.hp===100&&r.gx==null,r);
 ok('no page errors',errs.length===0,errs);
 console.log(pass+'/'+n+' passed');await b.close();})();

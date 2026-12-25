@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.16';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.17';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -52,6 +52,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   dspecA:{cls:'special',sp:1,su:12,ac:0,re:20,dmg:6,kb:6,stun:16,hs:5,reach:0,top:0,h:0,kx:0.4,ky:0.95,proj:1},
   dspecB:{cls:'special',sp:1,su:4,ac:18,re:16,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,counter:1},
   counter:{cls:'special',dmg:10,kb:10,stun:22,hs:8,reach:0,top:0,h:0,kx:0.9,ky:0.6},
+  erupt:{cls:'special',dmg:8,kb:11,stun:22,hs:6,reach:0,top:0,h:0,kx:0.25,ky:1.15},
   wave:{cls:'special',sp:1,dmg:6,kb:6,stun:16,hs:5,reach:0,top:0,h:0,kx:0.4,ky:0.95},
   // ---- v0.2.0 the nine: Q specials (sp), combo enders (Space Space E). Flags: multi = re-hit every n frames, shot = projectile, slide = ground slide,
   // blink/smoke/zone/echo/ride = handled in atk(), pull = knock toward the attacker, unbl = goes through block, curse/cage = status on hit
@@ -232,7 +233,7 @@ const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
 const TUNE={pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
-const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0}; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
+const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
@@ -284,12 +285,32 @@ function newMatch(o){
   return S;
 }
 
+/* ---------- DRAFT v0.2.16: the knocked-out steer the abyss (RULES.ghosts) ----------
+   Out of lives, you don't just watch: your glow runs along the cracks under the stage (left/right).
+   Press any attack to crack it open: a warning glow, then an eruption that throws whoever stands on it upward.
+   Up is a wall, so it can't knock anyone out on its own, but it breaks bars and sets up the living.
+   RULES.blue: the eruption hits the clear leader (most lives, alone) 1.6x harder: the abyss hunts whoever's winning. */
+const GHOST_CD=300,GHOST_FIRST=120,ERUPT_WARN=42,ERUPT_LIVE=16;
+function leaderOf(S){const al=S.F.filter(g=>!g.out);if(al.length<2)return null;const mx=Math.max(...al.map(g=>g.lives));const l=al.filter(g=>g.lives===mx);return l.length===1&&al.some(g=>g.lives<mx)?l[0]:null;}
+function ghostStep(S,f,inp){
+  if(f.gx==null){f.gx=0;f.gcd=GHOST_FIRST;f.gprev=inp;ev(S,'ghost',{s:f.slot});}
+  const d=((inp&B.R)?1:0)-((inp&B.L)?1:0);f.gx=clamp(f.gx+d*9,MAIN.x0+30,MAIN.x1-30);
+  if(f.gcd>0)f.gcd--;
+  const pr=inp&~f.gprev;f.gprev=inp;
+  if(f.gcd===0&&(pr&(B.LIGHT|B.HEAVY|B.SPECIAL|B.FRENZY))){f.gcd=GHOST_CD;S.Z.push({k:'erupt',o:f.slot,x:f.gx,y:0,arm:ERUPT_WARN,life:ERUPT_WARN+ERUPT_LIVE,hm:0});ev(S,'erupt',{s:f.slot,x:f.gx});}
+}
+function ghostBot(S,f){ /* a knocked-out bot: drift under the leader (or the nearest living fighter to the middle), lead the target a little, crack it open */
+  const al=S.F.filter(g=>!g.out&&!g.respawn&&g.ground);if(!al.length||f.gx==null)return f.gx==null?B.LIGHT:0;
+  let t=(RULES.blue&&leaderOf(S))||al.reduce((a,b)=>Math.abs(a.x)<Math.abs(b.x)?a:b);if(t.out||t.respawn||!t.ground)t=al[0];
+  const tx=t.x+t.vx*ERUPT_WARN*0.5,dx=tx-f.gx;let k=Math.abs(dx)>10?(dx>0?B.R:B.L):0;
+  if(f.gcd===0&&Math.abs(dx)<40&&(S.tick+f.slot*7)%4===0)k|=B.LIGHT;return k;}
 /* ---------- the step ---------- */
 function step(S,ins){
   S.tick++;
   for(const f of S.F){
     if(f.st==='atk')f.lastAtkE=S.tick;
-    let inp=f.out?0:(f.isBot?botThink(S,f):(ins[f.slot]|0));
+    if(f.out){if(RULES.ghosts&&!S.ending&&!S.over)ghostStep(S,f,f.isBot?ghostBot(S,f):(ins[f.slot]|0));f.inp=0;f.prev=0;continue;}
+    let inp=f.isBot?botThink(S,f):(ins[f.slot]|0);
     if(f.curse>0&&TUNE.flip&&(f.ground||TUNE.flipAir))inp=(inp&~(B.L|B.R))|((inp&B.L)?B.R:0)|((inp&B.R)?B.L:0); // the Hexer's curse: left is right for a few seconds
     const pr=inp&~f.prev; f.prev=inp; f.inp=inp;
     if(pr){f.q|=pr;f.qT=6;} else if(f.qT>0&&--f.qT===0) f.q=0;
@@ -508,6 +529,7 @@ function world9(S){
       else if(z.k==='flame'){if(Math.abs(dx)<z.r&&Math.abs(dy)<60)zoneHit(S,z,t,'k_flame',Math.sign(dx)||1);}
       else if(z.k==='wall'&&o.fz>0){if(z.cd>0)continue;const d=DIM[t.kind];if(Math.abs(dx)<z.w/2+d.w/2+4&&t.y>z.y-z.h&&t.y-d.h<z.y){applyHit(S,o,t,'w_touch',Math.sign(dx)||1,z.x,true);z.cd=30;}}
       else if(z.k==='mine'){if(z.arm>0||z.life<=0)continue;if(Math.abs(t.x-z.x)<44&&t.y>z.y-100&&t.y-DIM[t.kind].h<z.y+10){applyHit(S,o,t,'h_det',Math.sign(t.x-z.x)||1,z.x,true);z.life=0;ev(S,'boom',{s:z.o,x:z.x,y:z.y,k:'hex'});}}
+      else if(z.k==='erupt'){if(z.arm>0||(z.hm&(1<<t.slot)))continue;if(Math.abs(t.x-z.x)<58&&t.y>-460&&t.y-DIM[t.kind].h<10){z.hm|=1<<t.slot;const L=RULES.blue&&leaderOf(S)===t;S._lead=L;applyHit(S,o,t,'erupt',Math.sign(t.x-z.x)||1,z.x,true);S._lead=false;ev(S,'boom',{s:z.o,x:t.x,y:t.y-40,k:'erupt'});}}
       else if(z.k==='bolt'){if(z.d>0)continue;if(t.ground&&Math.abs(t.x-z.x)<60)zoneHit(S,z,t,'r_rail',Math.sign(dx)||1);}}
     if(z.arm>0)z.arm--;
     if(z.k==='turret'&&--z.cd<=0&&o&&!o.out){z.cd=40;S.P.push({o:z.o,x:z.x+z.face*30,y:z.y-38,vx:z.face*12,vy:0,life:60,w:22,h:12,mv:'k_tshot'});ev(S,'shot',{s:z.o,x:z.x,y:z.y-38,d:z.face,mv:'k_tshot'});}
@@ -644,7 +666,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   if(a.kind==='ass'&&a.fz>0&&t.face===dir&&!m.pull){dmg*=1.5;kb*=1.2;ev(S,'crit',{s:a.slot,x:hx,y:hy});}
   if(a.kind==='hex'&&m.cls==='heavy'&&t.curse>0)dmg*=1.25; // her heavies hit cursed fighters harder
   if(m.tip&&!proj){const rr=Math.abs(t.x-a.x)-DIM[a.kind].w/2;if(rr>m.reach*0.55){dmg*=1.4;kb*=1.3;ev(S,'tip',{s:a.slot,x:hx,y:t.y-DIM[t.kind].h*0.6,d:dir});}} // Bouncer's sweet spot
-  if(S._ghost)dmg*=TUNE.ghost;
+  if(S._ghost)dmg*=TUNE.ghost;if(S._lead){dmg*=1.6;kb*=1.2;}
   // Holders own the space: planted, they stuff anyone running into their reach (+30% and longer stun)
   let stuff=false;if(TUNE.stuff&&!proj&&FT[a.kind]&&FT[a.kind].b==='HOLDERS'&&a.ground&&Math.sign(t.vx)===Math.sign(a.x-t.x)&&Math.abs(t.vx)>3&&t.st!=='stun'){dmg*=1+TUNE.stuff;stuff=true;ev(S,'stuff',{s:a.slot,x:hx,y:t.y-DIM[t.kind].h*0.6,d:dir});} // Echo's copy hits at half strength
   if(a.kind==='boun')kx*=1.25;
@@ -763,6 +785,7 @@ function botThink(S,f){
     if(w>=TUNE.read){const rec=tg.st==='atk'&&MOVES[tg.mv]&&tg.mf>=MOVES[tg.mv].su+MOVES[tg.mv].ac;
       if((rec||tg.st==='stun'||S.tick-(f.blkT||-99)<10)&&tg.st!=='atk'||rec){if(f.face!==Math.sign(tdx))return faceT;b.hold=0;b.combo=2;return B.LIGHT;}
       if(rnd(S)<P.block+0.2){b.hold=blkTo(f,tdx);b.t=Math.max(b.t,5);return b.hold;}}}
+  if(RULES.ghosts&&f.ground){const z=S.Z.find(z=>z.k==='erupt'&&z.arm>0&&z.arm<34&&Math.abs(z.x-f.x)<80);if(z&&rnd(S)<P.block+0.2){b.hold=(f.x>=z.x?B.R:B.L);b.t=Math.max(b.t,8);return b.hold;}} // a crack glowing under you: step off it
   // defend
   if((tg.st==='atk'||(S.tick-(TUNE.anticE?(tg.lastAtkE||-99):(tg.lastAtkF||-99))<TUNE.antic&&P.block>=0.5))&&Math.abs(tdx)<150&&Math.abs(tdy)<100&&f.ground&&f.st==='idle'&&rnd(S)<P.block){ // v0.2.16 Hard bots read pressure: someone swinging nonstop gets blocked before the next swing
     b.hold=blkTo(f,tdx);b.t=Math.max(b.t,10);return b.hold;}
@@ -1089,6 +1112,7 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
       case 'block':SFX.play('block',0.7,e.x);this.kick(1,3);for(let i=0;i<4;i++)this.parts.push({k:'spark',x:e.x,y:e.y,vx:(Math.random()-0.5)*6-e.d*2,vy:(Math.random()-0.5)*6,l:12,m:12,s:4,c:CREAM});break;
       case 'breakout':this.ring(e.x,e.y,CREAM,70);this.burst(e.x,e.y,8,18);break;
       case 'markpop':this.ring(e.x,e.y,RED,50);break;
+      case 'erupt':{const g=S&&S.F[e.s],c=g?pcol(g):CREAM;this.ring(e.x,-6,c,46);break;}
       case 'pop':if(S.F[e.s]&&!S.F[e.s].isBot&&!stats.fzUsed&&!S.opts.tutorial){stats.fzUsed=1;save('ff.stats',stats);}this.xrs[e.s]=22;this.xrHit(e.s,e.x,e.y-50,10);SFX.play('frenzy',1,e.x);this.chaos+=8;this.burst(e.x,e.y-50,18,40);this.split(10);this.flash(2,0);this.kick(10,20);this.flood={c:col,t:20};this.ring(e.x,e.y-50,col,90);if(S&&!S.F[e.s].isBot)rumble(e.s,300,0.8,0.8);break;
       case 'finisher':SFX.play('finisher',1,e.x);this.chaos+=12;this.pops=this.pops.filter(q=>!q.fin&&Math.abs(q.x-e.x)>200);this.banner=null;this.pops.push({s:e.s,v:e.v,x:e.x,y:e.y-170,val:999,l:80,m:80,bump:9,at:this.rt||0,big:true,fin:true,tilt:-0.08});this.split(3);this.cutin={a:e.s,v:e.v,t:70,m:70,w:8};this.xray=72;this.xrayV=e.v;this.xrHit(e.v,e.x,e.y,18);this.edge=0;this.kick(8,14);this.slowT=this.slowM=72;this.finV=e.v;this.finP=[e.x,e.y];this.finZ=Math.abs(e.x)<MAIN.x1-40&&e.y<=MAIN.depth&&e.y>-520;this.lastFlash=-999;this.flash(3,0);this.splat(e.x,e.y,18,1,col,12);this.splat(e.x,e.y,18,-1,col,12);if(S&&!S.F[e.s].isBot)rumble(e.s,400,1,1);break;
       case 'ko':SFX.play('ko',0.85,e.x);this.kick(12,20);this.split(9);this.burst(e.x,e.y,12,26);for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,v=6+Math.random()*14;
@@ -1424,12 +1448,23 @@ function drawWorld(sil){
       else if(z.k==='pull'){const r=z.r*(o&&o.fz>0?1.6:1),cy=z.y-50;ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;for(let i=0;i<3;i++){const q=1-((T*0.015+i/3)%1);ctx.globalAlpha=a*0.45*(1-q*0.6);ctx.lineWidth=2+q*2;ctx.beginPath();ctx.arc(z.x,cy,r*q,0,7);ctx.stroke();}
         ctx.globalAlpha=a;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(z.x,z.y-70);ctx.lineTo(z.x,z.y-12);ctx.moveTo(z.x-16,z.y-58);ctx.lineTo(z.x+16,z.y-58);ctx.moveTo(z.x-22,z.y-26);ctx.quadraticCurveTo(z.x,z.y+2,z.x+22,z.y-26);ctx.stroke();ctx.globalCompositeOperation='source-over';}
       else if(z.k==='curse'){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.globalAlpha=a*0.5;ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.lineDashOffset=-T;ctx.beginPath();ctx.ellipse(z.x,z.y-4,z.r,z.r*0.22,0,0,7);ctx.stroke();ctx.setLineDash([]);ctx.globalCompositeOperation='source-over';}
+      else if(z.k==='erupt'){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.fillStyle=c;
+        if(z.arm>0){const k=1-z.arm/ERUPT_WARN,bl=(T>>2)%2?1:0.55,w=58;ctx.globalAlpha=(0.55+0.45*k)*bl;ctx.lineWidth=3+k*5;ctx.beginPath();ctx.moveTo(z.x-w,z.y-1);for(let i=-5;i<=5;i++)ctx.lineTo(z.x+i*w/5,z.y-1-(i%2?10*k+3:0));ctx.stroke();
+          ctx.globalAlpha=0.1+0.22*k;ctx.fillRect(z.x-w,z.y-460*k,w*2,460*k);ctx.globalAlpha=0.35+0.4*k;ctx.lineWidth=2;ctx.setLineDash([12,10]);ctx.lineDashOffset=T*2;ctx.beginPath();ctx.moveTo(z.x-w,z.y);ctx.lineTo(z.x-w,z.y-460*k);ctx.moveTo(z.x+w,z.y);ctx.lineTo(z.x+w,z.y-460*k);ctx.stroke();ctx.setLineDash([]);}
+        else{const k=z.life/ERUPT_LIVE,h=460*(0.6+0.4*(1-k));ctx.globalAlpha=0.25*k+0.1;ctx.fillRect(z.x-62,z.y-h,124,h);ctx.globalAlpha=0.7*k;ctx.fillRect(z.x-26,z.y-h,52,h);ctx.fillStyle='#fff';ctx.globalAlpha=0.8*k;ctx.fillRect(z.x-7,z.y-h,14,h);
+          ctx.globalAlpha=0.6*k;ctx.lineWidth=3;for(let i=0;i<5;i++){const yy=z.y-((T*14+i*92)%h);ctx.beginPath();ctx.moveTo(z.x-50,yy);ctx.quadraticCurveTo(z.x,yy-26,z.x+50,yy);ctx.stroke();}}
+        ctx.globalCompositeOperation='source-over';}
       else if(z.k==='mine'){const arm=!(z.arm>0),bl=arm&&(T>>3)%2===0;ctx.save();ctx.translate(z.x,z.y-14);ctx.rotate(T*0.03);ctx.fillStyle=INK;ctx.strokeStyle=c;ctx.lineWidth=3;ctx.globalAlpha=a*(arm?1:0.45);ctx.beginPath();for(let i=0;i<6;i++){const g=i/6*6.283;ctx.lineTo(Math.cos(g)*13,Math.sin(g)*13);}ctx.closePath();ctx.fill();ctx.stroke();
         if(arm){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*(bl?0.9:0.35);ctx.fillStyle=c;ctx.beginPath();ctx.arc(0,0,bl?24:16,0,7);ctx.fill();}ctx.restore();}
       else if(z.k==='turret'){ctx.fillStyle=INK;ctx.strokeStyle=c;ctx.lineWidth=3;ctx.fillRect(z.x-16,z.y-34,32,34);ctx.strokeRect(z.x-16,z.y-34,32,34);ctx.fillRect(z.x+(z.face>0?10:-34),z.y-42,24,8);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*(z.cd<8?1:0.5);ctx.fillStyle=c;ctx.beginPath();ctx.arc(z.x,z.y-20,6,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';}
       else if(z.k==='ledge'){ctx.fillStyle='rgba(10,20,46,0.9)';ctx.beginPath();ctx.moveTo(z.x-z.w/2,z.y);ctx.lineTo(z.x+z.w/2,z.y);ctx.lineTo(z.x+z.w/2-14,z.y+16);ctx.lineTo(z.x-z.w/2+14,z.y+16);ctx.closePath();ctx.fill();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.lineWidth=3;ctx.globalAlpha=a*(z.life<45&&(T>>2)%2?0.3:0.85);ctx.stroke();ctx.globalCompositeOperation='source-over';}
       else if(z.k==='flame'){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*0.5;ctx.fillStyle=c;ctx.beginPath();ctx.arc(z.x,z.y,z.r*(0.6+0.4*Math.sin(T*0.5+z.x)),0,7);ctx.fill();ctx.globalCompositeOperation='source-over';}
       else if(z.k==='bolt'&&!(z.d>0)){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=c;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(z.x-30,0);for(let i=0;i<5;i++)ctx.lineTo(z.x-30+i*15,-(i%2?24:6));ctx.stroke();ctx.globalCompositeOperation='source-over';}}
+    ctx.globalAlpha=1;
+    if(RULES.ghosts)for(const f of S.F){if(!f.out||f.gx==null||S.ending)continue;const c=pcol(f),rdy=f.gcd===0,p=0.5+0.5*Math.sin(T*0.2+f.slot);ctx.globalCompositeOperation='lighter';
+      ctx.globalAlpha=rdy?0.55+0.4*p:0.22;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(f.gx-26,2);ctx.lineTo(f.gx,-10-(rdy?8*p:0));ctx.lineTo(f.gx+26,2);ctx.closePath();ctx.fill();
+      ctx.globalAlpha=rdy?0.9:0.35;ctx.fillRect(f.gx-30,1,60,3);if(!rdy){ctx.globalAlpha=0.7;ctx.fillRect(f.gx-30,6,60*(1-f.gcd/GHOST_CD),3);}
+      ctx.globalCompositeOperation='source-over';ctx.globalAlpha=rdy?1:0.6;ctx.fillStyle=c;ctx.font='bold 15px monospace';ctx.textAlign='center';ctx.fillText(f.isBot?'B'+f.slot:'P'+(f.slot+1),f.gx,28);}
     ctx.globalAlpha=1;
     for(const f of S.F){if(f.out||f.respawn||!f.echo||!sprOk(f.kind))continue;const sp=SPR[f.kind],e=f.echo;ctx.save();ctx.translate(e.x,e.y);ctx.globalAlpha=(e.follow?0.42:0.62)*(0.85+0.15*Math.sin(T*0.2));sprBlit(sp,sp.glow,Math.abs(f.vx)>1.5?((T>>3)&1?sp.fr.run0:sp.fr.run1):f.ground?sp.fr.idle0:sp.fr.jump,e.face,sp.sc,sp.sc);ctx.restore();}
     for(const g of S.G){const f=S.F[g.o];if(!f||g.mf<0||!sprOk(f.kind))continue;const sp=SPR[f.kind],m=MOVES[g.mv];ctx.save();ctx.translate(g.x,g.y);ctx.globalAlpha=0.75;sprBlit(sp,sp.glow,g.mf<m.su?sp.fr.wind:sp.fr.slash,g.face,sp.sc,sp.sc);ctx.restore();}
@@ -1626,14 +1661,15 @@ function drawHUD(){
     T(f.name,x+16,y0+26,18,f.out?'#555':CREAM,'left');
     if(!(f.frenzy>=100&&f.fz===0)&&!(f.fz>0)&&!f.respawn)T(kName(f.kind),x+wc-12,y0+24,11,'#777','right',false);
     for(let l=0;l<LIVES;l++){ctx.fillStyle=l<f.lives?CREAM:'#333';ctx.fillRect(x+16+l*18,y0+34,12,12);}
+    if(!f.out){
     const bw=wc-32,hp=f.respawn?100:Math.max(0,f.hp),hb=bw-58;
     ctx.fillStyle='#2a2a2e';ctx.fillRect(x+16,y0+52,hb,10);ctx.fillStyle=hp<25?RED:col;ctx.fillRect(x+16,y0+52,hb*hp/100,10);
     {const t=Math.ceil(hp)+'%',fs=jo?24:20;T(t,x+wc-12+2,y0+64+2,fs,RED,'right');T(t,x+wc-12,y0+64,fs,hp<25||jo>4?RED:CREAM,'right');}
     ctx.fillStyle='#2a2a2e';ctx.fillRect(x+16,y0+68,bw,7);
     const full=f.frenzy>=100&&f.fz===0;ctx.fillStyle=f.fz>0?col:(full&&((S.tick>>3)&1)?CREAM:RED);ctx.fillRect(x+16,y0+68,bw*f.frenzy/100,7);
-    if(full&&!f.respawn)T('FRENZY READY',x+wc-12,y0+24,11,RED,'right');
+    if(full&&!f.respawn)T('FRENZY READY',x+wc-12,y0+24,11,RED,'right');}
     if(f.fz>0)T('FRENZY',x+wc-12,y0+24,12,col,'right');
-    if(f.out){T('OUT',x+wc/2,y0+60,30,'#666','center');}
+    if(f.out){T('OUT',x+16,y0+70,26,'#666','left');if(RULES.ghosts&&f.gx!=null&&!S.ending){const bw=wc-110;ctx.fillStyle='#2a2a2e';ctx.fillRect(x+94,y0+60,bw,7);ctx.fillStyle=col;ctx.fillRect(x+94,y0+60,bw*(1-f.gcd/GHOST_CD),7);if(!f.isBot)T(f.gcd===0?'◀ ▶  ATTACK = ERUPT':'THE ABYSS STIRS',x+94,y0+82,10,f.gcd===0?col:'#777','left');}}
     if(f.broken&&!f.out&&!f.respawn){ctx.save();ctx.translate(x+wc-58,y0-8);ctx.rotate(-0.08);ctx.fillStyle=RED;ctx.fillRect(-46,-16,96,26);T('BROKEN',2,4,16,CREAM,'center');ctx.restore();}
     if(f.respawn)T('BACK IN '+Math.ceil(f.respawn/60),x+wc-12,y0+24,11,'#aaa','right');
   });
