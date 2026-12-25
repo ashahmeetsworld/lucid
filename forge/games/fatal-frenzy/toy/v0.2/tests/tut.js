@@ -11,8 +11,8 @@ async function waitStep(n,ms=4000){const w0=Date.now();while(Date.now()-w0<ms){i
 await tap('ArrowRight');await tap('Enter');let sc=await ev(()=>FF.screen);await tap('Escape');let sc2=await ev(()=>FF.screen);
 ok('title: → selects the settings gear, Enter opens settings',sc==='settings'&&sc2==='title',{sc,sc2});
 await p.screenshot({path:'t-gear.png'});
-// tutorial band
-await tap('ArrowLeft');await tap('ArrowDown');await tap('ArrowDown');await tap('Enter');await p.waitForTimeout(150);
+// tutorial band (0.2.47: from the gear, ← lands on the menu-look button first, then ← again on the words)
+await tap('ArrowLeft');await tap('ArrowLeft');await tap('ArrowDown');await tap('ArrowDown');await tap('Enter');await p.waitForTimeout(150);
 let trs=await ev(()=>({scr:FF.screen,mode:FF.sel.mode}));ok('TUTORIAL opens training fighter select',trs.scr==='select'&&trs.mode==='training',trs);
 await tap('Enter');await tap('Enter');await p.waitForTimeout(150);
 let st=await ev(()=>({scr:FF.screen,tut:!!FF.state.opts.tutorial}));ok('title: third band is TUTORIAL; pick a fighter and it starts the practice',st.scr==='play'&&st.tut,st);
