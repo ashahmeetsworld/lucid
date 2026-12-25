@@ -802,6 +802,13 @@
           "size": 42446233,
           "sha256": "647c677d30375f26fbf8b6b2fcc9d946840af8d2fc8d99fabc778a81bf88b225",
           "notes": "Act 1 demo v0.99.30"
+        },
+        {
+          "version": "0.99.31",
+          "path": "forge/platform/builds/scape/0.99.31/index.html",
+          "size": 42451201,
+          "sha256": "f95dddd53894c6ce88bbc77e7f4e509084e91da9fc948b01660a4773857ead82",
+          "notes": "Act 1 demo v0.99.31: a guide you can see at the start of episode 17"
         }
       ],
       "release": "upcoming",
