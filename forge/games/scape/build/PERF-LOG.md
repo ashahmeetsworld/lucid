@@ -48,6 +48,8 @@ Launch: the title is up about 1.1 s after the file is there (this box). Catalyst
 11r. LAG FIX 9 (v0.99.22, ranch thread). Kindlewick's 69 house fronts, ep 16's old one (8 light steps) and the four banks are painted behind the title, 8 ms at a time; k38Init joins post26Fix right after an indoor load. Pictures, land and people identical.
    After it, perf-look.js (first look at all 399 screens, no profiler) from three starts, frames over 50 ms: ep 4 one (51), ep 16 one (80), ep 20 two (75, 59). Both places are many small one-offs added up (3790,100 = Kindlewick's north-west corner; 490,2190 = the first haven's hill), and a jump there shows them all at once, which walking doesn't. Usual frame 2 to 10 ms. No graphics card here.
 
+LAG FIX I (v0.99.24, root cause). The outdoor painter kept working behind a dungeon, up to 3.5 ms a frame of a fight. It first went out as a second v0.99.23, which a browser that already had v0.99.23 would never have fetched, because Catalyst compares version numbers only. Rule: never reuse a version number; lag-src/ship-lag.sh now refuses one that is on the shelf.
+
 ## Rules added by rounds 4 to 6
 - ctx.filter on the main picture is banned. Work the colour out instead, or bake the sprite.
 - In any test that runs per person or per object, put the cheap position check first and the story question last.
