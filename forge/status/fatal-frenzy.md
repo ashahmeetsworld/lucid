@@ -533,3 +533,12 @@ For the A·M·W OS / Zeitgeist Hub:
 - Done: a light hit, a heavy hit, a finisher and the same ten second fight, each raw and with a soft glow. games/fatal-frenzy/sound/v6.0/ has the recipe, tools and sources. Every recording is CC0 with its page read, and v5.0's licence rechecks are finished too.
 - Waiting on his ear. Nothing in the toy, nothing shipped.
 - For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · attack poses v1.0, all eight fighters
+- His ask: each fighter "immediately recognisable" from the first Space; "no two attacks or combos should be teh same mor e or less".
+- Done: new wind-up, strike and recover drawings for each fighter's first Space and standing heavy, in games/fatal-frenzy/art/attack-poses-v1.0/. Same designs, colours and size. Before and after: before-after-v1.0.jpg there.
+- Checked: reviewers named all eight from black shapes in every round. The fight itself is unchanged with them on or off.
+- DRAFT until he has seen them. Behind a switch, not on Catalyst. Handed to the build thread.
+- For the A·M·W OS / Zeitgeist Hub: nothing.

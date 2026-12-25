@@ -47,7 +47,7 @@ ASS = {   # hand on the hilt, one draw cut up and through, then down on a knee w
 BOUN = {   # side on, one arm perfectly straight, the rest of him bored
  'w': dict(lean=-14, head=6, x=-4, fl=(9, 0, 0), bl=(-9, 0, 0), h=.96, tw=2, fa=(-22, 90, 1.3), ba=(-150, -60), sway=3, palm=1.15),
  's': dict(lean=5, head=-4, x=4, h=.94, fl=(16, 0, 0), bl=(-15, 0, 0), tw=3, fa=(1, 0, 1.45), ba=(-150, -70), sway=-7, palm=1.35),
- 'r': dict(lean=-22, head=8, x=-3, h=.93, fl=(17, 0, 0), bl=(-8, 0, 0), tw=1, fa=(-6, -14, 1.3), ba=(-164, -128), sway=6, palm=1.15),
+ 'r': dict(lean=-22, head=8, x=-3, h=.93, fl=(17, 0, 0), bl=(-8, 0, 0), tw=1, fa=(-40, 34, 1.15), ba=(-164, -128), sway=6, palm=1.15),
 }
 def anchor(d, J, p):
     """Anchor: his own anchor and chain, swung on a straight chain. anc = (hand, chain angle, chain length, anchor on the end)"""
@@ -94,39 +94,39 @@ ECHO = {   # a lazy high side kick; the shadow is always one beat behind
 GRAP.update({   # one enormous haymaker, thrown from behind him, and it carries him round
  'hw': dict(lean=-22, head=14, x=-7, h=.82, fl=(20, 0, 0), bl=(-17, 0, 0), tw=-8, fa=(204, 168, 1.35), ba=(-4, -2, 1.15), sl=0),
  'hs': dict(lean=36, head=-26, x=12, h=.8, fl=(18, 0, 0), bl=(-26, 0, 0), tw=5, fa=(6, -4, 1.75), ba=(196, 172, 1.2), sl=44, fist=1.4),
- 'hr': dict(lean=50, head=-10, x=8, h=.8, fl=(17, 0, 0), bl=(-19, 0, 0), tw=4, fa=(-52, -112, 1.1), ba=(176, 206, 1.1), sl=44),
+ 'hr': dict(lean=42, head=-14, x=4, h=.8, fl=(12, 0, 0), bl=(-21, 0, 0), tw=4, fa=(-34, -66, 1.3), ba=(176, 206, 1.1), sl=44),
 })
 WARD.update({   # tucks in behind the barrier, then the whole of him goes through you
  'hw': dict(lean=-22, head=26, x=-9, h=.74, fl=(16, 0, 0), bl=(-11, 0, 0), fa=(-70, 20, .9), ba=(-80, 0, .9), shield=(-14, -5, -4), sway=4),
  'hs': dict(lean=36, head=-22, x=13, h=.8, fl=(17, 0, 0), bl=(-26, 0, 0), fa=(2, 0, 1.35), ba=(-20, 8, 1.35), shield=(0, 0, 3), sway=-14),
- 'hr': dict(lean=10, head=-8, x=6, h=.92, fl=(14, 0, 0), bl=(-15, 0, 0), fa=(46, 40, 1.2), ba=(-120, -60), shield=(-52, 0, 0), sway=5),
+ 'hr': dict(lean=22, head=8, x=2, h=.86, fl=(14, 0, 0), bl=(-15, 0, 0), fa=(-50, -20, 1.1), ba=(-120, -60), shield=(26, 0, 6), floor=0, sway=5),
 })
 RUSH.update({   # a spinning top on one toe, both fists out, then dizzy
  'hw': dict(lean=6, head=4, x=-2, h=.72, tw=-5, fl=(10, 0, 0), bl=(-10, 0, 0), fa=(205, 190, 1.1), ba=(215, 180, 1.1)),
- 'hs': dict(lean=-34, head=26, x=2, h=1.0, fl=(1, 3, -34), bl=('fk', 214, 236, 200), tw=2, fa=(6, 2, 1.3), ba=(174, 178, 1.3), fist=2.9, sway=-22),
- 'ht': dict(lean=-22, head=16, x=2, h=1.0, fl=('fk', 2, -8, 30), bl=(0, 3, -34), tw=-3, fa=(168, 190, 1.2), ba=(28, 20, 1.3), sway=20),
- 'hr': dict(lean=-44, head=20, x=-3, h=.95, fl=(13, 0, 16), bl=(-6, 0, 0), fa=(62, 100, 1.1), ba=(150, 205, 1.1), sway=-8),
+ 'hs': dict(lean=24, head=-18, x=2, h=.98, fl=(1, 3, -34), bl=('fk', 214, 236, 200), tw=2, fa=(-8, -4, 1.35), ba=(168, 160, 1.35), fist=2.9, sway=-22),
+ 'ht': dict(lean=-22, head=16, x=2, h=1.0, fl=('fk', 6, 2, 72), bl=(0, 0, 0), tw=-3, fa=(168, 190, 1.2), ba=(28, 20, 1.3), sway=20),
+ 'hr': dict(lean=-34, head=14, x=-3, h=.93, fl=(12, 0, 0), bl=(-7, 0, 0), fa=(-62, 46), ba=(-116, -96), sway=3, tuck=.5),
 })
 ASS.update({   # blade straight up in both hands on one leg, then all the way down
- 'hw': dict(lean=-44, head=36, x=0, h=1.0, fl=('fk', 24, -84, -10), bl=(1, 0, 0), fa=(-4, 22, 1.1), ba=(84, 78, 1.2), blade=(96, 1.8)),
+ 'hw': dict(lean=-44, head=36, x=0, h=1.0, fl=('fk', 24, -84, -10), bl=(1, 0, 0), fa=(-4, 22, 1.1), ba=(150, 74, 1.3), blade=(98, 1.8)),
  'hs': dict(lean=22, head=-14, x=10, h=.5, fl=(24, 0, 0), bl=(-26, 0, 0), tw=-5, fa=(-20, -26, 1.3), ba=(-8, -20, 1.45), blade=(-14, 1.9)),
  'hr': dict(lean=24, head=14, x=8, h=.62, fl=(17, 0, 0), bl=(-19, 0, 0), tw=-3, fa=(-60, -50), ba=(-46, -30, 1.1), blade=(-38, 1.2)),
 })
 BOUN.update({   # arm wound across himself, one big backhand: out. Then he fixes his cuff
  'hw': dict(lean=10, head=-4, x=-3, h=.93, fl=(9, 0, 0), bl=(-12, 0, 0), tw=-6, fa=(-164, 148, 1.2), ba=(-60, -10), sway=5),
- 'hs': dict(lean=-8, head=2, x=7, h=.9, fl=(20, 0, 0), bl=(-18, 0, 0), tw=5, fa=(24, 16, 1.6), ba=(204, 212, 1.35), sway=-22, palm=1.35),
+ 'hs': dict(lean=-8, head=2, x=7, h=.9, fl=(20, 0, 0), bl=(-18, 0, 0), tw=5, fa=(8, 4, 1.6), ba=(204, 212, 1.35), sway=-22, palm=1.35),
  'hr': dict(lean=-8, head=16, x=2, h=1, fl=(6, 0, 0), bl=(-6, 0, 0), fa=(-52, 24, 1.05), ba=(-52, 14, 1.2), sway=2),
 })
 ANCH.update({   # the anchor goes round him along the floor, in front, then behind, then he drags it home
  'hw': dict(lean=-8, head=8, x=-6, h=.76, fl=(17, 0, 0), bl=(-15, 0, 0), tw=-5, fa=(-150, 200), ba=(196, 206, 1.15), anc=('b', 206, 8, 1), sway=6),
  'hs': dict(lean=6, head=-4, x=0, h=.68, fl=(19, 0, 0), bl=(-19, 0, 0), tw=4, fa=(-16, -22, 1.2), ba=(176, 150), anc=('f', -14, 20, 1), up=1, sway=-14),
- 'ht': dict(lean=-14, head=10, x=0, h=.72, fl=(18, 0, 0), bl=(-17, 0, 0), tw=-4, fa=(10, 40), ba=(204, 200, 1.2), anc=('b', 197, 18, 1), sway=14),
- 'hr': dict(lean=-24, head=26, x=-10, h=.86, fl=(20, 0, 0), bl=(-8, 0, 0), fa=(-44, -20, 1.1), ba=(-58, -20, 1.2), anc=('f', -40, 12, 1), up=1, sway=4),
+ 'ht': dict(lean=-14, head=10, x=0, h=.72, fl=(18, 0, 0), bl=(-17, 0, 0), tw=-4, fa=(-20, -30), ba=(166, 158, 1.3), anc=('b', 160, 20, 1), sway=14),
+ 'hr': dict(lean=34, head=6, x=4, h=.84, fl=(15, 0, 0), bl=(-15, 0, 0), fa=(-96, -70), ba=(214, 220, 1.1), anc=('b', 214, 9, 1), sway=4),
 })
 HEX.update({   # holds it all in, lets it all out, nothing left
  'hw': dict(lean=34, head=10, x=-2, h=.8, fl=(9, 0, 0), bl=(-9, 0, 0), fa=(-120, 20, .9), ba=(172, 150), staff=(-10, None), dim=1),
  'hs': dict(lean=-24, head=-10, x=2, h=1.0, fl=(13, 0, 0), bl=(-11, 0, 0), fa=(30, 42, 1.3), ba=(146, 128, 1.35), staff=(-38, -16), sway=-3),
- 'hr': dict(lean=26, head=24, x=0, h=.86, fl=(8, 0, 0), bl=(-10, 0, 0), fa=(-86, -96), ba=(-64, -40, 1.2), staff=(112, -12), up=1, dim=1, sway=2),
+ 'hr': dict(lean=-16, head=36, x=-4, h=.86, fl=(12, 0, 0), bl=(-8, 0, 0), fa=(-84, -96), ba=(196, 160, 1.1), staff=(-18, None), dim=1, sway=3),
 })
 ECHO.update({   # two of them at once: one goes high while the other goes low, then they swap
  'hw': dict(lean=22, head=-6, x=-3, h=.74, fl=(12, 0, 0), bl=(-13, 0, 0), fa=(212, 150), ba=(200, 170)),
