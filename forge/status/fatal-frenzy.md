@@ -4,6 +4,12 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~20:10 AEDT · toy 0.2.38 (toy link only): draft, how you lost
+
+- New draft switch, off by default: the results screen shows one picture of your last chance to get home and one thing to try. Waits on his call.
+
+---
+
 ## 25 Dec 2026, ~20:00 AEDT · toy 0.2.37 (toy link only): draft, the ground breaks away
 
 - New draft switch, off by default: at 2, 3 and 4 minutes the floor's edges crack (shown 5 s first) and fall away, down to one island. In bot 1v1s, matches reaching the clock drop from 6 in 10 to 2. Waits on his call.
