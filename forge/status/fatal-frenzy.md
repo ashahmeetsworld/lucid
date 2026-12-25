@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~06:02 AEDT · Toy 0.2.70 (Catalyst + toy link)
+- Fix (our mistake): Easy "way home" shipped in 0.2.67 to 0.2.69 with three of its four pieces on. The piece left off, "hit-stun lets go past the edge", does most of the work, so in those builds a first-timer did no better than before (18 of 64). Our tests had set the switch by hand and never saw the default. Now all four are on: 42 of 64 in the hall, measured on the shipped file with nothing set by hand.
+- New check, tests/defaults.js: opens the shipped file with nothing saved and compares every Settings default with what the notes say is on (move sets on, way home on, every draft off, no drawings on Catalyst). It fails on 0.2.69, as it should.
+
 ## 26 Dec 2026 ~05:53 AEDT · Toy 0.2.69 (Catalyst + toy link)
 - Bots show their signatures. Hexer's bot never cursed herself in a one-on-one (it waited for nobody to be near); now she does it when she has a moment, about once or twice a minute, and hands the curse on with E. Her win rate stayed within noise.
 - Anchor's ride now works the way it reads: when the person on his chain runs away from him, E rides the chain in. Before, only a dash counted, and a dash pulls him off his feet instead, so the ride almost never happened. Anchor bots now ride in on a person who runs.
@@ -14,6 +18,7 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 - Tried and left out: more warning before a floor goes on Easy (breaks and sinks). It made no difference: a first-timer loses the life whether the warning is long or short, because they don't know to climb. Notes for Ashah in qa/easy-home-0.2.67/report.md.
 
 ## 26 Dec 2026 ~05:32 AEDT · Toy 0.2.67 (Catalyst + toy link)
+- (Correction, 0.2.70: these builds shipped with only three of the four pieces on, which did nothing. All four are on from 0.2.70.)
 - Easy "way home" (our call, for Ashah to confirm; ON for Easy, Settings row 7 turns it off): on Easy a person gets back to the stage. The bot doesn't swing at you while you climb back; a wider ledge catch, one extra jump and an arrow with the key; the first knock of a life near full health stops at the edge; past the edge, hit-stun lets go sooner. A first-timer now wins about 6 in 10 Easy one-on-ones in the hall (was 3 in 10), fights just as lively. In the three main arenas it's 3 to 5 in 10 (was about 1 in 10): those arenas are much harder on a first-timer. Report: qa/easy-home-0.2.67/report.md. Normal, Hard and bots unchanged.
 - Hooked bots (Normal and Hard) now sometimes run on Anchor's chain, so his "run hard on it and he comes with you" shows up in bot fights.
 - Space-Q-W-E draft keys: Q waits 4 frames for W, so Q-then-W is a frenzy, not a special.
