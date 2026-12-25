@@ -4,6 +4,11 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026 ~17:20 AEDT · big build, toy 0.2.12 to 0.2.15 shipped (his 25 Dec GO)
+- 0.2.12 bugs and clarity; 0.2.13 his 18 Dec rules (only the abyss below kills, sides and top are walls, flat knockback, getting hit fills frenzy, 5:00 clock, four-way ~3 min); 0.2.14 the other seven get own kits (design/fighter-kits-v2.0.md), their tools drawn on screen; 0.2.15 balance pass (3 jumps for all, mantle at the lip, block recoil, Grappler armour bug).
+- Sources brought current (build/check_fresh.py PASS): deck v1.14 (artifact 1798177913-5b5b), project.json win rule + rounds, QA addendum v1.1 (six ideals, vision lens, 18 Dec rules), kits v2.0, sound/DIRECTION.md.
+- For the A·M·W OS: nothing house-wide changed. Build continues to 2 am Sat 26 Dec (his call), report then.
+
 ## 21 Dec 2026 ~15:40 AEDT · project deck v2.3: SYNC v1.15 cult classic merge
 Asks ticked:
 - [x] v1.14 ask 1 (X-RAY real capture) · done in v2.1.

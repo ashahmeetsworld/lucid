@@ -1,6 +1,6 @@
 {
   "schema": "lucid-guide/project v0.1",
-  "updated": "2026-12-12",
+  "updated": "2026-12-25",
   "game": {
     "id": "fatal-frenzy",
     "ticket": "L—002",
@@ -134,8 +134,14 @@
         "tag": "draft"
       },
       {
-        "text": "Knock out: knock them off the stage, or drain a health bar?",
-        "tag": "open"
+        "text": "Knock out: break their health bar or knock them off the sides into the abyss. You only die falling below; the sides and top are walls. Knockback does not grow with damage; getting hit fills your frenzy.",
+        "tag": "his words (18 Dec 00:47), condensed",
+        "source": "notes.md 18 Dec; built toy 0.2.13",
+        "open": [
+          "what zero health does on its own (finisher only, or a fall too)",
+          "what you do once knocked out",
+          "the blue shell catch-up item"
+        ]
       },
       {
         "text": "Run it back: rematch in two seconds, one button.",
@@ -557,6 +563,11 @@
       "tag": "his words (approved 'SPOT ON')",
       "date": "2026-12-12",
       "source": "forge/games/fatal-frenzy/story/world-bible-v0.2.md"
+    },
+    "rounds": {
+      "text": "one round with 4 people is like 3-5 minutes",
+      "tag": "his words (18 Dec 00:47)",
+      "built": "toy 0.2.13+: 5:00 clock; four-way bots on Normal median ~3 min"
     }
   },
   "scope": {
@@ -680,11 +691,12 @@
     }
   ],
   "toy": {
-    "version": "0.1.7",
-    "source": "forge/games/fatal-frenzy/toy/v0.1/index.html",
-    "tests": "toy/v0.1/tests/keys.js (28) + combos.js (26) + tut.js (8) + soak.js (45 bot matches)",
+    "version": "0.2.15",
+    "source": "forge/games/fatal-frenzy/toy/v0.2/index.html",
+    "tests": "toy/v0.2/tests: rules 7, keys 28, combos 26, tut 10, ass 13, rush 9, routes 16, mouse 20; balance rr.js (round robin), mash.js, length.js, feel*.js",
     "artifact": "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW",
-    "platform_build": "forge/platform/builds/fatal-frenzy/0.1.7/index.html",
-    "checker": "0.1.6 one keyboard one player: PASS after 2 small fixes"
+    "platform_build": "forge/platform/builds/fatal-frenzy/0.2.15/index.html",
+    "log": "build/BUILD-LOG.md",
+    "kits": "design/fighter-kits-v2.0.md"
   }
 }

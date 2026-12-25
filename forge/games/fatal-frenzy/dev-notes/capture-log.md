@@ -34,6 +34,9 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 2026-12-25 | It Broke | balance, bots | The Hexer won 97% of bot matches: her curse flips left and right, and the bots kept walking themselves into the abyss. Fix: reversed controls only on the ground, shorter, with a breather after | toy 0.2.15, build/BUILD-LOG.md | new |
+| 2026-12-25 | Why We Chose | rules, design | Once only the abyss kills, getting home decides almost every fight. So every fighter got 3 jumps (one rule) and each gets home their own way: glide, flight, chain, ice ledge, metal arm, rewind | design/fighter-kits-v2.0.md | new |
+| 2026-12-25 | It Broke | rendering | The Warden's walls, the Anchor's anchor and the Echo's copy were working in the fight but never drawn: invisible since 0.2.0 | toy 0.2.14 | new |
 | 13 Dec 2026 | First Look | screenshots, identity | Five best moments from a 4-way hard fight (finisher cut-in, lights-out frenzy, x-ray finisher) | toy/v0.2/proof/screens-v0.2.11/ | new |
 | 13 Dec 2026 | First Look | roster, nine | All nine fighters on one stage for the first time (toy 0.2.11) | toy/v0.2/proof/z-nine-in-v0.2.11.png | new |
 | 2026-12-13 | It Broke | bots, combos, QA | The game played 36 matches against itself and found an infinite: a button-masher could trap people in 46-hit strings. Combo decay and a breakout fixed it. | qa/selfplay-v1.0.md | new |

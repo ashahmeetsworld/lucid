@@ -3,7 +3,7 @@
  "locks_memory": {
   "path": "memory /channel_private/fatal-frenzy-world.md",
   "sections": {
-   "all": "2026-12-17T13:54"
+   "all": "2026-12-25T06:10"
   }
  },
  "vision": {
@@ -14,11 +14,11 @@
   "note": "his text; checked 24 Dec, no lock changes it"
  },
  "qa_framework": {
-  "path": "games/fatal-frenzy/qa/master-qa-framework-v1.0.md",
+  "path": "games/fatal-frenzy/qa/master-qa-framework-v1.0.md + qa/master-qa-framework-v1.1-addendum.md",
   "sections": {
-   "questions": "2026-12-12T16:00",
-   "six_ideals": "2026-12-12T16:00",
-   "vision_lens": "2026-12-12T16:00"
+   "questions": "2026-12-25T06:10",
+   "six_ideals": "2026-12-25T06:10",
+   "vision_lens": "2026-12-25T06:10"
   }
  },
  "fighter_lines": {
@@ -31,34 +31,36 @@
  "project_core_loop": {
   "path": "games/fatal-frenzy/project.json core_loop",
   "sections": {
-   "win_rule": "2026-12-03T00:00"
+   "win_rule": "2026-12-25T06:10"
   }
  },
  "kits": {
-  "path": "games/fatal-frenzy/design/fighter-kits-v1.0.md",
+  "path": "games/fatal-frenzy/design/fighter-kits-v2.0.md",
   "sections": {
-   "seven": "2026-12-12T12:30",
-   "assassin": "2026-12-12T14:00"
-  }
+   "seven": "2026-12-25T06:10",
+   "assassin": "2026-12-25T06:10"
+  },
+  "note": "assassin unchanged from assassin-kit-v2.0.md (he tunes her with Rushdown)"
  },
  "deck": {
   "path": "https://claude.ai/artifact/UAsuQ9qY9biZj4kuLpk9Xp",
   "sections": {
-   "how_it_plays": "2026-12-12T06:00",
-   "roster": "2026-12-12T06:00"
-  }
+   "how_it_plays": "2026-12-25T06:15",
+   "roster": "2026-12-25T06:15"
+  },
+  "note": "v1.14 (artifact 1798177913-5b5b): win rule, walls, 3 jumps, flat knockback, 5:00 cap, nine at launch, frenzy fill"
  },
  "toy": {
   "path": "games/fatal-frenzy/toy/v0.2/index.html",
   "sections": {
-   "rules": "2026-12-12T16:09",
-   "fighters": "2026-12-12T16:09"
+   "rules": "2026-12-25T06:10",
+   "fighters": "2026-12-25T06:10"
   }
  },
  "sound": {
-  "path": "games/fatal-frenzy/sound/",
+  "path": "games/fatal-frenzy/sound/DIRECTION.md",
   "sections": {
-   "direction": "2026-12-12T15:53"
+   "direction": "2026-12-25T06:10"
   }
  }
 }
