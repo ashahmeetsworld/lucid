@@ -771,3 +771,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Ashah: "Fix the opening room now". ks6.js alone on v0.98 (no ks5): arrow keys drawn beside him until he walks, daylight filling the doorway, a glint on whatever is next in the yard, on the porch lamp and on the bed.
 - Checked: all 65 jump starts, 0 errors; four v0.98 saves continue; New Game with real keys and the words hidden, out of the room, through the chores and the errand. The night and bed were played on the build just before the doorway was brightened; the test walker strayed back out of the gate on the last one, so that stretch wasn't repeated.
 - STILL PARKED: ks5.js (day 1 supper). `ks6.js` already copes with it being added later.
+
+## 25 Dec 2026, 1:48pm AEDT · v0.99.3 LIVE: no more hidden conversations
+- Ashah: "I get stuck and won't move" (home on day 2), then "lots of moments" after scenes, talks and new places. Cause: `granStep` and `havenStep` close the speech box beyond 46 px (or for a speaker who isn't a townsperson) while `convo` keeps running, so he is frozen with nothing on screen.
+- Fix: `demo/v0.83-src/ks7.js` (talkClose does nothing while a conversation runs; a lost box reopens; stuck inside a solid = moved to open ground when an arrow is held).
+- Checked: day 2 north gate with real keys on v0.99.2 (hidden) and v0.99.3 (shown); 65 jump starts; four saves; day 1 from New Game. NOT checked: every real scene by hand.
+- STILL PARKED: ks5.js (day 1 supper).
