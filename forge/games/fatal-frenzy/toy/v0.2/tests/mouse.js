@@ -17,12 +17,13 @@ const res=[];const ok=(n,p,i)=>{res.push(p);console.log((p?'PASS ':'FAIL ')+n+' 
  ok('settings: click flips the setting',before!==after,{before,after});
  H=await hits();c=mid(H[H.length-1]);await p.mouse.click(c[0],c[1]);await W();ok('settings: click BACK returns to title',await scr()==='title',{});
  await W(300);H=await hits();c=mid(H[0]);await p.mouse.click(c[0],c[1]);await W(300);ok('click BRAWL opens fighter select',await scr()==='select',{});
- H=await hits();c=mid(H[1]);await p.mouse.move(c[0],c[1]);await W(400);m=await M();ok('select: hover a fighter moves the cursor',m.cur===1&&m.row===0,m);
- H=await hits();c=mid(H[1]);await p.mouse.click(c[0],c[1]);await W(300);m=await M();ok('select: click picks that fighter',m.pick==='rush',m);
- H=await hits();const opt=H.slice(9,12);const bots0=await p.evaluate(()=>FF.settings.bots);
+ H=await hits();c=mid(H[3]);await p.mouse.move(c[0],c[1]);await W(400);m=await M();ok('select: hover a fighter moves the cursor',m.cur===1&&m.row===0,m);
+ H=await hits();c=mid(H[3]);await p.mouse.click(c[0],c[1]);await W(300);m=await M();ok('select: click picks that fighter',m.pick==='rush',m);
+ H=await hits();const opt=H.slice(10,13);const bots0=await p.evaluate(()=>FF.settings.bots);
  c=mid(opt[1]);await p.mouse.click(c[0],c[1]);await W();const bots1=await p.evaluate(()=>FF.settings.bots);m=await M();
  ok('select: click BOTS changes the count',bots1!==bots0&&m.row===1&&m.cfg===1,{bots0,bots1,m});
- H=await hits();c=mid(H[H.length-1]);await p.mouse.click(c[0],c[1]);await W(3500);ok('select: click the FIGHT banner starts the fight',await scr()==='play',{});
+ H=await hits();c=mid(H[H.length-1]);await p.mouse.click(c[0],c[1]);await W(400);ok('select: click ARENA opens the arena screen',await scr()==='arena',{});
+ H=await hits();c=mid(H[H.length-2]);await p.mouse.click(c[0],c[1]);await W(3500);ok('arena: click the FIGHT banner starts the fight',await scr()==='play',{});
  await p.keyboard.down('Escape');await W(120);await p.keyboard.up('Escape');await W(200);ok('Esc pauses',await scr()==='pause',{});
  H=await hits();c=mid(H[2]);await p.mouse.move(c[0],c[1]);await W();m=await M();ok('pause: hover highlights QUIT',m.pauseI===2,m);
  c=mid(H[0]);await p.mouse.click(c[0],c[1]);await W(300);ok('pause: click RESUME goes back to the fight',await scr()==='play',{});

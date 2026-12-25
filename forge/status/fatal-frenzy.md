@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~03:20 AEDT · Toy 0.2.52 (Catalyst + toy link)
+- New match setup: choose fighters (Fault Line style, bots' fighters choosable), then the arena (Skyline style), then the intro.
+
 ## 26 Dec 2026 ~03:10 AEDT · Toy 0.2.51 (Catalyst + toy link)
 - The match intro: Fault Line VS for a 1v1, the match-up for three and four; skippable, short on a rematch.
 

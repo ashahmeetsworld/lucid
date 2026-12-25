@@ -19,10 +19,10 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
  let st=await ev(()=>FF.screen);
  await tap('Enter');st=await ev(()=>({scr:FF.screen}));console.log('after Enter',st);
  await tap('Space');let pk=await ev(()=>FF.screen);
- await tap('KeyS');await tap('KeyS');await tap('KeyD');st=await ev(()=>({b:FF.settings.bots,scr:FF.screen}));console.log('menu',st);
- await tap('Enter');await frames(5);
+ for(let i=0;i<6;i++)await tap('KeyA');await tap('Enter');for(let i=0;i<6;i++)await tap('KeyD');st=await ev(()=>({b:FF.settings.bots,scr:FF.screen}));console.log('menu',st);
+ await tap('Enter');await p.waitForTimeout(80);await tap('Enter');await frames(5);
  st=await ev(()=>({scr:FF.screen,n:FF.state.F.length,k:FF.state.F[0].kind}));
- ok('title > Brawl > pick fighter (Space) > bots +1 > FIGHT (Enter)',st.scr==='play'&&st.n===3,st);
+ ok('title > Brawl > pick fighter (Space) > bots 2 > ARENA > FIGHT (Enter)',st.scr==='play'&&st.n===3,st);
  // 2 walk
  await setup(base,'S.F[1].x=600');await rec();let f0=await F(0);
  await p.keyboard.down('KeyD');await frames(30);await p.keyboard.up('KeyD');await frames(10);let f1=await F(0);

@@ -14,7 +14,7 @@ const play=async(tag,maxS)=>{let down=new Set(),t=Date.now(),mem=null,last='';co
     if(Date.now()-t>next){await shot(tag);next+=9000;}
     await wait(16);}
   for(const k of down)await p.keyboard.up(k);say(tag+' events',await ev(()=>__e));};
-if(mode==='skip'){await wait(1500);await tap('Space');await wait(700);say('select',await ev(()=>FF.screen));await shot('select');await wait(1500);await tap('Space');await wait(500);await shot('picked');await tap('Space');await wait(300);say('fight',await ev(()=>({s:FF.screen,o:FF.state&&FF.state.opts})));await shot('fight');
+if(mode==='skip'){await wait(1500);await tap('Space');await wait(700);say('select',await ev(()=>FF.screen));await shot('select');await wait(1500);await tap('Space');await wait(500);await shot('picked');await tap('Space');await wait(500);await shot('arena');await tap('Space');await wait(300);say('fight',await ev(()=>({s:FF.screen,o:FF.state&&FF.state.opts})));await shot('fight');
   await play('m1',190);if(await ev(()=>FF.screen)==='results'){await tap('Space');await wait(200);say('one Space on results gives',await ev(()=>FF.screen));}}
 else{await tap('ArrowDown');await tap('ArrowDown');await tap('Space');await wait(400);await tap('Space');await wait(300);await tap('Space');await wait(500);say('tut',await ev(()=>FF.tut&&FF.tut.i));
   // reads each card for 2 s, then does exactly what the card says at a beginner's pace
