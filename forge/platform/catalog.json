@@ -564,6 +564,13 @@
           "size": 38933256,
           "sha256": "ee45931b0bf28e88b9f7507fa318da2df321ca72de7c300152649d39ea232bc4",
           "notes": "Act 1 demo v0.95: the open paddocks on days 1 to 3 answer back as you cross them: quail, a rabbit, butterflies and cloud shadow. From a feel test; not scored"
+        },
+        {
+          "version": "0.96",
+          "path": "forge/platform/builds/scape/0.96/index.html",
+          "size": 38934150,
+          "sha256": "9dc215027ee97217cabce62bdc27c79d1757c89b9a8f8eee5232971c6522be18",
+          "notes": "Act 1 demo v0.96: the goal thought drifts back when you stop or wander"
         }
       ],
       "release": "upcoming",
