@@ -4,6 +4,10 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~07:05 AEDT · Toy link: 0.2.73 with the updated attack drawings
+- The toy link now has 0.2.73 with the attack drawings updated for it (attack-poses v1.3, forge 84fed24): every new air move and Warden's up E has its drawing. Catalyst stays clean (no drawings).
+- Checks on the toy link build: rules 17, look 19/19, defaults 24 (toy link), routes 16, same fight tick for tick as the clean build. Keys 27/28: four-fighter frame rate 47 here, and the clean build read 46 in the same minute, so that's this machine.
+
 ## 26 Dec 2026 ~06:49 AEDT · Last three air slots built, held (draft 0.2.74, not shipped)
 - Correction to the 0.2.73 entry: on the ground no move is shared any more, but in the air only four of seven slots are each fighter's own. Air up Space, air up E and air down E are still the shared set in 0.2.73.
 - Those three are built for all eight (0 of 56 air slots shared; balance within 6 points), but held: the effects-lock check read 18/19 (four-way heat 0.44 on its four fights, floor 0.45; 24 fights read 0.481 against 0.489). Waits for a call: widen the check, or keep them shared. Draft in qa/strings-audit-0.2.73/.
