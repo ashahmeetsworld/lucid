@@ -690,6 +690,13 @@
           "size": 42039371,
           "sha256": "5bf49514c9f56d5704261a221bb88d4a8402b25eb58410cedd60a570c0b5e3d2",
           "notes": "Act 1 demo v0.99.14: the cart, sheep and people in episode 7 no longer vanish, and stuck saves come right; act and episode number in the top left instead of the clock"
+        },
+        {
+          "version": "0.99.15",
+          "path": "forge/platform/builds/scape/0.99.15/index.html",
+          "size": 42100545,
+          "sha256": "34b3734147fe379a144fc0127bed673a44351ae8968893f4443ce7c29a6d78a8",
+          "notes": "Act 1 demo v0.99.15: Episodes 13, 15 and 16 no longer freeze when a companion gets stuck; the harbour no longer freezes the first time you see it"
         }
       ],
       "release": "upcoming",
