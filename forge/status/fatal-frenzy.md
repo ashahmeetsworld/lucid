@@ -4,6 +4,13 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:05 AEDT · toy 0.2.29 (toy link only): the explosiveness comes back
+
+- His 18:37 play notes (Echo best, rocket rider out, spectacle lost, animation, controls, combos, Easy bot boring). Shipping rule changed: Catalyst only gets monumental builds now.
+- Found why the effects felt smaller: the 0.2.13 rules cut launches, heat and number size. 0.2.29 brings them back without changing the rules, and keeps fighters readable by drawing them on top of the burst for a beat.
+
+---
+
 ## 25 Dec 2026, ~18:50 AEDT · toy 0.2.28 shipped (fighter select says what each fighter owns)
 
 - Your card shows the hovered fighter's owned rule in two lines. Fixed TIME 3:00 (the clock is 5:00) and clipped names.
