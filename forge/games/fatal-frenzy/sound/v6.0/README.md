@@ -26,7 +26,9 @@ The video and the page were fine: no added delay. The sound was the wrong shape.
 - No one has heard it. All checks are measurements and a sound classifier.
 - The classifier still hears more thwack than crunch on most hits, though less than in v5.0 (thwack .42 to about .30, muffled boom 32% to 5%).
 - Without the glow, some hits lean towards a firecracker. Softer pops were added after the second review and helped only a little.
-- The last small polish (pops, two swapped takes, slower finisher glow) was measured by the maker, not re-reviewed.
+- The last small polish has now been checked separately and passes. The fight lost a little crunch in the swapped takes.
+- The finisher's second loop sounds slightly watery to the classifier.
+- A crunchier alternative is in `../v6.1/`.
 
 ## Rebuild
 `tools/engine.py` cuts and layers the recordings, `k.json` holds the balance, `hits.py` and `fight.py` are the maps, `ship.sh` joins sound to picture. `look.py` checks sync, `size.py` loudness order, `ear6.py` crunch against thwack. Paths point at the working machine (`~/v6`, `/tmp/v5`, `/tmp/v6`). The finisher is toy 0.2.54, seed 6, Grappler v Bouncer. Every recording is CC0 with its page read (`sources.csv`).

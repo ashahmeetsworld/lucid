@@ -3,6 +3,7 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-26 · Fatal Frenzy · TRANSFER.md: draw the moments that aren't moves; they're often the most personal.
 - 2026-12-26 · Fatal Frenzy · TRANSFER.md: new attack poses by reposing approved art, judged as black shapes; the recover frame fails most.
 - 2026-12-26 · Fatal Frenzy · TRANSFER.md: a hit has to sound as long as it looks; shimmer stays under the break.
 - 2026-12-26 · Fatal Frenzy · TRANSFER.md: make sound real and in sync before giving it personality; check recordings for hidden second hits.

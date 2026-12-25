@@ -565,3 +565,18 @@ For the A·M·W OS / Zeitgeist Hub:
 - Checked: three reviews on black shapes, all eight named and passed, no two fighters' strikes clash. The fight is unchanged with them on or off.
 - DRAFT until he has seen them. Behind the same switch, not on Catalyst. Handed to the build thread.
 - For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · attack poses v1.2, signatures, every direction and the air
+- Done: each fighter's signature moments, down, forward and up Space, and the air hits, for all eight. games/fatal-frenzy/art/attack-poses-v1.2/. v1.0 and v1.1 are untouched. Before and after: before-after-v1.2.jpg there. One short film per fighter, first Space string into the heavy.
+- Checked: three reviews on black shapes, all eight named each time. Six poses redrawn after the last review haven't been seen by a reviewer. The fight is unchanged with them on or off.
+- DRAFT until he has seen them. Behind the same switch, not on Catalyst. Handed to the build thread.
+
+---
+
+## 26 Dec 2026 · sound v6.1, a crunchier alternative
+- Why: v6.0 still measured as more thwack than crunch, so there is a second direction to compare it with.
+- Done: the heavy hit and the ten second fight, both with glow. games/fatal-frenzy/sound/v6.1/. A separate reviewer passed it, and v6.0's last changes too.
+- Waiting on his ear: v6.0 or v6.1. Nothing in the toy, nothing shipped.
+- For the A·M·W OS / Zeitgeist Hub: nothing.
