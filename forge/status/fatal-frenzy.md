@@ -385,3 +385,11 @@ For the A·M·W OS / Zeitgeist Hub:
 
 For the A·M·W OS / Zeitgeist Hub:
 - Fatal Frenzy has a date: 1 February 2027, feeling 8/10 (his words, 25 Dec 2026). Not a public release date.
+
+---
+
+## 26 Dec 2026 · three main menus with a switch
+- His calls: Fault Line is the menu ("thats it for sure no dobut"), live as soon as possible; the site and deck logo in place of ours; Skyline kept; a third between the two; a small button in the game to switch, and he chooses over time.
+- Done: Fault Line is in the toy from 0.2.46. Skyline, the third look and the switch are ready in games/fatal-frenzy/design/main-menu-v1.2/ (weld.py, test.js, README). A separate reviewer checked the third look.
+- Review page, all three playable: https://claude.ai/artifact/4DwLyKDxMh9L6GGGkHQFBV.
+- No change to the fight: replay hash identical with and without the menu.
