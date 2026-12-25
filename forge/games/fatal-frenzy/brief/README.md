@@ -30,6 +30,9 @@ One essence at a time, each with an end date (HIS: "lets do them one by one"; "k
 - AGREED 01:57 ("yesss this is more like it"), and HIS addition: "each arena could have its own version of this", like "a crumbling building falling int oteh pit". The cracks are shared; how each arena gives way is its own. Numbers stay draft.
 - The answer he agreed (replaces the rising glow and "low charges, high leaks"): the abyss stays far below and the cracks climb. People and floors crack the same way: cracked is powerful and close to breaking. A floor is whole, cracked, then open; big slams, falls and a slow creep crack it. A fall sends the held frenzy up the cracks. The city builds a floor on top. Drawing: design/arena-logic-v1.1/.
 
+## The three main arenas (HIS call, 26 Dec 2026, 02:07 AEDT)
+Breaks, sinks and splits are "the main 3 arenas to beign", all "set in unqiue places within the setting that each shwocase the world and city at alrge". Places are OUR DRAFT: breaks = a skyscraper still being built, near the top (what the city wants to be) · sinks = a grand old hotel halfway down, lights still on (what it was) · splits = a night market on a bridge street between two towers (who lives in it). This run stops at 10:00 am, 26 Dec.
+
 ## Settled (his, 25 Dec 2026, 21:50 AEDT)
 - "A gift, and too much of it" for each fighter: he backs it.
 - The abyss rises, and arenas get taller: "A RISING FLOOR AND A TALL ARENA OF PLATFORMS!"

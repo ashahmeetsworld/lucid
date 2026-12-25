@@ -1,9 +1,9 @@
 {
- "updated": "Sat 26 Dec, 2:04 am Melbourne time",
- "now": "Hexer's bolt spam, then the block that steals frenzy",
+ "updated": "Sat 26 Dec, 2:10 am Melbourne time",
+ "now": "Three main arenas, running until 10 am",
  "sections": [
   {
-   "title": "Settled and built",
+   "title": "Settled",
    "note": "You've already called these. They go live as they pass.",
    "items": [
     [
@@ -25,6 +25,31 @@
      "done",
      "Hexer's old Q moves to her Space",
      "0.2.41"
+    ],
+    [
+     "doing",
+     "Arena 1, it breaks: a skyscraper still being built",
+     "You"
+    ],
+    [
+     "todo",
+     "Arena 2, it sinks: a grand old hotel sliding into the pit",
+     "You"
+    ],
+    [
+     "todo",
+     "Arena 3, it splits: a night market on a bridge street",
+     "You"
+    ],
+    [
+     "todo",
+     "Playtest every arena: 1 to 3 bots, all difficulties, every kind of player",
+     "You"
+    ],
+    [
+     "todo",
+     "Your fighter comments",
+     "You"
     ]
    ]
   },
@@ -124,11 +149,6 @@
    "title": "Later",
    "note": "",
    "items": [
-    [
-     "todo",
-     "Second arena: a crumbling building that sinks into the pit",
-     "After the first"
-    ],
     [
      "todo",
      "Check-in: are the first three fighters an 8?",
