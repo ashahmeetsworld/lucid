@@ -9,7 +9,7 @@ const {chromium} = require('playwright'); (async () => { const [F, ST, O] = proc
     if (s.mode === 'over') { log.push(t + 's DONE'); break; } if (s.mode !== 'play') { await go(0, 0); await hold('KeyQ', false); await p.waitForTimeout(60); continue; }
     if (ST === 'still' && s.id === 'r1') { await p.waitForTimeout(100); continue; } if (ST === 'mash' && s.id === 'r1') { await tap(['Space', 'Space', 'KeyQ', 'Tab', 'ShiftLeft', 'ArrowLeft', 'ArrowRight', 'ArrowRight', 'ArrowUp', 'ArrowDown'][Math.floor(Math.random() * 10)]); continue; }
     if (s.id === 'ent') { if (s.op > .85) { const d = s.x < 400 ? 322 : 478; await go(d - s.x, Math.abs(d - s.x) > 6 ? 0 : -20, 3); await p.waitForTimeout(40); continue; } if (s.both) { await go(0, 0); await p.waitForTimeout(80); continue; }
-      if (s.first < 0 || s.cp[s.first] <= 0) { if (s.y > 250 && Math.abs(286 - s.x) > 6) await go(286 - s.x, 0); else if (s.y > 245) await go(0, -10); else { await go(0, 0); await tap('Space'); } await p.waitForTimeout(40); continue; }
+      if (s.first < 0 || s.cp[s.first] <= 0) { if (s.y > 318) await go(0, -10); else if (s.y > 250 && Math.abs(286 - s.x) > 6) await go(286 - s.x, 0); else if (s.y > 245) await go(0, -10); else { await go(0, 0); await tap('Space'); } await p.waitForTimeout(40); continue; }
       await go(0, 0); const m = await p.evaluate(() => { const M = __a2.units[1]; return Math.abs(M.x - 514) < 14 && M.y < 252; }); if (m) { if (s.who !== 'mender') await tap('Tab'); else await tap('Space'); } await p.waitForTimeout(80); continue; }
     if (s.up < 1) { await p.waitForTimeout(80); continue; }
     if (s.gap >= 1) { await hold('KeyQ', false); await go(470 - s.x, Math.abs(470 - s.x) > 12 ? 0 : 246 - s.y, 3); await p.waitForTimeout(40); continue; }

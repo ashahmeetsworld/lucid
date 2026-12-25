@@ -116,3 +116,7 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **Check it's on in the build, not in the commit note** (25 Dec 2026, Scape beats book): before a document says a feature is live, look for its switch or its picture in the shipped file. A guide bird was named in a commit but switched off in the build, and nearly went into the book.
 
 - **Repaint a room without breaking it (Scape, 25 Dec 2026).** Keep the old footprint, doors and prompts and change only the picture. Build one shared kit (walls, windows, shelves, counters, light) first, so each later room takes minutes. The boxes that hide a person behind furniture must cover only the furniture: ours included the wall above the counter and hid every shopkeeper. Before painting, check that a door still opens onto the room.
+
+## 25 Dec 2026 · Scape · Look through the whole board before saying there is no picture
+- We told Ashah there were no pictures for a dungeon. The board had a crypt, two graveyards and a doorway that fitted. Open every picture on the board before you say one is missing, and before you draw from your own head.
+- Show the entrance and the room as separate things to judge. Ashah loved one and wanted the other designed together first.
