@@ -34,5 +34,7 @@ r=await easeRun(0,'normal');ok('ease off switched off: the bot keeps pressing',!
 const duelRun=(D,bots)=>ev(([D,bots])=>{FF.rules.duel=D;FF.start({players:1,bots,level:'idle',p1:'grap',seed:3});const S=FF.state,a=S.F[0],t=S.F[1];FF.run(30);a.x=0;t.x=60;t.y=0;a.face=1;t.frenzy=0;FF.run(1,[FF.B.HEAVY]);FF.run(40);const r=t.frenzy;FF.rules.duel=0;return r;},[D,bots]);
 {const on=await duelRun(1,1),off=await duelRun(0,1),four=await duelRun(1,3),fourOff=await duelRun(0,3);
 ok('a 1v1 fills frenzy faster (draft)',on>off*1.4,{on,off});ok('a 4-way fills frenzy as before',Math.abs(four-fourOff)<0.01,{four,fourOff});}
+{const sh=(on)=>ev((on)=>{FF.rules.shrink=on;FF.start({players:1,bots:1,level:'idle',p1:'grap',seed:3});const S=FF.state,a=S.F[0];const w=[];for(const t of [119,121,181,241]){while(S.elapsed<t*60)FF.run(1);w.push(S.mw);}a.x=500;a.y=0;a.vy=0;a.ground=true;FF.run(20);const fell=a.y>20||a.lives<3;FF.rules.shrink=0;return {w,fell};},on);
+ const on=await sh(1),off=await sh(0);ok('the ground breaks away in three stages (draft)',on.w.join()==='800,560,360,200'&&on.fell,on);ok('ground stays whole with the draft off',off.w.join()==='800,800,800,800'&&!off.fell,off);}
 ok('no page errors',errs.length===0,errs);
 console.log(pass+'/'+n+' passed');await b.close();})();

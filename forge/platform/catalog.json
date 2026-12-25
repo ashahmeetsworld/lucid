@@ -858,6 +858,13 @@
           "size": 43643147,
           "sha256": "b24cbb484c6ca43e24c944e441ae613fecbdde2196d4a616af709460bd36cd5c",
           "notes": "Act 1 demo v0.99.38: Days 2 and 3: the dog leads the walks home and to the dam; three stutters gone"
+        },
+        {
+          "version": "0.99.39",
+          "path": "forge/platform/builds/scape/0.99.39/index.html",
+          "size": 43644577,
+          "sha256": "103a05b0aebd57dd09ff6e9b884412b8be87d0150eebe2c6a558cc01b51caae8",
+          "notes": "Ep 9: walk past the two seats and the fire calls you back"
         }
       ],
       "release": "upcoming",

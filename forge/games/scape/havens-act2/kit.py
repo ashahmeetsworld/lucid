@@ -60,7 +60,7 @@ class Thing:
     def __init__(s, spr, x, y, roof=0, lift=0, solid=None, name='', key=None, mirror=1.0, tag=None, shadow=0): s.spr, s.x, s.y, s.roof, s.lift, s.solid, s.name, s.key, s.mirror, s.tag, s.shadow = spr, int(x), int(y), roof, lift, solid, name, key if key is not None else y, mirror, tag, shadow
 
 class Place:
-    def __init__(s, w, h, ambient, seed=1): s.w, s.h = w, h; s.g = Spr(w, h); s.things = []; s.lights = []; s.amb = np.array(ambient, np.float32); s.wet = np.zeros((h, w), np.float32); s.walk = np.zeros((h, w), bool); s.rng = random.Random(seed); s.meta = {}; s.sky = np.ones((h, w), np.float32); s.steps = 14; s.sun = np.float32(1)
+    def __init__(s, w, h, ambient, seed=1): s.w, s.h = w, h; s.g = Spr(w, h); s.things = []; s.lights = []; s.amb = np.array(ambient, np.float32); s.wet = np.zeros((h, w), np.float32); s.walk = np.zeros((h, w), bool); s.rng = random.Random(seed); s.meta = {}; s.sky = np.ones((h, w), np.float32); s.steps = 14; s.sun = np.float32(1); s.tone = None
     def add(s, spr, x, y, **k):
         t = Thing(spr, x, y, **k); s.things.append(t)
         if t.solid: a, b, c, d = t.solid; s.block(t.x + a, t.y + b, t.x + c, t.y + d)
@@ -113,7 +113,7 @@ class Place:
             X = np.broadcast_to(np.arange(w, dtype=np.float32)[None, :] + t.x, (h, w)); Zb, Yb = np.broadcast_to(Z, (h, w)), np.broadcast_to(Y, (h, w))
             L = s._lamps(X, Yb, Zb, (t.x, t.y - t.roof, t.x + w, t.y), False)
             if t.roof: L[:t.roof] *= .55
-            my = int(min(H - 1, max(0, t.y))); mx = np.clip(np.arange(w) + t.x, 0, W - 1); amb = s.amb[None, None, :] * s.sky[my, mx][None, :, None]
+            my = int(min(H - 1, max(0, t.y))); mx = np.clip(np.arange(w) + t.x, 0, W - 1); amb = s.amb[None, None, :] * s.sky[my, mx][None, :, None] * (1 if s.tone is None else s.tone[my][None, None, :])
             v = s.shade(sp.c, sp.e, L, amb); t.v = v; out.append(t)
             if t.mirror:                                                                        # what the wet ground sees of it
                 fh = h - t.roof
@@ -123,6 +123,7 @@ class Place:
                     j = h - 1 - z; xa, xb = max(0, t.x), min(W, t.x + w)
                     if xb <= xa: break
                     m = sp.a[j, xa - t.x:xb - t.x]; row = v[j, xa - t.x:xb - t.x]; k = (1 - .55 * z / max(60, fh)) * t.mirror; refl[yy, xa:xb][m] = row[m] * k; has[yy, xa:xb][m] = 1
+        if s.tone is not None: s.sun = s.sun * s.tone[:, None, :]
         L = s._lamps(np.broadcast_to(xs, (H, W)), np.broadcast_to(ys, (H, W)), np.zeros((H, W), np.float32), (0, 0, W, H), True); s.L = L
         g = s.shade(s.g.c, s.g.e, L, s.amb[None, None, :] * s.sky[..., None] * s.sun, s.steps < 20)
         if s.wet.any():

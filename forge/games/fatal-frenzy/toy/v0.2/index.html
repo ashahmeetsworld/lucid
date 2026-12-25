@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.36';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.38';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -230,11 +230,15 @@ const CHARGE_FIRST=30*60, CHARGE_EVERY=40*60, CHARGE_GAIN=35;
 const MAIN={x0:-800,x1:800,depth:160};
 const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-360}];
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
+/* DRAFT v0.2.37 the ground breaks away in three stages (RULES.shrink, off until he agrees): so a long fight has to come to a head. Each stage is shown first: the cracks over the doomed edge glow for 5 seconds, then it falls into the abyss. Platforms stay. Half-widths: 800 > 560 > 360 > one 200 island. */
+const SHRINK=[{at:120*60,w:560},{at:180*60,w:360},{at:240*60,w:200}],SHRINK_WARN=300;
+function mainW(S){let w=800;if(RULES.shrink&&!S.opts.tutorial&&!S.opts.training)for(const z of SHRINK)if(S.elapsed>=z.at)w=z.w;return w;}
+function shrinkNext(S){if(!RULES.shrink||S.opts.tutorial||S.opts.training)return null;for(const z of SHRINK)if(S.elapsed<z.at)return S.elapsed>=z.at-SHRINK_WARN?z:null;return null;}
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
 /* 25 Dec 19:15 his call: the effects stay exactly as 0.2.11. Layers that sat over or toned the effects are OFF (danger, pops, hold), and per-fighter weight can only add, never shrink. Locked by tests/look.js */
 const TUNE={mood:1,danger:0,pops:0,flub:1,arc:1,hold:0,boom:1,swing:1,hitW:1,motion:1,invBlend:1,pullUnbl:1,holdGrab:0.85,brokeOut:8,bufBlock:1,read:4,anticE:1,cmbGap:20,brokeLock:1,calm:1,see:1,whiff:1,lungeRe:10,noTrade:1,antic:16,decayFrom:4,decay:0.07,recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
-const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
+const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0,ghosts:1,blue:1,ease:1,duel:0,shrink:0,lossRep:0} /* ghosts and blue = DRAFTS (v0.2.16): knocked-out players steer abyss eruptions; an eruption hits the clear leader harder. 0 switches each off */; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
@@ -280,7 +284,7 @@ function mkF(slot,kind,isBot,level,name){
 function botKindFor(p1,i){if(FT[p1]){const o=PLAY_SIM.filter(k=>k!==p1);return o.length?o[i%o.length]:p1;}return (i%2===0?(p1==='A'?'B':'A'):p1);}
 function newMatch(o){
   const S={v:VERSION,tick:0,elapsed:0,clock:MATCH_F,rs:(o.seed>>>0)||1,freeze:0,poster:null,ending:0,over:false,winner:-1,sd:false,
-    nextCharge:CHARGE_FIRST,charge:null,P:[],F:[],Z:[],G:[],H:[],lowG:0,dark:0,tide:null,close:null,raid:null,events:[],log:[],opts:JSON.parse(JSON.stringify(o))};
+    nextCharge:CHARGE_FIRST,charge:null,P:[],F:[],Z:[],G:[],H:[],lowG:0,dark:0,tide:null,close:null,raid:null,events:[],log:[],opts:JSON.parse(JSON.stringify(o)),mw:800};MAIN.x0=-800;MAIN.x1=800;
   let slot=0;
   for(let i=0;i<o.players;i++){const f=mkF(slot,i===0?o.p1:o.p2,false,null,(o.names&&o.names[i])||('P'+(i+1)));f.prev=(o.prev0&&o.prev0[i])|0;S.F.push(f);slot++;}
   for(let i=0;i<o.bots;i++){const k=(o.botKinds&&o.botKinds[i])||botKindFor(o.p1,i);S.F.push(mkF(slot,k,true,o.level,'BOT '+(i+1)));slot++;}
@@ -308,7 +312,7 @@ function ghostBot(S,f){ /* a knocked-out bot: drift under the leader (or the nea
   if(f.gcd===0&&Math.abs(dx)<40&&(S.tick+f.slot*7)%4===0)k|=B.LIGHT;return k;}
 /* ---------- the step ---------- */
 function step(S,ins){
-  S.tick++;
+  S.tick++;MAIN.x0=-(S.mw||800);MAIN.x1=S.mw||800;
   for(const f of S.F){
     if(f.st==='atk')f.lastAtkE=S.tick;
     if(f.out){if(RULES.ghosts&&!S.ending&&!S.over)ghostStep(S,f,f.isBot?ghostBot(S,f):(ins[f.slot]|0));f.inp=0;f.prev=0;continue;}
@@ -321,6 +325,7 @@ function step(S,ins){
   if(S.over) return;
   if(S.ending>0){if(--S.ending===0) S.over=true; return;}
   S.elapsed++;
+  {const nz=shrinkNext(S);if(nz&&S.elapsed===nz.at-SHRINK_WARN)ev(S,'crackwarn',{w:nz.w});const w=mainW(S);if(w!==(S.mw||800)){ev(S,'breakaway',{from:S.mw||800,w});S.mw=w;MAIN.x0=-w;MAIN.x1=w;}}
   if(!S.sd&&!S.opts.training&&--S.clock<=0){S.clock=0;bell(S);if(S.ending)return;}
   if(S.elapsed>=S.nextCharge){S.nextCharge+=CHARGE_EVERY;if(!S.charge){S.charge={x:0,y:-70};ev(S,'cspawn',{x:0,y:-70});}}
   for(const f of S.F) upd(S,f);
@@ -872,7 +877,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 const DEF={players:1,p1:'ass',p2:'rush',bots:1,level:'easy'};
 const settings=load('ff.settings',DEF);if(settings.p1==='rock')settings.p1='echo';if(settings.p2==='rock')settings.p2='hex';
 /* v0.2.20 the undecided rules are DRAFTS he can switch in Settings (saved with the settings) */
-function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;}
+function applyDrafts(){RULES.ghosts=settings.dGhost===false?0:1;RULES.blue=settings.dBlue===false?0:1;TUNE.brokeLock=settings.dLock==null?1:settings.dLock;RULES.ease=settings.dEase===false?0:1;RULES.duel=settings.dDuel===true?1:0;RULES.shrink=settings.dShrink===true?1:0;RULES.lossRep=settings.dLoss===true?1:0;}
 const stats=load('ff.stats',{matches:0,wins:0,kos:0,falls:0,finishers:0});
 if(Q.get('players'))settings.players=clamp(+Q.get('players'),1,2);
 if(Q.get('bots'))settings.bots=clamp(+Q.get('bots'),0,3);
@@ -962,7 +967,7 @@ function tickSelect(){
     if(e&M.back){if(sel.pick[i])sel.pick[i]=null;else if(i===0)screen='title';else p2Leave();}
   }
 }
-function startMatch(o){
+function startMatch(o){LR.st={};LR.shots=[];LR.note=null;
   const user=lucidUser();
   const opts=Object.assign({players:settings.players,p1:settings.p1,p2:settings.p2,bots:settings.bots,level:settings.level,
     seed:(Q.get('seed')?+Q.get('seed'):(Date.now()%2147483647))|0,names:[user?user.name:'P1','P2'],lucidId:user?user.id:null},o||{});
@@ -1031,7 +1036,7 @@ function simStep(ins){S.log.push(ins.slice());step(S,ins);if(S.opts.tutorial)tut
 /* v0.2.5 menu actions shared by keys and mouse */
 function titleAct(i){menuI=i;if(i===0)enterSelect();else if(i===1)toast={s:'CAMPAIGN COMES AFTER BRAWL IS PERFECT',t:120};else if(i===2)enterSelect('training');else{screen='settings';setI=0;}}
 function setAct(i,ok){setI=i;if(i===0)settings.shake=settings.shake===true?'soft':settings.shake==='soft'?false:true; /* v0.2.35 WILD (default) / SOFT / OFF */else if(i===1)settings.rumble=!settings.rumble;else if(i===2){settings.fps=!settings.fps;showFps=settings.fps;}
-  else if(i===3)settings.flash=settings.flash===false;else if(i===4)settings.dGhost=!RULES.ghosts;else if(i===5)settings.dBlue=!RULES.blue;else if(i===6)settings.dLock=((TUNE.brokeLock|0)+1)%3;else if(i===7)settings.dEase=!RULES.ease;else if(i===8)settings.dDuel=!RULES.duel;else if(i===9&&ok)screen='controls';else if(i===10&&ok)screen='title';applyDrafts();save('ff.settings',settings);}
+  else if(i===3)settings.flash=settings.flash===false;else if(i===4)settings.dGhost=!RULES.ghosts;else if(i===5)settings.dBlue=!RULES.blue;else if(i===6)settings.dLock=((TUNE.brokeLock|0)+1)%3;else if(i===7)settings.dEase=!RULES.ease;else if(i===8)settings.dDuel=!RULES.duel;else if(i===9)settings.dShrink=!RULES.shrink;else if(i===10)settings.dLoss=!RULES.lossRep;else if(i===11&&ok)screen='controls';else if(i===12&&ok)screen='title';applyDrafts();save('ff.settings',settings);}
 function pauseAct(i){pauseI=i;if(i===0)screen='play';else if(i===1)startMatch(Object.assign({},lastOpts,{seed:(lastOpts.seed+1)|0}));else screen='title';}
 function selOpt(cfg,ch_){if(cfg===0){if(sel.p2on)p2Leave();else{const P=pads();if(P.length)p2Join(P.length-1);else toast={s:'PLUG IN A CONTROLLER FOR PLAYER 2',t:120};}}
   else if(cfg===1){settings.bots+=ch_;fixCounts();}
@@ -1045,7 +1050,7 @@ function tick(){
     if(ue&U.right)menuI=3;if((ue&U.left)&&menuI===3)menuI=0;
     if(ue&U.ok)titleAct(menuI);
   }else if(screen==='select'){tickSelect();
-  }else if(screen==='settings'){const n=11;
+  }else if(screen==='settings'){const n=13;
     if(ue&U.up)setI=(setI+n-1)%n;if(ue&U.down)setI=(setI+1)%n;
     const flip=(ue&(U.left|U.right|U.ok));
     if(flip)setAct(setI,ue&U.ok);
@@ -1148,7 +1153,7 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
       case 'erupt':{const g=S&&S.F[e.s],c=g?pcol(g):CREAM;this.ring(e.x,-6,c,46);break;}
       case 'pop':if(S.F[e.s]&&!S.F[e.s].isBot&&!stats.fzUsed&&!S.opts.tutorial){stats.fzUsed=1;save('ff.stats',stats);}this.xrs[e.s]=22;this.xrHit(e.s,e.x,e.y-50,10);SFX.play('frenzy',1,e.x);this.chaos+=8;this.burst(e.x,e.y-50,18,40);this.split(10);this.flash(2,0);this.kick(10,20);this.flood={c:col,t:20};this.ring(e.x,e.y-50,col,90);if(S&&!S.F[e.s].isBot)rumble(e.s,300,0.8,0.8);break;
       case 'finisher':SFX.play('finisher',1,e.x);this.chaos+=12;this.pops=this.pops.filter(q=>!q.fin&&Math.abs(q.x-e.x)>200);this.banner=null;this.pops.push({s:e.s,v:e.v,x:e.x,y:e.y-170,val:999,l:80,m:80,bump:9,at:this.rt||0,big:true,fin:true,tilt:-0.08});this.split(3);this.cutin={a:e.s,v:e.v,t:70,m:70,w:8};this.xray=72;this.xrayV=e.v;this.xrHit(e.v,e.x,e.y,18);this.edge=0;this.kick(8,14);this.slowT=this.slowM=72;this.finV=e.v;this.finP=[e.x,e.y];this.finZ=Math.abs(e.x)<MAIN.x1-40&&e.y<=MAIN.depth&&e.y>-520;this.lastFlash=-999;this.flash(3,0);this.splat(e.x,e.y,18,1,col,12);this.splat(e.x,e.y,18,-1,col,12);if(S&&!S.F[e.s].isBot)rumble(e.s,400,1,1);break;
-      case 'ko':SFX.play('ko',0.85,e.x);this.kick(12,20);this.split(9);this.burst(e.x,e.y,12,26);for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,v=6+Math.random()*14;
+      case 'ko':lrKo(e);SFX.play('ko',0.85,e.x);this.kick(12,20);this.split(9);this.burst(e.x,e.y,12,26);for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,v=6+Math.random()*14;
         this.parts.push({k:i%2?'spark':'ink',x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:40,m:40,s:6+Math.random()*10,c:i%2?col:INK});}
         this.slash.push({x:e.x,y:e.y,c:col,l:30});if(S&&!S.F[e.s].isBot)rumble(e.s,350,1,0.6);break;
       case 'land':{const K=S&&S.F[e.s]?S.F[e.s].kind:null,w=TUNE.motion?((MPROF[K]||{}).dust||1):1;this.dust(e.x,e.y,Math.round((e.v>12?8:4)*Math.max(1,w)),w);}break;
@@ -1165,7 +1170,7 @@ const fx={xrs:{},xrO:{},xrCD:{},xrB:0,xrBM:1,xrBP:null,slowT:0,slowM:1,finV:-1,f
       case 'shake':{const ft=FT[S.F[e.s].kind];this.banner={s:ft.fzn+' · '+ft.shn,c:ft.col,t:110,m:110};this.kick(16,26);this.split(12);this.flash(3,3);this.burst(e.x,e.y-50,24,52);break;}
       case 'respawn':this.ring(e.x,e.y-50,col,60);break;
     }}},
-  update(){this.rt=(this.rt||0)+1;for(const a of this.after)a.l--;this.after=this.after.filter(a=>a.l>0);if(this.banner&&--this.banner.t<=0)this.banner=null;
+  update(){this.rt=(this.rt||0)+1;lrTrack();for(const a of this.after)a.l--;this.after=this.after.filter(a=>a.l>0);if(this.banner&&--this.banner.t<=0)this.banner=null;
     this.ca*=0.82;if(this.ca<0.3)this.ca=0;if(this.inv>0)this.inv--;if(this.impact>0)this.impact--;if(this.rush>0)this.rush--;
     for(const k in this.jolt)if(--this.jolt[k]<=0)delete this.jolt[k];
     if(S){this.ready=this.ready||{};for(const f of S.F){const r=f.frenzy>=100&&f.fz===0&&!f.out;if(r&&!this.ready[f.slot])SFX.play('charge',0.75,f.x);this.ready[f.slot]=r;}}
@@ -1268,6 +1273,8 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'stuff':fx.crescents(e.x,e.y,-d,CREAM,2,{r:38,l:12});fx.flame(e.x,e.y,50,-d,CREAM,nc,{n:8,l:10});break;
     case 'tether':fx.beam(e.x,e.y,e.x2,e.y2,nc,{w:6,ribbon:true,l:16});break;
     case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
+    case 'crackwarn':fx.kick(4,12);fx.banner={s:e.w<=200?'THE LAST EDGES CRACK':'THE EDGES ARE CRACKING',c:'#9be8ff',t:110,m:110};break;
+    case 'breakaway':for(const sd of[-1,1]){const x=sd*(e.w+e.from)/2;fx.prism(x,-20,120,{n:14,l:22});for(let i=0;i<6;i++)fx.dust(sd*(e.w+(e.from-e.w)*i/5),0,3,2);fx.ring(sd*e.w,-6,'#9be8ff',60);}fx.kick(10,22);fx.flash(2,0);fx.banner={s:e.w<=200?'ONE ISLAND LEFT':'THE GROUND GIVES WAY',c:'#9be8ff',t:110,m:110};break;
     case 'boom':fx.flame(e.x,e.y,70,0,CREAM,nc,{n:14,l:16});fx.prism(e.x,e.y-20,80,{n:10,l:16});break;
     case 'crit':fx.flame(e.x,e.y,84,0,'#ffffff',FT.ass.col,{n:16});fx.crescents(e.x,e.y,1,CREAM,2,{r:36});fx.crescents(e.x,e.y,-1,CREAM,2,{r:36});break;
   }}}
@@ -1430,7 +1437,7 @@ const AR=(()=>{
       screenXf();if(!A.vg||A.vgW!==cw){const e=cw*0.16,l=ctx.createLinearGradient(0,0,e,0);l.addColorStop(0,'rgba(0,0,4,0.6)');l.addColorStop(1,'rgba(0,0,4,0)');
         const r=ctx.createLinearGradient(cw,0,cw-e,0);r.addColorStop(0,'rgba(0,0,4,0.6)');r.addColorStop(1,'rgba(0,0,4,0)');A.vg=[l,r,e];A.vgW=cw;}
       ctx.fillStyle=A.vg[0];ctx.fillRect(0,0,A.vg[2],ch);ctx.fillStyle=A.vg[1];ctx.fillRect(cw-A.vg[2],0,A.vg[2],ch);},
-    floor(){const F=A.floor;ctx.drawImage(F.c,MAIN.x0,-F.top*PX,F.c.width*PX,F.c.height*PX);
+    floor(){const F=A.floor;const cut=MAIN.x1<800;if(cut){ctx.save();ctx.beginPath();ctx.rect(MAIN.x0,-F.top*PX-400,MAIN.x1-MAIN.x0,F.c.height*PX+800);ctx.clip();}ctx.drawImage(F.c,-800,-F.top*PX,F.c.width*PX,F.c.height*PX);if(cut)ctx.restore();
       {const g=ctx.createLinearGradient(0,20,0,MAIN.depth);g.addColorStop(0,'rgba(2,3,8,0.1)');g.addColorStop(1,'rgba(2,3,8,0.85)');ctx.fillStyle=g;ctx.fillRect(MAIN.x0,20,MAIN.x1-MAIN.x0,MAIN.depth-20);}
       for(const x of[MAIN.x0+60,MAIN.x1-108,-24]){for(let k=0;k<3;k++){ctx.fillStyle=k%2?'#0d1020':'#080a13';ctx.fillRect(x+k*6,MAIN.depth+k*36,48-k*12,36);}
         ctx.fillStyle='#8a7442';ctx.fillRect(x,MAIN.depth,48,3);
@@ -1463,6 +1470,11 @@ function drawWorld(sil){
       ctx.globalAlpha=0.22+0.1*Math.sin(S.tick*0.5);ctx.fillStyle=top;
       for(let i=0;i<20;i++){const x=MAIN.x0+i*80,hh=30+((S.tick*7+i*53)%50);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+40,-hh);ctx.lineTo(x+80,0);ctx.fill();}
       ctx.globalAlpha=1;ctx.fillRect(MAIN.x0,-2,MAIN.x1-MAIN.x0,6);}
+    {const z=S&&shrinkNext(S);if(z){const k=1-(z.at-S.elapsed)/SHRINK_WARN,bl=(S.tick>>(k>0.7?1:2))&1?1:0.6,c=FT.hex?'#9be8ff':CREAM;ctx.save();ctx.globalCompositeOperation='lighter';
+      for(const sd of[-1,1]){const a=sd*z.w,b=sd*MAIN.x1;ctx.globalAlpha=(0.12+0.3*k)*bl;ctx.fillStyle='#6a3cff';ctx.fillRect(Math.min(a,b),-6,Math.abs(b-a),MAIN.depth*0.6);
+        ctx.globalAlpha=(0.5+0.5*k)*bl;ctx.strokeStyle=c;ctx.lineWidth=3+k*5;ctx.beginPath();ctx.moveTo(a,-4);for(let i=1;i<=8;i++)ctx.lineTo(a+sd*((i%2)?10:-6)*(1+k),i*MAIN.depth/8);ctx.stroke();
+        ctx.lineWidth=2;ctx.globalAlpha=(0.25+0.45*k)*bl;ctx.beginPath();for(let i=0;i<5;i++){const x=a+(b-a)*(i+0.5)/5;ctx.moveTo(x,-2);ctx.lineTo(x+((i%2)?14:-14),MAIN.depth*0.35);}ctx.stroke();}
+      ctx.restore();}}
     AR.plats();
     ctx.strokeStyle='rgba(160,210,255,0.06)';ctx.lineWidth=2;ctx.setLineDash([12,14]);
     ctx.beginPath();ctx.moveTo(-BLAST_X,-900);ctx.lineTo(-BLAST_X,BLAST_DOWN);ctx.moveTo(BLAST_X,-900);ctx.lineTo(BLAST_X,BLAST_DOWN);ctx.stroke();ctx.setLineDash([]);
@@ -1955,7 +1967,7 @@ function drawSelect(){
 function drawSettings(){
   screenXf();ctx.fillStyle=INK;ctx.fillRect(0,0,cw,ch);ctx.fillStyle=RED;ctx.fillRect(0,0,cw,8);const u=UIS();
   T('SETTINGS',cw*0.06,ch*0.16,Math.min(80*u,cw/12),CREAM,'left');
-  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
+  const it=[['SCREEN SHAKE',settings.shake==='soft'?'SOFT':settings.shake?'WILD':'OFF'],['CONTROLLER RUMBLE',settings.rumble?'ON':'OFF'],['FPS COUNTER',settings.fps?'ON':'OFF'],['FLASHES + COLOUR SPLIT',settings.flash!==false?'ON':'OFF'],['DRAFT · OUT? STEER THE ABYSS',RULES.ghosts?'ON':'OFF'],['DRAFT · THE ABYSS HUNTS THE LEADER',RULES.blue?'ON':'OFF'],['DRAFT · A BROKEN FIGHTER IS PINNED BY',['NOTHING','HEAVIES','EVERY HIT'][TUNE.brokeLock]||'HEAVIES'],['DRAFT · EASY + NORMAL BOTS EASE OFF WHEN WINNING',RULES.ease?'ON':'OFF'],['DRAFT · FRENZY FILLS FASTER IN A 1V1',RULES.duel?'ON':'OFF'],['DRAFT · THE GROUND BREAKS AWAY IN 3 STAGES',RULES.shrink?'ON':'OFF'],['DRAFT · RESULTS SHOW HOW YOU LOST',RULES.lossRep?'ON':'OFF'],['CONTROLS','▸'],['BACK','']],rh=Math.min(64*u,ch*0.62/it.length);
   it.forEach(([l,v],i)=>{const y=ch*0.32+i*rh,on=i===setI;hitRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84,()=>{setI=i;},()=>setAct(i,true));if(on){ctx.fillStyle=RED;ctx.fillRect(cw*0.06-14,y-rh*0.66,Math.min(900*u,cw*0.88),rh*0.84);}
     T(l,cw*0.06,y,Math.min(30*u,rh*0.5),on?INK:CREAM,'left');if(v)T(v,cw*0.06+Math.min(860*u,cw*0.84),y,Math.min(22*u,rh*0.4),on?INK:'#aaa','right',false);});
   T('↑ ↓ or mouse choose · ← → Space or click change · Esc back',cw*0.06,ch-24,Math.min(13*u,cw/90),'#77777e','left',false);
@@ -1987,8 +1999,27 @@ function drawResults(){
     ctx.fillStyle=hv===k?RED:'#16161a';ctx.fillRect(x-14,ch-74,w,50);T(l,x,ch-44,20,hv===k?INK:CREAM,'left');T(sub,x+w-28,ch-44,12,hv===k?INK:'#888','right',false);
     hitRect(x-14,ch-74,w,50,()=>{resHover=k;},()=>{if(!ok)return;if(k===0)startMatch(Object.assign({},lastOpts,{seed:(lastOpts.seed+1)|0}));else enterSelect();});});}
   T('Matches played: '+stats.matches+'  ·  your wins: '+stats.wins,cw*0.94,ch-40,13,'#77777e','right',false);
+  if(RULES.lossRep&&LR.note&&LR.note.img){const N=LR.note,w=Math.min(cw*0.26,360),h=w*9/16,x=cw*0.94-w,y=ch*0.05;
+    ctx.fillStyle=INK;ctx.fillRect(x-8,y-8,w+16,h+16+64);ctx.drawImage(N.img,x,y,w,h);ctx.strokeStyle=CREAM;ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);
+    T('YOUR LAST CHANCE'+(N.ago?' · '+N.ago+'s BEFORE THE FALL':''),x,y+h+20,Math.min(15,w/22),RED,'left');
+    ctx.save();ctx.font='600 '+Math.min(14,w/26)+'px '+FONT;ctx.fillStyle=CREAM;ctx.textAlign='left';ctx.textBaseline='middle';
+    const words=N.tip.split(' ');let line='',ly=y+h+42;for(const wd of words){const t=line?line+' '+wd:wd;if(ctx.measureText(t).width>w&&line){ctx.fillText(line,x,ly);line=wd;ly+=18;}else line=t;}if(line)ctx.fillText(line,x,ly);ctx.restore();}
 }
 let fpsN=0,fpsT=performance.now(),fps=60,resHover=-1;
+/* DRAFT v0.2.38 how you lost (RULES.lossRep, off until he agrees): the results screen shows one picture of the last moment you could still have got home, and one thing to try. Render side only: it watches, it never touches the fight. */
+const LR={st:{},shots:[],note:null,small:null};
+function lrTrack(){if(!S||!RULES.lossRep)return;for(const f of S.F){if(f.isBot)continue;const a=LR.st[f.slot]||(LR.st[f.slot]=[]);a.push({t:S.tick,st:f.st,g:f.ground,j:f.jumps,mj:maxJ(f),up:!!f.upUsed,br:!!f.broken,y:f.y,off:f.x<MAIN.x0||f.x>MAIN.x1||f.y>0});if(a.length>300)a.shift();}}
+function lrShot(){if(!S||!RULES.lossRep||screen!=='play'||(S.tick%10))return;let c=LR.shots.length>=18?LR.shots.shift().c:document.createElement('canvas');c.width=320;c.height=180;c.getContext('2d').drawImage(cv,0,0,320,180);LR.shots.push({t:S.tick,c});}
+function lrKo(e){if(!RULES.lossRep||!S||!S.F[e.s]||S.F[e.s].isBot)return;const a=LR.st[e.s]||[];let esc=null;
+  for(let i=a.length-1;i>=0;i--){const q=a[i];if(q.st!=='stun'&&q.y<90&&(q.g||q.j<q.mj||!q.up)){esc=q;break;}}
+  let tip;if(!esc)tip=e.br?'Your guard was broken, so one hit sent you flying. When your bar flashes, back off.':'Hit too hard to come back. Block (Shift) when they wind up a heavy.';
+  else if(esc.g)tip='Hit off the edge. Fight from the middle, or block (Shift) near the edge.';
+  else if(esc.j<esc.mj)tip='You still had a jump. Jump back toward the stage sooner.';
+  else if(!esc.up)tip='Hold ↑ and press Q to fly home. You still had it.';
+  else tip='Out of jumps and ↑+Q. Save them for the way back.';
+  const tt=esc?esc.t:(a.length?a[0].t:S.tick);let shot=null;for(const sh of LR.shots)if(sh.t<=tt+4)shot=sh;if(!shot)shot=LR.shots[0]||null;
+  let img=null;if(shot){img=document.createElement('canvas');img.width=320;img.height=180;img.getContext('2d').drawImage(shot.c,0,0);}
+  LR.note={slot:e.s,tip,img,ago:esc?((S.tick-esc.t)/60).toFixed(1):null};}
 /* ---------- v0.1.8 comic impact layer (screen space, render only) ---------- */
 let caA=null,dots=null;
 function srand(seed){let q=(seed|0)||1;return()=>((q=(q*16807)%2147483647)/2147483647);}
@@ -2061,7 +2092,7 @@ function postFx(imp,live){
   screenXf();
 }
 
-function render(){HIT=[];if(screen==='play')cv.style.cursor='default';
+function render(){lrShot();HIT=[];if(screen==='play')cv.style.cursor='default';
   fpsN++;const now=performance.now();if(now-fpsT>=1000){fps=Math.round(fpsN*1000/(now-fpsT));fpsN=0;fpsT=now;FF.fps=fps;}
   if(screen==='title')drawTitle();else if(screen==='select')drawSelect();else if(screen==='settings')drawSettings();else if(screen==='controls')drawControls();
   if(screen==='title'||screen==='select')drawToast();

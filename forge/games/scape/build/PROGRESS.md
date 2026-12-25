@@ -148,7 +148,7 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - Dark patch cause: after a load, lagfix2b's HOLD hands out a shared blank picture for ground not painted yet; the cliffs' ground pieces (K39.cv) were built on that blank and kept. A piece built on a blank is no longer kept (`BLANK.blank`).
 - Cloud cause: the sheet's first cloud runs off the sheet's left side. It is rounded once into its own copy (FS8.cl).
 - Checked: 66 jumps, objects 0/0, old save, goat walk, arrows; frame times same as before (ep 9 about 2 ms of work, ep 10 about 3.8, frames 16.7). Eps 9-10 played with real keys on the live build in two overlapping stretches (start to the fourth stair, then the ledge fire to the end of ep 10), no errors.
-- Logged, not built: ep 9's two empty seats by the third fire can be walked past without sitting. Ep 10 then doesn't start, the clearing past the fourth stair is empty and the goal line gives no hint to go back (S3).
+- Ep 9's two empty seats could be walked past (ep 10 never started). FIXED, v0.99.39 LIVE 7:35pm AEDT (weldY): the fourth stair turns him back to the fire.
 - Logged, not built: the lit moving edge on the black at the top of ep 12's big stair.
 - BEATS BOOK v0.24 (25 Dec, 7:20pm AEDT): level with live v0.99.35. New page for the walk from the mine to Kindlewick, ep 12's directions, the episode label, the lamp hung on the last night. Pictures swapped in eps 3, 7, 8, 9, 10, 12, 16, 17. Mine pages marked in progress. New job: shots/jobs/ep14a.txt.
 
@@ -158,3 +158,4 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - Ep 8's easier hill hold (Part K) was already live.
 - Hall, office, curio shop and bar have no open door in the new story; the last three were left as they are. Kindlewick's pub, records, bakery and guard room do open and are still the old look: waiting for Ashah's word.
 - weld.py now puts the rooms in by default (ROOMS=0 leaves them out). Strip pair: valley-strip-pair/before-v0.99.36.html and v0.99.36.html.
+- WALK-PAST CHECK, all of Act 1 (v0.99.35): from every story jump, stood at the next two story spots with the step undone and read the goal, then read the step code for eps 9-13. Eps 10-13: nothing to fix. Eps 14-21: goals still tell you where to go (goal lines only, not walked). Sent on: ep 4 crack (outside the gate nothing leads back; the house isn't placed) to valley; ep 1 dusk walk home to ranch.
