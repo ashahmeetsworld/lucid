@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v2.1, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.2, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -9,6 +9,7 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Whole-game bar: /mnt/project-files/scape/vision/Cult Classic Guide v1.0.pdf
 
 ## Whole-game feeling (his)
+- NEVER DEMONIC (Ashah, 26 Dec 2026, 1:08am AEDT): "i want to deliebraetley avoid it feel demonic...thats a key thing...its cosmic hororr, its spirtual dream like beings, they are spirits, but never relaly dmeons at all". Working check (ours): no horns, claws, fangs, hellfire, red glare, pentagrams or malice in the face. It is vast, calm and strange, not evil.
 - "warm enough to call home, strange enough to get lost in, deep enough to stay with you"; "a childhood memory that never actually happened".
 - CREATURE THROUGHLINE (his, 12 Dec): "fusion of cosmic horror, funny creepy ... a spirited ghostly vibe"; "an evolution from dark and shadow to ghostly and ethereal to dreamy and celestial"; "none of them feel truly physical ... an element of non-materiality". Each enemy has its OWN non-material ability, a nature and behaviour the player learns by fighting it. Never surface traits.
 - Style: "eastward with an earthbound / stardew valley leaning palette". Elevate the existing game look, never reinvent it. Sprites must sit beside the boy (16x27) and the full-colour Ranger (23x30) as the same game.
@@ -25,6 +26,10 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Smell may be built first (his lean, 23 Dec: "its already a 9").
 
 ## His verdicts (newest first)
+- TASTE REBUILT (26 Dec, sheet-r1/taste-beasts-v0.2.png, code taste_beasts.py, drawing only, Ashah hasn't judged it). Cat untouched + four new DRAFTS: koi (standing still hurts), crane (windows that close), rabbit (the offer, an empty moon), umbrella (shelter as the lure). From Ashah's Taste pictures: black streets drawn in neon lines, the lit ring in the ground, small spirits at a night market. Rule: a small neon sign, and the dream it casts. Reviewer finish / potential on v0.1, before one fix round, not scored again: koi 6.5/8.5, crane 5.5/8.5, rabbit 5/7.5, umbrella 6/8; one family, yes; weakest the rabbit.
+- 26 Dec 2026, 1:12am AEDT, pins on smell-ghost-every-version-v0.1: "this and" (8, barely touched) "this" (11, mean eyes, cracked) "are decent". The approved Smell ghost (12:42am) is unchanged; whether either replaces or joins it is OPEN. 11 has red angry eyes, which rubs against "never demonic".
+- 26 Dec 2026, 1:07am AEDT, pinned on the shadow cat (taste-shadow-v0.3): "lets make htis one the onyl one ands crap the rest...then start building them again...refer back to the references and discusisosn and notes and what not for this dungeon and capture the vibe". THE CAT IS THE ONLY TASTE KEEPER. Off: the sweet, the machine, the dealer's shadow. New ones built from Taste's own pictures and notes. (The dealer himself, not an enemy, wasn't mentioned.)
+- 26 Dec 2026, 1:06am AEDT, dealer's shadow bent like the cat (v0.3): "nah this ruined it".
 - 26 Dec 2026, 1:04am AEDT, pins on taste-shadow-v0.2 (Ashah): shadow cat "YES THIS" (KEEP, it sets the look for Taste); the sweet's long arm and hand "this is pretty dope" (KEEP); dealer's shadow "THIS IS CLOSE BUT MAKE IT MROE LIKE THE CAT" (redrawn in v0.3: long, thin, stooped, legs like stilts, three sleeping buttons; not judged yet, not reviewed yet). Machine: no comment yet.
 - TASTE LOOK TEST (26 Dec, sheet-r1/taste-shadow-v0.2.png, drawing only, Ashah hasn't judged it). DRAFT idea: the lit thing is a harmless lure, its far-too-big shadow is the monster. One material for all four: black water with ripples, slow lights far down, a ring of light round nothing for an eye. OPEN (Ashah's): whether the four shadows are one thing. Reviewer finish / potential on v0.1, before one fix round, not scored again: sweet 6.5/9, cat 5.5/8.5, machine 7/8.5, dealer 7/8.5; reads as one family, finish not yet at the Smell/Ego bar.
 - 26 Dec 2026, 12:57am AEDT, all of Taste (Ashah): "all of the taste is cool but needs work.....i really dont know where these need to go to feel more cohesive...thats where it falls flat...i think stlyistically the deisgn qality is much lower thant he others....theres some decent dieas but i feel like the setting is a little mroe where the comsic horror vbes come in while act 1 is where it leans mostly spriits." Then: "its gotta feel jungian a ltitle bit, maybe slightly lovecrafitan, but with that surreal, dreamy, spirt vibes with it too."

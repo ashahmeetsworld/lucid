@@ -901,3 +901,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 26 Dec 2026 · Scape · Taste: one look for the whole dungeon, a first test (drawing only, nothing in the game changed)
 - Ashah, 12:57am AEDT: Taste falls flat on cohesion; Act 2 is where cosmic horror comes in, Act 1 leans spirits; "jungian a ltitle bit, maybe slightly lovecrafitan", surreal and dreamy.
 - DRAFT: the lit thing is a lure, its far-too-big shadow is the monster. `games/scape/art/enemies/sheet-r1/taste-shadow-v0.3.png`. Ashah, 1:04am: the cat "YES THIS", the sweet "pretty dope", the dealer redrawn to be more like the cat. Verdicts: `art/enemies/SOURCE.md` v2.1.
+
+## 26 Dec 2026 · Scape · Taste rebuilt around the cat (drawing only, nothing in the game changed)
+- Ashah, 1:07am AEDT: only the cat stays, build the rest again from Taste's own pictures and notes. 1:08am: monsters are never demonic, "its cosmic hororr, its spirtual dream like beings".
+- DRAFT, not judged: koi, crane, rabbit, umbrella beside the cat. `games/scape/art/enemies/sheet-r1/taste-beasts-v0.2.png`. Verdicts and scores: `art/enemies/SOURCE.md` v2.2.
