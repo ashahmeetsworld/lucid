@@ -1,0 +1,159 @@
+{
+ "marks": [
+  [
+   14,
+   "solid hit"
+  ],
+  [
+   32,
+   "body lands"
+  ],
+  [
+   129,
+   "heavy hit"
+  ],
+  [
+   158,
+   "body lands"
+  ],
+  [
+   174,
+   "solid hit"
+  ],
+  [
+   192,
+   "body lands"
+  ],
+  [
+   223,
+   "solid hit"
+  ],
+  [
+   243,
+   "magnet catch"
+  ],
+  [
+   247,
+   "body lands"
+  ],
+  [
+   262,
+   "light hit"
+  ],
+  [
+   275,
+   "light hit"
+  ],
+  [
+   301,
+   "light hit"
+  ],
+  [
+   323,
+   "heavy hit"
+  ],
+  [
+   346,
+   "body lands"
+  ],
+  [
+   412,
+   "heavy hit"
+  ],
+  [
+   434,
+   "body lands"
+  ],
+  [
+   447,
+   "heavy hit"
+  ],
+  [
+   466,
+   "body lands"
+  ],
+  [
+   476,
+   "light hit"
+  ],
+  [
+   487,
+   "light hit"
+  ],
+  [
+   500,
+   "light hit"
+  ],
+  [
+   562,
+   "heavy hit"
+  ],
+  [
+   585,
+   "body lands"
+  ],
+  [
+   56,
+   "step"
+  ],
+  [
+   105,
+   "step"
+  ],
+  [
+   360,
+   "step"
+  ],
+  [
+   376,
+   "step"
+  ],
+  [
+   537,
+   "step"
+  ],
+  [
+   56,
+   "step"
+  ],
+  [
+   121,
+   "step"
+  ],
+  [
+   360,
+   "step"
+  ]
+ ],
+ "used": {
+  "719636": "Fast whoosh, bamboo swoosh through air, version 1",
+  "545179": "Boxing - Sounds of Block",
+  "560327": "Punch 5.wav",
+  "540077": "Meat Slap 1",
+  "383882": "Punch Punching Fist To Skin Hit",
+  "702904": "Cloth, moving, movement, heavy cloths.wav",
+  "235702": "Bodyfall_wood surface.wav",
+  "862811": "Fall Body Floor",
+  "675927": "S03-22 Two body falls on wood.wav",
+  "149302": "DeLisa Foley scrape 01.wav",
+  "719637": "Fast whoosh, bamboo swoosh through air, version 2",
+  "391448": "Shirt Whoosh 1.wav",
+  "405112": "WoodType_1_Footstep_LeatherBoot.wav",
+  "794818": "SWSH_Swish Of Heavy Stick.Artificial 1_EM",
+  "144015": "bone_flesh crush/ punch",
+  "524956": "Punch Hard 2",
+  "488659": "Bone Fracture",
+  "675969": "S35-06 Battering ram bangs against heavy door.wav",
+  "529396": "thump_thud_slam_fist_heavy.wav",
+  "432278": "Slapping beating human flesh.wav",
+  "846612": "Clothes/Fabric Grab",
+  "734550": "Leather - Fraternal pats, brotherhood",
+  "260555": "Basic Fire Whoosh 2",
+  "473805": "Punches & Slaps",
+  "766864": "OBJPBag-Int_FourHitPunchingBag_Zus_OwSFX_Hard",
+  "483943": "Jacket / Campera de Cuerina",
+  "679412": "Slow footsteps on wooden floor",
+  "349863": "Leather Jacket Wooshes",
+  "413596": "CR - Wind in large hall.wav"
+ }
+}
