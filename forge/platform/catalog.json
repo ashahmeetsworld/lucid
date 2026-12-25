@@ -557,6 +557,13 @@
           "size": 38927022,
           "sha256": "c84c524e3645c16cc36b670b113851fd24822d1b65525cc404316aa9f0923ff8",
           "notes": "Act 1 demo v0.94"
+        },
+        {
+          "version": "0.95",
+          "path": "forge/platform/builds/scape/0.95/index.html",
+          "size": 38933256,
+          "sha256": "ee45931b0bf28e88b9f7507fa318da2df321ca72de7c300152649d39ea232bc4",
+          "notes": "Act 1 demo v0.95: the open paddocks on days 1 to 3 answer back as you cross them: quail, a rabbit, butterflies and cloud shadow. From a feel test; not scored"
         }
       ],
       "release": "upcoming",
