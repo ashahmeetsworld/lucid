@@ -865,6 +865,13 @@
           "size": 43644577,
           "sha256": "103a05b0aebd57dd09ff6e9b884412b8be87d0150eebe2c6a558cc01b51caae8",
           "notes": "Ep 9: walk past the two seats and the fire calls you back"
+        },
+        {
+          "version": "0.99.40",
+          "path": "forge/platform/builds/scape/0.99.40/index.html",
+          "size": 43738952,
+          "sha256": "43ad59447be53cb16e54d30b0bebee7fd9f6f8fc87678c3e6c80ae9319652dba",
+          "notes": "Act 1 demo v0.99.40: the road to Kindlewick: old stone, wind in the grass, a home by the gate"
         }
       ],
       "release": "upcoming",
