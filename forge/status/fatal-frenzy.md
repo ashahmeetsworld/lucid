@@ -596,5 +596,5 @@ For the A·M·W OS / Zeitgeist Hub:
 - Done: E on every direction (and after a low Space), E in the air, Q on every direction, and a dash each, for all eight fighters. games/fatal-frenzy/art/attack-poses-v1.3/. v1.0 to v1.2 are untouched. Before and after: before-after-v1.3.jpg there.
 - Checked: three reviews on black shapes and two smaller checks, all eight named each time. One pose (Bouncer, air E + down) was redrawn after the last check. The six unseen v1.2 poses were reviewed: five passed, Echo's was redrawn and passed. The fight is unchanged with them on or off.
 - DRAFT until he has seen them. Behind the same switch, not on Catalyst. For the toy link only.
-- His review page for v1.0 to v1.2, with yes, close and no for each fighter, is private and ready. v1.3 isn't on it yet.
+- His review page covers v1.0 to v1.3: film first, stills folded by button, yes, close or no for each fighter. Private and ready.
 - For the A·M·W OS / Zeitgeist Hub: nothing.
