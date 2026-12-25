@@ -844,6 +844,13 @@
           "size": 43635590,
           "sha256": "7aeb68d873152f7aa783b2ee3a8596ddf3916c5ef89b397bef9e9bbec025436a",
           "notes": "Act 1 demo v0.99.36: a small bird leads the way in episodes 6 and 8; the hall, store, inn, library and cafe repainted inside"
+        },
+        {
+          "version": "0.99.37",
+          "path": "forge/platform/builds/scape/0.99.37/index.html",
+          "size": 43638417,
+          "sha256": "9f050c75af7709a6c48a0549c2b39cf0acfcb1dace2e91e6af640e2c93edd85e",
+          "notes": "Act 1 demo v0.99.37: the port shows the way without words (gulls fly towards whoever's next) and both canals answer a pebble"
         }
       ],
       "release": "upcoming",
