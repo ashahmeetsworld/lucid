@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 1:53 am Melbourne time",
+ "updated": "Sat 26 Dec, 2:00 am Melbourne time",
  "now": "The arena draft: cracks climb, the city builds",
  "sections": [
   {
@@ -80,13 +80,8 @@
    "items": [
     [
      "wait",
-     "The arena logic: the cracks climb, not the abyss",
-     "Now"
-    ],
-    [
-     "wait",
      "What the pit does with people who fall in",
-     "Next"
+     "Now"
     ],
     [
      "wait",
@@ -124,6 +119,11 @@
    "title": "Later",
    "note": "",
    "items": [
+    [
+     "todo",
+     "Second arena: a crumbling building that sinks into the pit",
+     "After the first"
+    ],
     [
      "todo",
      "Check-in: are the first three fighters an 8?",

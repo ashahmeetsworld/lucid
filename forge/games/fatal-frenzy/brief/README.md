@@ -27,7 +27,8 @@ One essence at a time, each with an end date (HIS: "lets do them one by one"; "k
 
 ## The arena, 26 Dec 2026, 01:50 AEDT
 - HIS: "the rising floor is a great idea", but "its psychic energy from the cracks...so this reads a little differently to how it was itennded".
-- DRAFT answer (replaces the rising glow and "low charges, high leaks"): the abyss stays far below and the cracks climb. People and floors crack the same way: cracked is powerful and close to breaking. A floor is whole, cracked, then open; big slams, falls and a slow creep crack it. A fall sends the held frenzy up the cracks. The city builds a floor on top. Drawing: design/arena-logic-v1.1/.
+- AGREED 01:57 ("yesss this is more like it"), and HIS addition: "each arena could have its own version of this", like "a crumbling building falling int oteh pit". The cracks are shared; how each arena gives way is its own. Numbers stay draft.
+- The answer he agreed (replaces the rising glow and "low charges, high leaks"): the abyss stays far below and the cracks climb. People and floors crack the same way: cracked is powerful and close to breaking. A floor is whole, cracked, then open; big slams, falls and a slow creep crack it. A fall sends the held frenzy up the cracks. The city builds a floor on top. Drawing: design/arena-logic-v1.1/.
 
 ## Settled (his, 25 Dec 2026, 21:50 AEDT)
 - "A gift, and too much of it" for each fighter: he backs it.
