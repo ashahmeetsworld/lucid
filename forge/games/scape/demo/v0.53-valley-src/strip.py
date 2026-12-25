@@ -5,6 +5,8 @@ FXB=re.compile(r'    saw53\(t\) \{.*?(?=    growl\(t\) \{)',re.S); b=FXB.sub('',
 for o in ["FK_G = FK_CV.getContext('2d');"]:   # what a lag weld changed inside this block after it went live
     w=o.replace("('2d')","('2d', {willReadFrequently: true})")
     if w in l: b=b.replace(o,w)
+for o,w in [('if (!SHY53.size) return fb(px, py); const h','if (!SHY53.size || !fb(px, py)) return fb(px, py); const h')]:
+    if w in l and o in b: b=b.replace(o,w)
 i=0; lo=0; hi=min(len(a),len(b))
 # common prefix up to the inserted block (version tag differs: normalise)
 n=lambda s:re.sub(r'demo v[\d.]+</div>','demo vX</div>',s,count=1)
