@@ -1,4 +1,4 @@
-# Lucid Studio Book · the feel test · v1.1 (25 Dec 2026, from Scape; for EVERY game)
+# Lucid Studio Book · the feel test · v1.2 (25 Dec 2026, from Scape; for EVERY game)
 Every play test of every game runs this as well as pass/fail. Each game's window (forge/games/<game>/build/READINESS.md) points here.
 
 ## His words (Ashah, 25 Dec 2026 11:54am AEDT)
