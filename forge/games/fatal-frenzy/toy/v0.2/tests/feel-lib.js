@@ -80,7 +80,7 @@ window.FEEL=(()=>{
      else if(e.t==='sd')big.push([T,'suddendeath']);}
      return orig.call(FF.fx,E);};
    let prev=cast.map(()=>0),koSnap=S.F.map(()=>null),n=0;
-   while(!S.over&&n<14000){
+   while(!S.over&&n<(window.FEEL_CAP||14000)){
      const pre=S.F.map(f=>({x:f.x,y:f.y,vx:f.vx,br:f.broken,hp:f.hp,falls:f.falls,g:f.ground,st:f.st,lh:f.lastHit,lt:S.tick-f.lastHitF,fin:f.finT,mv:f.mv,mf:f.mf}));
      const ins=S.F.map((f,i)=>cast[i].p?policy(cast[i].p,S,f,mem[i]):0);
      S.F.forEach((f,i)=>{const e=ins[i]&~prev[i];if(e&ATK&&!f.out&&!f.respawn){P[i].press++;P[i].pend=10;P[i].why=f.st==='stun'||f.hs>0||f.st==='crack'?'deadStun':f.st==='atk'?'deadOwn':'deadBlank';}prev[i]=ins[i];});
