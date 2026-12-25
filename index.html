@@ -275,11 +275,25 @@ canvas.scp{object-fit:cover;image-rendering:pixelated}
 /* Scape section: left-aligned text over the full ranch view (his pick, 21 Dec) */
 @media(min-width:641px){.place .tx{grid-column:1/8!important;justify-self:start!important;text-align:left!important;margin-left:clamp(24px,5vw,72px)}.place .tx .chips,.place .tx .b{justify-content:flex-start!important}.place .scene.scf:after{background:linear-gradient(90deg,#000c 0%,#0008 32%,#0000 60%)!important}}
 
+/* Lucid TV (was Media), first style evolution from his 25 Dec notes: lo-fi analog, scanlines, fuzzy fade, bloom, the TV glow in a dark room */
+.media .stack::before{content:"";position:absolute;left:-14%;right:-14%;top:4%;bottom:4%;background:radial-gradient(ellipse 50% 46% at 50% 50%,rgba(84,118,255,.20),rgba(255,107,214,.06) 45%,transparent 72%);pointer-events:none;z-index:-1}
+.media .fr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,rgba(4,6,22,.34) 0 1px,transparent 1px 3px)}
+.media .fr::before{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:4;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:tvfuzz .9s steps(4) infinite}
+@keyframes tvfuzz{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-3%)}75%{transform:translate(-3%,-5%)}100%{transform:translate(0,0)}}
+.media .fr img,.media .fr .ffsvg{filter:saturate(1.08) contrast(1.06) brightness(1.04)}
+.media .fr{box-shadow:0 30px 80px #000c,0 0 70px rgba(110,150,255,.16),inset 0 0 40px rgba(4,6,22,.6)}
+.media .fr.f3{box-shadow:0 0 0 1px #f0123f88,0 40px 100px #000,0 0 120px #f0123f55,0 0 60px rgba(110,150,255,.14)}
+.media .ml h2{text-shadow:3px 0 0 #ff2f6b99,-3px 0 0 #3dd6ff99,0 0 18px rgba(140,170,255,.55),0 0 44px rgba(255,107,214,.28)}
+.media.tv .fr{clip-path:inset(49.6% 0 49.6% 0);transition:clip-path .55s cubic-bezier(.2,.8,.2,1),filter .7s ease,transform .5s cubic-bezier(.2,.8,.2,1);filter:brightness(2.6)}
+.media.tv.on .fr{clip-path:inset(0 0 0 0);filter:none}
+.media.tv.on .f1{transition-delay:.05s}.media.tv.on .f2{transition-delay:.14s}.media.tv.on .f3{transition-delay:.26s}.media.tv.on .f4{transition-delay:.38s}.media.tv.on .f5{transition-delay:.5s}
+@media (prefers-reduced-motion:reduce){.media .fr::before{animation:none}.media.tv .fr{clip-path:none;filter:none}}
+
 a.lg{color:inherit;text-decoration:none;cursor:pointer}
 </style>
 <div class="stage">
 <div class="row top"><nav><a class="lg beam n" href="./" aria-label="Lucid home"><span>LUC</span><i></i><span>D</span></a>
-<div class="l"><span>Games</span><span>Media</span><span>Studio</span><span>News</span><a class="fl" href="devlogs/">Dev Logs</a></div>
+<div class="l"><span>Games</span><span>Lucid TV</span><span>Studio</span><span>News</span><a class="fl" href="devlogs/">Dev Logs</a></div>
 <div class="r"><a class="sk f cta" href="https://lucid-platform.ashahpeters.workers.dev/?from=lucid"><span>Catalyst</span></a></div></nav></div>
 
 <div class="hero" id="hero"><div class="hs-hero ffimg"><img src="assets/img/hero/scape-kindlewick.webp" alt=""></div><div class="ff-hero ffimg"><svg class="ffx" viewBox="0 0 1280 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/img/hero/ff-xray-base.webp" width="1280" height="540"/><image class="fx-inv" href="assets/img/hero/ff-xray-inv.webp" width="1280" height="540"/><circle class="fx-ring" cx="645" cy="380" r="166"/><circle class="fx-ring fx-r1" cx="645" cy="380" r="166"/><circle class="fx-ring fx-r2" cx="645" cy="380" r="166"/><g class="fx-999"><text x="646" y="146" class="fx-sh">999%</text><text x="640" y="138" class="fx-n">999%</text></g></svg></div><div class="hbeam"></div>
@@ -303,7 +317,7 @@ a.lg{color:inherit;text-decoration:none;cursor:pointer}
 <div class="tx"><div class="chips"><span class="chip">L—001</span><span class="chip">JRPG</span><span class="chip">Hack and slash</span></div><div class="scape">SCAPE</div><h3>Come home soon.</h3><p>[One or two lines on the game: what you do, what it feels like.]</p>
 <div class="b"><a class="sk f" href="devlogs/#scape"><span>Dev logs</span></a><a class="sk o" href="https://lucid-platform.ashahpeters.workers.dev/?from=lucid&amp;wishlist=scape"><span>Wishlist</span></a></div></div></div>
 
-<div class="row media"><div class="ml"><h2>Media</h2><p>[One line on Lucid's films, series and shorts.]</p><span class="sk o" role="button" tabindex="0"><span>See all</span></span></div>
+<div class="row media" id="lucid-tv"><div class="ml"><h2>Lucid TV</h2><p>[One line on Lucid's films, series and shorts.]</p><span class="sk o" role="button" tabindex="0"><span>See all</span></span></div>
 <div class="stack">
 <div class="fr f1"><img src="assets/img/p15.jpg"></div><div class="fr f2"><img src="assets/img/p07.jpg"></div><div class="fr f3"><div class="ffsvg" data-ffh="finish" data-pal="red"></div><div class="play"></div></div><div class="fr f4"><img src="assets/img/p18.jpg"></div><div class="fr f5"><img src="assets/img/p17.jpg"></div>
 </div>
@@ -319,7 +333,7 @@ a.lg{color:inherit;text-decoration:none;cursor:pointer}
 <form class="row fin" id="join"><a class="lg beam x" href="./" aria-label="Lucid home"><span>LUC</span><i></i><span>D</span></a><h3>Get your Lucid ID.</h3><p>One account for Catalyst. Play in your browser, keep your progress, earn points from play.</p>
 <div class="form"><label class="vh" for="email">Email address</label><input class="in" id="email" type="email" placeholder="Email address" required><button class="sk f" type="submit"><span>Create account</span></button></div></form>
 
-<footer><div class="row"><a class="lg beam n" href="./" aria-label="Lucid home"><span>LUC</span><i></i><span>D</span></a><div class="col" style="grid-column:7/9"><b>Games</b><a class="fl" href="games/scape/">Scape</a><br><a class="fl" href="games/fatal-frenzy/">Fatal Frenzy</a></div><div class="col"><b>Media</b><a class="fl" href="devlogs/">Dev Logs</a><br>Trailers</div><div class="col"><b>Studio</b>About<br>Contact</div>
+<footer><div class="row"><a class="lg beam n" href="./" aria-label="Lucid home"><span>LUC</span><i></i><span>D</span></a><div class="col" style="grid-column:7/9"><b>Games</b><a class="fl" href="games/scape/">Scape</a><br><a class="fl" href="games/fatal-frenzy/">Fatal Frenzy</a></div><div class="col"><b>Lucid TV</b><a class="fl" href="devlogs/">Dev Logs</a><br>Trailers</div><div class="col"><b>Studio</b>About<br>Contact</div>
 <div class="base"><span>© Lucid</span><span>Privacy · Terms</span></div></div></footer>
 </div>
 <script src="assets/scenes.js"></script><script src="assets/v11b.js"></script>
@@ -352,4 +366,6 @@ document.getElementById('join').addEventListener('submit',e=>{e.preventDefault()
 <script>(function(){var n=document.getElementById('cnudge'),h=document.getElementById('hero'),k='lucid.cnudge.off';if(!n||!h)return;try{if(sessionStorage.getItem(k))return}catch(e){}
 function u(){n.classList.toggle('on',window.scrollY>h.offsetHeight-60)}window.addEventListener('scroll',u,{passive:true});u();
 n.querySelector('.x').addEventListener('click',function(){n.classList.remove('on');window.removeEventListener('scroll',u);try{sessionStorage.setItem(k,'1')}catch(e){}})})();</script>
+
+<script>(function(){var m=document.querySelector('.row.media');if(!m||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;m.classList.add('tv');var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){m.classList.add('on');io.disconnect()}},{threshold:.25});io.observe(m)})();</script>
 </body></html>
