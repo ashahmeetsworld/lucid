@@ -17,7 +17,8 @@ Card with a written guess of his marks > make > Players + Breaker > Eye + Reader
 Potential rounds first, execution rounds second (his 25 Dec: "first get potential to 10/10, and then focus on 10/10 for execution"). A potential round may lose up to 1 point of execution.
 
 ## What we need from him
-One board of ten short clips a round: potential and execution out of 10, plus one word if something is off. Clips, not stills, because this is a fight. His marks become the next known answers.
+One board of ten short clips a round: potential and execution out of 10, plus one word if something is off. Clips, not stills, because this is a fight. His marks become the next known answers. Made with `toy/v0.2/tests/board.js`.
+**Board 1 is up (25 Dec, toy 0.2.40), waiting on his marks:** https://claude.ai/artifact/AYJx7idU7ZBjsjvTHcaN4o. They save in its database, collection `ratings`, one document per clip (c01 to c10: potential, execution, note). Our judges' guesses were written first: qa/clip-boards/board-1/guesses.json. When he marks, compare, log it in CALIBRATION.md, and add the clips to ANCHORS.md.
 
 ## Open right now
 `turns.js` fails every kind of scripted player on every full feel test from 0.2.18 to 0.2.39. A turning point is a frenzy, a guard broken, a finisher or a life lost. Longest stretch without one, in the first 90 seconds: 10 to 17 s on 0.2.11 (23 s for the experimenter, who also fails there); 30 to 73 s since, four-player fights included. The rounds got longer (his 18 Dec call, 3 to 5 minutes) and less happens in them. look.js can't see it because the effects are still firing. No fix here: it goes to the brief. The 20 s limit is our guess until he marks it.

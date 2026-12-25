@@ -1,4 +1,4 @@
-# Lucid Studio Book · the build crew · v1.0 (25 Dec 2026, Fatal Frenzy, from Scape's record)
+# Lucid Studio Book · the build crew · v1.1 (25 Dec 2026, Fatal Frenzy, from Scape's record)
 How a Lucid game uses agents to build, judge and quality check. Every game reads it. Paste-ready briefs: `team/BRIEFS.md`. Job card and gates: `QUALITY-GATES.md`. Play tests: `FEEL-TEST.md`.
 His ask (Ashah, 25 Dec 2026): "we need to build that kind of workforce for our build ... this information should remain in the shared storage for all windows to see into ... AMW OS always have an overview of it".
 
@@ -34,6 +34,9 @@ Small job: lead, maker, one checker. Bring in the rest by job type (section 4). 
 
 **With QUALITY-GATES.md:** the gates still run every job, and its End reviewer still sees the card. The Eye is an extra judge who must not. Where they differ, the lower answer holds, and in both he is the last gate. Steps: 12 minutes of work inside a piece, a saved checkpoint at least every 20.
 
+**Splitting the work and shipping (from Scape's night of seven build threads, section 7.4).** Hand out ownership before anyone starts, by place or by piece, one owner per module, named in the status file. One ships at a time, and the shipping script does the refusing: a lock file alone let one build wipe out another.
+**What a round costs.** Plan on 60 to 100 minutes for one area with one maker and 1 to 3 reviewers. Reviewers are about 12 to 27% of what gets written, so cutting them saves little.
+
 ## 4 · Who checks what
 | Job | Players | Breaker | Eye | Reader | Keeper |
 |---|---|---|---|---|---|
@@ -50,6 +53,8 @@ Keep a list of his past calls that can be replayed: two builds, or two pictures,
 - Mix old pairs into what a judge sees, without saying so, plus one trap: the same build twice. It must get the old ones right and call the trap "no real difference". Few old pairs yet? Use what there is and say so beside the verdict.
 - One film is luck. Compare builds over three different fights or scenes, everything that gives the version away hidden. A verdict needs the same winner in all three.
 - Write its brief from his words. Then test it on calls that are NOT quoted in the brief. Passing on the call the brief quotes only proves it can read.
+- **Scores before history.** A judge scores from what is on screen first, and only then reads the last review to say what got fixed. Told the old marks first, it drifts towards them (Scape, section 7.2).
+- **Write the guess down before he marks.** Judges' guesses go in a dated file beside the board, and he sees them only after his own marks.
 - Keep the hit rate: his notes our checks raised first / all his notes. That is the crew's own score.
 - **Earning trust:** until two boards in a row are within 1 point of his marks and in his order, nothing counts as passed until he has played it.
 
@@ -57,7 +62,7 @@ Keep a list of his past calls that can be replayed: two builds, or two pictures,
 | Game | Crew file | Checkers against his calls | Trusted to pass work alone? | Next |
 |---|---|---|---|---|
 | Scape | games/scape/build/READINESS-4am.md + CALIBRATION.md | Some places about 1 point off. Fights, rooms and plain day scenes 2 or more (choir, frozen Ranger room) | No | Known-answer pairs for fights |
-| Fatal Frenzy | games/fatal-frenzy/build/TEAM.md + ANCHORS.md | His 25 Dec play notes: 0 of 9 raised on the build he played. New Eye: 10 of 10 pairs on one kind of call, 2 of 4 traps | No | First clip board for him to mark |
+| Fatal Frenzy | games/fatal-frenzy/build/TEAM.md + ANCHORS.md | His 25 Dec play notes: 0 of 9 raised on the build he played. New Eye: 10 of 10 pairs on one kind of call, 2 of 4 traps | No | He marks clip board 1 (qa/clip-boards/board-1), then compare with the sealed guesses |
 
 **A·M·W OS:** read this table for the overview. To feed a game, use "Open requests" in forge/SYNC.md; every game reads it at the start of a session.
 **Games:** a lesson goes into TRANSFER.md the day it is learned. A change to how the crew works goes here, with a CHANGELOG line.

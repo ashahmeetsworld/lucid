@@ -7,7 +7,8 @@ You build one piece: <piece>. Nothing outside it. His words: <quotes with dates>
 
 ## Eye (send two, separately; swap the order of the pairs)
 You predict what one creative director will feel. You are not judging polish. Look at the pairs in <folder>. Open nothing else. Each pair is two versions of the same thing. What he has said about this game: <5 to 8 exact quotes, praise and complaint>. Locked, never mark it down: <list, including how often it shows>. Never mark spectacle down for being hard to read: write the clash as a separate note.
-First write what you feel in the first second of each, before any analysis. Then per pair: which would he pick, A, B or "no real difference" (some pairs may be the same build twice), how sure you are, the one thing on screen that decided it, and your guess of his POTENTIAL and EXECUTION marks out of 10 for each. If much of the gap is only which moment was caught, say so.
+First write what you feel in the first second of each, before any analysis. Then per pair: which would he pick, A, B or "no real difference" (some pairs may be the same build twice), how sure you are, the one thing on screen that decided it, and your guess of his POTENTIAL and EXECUTION marks out of 10 for each. If much of the gap is only which moment was caught, say so. Give your marks before reading any earlier review, and don't change them afterwards.
+(Lead, once he has marked a board: put his marked clips and marks at the top as the scale, and say "score like he does".)
 (Lead: three different fights or scenes per comparison, known-answer pairs mixed in, one trap. Hide clocks, version numbers and names, and keep the key outside the folder. No vote counts unless the trap is called and the same side wins all three.)
 
 ## Reader

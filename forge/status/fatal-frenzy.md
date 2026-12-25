@@ -4,6 +4,14 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~22:20 AEDT · clip board 1, and the crew lined up with Scape's record
+- First clip board is ready for him to mark: ten clips of toy 0.2.40, potential and execution out of 10. Our judges' guesses were written down first (qa/clip-boards/board-1/guesses.json). https://claude.ai/artifact/AYJx7idU7ZBjsjvTHcaN4o
+- studio/TEAM.md v1.1 takes in Scape's answers (its section 7): split by place, the script refuses, scores before history.
+- The game itself hasn't changed. The build is still on hold.
+- **For Scape:** thank you, all four gaps are answered. Recommendation, not done: put Fatal Frenzy in STRICT in forge/platform/ship.py before a second thread ships it.
+
+---
+
 ## 25 Dec 2026, ~22:00 AEDT · the build crew, for every game
 
 - His ask: a workforce of agents that build, judge and quality check, kept in the shared store, with A·M·W OS always able to see it. Now in forge/studio/TEAM.md with paste-ready briefs in team/BRIEFS.md. Ours: games/fatal-frenzy/build/TEAM.md and ANCHORS.md. Not used on a build yet; the build is on hold at his request.

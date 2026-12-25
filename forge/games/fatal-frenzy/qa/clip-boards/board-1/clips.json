@@ -1,0 +1,207 @@
+[
+ {
+  "file": "c01",
+  "id": "echo",
+  "cast": [
+   "echo",
+   "grap"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 25.4,
+  "seed": 5,
+  "at": 8450,
+  "moves": [
+   "!pop",
+   "e_c1",
+   "e_c2",
+   "e_c3",
+   "e_double",
+   "e_cdash"
+  ]
+ },
+ {
+  "file": "c02",
+  "id": "ass",
+  "cast": [
+   "ass",
+   "anch"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 37.5,
+  "seed": 4,
+  "at": 4046,
+  "moves": [
+   "a_c1",
+   "a_c2",
+   "a_c3",
+   "a_clow",
+   "a_stake",
+   "a_blade",
+   "a_clunge",
+   "a_c4",
+   "a_ac2",
+   "a_ac3",
+   "a_blink"
+  ]
+ },
+ {
+  "file": "c03",
+  "id": "rush",
+  "cast": [
+   "rush",
+   "boun"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 30.8,
+  "seed": 1,
+  "at": 3466,
+  "moves": [
+   "r_c1",
+   "r_jabs",
+   "!pop",
+   "r_rail",
+   "grab",
+   "r_dash",
+   "r_jabend"
+  ]
+ },
+ {
+  "file": "c04",
+  "id": "grap",
+  "cast": [
+   "grap",
+   "ward"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 28.1,
+  "seed": 3,
+  "at": 3550,
+  "moves": [
+   "g_cstep",
+   "g_c2",
+   "g_clutch",
+   "g_c1",
+   "g_hhay",
+   "g_rgrab",
+   "!pop",
+   "g_beam"
+  ]
+ },
+ {
+  "file": "c05",
+  "id": "anch",
+  "cast": [
+   "anch",
+   "hex"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 25.4,
+  "seed": 1,
+  "at": 4405,
+  "moves": [
+   "n_c1",
+   "n_c2",
+   "!pop",
+   "n_cspear",
+   "n_anchor",
+   "n_c3",
+   "n_sweep"
+  ]
+ },
+ {
+  "file": "c06",
+  "id": "boun",
+  "cast": [
+   "boun",
+   "echo"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 22.1,
+  "seed": 1,
+  "at": 3461,
+  "moves": [
+   "!pop",
+   "b_wall",
+   "b_c1",
+   "b_cstep",
+   "counter",
+   "fair"
+  ]
+ },
+ {
+  "file": "c07",
+  "id": "ward",
+  "cast": [
+   "ward",
+   "ass"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 23.6,
+  "seed": 3,
+  "at": 4257,
+  "moves": [
+   "w_cshield",
+   "w_c2",
+   "w_c3",
+   "!pop",
+   "nair",
+   "w_touch",
+   "w_bash"
+  ]
+ },
+ {
+  "file": "c08",
+  "id": "hex",
+  "cast": [
+   "hex",
+   "rush"
+  ],
+  "level": "hard",
+  "pick": "busiest",
+  "sc": 24,
+  "seed": 1,
+  "at": 10225,
+  "moves": [
+   "h_c1",
+   "h_c2",
+   "h_c3",
+   "h_hook",
+   "h_det",
+   "h_cstaff",
+   "h_pop"
+  ]
+ },
+ {
+  "file": "c09",
+  "id": "easy",
+  "cast": [
+   "rush",
+   "grap"
+  ],
+  "level": "easy",
+  "pick": "plain",
+  "seed": 17,
+  "at": 1200
+ },
+ {
+  "file": "c10",
+  "id": "four",
+  "cast": [
+   "ass",
+   "rush",
+   "grap",
+   "echo"
+  ],
+  "level": "normal",
+  "pick": "plain",
+  "seed": 17,
+  "at": 1200
+ }
+]
