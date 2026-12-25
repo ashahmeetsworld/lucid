@@ -165,3 +165,7 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - Reviewer (stills, beside the pins and cliff country): potential 8.5, finish 6.5; old walk 5 / 6. Main fixes made after it, not re-scored. DRAFT for Ashah.
 - Played from the jump and (one build earlier) the real end of the mine; save and reload; old save; 66 jumps, no errors. Test machine without a graphics card: about 30 ms a frame on the hillside (22 before).
 - Finish round open: cloud reflections, river banks above the falls, garden at dusk, terrace tint.
+
+## 25 Dec 2026, 7:56pm AEDT · Act 2 havens · first drafts of the city, the Heart and the Throat (NOT in the live game)
+- Page (keys 3, 4, 5): https://claude.ai/artifact/3oYgRxabq8hcBKGdpd6ZKB. Source: forge games/scape/havens-act2/. Pictures: build/act2-havens/shots-city, shots-heart, shots-throat.
+- Waiting on Ashah's notes and the Act 2 plot. Scores in forge/status/scape.md. Weakest: long-table hall, corner shop, gorge depth.

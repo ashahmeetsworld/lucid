@@ -841,3 +841,9 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - v0.99.38 LIVE: the dog leads four walks on days 2 and 3 where nothing showed the way; three load stutters gone.
 - v0.99.41 (going up): Grandma's paths join the roads smoothly, the yard's unseen edge has a fence and trees, the dog leads home on day 1.
 - Outlands reference sheet v1.0 ready for Ashah to pick from (project files, private). The bigger outlands look waits for those picks.
+
+## 25 Dec 2026, 7:56pm AEDT · Scape · Act 2 havens: first walkable drafts of all three
+- The city, the Heart and the Throat can be walked in one private page: https://claude.ai/artifact/3oYgRxabq8hcBKGdpd6ZKB (keys 3, 4, 5). Kept off the live game. Source: games/scape/havens-act2/.
+- Ashah on the city and Heart, 7:31 to 7:34pm: "absolutely stunning", and the standard is set; the Act 2 full build waits for the plot.
+- Reviewer, finish / potential, last scores: city approach 7.5/9, city streets 7/8.5, dead street + lab 6.5/8.5, shop 6/8; Heart approach 7/8.5, lanes 6.5/8.5, fountain 7.5/8.5, hall 7/8.5; Throat lower streets 7/9, top 6.5/8.5, opening + ledge 6.5/8.5, passage 7.5/8.5, long-table hall 6/8.5. Main faults in those under 7 fixed after, not re-scored.
+- Walked with real keys, no errors, about 0.3 to 0.5 ms of work a frame. NOT checked: sound by ear.
