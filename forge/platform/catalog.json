@@ -746,6 +746,13 @@
           "size": 42189912,
           "sha256": "7c079030fcb9437f2eee1c9879923a8fb2f2636bfb09763a13455ebb40c0166a",
           "notes": "Act 1 demo v0.99.22: No hitch on first sight of Kindlewick's houses, episode 16's old one, or the first steps after loading in the first haven"
+        },
+        {
+          "version": "0.99.23",
+          "path": "forge/platform/builds/scape/0.99.23/index.html",
+          "size": 42191726,
+          "sha256": "8f580a6537382a806638694ad783cb967c3657130792d73b2cb4e156fb20ae58",
+          "notes": "Ep 12 big stair: the Ranger shows the way on and leads you down"
         }
       ],
       "release": "upcoming",
@@ -950,6 +957,20 @@
           "size": 1179099,
           "sha256": "6295908ca7a3b6cebee099a017cded685c2008e76bfd0baef8aceec537718c16",
           "notes": "DRAFT knocked-out players steer the abyss; eruption hunts the leader (switchable)"
+        },
+        {
+          "version": "0.2.18",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.18/index.html",
+          "size": 1179385,
+          "sha256": "b3f022f8808b041c8b1734fb1d8228ce8ad6d5b80d5c632854df6b5701ca53fb",
+          "notes": "performance: 1440p pixel budget on big screens; Grappler throws hit harder"
+        },
+        {
+          "version": "0.2.19",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.19/index.html",
+          "size": 1179792,
+          "sha256": "3a2a0b68a8bffdc2ee94ca861f6cc9a62a458c01e9ea4493e340d85ea50688b1",
+          "notes": "invert flash via blend modes (no canvas filter); feel test 0.2.18; studio lessons"
         }
       ]
     }
