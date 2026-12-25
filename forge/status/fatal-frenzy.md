@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~04:55 AEDT · Toy 0.2.58 (Catalyst + toy link)
+- Bouncer's move set: each clean tip makes his reach grow; get deep inside it and his hits go soft.
+
 ## 26 Dec 2026 ~04:40 AEDT · Toy 0.2.57 (Catalyst + toy link)
 - Assassin's move set: cuts leave wounds hanging, E opens them all (twice as hard up close), one clean hit on her closes them.
 
