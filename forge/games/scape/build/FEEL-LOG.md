@@ -9,6 +9,7 @@ One line per finding, newest last. Push after every run.
 - 2:17pm: "The sound effects are great"; "I love the way the grass rufffles and birds fly about those details really bring it to life". Keep and spread: reactive grass, birds lifting, sound. These are the cheap life that fixes boredom on the plains.
 - 2:19pm HIS CALL on Shift: agrees with the plan; "with the rooster it needs to actually teach it like a cutscene, and in the dungeon it prompts u with keycaps". So: the rooster chore = a short in-view cutscene that teaches running (Shift); the first dungeon = keycap prompts for the dodge (Shift). Build Saturday.
 - 2:22pm HIS CALL, SATURDAY ORDER: "focusing on building outlands first with curated references specifically for it". So after his notes: outlands (open plains, valley roads, angles, walls, paths) first, built from a curated outlands reference set, not general refs.
+- 2:24pm: "The night scenes look amazing, I think the day scenes could use a lift in ambience and vibe ... to the same level in their own way so the whole game looks beautiful". Matches CALIBRATION v4 (my read overrated plain day scenes by ~2). Saturday: a day-ambience pass (light with a reason, soft cloud shadow, warm haze, living details), subtle first, full palette kept.
 
 Format: build | episode | profile | stage | marks (boredom/confusion/frustration/drift, wanted) | felt line | suggested fix
 
