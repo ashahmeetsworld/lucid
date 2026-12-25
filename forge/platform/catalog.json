@@ -943,6 +943,13 @@
           "size": 1174064,
           "sha256": "f92690449eeaabd73b14e2fcb391bdf1d992eaf5172fc0af6a76e280f21a02dc",
           "notes": "balance pass 3: endless-string fix, bots block properly, masher read, Anchor chain wraps guard, Grappler heavier"
+        },
+        {
+          "version": "0.2.17",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.17/index.html",
+          "size": 1179099,
+          "sha256": "6295908ca7a3b6cebee099a017cded685c2008e76bfd0baef8aceec537718c16",
+          "notes": "DRAFT knocked-out players steer the abyss; eruption hunts the leader (switchable)"
         }
       ]
     }
