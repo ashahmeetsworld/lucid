@@ -992,6 +992,13 @@
           "size": 1180449,
           "sha256": "9ab76231f88b2788f598a02e746bce0495d61dbb6723edfadb077727fd73ac54",
           "notes": "drafts as Settings switches: steer the abyss, abyss hunts the leader, broken pin"
+        },
+        {
+          "version": "0.2.21",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.21/index.html",
+          "size": 1182891,
+          "sha256": "df30df2e382f8ec079cf96e0d79c2325bf5b73bff667c945f31bc36a75413a0d",
+          "notes": "Motion pass: per-fighter weight and grace. Draw-only."
         }
       ]
     }
