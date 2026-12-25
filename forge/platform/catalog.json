@@ -529,6 +529,13 @@
           "size": 38923554,
           "sha256": "c1eec3abd94727ffcc2e2981192f44b2df858bbb6f581bd91712f2bbe181a6a1",
           "notes": "Act 1 demo v0.90: the violet light at home, lit, with the boy, the house and the light in one picture, and dusk until bed; on day 2 you can now see the light the dog chases. Reviewer on the violet light before its fixes: finish 7.5, potential 9; the chase is not scored"
+        },
+        {
+          "version": "0.91",
+          "path": "forge/platform/builds/scape/0.91/index.html",
+          "size": 38924255,
+          "sha256": "dabc32d75236ce1815263a99a732c6b38acd4c69523d73b3eb5e62f073ba8d97",
+          "notes": "Act 1 demo v0.91: a fix on day 3. Trimming the wick can no longer leave him stuck in the chopping block. Nothing else changed since v0.90; not scored"
         }
       ],
       "release": "upcoming",
