@@ -25,3 +25,8 @@ Format: build | episode | profile | stage | marks (boredom/confusion/frustration
 - v0.99.2 | ep10 | story follower | whole | done, clean | night arrows hard to see for a child who can't read (cliffs lane note) | brighter glint on the arrows at night
 - v0.99.2 | ep17 | story follower | whole | done, no errors | start relies on words to send you up to the square (~40 s walk) | a guide by day like ep 16's moths
 - v0.99.2 | ep20 | story follower | whole | done, no errors; supper seats now work along the table | much of the quay gives a wanderer nothing back (8 of 12 pokes) | more small answers on the quay
+- v0.99.2 | ep02 | story follower | spirit wood | finished, but the bot's d2f step errored (script) and the scene is the slowest on a no-GPU box (14 fps) | check by hand after reset | speed: spirit wood first
+- v0.99.2 | ep08 | story follower | the trader | NOT finished: "The trader's down by the water" timed out twice (stuck x1 at 505,2959 then 915,2864) | could be script drift or a real block: the trader scene was also not re-run on v0.90 | play ep 8 to the trader by hand first thing Saturday; give the trader a visible spot by the water
+- v0.99.2 | ep12 | story follower | war road | done, 54 fps | fine | none
+- v0.99.2 | ep21 | story follower | the crossing | done, no errors | fine | none
+- ROOT CAUSE found by the ranch thread (1:41pm): speech box hides when the boy is >46 px from the speaker but the talk keeps running = frozen with nothing on screen (Ashah's 1:33 and 1:39 notes). Fix in v0.99.3. Bot runs missed it because drain() presses Enter blindly through every convo: add a check that a convo is never running with no visible box.
