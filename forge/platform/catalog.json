@@ -1384,6 +1384,13 @@
           "size": 2675426,
           "sha256": "95a88b09bbe003fde939275a6008a22f41549471d61fd2bf65fd526ada260fad",
           "notes": "first-Space signatures: four fighters get their own first hit; presses no longer lost during a hit's freeze"
+        },
+        {
+          "version": "0.2.62",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.62/index.html",
+          "size": 2678694,
+          "sha256": "efd5ea63364405b7bcfea50a4d225de6311ba72292e73780b0d4534f2d1b1d79",
+          "notes": "move sheet near-twins: 14 new moves so no two fighters share an attack shape"
         }
       ]
     }
