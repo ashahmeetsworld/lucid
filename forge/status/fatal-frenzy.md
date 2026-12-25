@@ -4,6 +4,26 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~19:05 AEDT · the nine v2.0, one idea for the whole set (DRAFT brief)
+
+- He asked to go back to the briefing level and tie the fighters together the way Scape's sets are. Draft idea: the city holds the abyss down, and each fighter has one way of holding their own thing down. Three teams by three ways makes nine with no doubles.
+- His calls: Anchor gets the leash. The magnet goes to Grappler. The Tear becomes a vortex fighter (draft).
+- Files: games/fatal-frenzy/design/essence-v2.0/. Not in the toy.
+
+---
+
+## 25 Dec 2026, ~19:10 AEDT · toy 0.2.32 (toy link only): a fight vs Easy goes somewhere
+
+- Easy bots now sometimes botch the way home after a knock-off, so a newcomer's hits turn into lives taken (newcomer script wins 4 of 12 on Easy, was 1).
+
+---
+
+## 25 Dec 2026, ~19:00 AEDT · toy 0.2.31 (toy link only): rocket rider out
+
+- Eight fighters in select; the ninth slot waits for the new Twister. His 18:55 call: all fighters go back to the briefing level (essence thread); the toy keeps to shared work until the brief lands.
+
+---
+
 ## 25 Dec 2026, ~19:00 AEDT · toy 0.2.30 (toy link only): the Easy bot fights
 
 - Easy now moves and swings from the start and builds over the match, but lets strings go after two hits. The faster 1v1 frenzy draft starts off: it let mashers beat Hard.
