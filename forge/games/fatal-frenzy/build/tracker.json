@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 3:30 am Melbourne time",
+ "updated": "Sat 26 Dec, 3:44 am Melbourne time",
  "now": "New move sets, one fighter at a time, until 10 am",
  "sections": [
   {
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.55",
+     "0.2.57",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -137,14 +137,14 @@
      "Move set"
     ],
     [
-     "todo",
+     "done",
      "Grappler: never lets go",
-     "Move set"
+     "0.2.57"
     ],
     [
-     "todo",
+     "done",
      "Assassin: never seen",
-     "Move set"
+     "0.2.57"
     ],
     [
      "todo",
