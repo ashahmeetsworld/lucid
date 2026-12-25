@@ -72,19 +72,19 @@ function d2Make(kind, x, y, o = {}) { const s = d3Make(kind, x, y, Object.assign
 // ---- the room's beats: hear one > cover him > the hands under the floor -------------------------------------------------------------
 const D2PLANT = [436, 344];
 function d3Script(rdt) {
-  const S = D3.s, B = BOY, Rg = units[1]; if (!S.step) { S.step = 1; S.t = 2.2; }
+  const S = D3.s, B = BOY, Rg = units[1]; if (!S.step) { S.step = D3.cp || 1; S.t = D3.cp ? 1.2 : 2.2; D3.cp = 0; }
   if (D3.exitOpen || D3.won || mode !== 'play') return;
   if (S.t > 0) { S.t -= rdt; if (S.t > 0) return; S.at = D3.t;
     if (S.step === 1) d2Make('masks', 508, 372, {hop: 0, far: true});
     if (S.step === 2) { D2.plant = {x: D2PLANT[0], y: D2PLANT[1], on: false, broke: 0, cd: 1.4}; }
-    if (S.step === 3) { D2.plant = null; d2Make('gathering', 448, 236, {hop: .2}); d2Make('gathering', 498, 212, {hop: 1.1}); later(1.6, () => d2Make('masks', 330, 226, {hop: 0})); later(5, () => d2Make('hollow', 556, 300, {hop: 0})); }
+    if (S.step === 3) { D2.plant = null; d2Make('gathering', 498, 212, {hop: 1.1}); S.last = d2Make('hollow', 372, 250, {hop: .2}); }   // the last one, and it sounds like it: the big one, dragging itself in front of the way on
     return; }
   const alive = d3Alive();
   if (S.step === 1 && !alive && D3.t - S.at > 1.5) { S.step = 2; S.t = 1.6; }
   else if (S.step === 2) { const P = D2.plant;
-    if (P && P.on && !S.sent) { S.sent = 1; S.at = D3.t; d2Make('masks', 566, 346, {hop: .5, onR: true}); later(3.6, () => d2Make('masks', 292, 356, {hop: 0, onR: true})); later(7.2, () => d2Make('masks', 486, 252, {hop: 0, onR: true})); later(10.5, () => { d2Make('hollow', 250, 350, {hop: 0, onR: true}); S.all = true; }); }
-    if (S.sent && S.all && !alive) { S.step = 3; S.t = 1.8; } }
-  else if (S.step === 3 && !alive && D3.t - S.at > 6) { S.step = 4; D3.won = true; D3.quiet = 0; }
+    if (P && P.on && !S.sent) { S.sent = 1; S.at = D3.t; d2Make('masks', 566, 346, {hop: .5, onR: true}); later(3.4, () => { d2Make('masks', 330, 352, {hop: 0, onR: true}); S.all = true; }); }
+    if (S.sent && S.all && !alive) { S.step = 3; S.t = 2.4; } }
+  else if (S.step === 3 && S.last && (S.last.state === 'calm' || !spirits.includes(S.last))) { S.step = 4; for (const s of spirits) if (s.state !== 'calm') calmIt(s); D3.won = true; D3.quiet = 0; }   // when the big one goes, the hands by the door let go with it
 }
 function targetFor(s) { const R = units[1]; return s.tgt = s.onR && R && !R.down && D2.plant ? R : !BOY.down ? BOY : R || BOY; }
 

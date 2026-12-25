@@ -329,7 +329,7 @@ function dropFrom(s) { if (!s.H || s.kind === 'runner') return; const p = s.kind
   orbs.push({x: s.x, y: s.y + 2, tx: s.x, ty: s.y + 4, z: 6, vz: 50, t: 0, taken: false, col: [255, 120, 110], kind: 'heart'}); }
 function downed(u) {
   ring(u.x, u.y - 8, 20, '180,160,220', 1); d3Snd('hurt', u.x, u.y);
-  if (u === BOY) { D3.lost = true; D3.lostN++; mode = 'ending'; later(1.7, () => { if (mode === 'ending' && D3.lost) d3Start(); }); return; }
+  if (u === BOY) { D3.lost = true; D3.lostN++; D3.cp = D3.s.step > 1 && D3.s.step < 4 ? D3.s.step : 0; mode = 'ending'; later(1.7, () => { if (mode === 'ending' && D3.lost) d3Start(); }); return; }
 }
 const d3Alive = () => spirits.filter(s => s.D3 && s.state !== 'calm').length;
 
@@ -428,18 +428,20 @@ addEventListener('keydown', e => {
   else if (mode === 'over' && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); d3Start(); } });
 
 // ---- the room's beats: one mourner first (the lesson), then the blooms and the pufflings, then a mourner with two trails -----------
+// each fight won, the air is a little cleaner, and the boy gets a breath back: you can see how far you've come
+function thinner(k) { D3.thinTo = k; BOY.hearts = Math.min(8, BOY.hearts + 2); D3.prevH = BOY.hearts; d3Snd('clear', BOY.x, BOY.y, .5); for (let i = 0; i < 24; i++) D3.motes.push({x: CAM.x + Math.random() * VW, y: CAM.y + Math.random() * VH, t: 0, max: rnd(1, 2), vy: -rnd(8, 16), ph: Math.random() * 6, up: true}); }
 function d3Script(rdt) {
-  const S = D3.s, B = BOY; if (!S.step) { S.step = 1; S.t = 1.1; }
+  const S = D3.s, B = BOY; if (!S.step) { S.step = D3.cp || 1; D3.cp = 0; S.t = 1.1; D3.thinTo = [1, 1, .9, .78][S.step]; }
   if (D3.exitOpen || D3.won || mode !== 'play') return;
   if (S.t > 0) { S.t -= rdt; if (S.t <= 0) {
     if (S.step === 1) { S.a = d3Make('mourner', 474, 366, {steps: 4, firstFlood: 13}); }
-    if (S.step === 2) { d3Make('bloom', 338, 340, {now: false}); d3Make('bloom', 276, 316); later(1.6, () => d3Make('colony', 226, 262, {K: d3ColonyK()})); }
-    if (S.step === 3) { d3Make('mourner', 552, 214, {steps: 5, firstFlood: 6}); later(1.4, () => d3Make('trail', 548, 166, {K: d3TrailK()})); later(3.2, () => d3Make('trail', 584, 284, {K: d3TrailK()})); }
+    if (S.step === 2) { d3Make('bloom', 300, 326, {now: false}); later(1.2, () => d3Make('colony', 226, 262, {K: d3ColonyK()})); }
+    if (S.step === 3) { d3Make('mourner', 552, 214, {steps: 3, firstFlood: 7}); later(1.4, () => d3Make('trail', 548, 166, {K: d3TrailK()})); }
     S.at = D3.t; } return; }
   const alive = d3Alive();
-  if (S.step === 1 && alive === 0 && D3.t - S.at > 2) { S.step = 2; S.t = 1.2; }
-  else if (S.step === 2 && alive === 0 && D3.t - S.at > 4) { S.step = 3; S.t = B.y < 300 ? .8 : 1.6; }
-  else if (S.step === 3 && alive === 0 && D3.t - S.at > 5) { S.step = 4; D3.won = true; D3.quiet = 0; }
+  if (S.step === 1 && alive === 0 && D3.t - S.at > 2) { S.step = 2; S.t = 1; thinner(.9); }
+  else if (S.step === 2 && alive === 0 && D3.t - S.at > 4) { S.step = 3; S.t = 1; thinner(.78); }
+  else if (S.step === 3 && alive === 0 && D3.t - S.at > 3) { S.step = 4; D3.won = true; D3.quiet = 0; }
 }
 const d3ColonyK = () => ({speed: 0, range: 0});
 const d3TrailK = () => ({speed: 0, keep: 24, range: 54, wind: .72, recover: .95, cool: 1.8, attack: 'lunge', lunge: 185});
@@ -493,8 +495,8 @@ function d3Common(rdt) {
   if ((D3.scentT -= rdt) <= 0) { D3.scentT = .08; D3.scent.push({x: B.x, y: B.y, t: D3.t}); if (D3.scent.length > 50) D3.scent.shift(); }
   // the quiet beat: the hall's last mutant reverts > a hush > the air thins > the arch opens
   if (D3.won && !D3.exitOpen) { D3.quiet += rdt;
-    if (D3.quiet > 1.0 && D3.thinTo === 1) { D3.thinTo = .62; for (let i = 0; i < 40; i++) D3.motes.push({x: CAM.x + Math.random() * VW, y: CAM.y + Math.random() * VH, t: 0, max: rnd(1, 2), vy: -rnd(8, 16), ph: Math.random() * 6, up: true}); }
-    if (D3.quiet > 2.6) { D3.exitOpen = true; d3Snd('clear', B.x, B.y); } }
+    if (D3.quiet > .4 && D3.thinTo > .62) { D3.thinTo = .62; for (let i = 0; i < 40; i++) D3.motes.push({x: CAM.x + Math.random() * VW, y: CAM.y + Math.random() * VH, t: 0, max: rnd(1, 2), vy: -rnd(8, 16), ph: Math.random() * 6, up: true}); }
+    if (D3.quiet > 1.4) { D3.exitOpen = true; d3Snd('clear', B.x, B.y); } }
   if (D3.exitOpen) { D3.exitK = Math.min(1, D3.exitK + rdt * .6); const [ex, ey] = D3.room.exit;
     if (mode === 'play' && hyp(B.x - ex, B.y - ey - 12) < 20) { mode = 'ending'; d3Snd('revert', B.x, B.y); later(1.0, d3Over); } }
   if (B.hearts < D3.prevH) { D3.hurtN += D3.prevH - B.hearts; d3Snd('hurt', B.x, B.y); } D3.prevH = B.hearts;
