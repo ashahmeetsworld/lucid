@@ -752,3 +752,6 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 25 Dec 2026, 11:26am AEDT · Scape · story beats book v0.23: caught up with the live game to v0.90
 - Ashah, 10:26am: "Make sure the story beats book stays updated too". Every episode page and both dungeons replayed; new pictures for every episode, new as-built pages for the great choir and the incense keeper, one DRAFT "lifted since" line for each of eps 4 to 21. 129 pages.
 - One living file from now on (Ashah, 24 Dec): games/scape/story/beats/story-beats.pdf and .md, version printed inside. Old versions are in story/beats/archive/.
+
+## 25 Dec 2026, 11:52am AEDT · Scape · demo v0.91 LIVE (one fix on day 3)
+- Trimming the wick could leave him stuck inside the chopping block if Grandma was spoken to before she reached her spot. He is now put back on open ground. Tested with real keys before and after. Source: games/scape/demo/v0.83-src/ks3.js. Nothing else changed since v0.90.
