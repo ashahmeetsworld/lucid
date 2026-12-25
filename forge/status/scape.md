@@ -908,3 +908,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 
 ## 26 Dec 2026 · Scape · full monster sheet v0.6 (drawing only, nothing in the game changed)
 - Taste now shows the cat, the umbrella (Ashah: "this"), the crane ("maybe") and the rabbit redrawn as a rabbit hole. `games/scape/art/enemies/sheet-r1/monster-sheet-3x3-v0.6.png`; verdicts in `art/enemies/SOURCE.md` v2.3. A copy with Ashah's reference pictures stays in the private project files.
+
+## 26 Dec 2026 · Scape · eleven new monster drafts from Ashah's pins (drawing only, nothing in the game changed)
+- Ashah, 1:30am AEDT: Taste should lean into the nine-monster picture and get creatures that "belong to this setting"; more for Hearing and Smell like the six-spirits picture.
+- DRAFT, not judged: 3 Hearing, 3 Smell, 5 Taste. `games/scape/art/enemies/sheet-r1/new-monsters-v0.1.png` and `monster-sheet-3x3-v0.7.png`. Verdicts and scores: `art/enemies/SOURCE.md` v2.4.

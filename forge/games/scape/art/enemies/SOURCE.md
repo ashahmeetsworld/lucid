@@ -1,4 +1,4 @@
-# SCAPE MONSTERS: THE SOURCE (v2.3, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.4, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
 ## Pictures (look, don't describe)
@@ -26,6 +26,9 @@ One file. Every decision about monsters is written here the moment it is made. M
 - Smell may be built first (his lean, 23 Dec: "its already a 9").
 
 ## His verdicts (newest first)
+- 26 Dec 2026, 1:30am AEDT on, pins on the reference row of sheet v0.6. Nine-monster picture, middle purple one: "lean more into this too for taste". Night market picture: "deisgn more for "taste" that dont necessarily look like the setting, but look like they belong to this setting". Six-spirits picture: "do some more for both hearing and smell like from these". Seven pictures marked "remove" are off the row (19 left).
+- DRAWN FROM THOSE PINS, DRAFTS, NOT JUDGED (sheet-r1/new-monsters-v0.1.png; code spirits.py, taste_beasts.py wish + kite): Hearing listener, hush, wail; Smell wick, drape, breath; Taste locals moth, queue, brim; Taste huge wish, kite. On sheet v0.7 in rows marked "new", under the kept ones. Nothing kept was redrawn.
+- Reviewer, taken BEFORE fixes, finish / potential, not rescored: listener 6/8, hush 7.5/9, wail 5.5/7.5, wick 6.5/8.5, drape 7/8.5, breath 6/8, moth 7/8.5, queue 5/8.5, brim 5/7.5, wish 7.5/9, kite 6/8.5. No demonic reads. Fixed after: wail is now a veil (was too close to a known mask), brim redrawn as a see-through drifter, queue's limbs became a dragging coat, kite's head is the kite, wish one body, listener has shoulders, breath keeps its eyes shut, wick's dish became a collar, drape and moth ruff torn. Known: Hearing's new ones are more solid than the flat black shadows beside them; wish still sits close to its reference.
 - 26 Dec 2026, 1:29am AEDT, pinned inside the rabbit hole (sheet v0.6): "holy shit this is cool". KEEP as drawn.
 - FULL SHEET v0.6 (26 Dec, sheet-r1/monster-sheet-3x3-v0.6.png): Taste is now cat, umbrella, rabbit hole, crane (a maybe). Ashah asked for a wide row of all their monster references at the bottom: that version (monster-sheet-3x3-with-refs-v0.6.png) holds other artists' work and lives in the project files ONLY, never in this repo.
 - 26 Dec 2026, 1:20am AEDT, pins on taste-beasts-v0.2: umbrella "this" (KEEP); crane "maybe"; rabbit "kinda cool idea like the rabbit hole...lets play into the rabbit hole idea but this rabbit looks idk kinda crazy" (redrawn: calm, half asleep, curled round a well of lit rings with the little sign falling down it; not judged, not reviewed). Koi: no comment, off the sheet, drawing kept.

@@ -2,8 +2,10 @@
 Same material and calm as the cat in taste_shadow.py; a different body each. Never demonic: no horns, claws, fangs or glare.
 python3 taste_beasts.py [name ...] -> taste-beasts/{name}-rest.png, {name}-rise.png"""
 import os, sys, math
+import numpy as np
+from scipy.ndimage import distance_transform_edt as edt
 import taste_kit as T
-from taste_kit import L, K, VIO, LIL, PK, PKD, PKK, PKL, GO, GOD, CY, CYD, GR, CR, glow
+from taste_kit import L, K, VIO, LIL, PK, PKD, PKK, PKL, GO, GOD, CY, CYD, GR, CR, glow, BAYER
 from taste_shadow import deep, eclipse, curve, pool, N0, N1, N2, N3
 OUT = T.HERE + '/taste-beasts/'; os.makedirs(OUT, exist_ok=True)
 CYK, GRD, GRK, VK = '#12304c', '#2c7a4a', '#143a30', '#2a1c5c'; WH, LI, LID = '#c9b4ff', '#a878ff', '#5a38a8'
@@ -158,6 +160,86 @@ def brolly(rise, b=0):
     for px in range(W): c = s.im.crop((px, 0, px+1, H)); base.im.alpha_composite(c, (px, max(0, round(LEAN(px)) + 6))) if round(LEAN(px)) + 6 >= 0 else base.im.alpha_composite(c.crop((0, -(round(LEAN(px)) + 6), 1, H)), (px, 0))
     s = base; brollysign(s, x, gy-1); return s
 
-ALL = dict(koi=koi, crane=crane, rabbit=rabbit, brolly=brolly)
+# ================================================ richer light, from Ashah's nine-monster picture: the same dark, but the light on it is thick, clean and coloured
+VR = (N0, '#240a38', '#4a1478', '#6a35cc', '#6f86ff', '#b4c8ff'); GRR = (N0, '#0a2038', '#0c5a50', '#2f9a34', '#b8e83a', '#f4ff9c'); HOTR = ('#3a0a24', '#8c1030', '#e02a28', '#ff7a2c', '#ffd060', CR)
+def lit(m, ramp, at=(-.72, -.7), band=.17, gap=7., ph=0., wide=None, stars=.006, under=None, uc=None, swirl=None, dim=0):
+    """Planes of light wrapped round a body: distance from the edge gives the turn, slow ripples break it into streaks."""
+    a = np.array(m.im)[..., 3] > 0; q = np.pad(a, 1); d = edt(q); gy, gx = np.gradient(d); d, gx, gy = d[1:-1, 1:-1], gx[1:-1, 1:-1], gy[1:-1, 1:-1]; R = wide or max(4, d.max()); out = L(m.w, m.h)
+    for y, x in zip(*np.nonzero(a)):
+        x, y = int(x), int(y); v = min(1, d[y, x] / R); nx, ny = -gx[y, x] * (1 - v), -gy[y, x] * (1 - v); nz = math.sqrt(max(0, 1 - nx * nx - ny * ny)); l = nx * at[0] + ny * at[1] + nz * .42
+        l += band * math.sin((d[y, x] + 1.2 * math.sin(x * .09 + ph) + math.sin(y * .13) if not swirl else y + .42 * (x - swirl) * math.cos(y * .045) + 5 * math.sin((x - swirl) * .06)) * 6.283 / gap) + (BAYER[y % 4][x % 4] - 7.5) / 150 - dim; k = 0 if l < .12 else 1 if l < .34 else 2 if l < .56 else 3 if l < .8 else 4 if l < .99 else 5; c = ramp[k]
+        if under:
+            n = 1 - math.hypot(x - under[0], y - under[1]) / under[2]; f = nx * (under[0] - x) + ny * (under[1] - y)
+            if n > 0 and f > 0 and n * f / (math.hypot(under[0] - x, under[1] - y) + .1) > .22 and k < 3: c = uc[1] if n > .5 else uc[0]
+        if d[y, x] <= 1.2 and k < 2: c = ramp[2] if ny < -.2 or nx < -.4 else ramp[1]
+        if k < 2 and d[y, x] > 4 and (x * 7349 + y * 9151 + x * y * 31) % 1000 < stars * 1000: c = CR
+        out.px(x, y, c)
+    return out
+def skin(s, build, ramp, **k): m = L(s.w, s.h); build(m); s.add(lit(m, ramp, **k).outline(N0))
+# ------------------------------------------------ the wish: you rubbed the lamp. it is still coming out
+def lampsign(s, x, y):
+    b = curve([(x-14, y-9), (x-8, y-3), (x+4, y-3), (x+13, y-8), (x+20, y-15)], 5) + curve([(x+20, y-15), (x+12, y-14), (x+4, y-13), (x-8, y-13), (x-14, y-9)], 5)
+    sign(s, [(b, GO, CR, 5), (curve([(x-13, y-11), (x-21, y-14), (x-20, y-5), (x-11, y-6)], 5), GO, CR, 6), ([(x-6, y), (x-3, y-3), (x+2, y-3), (x+5, y), (x-6, y)], GOD, GO, 1), (curve([(x-6, y-13), (x-1, y-18), (x+4, y-13)], 5), PK, PKL, 5), ([(x-1, y-18), (x-1, y-20)], PK, PKL, 1)], '#4c2c30', [b])
+def wish(rise, b=0):
+    W, H = 262, 272; s = L(W, H); gy = 256; x = 40; tip = (x + 21, gy - 17)
+    if not rise:
+        pool(s, x, gy, 34, 7, LI, LID, b); wrong(s, x, gy, [[(x-22, gy+2), (x-10, gy-3), (x+2, gy+3), (x+16, gy-2)]], LID); eclipse(s, x+20, gy+1, 4, .4, PKL, PKD); lampsign(s, x, gy); m = L(W, H); m.limb(curve([tip, (x+25, gy-26), (x+20, gy-34), (x+26, gy-44)]), 1.6, .5, K); s.add(lit(m, VR, band=0)); return s
+    cx = 152; pool(s, cx - 14, gy, 104, 13, LI, LID)
+    def arm(P, w, ph, front=False): skin(s, lambda m: m.limb(curve(P, 20), w, 1., K), VR if front else (N0, N0, '#240a38', '#3a1260', '#4a1478', '#6a35cc'), band=.12, gap=6, ph=ph, under=(cx, 84, 60), uc=(HOTR[0], HOTR[1]))
+    arm([(cx+20, 190), (cx+58, 158), (cx+76, 112), (cx+50, 74), (cx+58, 38), (cx+80, 32)], 10, 1); arm([(cx-18, 180), (cx-48, 142), (cx-46, 96), (cx-64, 60), (cx-48, 28), (cx-28, 36)], 10, 2)
+    skin(s, lambda m: m.limb(curve([tip, (x+30, gy-26), (x+42, gy-22), (x+62, gy-12), (cx-22, gy-16), (cx, gy-22)], 16), 2, 13, K), VR, gap=6)
+    arm([(cx+30, 226), (cx+84, 206), (cx+90, 160), (cx+62, 130), (cx+68, 98), (cx+90, 98)], 13, 3, True); arm([(cx-30, 220), (cx-80, 196), (cx-76, 152), (cx-94, 118), (cx-80, 88), (cx-62, 96)], 13, 4, True)
+    urn = curve([(cx-21, 82), (cx-25, 98), (cx-22, 116), (cx-28, 136), (cx-50, 160), (cx-68, 200), (cx-64, 236), (cx-30, 251), (cx+20, 252), (cx+60, 240), (cx+70, 206), (cx+52, 164), (cx+28, 138), (cx+22, 116), (cx+25, 98), (cx+21, 82), (cx-21, 82)], 12)
+    skin(s, lambda m: m.poly(urn, K), VR, band=.3, gap=19, wide=52, swirl=cx, dim=.13, stars=.012)      # one squat body, and the smoke is still turning in it
+    eclipse(s, cx - 34, 214, 8, .34, PKL, PKD); eclipse(s, cx + 26, 194, 7, .34, PKL, PKD); eclipse(s, cx - 10, 160, 6, .34, PKL, PKD)
+    # the opening. no face: an ember, and a ring of light round nothing
+    s.ell(cx, 83, 21, 9, N0); [s.ell(cx, 84 + k * .7, 19 - k * 3.6, 7.6 - k * 1.4, c) for k, c in enumerate(HOTR[:4])]; s.ring(cx, 83, 21, 9, VR[4], 180, 360); s.ring(cx, 83, 21, 9, VR[2], 0, 180)
+    f = L(W, H); f.limb(curve([(cx-2, 85), (cx-8, 70), (cx+4, 58), (cx-3, 44), (cx+5, 32), (cx, 20)], 14), 7, .7, K); s.add(lit(f, HOTR, at=(-.3, .6), band=.1, stars=0).outline(HOTR[0])); f.halo(HOTR[0], 5, .8); s.im = Image_under(s, f)
+    eclipse(s, cx, 62, 5, .9, GO, HOTR[1])
+    arm([(cx-52, 240), (cx-10, 254), (cx+50, 250), (cx+88, 236), (cx+96, 212), (cx+84, 202)], 6, 5, True)
+    lampsign(s, x, gy); return s
+def Image_under(s, f):                                      # f's glow goes behind what is already drawn
+    o = f.im.copy(); o.alpha_composite(s.im); return o
+# ------------------------------------------------ the kite: a long thing flying round and round after its own tail
+def kitesign(s, x, y):
+    k = [(x, y-34), (x+10, y-23), (x, y-6), (x-10, y-23), (x, y-34)]
+    sign(s, [(k, GR, CR, 1), ([(x, y-34), (x, y-6)], GRD, GR, 1), ([(x-10, y-23), (x+10, y-23)], GRD, GR, 1), (curve([(x, y-6), (x+5, y-3), (x+1, y), (x+7, y+3)], 5), PK, PKL, 5), ([(x+3, y-5), (x+7, y-1), (x+7, y-5), (x+3, y-1)], PK, PKL, 2)], GRK, [k])
+def kite(rise, b=0):
+    W, H = 304, 262; s = L(W, H); gy = 246; x = 46
+    if not rise:
+        pool(s, x, gy, 32, 7, GR, GRD, b); wrong(s, x, gy, [[(x-22, gy), (x-10, gy-4), (x+4, gy+3), (x+18, gy+2), (x+20, gy-3), (x+8, gy-3), (x-6, gy+4), (x-20, gy+2)]], GRD); eclipse(s, x+1, gy, 4, .4, PKL, PKD); kitesign(s, x, gy-3); return s
+    pool(s, 146, gy, 128, 11, GR, GRD); pool(s, x, gy, 26, 5, GR, GRD)
+    P = curve([(98, 196), (128, 204), (168, 182), (196, 140), (228, 96), (262, 84), (276, 114), (258, 146), (222, 142), (186, 108), (150, 66), (112, 42), (76, 52), (62, 86), (66, 116)], 20); n = len(P)
+    R = lambda t: 2.5 + 15.5 * min(1, t * 2.1) ** .8 - 4 * max(0, t - .86) / .14
+    def fin(i0, i1, side, h, hem):
+        A, B = [], []
+        for i in range(i0, i1):
+            u = (i - i0) / (i1 - i0); (ax, ay), (bx, by) = P[max(0, i-2)], P[min(n-1, i+2)]; g = math.hypot(bx-ax, by-ay) or 1; nx, ny = -(by-ay)/g*side, (bx-ax)/g*side; r = R(i / n) - 3; q = r + h * math.sin(math.pi * min(1, u * 1.02)) ** .6 + 2.4 * math.sin(u * 26); A.append((P[i][0]+nx*r, P[i][1]+ny*r)); B.append((P[i][0]+nx*q, P[i][1]+ny*q))
+        m = L(W, H); m.poly(A + B[::-1], K); f = lit(m, (N0, '#1c0c3c', '#4a1478', '#6a35cc', '#6f86ff', '#6f86ff'), band=.05); [f.line([A[k], B[k]], '#1c0c3c') for k in range(4, len(A), 7)]; f.line(B, hem); s.add(f.outline(N0))
+    def wing(A, B, back):
+        m = L(W, H); m.poly(A + B[::-1], K); f = lit(m, (N0, '#1c0c3c', '#3a1270', '#4a1478', '#6a35cc', '#6f86ff') if not back else (N0, N0, '#1c0c3c', '#240a38', '#4a1478', '#4a1478'), band=.1, gap=16, wide=26)
+        for i in range(1, 7): q = L(W, H); q.line([A[int(i / 7 * (len(A)-1))], B[int(i / 7 * (len(B)-1))]], '#6f86ff' if not back else '#6a35cc'); q.clip(m); f.add(q)
+        q = L(W, H); q.line(B, GRR[4] if not back else GRR[2]); q.clip(m); f.add(q); s.add(f.outline(N0))
+    fin(int(n*.2), int(n*.56), -1, 13, GRR[3]); 
+    wing(curve([(84, 40), (98, 32), (112, 40)], 10), curve([(82, 2), (104, 14), (126, 2), (140, 18), (166, 14), (158, 40)], 8), True)
+    cut = [0, int(n*.30), int(n*.58), n]
+    for j, (a, c) in enumerate(zip(cut, cut[1:])):
+        if j == 2: fin(int(n*.60), int(n*.84), -1, 12, GRR[3])
+        skin(s, lambda m: [m.ell(px, py, R((a + i) / n), R((a + i) / n), K) for i, (px, py) in enumerate(P[max(0, a - (6 if j else 0)):c])], GRR, band=.16, gap=8, ph=j * 2.1, dim=.17, stars=.016)
+    for t, r in ((.40, 6), (.51, 6), (.68, 7)): eclipse(s, *P[int(n * t)], r, .34, PKL, PKD)
+    wing(curve([(88, 60), (98, 74), (96, 92)], 10), curve([(150, 78), (142, 98), (152, 116), (132, 126), (134, 148), (112, 142), (100, 158), (92, 134)], 8), False)
+    T1 = curve([(98, 196), (84, 192), (74, 202), (60, 196), (50, 206)], 10); s.line(T1, N0, 3); s.line(T1, PK)            # a kite's tail, with its bows
+    for x, y in ((84, 193), (68, 200), (52, 204)): [s.poly([(x, y), (x+d*8, y-5), (x+d*7, y+5)], N0) or s.poly([(x, y), (x+d*6, y-3), (x+d*6, y+3)], PKD if d > 0 else PK) for d in (-1, 1)]; s.rect(x-1, y-1, 2, 2, PKL)
+    kt, kl, kr, kb = (70, 66), (38, 100), (98, 104), (62, 156)                                                         # the head is still the kite: four panels on two crossed sticks
+    m = L(W, H); m.poly([kt, kr, kb, kl], K); s.add(m.outline(N0))
+    for P3, c in (((kt, kl, (67, 102)), GRR[4]), ((kt, kr, (67, 102)), GRR[2]), ((kl, kb, (67, 102)), GRR[3]), ((kr, kb, (67, 102)), N0)): s.poly(P3, c)
+    q = L(W, H); [q.line([(38+i*9, 60), (30+i*9, 160)], GRR[1]) for i in range(9)]; m = L(W, H); m.poly([kt, kr, kb, kl], K); q.clip(m)
+    for y in range(H):
+        for x in range(W): q.on(x, y) and (x + y) % 2 and s.px(x, y, GRR[1])
+    x = 46; s.line([kt, kr, kb, kl, kt], GRR[5]); s.line([kt, kb], VR[4], 2); s.line([kl, kr], VR[4], 2)
+    for q in ([(60, 144), (46, 156), (44, 176), (30, 188)], [(70, 142), (84, 156), (80, 174), (90, 186)]): w = L(W, H); w.limb(curve(q, 14), 2.4, .7, K); s.add(lit(w, VR, band=0, stars=0).outline(N0))
+    eclipse(s, 56, 110, 5, .7); eclipse(s, 78, 112, 5, .7); kitesign(s, x, gy-3); return s
+
+ALL = dict(koi=koi, crane=crane, rabbit=rabbit, brolly=brolly, wish=wish, kite=kite)
 if __name__ == '__main__':
     for n in sys.argv[1:] or ALL: ALL[n](False).im.save(f'{OUT}{n}-rest.png'); ALL[n](True).im.save(f'{OUT}{n}-rise.png')
