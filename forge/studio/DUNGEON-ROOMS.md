@@ -47,6 +47,14 @@ Read before building any dungeon. Proof: Ashah played the whole mine on 25 Dec: 
 4. One action, understood without words.
 5. In a room split in two, aim, dashes and followers must all respect the split. Test each power across it.
 
+## Play it as someone who hasn't understood it (25 Dec 2026)
+One test player per room walks to the nearest thing, swings, and never dodges or helps. If that player can never finish, the room is teaching with deaths.
+1. **Keep what was won.** Damage done to a boss stays done after a fall. In both dungeons this turned "never" into about two minutes, two falls included.
+2. **Let someone in the scene correct the mistake.** Walk out of the safe ring and the witch pulls you back. Hit the wrong skull and the others shove you off it.
+3. **Help only once they're lost.** The arrow towards the hidden friend comes after the first bite, never before, so listening is still the puzzle.
+4. **Safe ground needs a hard edge.** Pale and solid on the safe side, moving and sour on the other. A dotted line reads as decoration.
+5. **Check the test player before blaming the room.** Three of our "stuck" rooms were the test player standing in the open doorway.
+
 ## Before and after (test player, real keys; not a person's verdict)
 | Room | Before | After |
 |---|---|---|

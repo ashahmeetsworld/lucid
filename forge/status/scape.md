@@ -847,3 +847,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Ashah on the city and Heart, 7:31 to 7:34pm: "absolutely stunning", and the standard is set; the Act 2 full build waits for the plot.
 - Reviewer, finish / potential, last scores: city approach 7.5/9, city streets 7/8.5, dead street + lab 6.5/8.5, shop 6/8; Heart approach 7/8.5, lanes 6.5/8.5, fountain 7.5/8.5, hall 7/8.5; Throat lower streets 7/9, top 6.5/8.5, opening + ledge 6.5/8.5, passage 7.5/8.5, long-table hall 6/8.5. Main faults in those under 7 fixed after, not re-scored.
 - Walked with real keys, no errors, about 0.3 to 0.5 ms of work a frame. NOT checked: sound by ear.
+
+## 25 Dec 2026, 8:25pm AEDT · Scape · smell dungeon v0.99.42 live; mine choir and boss in feel test
+- LIVE v0.99.42: clean air has a clear edge in the first smell room, the witch pulls you back into her circle, a fall keeps what you won off the king. Second feel test passed from stills, sound off. NOT checked: by a person, or by ear.
+- In feel test, not live: mine choir and boss, clearer when you're lost.
+- New lesson in `studio/DUNGEON-ROOMS.md`: play every room as someone who hasn't understood it.
