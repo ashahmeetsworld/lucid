@@ -494,6 +494,13 @@
           "size": 38865572,
           "sha256": "c640072d2037b93973e57d26f83c33df855c8ec452807a74aae6798ee4f018d0",
           "notes": "Act 1 demo v0.85: supper on the pier gets its golden hour (looked at beside v0.83, not scored by a reviewer)"
+        },
+        {
+          "version": "0.86",
+          "path": "forge/platform/builds/scape/0.86/index.html",
+          "size": 38887132,
+          "sha256": "3194888c6b819ae5758caaa2b6d20be96e7373f73bdeb342ec64d62695861b24",
+          "notes": "War road: a field of fireflies lifting off; the sealed mine in the last light (war road 8 / 9.5 before its fixes)"
         }
       ],
       "release": "upcoming",
