@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec, 3:25 am Melbourne time",
+ "updated": "Sat 26 Dec, 3:30 am Melbourne time",
  "now": "New move sets, one fighter at a time, until 10 am",
  "sections": [
   {
@@ -9,7 +9,7 @@
     [
      "wait",
      "Play the newest build",
-     "0.2.52",
+     "0.2.55",
      "https://claude.ai/artifact/24BRfHTeAhVQm2bohVV7GW"
     ],
     [
@@ -116,14 +116,14 @@
      "0.2.49"
     ],
     [
-     "doing",
+     "done",
      "Rushdown: never stops, can't stop",
-     "Move set"
+     "0.2.55"
     ],
     [
-     "todo",
+     "done",
      "Echo: everything happens twice",
-     "Move set"
+     "0.2.55"
     ],
     [
      "todo",
