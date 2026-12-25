@@ -35,3 +35,7 @@ Everything here is DRAFT for Ashah unless it was already locked. No spoken line 
 - Supper: the lanterns are bright paper before they're lit.
 - Boarding: his lamp stands on the empty planks until the little one takes the place.
 - The egg: his lamp shines up through the paper; the big shadow is the little spirit he's met since the stones, ruled in straight lines, leaning up the sail.
+
+## Added in v0.83 and v0.85 (all DRAFT for Ashah, no line changed)
+- Night crossing: low mist between the rocks, moonlight along the edges of the unlit ones, waiting people faintly visible.
+- Supper: golden hour light, low from the left, gold on the water, until the lanterns take over.
