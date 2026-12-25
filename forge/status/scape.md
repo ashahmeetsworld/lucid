@@ -798,3 +798,21 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - v0.99.17 to v0.99.22 since the last entry: faster ground painting, F9 slow-moment list, first moments after loading, haven edges, rain pools, Kindlewick's first look, cliff mist strip, and the off-screen speech box that held Ashah at the goat climb.
 - Checked on v0.99.18, .19, .21 and .22: New Game, four older saves, 65 jump points, open and close inside a copy of Catalyst. Numbers: `games/scape/build/PERF-LOG.md`.
 - NOT known: how it runs on Ashah's own PC. The F9 list answers that.
+
+## 25 Dec 2026, 7:01pm AEDT · v0.99.32 LIVE: glints all game, Shift is taught, supper can be eaten
+- Ashah: "I think the glints on things u needed to interact with like at the start should go all game so u just know when to go up to something for the plot"; "with the rooster it needs to actually teach it like a cutscene, and in the dungeon it prompts u with keycaps".
+- `demo/v0.83-src/ks9.js` + `ks5.js`, welded by `weld9.py`. Glints follow the story's own Enter spots, plus a list of people and places (`at88`). New story spots need their label in `PLOT88`, or a line in `at88`.
+- Checked: New Game to the end of the first dungeon with real keys; the dam fight to taking the lamp in the morning; supper to day 2; every jump point's glints in eps 14 to 21; 66 jump starts; four saves; frame times with and without in five places, no difference.
+- Eps 4 to 13 then looked at on v0.99.34: glints show where they should. Eps 1 to 3 seen in the play-through only.
+
+## 25 Dec 2026, 7:20pm AEDT · dungeons: the mine and the smell dungeon rebuilt from Ashah's notes
+- v0.99.34 LIVE: the smell dungeon's first room is shorter (about 45 s, was 100 s or more), its air clears with each fight won, and keys show the first time they matter.
+- v0.99.35 LIVE: the mine's first room is about 26 s of fighting (was over four minutes for a new player), edges show in the lamplight, the way out is lit, the Ranger's room opens on the whole place, and the choir is dodge, then strike.
+- Checked: every mine and smell room opened in the built game; won with real keys by a test player; a second feel test passed the mine from stills with the sound off. NOT checked: by ear, or by a person.
+- Shared lessons: `studio/DUNGEON-ROOMS.md`.
+- WAITING for Ashah's Act 1 notes and Saturday's review: new mine rooms, longer bosses, the shadow boss, the shared last blow.
+
+## 25 Dec 2026 · Scape's design lessons shared with Fatal Frenzy
+- Studio Book: new `forge/studio/SET-FROM-THE-CHAT.md` v1.0; `COHESIVE-SET.md` corrected to v1.1. Asked for by Fatal Frenzy, for its nine fighters.
+- Section 8 (what it means for the nine) is Claude's proposal. Ashah hasn't judged it.
+- No game files changed.

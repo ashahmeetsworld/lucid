@@ -1,0 +1,8 @@
+// ---- shared by both dungeons: small signs in the world for a first-timer (feel test, 25 Dec 2026) -----------------------------------
+// keys, drawn in the world on the one who needs them, until it's been done
+function gKey(s, x, y, held, a = 1) { const w = s.length > 1 ? s.length * 4 + 9 : 11, X = Math.round(x - w / 2), Y = Math.round(y) + (held ? 1 : 0); g.globalAlpha = a; keyPlate(X, Y, w, 11); g.globalAlpha = 1; txt(s, X + w / 2, Y + 5.2, '#fff3dc', 'center', 7, a, true); }
+const gTeach = {};   // kept for the page, so a restart doesn't teach it again
+// a pointer round the feet, towards a place
+function gPoint(U, x, y) { const A = Math.atan2((y - U.y) / .72, x - U.x), r = 36 + 3 * Math.sin(anim * 5); for (let i = 0; i < 7; i++) for (const s of i ? [-1, 1] : [1]) { const X = Math.cos(A) * (r - i) - Math.sin(A) * i * s, Y = Math.sin(A) * (r - i) + Math.cos(A) * i * s; g.fillStyle = i ? 'rgba(255,214,140,.8)' : '#fff0c4'; g.fillRect(Math.round(U.x + X), Math.round(U.y - 2 + Y * .72), 2, 1); } }
+// the Ranger is down: stand inside the ring and it fills
+function gDown(Rg) { if (!Rg || !Rg.down || BOY.down) return; const k = clamp(D3.revT / 1.3, 0, 1), p = .5 + .5 * Math.sin(anim * 5); for (let i = 0; i < 40; i++) { const a = i / 40 * 6.283 - 1.57, on = i / 40 < k; g.fillStyle = on ? '#fff0c4' : `rgba(${AMBER},${(.55 + .45 * p).toFixed(2)})`; g.fillRect(Math.round(Rg.x + Math.cos(a) * 20), Math.round(Rg.y + 7 + Math.sin(a) * 14), 2, on ? 2 : 1); } const Y = Math.round(Rg.y - 15 - 4 * p); g.fillStyle = '#ffd68c'; for (let j = 0; j < 6; j++) g.fillRect(Math.round(Rg.x) - j, Y - j, j * 2 + 1, 1); }

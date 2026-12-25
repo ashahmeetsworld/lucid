@@ -30,6 +30,15 @@ Read before building any dungeon. Proof: Ashah played the whole mine on 25 Dec: 
 5. The way out opens at once and calls to you.
 6. A player who only mashes, or never stops moving, still gets through in a fair time.
 
+## Show it the first time (second feel test, 25 Dec 2026)
+1. Open a clever room on the whole place, before anyone can be hurt. The same picture after the fight is too late.
+2. Show the key on the one who needs it, at the moment it works, until it's been done once.
+3. An edge you can't cross is drawn, even in the dark. A dark edge that just stops you reads as a bug.
+4. When a room goes quiet, light the way out and point to it. Companions stand behind, never in the doorway.
+5. The first hit of a new kind is free: it knocks, it doesn't hurt.
+6. Hearts and bars stay one size, however far the view pulls back.
+7. A test player that chases positions from the code gets stuck where a person wouldn't. Steer only by what's on screen.
+
 ## Before and after (test player, real keys; not a person's verdict)
 | Room | Before | After |
 |---|---|---|

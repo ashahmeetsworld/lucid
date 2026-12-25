@@ -4,7 +4,53 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
-## 25 Dec 2026, ~19:05 AEDT · toy 0.2.29 (toy link only): the explosiveness comes back
+## 25 Dec 2026, ~19:35 AEDT · toy 0.2.34 (toy link only): stay visible in danger, bots with a temper
+
+- Your fighter draws on top of the effects when broken or over the abyss. Easy and Normal bots are chasers, baiters or panickers, so a 1v1 has a shape.
+
+---
+
+## 25 Dec 2026, ~19:20 AEDT · toy 0.2.33 (toy link only): readable damage numbers
+
+- Numbers sit above heads, a pile-on grows one number, and the biggest owns the screen. Mashing v Hard unchanged (about 2 in 3). Smoothness fine: drawing, not code, is the cost.
+
+---
+
+## 25 Dec 2026, ~19:05 AEDT · the nine v2.0, one idea for the whole set (DRAFT brief)
+
+- He asked to go back to the briefing level and tie the fighters together the way Scape's sets are. Draft idea: the city holds the abyss down, and each fighter has one way of holding their own thing down. Three teams by three ways makes nine with no doubles.
+- His calls: Anchor gets the leash. The magnet goes to Grappler. The Tear becomes a vortex fighter (draft).
+- Files: games/fatal-frenzy/design/essence-v2.0/. Not in the toy.
+
+---
+
+## 25 Dec 2026, ~19:10 AEDT · toy 0.2.32 (toy link only): a fight vs Easy goes somewhere
+
+- Easy bots now sometimes botch the way home after a knock-off, so a newcomer's hits turn into lives taken (newcomer script wins 4 of 12 on Easy, was 1).
+
+---
+
+## 25 Dec 2026, ~19:00 AEDT · toy 0.2.31 (toy link only): rocket rider out
+
+- Eight fighters in select; the ninth slot waits for the new Twister. His 18:55 call: all fighters go back to the briefing level (essence thread); the toy keeps to shared work until the brief lands.
+
+---
+
+## 25 Dec 2026, ~19:00 AEDT · toy 0.2.30 (toy link only): the Easy bot fights
+
+- Easy now moves and swings from the start and builds over the match, but lets strings go after two hits. The faster 1v1 frenzy draft starts off: it let mashers beat Hard.
+
+---
+
+## 25 Dec 2026, ~18:55 AEDT · fighter essence v1.0, options for him to score (DRAFT)
+
+- A review page with 15 moving sketches: three new fighters for the open Twister spot (rocket rider is out), three pulls for Anchor, three Qs for Hexer, one change each for the other six, and nine questions. He scores potential and execution; it saves by itself.
+- Draft rule: Space is who they are. One thing per fighter, always on Space. Not in the toy; nothing gets built until he picks.
+- Files: games/fatal-frenzy/design/essence-v1.0/
+
+---
+
+## 25 Dec 2026, ~18:47 AEDT · toy 0.2.29 (toy link only): the explosiveness comes back
 
 - His 18:37 play notes (Echo best, rocket rider out, spectacle lost, animation, controls, combos, Easy bot boring). Shipping rule changed: Catalyst only gets monumental builds now.
 - Found why the effects felt smaller: the 0.2.13 rules cut launches, heat and number size. 0.2.29 brings them back without changing the rules, and keeps fighters readable by drawing them on top of the burst for a beat.
@@ -182,3 +228,16 @@ For the A·M·W OS / Zeitgeist Hub:
 - Result: games/fatal-frenzy/qa/feel-test-0.2.11/village-child-v1.0.md. The hits read with no words. Who you are, frenzy being ready and the way into a fight all need reading.
 - DRAFT for him: bar and glow always match; full frenzy sets the fighter alight; the first fight is the lesson.
 - No game code changed, nothing shipped. Studio Book: the profile and how to run it are written into FEEL-TEST.md.
+
+---
+
+## 25 Dec 2026 · learning from Scape, the OS and the playlists
+- His ask: learn everything from Scape, the A·M·W OS and the two game design playlists, keep it in the store, and give him the report in full.
+- Done: studio/COHESIVE-SET.md, studio/PLAYLIST-STUDY.md, and the report for him: https://claude.ai/artifact/CLP4eKcv7bNKviC97jztcd
+- Not read: the Scape and A·M·W OS chats themselves (they can't be opened from this project; their written records were read instead) and 3 of 94 videos.
+- No game code changed, nothing shipped. The discussion points wait on him.
+- Studio Book: COHESIVE-SET.md v1.0, PLAYLIST-STUDY.md v1.0, pointer in TRANSFER.md.
+
+For the A·M·W OS / Zeitgeist Hub:
+- The playlist study is done for every Lucid game, so Scape's scheduled one doesn't need to run again. Source: forge/studio/PLAYLIST-STUDY.md.
+- Open: nothing about meme commerce is written in forge. If it was worked out in the OS chat, that chat should write the lesson into forge/studio.

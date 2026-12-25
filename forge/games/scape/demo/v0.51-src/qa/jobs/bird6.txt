@@ -1,0 +1,3 @@
+#### fire
+S.adv=async(cond,n,fn)=>{for(let i=0;i<n;i++){ if(await E(cond)) return i; if(await E('!!convo')) await press('Enter',200); else await wait(300); if(fn) await fn(i);} return 'NO';};
+await S.jumpT('Ep 6 · Roots cut'); await E("r3().s6=3;r3().cuts=3;r3().hives=3;r3().shoot=1;hero.x=1709;hero.y=2990;snapCam();questSync();0"); await wait(1500); L(await st(), await E('JSON.stringify([GD53.on,GD53.x|0,GD53.y|0])')); await walk(1546,2946,{r:6,max:15000,until:'!!cut||!!convo||!!r3().done6'}); L('at', await st()); L('done6', await S.adv('!!r3().done6&&!cut&&!convo',90,async i=>{ if(!(await E('!!cut||!!convo'))&&i%6===5) await press('Enter',200); }), await st()); L(errs);

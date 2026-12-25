@@ -68,6 +68,8 @@ Status: `new` → `picked` → `posted` (with the post link).
 | 2026-12-12 | First Look | toy, grey boxes | First playable fight: grey boxes, 4 fighters, frenzy, poster finisher | forge/games/fatal-frenzy/toy/v0.1/proof/fight-start.png | new |
 | 2026-12-12 | Why We Chose | x-ray, no gore | No blood: a broken bar shows an x-ray frame of the bones cracking; finishers show the broken bones | toy/v0.1/proof/xray-poster-menus.png, deck v1.8 p30 | new |
 | 2026-12-12 | It Broke | bug, knockback | The bar-breaking hit launched fighters off from anywhere; the checker caught it, now only a second hit on a broken fighter sends them flying | toy v0.1 checker round 1 | new |
+| 2026-12-25 | First Look | fighters, new character | Three candidates for the empty ninth spot, each shown as a moving sketch | design/essence-v1.0/src/new3.png | new |
+| 2026-12-25 | Why We Chose | controls | Why the fighters felt alike: the button you press most did the same thing for six of them | design/essence-v1.0/README.md | new |
 
 ## Saved references (inspiration, not our moments)
 
