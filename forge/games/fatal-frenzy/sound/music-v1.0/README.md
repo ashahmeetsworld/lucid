@@ -45,6 +45,7 @@ Real hits from the sound v5.0 fight, about five a second, over every stage. A hi
 ## Remake it
 `cd src && bash build.sh <workdir>` (numpy, scipy, soundfile, ffmpeg, Playwright). About a minute. `trim.json` sets each stage's level; `measure.py <rides> <refs>` puts every stage beside the trailer beats.
 `python3 small.py <workdir>/out ../game` makes the small set. `SET=../game node ride.js ...` plays it.
+The page also has a plain player (`page/r/`, one finished recording per track), added after he heard nothing on his iPhone on 26 Dec.
 To serve the page locally: copy `page/`, `music.js`, `score.json`, and `stems/` as `a/` into one folder.
 
 ## Checked, 26 Dec

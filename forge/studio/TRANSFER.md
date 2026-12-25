@@ -182,6 +182,7 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **Swap beats exactly on the bar line; fade long notes across it.** Keep the pump going when beats drop out, so holes sound meant.
 - **Test the player by changing your mind.** Many changes inside one bar must end in the same sound as one clean change. Also stop it while something is queued.
 - **When a layer is swung, everything sharing its tune must swing.** Ninety milliseconds apart reads as a mistake.
+- **On an iPhone, the owner heard nothing.** Our best guess is the silent switch, which mutes sound made by page code but not an ordinary audio player. Put a plain player on every listening page.
 
 ## 26 Dec 2026 · Fatal Frenzy · A hit has to sound as long as it looks (draft, not heard by the owner yet)
 - A short snap slowed down becomes a knock. For crunch, use one long real crunch near its own speed, and choose it by testing inside the full hit, not alone.

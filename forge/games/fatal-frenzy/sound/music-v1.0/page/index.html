@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fatal Frenzy soundtrack</title>
-<meta name="claude:search" content="Listening page for the Fatal Frenzy game soundtrack: a title menu track and one track for each of three arenas. Press play, drag a slider from calm to chaos and hit the frenzy button to hear the music change with the fight, then save a verdict and a note for each track. Dark pixel-art game look, like a music player or jukebox.">
+<meta name="claude:search" content="Listening page for the Fatal Frenzy game soundtrack: a title menu track and one track for each of three arenas. Press play on a plain player, or drag a slider from calm to chaos and hit the frenzy button to hear the music change with the fight, then save a verdict and a note for each track. Dark pixel-art game look, like a music player or jukebox.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#07060c;--cream:#f2e8d5;--red:#e0162b;--dim:#a9a3b8;--line:#2c2740;--ice:#7cf7ff}
@@ -29,6 +29,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-top:4px}
 #tabs button{padding:10px 6px;background:#161226;font:italic 800 21px/1.05 'Barlow Condensed',Impact,sans-serif;color:var(--dim)}
 #tabs button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+#easy{padding-top:18px}#easy p{margin:0 0 8px;font-weight:600}#easy audio{display:block;width:100%;height:54px}
 #desk{padding-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:10px 28px;align-items:end}
 .marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .marks button{color:var(--dim);font-weight:600;padding:4px;line-height:1.2}
@@ -63,10 +64,11 @@ textarea{width:100%;max-width:760px;display:block;background:var(--ink);border:2
 <div><h1 id="name">Title menu</h1><p id="say"></p></div></div></div></div>
 <div class="wrap">
 <div id="tabs"></div>
+<div id="easy"><p id="easyname"></p><audio id="plain" controls playsinline preload="metadata"></audio></div>
 <div id="desk">
 <div><div class="marks" id="marks"></div><input id="heat" type="range" min="0" max="100" value="0" aria-label="From calm to chaos"></div>
 <button id="frz" aria-pressed="false">Frenzy</button>
-<div id="row"><button id="ride" aria-pressed="false">Play the build for me</button><span id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="stat" role="status">Headphones are best.</span><label>Volume <input id="vol" type="range" min="0" max="100" value="80"></label></div>
+<div id="row"><button id="ride" aria-pressed="false">Play the build for me</button><span id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="stat" role="status">The red button plays the live one you can drive.</span><label>Volume <input id="vol" type="range" min="0" max="100" value="80"></label></div>
 </div></div>
 <section id="talk"><div class="wrap"><h2 id="ask"></h2>
 <div class="votes" id="votes"></div>
@@ -86,7 +88,7 @@ const TR = {
 };
 const VOTES = [['yes', 'That\u2019s it'], ['close', 'Close'], ['no', 'Not it']];
 const st = { t: 'menu', h: 0, s: 0, frz: false, on: false, ride: false, busy: 0 };
-let ctx, m, an, score, picks = {}, db = null, dbState = 'wait', rideAt = 0;
+let ctx, m, an, hush, score, picks = {}, db = null, dbState = 'wait', rideAt = 0;
 
 $('tabs').innerHTML = Object.keys(TR).map(k => `<button data-t="${k}">${TR[k].tab}</button>`).join('');
 $('votes').innerHTML = VOTES.map(([k, n]) => `<button data-v="${k}" aria-pressed="false">${n}</button>`).join('');
@@ -114,13 +116,15 @@ function drawPick() {
 
 async function start() {
   const t = st.t, mine = ++st.busy;
+  $('plain').pause();
+  wake();
   try {
     if (!ctx) {
       if (navigator.audioSession) navigator.audioSession.type = 'playback';
       ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
       an = ctx.createAnalyser(); an.fftSize = 1024; an.connect(ctx.destination);
     }
-    ctx.resume();
+    ctx.resume().catch(() => {});
     if (m) m.stop(.5); st.on = true; draw(); $('stat').textContent = 'Loading the track\u2026';
     score = score || await (await fetch('score.json')).json();
     let done = 0; const all = Object.keys(score[t].stems).length + 1;
@@ -131,16 +135,45 @@ async function start() {
     m.out.gain.value = vol(); m.play(t, { heat: st.h, frenzy: st.frz }); rideAt = 0;
     for (const k in TR) if (k !== t) m.free(k);
     $('stat').textContent = '';
+    setTimeout(() => { if (mine === st.busy && ctx.state !== 'running') { halt(); $('stat').textContent = 'Your phone is blocking this player. Use the plain player just above.'; } }, 1500);
   } catch (e) { if (mine === st.busy) { st.on = false; draw(); $('stat').textContent = 'The track didn\u2019t load. Press play to try again.'; } }
 }
 let tick = () => {};
+// iPhones mute this kind of sound when the side switch is on silent, unless an ordinary audio player is running too.
+// So keep one going with nothing in it. It has to start inside the tap.
+function wake() {
+  if (!hush) {
+    const n = 4000, b = new DataView(new ArrayBuffer(44 + n)), w = (o, x) => [...x].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+    w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+    b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+    hush = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); hush.loop = true; hush.setAttribute('playsinline', '');
+  }
+  hush.play().catch(() => {});
+}
+
+// the plain player: one finished recording per track, calm to chaos, and the picture follows it
+const BAR = { menu: 2.13333, breaks: 1.875, sinks: 2.25, splits: 2 }, tape = {};
+async function plain() {
+  const t = st.t, a = $('plain'); a.pause();
+  $('easyname').textContent = t === 'menu' ? 'Just press play: calm to loud' : 'Just press play: whole, cracked, giving way, frenzy';
+  try { tape[t] = tape[t] || URL.createObjectURL(new Blob([await (await fetch(`r/${t}.mp3`)).arrayBuffer()], { type: 'audio/mpeg' })); } catch { tape[t] = `r/${t}.mp3`; }
+  if (t === st.t && a.dataset.t !== t) { a.dataset.t = t; a.src = tape[t]; }
+}
+$('plain').onplay = () => { if (st.on) halt(); };
+$('plain').onerror = () => { const f = `r/${st.t}.mp3`; if (!$('plain').src.endsWith(f)) { tape[st.t] = f; $('plain').src = f; } };
+$('plain').ontimeupdate = () => {
+  const a = $('plain'); if (a.paused || a.dataset.t !== st.t) return;
+  const b = a.currentTime / BAR[st.t], s = b < 16 ? 0 : b < 32 ? 1 : 2, f = st.t !== 'menu' && b >= 48 && b < 56;
+  if (s !== st.s || f !== st.frz) { st.h = s / 2; st.s = s; st.frz = f; draw(); }
+};
 const vol = () => (($('vol').value / 100) ** 2) * 1.25;
-function halt() { st.busy++; st.on = false; st.ride = false; if (m) m.stop(.4); $('stat').textContent = ''; draw(); }
+function halt() { if (hush) hush.pause(); st.busy++; st.on = false; st.ride = false; if (m) m.stop(.4); $('stat').textContent = ''; draw(); }
 function setHeat(h, byHand) { if (byHand) st.ride = false; st.h = h; if (m && m.now) m.heat(h); if (byHand || stage(h, st.s) !== st.s) draw(); else $('heat').value = h * 100; }
 function setFrz(v, byHand) { if (byHand) st.ride = false; st.frz = v; if (m && m.now) m.frenzy(v); draw(); }
 
 $('play').onclick = () => st.on ? halt() : start();
-$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.t === st.t) return; flush(); st.t = b.dataset.t; st.h = 0; st.s = 0; st.frz = false; $('note').blur(); draw(); drawPick(); if (st.on) start(); };
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.t === st.t) return; flush(); st.t = b.dataset.t; st.h = 0; st.s = 0; st.frz = false; $('note').blur(); draw(); drawPick(); if (st.on) start(); plain(); };
 $('marks').onclick = e => { const b = e.target.closest('button'); if (b) setHeat(+b.dataset.i / 2, true); };
 $('heat').oninput = e => setHeat(e.target.value / 100, true);
 $('frz').onclick = () => setFrz(!st.frz, true);
@@ -186,7 +219,7 @@ async function flush() {
 $('votes').onclick = e => { const b = e.target.closest('button'); if (b) edit({ vote: (picks[st.t] || {}).vote === b.dataset.v ? null : b.dataset.v }); };
 $('note').oninput = e => edit({ note: e.target.value });
 $('note').onblur = () => flush();
-draw(); drawPick();
+draw(); drawPick(); plain();
 (async () => {
   try { db = window.claude ? await claude.use('db') : null; } catch {}
   dbState = db ? 'ok' : 'none';
@@ -196,7 +229,7 @@ draw(); drawPick();
 })();
 const hot = window.claude?.hot;
 hot?.snapshot(() => ({ t: st.t, h: st.h }));
-hot?.ready?.(d => { if (d && TR[d.t]) { st.t = d.t; st.h = +d.h || 0; draw(); drawPick(); } });
+hot?.ready?.(d => { if (d && TR[d.t]) { st.t = d.t; st.h = +d.h || 0; draw(); drawPick(); plain(); } });
 }
 </script>
 </body>
