@@ -1398,6 +1398,13 @@
           "size": 2681116,
           "sha256": "27fdf4497fc2d7bc1a60e8fa7520b7496ef6b272d1599a7350362763d1c9fdd9",
           "notes": "signature shapes: each new move draws its own effect so first hits read apart"
+        },
+        {
+          "version": "0.2.64",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.64/index.html",
+          "size": 2683634,
+          "sha256": "de5b49d26179af84732db4ad32ed26026f0130af7cdd0d4ab1dc2ddef26a1069",
+          "notes": "Anchor's whole set: chain pulls both ways, ride the chain in, hard to move when planted"
         }
       ]
     }
