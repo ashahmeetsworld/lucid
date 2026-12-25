@@ -23,7 +23,7 @@ canvas{display:block;width:100vw;height:100vh;outline:none}
    cut, pitched, reversed, layered and run through a reverb made from a recorded cymbal. No code-made oscillators. Three takes: 1 dust, 2 glow, 3 warp. */
 (()=>{
 'use strict';
-const VERSION='0.2.14';// heavy on Ctrl or E (his ask 13 Dec 01:37)
+const VERSION='0.2.15';// heavy on Ctrl or E (his ask 13 Dec 01:37)
 
 /* ---------- rules (deck v1.7) ---------- */
 const B={L:1,R:2,JUMP:4,DOWN:8,LIGHT:16,HEAVY:32,SPECIAL:64,BLOCK:128,DASH:256,FRENZY:512};
@@ -55,15 +55,15 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   wave:{cls:'special',sp:1,dmg:6,kb:6,stun:16,hs:5,reach:0,top:0,h:0,kx:0.4,ky:0.95},
   // ---- v0.2.0 the nine: Q specials (sp), combo enders (Space Space E). Flags: multi = re-hit every n frames, shot = projectile, slide = ground slide,
   // blink/smoke/zone/echo/ride = handled in atk(), pull = knock toward the attacker, unbl = goes through block, curse/cage = status on hit
-  r_tornado:{cls:'special',sp:1,su:6,ac:34,re:24,dmg:2,kb:3,stun:12,hs:2,around:1,reach:112,top:-100,h:90,kx:0.4,ky:0.5,multi:5,tornado:1},
+  r_tornado:{cls:'special',sp:1,su:6,ac:34,re:24,dmg:1.6,kb:3,stun:12,hs:2,around:1,reach:112,top:-100,h:90,kx:0.4,ky:0.5,multi:5,tornado:1},
   r_flurry:{cls:'special',sp:1,su:6,ac:18,re:12,dmg:2,kb:2,stun:12,hs:2,bx:null,reach:74,top:-86,h:52,kx:0.5,ky:0.15,multi:5},
   r_rush:{cls:'special',sp:1,su:6,ac:10,re:14,dmg:7,kb:8,stun:18,hs:5,bx:null,reach:44,top:-86,h:70,kx:0.9,ky:0.4,rush:20},
   r_knee:{cls:'special',sp:1,su:4,ac:12,re:10,dmg:8,kb:8,stun:20,hs:5,bx:-30,reach:70,top:-130,h:110,kx:0.2,ky:1.1,rise:22,loop:1},
   r_slide:{cls:'special',sp:1,su:5,ac:14,re:14,dmg:7,kb:7,stun:18,hs:4,bx:null,reach:62,top:-30,h:30,kx:0.3,ky:1.05,slide:15},
   r_launch:{cls:'heavy',su:8,ac:4,re:16,dmg:9,kb:10,stun:28,hs:6,bx:-24,reach:96,top:-160,h:120,kx:0.2,ky:1.2,jc:1},
-  g_cgrab:{cls:'grab',sp:1,su:8,ac:4,re:26,dmg:12,kb:10,stun:24,hs:8,bx:null,reach:60,top:-92,h:70,kx:0.9,ky:0.6},
+  g_cgrab:{cls:'grab',sp:1,su:8,ac:4,re:26,dmg:12,kb:10,stun:24,hs:8,bx:null,reach:74,top:-92,h:70,kx:0.9,ky:0.6},
   g_rgrab:{cls:'grab',sp:1,su:6,ac:12,re:22,dmg:10,kb:10,stun:22,hs:7,bx:null,reach:52,top:-92,h:70,kx:0.9,ky:0.6,rush:12},
-  g_leap:{cls:'special',sp:1,su:6,ac:10,re:16,dmg:10,kb:9,stun:22,hs:6,around:1,reach:70,top:-120,h:120,kx:0.5,ky:1,rise:21},
+  g_leap:{cls:'special',sp:1,su:6,ac:10,re:16,dmg:10,kb:9,stun:22,hs:6,around:1,reach:70,top:-120,h:120,kx:0.5,ky:1,rise:23},
   g_slam:{cls:'special',sp:1,su:14,ac:4,re:22,dmg:9,kb:9,stun:22,hs:7,around:1,reach:120,top:-44,h:46,kx:0.3,ky:1.1,wave2:1},
   g_pile:{cls:'heavy',su:12,ac:4,re:20,dmg:14,kb:12,stun:26,hs:8,bx:null,reach:80,top:-96,h:70,kx:0.3,ky:1.3},
   g_beam:{cls:'special',dmg:6,kb:10,stun:24,hs:6,reach:0,top:0,h:0,kx:0,ky:1.35},
@@ -93,7 +93,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   a_pass:{cls:'heavy',su:5,ac:7,re:16,dmg:8,kb:9,stun:20,hs:8,bx:null,reach:52,top:-90,h:70,kx:1,ky:0.45,rush:18,turn:1,fr:'blink',wf:'wind'},
   r_c1:{cls:'light',su:3,ac:3,re:8,dmg:3,kb:3,stun:12,hs:3,bx:null,reach:64,top:-82,h:36,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
   // the Rushdown never lets you breathe: mash Space for a sword flurry (it keeps going while you keep pressing, then bursts), fast multi-hit heavies
-  r_jabs:{cls:'light',su:2,ac:48,re:10,dmg:1.2,kb:1.5,stun:10,hs:1,bx:null,reach:74,top:-90,h:54,kx:0.5,ky:0.05,multi:4,jab:1,mash:1,ck:'mash'},
+  r_jabs:{cls:'light',su:2,ac:48,re:14,dmg:1,kb:1.5,stun:10,hs:1,bx:null,reach:74,top:-90,h:54,kx:0.5,ky:0.05,multi:4,jab:1,mash:1,ck:'mash'},
   r_jabend:{cls:'light',su:3,ac:3,re:14,dmg:6,kb:9,stun:18,hs:5,bx:null,reach:82,top:-90,h:56,kx:1,ky:0.45,ck:'end',fr:'blink'},
   r_low:{cls:'light',su:3,ac:3,re:7,dmg:3,kb:3,stun:12,hs:2,bx:null,reach:84,top:-26,h:26,kx:0.4,ky:0.7,ck:'low',fr:'blink'},
   r_dash:{cls:'light',su:3,ac:5,re:10,dmg:4,kb:4,stun:15,hs:3,bx:null,reach:60,top:-86,h:56,kx:1,ky:0.25,rush:15,ck:'dash',fr:'blink'},
@@ -104,7 +104,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   r_c4:{cls:'light',su:4,ac:5,re:14,dmg:5,kb:7,stun:22,hs:4,bx:-20,reach:76,top:-170,h:110,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'jump'},
   n_anchor:{cls:'special',sp:1,su:12,ac:0,re:20,dmg:9,kb:7,stun:22,hs:6,reach:0,top:0,h:0,kx:0.8,ky:0.4,pull:1,shot:{vx:11,w:40,h:30,life:62,y:-50}},
   n_reel:{cls:'special',sp:1,su:10,ac:5,re:20,dmg:6,kb:9,stun:22,hs:5,bx:null,reach:210,top:-80,h:40,kx:0.8,ky:0.35,pull:1},
-  n_swing:{cls:'special',sp:1,su:5,ac:10,re:16,dmg:7,kb:7,stun:18,hs:5,around:1,reach:90,top:-130,h:120,kx:0.5,ky:1,rise:21},
+  n_swing:{cls:'special',sp:1,su:5,ac:10,re:16,dmg:7,kb:7,stun:18,hs:5,around:1,reach:90,top:-130,h:120,kx:0.5,ky:1,rise:23},
   n_plant:{cls:'special',sp:1,su:10,ac:0,re:14,dmg:0,kb:0,stun:0,hs:0,reach:0,top:0,h:0,kx:0,ky:0,zone:'pull'},
   n_sweep:{cls:'heavy',su:10,ac:6,re:20,dmg:12,kb:11,stun:24,hs:7,around:1,reach:170,top:-50,h:50,kx:0.9,ky:0.6},
   b_whip:{cls:'special',sp:1,su:10,ac:5,re:18,dmg:8,kb:10,stun:20,hs:6,bx:null,reach:150,top:-82,h:30,kx:1.3,ky:0.25},
@@ -116,7 +116,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   w_bash:{cls:'special',sp:1,su:8,ac:5,re:18,dmg:8,kb:9,stun:22,hs:6,bx:null,reach:66,top:-96,h:80,kx:1,ky:0.4,lunge:11,unbl:1},
   w_step:{cls:'special',sp:1,su:5,ac:8,re:16,dmg:6,kb:7,stun:18,hs:5,bx:-30,reach:70,top:-130,h:110,kx:0.3,ky:1,rise:21},
   w_cage:{cls:'special',sp:1,su:10,ac:0,re:18,dmg:3,kb:0.5,stun:70,hs:4,reach:0,top:0,h:0,kx:0.2,ky:0.1,cage:1,shot:{vx:9,w:44,h:44,life:52,y:-50}},
-  w_bashE:{cls:'heavy',su:12,ac:4,re:20,dmg:12,kb:11,stun:24,hs:7,bx:null,reach:84,top:-96,h:80,kx:1,ky:0.5,unbl:1},
+  w_bashE:{cls:'heavy',su:10,ac:4,re:20,dmg:12,kb:11,stun:24,hs:7,bx:null,reach:84,top:-96,h:80,kx:1,ky:0.5,unbl:1},
   w_touch:{cls:'special',dmg:4,kb:8,stun:14,hs:3,reach:0,top:0,h:0,kx:1,ky:0.4},
   h_bolt:{cls:'special',sp:1,su:10,ac:0,re:16,dmg:5,kb:4,stun:14,hs:4,reach:0,top:0,h:0,kx:0.6,ky:0.3,curse:90,sticky:70,shot:{vx:10,w:28,h:28,life:90,y:-70}},
   h_hook:{cls:'special',sp:1,su:10,ac:5,re:18,dmg:6,kb:8,stun:20,hs:5,bx:null,reach:165,top:-96,h:50,kx:0.9,ky:0.5,pull:1},
@@ -139,12 +139,12 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   // ---- v0.2.14 the seven get their own strings and heavies (forge design/fighter-kits-v2.0.md). Same grammar as all nine: Space x3 string (direction changes it), Space Space E = own ender, E + direction = 4 heavies
   // Grappler: slow heavy hands; the string ends by grabbing you (beats block); armoured heavies; down E quakes the floor
   g_c1:{cls:'light',su:4,ac:3,re:11,dmg:5,kb:4,stun:16,hs:4,bx:null,reach:72,top:-92,h:46,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
-  g_c2:{cls:'light',su:6,ac:3,re:12,dmg:6,kb:4,stun:17,hs:5,bx:null,reach:76,top:-98,h:52,kx:1,ky:0.2,jab:1,ck:'c2',fr:'blink'},
-  g_clutch:{cls:'grab',su:4,ac:5,re:20,dmg:9,kb:10,stun:22,hs:7,bx:null,reach:66,top:-94,h:72,kx:0.9,ky:0.6,ck:'end',fr:'slash'},
+  g_c2:{cls:'light',su:6,ac:3,re:12,dmg:7,kb:4,stun:17,hs:5,bx:null,reach:76,top:-98,h:52,kx:1,ky:0.2,jab:1,ck:'c2',fr:'blink'},
+  g_clutch:{cls:'grab',su:4,ac:5,re:20,dmg:11,kb:10,stun:22,hs:7,bx:null,reach:66,top:-94,h:72,kx:0.9,ky:0.6,ck:'end',fr:'slash'},
   g_cstep:{cls:'light',su:6,ac:5,re:14,dmg:6,kb:7,stun:18,hs:5,bx:null,reach:72,top:-96,h:70,kx:1,ky:0.35,lunge:10,ck:'lunge',fr:'blink'},
   g_cstomp:{cls:'light',su:6,ac:4,re:12,dmg:5,kb:6,stun:20,hs:4,around:1,reach:84,top:-26,h:26,kx:0.2,ky:1,ck:'low',fr:'slash'},
   g_cup:{cls:'light',su:6,ac:4,re:14,dmg:6,kb:7,stun:22,hs:5,bx:-20,reach:84,top:-165,h:115,kx:0.15,ky:1.15,jc:1,ck:'rise',fr:'slash'},
-  g_hhay:{cls:'heavy',su:14,ac:4,re:22,dmg:15,kb:12,stun:24,hs:8,bx:null,reach:92,top:-98,h:62,kx:1,ky:0.5,fr:'slash',wf:'wind'},
+  g_hhay:{cls:'heavy',su:12,ac:4,re:22,dmg:15,kb:12,stun:24,hs:8,bx:null,reach:92,top:-98,h:62,kx:1,ky:0.5,fr:'slash',wf:'wind'},
   g_hcharge:{cls:'heavy',su:12,ac:10,re:20,dmg:13,kb:12,stun:22,hs:8,bx:null,reach:52,top:-102,h:86,kx:1,ky:0.45,rush:12,fr:'blink',wf:'wind'},
   g_hup:{cls:'heavy',su:12,ac:5,re:20,dmg:13,kb:12,stun:28,hs:8,bx:-40,reach:112,top:-188,h:122,kx:0.05,ky:1.25,jc:1,fr:'slash',wf:'wind'},
   g_hquake:{cls:'heavy',su:16,ac:4,re:24,dmg:11,kb:10,stun:26,hs:8,around:1,reach:190,top:-30,h:34,kx:0.2,ky:1.2,unbl:1,quake:1,fr:'slash',wf:'wind'},
@@ -160,8 +160,8 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   b_hup:{cls:'heavy',su:11,ac:6,re:18,dmg:11,kb:11,stun:28,hs:7,bx:-40,reach:112,top:-182,h:118,kx:0.05,ky:1.25,jc:1,tip:1,fr:'slash',wf:'wind'},
   b_hsweep:{cls:'heavy',su:12,ac:5,re:22,dmg:11,kb:10,stun:22,hs:7,around:1,reach:124,top:-30,h:30,kx:1.2,ky:0.4,fr:'slash',wf:'wind'},
   // Warden: shield jabs, a cold shove that chills (slow for a moment), an ice slide; heavies go through block
-  w_c1:{cls:'light',su:4,ac:3,re:10,dmg:3,kb:3,stun:14,hs:3,bx:null,reach:68,top:-92,h:52,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
-  w_c2:{cls:'light',su:4,ac:3,re:11,dmg:3,kb:3,stun:14,hs:3,bx:null,reach:68,top:-92,h:52,kx:1,ky:0.2,jab:1,ck:'c2',fr:'blink'},
+  w_c1:{cls:'light',su:4,ac:3,re:10,dmg:4,kb:3,stun:14,hs:3,bx:null,reach:68,top:-92,h:52,kx:1,ky:0.2,jab:1,ck:'c1',fr:'slash'},
+  w_c2:{cls:'light',su:4,ac:3,re:11,dmg:4,kb:3,stun:14,hs:3,bx:null,reach:68,top:-92,h:52,kx:1,ky:0.2,jab:1,ck:'c2',fr:'blink'},
   w_c3:{cls:'light',su:6,ac:4,re:16,dmg:5,kb:8,stun:24,hs:5,bx:null,reach:82,top:-98,h:72,kx:1,ky:0.35,chill:90,ck:'end',fr:'slash'},
   w_slide:{cls:'light',su:5,ac:14,re:14,dmg:5,kb:6,stun:20,hs:4,bx:null,reach:66,top:-30,h:30,kx:0.3,ky:1.05,slide:15,chill:60,ck:'low',fr:'blink'},
   w_cshield:{cls:'light',su:6,ac:4,re:12,dmg:4,kb:6,stun:16,hs:4,bx:null,reach:66,top:-98,h:82,kx:1,ky:0.3,lunge:8,unbl:1,ck:'lunge',fr:'blink'},
@@ -176,7 +176,7 @@ const MOVES={ // su startup, ac active, re recovery (frames). Box: bx from the c
   n_cspear:{cls:'light',su:7,ac:4,re:16,dmg:5,kb:6,stun:20,hs:4,bx:null,reach:182,top:-82,h:26,kx:0.8,ky:0.2,pull:1,ck:'lunge',fr:'blink'},
   n_clow:{cls:'light',su:6,ac:4,re:12,dmg:4,kb:5,stun:16,hs:3,bx:null,reach:132,top:-26,h:26,kx:0.6,ky:0.7,pull:1,ck:'low',fr:'slash'},
   n_cup:{cls:'light',su:6,ac:5,re:12,dmg:5,kb:7,stun:22,hs:4,bx:-30,reach:92,top:-172,h:112,kx:0.2,ky:1.15,jc:1,ck:'rise',fr:'slash'},
-  n_hspear:{cls:'heavy',su:14,ac:5,re:22,dmg:12,kb:11,stun:24,hs:7,bx:null,reach:222,top:-86,h:34,kx:0.7,ky:0.3,pull:1,fr:'blink',wf:'wind'},
+  n_hspear:{cls:'heavy',su:12,ac:5,re:22,dmg:12,kb:11,stun:24,hs:7,bx:null,reach:222,top:-86,h:34,kx:0.7,ky:0.3,pull:1,fr:'blink',wf:'wind'},
   n_hup:{cls:'heavy',su:12,ac:6,re:20,dmg:12,kb:11,stun:28,hs:7,around:1,reach:102,top:-192,h:132,kx:0.05,ky:1.25,jc:1,fr:'slash',wf:'wind'},
   n_hdrop:{cls:'heavy',su:14,ac:4,re:22,dmg:12,kb:10,stun:24,hs:7,around:1,reach:142,top:-34,h:36,kx:0.2,ky:1.15,fr:'slash',wf:'wind'},
   n_tele:{cls:'special',sp:1,su:8,ac:5,re:14,dmg:6,kb:7,stun:18,hs:5,around:1,reach:92,top:-112,h:112,kx:0.4,ky:1,tele:1},
@@ -231,20 +231,20 @@ const PLATS=[{x0:-520,x1:-260,y:-190},{x0:260,x1:520,y:-190},{x0:-130,x1:130,y:-
 const BLAST_X=1100, BLAST_DOWN=700, BLAST_UP=-1300;
 /* v0.2.13 his 18 Dec rules: only the abyss below takes a life (the sides and the sky are walls), knockback no longer grows with damage, getting hit fills your frenzy.
    DRAFT knot (easy to switch off): broken bones can't fly you home, so a broken fighter's up special only lifts a little. */
-const TUNE={footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.6}; // v0.2.14 kit knobs for the balance runs
+const TUNE={recoil:8,stuff:0.3,footing:0.8,flip:1,flipAir:0,heavyLimb:1,ghost:0.75}; // v0.2.14 kit knobs for the balance runs
 const RULES={dmg:0.28,kb:1.2,brokenUp:0.35,fzBase:0.3,fzHurt:0.5,fzGive:0.4,walls:1,legacy:0}; // dmg: a four-way runs 3-5 min (his 18 Dec). legacy=1 restores the 0.2.11 rules (move-data unit tests only)
 const DIM={A:{w:40,h:100},B:{w:54,h:92}};
 /* v0.2.0 the nine (his set, nine v2.8, 12 Dec 23:11). Kits are DRAFTS: forge design/fighter-kits-v1.0.md. Names are working labels; he names them.
    wt = knockback taken, walk speed, jumps, grav. sp = Q neutral / side / up / down. end = the Space Space E ender. shake = map-shake fired on frenzy (Tab). */
 const FT={
-  rush:{n:'RUSHDOWN',b:'HUNTERS',col:'#b6ff3a',w:38,h:96,wt:1.05,walk:8.6,jumps:4,grav:1,sp:{n:'r_tornado',s:'r_rush',u:'r_knee',d:'r_slide'},end:'r_launch',shake:'rail',fzn:'OVERCLOCK',shn:'RAIL RUN'},
-  grap:{n:'GRAPPLER',b:'HUNTERS',col:'#ff2a4a',w:56,h:104,wt:0.8,walk:6,jumps:2,grav:1.05,sp:{n:'g_cgrab',s:'g_rgrab',u:'g_leap',d:'g_slam'},end:'g_hhay',shake:'beam',fzn:'IRON HOLD',shn:'BEAM DROP'},
+  rush:{n:'RUSHDOWN',b:'HUNTERS',col:'#b6ff3a',w:38,h:96,wt:1.05,walk:8.6,jumps:3,grav:1,sp:{n:'r_tornado',s:'r_rush',u:'r_knee',d:'r_slide'},end:'r_launch',shake:'rail',fzn:'OVERCLOCK',shn:'RAIL RUN'},
+  grap:{n:'GRAPPLER',b:'HUNTERS',col:'#ff2a4a',w:56,h:104,wt:0.74,walk:6,jumps:3,grav:1.05,sp:{n:'g_cgrab',s:'g_rgrab',u:'g_leap',d:'g_slam'},end:'g_hhay',shake:'beam',fzn:'IRON HOLD',shn:'BEAM DROP'},
   ass:{n:'ASSASSIN',b:'HUNTERS',col:'#3ae8ff',w:36,h:94,wt:1.25,walk:8,jumps:2,grav:1,sp:{n:'a_blink',s:'a_blade',u:'a_vanish',d:'a_smoke'},end:'a_fin',shake:'dark',fzn:'GHOST',shn:'LIGHTS OUT'},
-  anch:{n:'ANCHOR',b:'HOLDERS',col:'#2affc0',w:50,h:102,wt:0.85,walk:6.4,jumps:2,grav:1.05,sp:{n:'n_anchor',s:'n_reel',u:'n_swing',d:'n_plant'},end:'n_sweep',shake:'tide',fzn:'UNDERTOW',shn:'RIPTIDE'},
-  boun:{n:'BOUNCER',b:'HOLDERS',col:'#ffc02a',w:48,h:108,wt:0.85,walk:6.2,jumps:2,grav:1,sp:{n:'b_whip',s:'b_barge',u:'b_swing',d:'dspecB'},end:'b_out',shake:'close',fzn:'LAST CALL',shn:'CLOSING TIME'},
-  ward:{n:'WARDEN',b:'HOLDERS',col:'#4a8aff',w:48,h:100,wt:0.9,walk:6.4,jumps:2,grav:1,sp:{n:'w_wall',s:'w_bash',u:'w_step',d:'w_cage'},end:'w_bashE',shake:'cells',fzn:'LOCKDOWN',shn:'CELL BLOCK'},
-  hex:{n:'HEXER',b:'TWISTERS',col:'#b066ff',w:40,h:100,wt:1.1,walk:6.6,jumps:2,grav:0.95,sp:{n:'h_bolt',s:'h_hook',u:'h_float',d:'h_mine'},end:'h_pop',shake:'grav',fzn:'WITCHING HOUR',shn:'GRAVITY FLIP'},
-  echo:{n:'ECHO',b:'TWISTERS',col:'#ff3ad0',w:40,h:98,wt:1,walk:7.2,jumps:2,grav:1,sp:{n:'e_place',s:'e_swap',u:'e_jump',d:'e_recall'},end:'e_double',shake:'replay',fzn:'FEEDBACK',shn:'REPLAY'},
+  anch:{n:'ANCHOR',b:'HOLDERS',col:'#2affc0',w:50,h:102,wt:0.8,walk:6.4,jumps:3,grav:1.05,sp:{n:'n_anchor',s:'n_reel',u:'n_swing',d:'n_plant'},end:'n_sweep',shake:'tide',fzn:'UNDERTOW',shn:'RIPTIDE'},
+  boun:{n:'BOUNCER',b:'HOLDERS',col:'#ffc02a',w:48,h:108,wt:0.85,walk:6.2,jumps:3,grav:1,sp:{n:'b_whip',s:'b_barge',u:'b_swing',d:'dspecB'},end:'b_out',shake:'close',fzn:'LAST CALL',shn:'CLOSING TIME'},
+  ward:{n:'WARDEN',b:'HOLDERS',col:'#4a8aff',w:48,h:100,wt:0.85,walk:6.4,jumps:3,grav:1,sp:{n:'w_wall',s:'w_bash',u:'w_step',d:'w_cage'},end:'w_bashE',shake:'cells',fzn:'LOCKDOWN',shn:'CELL BLOCK'},
+  hex:{n:'HEXER',b:'TWISTERS',col:'#b066ff',w:40,h:100,wt:1.1,walk:6.6,jumps:3,grav:0.95,sp:{n:'h_bolt',s:'h_hook',u:'h_float',d:'h_mine'},end:'h_pop',shake:'grav',fzn:'WITCHING HOUR',shn:'GRAVITY FLIP'},
+  echo:{n:'ECHO',b:'TWISTERS',col:'#ff3ad0',w:40,h:98,wt:1,walk:7.2,jumps:3,grav:1,sp:{n:'e_place',s:'e_swap',u:'e_jump',d:'e_recall'},end:'e_double',shake:'replay',fzn:'FEEDBACK',shn:'REPLAY'},
   rock:{n:'ROCKET RIDER',b:'TWISTERS',col:'#ff7a2a',w:72,h:72,wt:1.15,walk:7.6,jumps:2,grav:0.88,sp:{n:'k_rocket',s:'k_ride',u:'k_launch',d:'k_bomb'},end:'k_ram',shake:'raid',fzn:'AFTERBURNER',shn:'AIR RAID'}
 };
 const PLAY_SIM=['ass','rush','grap','anch','boun','ward','hex','echo','rock']; // 0.2.11 all nine in (his call 13 Dec 03:04); seven of them on basic kits // fighters that are built (sim side: bots pick from these)
@@ -253,7 +253,7 @@ for(const k of NINE)DIM[k]={w:FT[k].w,h:FT[k].h};
 const ftOf=f=>FT[f.kind]||null;
 function maxJ(f){const t=FT[f.kind];return (t?t.jumps:2)+(f.kind==='rock'&&f.fz>0?1:0);}
 function walkOf(S,f){const t=FT[f.kind];let w=t?t.walk:WALK;if(f.kind==='rush'&&f.fz>0)w*=1.3;if(f.curse>0)w*=0.8;if(f.chill>0)w*=0.6;return w;}
-function gravOf(S,f){const t=FT[f.kind];let g=t?t.grav:1;if(S.lowG>0)g*=0.45;if(f.float>0)g*=0.25;if(f.curse>0&&TUNE.heavyLimb)g*=1.35;return g;}
+function gravOf(S,f){const t=FT[f.kind];let g=t?t.grav:1;if(S.lowG>0)g*=0.45;if(f.float>0)g*=0.25;if(f.curse>0&&TUNE.heavyLimb)g*=1.2;return g;}
 const SPAWN=[-360,360,-130,130];
 const COLS=['#ff2a3d','#19d9ff','#ffd21a','#b066ff'];
 const RED='#e0162b', INK='#0a0a0b', CREAM='#f2e8d5';
@@ -554,7 +554,7 @@ function physics(S,f,dir){
   if(f.st==='idle'&&!f.blocking){
     const WK=walkOf(S,f);
   if(f.kind==='rush'&&!f.ground&&(f.inp&B.JUMP)&&f.vy>0&&(f.jumps>=maxJ(f)||f.glide)){f.gliding=1;f.vy=Math.min(f.vy,1.6);if(dir)f.vx=clamp(f.vx+dir*0.6,-9.5,9.5);}else f.gliding=0;
-    if(f.kind==='rock'){if(!f.ground&&(f.inp&B.JUMP)&&f.jumps>=maxJ(f)&&f.fuel>0&&f.vy>-6){f.fuel--;f.thrust=1;f.vy=Math.max(f.vy-GRAV*gravOf(S,f)-0.7,-3.6);if(dir)f.vx=clamp(f.vx+dir*0.5,-10,10);}else f.thrust=0;if(f.ground)f.fuel=Math.min(32,f.fuel+2);}
+    if(f.kind==='rock'){if(!f.ground&&(f.inp&B.JUMP)&&f.jumps>=maxJ(f)&&f.fuel>0&&f.vy>-6){f.fuel--;f.thrust=1;f.vy=Math.max(f.vy-GRAV*gravOf(S,f)-0.7,-3.6);if(dir)f.vx=clamp(f.vx+dir*0.5,-10,10);}else f.thrust=0;if(f.ground)f.fuel=Math.min(40,f.fuel+2);}
     if(f.ground){f.vx+=clamp(dir*WK-f.vx,-2.5,2.5);}
     else{if(dir&&Math.abs(f.vx)<=WK)f.vx=clamp(f.vx+dir*0.8,-WK,WK);if(Math.abs(f.vx)>WK)f.vx*=0.97;}
   }else if(f.st==='stun'){f.vx*=f.ground?0.85:0.965;}
@@ -573,8 +573,11 @@ function physics(S,f,dir){
   }
   if(!f.ground&&f.x+hw>MAIN.x0&&f.x-hw<MAIN.x1&&f.y>0&&f.y-d.h<MAIN.depth){
     if(oy-d.h>=MAIN.depth-0.01){f.y=MAIN.depth+d.h;if(f.vy<0)f.vy=0;}
+    else if(f.y<(f.kind==='grap'?110:40)&&f.st!=='stun'&&(f.inp&(ox<0?B.R:B.L))){ /* the Grappler's metal arm reaches the lip from much further down */f.y=0;f.vy=0;f.x=ox<0?MAIN.x0+hw*0.6:MAIN.x1-hw*0.6;f.ground=true;f.plat=-1;ev(S,'mantle',{s:f.slot,x:f.x,y:0});} // v0.2.14 mantle: hold toward the stage at its lip and you climb up (no hanging)
     else if(f.x<0){f.x=MAIN.x0-hw;if(f.vx>0)f.vx=0;}else{f.x=MAIN.x1+hw;if(f.vx<0)f.vx=0;}
   }
+  // v0.2.15 mantle: beside the stage at its lip, holding toward it, you climb up (no hanging). The Grappler's metal arm reaches from further down
+  if(!f.ground&&f.st!=='stun'&&!f.broken&&f.y>-12&&f.y<(f.kind==='grap'?110:56)&&Math.abs(f.x)>MAIN.x1-10&&Math.abs(f.x)<MAIN.x1+hw+30&&(f.inp&(f.x<0?B.R:B.L))){f.y=0;f.vy=0;f.x=f.x<0?MAIN.x0+hw*0.6:MAIN.x1-hw*0.6;f.ground=true;f.plat=-1;if(f.st==='atk'){f.st='idle';f.mv=null;f.chain=0;}ev(S,'mantle',{s:f.slot,x:f.x,y:0});}
   if(f.ground){if(!wasG){if(vy0>3)ev(S,'land',{s:f.slot,x:f.x,y:f.y,v:vy0});
       if(f.st==='adodge'||(f.st==='atk'&&(MOVES[f.mv].air||MOVES[f.mv].rise||MOVES[f.mv].rush))){f.st='idle';f.mv=null;f.chain=0;}}
     f.jumps=0;f.upUsed=false;f.sideUsed=false;f.adUsed=false;f.glide=0;f.gliding=0;}
@@ -611,8 +614,8 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   // Bouncer in frenzy: every block is a counter
   if(!proj&&t.kind==='boun'&&t.fz>0&&t.blocking&&t.blockF>=2&&m.cls!=='grab'&&a!==t){t.blocking=false;t.blockF=0;t.face=Math.sign(a.x-t.x)||t.face;ev(S,'counter',{s:t.slot,v:a.slot,x:t.x,y:t.y-60});applyHit(S,t,a,'counter',t.face,(a.x+t.x)/2,false);return;}
   // Grappler: heavy start-up shrugs off light hits
-  if(t.kind==='grap'&&t.st==='atk'&&MOVES[t.mv]&&MOVES[t.mv].cls==='heavy'&&t.mf<MOVES[t.mv].su&&m.cls==='light'&&!t.broken){
-    t.hp=Math.max(1,t.hp-dmg);a.conn=1;a.hits++;a.dmg+=dmg;ev(S,'armour',{s:a.slot,v:t.slot,x:hx,y:t.y-60,d:dir,dm:dmg});return;}
+  if(t.kind==='grap'&&t.st==='atk'&&MOVES[t.mv]&&MOVES[t.mv].cls==='heavy'&&t.mf<MOVES[t.mv].su&&(m.cls==='light'||(m.cls==='special'&&m.dmg<=8))&&!t.broken){
+    t.hp=Math.max(1,t.hp-dmg*(RULES.legacy?1:RULES.dmg*0.5));a.conn=1;a.hits++;a.dmg+=dmg;ev(S,'armour',{s:a.slot,v:t.slot,x:hx,y:t.y-60,d:dir,dm:dmg});return;}
   // B's down special: a counter stance. Hit them during it and they hit back
   if(!proj&&t.st==='atk'&&t.mv==='dspecB'&&t.mf>=MOVES.dspecB.su&&t.mf<MOVES.dspecB.su+MOVES.dspecB.ac){
     t.st='idle';t.mv=null;t.face=Math.sign(a.x-t.x)||t.face;ev(S,'counter',{s:t.slot,v:a.slot,x:t.x,y:t.y-60});
@@ -634,13 +637,15 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   }
   if(m.cls!=='grab'&&!m.unbl&&t.blocking&&t.blockF>=2&&t.face===(m.pull?dir:-dir)){
     const chip=dmg*(1-BLOCK_CUT);t.hp=t.hp>1?Math.max(1,t.hp-chip):t.hp;t.vx=dir*kb*0.4;
-    t.hs=Math.max(2,m.hs-2);if(!proj)a.hs=t.hs;ev(S,'block',{s:a.slot,v:t.slot,x:hx,y:hy,d:dir});return;
+    t.hs=Math.max(2,m.hs-2);if(!proj){a.hs=t.hs+(TUNE.recoil&&(m.cls==='light'||m.cls==='heavy')?TUNE.recoil:0);a.chain=6;}t.blkT=S.tick;ev(S,'block',{s:a.slot,v:t.slot,x:hx,y:hy,d:dir});return; // v0.2.15 a blocked hit recoils: the string stops and the blocker moves first (mashing into a block loses)
   }
   if(t.mark&&t.mark.by===a.slot){dmg*=2;t.mark=null;ev(S,'markpop',{x:t.x,y:hy});}
   if(a.kind==='ass'&&a.fz>0&&t.face===dir&&!m.pull){dmg*=1.5;kb*=1.2;ev(S,'crit',{s:a.slot,x:hx,y:hy});}
-  if(a.kind==='hex'&&m.cls==='heavy'&&t.curse>0)dmg*=1.4; // her heavies hit cursed fighters harder
+  if(a.kind==='hex'&&m.cls==='heavy'&&t.curse>0)dmg*=1.25; // her heavies hit cursed fighters harder
   if(m.tip&&!proj){const rr=Math.abs(t.x-a.x)-DIM[a.kind].w/2;if(rr>m.reach*0.55){dmg*=1.4;kb*=1.3;ev(S,'tip',{s:a.slot,x:hx,y:t.y-DIM[t.kind].h*0.6,d:dir});}} // Bouncer's sweet spot
-  if(S._ghost)dmg*=TUNE.ghost; // Echo's copy hits at half strength
+  if(S._ghost)dmg*=TUNE.ghost;
+  // Holders own the space: planted, they stuff anyone running into their reach (+30% and longer stun)
+  let stuff=false;if(TUNE.stuff&&!proj&&FT[a.kind]&&FT[a.kind].b==='HOLDERS'&&a.ground&&Math.sign(t.vx)===Math.sign(a.x-t.x)&&Math.abs(t.vx)>3&&t.st!=='stun'){dmg*=1+TUNE.stuff;stuff=true;ev(S,'stuff',{s:a.slot,x:hx,y:t.y-DIM[t.kind].h*0.6,d:dir});} // Echo's copy hits at half strength
   if(a.kind==='boun')kx*=1.25;
   // v0.2.10 combo decay: a string keeps its bite for a few hits, then damage and hit-stun fade, and hit 13 breaks you out
   {const cont=t.st==='stun'&&S.tick-(t.cmbF||-999)<=45;t.cmb=cont?(t.cmb||0)+1:1;t.cmbS=cont?(t.cmbS||0)+(m.multi?0.34:1):1;t.cmbF=S.tick;if(t.cmbS>3&&!m.sp)dmg*=Math.max(0.45,1-0.06*(t.cmbS-3));} // stun fades per hit; damage fades per move (a multi-hit counts a third a hit)
@@ -654,9 +659,9 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   if(a.kind==='boun'&&!t.ground&&!t.broken&&m.cls!=='grab'&&Math.abs(t.x)>MAIN.x1-30&&t.y>-140){dir=Math.sign(t.x);kx=0.55;ky=-0.55;ev(S,'edge',{s:a.slot,x:t.x,y:t.y-50,d:dir});} // waits at the edge so you never get back in
   t.vx=dir*k*kx;t.vy=(m.jab&&!t.broken)?-k*0.25:ky>=0?-(k*ky+2):-k*ky;
   if(m.jab&&!proj&&!t.broken&&a.ground)a.vx=dir*k; // step in with the push so the light chain stays together
-  t.st='stun';t.stun=t.broken?40:m.stun;if(!t.broken&&t.cmb>4)t.stun=Math.max(3,Math.round(t.stun*Math.max(0.3,1-0.07*(t.cmb-4))));t.mv=null;t.dF=0;t.blocking=false;t.blockF=0;t.chain=0;t.brokenT=0;
+  t.st='stun';t.stun=t.broken?40:m.stun+(stuff?8:0);if(!t.broken&&t.cmb>4)t.stun=Math.max(3,Math.round(t.stun*Math.max(0.3,1-0.07*(t.cmb-4))));t.mv=null;t.dF=0;t.blocking=false;t.blockF=0;t.chain=0;t.brokenT=0;
   const hs=launch?8:m.hs;t.hs=hs;if(!proj)a.hs=Math.max(a.hs,hs); // impact stop on the two fighters only; everyone else keeps going
-  t.lastHit=a.slot;t.lastHitF=S.tick;
+  t.lastHit=a.slot;t.lastHitF=S.tick;t.lastHitMv=mv;
   if(t.cmb>=COMBO_BREAK&&!t.broken){t.stun=2;t.shield=Math.max(t.shield,18);t.vx=dir*Math.max(Math.abs(t.vx),9);t.vy=Math.min(t.vy,-5);t.cmb=0;t.cmbS=0;ev(S,'breakout',{s:t.slot,x:t.x,y:hy});}
   if(a.fz===0&&a!==t)a.frenzy=Math.min(100,a.frenzy+(RULES.legacy?3:RULES.fzGive));
   t.hitBy=t.hitBy.filter(h=>S.tick-h.f<180&&h.s!==a.slot);t.hitBy.push({s:a.slot,f:S.tick});
@@ -665,7 +670,7 @@ function applyHit(S,a,t,mv,dir,hx,proj){
   if(mv==='special'&&a.kind==='B')t.mark={by:a.slot,t:300};
   if(m.curse&&!(t.curseImm>0))t.curse=Math.max(t.curse,m.curse);
   if(m.chill)t.chill=Math.max(t.chill|0,m.chill);if(m.sticky)t.stick={o:a.slot,t:m.sticky};
-  if(t.kind==='echo'&&t.echo&&t.echo.follow&&!t.broken){ev(S,'shatter',{s:t.slot,x:t.echo.x,y:t.echo.y});t.echo=null;t.echoCD=150;} // hit Echo and the copy breaks for a moment
+  if(t.kind==='echo'&&t.echo&&t.echo.follow&&!t.broken){ev(S,'shatter',{s:t.slot,x:t.echo.x,y:t.echo.y});t.echo=null;t.echoCD=90;} // hit Echo and the copy breaks for a moment
   if(m.cage){t.cage=m.stun;t.vx=0;t.vy=Math.min(t.vy,0)*0.2;}
   if(a.kind==='rush'&&!proj)a.dcw=24;
   if(mv==='a_blade')a.thread={x:t.x+dir*-10,y:t.y-62,d:dir,l:45};
@@ -678,7 +683,7 @@ function ko(S,f){
   if(S.opts.training)f.lives++; // training: nobody runs out
   f.lives--;f.falls++;
   if(f.lastHit>=0&&f.lastHit!==f.slot&&S.tick-f.lastHitF<300)S.F[f.lastHit].kos++;
-  ev(S,'ko',{s:f.slot,x:clamp(f.x,-BLAST_X,BLAST_X),y:clamp(f.y,BLAST_UP,BLAST_DOWN)});
+  ev(S,'ko',{s:f.slot,x:clamp(f.x,-BLAST_X,BLAST_X),y:clamp(f.y,BLAST_UP,BLAST_DOWN),by:f.lastHit,ago:S.tick-f.lastHitF,mv:f.lastHitMv||'',br:f.broken?1:0});
   if(f.fz>0){f.fz=0;f.frenzy=0;}
   Object.assign(f,{finT:0,thread:null,chill:0,stick:null,echoCD:0,tr:null,fuel:60,curse:0,float:0,hide:0,cage:0,echo:null,dcw:0,st:'idle',mv:null,vx:0,vy:0,broken:false,sdBroken:false,mark:null,blocking:false,blockF:0,hs:0,lastHit:-1,x:0,y:-3000,hitBy:[]});
   if(f.lives<=0){f.lives=0;f.out=true;}else f.respawn=RESPAWN_F;
@@ -699,6 +704,7 @@ function bell(S){
 
 /* ---------- bots (inside the step, seeded) ---------- */
 const BREACH={};function reachOf(k){if(BREACH[k]!=null)return BREACH[k];const ro=ROUTES[k],w=DIM[k]?DIM[k].w/2:20;let r=70;if(ro&&ro.open){r=Math.max(MOVES[ro.open.n].reach,MOVES[ro.open.f].reach*0.8)-8;}return BREACH[k]=Math.max(70,r)+w;}
+const BPERS={grap:{h:0.4,s:0.25,f:0.1},anch:{h:0.25,s:0.15,f:0.3},ward:{h:0.3,s:0.2,f:0.15},boun:{h:0.2,s:0.15,f:0.3},echo:{h:0.2,s:0.03,f:0.2}}; // v0.2.14 bots play each Holder/heavy the way the kit wants
 function botThink(S,f){
   if(f.level==='idle'||f.respawn>0)return 0;
   const P=BOT[f.level]||BOT.normal,b=f.bot;
@@ -737,9 +743,13 @@ function botThink(S,f){
       if(f.ground&&rnd(S)<0.5){b.hold=B.BLOCK|(p.vx>0?B.L:B.R);b.t=Math.max(b.t,8);return b.hold;}
       b.hold=0;return B.JUMP;}}
   // v0.2.10 escape: just out of hit-stun with the attacker still swinging, slip away (dodge) or jump out
-  if(f.ground&&f.st==='idle'&&S.tick-f.lastHitF<8&&tg.st==='atk'&&Math.abs(tdx)<140&&rnd(S)<P.escape){b.hold=0;b.t=Math.max(b.t,6);return rnd(S)<0.6?(B.BLOCK|(tdx>0?B.L:B.R)):(B.JUMP|(tdx>0?B.L:B.R));}
+  if(f.ground&&f.st==='idle'&&S.tick-f.lastHitF<32&&tg.st==='atk'&&Math.abs(tdx)<160&&rnd(S)<P.escape){const q=rnd(S);if(q<0.45){b.hold=B.BLOCK|faceT;b.t=Math.max(b.t,10);return b.hold;}b.hold=0;b.t=Math.max(b.t,6);return q<0.8?(B.BLOCK|(tdx>0?B.L:B.R)):(B.JUMP|(tdx>0?B.L:B.R));} // v0.2.15 out of hit-stun under pressure: block, roll away or jump out
   // v0.2.10 punish: they whiffed and are stuck in recovery, hit them now
   if(tg.st==='atk'&&MOVES[tg.mv]&&tg.mf>=MOVES[tg.mv].su+MOVES[tg.mv].ac&&Math.abs(tdx)<(DIM[f.kind].w/2+80)&&Math.abs(tdy)<70&&f.st==='idle'&&rnd(S)<P.punish){b.hold=0;if(f.face!==Math.sign(tdx))return faceT;return rnd(S)<0.55?B.HEAVY:(b.combo=2,B.LIGHT);}
+  // v0.2.15 don't fight with your back to the abyss: jump over them toward the middle
+  if(f.ground&&f.st==='idle'&&f.plat===-1&&Math.abs(f.x)>MAIN.x1-170&&Math.sign(tg.x-f.x)===-Math.sign(f.x)&&Math.abs(tdx)<220&&Math.abs(tdy)<80&&rnd(S)<P.escape*0.5){b.hold=f.x>0?B.L:B.R;b.t=Math.max(b.t,8);return b.hold|B.JUMP;}
+  // v0.2.15 punish a blocked string: you blocked it, they are recoiling, hit back (grab or a quick hit)
+  if(f.ground&&f.st==='idle'&&S.tick-(f.blkT||-99)<8&&Math.abs(tdx)<reachOf(f.kind)&&Math.abs(tdy)<70&&rnd(S)<P.punish){b.hold=0;if(f.face!==Math.sign(tdx))return faceT;return rnd(S)<0.4?(B.BLOCK|B.LIGHT):(b.combo=2,B.LIGHT);}
   // defend
   if(tg.st==='atk'&&Math.abs(tdx)<150&&Math.abs(tdy)<100&&f.ground&&f.st==='idle'&&rnd(S)<P.block){
     b.hold=B.BLOCK|faceT;b.t=Math.max(b.t,10);return b.hold;}
@@ -753,13 +763,14 @@ function botThink(S,f){
     if(tg.blocking&&f.ground&&r<0.5){b.hold=B.BLOCK;b.t=Math.max(b.t,6);return B.BLOCK|B.LIGHT;} // grab beats block
     if(!facing)return faceT;
     if(f.kind==='B'&&r<0.18)return B.SPECIAL;
+    const PZ=BPERS[f.kind];if(PZ){const q=rnd(S);if(q<PZ.h)return rnd(S)<0.5?B.HEAVY:faceT|B.HEAVY;if(q<PZ.h+PZ.s){const q2=rnd(S);return q2<0.45?B.SPECIAL:q2<0.75?faceT|B.SPECIAL:B.DOWN|B.SPECIAL;}if(q<PZ.h+PZ.s+PZ.f)return faceT|B.LIGHT;b.combo=2;return B.LIGHT;}
     if(FT[f.kind]&&r<0.2){const q=rnd(S);return q<0.45?B.SPECIAL:q<0.75?faceT|B.SPECIAL:B.DOWN|B.SPECIAL;}
     if(r<0.5){b.combo=f.kind==='rush'?4+((rnd(S)*7)|0):1+((rnd(S)*2)|0);return B.LIGHT;}
     if(r<0.62)return faceT|B.LIGHT;
     if(r<0.72)return B.DOWN|B.LIGHT;
     return r<0.86?B.HEAVY:faceT|B.HEAVY;
   }
-  if(FT[f.kind]&&Math.abs(tdx)>200&&Math.abs(tdy)<70&&rnd(S)<0.18*P.aggr&&f.ground){b.hold=0;if(f.face!==Math.sign(tdx))return faceT;
+  if(FT[f.kind]&&f.kind!=='echo'&&Math.abs(tdx)>200&&Math.abs(tdy)<70&&rnd(S)<0.18*P.aggr&&f.ground){b.hold=0;if(f.face!==Math.sign(tdx))return faceT;
     const z=f.kind;return (z==='ass'||z==='anch'||z==='hex'||z==='rock'||z==='ward')?B.SPECIAL:(z==='rush'||z==='boun'||z==='grap')?faceT|B.SPECIAL:B.SPECIAL;}
   if(f.kind==='A'&&Math.abs(tdx)>260&&Math.abs(tdy)<60&&rnd(S)<0.3*P.aggr){b.hold=0;return f.face===Math.sign(tdx)?B.SPECIAL:faceT;}
   // move (Holders keep their spacing: they stop at the tip of their reach and let you walk in)
@@ -1180,6 +1191,7 @@ function v2events(E){for(const e of E){const nc=(e.k&&FT[e.k])?FT[e.k].col:(e.s!
     case 'smoke':fx.smoke(e.x-50,e.y-30,e.x+50,e.y-70,FT.ass.col,{puff:'#22313a',n:14,r:36,l:64,w:3});break;
     case 'tip':fx.crescents(e.x,e.y,d,'#fff6e6',2,{r:44,l:12});fx.flame(e.x,e.y,56,d,CREAM,nc,{n:10,l:12});break;
     case 'edge':fx.beam(e.x,e.y-120,e.x+d*40,e.y+260,nc,{w:12,ribbon:true,l:18});fx.crescents(e.x,e.y,d,CREAM,2,{r:40});break;
+    case 'stuff':fx.crescents(e.x,e.y,-d,CREAM,2,{r:38,l:12});fx.flame(e.x,e.y,50,-d,CREAM,nc,{n:8,l:10});break;
     case 'tether':fx.beam(e.x,e.y,e.x2,e.y2,nc,{w:6,ribbon:true,l:16});break;
     case 'shatter':fx.prism(e.x,e.y-50,90,{n:12,l:20});break;
     case 'boom':fx.flame(e.x,e.y,70,0,CREAM,nc,{n:14,l:16});fx.prism(e.x,e.y-20,80,{n:10,l:16});break;
