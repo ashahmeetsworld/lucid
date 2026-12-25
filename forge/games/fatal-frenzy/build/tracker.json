@@ -1,11 +1,21 @@
 {
- "updated": "Sat 26 Dec, 2:18 am Melbourne time",
- "now": "Everything here by 10 am: arenas first",
+ "updated": "Sat 26 Dec, 2:16 am Melbourne time",
+ "now": "Fault Line menu going to Catalyst first, then the arenas",
  "sections": [
   {
    "title": "Settled",
    "note": "You've already called these. They go live as they pass.",
    "items": [
+    [
+     "doing",
+     "Main menu: Fault Line, live on Catalyst as soon as it passes",
+     "You"
+    ],
+    [
+     "todo",
+     "Skyline and an in-between menu, with a small button to switch all three",
+     "You"
+    ],
     [
      "done",
      "Catch Catalyst up: smoother on fast screens, tougher Normal bots",
@@ -111,11 +121,6 @@
      "todo",
      "New keys as a second layout: Space, Q, W and E",
      "Essence 3"
-    ],
-    [
-     "todo",
-     "Main menu in the Held Breath direction",
-     "Our pick"
     ],
     [
      "todo",

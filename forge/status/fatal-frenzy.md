@@ -4,6 +4,9 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 26 Dec 2026 ~02:20 AEDT · Toy 0.2.44 (Catalyst + toy link)
+- Arena select (fighter select, ARENA row): the hall (default) plus DRAFTS it breaks, it sinks, it splits. Rough drawing until the painted arenas land.
+
 ## 26 Dec 2026 ~02:40 AEDT · Toy 0.2.43 (Catalyst + toy link)
 - Hexer can't spam her bolt: one in the air at a time; Space while it flies swings her staff.
 - Tower draft (off) tuned so a 1v1 lasts about as long as on today's arena (240 v 232 s average, 12 bot matches each).
