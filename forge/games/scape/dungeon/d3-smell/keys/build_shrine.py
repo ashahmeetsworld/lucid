@@ -20,7 +20,11 @@ d3 = sub(d3, "function d3DrawSpirit(s) {", "function d3DrawSpirit(s) { if (KB[s.
 d3 = sub(d3, "s => !d3Fumed(s) && !(s.kind === 'bloom'", "s => (KB[s.kind] ? KB[s.kind].open(s) : !d3Fumed(s)) && !(s.kind === 'bloom'")
 d3 = sub(d3, "if (o[3] === 'brazier') L(", "if (o[3] === 'brazier') o.out > 0 || L("); d3 = sub(d3, "  if (D3.exitOpen) { const [ex, ey] = D3.room.exit; L(", "  if (K.R && K.R.lights) K.R.lights(L);\n  if (D3.exitOpen) { const [ex, ey] = D3.room.exit; L(")
 d3 = sub(d3, "  d3Fumes(); d3Ground();\n", "  d3Fumes(); d3Ground(); kFloor();\n"); d3 = sub(d3, "  items.sort((a, b) => a.y - b.y); for (const it of items) it.d();\n", "  kKeyItems(items); items.sort((a, b) => a.y - b.y); for (const it of items) it.d();\n")
-d3 = sub(d3, "  d3Over_(); drawFx(false);\n", "  d3Over_(); drawFx(false); kTop();\n"); d3 = sub(d3, "  g = gh; drawHUD(); g = gw;\n", "  g = gh; drawHUD(); kHud(); g = gw;\n")
+d3 = sub(d3, "  d3Over_(); drawFx(false);\n", "  d3Over_(); drawFx(false); kTop();\n"); d3 = sub(d3, "  g = gh; drawHUD(); g = gw;\n", "  { const vw = VW, vh = VH; VW = Math.ceil(innerWidth / HUDS()); VH = Math.ceil(innerHeight / HUDS()); g = gh; drawHUD(); kHud(); g = gw; VW = vw; VH = vh; }\n")
+# the hearts and the bar keep one size in every room, however far the view pulls back
+post = sub(post, "hg.drawImage(hudc, 0, 0, VW, VH, 0, 0, VW * k, VH * k);", "const kh = HUDS() * DPR, hw = Math.ceil(innerWidth / HUDS()), hh = Math.ceil(innerHeight / HUDS()); hg.drawImage(hudc, 0, 0, hw, hh, 0, 0, hw * kh, hh * kh);")
+post = sub(post, "for (const T of TEXTQ) { const x", "for (const T of TEXTQ) { const k = T.w ? SC * DPR : kh, x")
+post += "\nfunction HUDS() { return Math.max(2, Math.round(innerHeight / 180)); }\n"
 ent = sub(ent, "ENTS.fadeDir = 0; d3Start(); };", "ENTS.fadeDir = 0; d3Start(); };")
 d3 = sub(d3, "    else rangerStep(u, udt);\n", "    else if (u.id === 'witch') wStep(u, udt); else rangerStep(u, udt);\n")
 d3 = sub(d3, "const d3Fumed = s => s.state !== 'calm' && fumeAt(", "const d3Fumed = s => s.state !== 'calm' && s.thick ? !(s.clr > 0) : s.state !== 'calm' && fumeAt(")
@@ -29,7 +33,7 @@ d3 = sub(d3, "if (mode === 'ending' && D3.lost) d3Start(); }", "if (mode === 'en
 d3 = sub(d3, "mode === 'over' || mode === 'paused')) { e.preventDefault(); d3Start(); }", "mode === 'over' || mode === 'paused')) { e.preventDefault(); kAgain(); }")
 d3 = sub(d3, "  if (D3.exitOpen) { const [ex, ey] = D3.room.exit; for (let i = 0; i < 10; i++)", "  if (D3.exitOpen && !kDoor()) { const [ex, ey] = D3.room.exit; for (let i = 0; i < 10; i++)")
 d3 = sub(d3, 'comp.connect(HA.ac.destination);', 'const loud = HA.out = HA.ac.createGain(); loud.gain.setValueAtTime(KLOUD * .3, HA.ac.currentTime); loud.gain.linearRampToValueAtTime(KLOUD, HA.ac.currentTime + 7); comp.connect(loud); loud.connect(HA.ac.destination);')   # the whole mix, after the compressor: the same level as the mine
-js = 'const KLOUD = .36, PLACE = ' + rd(D + '/art/place.json') + ';\n' + ''.join(crew if f == 'crew' else rd(f'{S}/{f}.js') for f in ['base', 'pre2', 'act2', 'crew', 'team']) + post + d3 + ent + rd(D + '/../../keys/kcore.js') + ''.join(rd(f'{D}/{f}.js') for f in ['keys3', 'place3', 'thunder', 'witch', 'king', 'censer'] if os.path.exists(f'{D}/{f}.js'))
+js = 'const KLOUD = .36, PLACE = ' + rd(D + '/art/place.json') + ';\n' + ''.join(crew if f == 'crew' else rd(f'{S}/{f}.js') for f in ['base', 'pre2', 'act2', 'crew', 'team']) + post + d3 + ent + rd(D + '/../../keys/kcore.js') + rd(D + '/../../keys/kguide.js') + ''.join(rd(f'{D}/{f}.js') for f in ['keys3', 'place3', 'thunder', 'witch', 'king', 'censer', 'guide3'] if os.path.exists(f'{D}/{f}.js'))
 # the recorded sounds: only the ones this page's cues name are packed in
 SF = rd(D + '/../../keys/ksnd.js') + rd(D + '/snd3.js'); SN = D + '/../../keys/snd/'
 js += 'const KROOMTONE = [\'bed-shrine\', .8, 1.2, .5, 1900], KSB = ' + json.dumps({k[:-4]: base64.b64encode(open(SN + k, 'rb').read()).decode() for k in sorted(os.listdir(SN)) if k.endswith('.mp3') and ("'" + k[:-4] + "'" in SF or k == 'bed-shrine.mp3')}) + ';\n' + SF
