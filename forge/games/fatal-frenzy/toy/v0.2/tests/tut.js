@@ -28,7 +28,7 @@ for(let i=0;i<200&&!(await ev(()=>FF.state.F[0].ground));i++)await p.waitForTime
 await ev(()=>{const S=FF.state;S.F[0].x=-300;S.F[0].y=0;S.F[0].plat=-1;S.F[0].vy=0;S.F[1].x=-230;S.F[1].y=0;S.F[0].face=1;S.F[1].face=-1;S.F[1].hp=100;});await frames(3);
 let dbg=[];for(let i=0;i<3;i++){await tap('Space',30);dbg.push(await ev(()=>[FF.screen,FF.state.F[0].st,FF.state.F[0].mv,FF.state.F[1].shield,FF.state.F[1].st,FF.state.F[0].face,FF.state.F[0].kind,FF.state.F[1].y,FF.state.F[0].y]));await frames(7);}console.log(JSON.stringify(dbg));ok('step 3 ATTACK passes with Space x3',await waitStep(3),{i:await step(),d:await ev(()=>({h:FF.state.F[0].hits,ch:FF.state.F[0].chain,x0:FF.state.F[0].x,x1:FF.state.F[1].x,g:FF.state.F[0].ground,t:FF.tut}))});
 // skip to frenzy: jump the step counter to the last one and use real keys
-await ev(()=>{FF.tutSkip(12);});await frames(5);await tap('Tab');ok('last step FRENZY: Tab pops frenzy and the tutorial ends',await waitStep(13),{i:await step()});
+await ev(()=>{FF.tutSkip(13);});await frames(5);await tap('Tab');ok('last step FRENZY: Tab pops frenzy and the tutorial ends',await waitStep(14),{i:await step()});
 await p.waitForTimeout(300);await p.screenshot({path:'t-tut-done.png'});
 const lv=await ev(()=>FF.state.F.map(f=>f.lives));ok('nobody runs out of lives in practice',lv.every(l=>l===3),lv);
 ok('no page errors',errs.length===0,errs);{await ev(()=>{FF.start({players:1,bots:1,level:'idle',p1:'ass',tutorial:1,training:1});});const tr=await ev(()=>{const S=FF.state,f=S.F[0];FF.run(200);f.x=0;f.y=4000;FF.run(5);return{lives:f.lives,clock:S.clock,kind:f.kind};});ok('training: falling off costs no life, clock stays',tr.lives===3&&tr.clock===180*60,tr);}

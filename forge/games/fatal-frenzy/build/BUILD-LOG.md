@@ -1,0 +1,6 @@
+# Fatal Frenzy · big build log (25 Dec 2026 →) · for the report
+His go (25 Dec 3:49pm Melbourne): all 12 items, kits for all nine from their essence + feel guides "knotted together and completely pure and elegant", playtest and ship constantly until the usage limit, report when it resets.
+
+| Version | What changed | Proof |
+|---|---|---|
+| 0.2.12 | Bugs: Lights Out no longer hides the x-ray (an x-rayed fighter skips the outline-only redraw); one 999 at a time and the frenzy banner waits during a finisher; damage numbers settle so they never stack, name tags hide under a number or during a finisher; FRENZY READY never shares the spot with BACK IN; tutorial dummy is put back on the floor for any card that needs it (Grab fixed), fairer Chase window, meter held until the Frenzy card. Clarity: health bar and tags in the fighter's own glow; a light lands on each player as the fight opens; a full meter sets the fighter alight (flicker outline + embers) with TAB / LT drawn over their head until they've used it once (saved); new players start on Easy; new tutorial card RECOVER (jump twice, ↑+Q to fly back). | keys 28, mouse 20, combos 26, tut 10, ass 13, rush 9, routes 16 (2 stale tests updated for nine fighters and the new card); still v12 checked |
