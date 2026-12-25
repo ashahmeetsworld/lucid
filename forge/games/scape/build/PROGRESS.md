@@ -135,3 +135,10 @@ Pass/fail: eps 14-19 played with keys on v0.90, no errors (the shrine's rooms in
 - LAG: 22 readings on v0.99.17, one at a time: about 60 fps here except the spirit wood (colour pass, needs a real graphics card to judge). Ep 4 square: two freezes, 200 and 164 ms, handed to the lag thread (haven edge ground) and the ranch thread (post26Fix).
 - TOOLS in demo/v0.53-valley-src/qa: fuzz.js, fuzz-rooms.js, doors-list.js, reach.js, walkto.js, hitch.js.
 - HALL ROOM lift: done and tested, NOT shipped (weld with ROOMS=1, re-test), waits until lag is solved.
+
+## Trap hunt, eps 12-21 and both dungeons (25 Dec 2026, 5pm to 6:30pm AEDT, while Ashah was playing; real keys, live builds v0.99.20 to v0.99.27)
+- FIXED AND LIVE: ep 9 goat climb (off-screen speech box, v0.99.20); ep 12 big stair (no way on shown, v0.99.23, weldT.py); ep 15 noticeboard (the waiting Enter sign vanished 30 px away, v0.99.27, weldU.py: covers every "press Enter to go on" beat).
+- CLEAN: mine door and all five mine rooms (careful, careless, mashing); all six shrine rooms; eps 14, 16, 17, 18, 19; port, supper, crossing, end of Act 1.
+- FOR LATER, small: ep 12, the black at the top of the big stair needs a lit, moving edge so it reads as spilling out; ep 15's first goal gives no place until the boy is near the gate; mine, broken bridge: a player who leaves the Ranger only learns by losing.
+- TOOLS: demo/lag-src/qa-traps/ (drv.js = real keys plus a monitor that flags held, dark or off-screen states; e.txt has a "curious player" who follows prompts instead of a script). LESSON: a scripted player walks past traps that a player who follows the signs falls into; run both.
+
