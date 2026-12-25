@@ -34,6 +34,7 @@ Status: `new` → `picked` → `posted` (with the post link).
 
 | Date | Bin | Tags | What happened | File / link | Status |
 |---|---|---|---|---|---|
+| 26 Dec 2026 | First Look | clip, `fight` | Every match now opens with its own VS moment: the rock cracks, the fighters collide, and the frame snaps in two to show the arena. Fighter names on it are working names, so blank them for a post. | design/match-intro/ | new |
 | 26 Dec 2026 | First Look | art, `ui` | Any title can now be a city: the letters are lit towers and the fighters scrap on the roofs. Built from the menu's own drawing code, and it loops. | design/content-kit/samples/ | new |
 | 25 Dec 2026 | It Broke | bot, quality check | We showed our own quality checker two builds without saying which was which. It kept choosing the one already rejected. So now the checker gets checked: it has to get old calls right, and spot the same build shown twice, before it gets a say. | qa/checker-backtest-v1.0/ | new |
 | 25 Dec 2026 | Why We Chose | fighters, `hit` | Every fighter has a gift, and too much of it is how they lose. You get good by learning the one thing they can't do. | design/move-sets-v1.0/ | new |

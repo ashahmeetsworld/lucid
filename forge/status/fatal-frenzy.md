@@ -435,3 +435,11 @@ For the A·M·W OS / Zeitgeist Hub:
 
 For the A·M·W OS / Zeitgeist Hub:
 - The Value and Strategy dividers (your chapters) now carry the kit's crack and chapter words. The words on them are unchanged.
+
+---
+
+## 26 Dec 2026 · match intro v0.2, ready for the next toy build
+- His ask: every match should start like the match-up clip. His split: "do fault line for 1v1, and match up 3 and 4 players". After the first clip: "looks fkn dope af".
+- Done: games/fatal-frenzy/design/match-intro/ (intro.js, add_intro.py, README). About 2 seconds, any key skips, rematches get a shorter one. Silent. Passed a separate reviewer in round two; tested inside toy 0.2.48.
+- Not in the live game yet: the build thread puts it in.
+- For the A·M·W OS / Zeitgeist Hub: he asked for the title maker and the fighter move sets page in the Lucid Studios section. The project chat passed it on.
