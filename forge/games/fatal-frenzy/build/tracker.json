@@ -1,6 +1,6 @@
 {
- "updated": "Sat 26 Dec, 3:12 am Melbourne time",
- "now": "New match setup and intro are live. Soundtrack and trailers next",
+ "updated": "Sat 26 Dec, 3:25 am Melbourne time",
+ "now": "New move sets, one fighter at a time, until 10 am",
  "sections": [
   {
    "title": "Play, watch and mark",
@@ -14,9 +14,15 @@
     ],
     [
      "wait",
-     "Watch the trailers: two 30 second drafts",
-     "Drafts",
-     "https://claude.ai/artifact/KeGRqMdiBzbnwVwJ5XM93K"
+     "Listen: one real fight with realistic sound, 10 seconds",
+     "Headphones",
+     "https://claude.ai/artifact/VLAZHAi5gwZr9dCVKkafDe"
+    ],
+    [
+     "wait",
+     "Watch the trailers, recut to the beat",
+     "v0.2",
+     "https://claude.ai/artifact/85e5cRC9q5hCcGwHCZgv48"
     ],
     [
      "wait",
@@ -111,6 +117,51 @@
     ],
     [
      "doing",
+     "Rushdown: never stops, can't stop",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Echo: everything happens twice",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Anchor: can't be moved",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Grappler: never lets go",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Assassin: never seen",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Bouncer: nobody gets in",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Warden: walls anything off",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Hexer: passes the pain on",
+     "Move set"
+    ],
+    [
+     "todo",
+     "Blind test: name every fighter from their first Space",
+     "You"
+    ],
+    [
+     "doing",
      "Playtest every arena: 1 to 3 bots, all difficulties, every kind of player",
      "You"
     ],
@@ -173,21 +224,6 @@
     ],
     [
      "todo",
-     "Rushdown's new move set: never stops, can't stop",
-     "Videos"
-    ],
-    [
-     "todo",
-     "Echo's new move set: everything happens twice",
-     "Videos"
-    ],
-    [
-     "todo",
-     "New move sets for Assassin, Bouncer, Warden, Hexer, Anchor and Grappler",
-     "Essence 2"
-    ],
-    [
-     "todo",
      "Hexer's new Q, our best guess",
      "Essence 2"
     ],
@@ -198,7 +234,7 @@
     ],
     [
      "doing",
-     "Sound, restarted: one real fight, realistic and in sync, for your ears",
+     "Sound, restarted: one real fight is ready, waiting on your ears",
      "You"
     ]
    ],

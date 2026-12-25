@@ -481,3 +481,10 @@ For the A·M·W OS / Zeitgeist Hub:
 - Done: games/fatal-frenzy/design/match-setup-v1.0/ (weld.py, update_tests.py, README). Fighters in Fault Line, arena in Skyline. Two rounds with a separate reviewer; 41 checks pass on toy 0.2.50, and the fight is unchanged.
 - Not live yet: handed to the build thread. Arena names stay draft.
 - For the A·M·W OS / Zeitgeist Hub: nothing.
+
+---
+
+## 26 Dec 2026 · sound v5.0, one real fight
+- His call: v4.0 is turned down. "ground them first in making them realistic", "not at all abrasive", "out of sync".
+- Done: one ten second Grappler fight with real free recordings on its own frames, plus the silent twin. Games/fatal-frenzy/sound/v5.0/ holds the map, tools and sources. Two separate reviews.
+- Waiting on his ear. Nothing in the toy, nothing shipped. No other fighters until he has heard it.

@@ -1,0 +1,11 @@
+// films real play (toy build) at 1280x720 60 fps and logs, for every filmed frame, what each body is doing and which game events fired on it
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),T='/home/user/forge/forge/games/fatal-frenzy/toy/v0.2';
+const[riv,seed,at,len,out]=[process.argv[2],+process.argv[3],+process.argv[4],+process.argv[5],process.argv[6]];
+(async()=>{fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out+'/f',{recursive:true});const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript(()=>{window.__raf=null;window.requestAnimationFrame=f=>{window.__raf=f;return 1}});await p.goto('file://'+T+'/index.html');await p.waitForTimeout(600);await p.addScriptTag({path:T+'/tests/feel-lib.js'});
+await p.evaluate(([riv,seed,at])=>{const cv=document.querySelector('canvas');window.__now=performance.now();if(__raf)__raf(__now);let d=false;try{FEEL.match([{k:'grap',p:null},{k:riv,p:null}],seed%2?'hard':'normal',seed,(S,n)=>{if(n>=at-40&&!d){d=true;throw 'stop'}})}catch(e){if(e!=='stop')throw e}
+ FF.fx.slowT=0;FF.fx.finZ=false;const go=()=>{__now+=1000/60;__raf(__now)};for(let i=0;i<40;i++)go();
+ let E=[];const o=FF.fx.events;FF.fx.events=function(L){for(const e of L)E.push(JSON.parse(JSON.stringify(e)));return o.call(FF.fx,L)};
+ window.__step=()=>{E=[];go();const t=document.createElement('canvas');t.width=1280;t.height=720;t.getContext('2d').drawImage(cv,0,0,1280,720);const S=FF.state,r=cv.width/1280;return{im:t.toDataURL('image/jpeg',.93),tick:S.tick,ev:E,slow:FF.fx.slowT,breath:FF.fx.breathT,F:S.F.map(f=>({st:f.st,mv:f.mv,mf:f.mf,hs:f.hs,x:Math.round(f.x),y:Math.round(f.y),vx:+f.vx.toFixed(1),vy:+f.vy.toFixed(1),g:!!f.ground,plat:f.plat,bl:!!f.blocking,face:f.face,hp:Math.round(f.hp),br:!!f.broken,fz:f.fz,fr:Math.round(f.frenzy),rn:f.runT??f.rt??null,mag:f.mag?f.mag.t:0,magT:!!f.magT}))}}},[riv,seed,at]);
+const L=[];for(let a=0;a<len;a+=20){const r=await p.evaluate(k=>{const q=[];for(let i=0;i<k;i++)q.push(__step());return q},Math.min(20,len-a));for(const x of r){fs.writeFileSync(`${out}/f/${String(L.length).padStart(4,'0')}.jpg`,Buffer.from(x.im.split(',')[1],'base64'));delete x.im;L.push(x)}}
+fs.writeFileSync(out+'/log.json',JSON.stringify(L));await b.close()})();

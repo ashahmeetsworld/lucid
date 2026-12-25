@@ -169,3 +169,9 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - Make every warning the character's own sound played backwards, and tie its length to the size of the hit. Players can hear who and how big before it lands.
 - The difference has to be there in the first tenth of a second. Ours only separated in the tail at first, and fast hits cut the tail off.
 - Review pages: save only what was touched, merged into a fresh read. Saving the whole page wiped earlier picks when it loaded slowly or was open twice.
+
+## 26 Dec 2026 · Fatal Frenzy · Make it real and in sync before giving it personality (draft, not heard by the owner yet)
+- We built 21 character voices before one punch sounded like a punch. Prove one short real fight first, then add identity.
+- Write the frame map from the game's own log, then put the attack of each recording on the contact frame, not the start of the file. Measure it in the finished video.
+- Look inside each recording for a second hit. A repeat 0.2 seconds later played as a stray slap before the landing.
+- Test each layer alone. Whooshes made with a mouth were heard as speech, and two "punches" as knocking on a door.
