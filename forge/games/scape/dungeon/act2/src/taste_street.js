@@ -81,6 +81,8 @@ function tStreet(x2, neon) {
   else { for (let i = 0; i < 1500; i++) P(['#2d383e', '#3b484d', '#364349'][i % 3], rn() * W, TR + rn() * (TN - TR), 1 + rn() * 4, 1); for (let i = 0; i < 26; i++) { let cx = rn() * W, cy = TR + rn() * 44; for (let q = 0; q < 14; q++) { P('#1f272c', cx, cy, 2, 1); cx += rn() * 5 - 1.5; cy += rn() * 3 - 1.4; if (cy > TN - 2) break; } } for (let i = 0; i < 30; i++) tTuft(P, rn() * W, TR + 4 + rn() * 46, rn, .7); }
   for (let i = 8; i < W; i += 34) { P(neon ? '#7a4ca0' : '#8c9794', i, 291, 18, 2); if (!neon) { P('#333f45', i + 5 + rn() * 5, 291, 3, 2); } }
   P(neon ? '#0e0818' : '#2a3439', 0, TR, W, 2);
+  for (const mx of neon ? [214, 560] : [150, 584]) { P(neon ? '#0e0818' : '#20282c', mx - 9, 303, 19, 7); P(neon ? '#54427a' : '#58676a', mx - 8, 304, 17, 5); for (let i = -6; i < 7; i += 3) P(neon ? '#22173a' : '#333f45', mx + i, 305, 1, 3); }
+  if (neon) for (const [px, py, pw] of [[320, 308, 30], [470, 300, 24], [610, 306, 26], [250, 280, 18]]) for (let j = -2; j <= 2; j++) P(j ? '#120a24' : '#1a1034', px - pw / 2 + Math.abs(j) * 3, py + j, pw - Math.abs(j) * 6, 1);          // puddles
   // near kerb and near path
   P(neon ? '#5c3f7c' : '#566466', 0, TN, W, 2); P(neon ? '#c08ad8' : '#93a2a0', 0, TN + 2, W, 2); P(neon ? '#43345f' : '#566668', 0, TN + 4, W, TE - TN - 4);
   for (let i = 0; i < W; i += 18) { P(neon ? ['#54427a', '#4c3b6e'][i / 18 % 2] : ['#617174', '#596a6d'][i / 18 % 2], i + 1, TN + 5, 17, TE - TN - 6); }

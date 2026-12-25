@@ -12,11 +12,12 @@ exec(grab('def noise', 'FACES = [').replace('random(24)', 'random(40)').replace(
 # feet of the three rock faces: 2 = the mine's hill, 1 = its shelf down to the lake, 0 = the drop below the trail
 def C(pts, seed, jag=4): return curve(pts, seed, jag)
 B2 = [(0,330),(100,318),(170,250),(240,214),(330,206),(450,208),(560,200),(640,176),(700,150),(740,120),(1792,120)]
-B1 = [(0,446),(300,440),(560,440),(660,430),(726,352),(752,268),(776,214),(800,170),(1792,150)]
+B1 = [(0,446),(300,440),(560,440),(660,430),(722,352),(744,268),(752,214),(756,170),(1792,150)]
 B0 = [(0,650),(300,645),(600,640),(900,622),(1150,636),(1350,652),(1500,640),(1792,628)]
-h2 = np.interp(X, [0,140,260,420,600,690,740,1792], [140,140,150,156,140,110,60,0]); h1 = np.interp(X, [0,560,660,726,760,800,1792], [104,104,100,72,44,0,0]); h0 = np.full(W, 128)
+h2 = np.interp(X, [0,140,260,420,600,690,740,1792], [140,140,150,156,140,110,60,0]); h1 = np.interp(X, [0,560,660,722,748,758,1792], [104,104,100,74,46,0,0]); h0 = np.full(W, 128)
 base = [C(B0, 100), C(B1, 101), C(B2, 102)]; lip = [np.round(C([(x, y) for x, y in b], 200 + i, 3) - h).astype(int) for i, (b, h) in enumerate(((B0, h0), (B1, h1), (B2, h2)))]
 for i, h in enumerate((h0, h1, h2)): base[i] = np.where(h < 6, lip[i], base[i]); lip[i] = np.minimum(lip[i], base[i])
+for i in (1, 2): lip[i] = np.where(X > (762 if i == 1 else 790), base[i], lip[i])
 HG = [128, 104, 150]; Y = np.arange(H)[:, None]
 face = np.full((H, W), -1, np.int8); terr = np.full((H, W), 3, np.int8)
 for i in (2, 1, 0):
@@ -32,7 +33,7 @@ yard = np.hypot((X - 350) / 96, (Y - 238) / 40) + (n24 - .5) * .6 + (n9 - .5) * 
 A[p < 17] = O('dirt', 1); A[p < 15] = O('dirt', 2); m = p < 13; A[m] = O('dirt') + 2 + np.digitize(n24[m]*.5+n9[m]*.5, [.42, .62])
 ground = face < 0
 # ---------- the lake: under the town's wall, the falls come down into its west end
-LK = [(752,190),(800,170),(1190,90),(1290,102),(1322,150),(1336,190),(1318,232),(1290,262),(1296,300),(1270,338),(1206,352),(1150,336),(1104,300),(1050,292),(1000,312),(940,338),(868,350),(808,338),(774,300),(756,250)]
+LK = [(750,176),(800,160),(1190,90),(1290,102),(1322,150),(1336,190),(1318,232),(1290,262),(1296,300),(1270,338),(1206,352),(1150,336),(1104,300),(1050,292),(1000,312),(940,338),(868,350),(808,338),(774,300),(756,250)]
 from PIL import ImageDraw
 im = Image.new('L', (W, H)); ImageDraw.Draw(im).polygon(LK, fill=255)
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
@@ -40,7 +41,7 @@ sd = edt(np.array(im) > 0) - edt(np.array(im) == 0) + (n24 - .5) * 22 + (n9 - .5
 shore = (sd > -7 - n9 * 5) & ~wat & ground; sand = (sd > -17 - n24 * 12) & ~wat & ~shore & ground
 exec(grab('def stamp', "for _ in range(9000)"))
 wetish = sd > -22
-for _ in range(7000):
+for _ in range(11000):
     x, y = int(rng.integers(4, W-10)), int(rng.integers(4, H-6))
     if not ground[y, x] or p[y, x] < 20 or n24[y, x] < .40 or wetish[y, x]: continue
     t = TUFT[rng.integers(4)]; s = int(G[y, x]); stamp(x, y, t, {'a': O('grass', min(6, s+2)), 'b': O('vine', 2) if (x+y) % 3 else O('grass', max(0, s-1)), 'c': O('grass', max(0, s-3))})
@@ -113,7 +114,6 @@ while k * 7.5 < arc_end:
         A[y, x] = O('wood', 3); A[y + 1, x] = O('wood', 2); A[y + 2, x] = O('wood', 0)
 for sg in (-6.5, 6.5):
     for i in range(900):
-        if sg > 0 and arc[i] > arc_end - 26: continue
         x, y = int(round(rx[i] + nx[i] * sg)), int(round(ry[i] + ny[i] * sg * .8)); A[y - 2, x] = O('iron', 3); A[y - 1, x] = O('iron', 2); A[y, x] = O('iron', 0)
 # ---------- spoil: what they dug out, tipped along the shelf's edge
 def heap(cx, cy, w, h, seed):
@@ -142,14 +142,27 @@ foot = np.zeros(W, int); k = 0
 for x in range(690, W):
     while k < len(STEP) - 1 and x >= STEP[k][0]: k += 1
     foot[x] = STEP[k][1] if x < 1655 else 202
+for a, b in ((994,1063),): foot[a:b] -= 3
+sm = np.convolve(np.pad(foot[697:].astype(float), 9, 'edge'), np.ones(19) / 19, 'valid') + (np.convolve(np.random.default_rng(4).random(W-697), np.ones(5)/5, 'same') - .5) * 5; f3 = foot.copy(); f3[697:] = np.minimum(foot[697:], np.round(sm)); f3[762:787] = 190; foot = f3
 keep = (Y < foot) & (X >= 697); A[keep] = 0; walk[keep] = False
 for x in range(697, W):                                                      # where the two rocks meet the ground: dark, then grass
     b = foot[x]; A[b:b+2, x] = O('rock', 0) if not wat[b+2, x] else O('water', 0); 
     if not wat[b+2, x]: A[b+2:b+4, x] = O('grass', 0)
     else:                                                                     # the wall carries on down under the water, losing light
-        for k in range(12): A[b+2+k, x] = O('water', 0 if k < 4 or (x // 9 + k // 4) % 2 else 1)
+        n = n9[min(b, H-1), x]; A[b+1, x] = O('water', 0); w_ = 2 + int(n * 5)
+        for k in range(w_ + 9):                                               # its shadow on the water, broken up by the ripples
+            if k < w_ or (n4[b+2+k, x] + n9[b+2+k, x] * .6 > .55 + (k - w_) * .07): A[b+2+k, x] = O('water', 0)
+        if n24[b, x] + n4[b, x] * .5 > .72: A[b+1, x] = O('water', 4)          # a thin line where it laps
 walk[:, 1372:1404] |= ((Y > 108) & (Y < 200))[:, :1]; walk[:, 1452:] = False
+for j in range(104, 132):                                                     # two broad treads to the foot of the town's steps, lit from the gate
+    q = (j - 104) % 9; ex = (j - 104) // 9 * 3
+    for x in range(1364 - ex, 1412 + ex):
+        edge = x < 1366 - ex or x > 1409 + ex; A[j, x] = O('slate', 1 if edge or q == 8 else 2 if q > 5 else 5 if q == 0 else 4 if (x * 7 + j // 9 * 5) % 17 else 3)
+walk[96:136, 1370:1408] = True
 walk[(X > 1300) & (Y < 128) & ~((X > 1370) & (X < 1408))] = False
+for _ in range(520):
+    a = rng.random() * 6.283; q = rng.random() ** .7; x, y = int(775 + np.cos(a) * q * 25), int(197 + np.sin(a) * q * 13)
+    if 190 <= y and x > 748: L = int(rng.integers(2, 6)); A[y, x:x+L] = O('water', 5 if q < .55 else 4 if q < .85 else 3)
 # east: the wood closes in
 DECO = json.load(open(os.path.join(HERE, 'deco.json')))
 for n, x, y in DECO:
