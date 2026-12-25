@@ -1447,6 +1447,13 @@
           "size": 2692874,
           "sha256": "95bbd850debfd0e6e19362308b34ec4ba6b52e0e5e37e7cf88bcfaef7d89718c",
           "notes": "Fix: Easy way home now ships with all four pieces on; new check of every shipped default"
+        },
+        {
+          "version": "0.2.71",
+          "path": "forge/platform/builds/fatal-frenzy/0.2.71/index.html",
+          "size": 2693807,
+          "sha256": "5e57115065fc3312d3a87c85a4167f1326bf336bccf3e9db79f8b014efa5f072",
+          "notes": "The step from Easy to Normal measured; gentler Normal as a draft (off)"
         }
       ]
     }
