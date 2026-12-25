@@ -3,6 +3,7 @@
 
 Newest on top. `date · project · version · what changed`
 
+- 2026-12-25 · Fatal Frenzy · TRANSFER.md: mastery is learning what the character can't do; compare button rhythms before moves (draft method).
 - 2026-12-25 · Fatal Frenzy · TRANSFER.md: measure what your maths pays for, then read it as a sentence.
 - 2026-12-25 · Fatal Frenzy · PLAYLIST-STUDY.md v1.1: the examples behind the principles, careful imbalance, and a correction (never lay clarity over effects somebody already loves).
 - 2026-12-25 · Fatal Frenzy · PLAYLIST-STUDY.md v1.0 (new): 25 first principles and the game theory behind dull fights, from his two game design playlists. Covers Scape's scheduled study too. Linked from README and TRANSFER.

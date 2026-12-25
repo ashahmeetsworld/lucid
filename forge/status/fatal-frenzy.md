@@ -4,6 +4,14 @@ Written by the Fatal Frenzy project only. Newest entry on top. Format: sync prot
 
 ---
 
+## 25 Dec 2026, ~22:00 AEDT · move sets v1.0, all nine (DRAFT on paper)
+
+- He asked what a totally unique move set looks like. Draft answer: you master a fighter by learning the one thing they can't do. Each of the nine has a gift, a way it goes too far, a way to be beaten and a hand rhythm of their own.
+- Why the attacks feel the same: today nearly every fighter's direction + Space is one step in, one up, one low.
+- Files: games/fatal-frenzy/design/move-sets-v1.0/. Not in the toy. The build is on hold for the brief.
+
+---
+
 ## 25 Dec 2026 ~21:55 AEDT · Toy build HELD (his call 21:50)
 - His words: "hold whatever you're currently doing with the Fatal Frnezyb uild so we can figure it out." The brief comes first, layer by layer.
 - Stopped at a clean point: toy link 0.2.40, Catalyst 0.2.36 (effects lock, guarded by tests/look.js). Nothing half built. Drafts shrink and lossRep stay OFF by default.

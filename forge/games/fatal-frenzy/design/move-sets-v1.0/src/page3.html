@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fatal Frenzy move sets v1.0</title>
+<meta name="claude:search" content="Move set briefs for the nine fighters of a noir pixel-art arena fighter. Each has three short films: the gift, too much of it, and what mastery looks like. The reader scores potential and execution; answers save by themselves.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@400;500;600&display=swap">
+/*CSS*/</style></head><body>
+<header><div class="in"><h1>You master a fighter by learning the one thing they can’t do</h1><p>That’s my answer to “what does a totally unique move set look like?” The gift is what you do on day one. Too much of it is how you lose. Then you learn the opposite, and that’s when you’re good.</p></div></header>
+<nav><div class="in"><a href="#why">Why they feel the same</a><a href="#hands">Nine rhythms</a><a href="#nine">The nine</a><a href="#band">The band</a><a href="#talk">Questions</a><span id="save" role="status">Loading your answers…</span></div></nav>
+<main>
+<section id="why"><div class="in"><div class="head"><h2>Different names, same hands</h2></div><div class="same"><div><p>You said all the attacks feel the same. I checked the current moves, and you’re right. Hold a direction, press Space, and nearly everyone does one step in, one up and one low.</p><p>The names change. What your hands do doesn’t. So a unique move set can’t be nine lists of different attacks. It has to be a different way of pressing the same few buttons.</p></div><table id="same"></table></div></div></section>
+<section class="alt"><div class="in"><div class="head"><h2>One rule for all nine</h2><p>The more you use your gift, the stronger it gets, and the wider it leaves you open. Nobody has to explain it. You see it on their body.</p><p>The catch is that nobody’s played this yet. If the opening’s too wide, using your gift will feel like a mistake, so the gift has to feel great first.</p></div><div class="lay"><div><h3>Mash it</h3><p>Pressing the main button over and over makes you act like the fighter. It’s fun and it works. That’s the first minute.</p></div><div><h3>Get read</h3><p>Someone sees you’ve gone too far and makes you pay. Mashing isn’t punished by a rule. It’s punished by the person across from you.</p></div><div><h3>Hold back</h3><p>You learn the thing this fighter can’t do. That wins fights, and it’s also their whole story, played with your hands.</p></div></div></div></section>
+<section id="hands"><div class="in"><div class="head"><h2>Nine rhythms</h2><p>This is what each one feels like to press. Solid is a press, dotted is a wait, and hollow is Echo’s shadow answering. With the names covered, you could still tell them apart.</p></div><div class="rows" id="rows"></div></div></section>
+<section id="nine" class="alt"><div class="in"><div class="head"><h2>The nine</h2><p>Three short films each: the gift, too much of it, and what mastery looks like. Your looks, your lines, the leash and the magnet haven’t changed. Everything else is a draft on paper, and nothing’s in the game.</p><p>I’ve written Space as the gift, E as the heavy and Q as the signature. If the keys change, the moves stay.</p></div><div id="briefs"></div></div></section>
+<section id="band"><div class="in"><div class="head"><h2>The band and the drummer</h2><p>You weren’t sure about this one. It means everybody can do every basic job a little, and one fighter does each job better than anyone alive. So nobody’s ever stuck, and you always know whose thing it is.</p></div><div class="same" style="grid-template-columns:minmax(0,1fr)"><table id="bandt"></table></div></div></section>
+<section id="talk" class="alt"><div class="in"><div class="head"><h2>Five questions</h2></div><div id="qs"></div></div></section>
+</main>
+<footer><div class="in"><p style="font-weight:600;font-size:19px">Tell me in the thread when you’re done. I’ll read it all from here.</p></div></footer>
+<script>
+/*SPR*/
+/*ENGINE*/
+/*DEMOS*/
+/*DEMOS2*/
+/*DEMOS3*/
+/*DATA*/
+{
+/*CORE*/
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,stages=[];
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target._s.on=e.isIntersecting;e.target._s.dirty=1;}),{threshold:.15});
+/* one canvas, three films; plays them in order unless you pick one */
+function films(f){const c=el('canvas',{role:'img',tabindex:0,style:'aspect-ratio:300/140'}),ids=[f.demo,f.k+'X',f.k+'L'],txt=[f.a,f.b,f.c],say=el('p',{class:'now'}),hold=[0];
+  const s={d:DEMO[ids[0]],s:new Stage(c),t:0,on:false,play:!calm,loops:0};const tabs=['The gift','Too much of it','Mastery'].map((n,i)=>el('button',{text:n,on:{click:()=>{hold[0]=1;go(i);}}}));
+  const go=i=>{s.i=i;s.d=DEMO[ids[i]];s.t=calm?s.d.dur*.6:0;s.dirty=1;say.textContent=txt[i];c.setAttribute('aria-label',NM[f.k]+': '+txt[i]+' Press to pause or play.');tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));};
+  s.end=()=>{if(!hold[0])go((s.i+1)%3);};const tog=()=>{s.play=!s.play;};c.addEventListener('click',tog);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+  c._s=s;s.go=go;stages.push(s);io.observe(c);go(0);return[c,el('div',{class:'tabs'},...tabs),say];}
+const lab=(l,t)=>el('p',{class:'small'},el('span',{class:'lab',text:l}),t);
+const beat=(b,sm)=>{const e=el('span',{class:'beat'+(sm?' sm':''),'aria-hidden':'true'});for(const x of b){const w=x[0]==='w',[a,l,m]=w?[x[1],x[2]]:x;if(!l)continue;const i=el('i',{class:w?'w':m==='s'||m==='x'?m:null,style:`left:${a/8*100}%;width:${l/8*100}%`,text:!w&&m&&m!=='s'&&m!=='x'?m:''});e.append(i);}return e;};
+/*PORT*/
+[['Rushdown','dash jab','rising','low','rush'],['Grappler','step','up','stomp','grap'],['Assassin','lunge','up','low','ass'],['Anchor','spear','up','low','anch'],['Bouncer','step','up','low','boun'],['Warden','shield','up','slide','ward'],['Hexer','staff','up','low','hex'],['Echo','dash','up','low','echo']].forEach(r=>document.getElementById('same').append(el('tr',{style:'--c:'+COL[r[4]]},...r.slice(0,4).map(t=>el('td',{text:t})))));
+F.forEach(f=>document.getElementById('rows').append(el('a',{href:'#b-'+f.k,style:'--c:'+COL[f.k]},portrait(f.k,84,72,1),el('span',{},el('b',{text:NM[f.k]}),f.hands),beat(f.beat))));
+F.forEach(f=>{const[c,tabs,say]=films(f);
+  document.getElementById('briefs').append(el('article',{class:'brief',id:'b-'+f.k,style:'--c:'+COL[f.k]},el('div',{class:'l'},c,tabs,el('div',{class:'cardb'},say,score('m-'+f.k,NM[f.k],f.me))),
+    el('div',{},el('h3',{text:NM[f.k]}),el('p',{class:'gx'},f.gift+'.',el('span',{text:f.ex+'.'}),el('span',{text:f.learn+'.',style:'color:var(--c)'})),el('div',{},el('span',{class:'lab',text:'Three combos'}),el('ul',{class:'combo'},...f.combos.map(x=>el('li',{},x[0],el('span',{text:x[1]}))))),
+      lab('Before the hit',f.pose),lab('When they miss',f.miss),lab('How their effects move',f.fx))));});
+document.getElementById('bandt').append(el('tr',{},...['The job','The best alive','Everyone else gets'].map(t=>el('th',{text:t,style:'text-align:left;font-weight:500;color:var(--dim);padding:0 10px 8px 0'}))),...BAND.map(b=>el('tr',{},el('td',{text:b[0],style:'color:var(--ink);width:36%'}),el('td',{text:b[1],style:'font-weight:600;color:'+COL[Object.keys(NM).find(k=>NM[k]===b[1])]}),el('td',{text:b[2]}))));
+/*QS*/
+const seenP=new Set(),po=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seenP.add(e.target):seenP.delete(e.target)));port.forEach(p=>po.observe(p.c));
+let last=0,frm=0;function render(s){s.s.begin(s.d.edge);s.d.draw(s.s,s.t);s.s.key(s.t,s.d.keys);}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;for(const s of stages)if(s.on&&(s.play||s.dirty)){if(s.play){s.t+=dt;if(s.t>=s.d.dur){s.t=0;s.end();}}s.dirty=0;render(s);}
+  if(frm++%8===0){const t=calm?0:now/1000;for(const p of port)if(seenP.has(p.c))drawPort(p,t);}requestAnimationFrame(tick);}
+window.__demo={stages,render};makeBG();loadSprites().then(()=>{window.__ready=1;requestAnimationFrame(tick);});
+}
+</script></body></html>
