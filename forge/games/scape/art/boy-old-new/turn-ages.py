@@ -111,23 +111,23 @@ def turn(a,d,hood=False):
                 x=c-4+f+i if q<0 else c+3-f-i
                 M[x,y]=jp[ch if q<0 else {'B':'E','C':'D'}.get(ch,ch)]
     return M
-def sleeves(M,d):
-    """20's jumper: coloured sleeves on a cream body, no stripe"""
+def sleeves(M,d,slant=False):
+    """20's baseball tee: coloured sleeves and shoulder line on a cream body. slant: the seam runs down from the collar to the underarm"""
     M=dict(M);c=P[20]['c'];side=d in(2,3)
     arm=(lambda x:c-2<=x<=c+1) if side else (lambda x:x<=c-5 or x>=c+4)
     for y in(19,20):
         for x in range(c-9,c+10):
             if M.get((x,y)) in JM:M[x,y]=M[x,18]
     for (x,y),v in list(M.items()):
-        if 16<=y<=26 and v in CR and arm(x):M[x,y]=JM[CR.index(v)]
+        if 16<=y<=26 and v in CR and (arm(x) or y==16 or slant and not side and (y==17 and x in(c-4,c-3,c+2,c+3) or y==18 and x in(c-4,c+3))):M[x,y]=JM[CR.index(v)]
     return M
-def cell(a,d,st):
+def cell(a,d,st,slant=False):
     """foot on column 15, bottom row 34"""
     kind,S=st;J=JM if kind=='2' else PU if kind=='3' else RED[a]
     o=Image.new('RGBA',(CW,CH_))
     if a==15:o.alpha_composite(T.cell(RW if kind=='R' else T.W,d,0),(2,5));return recol(o,J,S)
     M=turn(a,d);h=P[a]['im'].height
-    if a==20:M=sleeves(M,d)
+    if a==20:M=sleeves(M,d,slant)
     for (x,y),v in M.items():o.putpixel((x-P[a]['c']+15,y+35-h),hx(v)+(255,))
     return recol(o,J,S)
 from him import J as HJ
@@ -149,7 +149,7 @@ if __name__=='__main__':
         for g,a in enumerate((15,17,20)):
             for k,dd in enumerate((0,3,1)):put(o,d,cell(a,dd,st),400+g*760+k*220,Y+340,K)
             if not n:d.text((620+g*760,22),str(a),font=ft(48,1),fill=INK,anchor='mt')
-    o.convert('RGB').save(D+'/all-colours-turning-v0.1.png')
+    o.convert('RGB').save(D+'/all-colours-turning-v0.2.png')
     Fr=[];K=7
     for dd in(0,5,3,7,1,6,2,4):
         o=Image.new('RGBA',(960,len(SETS)*290+50),BG);d=ImageDraw.Draw(o)
@@ -164,8 +164,17 @@ if __name__=='__main__':
     st=Image.new('RGB',(960,Fr[0].height*8))
     for n,f in enumerate(Fr):st.paste(f,(0,Fr[0].height*n))
     pal=st.quantize(255);Q=[f.quantize(palette=pal,dither=0) for f in Fr]
-    Q[0].save(D+'/all-colours-turning-v0.1.gif',save_all=True,append_images=Q[1:],duration=420,loop=0)
+    Q[0].save(D+'/all-colours-turning-v0.2.gif',save_all=True,append_images=Q[1:],duration=420,loop=0)
     b=Image.new('RGBA',(8*CW*8,2*CH_*8),(224,215,193,255))
     for r,a in enumerate((17,20)):
         for d_ in range(8):b.alpha_composite(cell(a,d_,SETS[0][2]).resize((CW*8,CH_*8),0),(d_*CW*8,r*CH_*8))
     b.save('/tmp/bp/ta.png')
+    K=12;o=Image.new('RGBA',(2640,1960),BG);d=ImageDraw.Draw(o)          # 20 up close, both seams
+    for n,(t,s,st) in enumerate(SETS):
+        Y=70+n*470
+        if n%2:d.rectangle((0,Y,2640,Y+470),fill=AL)
+        d.text((40,Y+190),t,font=ft(84,1),fill=INK)
+        for g in(0,1):
+            for k,dd in enumerate((0,3,1)):put(o,d,cell(20,dd,st,bool(g)),500+g*1130+k*330,Y+425,K)
+            if not n:d.text((830+g*1130,18),('A  top line','B  top line + slanted seam')[g],font=ft(44,1),fill=INK,anchor='mt')
+    o.convert('RGB').save(D+'/twenty-baseball-tee-v0.1.png')
