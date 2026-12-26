@@ -22,3 +22,7 @@ Same approved designs and poses, new drawing hand. v0.1 = "These look great! Are
 - `every-judge-and-knight-v0.1.png` (`versions_board.py`): every judge and knight shown so far, numbered 1 to 12, for Ashah to pick from.
 - 26 Dec, 7:15pm pins: `champion_iso.py` (no. 7 turned isometric, built from solid blocks so every plate shares one view), `drape_mid.py` (halfway drape), `champion-and-drape-v0.1.png`. Sheet v0.15: judge, archer, mourner, acid rain and big grin are the older drawings again; harp off; rabbit hole = Taste mini boss.
 - 7:29pm: Ashah kept the OLD drape (`sheet-r1/spirits/drape-*`) and scrapped the newer and halfway ones. Sheet v0.16.
+
+## The one camera (26 Dec 2026, evening)
+Ashah: the monsters are front-on and the rest of the game isn't; everything should work on the same angle. The round floor in the big dungeon room measures about 35 degrees down, so `iso.py` looks down at 35 for every monster. A monster may turn its body, the camera never moves.
+`judge_iso.py` = the judge Ashah kept (no. 4), same design, that camera. `camera_board.py` = before, after and attack in the real room. Not judged yet. `champion_iso.py` was built earlier at 30 degrees and needs moving to 35.
