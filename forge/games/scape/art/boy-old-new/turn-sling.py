@@ -108,7 +108,7 @@ def sheet(V,png,gif):
     F='/usr/share/fonts/opentype/inter/Inter-%s.otf'; ft=lambda z,b:ImageFont.truetype(F%('Bold' if b else 'Regular'),z)
     BG=(232,224,206);AL=(224,215,193);INK=(46,34,44);MUT=(118,104,98);SHD=(206,196,174)
     WS=[recol(W,j,s_) for _,_,j,s_ in V]
-    P=2640;o=Image.new('RGBA',(P,1500),BG);d=ImageDraw.Draw(o)
+    P=660*len(V);o=Image.new('RGBA',(P,1500),BG);d=ImageDraw.Draw(o)
     def put(o,d,im,cx,b,K):
         d.ellipse((cx-9*K,b-2*K,cx+9*K,b+K),fill=SHD);u=im.resize((WW*K,WH*K),0);o.alpha_composite(u,(cx-13*K,b-29*K-K))
     for n,(a,t,_,_) in enumerate(V):
@@ -123,8 +123,8 @@ def sheet(V,png,gif):
     # turning on the spot, then walking each way
     Fr=[];du=[];K=9
     def frame(dd,c):
-        o=Image.new('RGBA',(4*300,370),BG);d=ImageDraw.Draw(o)
-        for n in range(4):
+        o=Image.new('RGBA',(len(V)*300,370),BG);d=ImageDraw.Draw(o)
+        for n in range(len(V)):
             if n%2:d.rectangle((n*300,0,n*300+300,370),fill=AL)
             put(o,d,cell(WS[n],dd,c),n*300+150,295,K);d.text((n*300+150,315),V[n][0],font=ft(36,1),fill=INK,anchor='mt')
         return o.convert('RGB')
