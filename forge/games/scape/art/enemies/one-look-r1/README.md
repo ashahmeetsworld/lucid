@@ -19,3 +19,4 @@ Same approved designs and poses, new drawing hand. v0.1 = "These look great! Are
 - `python3 -B pins_out.py` saves them to `pins/` and checks each stands on a height level: 129 king, cat; 106 drape, sitter, rain, judge, rabbit hole; 67 champion; 62 mourner, archer, harp; 21 grin. Sizes are our pick. `python3 -B pins_board.py OUT.png` = the before and after picture.
 - Off the sheet: drummer, choir (was a locked mini boss on 24 Dec), juggler, reek, cake, lily. Tick, horn, cone and bellows were never commented on and aren't on it.
 - One separate check, then one round of fixes, not scored again. Scores before the fixes: king 6.5, judge 6.5, mourner 6, cat 6, rain 5.5, champion 5.5, drape 5, sitter 5, grin 4.5, archer 4.5, rabbit hole 4.5, harp 4; one artist 6. Nothing demonic. Weakest: harp, rabbit hole.
+- `every-judge-and-knight-v0.1.png` (`versions_board.py`): every judge and knight shown so far, numbered 1 to 12, for Ashah to pick from.
