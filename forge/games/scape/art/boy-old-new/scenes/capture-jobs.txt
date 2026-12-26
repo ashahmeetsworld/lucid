@@ -1,0 +1,8 @@
+#### a
+await S.jumpT('Ep 1 · Day 1 · the chores'); await wait(1000); await hold('ArrowDown',500); await wait(500); await S.png('ranch');
+#### b
+await S.jumpT('Ep 1 · Day 2 · eggs for the haven'); await E('__scape.setScene("haven",430,350,0);hour=11;0'); await wait(1500); await drain(); await hold('ArrowDown',120); await wait(400); await S.png('haven');
+#### a
+await S.jumpT('Ep 8 · The hill slips'); for (const [n,h] of [['dusk',17.2],['night',19.6]]) { await E(`__scape.setScene("wild",1572,3338,0);hour=${h};0`); await wait(1400); await drain(); await S.png(n); }
+#### a
+await S.jumpT('Ep 12 · The spill'); await E('r5().s12=1;X40.sky=1;X40.placed=0;hero.x=760;hero.y=300;0'); await wait(1500); await S.png('fire');
