@@ -974,3 +974,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - 4:09pm AEDT, Ashah: 20 = rust neck + rust socks (picked); 10 = plain tee + orange shoe tips; 15 = rust neck + orange shoe tips. Drawn: him-three-ages-v0.1.png. Drawing only.
 - 4:10pm AEDT, Ashah: picked tips at 10 and 15 with socks at 20, then "lowkey really like C altogether" (rust socks at all ages), asked for both together: side-by-side-v0.1.png, also in three game places. Drawing only.
 - 4:15pm AEDT, monsters: Ashah asked for one artist's style across all monsters, never a trick per picture. Sent art/enemies/one-hand-r1/one-hand-v0.2.png: fifteen new monsters, three per dungeon (no Sight). Drawing only, not judged yet.
+
+### 26 Dec 2026, 4:30pm AEDT · monsters, new hand round 1 (drawing only)
+- Five new monsters for the sheet, one per dungeon, in `games/scape/art/enemies/new-hand-r1/` (v0.2). Not judged yet.
+- Lesson (Ashah agreed): the teapot test. Any sentence about an art style must still be true if the picture were of a teapot, otherwise it's the subject, not the style.
