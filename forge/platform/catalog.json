@@ -956,6 +956,13 @@
           "size": 46383845,
           "sha256": "7f57ff695727e40b1d0b60cff286e32cd8272e1bf5ffd7a0334deee465a5dcc5",
           "notes": "New game: pick your boy, five boys and four hair colours"
+        },
+        {
+          "version": "0.99.53",
+          "path": "forge/platform/builds/scape/0.99.53/index.html",
+          "size": 46378189,
+          "sha256": "edffd42f4239bcd73247971108632ae35f1d42ace402c72f95b6208b83af4d4d",
+          "notes": "The five boys: both sleeves match now"
         }
       ],
       "release": "upcoming",
