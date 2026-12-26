@@ -1,11 +1,11 @@
 """THE BOY at 15 (Ashah's lock, 26 Dec 2026, 9:21pm: the first boy, jacket in the new red-orange).
 sheets/ = the first boy's own day drawings, lifted out of build 0.99.51. Every colour is swapped for the one it has in the approved
-picture (art/boy-old-new/locked-15.png), worked out square by square from his standing frame. Writes ../boys.json.   python3 pack.py"""
+picture (art/boy-old-new/locked-15-boots.png), worked out square by square from his standing frame. Writes ../boys.json.   python3 pack.py"""
 import base64,io,json,os
 from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__))
 S={k:Image.open(f'{D}/sheets/{k}-day.png').convert('RGBA') for k in('walk','punch','moves','kneel')}
-L=Image.open(D+'/../../../art/boy-old-new/locked-15.png').convert('RGBA')
+L=Image.open(D+'/../../../art/boy-old-new/locked-15-boots.png').convert('RGBA')
 M={(194,171,133):(211,199,172),(91,73,59):(92,82,68)}                  # two shades only the punches use: tee in shadow, and its edge
 for y in range(27):
     for x in range(16):
