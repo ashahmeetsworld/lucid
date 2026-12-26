@@ -1,6 +1,8 @@
 # SCAPE MONSTERS: THE SOURCE (v2.9, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 
+**START WITH COHESION-BRIEF.md** (Ashah, 26 Dec, 4:58pm): the approved sheet is the brief; new ones are siblings of its rows, in one cohesive hand. The greeter below was DROPPED.
+
 ## READ FIRST: THE MONSTER GATES (v1.0, 26 Dec 2026)
 Ashah, 26 Dec, 4:44pm AEDT: the start gate is "what do i acutally need to cosnider to do this right? what do they really want?" and "you justt keep rushing". Fill in the start gate IN WRITING, from Ashah's own notes, before a single square is drawn. A blank line means not ready. "HIS LOCK" lines are Ashah's; the wording of the gate is ours.
 
@@ -29,7 +31,7 @@ More beings for the monster sheet we already have, drawn as if a better pixel ar
 8. Does the drawing still match all nine start answers?
 One being passes before a second is started.
 
-### Filled in: the greeter (Smell). drawn in greeter-r1/ v0.4 at 65 tall, not judged yet
+### Filled in: the greeter (Smell). DROPPED by Ashah: "not at all the smell dungeon"
 - Spirit: the shrine's welcome. It bowed to everyone who came in and breathed clean air over them.
 - Why Smell: the shrine was the fire masters' most beautiful place (lock). Its fire went toxic, so the welcome did too. It doesn't know it's hurting you.
 - Not physical: it is only breath holding the shape of someone bowing. No feet, no hands, nobody in the robe; the floor shows through the bottom of it.

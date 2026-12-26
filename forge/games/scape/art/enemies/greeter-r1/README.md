@@ -1,4 +1,4 @@
-# The greeter (Smell), round 1, v0.4, 26 Dec 2026. Drawing only, not judged yet
+# The greeter (Smell), round 1, v0.4, 26 Dec 2026. DROPPED by Ashah: the face, and it isn't Smell
 The first being through the monster gates (top of ../SOURCE.md). The shrine's old welcome, only breath. 65 tall, five flat colours.
 - Waiting: the body is one ribbon of breath round nothing; the floor shows through.
 - The bow: the curl on its head is the breath, and it runs out along the floor at you.
