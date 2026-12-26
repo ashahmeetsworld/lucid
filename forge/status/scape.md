@@ -935,3 +935,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 26 Dec 2026, 1:30pm AEDT · Scape · both sleeves match on every boy (LIVE v0.99.53) + the first boy in the first three styles (drawing only)
 - Ashah: "I don't really like the sleeve thing anymore". The odd sleeve is gone from boys 2, 3, 6, 8 in every move, and the one yellow sleeve on 5's tied jumper. TESTED: new game, old save, slots, walking and fighting, Dungeon Mode.
 - Ashah, 1:07pm: "do the OG we've had for the most time but in the styles and silhouettes etc of those 3". DRAFT, not judged: art/boy-looks-r9/og-in-three-styles-v0.4.png (blanket, big hair, pack, at 10, 15, 20). NOT in the game.
+- Ashah, 1:44pm AEDT: "our original one has no blanket ... ours just has smaller messy hair ... no back pack!" Redrawn with nothing added: art/boy-looks-r9/og-nothing-added-v0.4.png. DRAFT, not judged. NOT in the game.
