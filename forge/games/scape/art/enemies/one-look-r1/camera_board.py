@@ -26,6 +26,7 @@ o = Image.open('../sheet-r1/ego/judge-idle0.png').convert('RGBA'); b = o.getbbox
 P = [('BEFORE', 'drawn front-on', scene(o, 75, o.height - 4, (42, 6))), ('AFTER', 'same judge, seen from above', scene(judge_iso.judge(), 110, 220, (38, 22))), ('ATTACK', 'blindfold off, sword up', scene(judge_iso.judge(True), 110, 220, (38, 22)))]
 K = 4; W = 180 * K; H = 270 * K; g = 40; im = Image.new('RGB', (g + 3 * (W + g), H + 190), (17, 14, 31)); d = ImageDraw.Draw(im)
 f1, f2 = ImageFont.truetype(F + 'PixelifySans-Medium.ttf', 58), ImageFont.truetype(F + 'JetBrainsMono-Regular.ttf', 30)
-for i, (a, t, p) in enumerate(P):
+if __name__ == '__main__':
+  for i, (a, t, p) in enumerate(P):
     x = g + i * (W + g); d.text((x, 26), a, font=f1, fill=(240, 236, 250)); d.text((x, 98), t, font=f2, fill=(170, 164, 200)); im.paste(p.convert('RGB').resize((W, H), 0), (x, 150))
-im.save(sys.argv[1] if len(sys.argv) > 1 else 'judge-camera-v0.1.png')
+  im.save(sys.argv[1] if len(sys.argv) > 1 else 'judge-camera-v0.2.png')

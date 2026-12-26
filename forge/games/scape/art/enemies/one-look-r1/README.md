@@ -28,3 +28,5 @@ Ashah: the monsters are front-on and the rest of the game isn't; everything shou
 `judge_iso.py` = the judge Ashah kept (no. 4), same design, that camera. `camera_board.py` = before, after and attack in the real room. Not judged yet. `champion_iso.py` was built earlier at 30 degrees and needs moving to 35.
 
 **7:36pm, Ashah:** the judge's angle "looks good actually", "as big as any of them get", still needs work. The 40 degree knight "looks so weird": `champion_iso.py` now turns him 16 degrees and looks down 35, saved as `pins/champion-room-*.png`, not judged. Everything Ashah didn't name is off the sheet (v0.17); the drawings stay in their folders. `../sheet-r1/in_room.py` stands the kept ones in the real room at true size.
+
+`three-at-the-angle-v0.1.png` (`three_board.py`): Smell's mourner (`mourner_iso.py`), Taste's cat (`cat_iso.py`) and the reworked judge, all in the one camera. Building them in `iso.py` means the same monster turns to any side: front, left, right, back come from one drawing. Not judged.
