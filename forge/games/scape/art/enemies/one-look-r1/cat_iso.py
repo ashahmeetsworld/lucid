@@ -18,15 +18,16 @@ def puddle(s, r, at=(0, 0)):
     for a, b in zip(P, P[1:]): s.tri([(at[0], at[1], 0), a, b], 'k', f)
 
 
-def cat(yaw=30, up=True):
+def cat(yaw=30, up=True, plain=False):          # plain = just the animal, for Memory's heat version
     s = Scene(PAL, yaw=yaw, w=120, h=120, ox=60, oy=80, size=.84)
     if not up: puddle(s, 19); im = s.img(); im.alpha_composite(small, (53, 64)); return im
-    puddle(s, 25); side = lambda q, f=0, l=0: (q[1] - l) * math.cos(s.yaw) - (q[0] - f) * math.sin(s.yaw)
+    if not plain: puddle(s, 25)
+    side = lambda q, f=0, l=0: (q[1] - l) * math.cos(s.yaw) - (q[0] - f) * math.sin(s.yaw)
     # a cat's own proportions, on the party's scale: big head, short legs, four of them
     s.chain(smooth([(-15, 0, 27, 3), (-23, 1, 32, 2.8), (-27, 4, 41, 2.6), (-23, 8, 48, 2.4), (-18, 9, 45, 2), (-20, 8, 41, 1.4)]), rim='b')
     for f, l in ((-12, -6), (-12, 6), (11, -6), (11, 6)): s.chain(smooth([(f, l * .9, 24, 5), (f - 1, l, 13, 3.4), (f, l, 3, 2.7), (f + 3, l, 2, 2.6)]), lambda q, x, y, f=f, l=l: 'm' if side(q, f, l) < .8 else 'd', rim='b')
     def body(q, x, y):
-        if abs(q[1]) > 4.5 and 19 < q[2] < 32.5 - .02 * q[0] ** 2 and -11 < q[0] < 9:                         # the flank is open: night inside, and something in it
+        if not plain and abs(q[1]) > 4.5 and 19 < q[2] < 32.5 - .02 * q[0] ** 2 and -11 < q[0] < 9:                         # the flank is open: night inside, and something in it
             e = ((q[0] + 1) / 6) ** 2 + ((q[2] - 27) / 4) ** 2
             if e < 1: return 'P' if e > .72 else 'p' if e > .36 else 'k' if abs(q[2] - 27) < .8 else 'W'
             return 'w' if rnd(x, y) < 3 else 'c' if rnd(x, y) < 5 else 'k'
@@ -44,7 +45,9 @@ def cat(yaw=30, up=True):
         if -6.6 < z < -4.4 and abs(l) < 1.5: return 'p'
         return 'k' if abs(l) < 9 - max(0, -z - 2) * .7 else None
     s.solid([Q(f, l, z) for f, l, z in ((-7, -7, 6), (-7, 7, 6), (5, -9, 6), (5, 9, 6), (-7, -8, -4), (-7, 8, -4), (7, -10, -2), (7, 10, -2), (7.5, -3, -9), (7.5, 3, -9), (0, -6, 9), (0, 6, 9))], face, tones='bmmd', rim='b')
-    im = s.img(); im.alpha_composite(small.resize((small.width, small.height)), (60 - 32, 80 - 4)); return im
+    im = s.img()
+    if not plain: im.alpha_composite(small, (60 - 32, 80 - 4))
+    return im
 
 
 if __name__ == '__main__':

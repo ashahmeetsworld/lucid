@@ -13,11 +13,11 @@ def old(lst, n, ks=(0, 2)): f = {a: b for a, b, *_ in lst}[n]; return [f[k] for 
 # each dungeon: number, name, ground colour, back row (bosses), front row (everyone else). (name, frames)
 R = [('1', 'Sight', D1BG, None, None),
  ('2', 'Hearing', (46, 52, 96, 255), [('the bell, mini boss', old(D2, 'great skull-flame: the bell', (0,))), ('the hanging one, boss', [f.crop((0, f.height - 105, f.width, f.height)) for f in [old(D2, 'THE HANGING ONE (boss), lifted', (0,))[0]] for f in [f.crop(f.getbbox())]])], [('grunt', old(D2, 'shadow grunt')), ('masks', old(D2, 'masks')), ('hollow', old(D2, 'hollow (new tell)')), ('skull-flame', old(D2, 'skull-flame: lantern', (0, 1)))]),
- ('3', 'Smell', D3BG, [('the doctor, mini boss', [Image.open(f'{H}/../one-look-r1/smell-doctor.png').convert('RGBA')]), ('the sitter, boss', nu('sitter')[:1])], [('the grin*', iso('grin')), ('the mourner*', iso('mourner'))]),
+ ('3', 'Smell', D3BG, [('the doctor, mini boss', [Image.open(f'{H}/../one-look-r1/smell-doctor.png').convert('RGBA')]), ('the sitter, boss*', iso('sitter', ('rest', 'attack')))], [('the grin*', iso('grin')), ('the mourner*', iso('mourner'))]),
  ('4', 'Taste', D4BG, [], [('the cat*', iso('cat', ('attack-front', 'attack-left')))]),
  ('5', 'Touch', D5BG, None, None), ('6', 'Thinking', D6BG, None, None),
- ('7', 'Ego', D7BG, [('the judge, boss*', nu('judge-iso'))], [('the archer', mine('ego', 'archer')), ('the knight*', nu('champion-room'))]),
- ('8', 'Memory', D8BG, [], [('heat: old friends, remembered wrong', [mine('memory', n, ('idle0',))[0] for n in ('h1-moss', 'h2-flame', 'h3-mourner', 'h4-cat')])]),
+ ('7', 'Ego', D7BG, [('the judge, boss*', nu('judge-iso'))], [('the archer*', iso('archer')), ('the knight*', nu('champion-room'))]),
+ ('8', 'Memory', D8BG, [], [('heat: old friends, remembered wrong*', [mine('memory', n, ('idle0',))[0] for n in ('h1-moss', 'h2-flame')] + iso('heat-mourner', ('front',))[:1] + iso('heat-cat', ('right',)))]),
  ('9', 'Awareness', (18, 18, 34, 255), None, None)]
 # extra rows under the first two: (label, items, height). 'new' = drawn from Ashah's pins, not judged yet
 P2 = ('rest', 'rise'); two = lambda d, *q: [(n, mine(d, f, P2)) for n, f in q]
