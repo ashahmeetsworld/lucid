@@ -12,19 +12,19 @@ def old(lst, n, ks=(0, 2)): f = {a: b for a, b, *_ in lst}[n]; return [f[k] for 
 # each dungeon: number, name, ground colour, back row (bosses), front row (everyone else). (name, frames)
 R = [('1', 'Sight', D1BG, [], [('pip', old(D1, 'pip')), ('moss', old(D1, 'moss')), ('elder', old(D1, 'elder'))]),
  ('2', 'Hearing', (46, 52, 96, 255), [('the bell, mini boss', old(D2, 'great skull-flame: the bell', (0,))), ('the hanging one, boss', old(D2, 'THE HANGING ONE (boss), lifted', (0,)))], [('grunt', old(D2, 'shadow grunt')), ('masks', old(D2, 'masks')), ('hollow', old(D2, 'hollow (new tell)')), ('skull-flame', old(D2, 'skull-flame: lantern', (0, 1)))]),
- ('3', 'Smell', D3BG, [('acid rain, mini boss*', nu('rain')), ('the skeleton king, boss*', nu('king'))], [('the grin*', nu('grin')), ('the mourner*', nu('mourner'))]),
- ('4', 'Taste', D4BG, [('the umbrella', mine('taste-beasts', 'brolly', ('rest', 'rise'))), ('the crane, a maybe', mine('taste-beasts', 'crane', ('rest', 'rise')))], [('the cat*', nu('cat')), ('the rabbit hole*', nu('rabbit'))]),
+ ('3', 'Smell', D3BG, [('acid rain, mini boss', mine('smell', 'rain')), ('the skeleton king, boss', nu('king'))], [('the grin', mine('smell', 'grin')), ('the small grin', nu('grin')), ('the mourner', mine('smell', 'mourner'))]),
+ ('4', 'Taste', D4BG, [('the umbrella', mine('taste-beasts', 'brolly', ('rest', 'rise'))), ('the crane, a maybe', mine('taste-beasts', 'crane', ('rest', 'rise')))], [('the cat', nu('cat')), ('the rabbit hole, mini boss', nu('rabbit'))]),
  ('5', 'Touch', D5BG, None, None), ('6', 'Thinking', D6BG, None, None),
- ('7', 'Ego', D7BG, [('the mirror, mini boss', mine('ego', 'mirror', ('tell',))), ('the judge, boss*', nu('judge')), ('the knight', mine('mix', 'knight', ('rest', 'rise')))], [('the archer*', nu('archer')), ('the champion*', nu('champion')), ('the leaner', mine('ego', 'leaner', ('idle0', 'tell')))]),
+ ('7', 'Ego', D7BG, [('the mirror, mini boss', mine('ego', 'mirror', ('tell',))), ('the judge, boss', mine('ego', 'judge')), ('the knight', mine('mix', 'knight', ('rest', 'rise')))], [('the archer', mine('ego', 'archer')), ('the champion*', nu('champion-iso')), ('the leaner', mine('ego', 'leaner', ('idle0', 'tell')))]),
  ('8', 'Memory', D8BG, [('the dreamer, mini boss', mine('memory', 'dreamer', ('idle0',))), ('the way home, boss', mine('memory', 'wayhome'))], [('sitting sun', mine('memory', 'sunsit')), ('little door', mine('memory', 'step')), ('heat: old friends, remembered wrong', [mine('memory', n, ('idle0',))[0] for n in ('h1-moss', 'h2-flame', 'h3-mourner', 'h4-cat')])]),
  ('9', 'Awareness', (18, 18, 34, 255), None, None)]
 # extra rows under the first two: (label, items, height). 'new' = drawn from Ashah's pins, not judged yet
 P2 = ('rest', 'rise'); two = lambda d, *q: [(n, mine(d, f, P2)) for n, f in q]
 look = lambda *q: [(n, [Image.open(f'{H}/../one-look-r1/{f}.png').convert('RGBA')]) for n, f in q]      # the new style: one pose so far
-NEW = {'Hearing': [('', look(('the wheel', 'hearing-wheel')) + [('the harp*', nu('harp'))], 420)],
- 'Smell': [('', two('spirits', ('the wick', 'wick')) + [('the drape*', nu('drape'))] + look(('the doctor, mini boss', 'smell-doctor')), 620), ('', [('the sitter*', nu('sitter'))], 600)],
+NEW = {'Hearing': [('', look(('the wheel', 'hearing-wheel')), 420)],
+ 'Smell': [('', two('spirits', ('the wick', 'wick')) + [('the drape*', nu('drape-mid'))] + look(('the doctor, mini boss', 'smell-doctor')), 620), ('', [('the sitter', nu('sitter'))], 600)],
  'Taste': [('', two('taste-beasts', ('the wish', 'wish'), ('the kite', 'kite')), 650), ('', two('folk', ('the diver', 'diver')), 560)]}
-RHS = [RH + 1220, RH + 1210, RH]      # how tall each line of the 3x3 is
+RHS = [RH + 1220, RH + 1210, RH + 190]      # how tall each line of the 3x3 is
 def trim(i): return i.crop(i.getbbox())
 ZOOM = {'Sight': 14, 'Taste': 2}                             # Sight is small, so it's brought closer; Taste is big, so it's stood back
 def region(no, name, bg, back, front, TALL):
@@ -44,7 +44,7 @@ def region(no, name, bg, back, front, TALL):
             for f in fr:
                 u = up(f, Z); (base - u.height < 60) and print('TOO TALL', name, n, base - u.height); t.alpha_composite(u, (int(q), int(base - u.height))); q += u.width + 22
             d.text((x + ww / 2, base + 10), n.rstrip('*'), font=FN(29), fill=(255, 214, 120) if n[-1] == '*' else (226, 220, 238), anchor='ma'); x += ww + g
-    row(back, 640 if name == 'Taste' else 756); row(front, RH - 66 if back else 780); y = RH
+    row(back, 640 if name == 'Taste' else 756); row(front, (TALL if name in ('Ego', 'Memory') else RH) - 66 if back else 780); y = RH
     for lab, items, h in NEW.get(name, []):
         if lab: d.line((30, y, RW - 30, y), fill=(255, 214, 120, 255), width=2); d.text((30, y + 10), lab, font=FN(34, 'JetBrainsMono-Bold'), fill=(255, 214, 120))
         row(items, y + h - 66); y += h

@@ -1000,3 +1000,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ### 26 Dec 2026, evening AEDT · monsters, twelve redrawn in the one style (drawing only)
 - Ashah pinned the big sheet and said go. Twelve redrawn, five taken off (drummer, choir, juggler, reek, cake). New sheet: `games/scape/art/enemies/sheet-r1/monster-sheet-3x3-v0.14.png`. Not judged yet. Nothing in the game changed.
 - Ashah is also talking through a more mature tone for Scape (PG13+ to M, less whimsy, more subtext) and the boy starting at 15. Still being talked through; no game change asked for.
+
+### 26 Dec 2026, 7:30pm AEDT · Scape · new direction + monster picks (nothing in the game changed)
+- Ashah locked a significant rework of the direction: ages 15, 17, 20; M rating, honest storytelling; the ego is what's to blame for the rot; side quests are how you grow; two or three ways between big thresholds. The deck thread is updating the project deck.
+- Monsters: sheet v0.15 follows Ashah's pins (older judge, archer, mourner, acid rain and grin back). Champion redrawn isometric and drape redrawn halfway, not judged yet.
+- Lesson: for an isometric pixel monster, build it from solid blocks in one shared view first, then paint the details on. The plates line up straight away.
