@@ -5,6 +5,9 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 26 Dec 2026 · Monsters: the look is found (drawing only)
+Ashah, 10:07pm: "we got hte unlock". Same camera as the game, 1 to 3.5 Rangers tall, many small and few large. Recipe: top of games/scape/art/enemies/SOURCE.md. Shared lesson in studio/TRANSFER.md. Nothing in the game changed.
+
 ## 26 Dec 2026 · Monster style test v0.3 (drawing only)
 Fifteen loved monsters (three each from Hearing, Smell, Taste, Ego, Memory) redrawn in 3/4, each in the technique of one of Ashah's five style pictures. Waiting for Ashah to say which way works. games/scape/art/enemies/style-r1/README.md. Nothing in the game changed.
 

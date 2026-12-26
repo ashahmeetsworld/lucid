@@ -1,5 +1,14 @@
 > SIZE RULE (Ashah, 26 Dec 2026, 7:47pm), overrides every height below: 1 to 3.5 Rangers (Ranger = 30 squares), most of them about party size. Run every monster through one-look-r1/fit.py.
 
+## THE RECIPE (Ashah, 26 Dec 2026, 10:07pm: "we got hte unlock we were talking about"). Newest, so it beats anything below that disagrees.
+"it was probably mostly the isometric view that wasnt working for me until now...plus the references and us working all that out relaly did help"
+1. **Camera first.** Every monster is built looking 35 degrees down, the same as the room it stands in (one-look-r1/iso.py). Never front on.
+2. **Size second.** Ranger = 30 squares. 1 to 3.5 Rangers, attacks included, most about party size (one-look-r1/fit.py stops the rest). Many small, very few large.
+3. **Then the hand**, learned from Ashah's references: clear solid shape, two flat tones, deep black folds, one bright accent. The references teach the drawing, never the subject.
+4. **It can turn**: front, left, right, back. Turned a little (12 to 30 degrees) reads best; 40 looked odd.
+5. **Keep what Ashah kept.** Faces and skulls Ashah approved are copied square for square.
+6. **Never judge it on a blank page.** Always in the real room, with the boy and the Ranger, as a group.
+
 # SCAPE MONSTERS: THE SOURCE (v2.9, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 

@@ -36,3 +36,5 @@ Ashah: the monsters are front-on and the rest of the game isn't; everything shou
 **9:41pm, Ashah:** "ok you are officially cooking" on the horde and sizes. Same recipe then used for the archer (`archer_iso.py`, 1.3 Rangers), heat's mourner and cat (`heat_iso.py`, 1.3 and 2.0) and the sitter (`sitter_iso.py`, 3.0, attack 3.2). `leftovers-v0.1.png`, not judged. Left: Hearing's wheel and hanging one, turns for the older drawings.
 
 **10:03pm, Ashah:** "okay this is kinda dope af" on the leftovers. Then Hearing: `hearing_iso.py` (wheel 2.1, bell 2.4, hanging one 3.2 with its floor shadow; the skulls and white faces are the kept pixels) and `hearing-v0.1.png`, not judged. Left: turns for grunt, hollow, masks, doctor, heat moss and flame.
+
+**10:07pm, Ashah:** "yeh tehse are all looking good"; the angle was the unlock (recipe at the top of ../SOURCE.md). Then `turns.py` and `turns_board.py` -> `turns-v0.1.png`: grunt, hollow, masks, doctor, heat moss and flame, front/left/right/back at rest. Not judged. Attack poses not turned yet.

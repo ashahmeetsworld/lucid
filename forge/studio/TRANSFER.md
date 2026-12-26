@@ -212,3 +212,9 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **The slots nobody looks at are where defaults hide.** The air and the launcher had fallen back to the generic set, so nobody had ever designed them. List every input slot and mark which ones each character actually owns.
 - **Shape the new moves from the character's rhythm, not new art or effects.** Changing only timing, travel, push direction and hit count was enough to separate them, and it can't break the look.
 - **Re-run balance after making things distinct, and undo the one change that moves someone too far.** One character jumped 19 points from two moves; putting those two back kept everyone else's new identity and brought him within 7.
+
+## 26 Dec 2026 · Scape · When a look won't land, check the camera and the size before the style
+- **Many rounds of new styles and new designs kept missing; the angle was the problem.** Monsters were drawn front on in a world seen from above. Measuring the room's own viewing angle and rebuilding the same designs in it won Ashah over in one evening ("it was probably mostly the isometric view that wasnt working for me until now").
+- **Order: camera, size, drawing hand, then design.** Get the first two wrong and every design looks wrong.
+- **Turn a rule he has repeated into a check that stops the picture.** The size limit was broken twice from memory and not since it became code.
+- **Show new characters in the real scene beside the hero, in a group.** Alone on a flat page, they hide exactly the faults that matter.
