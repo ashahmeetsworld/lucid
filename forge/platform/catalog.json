@@ -949,6 +949,13 @@
           "size": 46159953,
           "sha256": "32b42f6049bfd986e99626fb7a74dedff33bff09ee00f351dc6ec1ab13c7ccb0",
           "notes": "Act 1: a New Game played in one sitting no longer freezes on the west road in ep 4"
+        },
+        {
+          "version": "0.99.52",
+          "path": "forge/platform/builds/scape/0.99.52/index.html",
+          "size": 46383845,
+          "sha256": "7f57ff695727e40b1d0b60cff286e32cd8272e1bf5ffd7a0334deee465a5dcc5",
+          "notes": "New game: pick your boy, five boys and four hair colours"
         }
       ],
       "release": "upcoming",
