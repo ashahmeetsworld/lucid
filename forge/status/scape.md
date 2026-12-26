@@ -5,6 +5,9 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 26 Dec 2026 · Monster style test v0.3 (drawing only)
+Fifteen loved monsters (three each from Hearing, Smell, Taste, Ego, Memory) redrawn in 3/4, each in the technique of one of Ashah's five style pictures. Waiting for Ashah to say which way works. games/scape/art/enemies/style-r1/README.md. Nothing in the game changed.
+
 ## 26 Dec 2026 · Hearing redrawn, light and dark (draft v0.3, drawing only)
 Eight monsters in Ashah's five style picks: fire skulls that stay dark until they ring, shadows you only see when something lights up. Not judged yet. Files, scores and fixes: games/scape/art/enemies/hearing-r5/README.md. Nothing in the game changed.
 
