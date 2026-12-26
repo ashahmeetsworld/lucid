@@ -14,6 +14,7 @@ More beings for the monster sheet we already have, drawn as if a better pixel ar
 4. **What makes it not physical?** (LOCK 12 Dec: "none of them feel truly physical".) Its own non-material nature, visible while it stands still.
 5. **What does it do to you?** One behaviour learned by fighting it, and it comes from 2 to 4.
 6. **Size, and the detail that size allows.** Normal = the boy (27 tall) to 1.4x: one clear shape, 3 or 4 colours, a couple of black folds. Mini boss about 2x. Boss 3 to 4x, never busier than the blue figure reference (106 tall).
+   - Sizes confirmed on the one to one picture (Ashah, 26 Dec, 4:44pm, typed one key off, read as "the proportions look perfect to what i imagined"): shadow 62, pyramid 67, blue figure 106, beside the boy 27 and Ranger 30. EXCEPT the book: "smaller then the shadow but bigger thean the ranger and boy" = between 30 and 62, about 45 (our number). At that size its detail is redrawn simpler, never shrunk.
 7. **Same game?** Beside the Ranger and party in the real room: same square size, dark outline of its own colour, plain readable face, facing us.
 8. **The hand, not the subject.** Every style note must still be true if the artist had drawn a teapot. No single reference may be recognisable.
 9. **What's already there?** Name the nearest one on the sheet and how this differs. New beings only.
