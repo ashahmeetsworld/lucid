@@ -968,3 +968,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - 3:54pm AEDT, Ashah: the new STRIPED jumper is the pick at 20, cut-off jumpers are out. Dusk purple is the best colour. By act with the party: dusk-by-act-v0.1.png. Drawing only.
 - 3:54pm AEDT, Ashah: storm "is good too". Last five side by side, striped at 20 only: last-five-v0.1.png. Drawing only.
 - 4:02pm AEDT, Ashah: leans hard to deep teal for the boy; idea: the trickster takes the halfway purple. Drawn: swap-colours-v0.1.png. Drawing only, not picked.
+- 4:06pm AEDT, Ashah: "C for sure" = deep teal jumper for the boy, darker purple coat for the trickster. Asked for a one or two pixel rust accent: rust-accent-v0.1.png (collar, button, laces, socks). Drawing only.
