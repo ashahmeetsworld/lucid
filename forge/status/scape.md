@@ -936,3 +936,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Ashah: "I don't really like the sleeve thing anymore". The odd sleeve is gone from boys 2, 3, 6, 8 in every move, and the one yellow sleeve on 5's tied jumper. TESTED: new game, old save, slots, walking and fighting, Dungeon Mode.
 - Ashah, 1:07pm: "do the OG we've had for the most time but in the styles and silhouettes etc of those 3". DRAFT, not judged: art/boy-looks-r9/og-in-three-styles-v0.4.png (blanket, big hair, pack, at 10, 15, 20). NOT in the game.
 - Ashah, 1:44pm AEDT: "our original one has no blanket ... ours just has smaller messy hair ... no back pack!" Redrawn with nothing added: art/boy-looks-r9/og-nothing-added-v0.4.png. DRAFT, not judged. NOT in the game.
+
+## 26 Dec 2026, afternoon · the boy's look (drawing only, game unchanged)
+- Same boy drawn three ways (same hair, clothes, bag; only the drawing style changes): games/scape/art/boy-looks-r9/same-boy-three-styles-v0.5.png. Ashah likes no. 2, the big hair way.
+- Nine new boys in that drawing style, each with his own hair, face, build and clothes at 10, 15, 20: games/scape/art/boy-looks-r10/nine-boys-v1.0.png. Not judged yet.
+- Lesson: "style" means how he's drawn (shape, light, line), not what he wears or how big his hair is. Keep the guy identical when asked for the same guy in other styles.
