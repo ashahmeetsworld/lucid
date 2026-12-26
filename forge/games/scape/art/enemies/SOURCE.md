@@ -1,5 +1,42 @@
-# SCAPE MONSTERS: THE SOURCE (v2.8, 26 Dec 2026)
+# SCAPE MONSTERS: THE SOURCE (v2.9, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
+
+## READ FIRST: THE MONSTER GATES (v1.0, 26 Dec 2026)
+Ashah, 26 Dec, 4:44pm AEDT: the start gate is "what do i acutally need to cosnider to do this right? what do they really want?" and "you justt keep rushing". Fill in the start gate IN WRITING, from Ashah's own notes, before a single square is drawn. A blank line means not ready. "HIS LOCK" lines are Ashah's; the wording of the gate is ours.
+
+### What Ashah really wants
+More beings for the monster sheet we already have, drawn as if a better pixel artist joined the team. The world, the dungeons and the size of the party stay ours. Only the hand is new.
+
+### Start gate
+1. **Read:** this file, then project memory scape-notes-doc, scape-three-places-feel, scape-act3-monsters, scape-monster-artist. Open the current sheet, the real room picture and the Ranger. Quote the lines used.
+2. **Which spirit?** One plain line. Not an animal, a person in an outfit or a statue (recolour test, below).
+3. **Why this dungeon?** What was it before this place went wrong? Move it to another dungeon: if it still works, it fails.
+4. **What makes it not physical?** (LOCK 12 Dec: "none of them feel truly physical".) Its own non-material nature, visible while it stands still.
+5. **What does it do to you?** One behaviour learned by fighting it, and it comes from 2 to 4.
+6. **Size, and the detail that size allows.** Normal = the boy (27 tall) to 1.4x: one clear shape, 3 or 4 colours, a couple of black folds. Mini boss about 2x. Boss 3 to 4x, never busier than the blue figure reference (106 tall).
+7. **Same game?** Beside the Ranger and party in the real room: same square size, dark outline of its own colour, plain readable face, facing us.
+8. **The hand, not the subject.** Every style note must still be true if the artist had drawn a teapot. No single reference may be recognisable.
+9. **What's already there?** Name the nearest one on the sheet and how this differs. New beings only.
+
+### End gate (someone other than the maker; one no = Ashah doesn't see it)
+1. Judged in the real room, at game size, beside the Ranger and the boy.
+2. Solid black: is the shape clear, and different from everything on the sheet?
+3. Shown with no name or words: does the checker call it a spirit, and pick the right dungeon?
+4. Does it look like the same game as the Ranger?
+5. Does it look like the same artist as its neighbours, without pointing at one reference?
+6. Can any square or colour go without losing it? Then take it out.
+7. Never demonic: no horns, claws, fangs, red glare or malice.
+8. Does the drawing still match all nine start answers?
+One being passes before a second is started.
+
+### Filled in: the greeter (Smell). DRAFT, in words only, not approved, not drawn
+- Spirit: the shrine's welcome. It bowed to everyone who came in and breathed clean air over them.
+- Why Smell: the shrine was the fire masters' most beautiful place (lock). Its fire went toxic, so the welcome did too. It doesn't know it's hurting you.
+- Not physical: it is only breath holding the shape of someone bowing. No feet, no hands, nobody in the robe; the floor shows through the bottom of it.
+- What it does: it bows, and the toxic breath rolls along the floor at you. The bow empties it, so it's thin and weak just after. In thick fumes it can't be hurt until the witch pushes it out (lock).
+- Beaten: it goes clean blue and bows once more (lock: beating them clears the mutation).
+- Size: normal, 30 to 34 tall. Three dull greens, black in the folds, one bright green for the breath only.
+- Nearest on the sheet: the mourner (tall, still, hides ribs). This one is low and bent, and all of it is breath.
 
 ## Pictures (look, don't describe)
 - Master sheet (all three acts so far, dungeon 9 not drawn): master/monster-master-v0.9.png (code master/draw_master.py)
