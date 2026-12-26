@@ -931,3 +931,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - TESTED with real keys on the shipped file: New Game with and without saves, Back leaves the save alone, reload + Continue, slot switching, all 67 story jumps open with no errors, mine, shrine, Dungeon Mode, city. Separate reviewer: drawings 8, animation 6.5, screen 8, code 8.5 BEFORE its three fixes (sleeve side, a missing shoe, sitting trousers), not scored again. NOT checked: signed in on the live site, by a person.
 - OPEN: only age 10 exists; ages 15 and 20 come later. Party colours and skin tones are NOT in the game.
 - Source: games/scape/demo/pick-your-boy/ (weld.py puts it on a build; kboy.js, boys.json). Any build made from an older copy loses it: weld on the newest.
+
+## 26 Dec 2026, 1:30pm AEDT · Scape · both sleeves match on every boy (LIVE v0.99.53) + the first boy in the first three styles (drawing only)
+- Ashah: "I don't really like the sleeve thing anymore". The odd sleeve is gone from boys 2, 3, 6, 8 in every move, and the one yellow sleeve on 5's tied jumper. TESTED: new game, old save, slots, walking and fighting, Dungeon Mode.
+- Ashah, 1:07pm: "do the OG we've had for the most time but in the styles and silhouettes etc of those 3". DRAFT, not judged: art/boy-looks-r9/og-in-three-styles-v0.4.png (blanket, big hair, pack, at 10, 15, 20). NOT in the game.

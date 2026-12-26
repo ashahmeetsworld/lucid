@@ -11,11 +11,11 @@ SKT=N.SKT
 Rr=lambda r:{'o':r[0],'1':r[1],'2':r[2],'3':r[3],'4':r[4]}
 BR=N.ramp('7a4c30')
 CFG={ # torso, right sleeve (odd), left sleeve, collar, trousers, shoes, hair cut, tied-on jumper
- 2:dict(top=N.YL,R=N.OG,L=N.YL,neck=None,pants=N.NV2,shoe=N.RD,cut='choppy',look=1),
- 3:dict(top=N.OG,R=N.MI,L=N.OG,neck=N.CM,pants=N.JN,shoe=N.RD,cut='windy',look=1),
- 5:dict(top=N.BL,R=N.BL,L=N.BL,neck=N.BK,pants=N.TN,shoe=N.RD,cut='choppy',look=1,tied=N.HW,odd=N.YL,trim=N.BK),
- 6:dict(top=N.MI,R=N.HW,L=N.MI,neck=N.CM,pants=N.JN,shoe=N.RD,cut='windy',look=1),
- 8:dict(top=N.RU,R=N.PM,L=N.RU,neck=N.BL,pants=N.JN,shoe=BR,cut='tuft',look=1),
+ 2:dict(top=N.YL,R=N.YL,L=N.YL,neck=None,pants=N.NV2,shoe=N.RD,cut='choppy',look=1),
+ 3:dict(top=N.OG,R=N.OG,L=N.OG,neck=N.CM,pants=N.JN,shoe=N.RD,cut='windy',look=1),
+ 5:dict(top=N.BL,R=N.BL,L=N.BL,neck=N.BK,pants=N.TN,shoe=N.RD,cut='choppy',look=1,tied=N.HW,odd=N.HW,trim=N.BK),
+ 6:dict(top=N.MI,R=N.MI,L=N.MI,neck=N.CM,pants=N.JN,shoe=N.RD,cut='windy',look=1),
+ 8:dict(top=N.RU,R=N.RU,L=N.RU,neck=N.BL,pants=N.JN,shoe=BR,cut='tuft',look=1),
 }
 class G(_S):          # a bigger page, drawn round the same middle
     def p(s,x,y,c):
