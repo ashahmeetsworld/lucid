@@ -970,3 +970,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - 4:02pm AEDT, Ashah: leans hard to deep teal for the boy; idea: the trickster takes the halfway purple. Drawn: swap-colours-v0.1.png. Drawing only, not picked.
 - 4:06pm AEDT, Ashah: "C for sure" = deep teal jumper for the boy, darker purple coat for the trickster. Asked for a one or two pixel rust accent: rust-accent-v0.1.png (collar, button, laces, socks). Drawing only.
 - 4:08pm AEDT, Ashah: combine the rust socks with the rust collar: collar-and-socks-v0.1.png. Drawing only.
+- 4:09pm AEDT, Ashah: rust undershirt at the neck at 15 and 20 only, not 10; try orange shoe tips. Drawn: shoe-tips-v0.1.png (A tips, B tips + socks, C socks). Drawing only.
