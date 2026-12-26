@@ -970,6 +970,13 @@
           "size": 46212822,
           "sha256": "207a4856978e898605aceef781001e680d67610a102b4d0f581893ac8a3e23be",
           "notes": "Act 1 demo v0.99.54: the boy, one look, no picker on New game"
+        },
+        {
+          "version": "0.99.55",
+          "path": "forge/platform/builds/scape/0.99.55/index.html",
+          "size": 46210653,
+          "sha256": "5ddca29745770db425dde29c57766580223c97405834c26b7a869693c1924812",
+          "notes": "The boy: red-orange jacket and satchel, navy pants, white shoes, purple socks. Clean face when he walks diagonally."
         }
       ],
       "release": "upcoming",
