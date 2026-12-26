@@ -949,3 +949,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 26 Dec 2026, 3:20pm AEDT · Scape · the boy's jumper grows up with him (drawing only, game unchanged)
 - Ashah: likes the jumper tied at 10 and worn at 15; at 20 wants "a third thing" beside the full circle; clothes colours only from every-boy-picked-v1.1, mixed and matched.
 - DRAFT, not judged: games/scape/art/boy-looks-r11/one-jumper-v0.3.png. Six colour mixes, each at 10, 15, 20 (sleeves cut off) and 20 (waist again). Reviewer saw v0.1 only (finish 5-6, potential 6-9); knot, hands, hair and the cut-off version were redrawn after.
+- 3:20pm AEDT, Ashah shortlisted B, C, D and E. Those four beside the friends he has at each age: games/scape/art/boy-looks-r11/four-with-the-party-v0.1.png (drawing only).
