@@ -941,3 +941,6 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Same boy drawn three ways (same hair, clothes, bag; only the drawing style changes): games/scape/art/boy-looks-r9/same-boy-three-styles-v0.5.png. Ashah likes no. 2, the big hair way.
 - Nine new boys in that drawing style, each with his own hair, face, build and clothes at 10, 15, 20: games/scape/art/boy-looks-r10/nine-boys-v1.0.png. Not judged yet.
 - Lesson: "style" means how he's drawn (shape, light, line), not what he wears or how big his hair is. Keep the guy identical when asked for the same guy in other styles.
+
+## 26 Dec 2026, 2:06pm AEDT · Scape · Ashah's picks from the twenty-five (drawing only, nothing in the game changed)
+- 2:06pm AEDT, Ashah's picks from the 25: the sitter (Smell), the drummer (Hearing), the cake (Taste), the knight (Ego). The other 21 are off, drawings saved. Full sheet v0.12: `games/scape/art/enemies/sheet-r1/monster-sheet-3x3-v0.12.png`.

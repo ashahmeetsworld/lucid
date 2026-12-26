@@ -14,15 +14,15 @@ R = [('1', 'Sight', D1BG, [], [('pip', old(D1, 'pip')), ('moss', old(D1, 'moss')
  ('3', 'Smell', D3BG, [('acid rain, mini boss', mine('smell', 'rain', ('tell',))), ('the skeleton king, boss', mine('smell', 'king'))], [('the grin', mine('smell', 'grin')), ('the mourner', mine('smell', 'mourner')), ('the reek', mine('smell', 'reek'))]),
  ('4', 'Taste', D4BG, [('the umbrella', mine('taste-beasts', 'brolly', ('rest', 'rise'))), ('the crane, a maybe', mine('taste-beasts', 'crane', ('rest', 'rise')))], [('the cat', mine('taste-shadow', 'cat', ('rest', 'rise'))), ('the rabbit hole', mine('taste-beasts', 'rabbit', ('rest', 'rise')))]),
  ('5', 'Touch', D5BG, None, None), ('6', 'Thinking', D6BG, None, None),
- ('7', 'Ego', D7BG, [('the mirror, mini boss', mine('ego', 'mirror', ('tell',))), ('the judge, boss', mine('ego', 'judge'))], [('the archer', mine('ego', 'archer')), ('the champion', mine('ego', 'champion')), ('the leaner', mine('ego', 'leaner', ('idle0', 'tell')))]),
+ ('7', 'Ego', D7BG, [('the mirror, mini boss', mine('ego', 'mirror', ('tell',))), ('the judge, boss', mine('ego', 'judge')), ('the knight', mine('mix', 'knight', ('rest', 'rise')))], [('the archer', mine('ego', 'archer')), ('the champion', mine('ego', 'champion')), ('the leaner', mine('ego', 'leaner', ('idle0', 'tell')))]),
  ('8', 'Memory', D8BG, [('the dreamer, mini boss', mine('memory', 'dreamer', ('idle0',))), ('the way home, boss', mine('memory', 'wayhome'))], [('sitting sun', mine('memory', 'sunsit')), ('little door', mine('memory', 'step')), ('heat: old friends, remembered wrong', [mine('memory', n, ('idle0',))[0] for n in ('h1-moss', 'h2-flame', 'h3-mourner', 'h4-cat')])]),
  ('9', 'Awareness', (18, 18, 34, 255), None, None)]
 # extra rows under the first two: (label, items, height). 'new' = drawn from Ashah's pins, not judged yet
 P2 = ('rest', 'rise'); two = lambda d, *q: [(n, mine(d, f, P2)) for n, f in q]
-NEW = {'Hearing': [('', two('families', ('the wheel', 'wheel'), ('the juggler', 'juggler')), 620)],
- 'Smell': [('', two('spirits', ('the wick', 'wick'), ('the drape', 'drape')) + two('folk', ('the doctor', 'doctor')), 620)],
- 'Taste': [('', two('taste-beasts', ('the wish', 'wish'), ('the kite', 'kite')), 650), ('new: redrawn', two('folk', ('the diver', 'diver')), 560)]}
-RHS = [RH + 620, RH + 1210, RH]      # how tall each line of the 3x3 is
+NEW = {'Hearing': [('', two('families', ('the wheel', 'wheel'), ('the juggler', 'juggler')) + two('mix', ('the drummer', 'drummer')), 620)],
+ 'Smell': [('', two('spirits', ('the wick', 'wick'), ('the drape', 'drape')) + two('folk', ('the doctor', 'doctor')), 620), ('', two('mix', ('the sitter', 'sitter')), 600)],
+ 'Taste': [('', two('taste-beasts', ('the wish', 'wish'), ('the kite', 'kite')) + two('mix', ('the cake', 'cake')), 650), ('new: redrawn', two('folk', ('the diver', 'diver')), 560)]}
+RHS = [RH + 1220, RH + 1210, RH]      # how tall each line of the 3x3 is
 def trim(i): return i.crop(i.getbbox())
 ZOOM = {'Sight': 14, 'Taste': 2}                             # Sight is small, so it's brought closer; Taste is big, so it's stood back
 def region(no, name, bg, back, front, TALL):
