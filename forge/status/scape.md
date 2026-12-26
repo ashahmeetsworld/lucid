@@ -989,3 +989,8 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Ashah on the five: the saint "is easily the closest". Ashah also sent a long outside audit of them.
 - Took its best advice (finish one before five): `games/scape/art/enemies/angler-r1/` v0.3. Not judged yet.
 - Lesson: black shape first, then solid form in greys, then colour. Colour last made the biggest jump in quality so far.
+
+### 26 Dec 2026, monsters, the greeter (drawing only)
+- Ashah set the monster scale levels on the one to one picture: basic 62 tall, mini boss 67, mini boss or boss 106, boss 129 (boy 27, Ranger 30).
+- New start and end gates at the top of `games/scape/art/enemies/SOURCE.md`. First being through them: the greeter (Smell), `greeter-r1/` v0.4. Not judged yet. Nothing in the game changed.
+- Lesson: a filled-in start gate and a cold checker who isn't told the name caught three misreads before Ashah saw them.

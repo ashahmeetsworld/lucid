@@ -13,8 +13,7 @@ More beings for the monster sheet we already have, drawn as if a better pixel ar
 3. **Why this dungeon?** What was it before this place went wrong? Move it to another dungeon: if it still works, it fails.
 4. **What makes it not physical?** (LOCK 12 Dec: "none of them feel truly physical".) Its own non-material nature, visible while it stands still.
 5. **What does it do to you?** One behaviour learned by fighting it, and it comes from 2 to 4.
-6. **Size, and the detail that size allows.** Normal = the boy (27 tall) to 1.4x: one clear shape, 3 or 4 colours, a couple of black folds. Mini boss about 2x. Boss 3 to 4x, never busier than the blue figure reference (106 tall).
-   - Sizes confirmed on the one to one picture (Ashah, 26 Dec, 4:44pm, typed one key off, read as "the proportions look perfect to what i imagined"): shadow 62, pyramid 67, blue figure 106, beside the boy 27 and Ranger 30. EXCEPT the book: "smaller then the shadow but bigger thean the ranger and boy" = between 30 and 62, about 45 (our number). At that size its detail is redrawn simpler, never shrunk.
+6. **Size, and the detail that size allows** (Ashah, 26 Dec, 4:46pm, pinned on the one to one picture: "everything fits into these scale levels"; replaces "normal = the boy"). Boy 27, Ranger 30. Basic dungeon monster = the shadow, 62. Mini boss = the pyramid, 67. Mini boss or boss = the blue figure, 106. Boss = the book, 129. Detail goes up with size, never past the blue figure's simple lines.
 7. **Same game?** Beside the Ranger and party in the real room: same square size, dark outline of its own colour, plain readable face, facing us.
 8. **The hand, not the subject.** Every style note must still be true if the artist had drawn a teapot. No single reference may be recognisable.
 9. **What's already there?** Name the nearest one on the sheet and how this differs. New beings only.
@@ -30,13 +29,13 @@ More beings for the monster sheet we already have, drawn as if a better pixel ar
 8. Does the drawing still match all nine start answers?
 One being passes before a second is started.
 
-### Filled in: the greeter (Smell). DRAFT, in words only, not approved, not drawn
+### Filled in: the greeter (Smell). drawn in greeter-r1/ v0.4 at 65 tall, not judged yet
 - Spirit: the shrine's welcome. It bowed to everyone who came in and breathed clean air over them.
 - Why Smell: the shrine was the fire masters' most beautiful place (lock). Its fire went toxic, so the welcome did too. It doesn't know it's hurting you.
 - Not physical: it is only breath holding the shape of someone bowing. No feet, no hands, nobody in the robe; the floor shows through the bottom of it.
 - What it does: it bows, and the toxic breath rolls along the floor at you. The bow empties it, so it's thin and weak just after. In thick fumes it can't be hurt until the witch pushes it out (lock).
 - Beaten: it goes clean blue and bows once more (lock: beating them clears the mutation).
-- Size: normal, 30 to 34 tall. Three dull greens, black in the folds, one bright green for the breath only.
+- Size: basic monster, shadow size. Three dull greens, black in the folds, one bright green for the breath only.
 - Nearest on the sheet: the mourner (tall, still, hides ribs). This one is low and bent, and all of it is breath.
 
 ## Pictures (look, don't describe)
