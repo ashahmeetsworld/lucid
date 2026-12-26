@@ -22,7 +22,7 @@ R = [('1', 'Sight', D1BG, [], [('pip', old(D1, 'pip')), ('moss', old(D1, 'moss')
 P2 = ('rest', 'rise'); two = lambda d, *q: [(n, mine(d, f, P2)) for n, f in q]
 look = lambda *q: [(n, [Image.open(f'{H}/../one-look-r1/{f}.png').convert('RGBA')]) for n, f in q]      # the new style: one pose so far
 NEW = {'Hearing': [('', look(('the wheel', 'hearing-wheel')), 420)],
- 'Smell': [('', two('spirits', ('the wick', 'wick')) + [('the drape*', nu('drape-mid'))] + look(('the doctor, mini boss', 'smell-doctor')), 620), ('', [('the sitter', nu('sitter'))], 600)],
+ 'Smell': [('', two('spirits', ('the wick', 'wick'), ('the drape', 'drape')) + look(('the doctor, mini boss', 'smell-doctor')), 620), ('', [('the sitter', nu('sitter'))], 600)],
  'Taste': [('', two('taste-beasts', ('the wish', 'wish'), ('the kite', 'kite')), 650), ('', two('folk', ('the diver', 'diver')), 560)]}
 RHS = [RH + 1220, RH + 1210, RH + 190]      # how tall each line of the 3x3 is
 def trim(i): return i.crop(i.getbbox())
