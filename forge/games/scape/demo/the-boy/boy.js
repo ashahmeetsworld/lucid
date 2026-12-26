@@ -1,4 +1,4 @@
-// ===== boy.js · v0.99.54 · THE BOY (Ashah's pick, 26 Dec 2026: "ship him to the game as the only version") ======================
+// ===== boy.js · v0.99.55 · THE BOY at 15 (Ashah's lock, 26 Dec 2026: the first boy, jacket in the new red-orange) ======================
 // One boy, no choosing. He is a set of day sheets; the gold / dusk / night / indoor light is worked out here.
 // Every save, every story-beat jump and Dungeon Mode gets him. An old story.boy in a save is dropped.
 const BOY60 = /*BOY*/0;
@@ -19,7 +19,7 @@ function boySize60(w, p, m) { [HB.w, HB.h, HB.ox, HB.oy] = w; [PCF.w, PCF.h, PCF
 function boyApply() { if (BOYS60.on || !BOYS60.ready) return; BOYS60.on = true; const G = BOY60.geo, D = BOY60.boy, K = D.skin;
   for (const [T, k] of [[sheet, 'walk'], [PSHEET, 'punch'], [MSHEET, 'moves']]) for (const s of Object.keys(T)) T[s] = boySheet60(k, s);
   const kn = boySheet60('kneel', 'day'); Object.defineProperty(IMP8, 'kneelboy', {get: () => kn, set() {}, configurable: true});   // the old drawing may still be loading: it can't overwrite this
-  SLV50.boy = [K[0], K[2], K[3], K[1]]; Object.assign(SKIN50.boy, {d: K[1], m: K[3], l: K[4]});   // close-up of his arm: a tee, so it's bare
+  SLV50.boy = D.sleeve; Object.assign(SKIN50.boy, {d: K[1], m: K[3], l: K[4]});   // close-up of his arm: the red jacket
   BOYK60.on = {knee: [D.pants[2], D.pants[3], D.pants[1]], shoe: D.shoe[2]};
   boySize60(G.walk, G.punch, G.moves);
   const u = (k, s) => boySheet60(k, s).toDataURL(), geo = ([w, h, ox, oy]) => ({w, h, ox, oy});
