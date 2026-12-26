@@ -966,3 +966,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - 3:52pm AEDT, Ashah on violet: looks good but too feminine and chocolate-wrapper, explore. Five greyer purples sent: five-purples-v0.1.png. Drawing only.
 - 3:53pm AEDT, Ashah pinned three colours on the party chain to explore on the boy: the Breaker red, the witch navy, the trickster deep teal. Six versions sent: your-three-colours-v0.1.png. Drawing only.
 - 3:54pm AEDT, Ashah: the new STRIPED jumper is the pick at 20, cut-off jumpers are out. Dusk purple is the best colour. By act with the party: dusk-by-act-v0.1.png. Drawing only.
+- 3:54pm AEDT, Ashah: storm "is good too". Last five side by side, striped at 20 only: last-five-v0.1.png. Drawing only.
