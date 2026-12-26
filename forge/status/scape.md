@@ -962,3 +962,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - 3:45pm AEDT, Ashah: the scarf is OUT; the Ranger link is body and outline only, never clothes. Boy at 20 redrawn on the Ranger's build (same height, head, shoulders, legs), 10 and 15 scaled under him: same-build-v0.2.png. Drawing only.
 - 3:47pm AEDT, Ashah: the Ranger build got the resemblance but broke the match with 10 and 15, may drop the idea. Sent himself-again-v0.3.png: his own head and hair back, only height and shoulders near the Ranger. Drawing only.
 - 3:50pm AEDT, Ashah: rust good, blue also good, wants gaps in the party colours and the colour chain explored. Sent party-chain-v0.1.png (each friend shares one colour with the next) and six-more-colours-v0.1.png. Drawing only.
+- 3:51pm AEDT, Ashah: at 20 give him a NEW jumper that fits, cream, with a stripe in the old jumper's colour. Drawn in eight colours: new-jumper-at-20-v0.1.png. Drawing only.
