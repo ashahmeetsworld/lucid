@@ -954,3 +954,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - DRAFT, not judged: games/scape/art/boy-looks-r11/one-jumper-v0.3.png. Six colour mixes, each at 10, 15, 20 (sleeves cut off) and 20 (waist again). Reviewer saw v0.1 only (finish 5-6, potential 6-9); knot, hands, hair and the cut-off version were redrawn after.
 - 3:20pm AEDT, Ashah shortlisted B, C, D and E. Those four beside the friends he has at each age: games/scape/art/boy-looks-r11/four-with-the-party-v0.1.png (drawing only).
 - 3:26pm AEDT, Ashah on D with navy pants and white shoes: "i think we might have him!". Three rows, one per act, with the party: him-and-the-party-cut-off-v0.1.png and -waist-v0.1.png in the same folder. OPEN: which version of 20. Drawing only.
+- 3:29pm AEDT, Ashah: the cut-off jumper at 20 is the pick (row 3). Blue on blue may be his weak spot, so five jumper colours sent: five-jumpers-v0.1.png (mint, rust, orange, yellow, plum). Drawing only.
