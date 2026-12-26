@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw,ImageFont
 from face import ed,C
 from slim import D as S15,DR as S15R
 C.update({'A':'9c7c62','B':'643421'})
-H=os.path.dirname(os.path.abspath(__file__));IMG=H+'/../../../../decks/scape/img/boy-%d.png'
+H=os.path.dirname(os.path.abspath(__file__));IMG=H+'/src-pictures/teal-boy-%d.png'
 hx=lambda s:tuple(int(s[k:k+2],16) for k in(0,2,4))
 def raw(a):i=Image.open(IMG%a).convert('RGBA');return i.resize((i.width//12,i.height//12),0)
 S17,S20=raw(17),raw(20)      # the locked drawings; seventeen.py softens 17's fringe and mouth, 20 stays as is
