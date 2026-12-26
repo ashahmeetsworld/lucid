@@ -657,3 +657,12 @@ For the A·M·W OS / Zeitgeist Hub:
 - Waiting on him, not live: attack drawings v1.0 to v1.3, sound v6.0 or v6.1, soundtrack v1.0, trailers v0.6, three remade air slots (draft 0.2.74, one short on the effects-lock check).
 - Numbers and limits: games/fatal-frenzy/qa/overnight-26dec/report.md. Nobody has listened to any of the audio by ear yet.
 - For the A·M·W OS: Fatal Frenzy is on track for 1 Feb at 8/10 by his mark; check-in 15 Jan.
+
+---
+
+## 26 Dec 2026 · eight essentials test v1.0
+- Why: his ask, relayed by the Scape project's Claude: define his eight character essentials for this game, then mark every fighter against them.
+- Done: a rule for each of the eight, 64 marks, one page. games/fatal-frenzy/design/eight-essentials-v1.0/. Evaluation only, nothing redrawn, nothing in the toy.
+- Found: bodies are near black with an edge of colour, so they merge in a crowd. Only Warden has a solid patch of his own colour. Warden and Anchor are strongest, Bouncer and Echo (without the double) weakest.
+- Checked: one blind read, one separate marker who agreed on the top two and the last. The rules and marks are DRAFT until he answers.
+- For the A·M·W OS / Zeitgeist Hub: nothing.

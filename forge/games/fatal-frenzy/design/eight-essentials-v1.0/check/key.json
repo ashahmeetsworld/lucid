@@ -1,0 +1,22 @@
+{
+ "black": {
+  "A": "echo",
+  "B": "grap",
+  "C": "ward",
+  "D": "boun",
+  "E": "rush",
+  "F": "ass",
+  "G": "anch",
+  "H": "hex"
+ },
+ "small": {
+  "1": "ass",
+  "2": "rush",
+  "3": "anch",
+  "4": "hex",
+  "5": "ward",
+  "6": "boun",
+  "7": "grap",
+  "8": "echo"
+ }
+}

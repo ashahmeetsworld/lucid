@@ -1,0 +1,250 @@
+{
+ "fighters": {
+  "rush": {
+   "h": 53,
+   "w": 48,
+   "area": 901,
+   "fill": 0.35,
+   "lean": 32,
+   "mirror": 0.2,
+   "dark": 82,
+   "signature": 8,
+   "other": 10,
+   "ghost": 0,
+   "solid": 0
+  },
+  "grap": {
+   "h": 70,
+   "w": 53,
+   "area": 1639,
+   "fill": 0.44,
+   "lean": 19,
+   "mirror": 0.36,
+   "dark": 91,
+   "signature": 6,
+   "other": 3,
+   "ghost": 0,
+   "solid": 0
+  },
+  "ass": {
+   "h": 60,
+   "w": 50,
+   "area": 1100,
+   "fill": 0.37,
+   "lean": 20,
+   "mirror": 0.36,
+   "dark": 83,
+   "signature": 5,
+   "other": 13,
+   "ghost": 0,
+   "solid": 54
+  },
+  "anch": {
+   "h": 65,
+   "w": 62,
+   "area": 1583,
+   "fill": 0.39,
+   "lean": 36,
+   "mirror": 0.23,
+   "dark": 86,
+   "signature": 5,
+   "other": 9,
+   "ghost": 0,
+   "solid": 2
+  },
+  "boun": {
+   "h": 71,
+   "w": 40,
+   "area": 1422,
+   "fill": 0.5,
+   "lean": 9,
+   "mirror": 0.44,
+   "dark": 86,
+   "signature": 9,
+   "other": 5,
+   "ghost": 0,
+   "solid": 4
+  },
+  "ward": {
+   "h": 63,
+   "w": 55,
+   "area": 1543,
+   "fill": 0.45,
+   "lean": 33,
+   "mirror": 0.23,
+   "dark": 73,
+   "signature": 24,
+   "other": 3,
+   "ghost": 0,
+   "solid": 235
+  },
+  "hex": {
+   "h": 67,
+   "w": 43,
+   "area": 1478,
+   "fill": 0.51,
+   "lean": 3,
+   "mirror": 0.36,
+   "dark": 85,
+   "signature": 7,
+   "other": 8,
+   "ghost": 0,
+   "solid": 42
+  },
+  "echo": {
+   "h": 57,
+   "w": 41,
+   "area": 976,
+   "fill": 0.42,
+   "lean": -15,
+   "mirror": 0.3,
+   "dark": 80,
+   "signature": 6,
+   "other": 15,
+   "ghost": 504,
+   "solid": 0
+  }
+ },
+ "pairs": [
+  [
+   61,
+   "rush",
+   "ass"
+  ],
+  [
+   60,
+   "boun",
+   "hex"
+  ],
+  [
+   51,
+   "grap",
+   "ward"
+  ],
+  [
+   50,
+   "grap",
+   "boun"
+  ],
+  [
+   50,
+   "grap",
+   "anch"
+  ],
+  [
+   48,
+   "boun",
+   "echo"
+  ],
+  [
+   47,
+   "hex",
+   "echo"
+  ],
+  [
+   46,
+   "grap",
+   "ass"
+  ],
+  [
+   46,
+   "boun",
+   "ward"
+  ],
+  [
+   46,
+   "anch",
+   "boun"
+  ],
+  [
+   45,
+   "grap",
+   "hex"
+  ],
+  [
+   45,
+   "ass",
+   "anch"
+  ],
+  [
+   44,
+   "ass",
+   "boun"
+  ],
+  [
+   44,
+   "anch",
+   "ward"
+  ],
+  [
+   43,
+   "ward",
+   "hex"
+  ],
+  [
+   43,
+   "ass",
+   "ward"
+  ],
+  [
+   43,
+   "anch",
+   "hex"
+  ],
+  [
+   42,
+   "rush",
+   "ward"
+  ],
+  [
+   41,
+   "ass",
+   "hex"
+  ],
+  [
+   39,
+   "rush",
+   "grap"
+  ],
+  [
+   39,
+   "rush",
+   "anch"
+  ],
+  [
+   39,
+   "ass",
+   "echo"
+  ],
+  [
+   38,
+   "rush",
+   "boun"
+  ],
+  [
+   34,
+   "rush",
+   "hex"
+  ],
+  [
+   33,
+   "anch",
+   "echo"
+  ],
+  [
+   32,
+   "rush",
+   "echo"
+  ],
+  [
+   32,
+   "grap",
+   "echo"
+  ],
+  [
+   28,
+   "ward",
+   "echo"
+  ]
+ ]
+}
