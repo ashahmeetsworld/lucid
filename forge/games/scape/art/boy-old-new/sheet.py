@@ -17,7 +17,7 @@ def party(q):  # row C: the approved colours, one sprite pixel = 8
     return s.crop(s.getbbox())
 b=S.crop((1130,1330,1200,1346)); SH=S.getpixel((330,1349))
 def small(f,k): i=Image.open(f).convert('RGBA'); return i.resize((i.width//k,i.height//k),Image.NEAREST)
-old=small(H+'/old-boy.png',8); new=small(H+'/../../../../decks/scape/img/boy-15.png',12)
+old=small(H+'/old-boy.png',8); new=Image.open(H+'/../boy-looks-r11/teal-boy-15.png').convert('RGBA')
 P=[party(q) for q in range(6)]
 if __name__=='__main__':
     print(SH,[i.size for i in P],old.size,new.size)
