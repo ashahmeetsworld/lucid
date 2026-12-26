@@ -973,3 +973,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - 4:09pm AEDT, Ashah: rust undershirt at the neck at 15 and 20 only, not 10; try orange shoe tips. Drawn: shoe-tips-v0.1.png (A tips, B tips + socks, C socks). Drawing only.
 - 4:09pm AEDT, Ashah: 20 = rust neck + rust socks (picked); 10 = plain tee + orange shoe tips; 15 = rust neck + orange shoe tips. Drawn: him-three-ages-v0.1.png. Drawing only.
 - 4:10pm AEDT, Ashah: picked tips at 10 and 15 with socks at 20, then "lowkey really like C altogether" (rust socks at all ages), asked for both together: side-by-side-v0.1.png, also in three game places. Drawing only.
+- 4:15pm AEDT, monsters: Ashah asked for one artist's style across all monsters, never a trick per picture. Sent art/enemies/one-hand-r1/one-hand-v0.2.png: fifteen new monsters, three per dungeon (no Sight). Drawing only, not judged yet.
