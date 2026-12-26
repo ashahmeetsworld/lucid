@@ -19,8 +19,9 @@ R = [('1', 'Sight', D1BG, [], [('pip', old(D1, 'pip')), ('moss', old(D1, 'moss')
  ('9', 'Awareness', (18, 18, 34, 255), None, None)]
 # extra rows under the first two: (label, items, height). 'new' = drawn from Ashah's pins, not judged yet
 P2 = ('rest', 'rise'); two = lambda d, *q: [(n, mine(d, f, P2)) for n, f in q]
-NEW = {'Hearing': [('', two('families', ('the wheel', 'wheel'), ('the juggler', 'juggler')) + two('mix', ('the drummer', 'drummer')), 620)],
- 'Smell': [('', two('spirits', ('the wick', 'wick'), ('the drape', 'drape')) + two('folk', ('the doctor', 'doctor')), 620), ('', two('mix', ('the sitter', 'sitter')), 600)],
+look = lambda *q: [(n, [Image.open(f'{H}/../one-look-r1/{f}.png').convert('RGBA')]) for n, f in q]      # the new style: one pose so far
+NEW = {'Hearing': [('', look(('the wheel', 'hearing-wheel')) + two('families', ('the juggler', 'juggler')) + two('mix', ('the drummer', 'drummer')), 620)],
+ 'Smell': [('', two('spirits', ('the wick', 'wick'), ('the drape', 'drape')) + look(('the doctor, mini boss', 'smell-doctor')), 620), ('', two('mix', ('the sitter', 'sitter')), 600)],
  'Taste': [('', two('taste-beasts', ('the wish', 'wish'), ('the kite', 'kite')) + two('mix', ('the cake', 'cake')), 650), ('new: redrawn', two('folk', ('the diver', 'diver')), 560)]}
 RHS = [RH + 1220, RH + 1210, RH]      # how tall each line of the 3x3 is
 def trim(i): return i.crop(i.getbbox())

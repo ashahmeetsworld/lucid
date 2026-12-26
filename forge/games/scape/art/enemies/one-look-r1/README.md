@@ -6,3 +6,10 @@ Same approved designs and poses, new drawing hand. v0.1 = "These look great! Are
 - `python3 -B board.py OUT.png FONT.ttf` saves the three and stands them against the four height levels with the boy and the Ranger.
 - Separate checks (on v0.1; v0.2 was only checked by its maker): round 1 = wheel 5, doctor 7, knight 6, one artist 6. Round 2 = 6, 7, 6, one artist 7, nothing demonic, no single reference copied. After round 2 the knight got its starry black neck back and the wheel's under-fire went darker; not scored again.
 - Known weak: the wheel's fires share one white streak; the doctor is slimmer than the approved one; the knight's plinth is plain.
+
+## After 5:36pm (Ashah)
+- "The plague doctor looks best like potential 10/10 execution 7-8. The wheel is kinda dope too! The horse is there but I think I wanna see some more stuff." Then: Hearing and Smell first; add the wheel and doctor to the big sheet; three new ideas each.
+- HEIGHTS, now five, for everything: 21 small (new, the tallest first-dungeon ghost), 62 basic, 67 mini boss, 106 big mini boss (or boss), 129 boss.
+- Doctor sharpened (face, brim, far sleeve). Wheel + doctor are on the big sheet (sheet-r1 v0.13), one pose each; attack poses still to draw.
+- `new_six.py` + `ideas_board.py`: tick 21, harp 62, horn 106 (Hearing); cone 21, bellows 62, lily 106 (Smell). NEW, NOT JUDGED. A separate check liked the lily (8) and harp (7.5) most; tick, horn, harp, bellows and lily were reworked after it and not rechecked. The first horn looked like a known game's flower, so it's a side-on trumpet now: never put petals round a face.
+- PARKED, not sent, not to be shown until Ashah asks for that monster: `hearing.py` (skull-flame, grunt, bell), `smell.py` (grin, mourner, drape, wick), `ego_parked.py` (archer, leaner, judge). Ashah is pinning which ones on the big sheet to redo in this style (5:42pm).
