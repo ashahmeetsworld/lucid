@@ -1005,3 +1005,11 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Ashah locked a significant rework of the direction: ages 15, 17, 20; M rating, honest storytelling; the ego is what's to blame for the rot; side quests are how you grow; two or three ways between big thresholds. The deck thread is updating the project deck.
 - Monsters: sheet v0.15 follows Ashah's pins (older judge, archer, mourner, acid rain and grin back). Champion redrawn isometric and drape redrawn halfway, not judged yet.
 - Lesson: for an isometric pixel monster, build it from solid blocks in one shared view first, then paint the details on. The plates line up straight away.
+
+## 26 Dec 2026, evening AEDT · Scape · PROJECT DECK v3.0, the new direction is in (game unchanged)
+- Ashah, 7:14pm: "PLEASE CAPTURE ALL OF THIS...the project deck will need to be capturing everything so its up to date". Live: https://claude.ai/artifact/2zJWTGw5WxWGBCC5QVRqLB (48 to 61 pages). Page 4 lists what changed and where.
+- New pages, Product: side quests, more than one way through, same places twice the time, still being worked out. World: the heart of it, what makes it Scape, how it should feel, let the wonder shine, an honest story, ordinary life, he starts at fifteen, it reaches you first.
+- Older pages changed to match: the idea, one rule per dungeon, three acts, Act 1, the deeper the weirder, the rot, the one below, what it leaves behind. New pictures from the live build v0.99.54, with the new boy.
+- Solid box = Ashah's lock. Dashed box = draft, open or not built. Kindlewick is now "a town of fire" (Ashah, 25 Dec: "more about FIRE than light").
+- Checked: every page looked at, all contents links work, a separate read against Ashah's words.
+- For the A·M·W OS: Value and Strategy words are untouched; only the boy's picture changed. The Working dates page (59) still says "25 Dec, Christmas alpha", but Ashah's 25 Dec call is Act 1 out in May 2027. Yours to update.
