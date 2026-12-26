@@ -5,6 +5,9 @@ The A·M·W OS reads this and carries what matters into the Control Room, projec
 
 ---
 
+## 26 Dec 2026 · Hearing redrawn, light and dark (draft v0.3, drawing only)
+Eight monsters in Ashah's five style picks: fire skulls that stay dark until they ring, shadows you only see when something lights up. Not judged yet. Files, scores and fixes: games/scape/art/enemies/hearing-r5/README.md. Nothing in the game changed.
+
 ## 25 Dec 2026, 11:58pm AEDT · Scape · one 3x3 sheet of every monster, Smell redrawn (drawing only, nothing in the game changed)
 - Ashah commented on each monster; the ones without a comment came off. What's left is on one landscape sheet, nine dungeons, with Touch, Thinking and Awareness blank.
 - New drawings: all of Smell, three in Ego, the Memory boss and heat figures, Taste's cat and a vending machine in place of the shopfront. NOT APPROVED: Ashah hasn't seen them yet.
