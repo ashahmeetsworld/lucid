@@ -218,3 +218,11 @@ Ashah, 24 Dec 2026 10:42pm AEDT: "this is just another single store with multipl
 - **Order: camera, size, drawing hand, then design.** Get the first two wrong and every design looks wrong.
 - **Turn a rule he has repeated into a check that stops the picture.** The size limit was broken twice from memory and not since it became code.
 - **Show new characters in the real scene beside the hero, in a group.** Alone on a flat page, they hide exactly the faults that matter.
+
+## 26 Dec 2026 · Scape · Design a monster by asking for the feeling, never by pitching
+- **Ashah: "it actualyl went realy well when we went from essecne and asked the right questions."** After many rounds of pitched monsters were turned down, half an hour of questions gave one that is Ashah's own, with its fight and its rooms.
+- **The order:** the feeling (from a real memory) > what it wants > what it does to you > what it looks like. Look comes last.
+- **One question at a time, one dungeon at a time.** Say what the last answer means, find the strongest line in it, ask the next. No idea of ours in the question.
+- **Before the first question, say how this place differs from its neighbour in one plain truth** (a smell gets in without asking, a taste needs your yes).
+- **Turn each feeling into play as you go**, and flag clashes with locked story straight away.
+- **When a question gets "idk", the answer is usually already in the sentence.** Say it back before asking again.
