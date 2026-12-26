@@ -963,3 +963,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - 3:47pm AEDT, Ashah: the Ranger build got the resemblance but broke the match with 10 and 15, may drop the idea. Sent himself-again-v0.3.png: his own head and hair back, only height and shoulders near the Ranger. Drawing only.
 - 3:50pm AEDT, Ashah: rust good, blue also good, wants gaps in the party colours and the colour chain explored. Sent party-chain-v0.1.png (each friend shares one colour with the next) and six-more-colours-v0.1.png. Drawing only.
 - 3:51pm AEDT, Ashah: at 20 give him a NEW jumper that fits, cream, with a stripe in the old jumper's colour. Drawn in eight colours: new-jumper-at-20-v0.1.png. Drawing only.
+- 3:52pm AEDT, Ashah on violet: looks good but too feminine and chocolate-wrapper, explore. Five greyer purples sent: five-purples-v0.1.png. Drawing only.
