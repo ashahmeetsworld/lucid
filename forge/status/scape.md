@@ -985,3 +985,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Not in the game yet: him at 15 and 20 (they go in with their acts) and the trickster's purple coat (picked, "C for sure").
 - Code: games/scape/demo/the-boy/. Change him there: art/ten.py, then art/pack10.py, then weld.py.
 - Dev log: games/scape/devlog/character-sheets-v0.1/ (13 pages and the shared layout), added to Dev Logs in the Zeitgeist Hub. Nothing posted. 15 and 20 give away that he grows up: Ashah decides before any of it goes public.
+### 26 Dec 2026, 4:45pm AEDT · monsters, one angler finished properly (drawing only)
+- Ashah on the five: the saint "is easily the closest". Ashah also sent a long outside audit of them.
+- Took its best advice (finish one before five): `games/scape/art/enemies/angler-r1/` v0.3. Not judged yet.
+- Lesson: black shape first, then solid form in greys, then colour. Colour last made the biggest jump in quality so far.
