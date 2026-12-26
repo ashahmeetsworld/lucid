@@ -13,3 +13,9 @@ Same approved designs and poses, new drawing hand. v0.1 = "These look great! Are
 - Doctor sharpened (face, brim, far sleeve). Wheel + doctor are on the big sheet (sheet-r1 v0.13), one pose each; attack poses still to draw.
 - `new_six.py` + `ideas_board.py`: tick 21, harp 62, horn 106 (Hearing); cone 21, bellows 62, lily 106 (Smell). NEW, NOT JUDGED. A separate check liked the lily (8) and harp (7.5) most; tick, horn, harp, bellows and lily were reworked after it and not rechecked. The first horn looked like a known game's flower, so it's a side-on trumpet now: never put petals round a face.
 - PARKED, not sent, not to be shown until Ashah asks for that monster: `hearing.py` (skull-flame, grunt, bell), `smell.py` (grin, mourner, drape, wick), `ego_parked.py` (archer, leaner, judge). Ashah is pinning which ones on the big sheet to redo in this style (5:42pm).
+
+## The pinned redraws (Ashah's pins 6:08 to 6:15pm, then "go")
+- Twelve redrawn, resting and attacking: king, acid rain, drape, sitter, mourner, grin (`pins_smell.py`), harp (`pins_hearing.py`), judge, champion, archer (`pins_ego.py`), cat, rabbit hole (`pins_taste.py`). NOT JUDGED.
+- `python3 -B pins_out.py` saves them to `pins/` and checks each stands on a height level: 129 king, cat; 106 drape, sitter, rain, judge, rabbit hole; 67 champion; 62 mourner, archer, harp; 21 grin. Sizes are our pick. `python3 -B pins_board.py OUT.png` = the before and after picture.
+- Off the sheet: drummer, choir (was a locked mini boss on 24 Dec), juggler, reek, cake, lily. Tick, horn, cone and bellows were never commented on and aren't on it.
+- One separate check, then one round of fixes, not scored again. Scores before the fixes: king 6.5, judge 6.5, mourner 6, cat 6, rain 5.5, champion 5.5, drape 5, sitter 5, grin 4.5, archer 4.5, rabbit hole 4.5, harp 4; one artist 6. Nothing demonic. Weakest: harp, rabbit hole.

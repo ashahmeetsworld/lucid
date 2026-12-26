@@ -996,3 +996,7 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 - Lesson: a filled-in start gate and a cold checker who isn't told the name caught three misreads before Ashah saw them.
 - Greeter dropped by Ashah. New monster brief: `games/scape/art/enemies/COHESION-BRIEF.md` (the approved sheet is the brief; one cohesive hand; new ones are siblings).
 - Lesson: a cold checker who never sees the approved work can pass something that doesn't belong. Always check against the approved row.
+
+### 26 Dec 2026, evening AEDT · monsters, twelve redrawn in the one style (drawing only)
+- Ashah pinned the big sheet and said go. Twelve redrawn, five taken off (drummer, choir, juggler, reek, cake). New sheet: `games/scape/art/enemies/sheet-r1/monster-sheet-3x3-v0.14.png`. Not judged yet. Nothing in the game changed.
+- Ashah is also talking through a more mature tone for Scape (PG13+ to M, less whimsy, more subtext) and the boy starting at 15. Still being talked through; no game change asked for.
