@@ -1,6 +1,6 @@
 import sys; import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','tools'))
 from base import page
-V='v3.3'
+V='v3.4'
 MIDDLE='--middle' in sys.argv
 CH={'I':('Value','#ffd27a'),'II':('Product','#8fe0ff'),'III':('World','#ff9ad1'),'IV':('Strategy','#9aff5a')}
 CSS='''
@@ -185,7 +185,7 @@ az=lines([(380,330),(960,330),(1540,330)],'#ffffff77')+''.join(star(380+i*580,33
 P('Three acts, one life',h('Three acts, one life')+az+'<div class="l" style="left:110px;top:790px;width:1700px">Life moves one way. You never go back to an earlier act, so <b>you feel the years pass</b> instead of reading about them.</div><div class="l" style="left:110px;top:915px;width:1700px;color:var(--mut)">Released one act at a time, like seasons: Act 1 ends as the boat sails off.</div><div class="l" style="left:110px;top:970px;width:1700px;color:var(--mut)">Every episode a small fable; each game a new cast, one franchise of parables.</div>','III')
 ag=[('15','boy-15.png','Act I','#ffd27a',12),('17','boy-17.png','Act II','#ff9ad1',12),('20','boy-20.png','Act III','#c79bff',12)]
 P('He starts at fifteen',h('He starts at fifteen')+'<div style="left:110px;top:610px;width:860px;height:6px;background:#ffffff44"></div>'+''.join(f'<img src="img/{im}" class="px" style="left:{250+i*290}px;top:612px;transform:translate(-50%,-100%)"><div class="pt" style="left:{120+i*290}px;top:636px;width:260px;text-align:center;font-size:54px;color:{c}">{a}</div><div class="pt" style="left:{120+i*290}px;top:704px;width:260px;text-align:center;font-size:26px;color:#fff">{n}</div>' for i,(a,im,n,c,k) in enumerate(ag))+
- '<div class="l" style="left:110px;top:770px;width:860px;font-size:28px;color:var(--mut)">The jumper grows up with him: slung, then worn, then just the red sleeves. This look is locked but not in the game yet, and the game may never say his age.</div>'
+ '<div class="l" style="left:110px;top:770px;width:860px;font-size:28px;color:var(--mut)">The red grows up with him: a jacket and satchel, then a jumper slung over his tee, then just the sleeves. This look is locked but not in the game yet, and the game may never say his age.</div>'
  +''.join(f'<div class="win" style="left:1050px;top:{240+i*215}px;width:760px;height:190px;padding:20px 30px"><div class="pt" style="font-size:30px;color:var(--c)">{a}</div><div class="l" style="margin-top:10px;font-size:31px;color:#fff">{b}</div></div>' for i,(a,b) in enumerate((('The ranch','Just another day. He already knows the chores.'),('Grandma','She needs him more than he needs her. When she disappears, it feels like his failure too.'),('The witch','They bicker, but it&#39;s loving. Brother and sister.'))))
  +'<div class="l" style="left:110px;top:930px;width:1700px"><b>Old enough to take seriously,</b> so the story can grow up with him.</div>','III')
 # Act 1's four countries (his locks 19-24 Dec). Text only until each country is in the live build, then real captures.

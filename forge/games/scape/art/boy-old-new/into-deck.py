@@ -1,9 +1,9 @@
-# Puts the winner (winner-15/17/20.png) into the project deck's pictures. Run once, on the pictures that still hold the teal boy.
+# Puts the locked boy (locked-15/17/20.png) into the project deck's pictures. Run on the pictures that still hold the teal boy.
 import os
 import numpy as np
 from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__));I=D+'/../../../../decks/scape/img/'
-W={a:Image.open(D+'/winner-%d.png'%a).convert('RGBA') for a in(15,17,20)}
+W={a:Image.open(D+'/locked-%d.png'%a).convert('RGBA') for a in(15,17,20)}
 teal=Image.open(D+'/../boy-looks-r11/teal-boy-15.png').convert('RGBA')
 up=lambda i,k:i.resize((i.width*k,i.height*k),0)
 for f in('corner-gold','corner-night'):                      # same spot, same light: 5 px a square, top left 415,241
