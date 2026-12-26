@@ -123,14 +123,17 @@ def sleeves(M,d):
     return M
 def cell(a,d,st):
     """foot on column 15, bottom row 34"""
-    kind,S=st;J=JM if kind=='2' else PU
+    kind,S=st;J=JM if kind=='2' else PU if kind=='3' else RED[a]
     o=Image.new('RGBA',(CW,CH_))
-    if a==15:o.alpha_composite(T.cell(T.W,d,0),(2,5));return recol(o,J,S)
+    if a==15:o.alpha_composite(T.cell(RW if kind=='R' else T.W,d,0),(2,5));return recol(o,J,S)
     M=turn(a,d);h=P[a]['im'].height
     if a==20:M=sleeves(M,d)
     for (x,y),v in M.items():o.putpixel((x-P[a]['c']+15,y+35-h),hx(v)+(255,))
     return recol(o,J,S)
-SETS=[('2','crimson accent',('2',CRIM)),('3','teal accent',('3',TS)),('3 B','crimson accent',('3',CRIM))]
+from him import J as HJ
+RED={15:HJ['B'],17:HJ['A'],20:HJ['4']}      # the red deepens as he grows
+RW=Image.open('/tmp/tn/red-walk.png').convert('RGBA')      # turn-slim.py writes it with RED=1
+SETS=[('RED','teal accent',('R',TS)),('2','crimson accent',('2',CRIM)),('3','teal accent',('3',TS)),('3 B','crimson accent',('3',CRIM))]
 if __name__=='__main__':
     # the fronts must still be the approved ones
     for a in(17,20):assert turn(a,0)==grid(P[a]['im'])
@@ -138,7 +141,7 @@ if __name__=='__main__':
     BG=(232,224,206);AL=(222,212,188);SHD=(206,196,174);INK=(46,34,44);MUT=(118,104,98)
     def put(o,d,im,cx,b,K):
         d.ellipse((cx-9*K,b-2*K,cx+9*K,b+K),fill=SHD);o.alpha_composite(im.resize((CW*K,CH_*K),0),(cx-15*K,b-35*K))
-    K=8;W=2640;RH=400;o=Image.new('RGBA',(W,3*RH+70),BG);d=ImageDraw.Draw(o)
+    K=8;W=2640;RH=400;o=Image.new('RGBA',(W,len(SETS)*RH+70),BG);d=ImageDraw.Draw(o)
     for n,(t,s,st) in enumerate(SETS):
         Y=70+n*RH
         if n%2:d.rectangle((0,Y,W,Y+RH),fill=AL)
@@ -146,10 +149,10 @@ if __name__=='__main__':
         for g,a in enumerate((15,17,20)):
             for k,dd in enumerate((0,3,1)):put(o,d,cell(a,dd,st),400+g*760+k*220,Y+340,K)
             if not n:d.text((620+g*760,22),str(a),font=ft(48,1),fill=INK,anchor='mt')
-    o.convert('RGB').save(D+'/two-and-three-turning-v0.3.png')
+    o.convert('RGB').save(D+'/all-colours-turning-v0.1.png')
     Fr=[];K=7
     for dd in(0,5,3,7,1,6,2,4):
-        o=Image.new('RGBA',(960,3*290+50),BG);d=ImageDraw.Draw(o)
+        o=Image.new('RGBA',(960,len(SETS)*290+50),BG);d=ImageDraw.Draw(o)
         for n,(t,s,st) in enumerate(SETS):
             Y=50+n*290
             if n%2:d.rectangle((0,Y,960,Y+290),fill=AL)
@@ -158,11 +161,11 @@ if __name__=='__main__':
                 put(o,d,cell(a,dd,st),290+g*250,Y+262,K)
                 if not n:d.text((290+g*250,14),str(a),font=ft(32,1),fill=MUT,anchor='mt')
         Fr.append(o.convert('RGB'))
-    st=Image.new('RGB',(960,920*8))
-    for n,f in enumerate(Fr):st.paste(f,(0,920*n))
+    st=Image.new('RGB',(960,Fr[0].height*8))
+    for n,f in enumerate(Fr):st.paste(f,(0,Fr[0].height*n))
     pal=st.quantize(255);Q=[f.quantize(palette=pal,dither=0) for f in Fr]
-    Q[0].save(D+'/two-and-three-turning-v0.3.gif',save_all=True,append_images=Q[1:],duration=420,loop=0)
+    Q[0].save(D+'/all-colours-turning-v0.1.gif',save_all=True,append_images=Q[1:],duration=420,loop=0)
     b=Image.new('RGBA',(8*CW*8,2*CH_*8),(224,215,193,255))
     for r,a in enumerate((17,20)):
-        for d_ in range(8):b.alpha_composite(cell(a,d_,SETS[1][2]).resize((CW*8,CH_*8),0),(d_*CW*8,r*CH_*8))
+        for d_ in range(8):b.alpha_composite(cell(a,d_,SETS[0][2]).resize((CW*8,CH_*8),0),(d_*CW*8,r*CH_*8))
     b.save('/tmp/bp/ta.png')
