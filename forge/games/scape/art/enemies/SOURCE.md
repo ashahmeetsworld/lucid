@@ -1,3 +1,5 @@
+> SIZE RULE (Ashah, 26 Dec 2026, 7:47pm), overrides every height below: 1 to 3.5 Rangers (Ranger = 30 squares), most of them about party size. Run every monster through one-look-r1/fit.py.
+
 # SCAPE MONSTERS: THE SOURCE (v2.9, 26 Dec 2026)
 One file. Every decision about monsters is written here the moment it is made. Makers and critics read THIS + the images it points to, never a paraphrase.
 

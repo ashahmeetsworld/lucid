@@ -8,14 +8,15 @@ FD = '/mnt/skills/examples/canvas-design/canvas-fonts/'; FN = lambda n, f='JetBr
 Z = 3; RW, RH = 2200, 1210; GAP = 24; BGC = (14, 12, 24, 255)
 def mine(d, n, fr=('idle0', 'tell')): return [Image.open(f'{H}/{d}/{n}-{f}.png').convert('RGBA') for f in fr]
 def nu(n): return [Image.open(f'{H}/../one-look-r1/pins/{n}-{p}.png').convert('RGBA') for p in ('rest', 'attack')]      # redrawn from Ashah's pins, 26 Dec
+def iso(n, fr=('rest-front', 'attack-front')): return [Image.open(f'{H}/../one-look-r1/pins/{n}-iso-{f}.png').convert('RGBA') for f in fr]      # built in the one camera
 def old(lst, n, ks=(0, 2)): f = {a: b for a, b, *_ in lst}[n]; return [f[k] for k in ks if k < len(f)]
 # each dungeon: number, name, ground colour, back row (bosses), front row (everyone else). (name, frames)
 R = [('1', 'Sight', D1BG, None, None),
- ('2', 'Hearing', (46, 52, 96, 255), [('the bell, mini boss', old(D2, 'great skull-flame: the bell', (0,))), ('the hanging one, boss', old(D2, 'THE HANGING ONE (boss), lifted', (0,)))], [('grunt', old(D2, 'shadow grunt')), ('masks', old(D2, 'masks')), ('hollow', old(D2, 'hollow (new tell)')), ('skull-flame', old(D2, 'skull-flame: lantern', (0, 1)))]),
- ('3', 'Smell', D3BG, [('the doctor, mini boss', [Image.open(f'{H}/../one-look-r1/smell-doctor.png').convert('RGBA')]), ('the sitter, boss', nu('sitter'))], [('the grin', mine('smell', 'grin')), ('the small grin', nu('grin')), ('the mourner', mine('smell', 'mourner'))]),
- ('4', 'Taste', D4BG, [], [('the cat', nu('cat'))]),
+ ('2', 'Hearing', (46, 52, 96, 255), [('the bell, mini boss', old(D2, 'great skull-flame: the bell', (0,))), ('the hanging one, boss', [f.crop((0, f.height - 105, f.width, f.height)) for f in [old(D2, 'THE HANGING ONE (boss), lifted', (0,))[0]] for f in [f.crop(f.getbbox())]])], [('grunt', old(D2, 'shadow grunt')), ('masks', old(D2, 'masks')), ('hollow', old(D2, 'hollow (new tell)')), ('skull-flame', old(D2, 'skull-flame: lantern', (0, 1)))]),
+ ('3', 'Smell', D3BG, [('the doctor, mini boss', [Image.open(f'{H}/../one-look-r1/smell-doctor.png').convert('RGBA')]), ('the sitter, boss', nu('sitter')[:1])], [('the grin*', iso('grin')), ('the mourner*', iso('mourner'))]),
+ ('4', 'Taste', D4BG, [], [('the cat*', iso('cat', ('attack-front', 'attack-left')))]),
  ('5', 'Touch', D5BG, None, None), ('6', 'Thinking', D6BG, None, None),
- ('7', 'Ego', D7BG, [('the judge, boss', nu('judge-iso'))], [('the archer', mine('ego', 'archer')), ('the knight, a second try*', nu('champion-room'))]),
+ ('7', 'Ego', D7BG, [('the judge, boss*', nu('judge-iso'))], [('the archer', mine('ego', 'archer')), ('the knight*', nu('champion-room'))]),
  ('8', 'Memory', D8BG, [], [('heat: old friends, remembered wrong', [mine('memory', n, ('idle0',))[0] for n in ('h1-moss', 'h2-flame', 'h3-mourner', 'h4-cat')])]),
  ('9', 'Awareness', (18, 18, 34, 255), None, None)]
 # extra rows under the first two: (label, items, height). 'new' = drawn from Ashah's pins, not judged yet
@@ -23,6 +24,7 @@ P2 = ('rest', 'rise'); two = lambda d, *q: [(n, mine(d, f, P2)) for n, f in q]
 look = lambda *q: [(n, [Image.open(f'{H}/../one-look-r1/{f}.png').convert('RGBA')]) for n, f in q]      # the new style: one pose so far
 NEW = {'Hearing': [('', look(('the wheel', 'hearing-wheel')), 420)]}
 RHS = [RH + 420, 900, RH + 60]      # how tall each line of the 3x3 is
+sys.path.insert(0, H + '/../one-look-r1'); from fit import fit                      # Ashah's size rule: nothing outside it gets onto the sheet
 def trim(i): return i.crop(i.getbbox())
 ZOOM = {}
 def region(no, name, bg, back, front, TALL):
@@ -32,7 +34,7 @@ def region(no, name, bg, back, front, TALL):
     if back is None:
         return t
     def row(items, base):
-        its = [(n, [trim(f) for f in fr]) for n, fr in items]
+        its = [(n, [fit(n, f) for f in fr]) for n, fr in items]
         if not its: return
         w = [max(sum(f.width * Z for f in fr) + 22 * (len(fr) - 1), int(d.textlength(n, font=FN(29)))) for n, fr in its]; free = RW - 60 - sum(w); g = min(110 if Z < 9 else 200, free / max(1, len(its) - 1)) if len(its) > 1 else 0
         if free < 0: print('TOO WIDE', name, free)
@@ -62,7 +64,7 @@ def refrow(path, W):                                        # one wide box: ever
         y += h + lh + 16
     return o
 W = 3 * RW + 4 * GAP; HD = 150; ref = refrow(EXTRA, W - 2 * GAP) if EXTRA.endswith('.txt') else None; Hh = HD + sum(RHS) + 3 * GAP + 20 + (ref.height + GAP if ref else 0); o = Image.new('RGBA', (W, Hh), BGC); d = ImageDraw.Draw(o)
-d.text((GAP + 6, 26), 'SCAPE, EVERY MONSTER', font=FN(88, 'PixelifySans-Medium'), fill=(255, 246, 228), features=['-liga']); d.text((W - GAP - 6, 60), f'Only the ones still in, all at one size. Pairs are resting, then attacking. Gold names are second tries. v{VER}', font=FN(32), fill=(200, 194, 214), anchor='ra')
+d.text((GAP + 6, 26), 'SCAPE, EVERY MONSTER', font=FN(88, 'PixelifySans-Medium'), fill=(255, 246, 228), features=['-liga']); d.text((W - GAP - 6, 60), f'Only the ones still in, all at one size. Pairs are resting, then attacking. Gold names are redrawn at the right size and angle. v{VER}', font=FN(32), fill=(200, 194, 214), anchor='ra')
 for i, r in enumerate(R): o.alpha_composite(region(*r, RHS[i // 3]), (GAP + (i % 3) * (RW + GAP), HD + sum(RHS[:i // 3]) + (i // 3) * GAP))
 if ref: o.alpha_composite(ref, (GAP, HD + sum(RHS) + 3 * GAP))
 o.convert('RGB').save(f'{OD}/monster-sheet-3x3{"-with-refs" if ref else ""}-v{VER}.png'); print(o.size)

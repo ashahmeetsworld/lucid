@@ -11,9 +11,12 @@ P = {k: HX(v) for k, v in dict(k='06051a', n='141040', N='221c5c', d='2c2872', m
 YAW, PIT = math.radians(16), math.radians(35); W, HH, OX, OY = 150, 180, 72, 146
 
 
+SIZE = .62
+
+
 def proj(q):
     q = np.asarray(q, float); dep = q[..., 0] * math.cos(YAW) + q[..., 1] * math.sin(YAW)
-    return OX + q[..., 1] * math.cos(YAW) - q[..., 0] * math.sin(YAW), OY - q[..., 2] * math.cos(PIT) + dep * math.sin(PIT), dep * math.cos(PIT) + q[..., 2] * math.sin(PIT)
+    return OX + SIZE * (q[..., 1] * math.cos(YAW) - q[..., 0] * math.sin(YAW)), OY - SIZE * (q[..., 2] * math.cos(PIT) - dep * math.sin(PIT)), dep * math.cos(PIT) + q[..., 2] * math.sin(PIT)
 
 
 class Scene:

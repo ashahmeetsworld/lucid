@@ -19,40 +19,32 @@ def puddle(s, r, at=(0, 0)):
 
 
 def cat(yaw=30, up=True):
-    s = Scene(PAL, yaw=yaw, w=200, h=200, ox=100, oy=140, size=.94)
-    if not up: puddle(s, 19); im = s.img(); im.alpha_composite(small, (93, 124)); return im
-    puddle(s, 46); lit = lambda t: 'm'; R = lambda q: rnd(int(q[0] * 1.3) + 90, int(q[2] * 1.3) + 40)
-    # tail, legs, body, neck, head: long and wrong, like something wearing the idea of a cat
-    s.chain(smooth([(-26, 0, 84, 5), (-37, 1, 92, 4.5), (-42, 5, 107, 4), (-37, 13, 120, 3.7), (-28, 20, 119, 3.2), (-25, 19, 110, 2.7), (-30, 13, 108, 1.8)]), tone='m', rim='b')
-    for f, l, dark in ((22, -11, 0), (22, 11, 0), (1, -10, 1), (1, 10, 1), (-22, -11, 0), (-22, 11, 0)):
-        zz = [2, 10, 34, 58, 80]; ff = [f + 2, f, f + 3, f - 3, f]
-        path = smooth([(f, l, 80, 7 - 2.5 * dark), (f - 3, l * 1.15, 58, 5.4 - 1.6 * dark), (f + 3, l * 1.2, 34, 3.8 - .8 * dark), (f, l * 1.2, 10, 3.2 - .5 * dark), (f + 1, l * 1.2, 4, 3.8), (f + 6, l * 1.2, 2.5, 3.4)])
-        s.chain(path, (lambda q, x, y: 'w' if R(q) < 2 else 'k') if dark else (lambda q, x, y, l=l, ff=ff: 'm' if (q[1] - l * 1.17) * math.cos(s.yaw) - (q[0] - np.interp(q[2], zz, ff)) * math.sin(s.yaw) < 1.2 else 'd'), rim='d' if dark else 'p' if f > 0 and l < 0 else 'b')
-    eyes = [(9, 87), (-12, 88)]
+    s = Scene(PAL, yaw=yaw, w=120, h=120, ox=60, oy=80, size=.84)
+    if not up: puddle(s, 19); im = s.img(); im.alpha_composite(small, (53, 64)); return im
+    puddle(s, 25); side = lambda q, f=0, l=0: (q[1] - l) * math.cos(s.yaw) - (q[0] - f) * math.sin(s.yaw)
+    # a cat's own proportions, on the party's scale: big head, short legs, four of them
+    s.chain(smooth([(-15, 0, 27, 3), (-23, 1, 32, 2.8), (-27, 4, 41, 2.6), (-23, 8, 48, 2.4), (-18, 9, 45, 2), (-20, 8, 41, 1.4)]), rim='b')
+    for f, l in ((-12, -6), (-12, 6), (11, -6), (11, 6)): s.chain(smooth([(f, l * .9, 24, 5), (f - 1, l, 13, 3.4), (f, l, 3, 2.7), (f + 3, l, 2, 2.6)]), lambda q, x, y, f=f, l=l: 'm' if side(q, f, l) < .8 else 'd', rim='b')
     def body(q, x, y):
-        side = abs(q[1]) > 6 and q[2] < 95 - .016 * q[0] ** 2 and -24 < q[0] < 21 and q[2] > 72            # the flank is open: night inside, with eyes in it
-        if side:
-            for f, z in eyes:
-                e = ((q[0] - f) / 7.5) ** 2 + ((q[2] - z) / 5) ** 2
-                if e < 1: return 'P' if e > .72 else 'p' if e > .42 else 'k' if abs(q[2] - z) < .7 and abs(q[0] - f) < 3.4 else 'W'
-            return 'w' if R(q) < 2 else 'c' if R(q) < 3 else 'k'
-        return 'b' if q[2] > 100 and abs(q[1]) < 5 else 'm' if q[2] > 93 else 'd'
-    s.chain(smooth([(-28, 0, 84, 9), (-18, 0, 87, 13), (0, 0, 84, 12.5), (16, 0, 86, 13), (26, 0, 86, 10)]), body, rim='b')
-    s.chain(smooth([(24, 0, 88, 9.5), (34, 0, 88, 8), (41, 0, 80, 7), (43, 0, 73, 6)]), lambda q, x, y: 'm' if q[1] * math.cos(s.yaw) - (q[0] - 36) * math.sin(s.yaw) < 2 else 'd', rim='b')
-    h = np.array([44, 0, 68])                                                                                # the head looks at you, whichever way the body stands
-    turn = 0 if math.cos(s.yaw) < -.2 else max(-1.1, min(1.1, s.yaw)) * .8; ct, st = math.cos(turn), math.sin(turn); Q = lambda f, l, z: tuple(h + (f * ct - l * st, f * st + l * ct, z))
-    inv = lambda q: ((q[0] - h[0]) * ct + (q[1] - h[1]) * st, -(q[0] - h[0]) * st + (q[1] - h[1]) * ct, q[2] - h[2])
-    for d in (-1, 1): s.solid([Q(-2, d * 5, 7), Q(-2, d * 14, 5), Q(3, d * 6, 7), Q(3, d * 13, 5), Q(-3, d * 15, 27)], lambda q, x, y, d=d: 'k' if inv(q)[0] > .4 - inv(q)[2] * .1 and abs(abs(inv(q)[1]) - 10.4) < 2.6 - (inv(q)[2] - 6) * .15 and inv(q)[2] > 8 else None, tones='bmmd', rim='b')
+        if abs(q[1]) > 4.5 and 19 < q[2] < 32.5 - .02 * q[0] ** 2 and -11 < q[0] < 9:                         # the flank is open: night inside, and something in it
+            e = ((q[0] + 1) / 6) ** 2 + ((q[2] - 27) / 4) ** 2
+            if e < 1: return 'P' if e > .72 else 'p' if e > .36 else 'k' if abs(q[2] - 27) < .8 else 'W'
+            return 'w' if rnd(x, y) < 3 else 'c' if rnd(x, y) < 5 else 'k'
+        return 'm' if q[2] > 30 else 'd'
+    s.chain(smooth([(-15, 0, 26, 7), (-7, 0, 27, 8.8), (4, 0, 27, 8.6), (12, 0, 28, 7.2)]), body, rim='b')
+    h = np.array([20, 0, 33]); turn = 0 if math.cos(s.yaw) < -.2 else max(-1.1, min(1.1, s.yaw)) * .85; ct, st = math.cos(turn), math.sin(turn)
+    Q = lambda f, l, z: tuple(h + (f * ct - l * st, f * st + l * ct, z)); inv = lambda q: ((q[0] - h[0]) * ct + (q[1] - h[1]) * st, -(q[0] - h[0]) * st + (q[1] - h[1]) * ct, q[2] - h[2])
+    for d in (-1, 1): s.solid([Q(-2, d * 3, 6), Q(-2, d * 10, 4), Q(3, d * 4, 6), Q(3, d * 10, 4), Q(-1, d * 10.5, 17)], lambda q, x, y, d=d: 'k' if inv(q)[0] > .4 and abs(abs(inv(q)[1]) - 7.6) < 1.7 - (inv(q)[2] - 6) * .15 and inv(q)[2] > 7 else None, tones='bmmd', rim='b')
     def face(q, x, y):
         f, l, z = inv(q)
-        if f < 4 or z > 9.5: return None
+        if f < 4 or z > 5.5: return None
         for d in (-1, 1):
-            e = math.hypot(l - d * 6.6, (z - 1) * 1.05)
-            if e < 5.4: return 'O' if e > 4.5 else 'o' if e > 2.9 else 'o' if e < .8 else 'k'
-        if -11.8 < z < -8.6 and abs(l) < (z + 12.2) * .75: return 'p'
-        return 'k' if abs(l) < 12.4 - max(0, -z - 3) * .72 else None
-    s.solid([Q(f, l, z) for f, l, z in ((-7, -9, 9), (-7, 9, 9), (6, -13, 8), (6, 13, 8), (-8, -10, -3), (-8, 10, -3), (8, -13.5, -3), (8, 13.5, -3), (9, -3, -20), (9, 3, -20), (3, 0, -18), (0, -8, 13), (0, 8, 13))], face, tones='bmmd', rim='b')
-    im = s.img(); im.alpha_composite(small, (100 - 38, 140 - 2)); return im
+            e = math.hypot(l - d * 4.8, z)
+            if e < 3.7: return 'o' if e > 2.1 or e < .75 else 'k'
+        if -6.6 < z < -4.4 and abs(l) < 1.5: return 'p'
+        return 'k' if abs(l) < 9 - max(0, -z - 2) * .7 else None
+    s.solid([Q(f, l, z) for f, l, z in ((-7, -7, 6), (-7, 7, 6), (5, -9, 6), (5, 9, 6), (-7, -8, -4), (-7, 8, -4), (7, -10, -2), (7, 10, -2), (7.5, -3, -9), (7.5, 3, -9), (0, -6, 9), (0, 6, 9))], face, tones='bmmd', rim='b')
+    im = s.img(); im.alpha_composite(small.resize((small.width, small.height)), (60 - 32, 80 - 4)); return im
 
 
 if __name__ == '__main__':

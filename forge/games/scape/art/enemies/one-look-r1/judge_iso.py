@@ -16,7 +16,7 @@ def smooth(p, n=5):
 
 
 def judge(up=False):
-    s = Scene(PAL, yaw=14, size=1.02); Y = s.yaw
+    s = Scene(PAL, yaw=14, size=.62); Y = s.yaw
     star = lambda x, y, c, q=1: ('w' if rnd(x, y) < q else 'c' if rnd(x, y) < 2 * q else 's' if rnd(x, y) < 3 * q else c)
     # hair and torn cloak: falls behind, then spreads over the floor
     for d in (-1, 1):
@@ -64,7 +64,7 @@ def judge(up=False):
         g = h - d * 1.5; return [g + w * 0 + np.array([0, k * 11, 0]) + d * e + s.view() * o for k in (-1, 1) for e in (-1.5, 1.5) for o in (0, 2.5)]
     sl = lambda q, x, y: 'm'
     if up:
-        s.solid(sword((8, 0, 147), (4, 0, 194), 2.6), tones='tttt')
+        s.solid(sword((8, 0, 147), (4, 0, 184), 2.6), tones='tttt')
         for d in (-1, 1): s.chain([(2, d * 20, 89, 5), (9, d * 31, 114, 4.6), (8, d * 6, 140, 3.8)], tone='m' if d < 0 else 'd', rim='t' if d < 0 else 'm')
         s.solid([(8 + a * 3, b * 6, 142 + c * 3.5) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)], tones='tbbm')
     else:
@@ -89,15 +89,15 @@ def judge(up=False):
             s.rev([(4, top), (7, top + 2), (8, top + 8), (7.4, top + 13), (4.5, top + 16.5), (0, top + 17.5)], head, at=(e[0] + 1, e[1])); boy = s.proj((e[0] + 8, e[1] + 2.4, top + 7.5))
         else: sun = s.proj((e[0], e[1], top + 7))
     im = s.img(); p = im.load(); X, Yy = int(sun[0]), int(sun[1]); P = lambda c: s.P[c] + (255,)
-    for u in range(-9, 10):
-        for v in range(-9, 10):
-            r = math.hypot(u, v); c = 'w' if r < 3.3 else 'c' if r < 5.2 or (min(abs(u), abs(v)) == 0 and r < 9) else None
+    for u in range(-6, 7):
+        for v in range(-6, 7):
+            r = math.hypot(u, v); c = 'w' if r < 2.3 else 'c' if r < 3.4 or (min(abs(u), abs(v)) == 0 and r < 6) else None
             if c: p[X + u, Yy + v] = P(c)
-    for k in (-3, 2):
-        for v in (0, 1, 2): p[int(boy[0]) + k, int(boy[1]) + v] = P('w' if up else 'k')
+    for k in (-2, 1):
+        for v in (0, 1): p[int(boy[0]) + k, int(boy[1]) + v] = P('w' if up else 'k')
     q = s.proj((-9, -L, B(-L)[2])), s.proj((-9, L, B(L)[2]))
     for x, y, _ in q + ((s.proj((11.5, -4.4, 111)), s.proj((11.5, 4.4, 111))) if up else ()):              # small stars: beam ends, and its eyes once the blindfold is off
-        for k in range(-4, 5): p[int(x) + k, int(y)] = P('c' if abs(k) > 1 else 'w'); p[int(x), int(y) + k] = P('c' if abs(k) > 1 else 'w')
+        for k in range(-2, 3): p[int(x) + k, int(y)] = P('c' if abs(k) else 'w'); p[int(x), int(y) + k] = P('c' if abs(k) else 'w')
     return im
 
 

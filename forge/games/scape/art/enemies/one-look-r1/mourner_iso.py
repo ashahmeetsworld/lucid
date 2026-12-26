@@ -9,7 +9,7 @@ wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
 
 
 def mourner(yaw=12, up=False):
-    s = Scene(PAL, yaw=yaw, w=120, h=120, ox=60, oy=92, size=.98); Y = s.yaw; HEM = 9
+    s = Scene(PAL, yaw=yaw, w=120, h=120, ox=60, oy=92, size=.5); Y = s.yaw; HEM = 9
     fire = lambda u, v: 'w' if u < .22 and v < .3 else 'Y' if u < .42 and v < .62 else 'y' if u < .72 else 'G'       # u from the middle, v up the flame
     def cloth(a, z, x, y):
         b = wrap(a - Y); c = 'd' if b < -.35 else 'N' if b < .55 else 'n'
@@ -56,14 +56,13 @@ def mourner(yaw=12, up=False):
     s.rev([(10, 45, 1), (10.8, 51, 1.5), (9.8, 57, 1), (6.8, 63, -.5), (3, 68, -2.5), (0, 71, -4)], hood, rim='t', k=48)
     im = s.img(); p = im.load(); C = lambda c: s.P[c] + (255,)
     for l in (-3.6, 3.6):
-        a = math.atan2(l, 10); X, Yy, z = s.proj((12, l, 55))
+        a = math.atan2(l, 10); X, Yy, z = s.proj((12, l, 55)); X += .5
         if math.cos(wrap(a - Y)) > .25:
-            for i in range(2):
-                for j in range(2 + up): p[int(X) + i, int(Yy) + j] = C('w' if i == j == 1 else 'y')
+            for j in range(2): p[int(X), int(Yy) + j] = C('w' if j else 'y')
     if up and math.cos(Y) > .5:
         X, Yy, _ = s.proj((12.5, 0, 50))
-        for i in range(-1, 2): p[int(X) + i, int(Yy)] = p[int(X) + i, int(Yy) + 1] = C('Y')
-    for u, v in ((-23, -20), (21, -30), (24, -6), (-20, 4)) + (((-28, -44), (27, -52)) if up else ()):       # embers
+        p[int(X), int(Yy)] = C('Y')
+    for u, v in ((-14, -12), (13, -18), (15, -4)):       # embers
         if 0 < 60 + u < 120 and not p[60 + u, 92 + v][3]: p[60 + u, 92 + v] = C('y')
     return im
 
