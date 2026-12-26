@@ -978,3 +978,10 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ### 26 Dec 2026, 4:30pm AEDT · monsters, new hand round 1 (drawing only)
 - Five new monsters for the sheet, one per dungeon, in `games/scape/art/enemies/new-hand-r1/` (v0.2). Not judged yet.
 - Lesson (Ashah agreed): the teapot test. Any sentence about an art style must still be true if the picture were of a teapot, otherwise it's the subject, not the style.
+
+## 26 Dec 2026, 4:40pm AEDT · Scape · THE BOY IS LOCKED AND IN THE GAME · v0.99.54 LIVE
+- Ashah, 4:12pm: "2 for sure and that sit...ship him to the game as the only verison. we got him!" The boy at 10 (white tee, teal jumper round his waist, navy pants, rust socks, white shoes) is now the only boy. The New Game picker and the five boys are out. Old saves load as him.
+- Tested: all 67 story beats, new game, old saves and slots, walking all ways, punches, kicks, dungeons. No errors. Separate check: art 7/10, safety 9/10, then its main notes fixed (forearms, side kick, side view).
+- Not in the game yet: him at 15 and 20 (they go in with their acts) and the trickster's purple coat (picked, "C for sure").
+- Code: games/scape/demo/the-boy/. Change him there: art/ten.py, then art/pack10.py, then weld.py.
+- Dev log: games/scape/devlog/character-sheets-v0.1/ (13 pages and the shared layout), added to Dev Logs in the Zeitgeist Hub. Nothing posted. 15 and 20 give away that he grows up: Ashah decides before any of it goes public.

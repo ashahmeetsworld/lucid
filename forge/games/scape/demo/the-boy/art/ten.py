@@ -40,6 +40,9 @@ def sockify(g,side=False):
     for x,y in sorted(P):
         near=(x,y+1) in S or side==2 and ((x+1,y) in S or (x-1,y) in S)
         if near and (side==1 or g[x,y]!=NV[1]):g[x,y]=SO[0] if g[x,y]==NV[3] or side==1 and (x-1,y) not in P else SO[1]
+    for y in{y for x,y in P}:                   # two feet side by side are two socks, not one bar
+        xs=sorted(x for x,yy in g if yy==y and g[x,yy] in SO)
+        if side==1 and len(xs)>4 and xs[-1]-xs[0]==len(xs)-1:g[xs[len(xs)//2],y]=NV[0]
     return g
 def legsfront(s,cfg,l=0,r=0,back=False,squash=0):
     _lf(s,cfg,l,r,back,squash)
@@ -56,7 +59,11 @@ def legsside(s,cfg,q,ph):
     _ls(s,cfg,q,ph)
     if cfg.get('ten'):sockify(s.g,1)
 def legs(A,M,f,d,cfg,hy,kick=False):
-    o=_legs(A,M,f,d,cfg,hy,kick);return sockify(o,2 if kick else int(d in(2,3))) if cfg.get('ten') else o
+    o=_legs(A,M,f,d,cfg,hy,kick)
+    if not cfg.get('ten'):return o
+    if not kick:return sockify(o,int(d in(2,3)))
+    if f==3 and d in(2,3,4,5):return sockify(o,2)
+    low={k:c for k,c in o.items() if k[1]>=CH+8};o.update(sockify(low));return o      # a raised foot: only the standing foot's sock shows
 def hang(s,dn=0,sway=0,mir=False):
     """the loose sleeve. Its cuff stays at the floor when he bobs or crouches: the cloth creases or stretches, it never comes apart"""
     top,end=21,26
@@ -80,7 +87,7 @@ def flap(s,dn=0):
 def flapside(s,q,dn=0):
     """from the side: band, the jumper hanging behind him, and (his left side only) the loose sleeve on the near hip"""
     F=lambda f:C+f if q<0 else C-1-f            # f counts from his middle toward his back
-    lit=(lambda t:t) if q<0 else (lambda t:{1:3,2:4,3:3}.get(t,t))
+    lit=(lambda t:t) if q<0 else (lambda t:{1:2,2:3,3:3}.get(t,t))
     for f in range(-4,4):
         for r in(19,20):s.p(F(f),Y(r)+dn,JM[0 if f in(-4,3) else lit((3,3,3,2,2,1)[min(5,max(0,f+3))])])
         if f<1:s.p(F(f),Y(21)+dn,JM[0])
@@ -89,14 +96,14 @@ def flapside(s,q,dn=0):
         if dn>0 and 23-dn<r<=23:continue
         for i,c in enumerate(rows[r][1]):s.p(F(rows[r][0]+i),Y(r)+(dn if r<=23-dn or dn<0 else 0),JM[lit(int(c))])
     if q<0:
-        for r,row in((21,'0430'),(22,'0430'),(23,'0320'),(24,'0320'),(25,'.00.')):
+        for r,row in((21,'030'),(22,'040'),(23,'030'),(24,'020'),(25,'.0.')):
             if dn>0 and 23-dn<r<=23:continue
             for i,c in enumerate(row):
-                if c!='.':s.p(C-3+i,Y(r)+(dn if r<=23-dn or dn<0 else 0),JM[int(c)])
+                if c!='.':s.p(C-2+i,Y(r)+(dn if r<=23-dn or dn<0 else 0),JM[int(c)])
 def torso(s,cfg,view,dy=0,hem=7,lean=0):
     if not cfg.get('ten'):return _torso0(s,cfg,view,dy,hem,lean)
     if view in('l','r'):
-        _torso0(s,dict(cfg,tied=None,neck=HW),view,dy);flapside(s,-1 if view=='l' else 1,dy);return
+        _torso0(s,dict(cfg,tied=None,neck=HW),view,dy,5);flapside(s,-1 if view=='l' else 1,dy);return
     for (x,y),c in A_.items():
         if Y(16)<=y<=Y(18) and C-5<=x<=C+4:s.p(x,y+dy,c)
     if view in('b','ul','ur'):
@@ -121,6 +128,14 @@ def walk(no,h,d,col):
         (flap if bk else band)(t,dn);hang(t,dn,1,bk)
     for (x,y),c in t.g.items():s.p(x,y,c)
     paste(s,headpix(v,cfg,h),0,dn);return s
+_limb=fight.limb
+def limb(s,a,b,r,cfg,fist=4,skinfrom=None,trim=None):
+    if not cfg.get('ten'):return _limb(s,a,b,r,cfg,fist,skinfrom,trim)
+    t=G();_limb(t,a,b,r,cfg,fist,.5,trim)       # a tee: bare from just past the shoulder
+    for k,c in t.g.items():
+        if c==HW[0] and s.g.get(k) in HW:continue      # no outline over his own tee
+        s.p(*k,c)
+fight.limb=limb
 for m in(rend,fight):
     for n in('headpix','torso','legsfront','legsside','walk'):setattr(m,n,globals()[n])
 fight.legs=legs

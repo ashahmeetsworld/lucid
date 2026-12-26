@@ -5,7 +5,7 @@ const BOY60 = /*BOY*/0;
 const BOYS60 = {img: {}, ready: false, on: false, load: null};   // the game waits for load, then calls boyApply before the title shows
 const cv60 = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 BOYS60.load = Promise.all(['walk', 'punch', 'moves', 'kneel'].map(k => { const im = BOYS60.img[k] = new Image(); im.src = 'data:image/png;base64,' + BOY60.boy[k]; return im.decode(); }))
-  .then(() => { BOYS60.ready = true; });
+  .then(() => { BOYS60.ready = true; }).catch(e => console.warn('the boy did not load', e));   // never holds the game up
 function boySheet60(k, st) { const im = BOYS60.img[k], c = cv60(im.width, im.height), q = c.getContext('2d', {willReadFrequently: true}); q.drawImage(im, 0, 0);
   const A = BOY60.light[st]; if (!A) return c; const id = q.getImageData(0, 0, c.width, c.height), d = id.data, M = new Map();
   for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const key = d[i] << 16 | d[i + 1] << 8 | d[i + 2]; let o = M.get(key);
