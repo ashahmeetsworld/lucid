@@ -8,7 +8,7 @@ from scipy.spatial import ConvexHull
 H = os.path.dirname(os.path.abspath(__file__))
 HX = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 P = {k: HX(v) for k, v in dict(k='06051a', n='141040', N='221c5c', d='2c2872', m='5a50b8', b='7a6ff0', t='aaa0f4', C='2f8fbf', c='6af0fa', w='fbffff', a='4a40a0').items()}
-YAW, PIT = math.radians(40), math.radians(30); W, HH, OX, OY = 150, 180, 72, 146
+YAW, PIT = math.radians(16), math.radians(35); W, HH, OX, OY = 150, 180, 72, 146
 
 
 def proj(q):
@@ -152,4 +152,4 @@ def champion(up=False):
 
 if __name__ == '__main__':
     ims = {n: champion(n == 'attack') for n in ('rest', 'attack')}
-    for n, i in ims.items(): i = i.crop(i.getbbox()); i.save(f'{H}/pins/champion-iso-{n}.png'); print(n, i.size)
+    for n, i in ims.items(): i = i.crop(i.getbbox()); i.save(f'{H}/pins/champion-room-{n}.png'); print(n, i.size)
