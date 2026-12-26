@@ -923,3 +923,11 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 ## 26 Dec 2026 · Scape · twenty-five new monster drafts (drawing only, nothing in the game changed)
 - Ashah, 3:34am AEDT: five more each for Hearing, Smell, Taste, Ego and Memory, mixing the reference pictures, "cohesive across the game but individualised for the dungeon itself".
 - DRAFT, not judged: `games/scape/art/enemies/sheet-r1/new-25-v0.2.png`, plus the hollow's attack redrawn without horns or fangs (`hollow-before-after-v0.1.png`). Verdicts and scores: `art/enemies/SOURCE.md` v2.8.
+
+## 26 Dec 2026, 1:15pm AEDT · Scape · New Game asks which boy you are (LIVE v0.99.52)
+- Ashah, 3:42am and 12:27pm AEDT: "have a new game u can select with one u wnat"; "All five, age 10, in Act 1".
+- Five boys (nine-mixes numbers 2, 3, 5, 6, 8), each in dark, brown, chestnut or sandy hair. Drawn walking 8 ways, both punches, kicks, charge, dash, kneeling and sitting. Same boy in the mine, the shrine, Dungeon Mode and the city pier.
+- The choice is kept in the save (story.boy), per slot. A save from before keeps the boy it had. Story jumps use the last boy picked.
+- TESTED with real keys on the shipped file: New Game with and without saves, Back leaves the save alone, reload + Continue, slot switching, all 67 story jumps open with no errors, mine, shrine, Dungeon Mode, city. Separate reviewer: drawings 8, animation 6.5, screen 8, code 8.5 BEFORE its three fixes (sleeve side, a missing shoe, sitting trousers), not scored again. NOT checked: signed in on the live site, by a person.
+- OPEN: only age 10 exists; ages 15 and 20 come later. Party colours and skin tones are NOT in the game.
+- Source: games/scape/demo/pick-your-boy/ (weld.py puts it on a build; kboy.js, boys.json). Any build made from an older copy loses it: weld on the newest.

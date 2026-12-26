@@ -1,0 +1,12 @@
+const h=require('./h');(async()=>{const st=p=>p.ev('[PICK60.now,HB.w,story.boy||0,scene,TITLE,Math.round(hero.x)]');const ls=p=>p.evaluate(()=>({...localStorage}));
+let p=await h.open({file:'/tmp/live.html'});await p.keyboard.press('Enter');await p.waitForTimeout(6500);await p.hold(['ArrowLeft'],500);await p.ev(`saveGame('t')`);const L=await ls(p);console.log('old keys',Object.keys(L));await p.crop('sv_live');await p.done();
+p=await h.open({ls:L});await p.keyboard.press('ArrowDown');await p.waitForTimeout(200);await p.shot('sv_title');await p.keyboard.press('Enter');await p.waitForTimeout(500);await p.shot('sv_slots');await p.keyboard.press('Enter');await p.waitForTimeout(6000);console.log('old save continued',await st(p));await p.crop('sv_old');
+// back to title, new game in slot 2 with boy
+await p.reload();await p.waitForTimeout(5500);await p.keyboard.press('ArrowUp');await p.ev('menuI=0;menuSync()');await p.keyboard.press('Enter');await p.waitForTimeout(500);await p.shot('sv_newslots');await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForTimeout(500);await p.shot('sv_pick');console.log('pick on',await p.ev('PICK60.on'));
+await p.keyboard.press('Escape');await p.waitForTimeout(300);await p.shot('sv_back');console.log('after back',await p.ev('PICK60.on'),Object.keys(await ls(p)).length,(await ls(p))['scape.save.v013']===L['scape.save.v013']);
+await p.keyboard.press('Enter');await p.waitForTimeout(400);await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');await p.waitForTimeout(400);for(const k of ['ArrowRight','ArrowRight','ArrowDown'])await p.keyboard.press(k);console.log(await p.ev('[PICK60.n,PICK60.h]'));await p.keyboard.press('Enter');await p.waitForTimeout(6500);console.log('new game',await st(p));await p.crop('sv_new');await p.hold(['ArrowLeft'],400);await p.ev(`saveGame('t')`);
+await p.reload();await p.waitForTimeout(5500);await p.ev('menuI=1;menuSync()');await p.keyboard.press('Enter');await p.waitForTimeout(500);await p.shot('sv_cont2');await p.keyboard.press('Enter');await p.waitForTimeout(6000);console.log('continue',await st(p));
+const l=await ls(p);for(const k in l)if(/save/.test(k))try{const d=JSON.parse(l[k]);console.log(k,d.story&&d.story.boy,d.why)}catch(e){}
+// same page: switch between slots without a reload
+for(const s of [1,2,1]){await p.ev(`slotUse(${s});loadGame()`);await p.waitForTimeout(300);console.log('slot',s,await st(p),await p.ev('[hc.width,PCF.w,MCF.w,SLV50.boy[2]]'))}
+console.log(p.errs);await p.done()})().catch(e=>{console.log(e);process.exit()})
