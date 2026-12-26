@@ -111,12 +111,23 @@ def turn(a,d,hood=False):
                 x=c-4+f+i if q<0 else c+3-f-i
                 M[x,y]=jp[ch if q<0 else {'B':'E','C':'D'}.get(ch,ch)]
     return M
+def sleeves(M,d):
+    """20's jumper: coloured sleeves on a cream body, no stripe"""
+    M=dict(M);c=P[20]['c'];side=d in(2,3)
+    arm=(lambda x:c-2<=x<=c+1) if side else (lambda x:x<=c-5 or x>=c+4)
+    for y in(19,20):
+        for x in range(c-9,c+10):
+            if M.get((x,y)) in JM:M[x,y]=M[x,18]
+    for (x,y),v in list(M.items()):
+        if 16<=y<=26 and v in CR and arm(x):M[x,y]=JM[CR.index(v)]
+    return M
 def cell(a,d,st):
     """foot on column 15, bottom row 34"""
     kind,S=st;J=JM if kind=='2' else PU
     o=Image.new('RGBA',(CW,CH_))
     if a==15:o.alpha_composite(T.cell(T.W,d,0),(2,5));return recol(o,J,S)
-    M=turn(a,d,kind=='3');h=P[a]['im'].height
+    M=turn(a,d);h=P[a]['im'].height
+    if a==20:M=sleeves(M,d)
     for (x,y),v in M.items():o.putpixel((x-P[a]['c']+15,y+35-h),hx(v)+(255,))
     return recol(o,J,S)
 SETS=[('2','crimson accent',('2',CRIM)),('3','teal accent',('3',TS)),('3 B','crimson accent',('3',CRIM))]
@@ -135,7 +146,7 @@ if __name__=='__main__':
         for g,a in enumerate((15,17,20)):
             for k,dd in enumerate((0,3,1)):put(o,d,cell(a,dd,st),400+g*760+k*220,Y+340,K)
             if not n:d.text((620+g*760,22),str(a),font=ft(48,1),fill=INK,anchor='mt')
-    o.convert('RGB').save(D+'/two-and-three-turning-v0.2.png')
+    o.convert('RGB').save(D+'/two-and-three-turning-v0.3.png')
     Fr=[];K=7
     for dd in(0,5,3,7,1,6,2,4):
         o=Image.new('RGBA',(960,3*290+50),BG);d=ImageDraw.Draw(o)
@@ -150,7 +161,7 @@ if __name__=='__main__':
     st=Image.new('RGB',(960,920*8))
     for n,f in enumerate(Fr):st.paste(f,(0,920*n))
     pal=st.quantize(255);Q=[f.quantize(palette=pal,dither=0) for f in Fr]
-    Q[0].save(D+'/two-and-three-turning-v0.2.gif',save_all=True,append_images=Q[1:],duration=420,loop=0)
+    Q[0].save(D+'/two-and-three-turning-v0.3.gif',save_all=True,append_images=Q[1:],duration=420,loop=0)
     b=Image.new('RGBA',(8*CW*8,2*CH_*8),(224,215,193,255))
     for r,a in enumerate((17,20)):
         for d_ in range(8):b.alpha_composite(cell(a,d_,SETS[1][2]).resize((CW*8,CH_*8),0),(d_*CW*8,r*CH_*8))
