@@ -12,7 +12,7 @@ def iso(n, fr=('rest-front', 'attack-front')): return [Image.open(f'{H}/../one-l
 def old(lst, n, ks=(0, 2)): f = {a: b for a, b, *_ in lst}[n]; return [f[k] for k in ks if k < len(f)]
 # each dungeon: number, name, ground colour, back row (bosses), front row (everyone else). (name, frames)
 R = [('1', 'Sight', D1BG, None, None),
- ('2', 'Hearing', (46, 52, 96, 255), [('the bell, mini boss', old(D2, 'great skull-flame: the bell', (0,))), ('the hanging one, boss', [f.crop((0, f.height - 105, f.width, f.height)) for f in [old(D2, 'THE HANGING ONE (boss), lifted', (0,))[0]] for f in [f.crop(f.getbbox())]])], [('grunt', old(D2, 'shadow grunt')), ('masks', old(D2, 'masks')), ('hollow', old(D2, 'hollow (new tell)')), ('skull-flame', old(D2, 'skull-flame: lantern', (0, 1)))]),
+ ('2', 'Hearing', (46, 52, 96, 255), [('the bell, mini boss*', iso('bell')), ('the hanging one, boss*', iso('hanging'))], [('grunt', old(D2, 'shadow grunt')), ('masks', old(D2, 'masks')), ('hollow', old(D2, 'hollow (new tell)')), ('skull-flame', old(D2, 'skull-flame: lantern', (0, 1)))]),
  ('3', 'Smell', D3BG, [('the doctor, mini boss', [Image.open(f'{H}/../one-look-r1/smell-doctor.png').convert('RGBA')]), ('the sitter, boss*', iso('sitter', ('rest', 'attack')))], [('the grin*', iso('grin')), ('the mourner*', iso('mourner'))]),
  ('4', 'Taste', D4BG, [], [('the cat*', iso('cat', ('attack-front', 'attack-left')))]),
  ('5', 'Touch', D5BG, None, None), ('6', 'Thinking', D6BG, None, None),
@@ -22,7 +22,7 @@ R = [('1', 'Sight', D1BG, None, None),
 # extra rows under the first two: (label, items, height). 'new' = drawn from Ashah's pins, not judged yet
 P2 = ('rest', 'rise'); two = lambda d, *q: [(n, mine(d, f, P2)) for n, f in q]
 look = lambda *q: [(n, [Image.open(f'{H}/../one-look-r1/{f}.png').convert('RGBA')]) for n, f in q]      # the new style: one pose so far
-NEW = {'Hearing': [('', look(('the wheel', 'hearing-wheel')), 420)]}
+NEW = {'Hearing': [('', [('the wheel*', iso('wheel'))], 420)]}
 RHS = [RH + 420, 900, RH + 60]      # how tall each line of the 3x3 is
 sys.path.insert(0, H + '/../one-look-r1'); from fit import fit                      # Ashah's size rule: nothing outside it gets onto the sheet
 def trim(i): return i.crop(i.getbbox())
