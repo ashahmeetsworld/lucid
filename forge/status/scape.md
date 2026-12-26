@@ -944,3 +944,4 @@ Ranch boundary fence (k29.js): the two tracks are the only exits, thick woods so
 
 ## 26 Dec 2026, 2:06pm AEDT · Scape · Ashah's picks from the twenty-five (drawing only, nothing in the game changed)
 - 2:06pm AEDT, Ashah's picks from the 25: the sitter (Smell), the drummer (Hearing), the cake (Taste), the knight (Ego). The other 21 are off, drawings saved. Full sheet v0.12: `games/scape/art/enemies/sheet-r1/monster-sheet-3x3-v0.12.png`.
+- Every boy Ashah has picked or liked, on one sheet, numbered 1 to 25: games/scape/art/boy-looks-r10/every-boy-picked-v1.0.png.
