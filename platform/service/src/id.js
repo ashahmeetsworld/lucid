@@ -1,7 +1,7 @@
 import { giftsList, giftFile } from './gifts.js';
-// Catalyst · Lucid ID, sign-in doors, achievements, profiles, early store, backups · v0.2
+// Catalyst · Lucid ID, sign-in doors (Discord, Google, Steam), achievements, private profiles, backups · v0.4
 // One account (the Lucid ID) that Catalyst, the Zeitgeist Hub and a future Lucid hub all trust.
-// Our own database holds the account. Google and Discord are only doors into it.
+// Our own database holds the account. Discord, Google and Steam are only doors into it.
 
 const enc = new TextEncoder();
 const now = () => Date.now();
@@ -108,7 +108,7 @@ async function idLookup(req, env, appId, userId) {
   return r ? json(r) : fail(404, 'no_player', 'No such player.');
 }
 
-// ---------- sign-in doors: Google + Discord ----------
+// ---------- sign-in doors: Discord, Google, Steam (his 27 Dec: the only way new Lucid IDs are made) ----------
 const PROVIDERS = {
   google: {
     auth: 'https://accounts.google.com/o/oauth2/v2/auth', token: 'https://oauth2.googleapis.com/token', scope: 'openid email profile',
@@ -120,8 +120,30 @@ const PROVIDERS = {
     id: env => env.DISCORD_CLIENT_ID, secret: env => env.DISCORD_CLIENT_SECRET,
     async who(tok) { const r = await fetch('https://discord.com/api/users/@me', { headers: { authorization: 'Bearer ' + tok } }); const j = await r.json(); return { subject: j.id, email: (j.email || '').toLowerCase(), verified: !!j.verified, name: j.global_name || j.username || '' }; },
   },
+  // Steam uses OpenID 2.0: no app keys, and Steam never shares an email (those accounts hold a placeholder ending .invalid)
+  steam: { openid: true, id: () => 'steam', secret: () => 'steam' },
 };
 export const doorsOn = env => Object.fromEntries(Object.entries(PROVIDERS).map(([k, p]) => [k, !!(p.id(env) && p.secret(env))]));
+const STEAM_OP = 'https://steamcommunity.com/openid/login', OID = 'http://specs.openid.net/auth/2.0';
+function steamUrl(req, state) {
+  const origin = new URL(req.url).origin;
+  const q = new URLSearchParams({ 'openid.ns': OID, 'openid.mode': 'checkid_setup', 'openid.return_to': callbackUrl(req, 'steam') + '?state=' + state, 'openid.realm': origin,
+    'openid.identity': OID + '/identifier_select', 'openid.claimed_id': OID + '/identifier_select' });
+  return `${STEAM_OP}?${q}`;
+}
+async function steamWho(req, url) {
+  const q = url.searchParams;
+  if (q.get('openid.mode') !== 'id_res' || !String(q.get('openid.return_to') || '').startsWith(callbackUrl(req, 'steam'))) return null;
+  const m = /^https:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/.exec(q.get('openid.claimed_id') || '');
+  if (!m) return null;
+  const check = new URLSearchParams(); for (const [k, v] of q) if (k.startsWith('openid.')) check.set(k, v); check.set('openid.mode', 'check_authentication');
+  const v = await fetch(STEAM_OP, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: check }).then(r => r.text()).catch(() => '');
+  if (!/is_valid\s*:\s*true/.test(v)) return null;
+  // the public profile gives the Steam name without an API key; a private profile just means no name
+  const x = await fetch(`https://steamcommunity.com/profiles/${m[1]}/?xml=1`).then(r => r.text()).catch(() => '');
+  const n = /<steamID><!\[CDATA\[([\s\S]*?)\]\]><\/steamID>/.exec(x);
+  return { subject: m[1], email: '', verified: false, name: n ? n[1].trim().slice(0, 60) : '' };
+}
 const callbackUrl = (req, provider) => new URL(req.url).origin + `/v1/auth/oauth/${provider}/callback`;
 
 async function oauthStart(req, env, s, provider) {
@@ -129,25 +151,32 @@ async function oauthStart(req, env, s, provider) {
   if (!p || !p.id(env)) return fail(404, 'door_off', 'That sign-in option is not switched on yet.');
   const b = await body(req);
   const state = await oneTime(env, 'oauth_state', { user_id: s ? s.user_id : '', data: { provider, app: String(b.app || ''), ret: String(b.return_url || '') } });
+  if (p.openid) return json({ url: steamUrl(req, state) });
   const q = new URLSearchParams({ client_id: p.id(env), redirect_uri: callbackUrl(req, provider), response_type: 'code', scope: p.scope, state, prompt: provider === 'google' ? 'select_account' : 'consent' });
   return json({ url: `${p.auth}?${q}` });
 }
 function cleanHandle(name) { const h = String(name || '').normalize('NFKD').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 18); return h.length >= 3 ? h : 'player'; }
-async function oauthCallback(req, env, provider, recoveryCode, normCode) {
+async function oauthCallback(req, env, provider) {
   const url = new URL(req.url); const p = PROVIDERS[provider];
   const back = (q) => Response.redirect(url.origin + '/?' + new URLSearchParams(q), 302);
   if (!p || !p.id(env)) return back({ oauth_error: 'That sign-in option is not switched on yet.' });
   const st = await takeOneTime(env, 'oauth_state', url.searchParams.get('state'));
   if (!st || st.data.provider !== provider) return back({ oauth_error: 'Sign-in took too long. Try again.' });
+  let who;
+  if (p.openid) {
+    who = await steamWho(req, url);
+    if (!who) return back({ oauth_error: url.searchParams.get('openid.mode') === 'cancel' ? 'Sign-in was cancelled.' : 'Steam could not confirm that sign-in. Try again.' });
+  } else {
   if (!url.searchParams.get('code')) return back({ oauth_error: 'Sign-in was cancelled.' });
   const tr = await fetch(p.token, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: p.id(env), client_secret: p.secret(env), code: url.searchParams.get('code'), grant_type: 'authorization_code', redirect_uri: callbackUrl(req, provider) }) });
   const tj = await tr.json().catch(() => ({}));
   if (!tj.access_token) return back({ oauth_error: 'The sign-in service said no. Try again.' });
-  const who = await p.who(tj.access_token);
+  who = await p.who(tj.access_token);
+  }
   if (!who.subject) return back({ oauth_error: 'Could not read your account from ' + provider + '.' });
   const t = now();
   const link = await env.DB.prepare('SELECT * FROM auth_links WHERE provider=? AND subject=?').bind(provider, who.subject).first();
-  let userId, created = false, code = null;
+  let userId, created = false;
   if (st.user_id) { // linking a new door to a signed-in account
     if (link && link.user_id !== st.user_id) return back({ oauth_error: 'That ' + provider + ' account already opens a different Lucid ID.' });
     userId = st.user_id;
@@ -157,19 +186,21 @@ async function oauthCallback(req, env, provider, recoveryCode, normCode) {
     if (byEmail) userId = byEmail.id; // same verified email = same person: the new door opens their existing account
     else {
       if (env.SIGNUP_OPEN !== '1') return back({ oauth_error: 'New Lucid IDs open soon. Already have one? Sign in.' });
-      if (!who.email) return back({ oauth_error: 'Your ' + provider + ' account has no email. Use email sign-up instead.' });
-      let handle = cleanHandle(who.name || who.email.split('@')[0]);
+      if (!who.email && provider !== 'steam') return back({ oauth_error: 'Your ' + provider + ' account has no email. Try another sign-in.' });
+      const email = who.email || `${who.subject}@steam.invalid`;
+      let handle = cleanHandle(who.name || (who.email ? who.email.split('@')[0] : ''));
       for (let i = 0; i < 5 && await env.DB.prepare('SELECT 1 FROM users WHERE lower(handle)=lower(?)').bind(handle).first(); i++) handle = handle.slice(0, 18) + String(rand(2)[0] * 7 % 1000);
-      userId = newId(); code = recoveryCode(); created = true;
+      userId = newId(); created = true;
+      // no password and no recovery code: the door is the way in (connect a second door to be safe)
       await env.DB.prepare('INSERT INTO users (id,email,handle,display_name,pw_hash,pw_salt,pw_iter,recovery_hash,settings,created_at,email_verified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-        .bind(userId, who.email, handle, (who.name || handle).slice(0, 40), '', '', 0, await sha256(normCode(code)), '{}', t, who.verified ? 1 : 0, KIND_FOR(who.email)).run();
+        .bind(userId, email, handle, (who.name || handle).slice(0, 40), '', '', 0, '', '{}', t, who.verified ? 1 : 0, KIND_FOR(email)).run();
       await env.DB.prepare("INSERT OR IGNORE INTO library (user_id,game_id,added_at) SELECT ?, id, ? FROM games WHERE access='free'").bind(userId, t).run();
     }
   }
   await env.DB.prepare(`INSERT INTO auth_links (provider,subject,user_id,email,name,created_at,last_used) VALUES (?,?,?,?,?,?,?)
     ON CONFLICT(provider,subject) DO UPDATE SET email=excluded.email, name=excluded.name, last_used=excluded.last_used`).bind(provider, who.subject, userId, who.email, who.name.slice(0, 60), t, t).run();
   if (who.verified && who.email) await env.DB.prepare('UPDATE users SET email_verified=1 WHERE id=? AND email=?').bind(userId, who.email).run();
-  const done = await oneTime(env, 'oauth_done', { user_id: userId, data: { created, recovery_code: code, linked: !!st.user_id, provider, app: st.data.app, ret: st.data.ret } }, 5 * 60e3);
+  const done = await oneTime(env, 'oauth_done', { user_id: userId, data: { created, linked: !!st.user_id, provider, app: st.data.app, ret: st.data.ret } }, 5 * 60e3);
   return back({ oauth: done });
 }
 async function oauthFinish(req, env, newSession, cleanDevice, profile) {
@@ -178,17 +209,17 @@ async function oauthFinish(req, env, newSession, cleanDevice, profile) {
   if (!d) return fail(400, 'bad_code', 'Sign-in link expired. Try again.');
   const u = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(d.user_id).first();
   const tok = await newSession(env, u.id, cleanDevice(b.device));
-  return json({ token: tok, user: profile(u), created: d.data.created, recovery_code: d.data.recovery_code, linked: d.data.linked, provider: d.data.provider, app: d.data.app, return_url: d.data.ret });
+  return json({ token: tok, user: profile(u), created: d.data.created, linked: d.data.linked, provider: d.data.provider, app: d.data.app, return_url: d.data.ret });
 }
 async function doors(env, s) {
   const u = await env.DB.prepare('SELECT pw_hash, email, email_verified FROM users WHERE id=?').bind(s.user_id).first();
   const r = await env.DB.prepare('SELECT provider, email, name, created_at, last_used FROM auth_links WHERE user_id=?').bind(s.user_id).all();
-  return json({ password: !!u.pw_hash, email: u.email, email_verified: !!u.email_verified, links: r.results, available: doorsOn(env) });
+  return json({ password: !!u.pw_hash, email: /\.invalid$/.test(u.email) ? '' : u.email, email_verified: !!u.email_verified, links: r.results, available: doorsOn(env) });
 }
 async function unlinkDoor(env, s, provider) {
   const u = await env.DB.prepare('SELECT pw_hash FROM users WHERE id=?').bind(s.user_id).first();
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM auth_links WHERE user_id=?').bind(s.user_id).first();
-  if (!u.pw_hash && n.n <= 1) return fail(409, 'last_door', 'This is your only way in. Set a password or connect another sign-in first.');
+  if (!u.pw_hash && n.n <= 1) return fail(409, 'last_door', 'This is your only way in. Connect another sign-in first.');
   await env.DB.prepare('DELETE FROM auth_links WHERE user_id=? AND provider=?').bind(s.user_id, provider).run();
   return doors(env, s);
 }
@@ -292,11 +323,8 @@ async function gameAward(req, env, s, gameId, slug) {
 }
 
 
-// ---------- ranks + locks (his 21 Dec): Moderator (him: everything + Players room), VIP (beta testers: Community + Store/Arcade early),
-// Verified (basic: play; Community opens 15 Jan 2027; Store + Arcade "coming soon"), Unverified (play only, never Community or Store).
-// Verification is not switched on yet (needs the sender domain): until VERIFY_ON=1, every account counts as verified.
-// No set date any more (his 23 Dec: Lucid opens in February, date can move): Community opens for Verified players only when COMMUNITY_OPEN=1
-const communityOpen = env => env.COMMUNITY_OPEN === '1';
+// ---------- ranks (his 21 Dec): Moderator (him: everything + Players room), VIP (beta testers), Verified, Unverified.
+// Until VERIFY_ON=1, every account counts as verified. (His 27 Dec MVP: no Community and no Store, so ranks open nothing else yet.)
 // one rule for every place a rank is shown: the Moderator's hand-set spot wins, otherwise verification decides
 const isVerified = (env, u) => u.verified_set === 0 || u.verified_set === 1 ? u.verified_set === 1 : (env.VERIFY_ON !== '1' || !!u.email_verified);
 const rankOf = (env, roles, u) => roles.includes('owner') ? 'moderator' : roles.some(r => r === 'vip' || r === 'admin') ? 'vip' : isVerified(env, u) ? 'verified' : 'unverified';
@@ -304,43 +332,23 @@ export async function accessOf(env, userId, roles) {
   roles = roles || await catalystRoles(env, userId);
   const u = await env.DB.prepare('SELECT email_verified, verified_set FROM users WHERE id=?').bind(userId).first();
   const rank = rankOf(env, roles, u || {});
-  const vipUp = rank === 'moderator' || rank === 'vip';
-  return { rank, community: vipUp || (rank === 'verified' && communityOpen(env)), store: vipUp, room: rank === 'moderator', community_opens: null };
+  return { rank, room: rank === 'moderator' };
 }
-const locked = a => fail(403, 'locked', a.rank === 'unverified' ? 'Verify your Lucid ID to unlock this.' : 'Coming soon.');
 
-// ---------- profiles + presence ----------
+// ---------- profiles + presence (his 27 Dec: purely private for now; your own profile, reached from the Library) ----------
 const PRESENCE_MS = 15 * 60e3;
-// Lucid points (his 21 Dec: public, the board shows the champions). Lifetime points EARNED, never a spendable balance.
-// Draft weights: achievements by tier, medals (tournaments, alpha testing, patronage) 250 each, 1 per hour played.
-const POINTS_SQL = `((SELECT COALESCE(SUM(CASE a.tier WHEN 'common' THEN 10 WHEN 'rare' THEN 25 WHEN 'epic' THEN 50 WHEN 'legendary' THEN 100 ELSE 0 END),0) FROM earned e JOIN achievements a ON a.id=e.achievement_id WHERE e.user_id=u.id AND a.scope!='medal')
-  + (SELECT COUNT(*) * 250 FROM earned e WHERE e.user_id=u.id AND e.achievement_id LIKE 'medal:%')
-  + (SELECT COALESCE(SUM(play_seconds),0) / 3600 FROM library l WHERE l.user_id=u.id))`;
-// his 21 Dec: test accounts stay but never show to real players; a test account still sees other tests (so our checks run)
-async function seesTests(env, s) { const v = s && await env.DB.prepare('SELECT kind FROM users WHERE id=?').bind(s.user_id).first(); return v && v.kind === 'test' ? 1 : 0; }
 const KIND_FOR = email => /@example\.com$/i.test(String(email || '')) ? 'test' : 'player';
-async function pointsOf(env, userId) { const r = await env.DB.prepare(`SELECT ${POINTS_SQL} AS points FROM users u WHERE u.id=?`).bind(userId).first(); return r ? r.points : 0; }
-async function leaderboard(env, s) {
-  const r = await env.DB.prepare(`SELECT u.*, ${POINTS_SQL} AS points FROM users u WHERE (u.kind='player' OR ?=1) ORDER BY points DESC, u.created_at ASC LIMIT 15`).bind(await seesTests(env, s)).all();
-  return json({ players: await Promise.all(r.results.map(async (u, i) => ({ rank: i + 1, ...(await playerCard(env, u)) }))) });
-}
 async function playerCard(env, u) {
   const games = (await env.DB.prepare('SELECT g.id, g.title, l.play_seconds, l.last_played FROM library l JOIN games g ON g.id=l.game_id WHERE l.user_id=? AND l.play_seconds>0 ORDER BY l.last_played DESC').bind(u.id).all()).results;
   const count = (await env.DB.prepare('SELECT COUNT(*) AS n FROM earned WHERE user_id=?').bind(u.id).first()).n;
   const playing = u.presence_game && now() - u.presence_at < PRESENCE_MS ? (await env.DB.prepare('SELECT title FROM games WHERE id=?').bind(u.presence_game).first()) : null;
-  return { handle: u.handle, display_name: u.display_name, avatar: u.avatar, joined: u.created_at, medals: count, points: u.points != null ? u.points : await pointsOf(env, u.id), playing: playing ? playing.title : null, games };
+  return { handle: u.handle, display_name: u.display_name, avatar: u.avatar, joined: u.created_at, medals: count, playing: playing ? playing.title : null, games };
 }
-async function players(env, s, q) {
-  q = String(q || '').trim().slice(0, 24);
-  const r = await env.DB.prepare(`SELECT * FROM users WHERE (kind='player' OR ?=1) ${q ? 'AND (lower(handle) LIKE lower(?) OR lower(display_name) LIKE lower(?))' : ''} ORDER BY presence_at DESC, created_at DESC LIMIT 40`)
-    .bind(await seesTests(env, s), ...(q ? [`%${q}%`, `%${q}%`] : [])).all();
-  return json({ players: await Promise.all(r.results.map(u => playerCard(env, u))) });
-}
-async function player(env, s, handle) {
-  const u = await env.DB.prepare('SELECT * FROM users WHERE lower(handle)=lower(?)').bind(handle).first();
-  if (!u || (u.kind === 'test' && u.id !== s.user_id && !(await seesTests(env, s)))) return fail(404, 'no_player', 'No player with that name.'); // his 21 Dec: every player's public page can be opened
-  if (u.id === s.user_id) await checkPlatform(env, u.id);
-  return json({ player: await playerCard(env, u), medals: await medals(env, u.id, u.id === s.user_id), you: u.id === s.user_id });
+async function myProfile(env, s) {
+  const u = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(s.user_id).first();
+  if (!u) return fail(404, 'no_player', 'No account.');
+  await checkPlatform(env, u.id);
+  return json({ player: await playerCard(env, u), medals: await medals(env, u.id, true), you: true });
 }
 async function presence(req, env, s) {
   const b = await body(req);
@@ -371,7 +379,7 @@ async function unwish(env, s, gameId) { await env.DB.prepare('DELETE FROM wishli
 
 // ---------- Players room (his 21 Dec): his private source of truth for real vs test accounts + the owned audience ----------
 const isOwnerOf = async (env, s) => (await catalystRoles(env, s.user_id)).includes('owner');
-const ROOM_SQL = `SELECT u.id, u.kind, u.handle, u.display_name, u.email, u.email_verified, u.verified_set, u.created_at, ${POINTS_SQL} AS points,
+const ROOM_SQL = `SELECT u.id, u.kind, u.handle, u.display_name, u.email, u.email_verified, u.verified_set, u.created_at,
       (SELECT GROUP_CONCAT(role) FROM app_roles ar WHERE ar.user_id=u.id AND ar.app='catalyst') AS roles,
       (SELECT MAX(last_seen) FROM devices d WHERE d.user_id=u.id) AS last_seen,
       (SELECT COUNT(*) FROM devices d WHERE d.user_id=u.id) AS devices,
@@ -383,9 +391,9 @@ const ROOM_SQL = `SELECT u.id, u.kind, u.handle, u.display_name, u.email, u.emai
       (SELECT GROUP_CONCAT(game_id) FROM library l WHERE l.user_id=u.id AND l.play_seconds>0) AS worlds,
       (SELECT GROUP_CONCAT(game_id) FROM wishlist w WHERE w.user_id=u.id AND w.email_ok=1) AS wish_mail
     FROM users u ORDER BY u.created_at`;
-const roomRow = env => r => ({ kind: r.kind, rank: (r.roles || '').split(',').includes('owner') ? 'moderator' : r.kind === 'test' ? 'bot' : rankOf(env, r.roles ? r.roles.split(',') : [], r), handle: r.handle, display_name: r.display_name, email: r.email, verified: !!r.email_verified, joined: r.created_at,
+const roomRow = env => r => ({ kind: r.kind, rank: (r.roles || '').split(',').includes('owner') ? 'moderator' : r.kind === 'test' ? 'bot' : rankOf(env, r.roles ? r.roles.split(',') : [], r), handle: r.handle, display_name: r.display_name, email: /\.invalid$/.test(r.email) ? '' : r.email, verified: !!r.email_verified, joined: r.created_at,
   last_seen: r.last_seen, devices: r.devices, doors: [r.has_pw ? 'email' : '', ...(r.doors ? r.doors.split(',') : [])].filter(Boolean),
-  achievements: r.achievements, medals: r.medals, hours: Math.round(r.secs / 360) / 10, last_played: r.last_played, worlds: r.worlds ? r.worlds.split(',') : [], wish_mail: r.wish_mail ? r.wish_mail.split(',') : [], points: r.points });
+  achievements: r.achievements, medals: r.medals, hours: Math.round(r.secs / 360) / 10, last_played: r.last_played, worlds: r.worlds ? r.worlds.split(',') : [], wish_mail: r.wish_mail ? r.wish_mail.split(',') : [] });
 async function room(env, s) {
   if (!(await isOwnerOf(env, s))) return fail(404, 'not_found', 'No such route.');
   const rows = (await env.DB.prepare(ROOM_SQL).all()).results.map(roomRow(env));
@@ -425,41 +433,16 @@ async function audienceCsv(env, s) {
   const rows = (await env.DB.prepare(ROOM_SQL).all()).results.map(roomRow(env)).filter(r => r.kind === 'player' && r.email);
   const day = t => t ? new Date(t).toISOString().slice(0, 10) : '';
   const q = v => { const x = String(v == null ? '' : v); return /[",\n;]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
-  const head = ['EMAIL', 'LUCID_HANDLE', 'LUCID_JOINED', 'LUCID_VERIFIED', 'LUCID_DOOR', 'LUCID_POINTS', 'LUCID_HOURS', 'LUCID_WORLDS', 'LUCID_ACHIEVEMENTS', 'LUCID_MEDALS', 'LUCID_LAST_PLAYED', 'LUCID_WISHLIST_EMAILS'];
-  const lines = [head.join(',')].concat(rows.map(r => [r.email, r.handle, day(r.joined), r.rank === 'unverified' ? 'no' : 'yes', r.doors.join('+'), r.points, r.hours, r.worlds.join('+'), r.achievements, r.medals, day(r.last_played), r.wish_mail.join('+')].map(q).join(',')));
+  const head = ['EMAIL', 'LUCID_HANDLE', 'LUCID_JOINED', 'LUCID_VERIFIED', 'LUCID_DOOR', 'LUCID_HOURS', 'LUCID_WORLDS', 'LUCID_ACHIEVEMENTS', 'LUCID_MEDALS', 'LUCID_LAST_PLAYED', 'LUCID_WISHLIST_EMAILS'];
+  const lines = [head.join(',')].concat(rows.map(r => [r.email, r.handle, day(r.joined), r.rank === 'unverified' ? 'no' : 'yes', r.doors.join('+'), r.hours, r.worlds.join('+'), r.achievements, r.medals, day(r.last_played), r.wish_mail.join('+')].map(q).join(',')));
   return json({ rows: rows.length, csv: lines.join('\n') + '\n' });
 }
 
-// ---------- early store (not public) ----------
-const STORE_ROLES = ['owner', 'admin', 'vip'];
-async function store(env, s) {
-  const roles = await catalystRoles(env, s.user_id);
-  if (!roles.some(r => STORE_ROLES.includes(r))) return fail(404, 'not_found', 'No such route.');
-  const items = (await env.DB.prepare('SELECT data FROM store_items ORDER BY sort, id').all()).results.map(r => JSON.parse(r.data));
-  const want = new Set((await env.DB.prepare('SELECT item_id FROM store_interest WHERE user_id=?').bind(s.user_id).all()).results.map(r => r.item_id));
-  const counts = new Map((await env.DB.prepare('SELECT item_id, COUNT(*) AS n FROM store_interest GROUP BY item_id').all()).results.map(r => [r.item_id, r.n]));
-  return json({ items: items.map(i => ({ ...i, wanted: want.has(i.id), interest: counts.get(i.id) || 0 })) });
-}
-async function storeWant(env, s, itemId) {
-  const roles = await catalystRoles(env, s.user_id);
-  if (!roles.some(r => STORE_ROLES.includes(r))) return fail(404, 'not_found', 'No such route.');
-  const had = await env.DB.prepare('DELETE FROM store_interest WHERE user_id=? AND item_id=?').bind(s.user_id, itemId).run();
-  if (!(had.meta && had.meta.changes)) await env.DB.prepare('INSERT OR IGNORE INTO store_interest (user_id,item_id,created_at) VALUES (?,?,?)').bind(s.user_id, itemId, now()).run();
-  return store(env, s);
-}
-export async function syncStore(env, items) {
-  if (!Array.isArray(items)) return;
-  const t = now();
-  const st = items.filter(i => /^[a-z0-9-]{2,40}$/.test(String(i.id || '')) && i.title).slice(0, 200)
-    .map((i, n) => env.DB.prepare('INSERT INTO store_items (id,data,sort,updated_at) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data, sort=excluded.sort, updated_at=excluded.updated_at')
-      .bind(i.id, JSON.stringify({ id: i.id, title: String(i.title).slice(0, 80), kind: String(i.kind || '').slice(0, 30), world: String(i.world || '').slice(0, 40), blurb: String(i.blurb || '').slice(0, 300), status: String(i.status || 'concept').slice(0, 30), art: i.art || null, price_hint: String(i.price_hint || '').slice(0, 30), arcade: i.arcade && typeof i.arcade === 'object' ? { tickets: Number(i.arcade.tickets) || 0, needs: String(i.arcade.needs || '').slice(0, 60) } : null }), Number(i.sort) || n, t));
-  if (st.length) await env.DB.batch(st);
-}
 
 // ---------- backups: accounts + medals can never be lost ----------
 // Every night: a full copy of accounts, sign-in doors, roles, medals, libraries and the newest save of every slot,
 // gzipped into KV for 35 days. On top: D1 Time Travel (any minute of the last 7 days). Medals are append-only.
-const BACKUP_TABLES = ['users', 'auth_links', 'apps', 'app_roles', 'role_log', 'earned', 'library', 'devices', 'store_interest'];
+const BACKUP_TABLES = ['users', 'auth_links', 'apps', 'app_roles', 'role_log', 'earned', 'library', 'devices'];
 export async function backup(env) {
   const day = new Date().toISOString().slice(0, 10);
   const out = { format: 'catalyst-backup/1', at: now(), tables: {} };
@@ -501,8 +484,8 @@ export async function publicRoute(req, env, p, m, h) {
   let r;
   if (m === 'GET' && p === '/v1/admin/accounts.csv') return accountsCsv(req, env);
   if (m === 'GET' && p === '/v1/config') return json({ doors: doorsOn(env), discord_invite: env.DISCORD_INVITE || '', id_apps: true });
-  if (m === 'POST' && (r = p.match(/^\/v1\/auth\/oauth\/(google|discord)\/start$/))) return oauthStart(req, env, await h.auth(req, env), r[1]);
-  if (m === 'GET' && (r = p.match(/^\/v1\/auth\/oauth\/(google|discord)\/callback$/))) return oauthCallback(req, env, r[1], h.recoveryCode, h.normCode);
+  if (m === 'POST' && (r = p.match(/^\/v1\/auth\/oauth\/(google|discord|steam)\/start$/))) return oauthStart(req, env, await h.auth(req, env), r[1]);
+  if (m === 'GET' && (r = p.match(/^\/v1\/auth\/oauth\/(google|discord|steam)\/callback$/))) return oauthCallback(req, env, r[1]);
   if (m === 'POST' && p === '/v1/auth/oauth/finish') return oauthFinish(req, env, h.newSession, h.cleanDevice, h.profile);
   if (m === 'POST' && p === '/v1/id/token') return token(req, env);
   if (m === 'GET' && (r = p.match(/^\/v1\/id\/apps\/([a-z0-9-]+)\/users\/([0-9a-f]{24})$/))) return idLookup(req, env, r[1], r[2]);
@@ -511,7 +494,7 @@ export async function publicRoute(req, env, p, m, h) {
 }
 // A player deletes their own Lucid ID (23 Dec, outside security check): typed name to confirm; everything tied to them goes.
 // The Moderator can't delete theirs here (an app always keeps its owner). Nightly backups roll off within 35 days.
-const USER_TABLES = ['sessions', 'devices', 'library', 'saves', 'auth_links', 'one_time', 'app_roles', 'role_log', 'earned', 'store_interest', 'wishlist'];
+const USER_TABLES = ['sessions', 'devices', 'library', 'saves', 'auth_links', 'one_time', 'app_roles', 'role_log', 'earned', 'wishlist'];
 async function deleteMe(req, env, s) {
   const b = await req.json().catch(() => ({}));
   const u = await env.DB.prepare('SELECT id, handle FROM users WHERE id=?').bind(s.user_id).first();
@@ -524,16 +507,10 @@ async function deleteMe(req, env, s) {
 export async function signedInRoute(req, env, s, p, m, url) {
   let r;
   if (m === 'GET' && p === '/v1/me/doors') return doors(env, s);
-  if (m === 'DELETE' && (r = p.match(/^\/v1\/me\/doors\/(google|discord)$/))) return unlinkDoor(env, s, r[1]);
+  if (m === 'DELETE' && (r = p.match(/^\/v1\/me\/doors\/(google|discord|steam)$/))) return unlinkDoor(env, s, r[1]);
   if (m === 'GET' && p === '/v1/me/medals') { const fresh = await checkPlatform(env, s.user_id); return json({ medals: await medals(env, s.user_id, true), new: fresh }); }
   if (m === 'POST' && (r = p.match(/^\/v1\/games\/([a-z0-9-]+)\/medals\/([a-z0-9-]{2,40})$/))) return gameAward(req, env, s, r[1], r[2]);
-  if (m === 'GET' && (p === '/v1/players' || p === '/v1/leaderboard' || p.startsWith('/v1/players/'))) {
-    const a = await accessOf(env, s.user_id);
-    if (!a.community && !(p.startsWith('/v1/players/') && decodeURIComponent(p.slice(12)).toLowerCase() === String(s.handle || '').toLowerCase())) return locked(a);
-  }
-  if (m === 'GET' && p === '/v1/players') return players(env, s, url.searchParams.get('q'));
-  if (m === 'GET' && p === '/v1/leaderboard') return leaderboard(env, s);
-  if (m === 'GET' && (r = p.match(/^\/v1\/players\/([A-Za-z0-9_.-]{3,24})$/))) return player(env, s, r[1]);
+  if (m === 'GET' && p === '/v1/me/profile') return myProfile(env, s);
   if (m === 'POST' && p === '/v1/presence') return presence(req, env, s);
   if (m === 'POST' && p === '/v1/id/authorize') return authorize(req, env, s);
   if ((r = p.match(/^\/v1\/id\/apps\/([a-z0-9-]+)\/roles$/))) {
@@ -541,15 +518,13 @@ export async function signedInRoute(req, env, s, p, m, url) {
     if (m === 'POST') return changeRole(req, env, s, r[1], true);
     if (m === 'DELETE') return changeRole(req, env, s, r[1], false);
   }
-  if (m === 'GET' && p === '/v1/store') return store(env, s);
-  if (m === 'POST' && (r = p.match(/^\/v1\/store\/([a-z0-9-]{2,40})\/want$/))) return storeWant(env, s, r[1]);
   if (m === 'GET' && p === '/v1/me/wishlist') return wishlist(env, s);
   if (m === 'POST' && (r = p.match(/^\/v1\/wishlist\/([a-z0-9-]{2,40})\/seen$/))) return wishSeen(env, s, r[1]);
   if ((m === 'POST' || m === 'DELETE') && (r = p.match(/^\/v1\/wishlist\/([a-z0-9-]{2,40})$/))) return m === 'POST' ? wish(req, env, s, r[1]) : unwish(env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/room') return room(env, s);
   if (m === 'DELETE' && p === '/v1/me') return deleteMe(req, env, s);
-  if (m === 'GET' && p === '/v1/arcade/gifts') return giftsList(env, s, await catalystRoles(env, s.user_id), json);
-  if (m === 'GET' && (r = p.match(/^\/v1\/arcade\/gifts\/([a-z0-9-]{2,40})\/file$/))) return giftFile(env, s, await catalystRoles(env, s.user_id), r[1], fail);
+  if (m === 'GET' && p === '/v1/me/gifts') return giftsList(env, s, await catalystRoles(env, s.user_id), json);
+  if (m === 'GET' && (r = p.match(/^\/v1\/me\/gifts\/([a-z0-9-]{2,40})\/file$/))) return giftFile(env, s, await catalystRoles(env, s.user_id), r[1], fail);
   if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/kind$/))) return roomKind(req, env, s, r[1]);
   if (m === 'POST' && (r = p.match(/^\/v1\/admin\/room\/([A-Za-z0-9_.-]{3,24})\/rank$/))) return roomRank(req, env, s, r[1]);
   if (m === 'GET' && p === '/v1/admin/audience') return audienceCsv(env, s);

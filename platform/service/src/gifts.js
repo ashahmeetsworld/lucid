@@ -1,7 +1,7 @@
 // Arcade gifts (his 24 Dec): rewards you can't buy, only earn. First one: the Scape story beats booklet, unlocked by finishing Scape.
 // The booklet always follows the newest story beats the Scape project ships on the forge shelf (story-beats-vX.pdf): the 30-minute
 // shelf pull spots a newer version and copies it in. The file is only ever sent to a player who has unlocked it.
-// Gifts are listed in forge/platform/store.json under "gifts": { id, title, world, kind, blurb, art, unlock, needs, source: { dir, pattern } }.
+// Gifts are listed in forge/platform/gifts.json under "gifts": { id, title, world, kind, blurb, art, unlock, needs, source: { dir, pattern } }.
 
 const PART = 20 * 1024 * 1024; // KV values max 25 MiB, so big files are kept in parts
 const verOf = name => (/v(\d+(?:\.\d+)*)\.[a-z]+$/i.exec(name) || [])[1] || '';

@@ -1,5 +1,5 @@
 // Catalyst (Lucid platform) service · v0.2.0
-import { publicRoute, signedInRoute, syncDefs, syncStore, backup, catalystRoles, accessOf } from './id.js';
+import { publicRoute, signedInRoute, syncDefs, backup, catalystRoles, accessOf } from './id.js';
 import { syncGifts } from './gifts.js';
 // One Worker, logical service boundaries:
 //   Platform Core   : /v1/auth/*, /v1/me, /v1/devices
@@ -83,15 +83,19 @@ async function auth(req, env) {
   return { ...s, token_hash: th };
 }
 
-const profile = u => ({ id: u.user_id || u.id, email: u.email, handle: u.handle, display_name: u.display_name, settings: JSON.parse(u.settings || '{}'), created_at: u.user_created || u.created_at, profile_public: !!u.profile_public, has_password: u.pw_hash === undefined ? undefined : !!u.pw_hash });
+const shownEmail = e => /\.invalid$/.test(e || '') ? '' : e; // Steam gives no email: those accounts hold a placeholder ending .invalid
+const profile = u => ({ id: u.user_id || u.id, email: shownEmail(u.email), handle: u.handle, display_name: u.display_name, settings: JSON.parse(u.settings || '{}'), created_at: u.user_created || u.created_at, profile_public: !!u.profile_public, has_password: u.pw_hash === undefined ? undefined : !!u.pw_hash });
 
 // ---------- Platform Core ----------
 // New Lucid IDs are paused until launch (his 23 Dec: legal + security first). SIGNUP_OPEN=1 opens them again; signing in is unaffected.
 const signupOpen = env => env.SIGNUP_OPEN === '1';
+// His 27 Dec: new Lucid IDs are made through Discord, Google or Steam only, so Catalyst holds no new passwords.
+// Email + password stays only for accounts made before that. This route now makes test bots (@example.com) for
+// the local test suite, and only when TEST_SIGNUP=1, which is never set on the live Worker.
 async function register(req, env) {
-  if (!signupOpen(env)) return fail(403, 'signup_closed', 'New Lucid IDs open soon. Already have one? Sign in.');
   const b = await body(req);
   const email = String(b.email || '').trim().toLowerCase();
+  if (env.TEST_SIGNUP !== '1' || !/@example\.com$/.test(email)) return fail(403, 'doors_only', 'New Lucid IDs are made with Discord, Google or Steam.');
   const handle = String(b.handle || '').trim();
   const password = String(b.password_key || '');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return fail(400, 'bad_email', 'Enter a real email address.');
@@ -116,7 +120,7 @@ async function login(req, env) {
   const u = await env.DB.prepare('SELECT * FROM users WHERE email=?').bind(who).first();
   const generic = () => fail(401, 'bad_login', 'Email or password is wrong.');
   if (!u) { await pwHash(String(b.password_key || 'x'), b64(rand(16))); return generic(); } // same cost either way
-  if (!u.pw_hash) return fail(401, 'no_password', 'This account signs in with Google or Discord. Use that button, or reset with your recovery code to set a password.');
+  if (!u.pw_hash) return fail(401, 'no_password', 'This account signs in with Discord, Google or Steam. Use that button.');
   if (u.locked_until > now()) return fail(429, 'locked', 'Too many tries. Wait 15 minutes, or reset your password with your recovery code.');
   const ok = safeEq(await pwHash(String(b.password_key || ''), u.pw_salt), u.pw_hash);
   if (!ok) {
@@ -135,7 +139,7 @@ async function recover(req, env) {
   const password = String(b.new_password_key || '');
   if (!KEY_RE.test(password)) return fail(400, 'weak_password', 'Password needs at least 10 characters.');
   const u = await env.DB.prepare('SELECT * FROM users WHERE email=?').bind(email).first();
-  if (!u || !safeEq(await sha256(normCode(b.recovery_code)), u.recovery_hash)) return fail(401, 'bad_recovery', 'Email or recovery code is wrong.');
+  if (!u || !u.pw_hash || !safeEq(await sha256(normCode(b.recovery_code)), u.recovery_hash)) return fail(401, 'bad_recovery', 'Email or recovery code is wrong.'); // door-only accounts never get a password
   const salt = b64(rand(16)); const code = recoveryCode();
   await env.DB.batch([
     env.DB.prepare('UPDATE users SET pw_hash=?, pw_salt=?, pw_iter=?, recovery_hash=?, failed_logins=0, locked_until=0 WHERE id=?')
@@ -316,10 +320,9 @@ async function pullCatalog(env) {
   const cat = await r.json();
   const log = [];
   await syncDefs(env, cat).catch(e => log.push('medals: ' + e.message));
-  const sr = await fetch(`${base}/forge/platform/store.json?t=${now()}`).catch(() => null);
-  const sj = sr && sr.ok ? await sr.json().catch(() => ({})) : null;
-  if (sj) await syncStore(env, sj.items).catch(e => log.push('store: ' + e.message));
-  if (sj) await syncGifts(env, base, sj.gifts, log).catch(e => log.push('gifts: ' + e.message));
+  const gr = await fetch(`${base}/forge/platform/gifts.json?t=${now()}`).catch(() => null);
+  const gj = gr && gr.ok ? await gr.json().catch(() => ({})) : null;
+  if (gj) await syncGifts(env, base, gj.gifts, log).catch(e => log.push('gifts: ' + e.message));
   for (const g of cat.games || []) {
     if (!/^[a-z0-9-]{2,40}$/.test(g.id || '')) continue;
     const art = {};
