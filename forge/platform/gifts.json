@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "note": "Gifts earned in Lucid games, shown on the player's own Catalyst profile. Catalyst reads this file every 30 minutes.",
+  "gifts": [
+    {
+      "id": "scape-story-beats",
+      "title": "Scape · Story beats",
+      "world": "Scape",
+      "kind": "Read",
+      "blurb": "The booklet of Scape's story: every episode, the lore and the meaning behind it. Earned by finishing Scape.",
+      "art": "https://raw.githubusercontent.com/ashahmeetsworld/lucid/forge/forge/platform/art/scape-hero-kw-night-poster.jpg",
+      "unlock": "scape:finished",
+      "needs": "Finish Scape",
+      "source": {
+        "dir": "forge/games/scape/story/beats",
+        "pattern": "story-beats-v*.pdf"
+      }
+    }
+  ]
+}
