@@ -1,4 +1,4 @@
-# Lucid Studio Book · the feel test · v1.5 (25 Dec 2026, from Scape; for EVERY game)
+# Lucid Studio Book · the feel test · v1.6 (27 Dec 2026; from Scape; for EVERY game)
 Every play test of every game runs this as well as pass/fail. Each game's window (forge/games/<game>/build/READINESS.md) points here.
 
 ## His words (Ashah, 25 Dec 2026 11:54am AEDT)
@@ -7,6 +7,12 @@ Every play test of every game runs this as well as pass/fail. Each game's window
 
 ## The honest line
 Claude does not feel boredom or wonder the way a person does. It reads the signals that reliably cause those feelings in players, plays as each kind of player with real keys, and says plainly when a call is a guess. Never inflate a mark to ship.
+
+## Lucid's heart: wonder, depth, thrill, style (every game, every play test)
+His words (Ashah, 27 Dec 2026, deck thread): "Magic, wonder, adventure, depth, emotion, excitement, thrill, style, atmosphere, interactive cinema, high art. this is it in full." Of the four: "these are the emotions that the feel test and other play tests for the games should follow at its heart...with the additional areas trickled down."
+- At the heart, every game is marked 0 to 3 on WONDER, DEPTH, THRILL and STYLE at every stage, as well as on its own list.
+- Trickled down: magic, adventure, emotion, excitement and atmosphere sit under the four. Interactive cinema and high art are the medium and the bar.
+- A game's own list (below) is how that game carries the heart. Scape leans on wonder; Fatal Frenzy leans on thrill. Each game's list should show where all four live in it.
 
 ## Each game sets its own wanted feelings
 The UNWANTED list is the same for every game. The WANTED list is the game's own north star:
